@@ -156,6 +156,11 @@ function item_social_plan!(state,view,body,gut,stock,now;map=nothing,kitchen=not
     supply_audit=supply_request===nothing ? nothing : D("evaluated"=>0,"unfavorable"=>0,"feasible"=>0)
     supply_audit===nothing || (state["last_supply_evaluation"]=supply_audit)
     function candidate(other,give,want,gf,wf;offer_id=nothing,counter=false)
+        # Normalize proposals, not already-agreed incoming contracts. Removing
+        # a neutral item round-trip must also remove its aid/investment cues.
+        if !response || counter
+            give,want=trade_net_items(prepared,give,want,salts)
+        end
         # Optional explicit request narrows new proposals, not the recipient's consent.
         !response && requested_food!==nothing && wf[requested_food]<=gf[requested_food] && return
         stock===nothing && (any(!iszero,gf) || any(!iszero,wf)) && return
@@ -169,7 +174,7 @@ function item_social_plan!(state,view,body,gut,stock,now;map=nothing,kitchen=not
         (!isempty(give) || !isempty(want) || any(!iszero,gf) || any(!iszero,wf)) && sum(gf)<=4 && sum(wf)<=4 || return
         gain=item_social_gain(view["own"],available,values,weights,give,want,gf,wf;visible=view["visible"],prepared)
         gain===nothing && return
-        use_model!==nothing && trade_use_equivalent(prepared,give,want,gf,wf) && return
+        use_model!==nothing && trade_use_equivalent(prepared,give,want,gf,wf,salts) && return
         before_salt=length(intersect(prepared.refs,salts))
         after_salt=before_salt-count(in(salts),give)+count(in(salts),want)
         use_transition=nothing

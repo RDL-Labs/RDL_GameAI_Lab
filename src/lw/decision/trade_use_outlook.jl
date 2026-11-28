@@ -33,12 +33,32 @@ function trade_use_delta(before,after,before_salt,after_salt,weights,model)
 end
 # Equivalent perceived possessions and food quantities predict no changed outcome.
 # This compares feature bundles, not item IDs or a ban on same-kind quantities.
-function trade_use_equivalent(prepared,give,want,gf,wf)
+function trade_use_equivalent(prepared,give,want,gf,wf,salts=Int[])
  gf==wf || return false
- counts=Dict{String,Int}()
- for (ids,sign) in ((give,-1),(want,1)), id in ids
-  feature=get(prepared.by_ref,id,nothing);feature===nothing && return false
-  key=incidental_item_key(feature);counts[key]=get(counts,key,0)+sign
+ net_give,net_want=trade_net_items(prepared,give,want,salts)
+ isempty(net_give) && isempty(net_want)
+end
+
+# Simplify proposed transfers before valuation/recall, using owner-observed
+# features and values, never hidden kind IDs. Exact features deliberately avoid
+# cancelling different sizes inside the same coarse memory key. Food lots are
+# not fungible here: equal kind/count does not establish equal age or quality.
+function trade_net_items(prepared,give,want,salts)
+ remaining_want=Int[want...];remaining_give=Int[]
+ for give_ref in give
+  feature=get(prepared.by_ref,give_ref,nothing)
+  match=feature===nothing ? nothing : findfirst(remaining_want) do want_ref
+   other=get(prepared.by_ref,want_ref,nothing)
+   other!==nothing && feature==other &&
+    haskey(prepared.values,give_ref) && haskey(prepared.values,want_ref) &&
+    prepared.values[give_ref]==prepared.values[want_ref] &&
+    (give_ref in salts)==(want_ref in salts)
+  end
+  if match===nothing
+   push!(remaining_give,give_ref)
+  else
+   deleteat!(remaining_want,match)
+  end
  end
- all(iszero,values(counts))
+ (remaining_give,remaining_want)
 end
