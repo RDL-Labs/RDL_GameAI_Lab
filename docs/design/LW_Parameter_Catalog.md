@@ -1358,6 +1358,12 @@ comfortable_distance=2、width=1.5、hot_distance=1.2、heat_penalty=2。
 通常接続はscene.fire_rest=false既定。FIRE_REST_RULES: review_us=128000000、
 travel_cost=.12、home_value=.2、arrival=.48。安全な中央火の初期知識を暫定設定とする。
 [10日接続条件](LW_Fire_Rest_10d_20261128.md)。
+# 食事共通評価（2026-11-29）
+
+scene.meal_goalは既定false。src/lw/decision/meal_goal.jlのMEAL_GOAL_RULEは
+診断記録上限64を保持。味・要求の尺度は既存food_desireのものを使う。
+詳細は[LW_Meal_Odor_Connection_20261129.md](LW_Meal_Odor_Connection_20261129.md)。
+
 # 倉庫異臭（2026-11-29）
 
 scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULEに

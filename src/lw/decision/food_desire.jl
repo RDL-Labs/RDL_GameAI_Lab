@@ -2,6 +2,7 @@
 # Recipe availability is initial knowledge; taste is updated from experienced meals.
 include("food_aroma.jl")
 include("store_odor.jl")
+include("meal_goal.jl")
 food_desire_state()=D("intent"=>nothing,"next_us"=>0,"records"=>Any[])
 function food_desire_record!(state,row)
  push!(state["records"],row);length(state["records"])>64 && popfirst!(state["records"])
@@ -136,6 +137,11 @@ function food_desire_candidates(map,foods,a,gut,reserve,at_home,stores,facilitie
    push!(candidates,D("salt_id"=>salted ? salt_id : nothing,"method"=>method,"priority"=>field.expected+loss_relief,"expiry_relief"=>loss_relief,"loss_risk"=>loss_risk,
     "raw_kind"=>kind,"food_kind"=>output,"prepare"=>prepared,"expected_liking"=>liking,"aroma_bonus"=>aroma_bonus,"cost"=>cost,
     "source_quality"=>source_quality,"quality"=>quality,"skill_forecast"=>skill))
+   if meal_goal_enabled(map)
+    goal=meal_goal_value(map,output,quality,gut,reserve;cost,delay_seconds=prepared ? RDLBody.FOOD_PROCESS_TICKS[kind] : 0.)
+    candidates[end]["priority"]=goal.expected+loss_relief+aroma_bonus
+    candidates[end]["meal_forecast"]=merge(goal,(taste_scale=1+2(1-food_physical_demand(gut,reserve)),))
+   end
   end
  end
  # Compare only meals the actor can actually obtain here. The existing scores
@@ -182,6 +188,7 @@ function food_desire_plan!(map,loop,foods,a,gut,body,at_home,stores,facilities,p
    return nothing
   end
   intent=copy(selected);state["intent"]=intent
+  meal_goal_begin!(map,intent,now)
  end
  raw=intent["raw_kind"];output=intent["food_kind"]
  quality=get(intent,"quality",2);source_quality=get(intent,"source_quality",2)
@@ -202,12 +209,16 @@ function food_desire_plan!(map,loop,foods,a,gut,body,at_home,stores,facilities,p
   return D("action"=>"retrieve","food_kind"=>raw,"food_quality"=>source_quality,"method"=>intent["method"],"food_desire"=>true)
  end
  food_desire_record!(state,D("us"=>now,"kind"=>"unavailable","selected"=>intent["method"]))
+ meal_goal_finish!(map,"unavailable",0.,now)
  state["intent"]=nothing;state["next_us"]=now+1_000_000
  nothing
 end
 function food_desire_result!(map,plan,status,kind,liking,now)
  state=get(map,"food_desire",nothing)
  state===nothing && return
+ if status=="ate" || get(plan,"food_desire",false) && status in ("food_rejected","unavailable","preparation_unavailable","no_ingredient","no_edible_food")
+  meal_goal_finish!(map,status,liking,now)
+ end
  if get(plan,"action",nothing)=="discard_food"
   food_desire_record!(state,D("us"=>now,"kind"=>"disposal","status"=>status,"intent"=>state["intent"]))
   state["intent"]=nothing;state["next_us"]=now+(status=="discarded" ? 1_000_000 : 64_000_000)

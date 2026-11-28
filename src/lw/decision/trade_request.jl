@@ -40,6 +40,7 @@ function trade_request_processing_inputs(map,body,gut,kitchen,output;items=nothi
 end
 function trade_request_desire(body,gut,stock;map=nothing,kitchen=nothing,relation=nothing)
     stock===nothing && return nothing
+    meal_goal_enabled(map) && return meal_goal_trade_desire(map,body,gut,stock;kitchen,relation)
     security=map===nothing ? food_security(relation) : get(map,"food_security",food_security(relation))
     valuation=trade_valuation_context(body,gut,security,D(),nothing)
     candidates=Any[]
@@ -49,6 +50,41 @@ function trade_request_desire(body,gut,stock;map=nothing,kitchen=nothing,relatio
         after=copy(stock);after[kind]+=1
         gradient=trade_compound_gradient(stock,after,weight*(log1p(after[kind])-log1p(stock[kind])),valuation)
         gradient["total"]>0 && push!(candidates,(kind=kind,gradient=gradient))
+    end
+    isempty(candidates) ? nothing : candidates[argmax([c.gradient["total"] for c in candidates])]
+end
+
+# Compare achievable meal improvement, not an isolated item's attractiveness.
+# Existing initial recipe knowledge; no partner inventory query or forced trade.
+function meal_goal_trade_desire(map,body,gut,stock;kitchen=nothing,relation=nothing)
+    recalled=trade_request_recall(map)
+    function best_meal(counts)
+        best=0.;chosen=nothing
+        for kind in recalled
+            counts[kind]>0 || continue
+            for prepared in (false,true)
+                forecast=food_use_forecast(map,kitchen===nothing ? nothing : kitchen.foods,kitchen===nothing ? nothing : kitchen.actor,
+                    kind,prepared,gut,body_energy(body),kitchen===nothing ? () : kitchen.facilities,kitchen===nothing ? (0.,0.) : kitchen.position;
+                    processing=kitchen!==nothing && kitchen.processing)
+                forecast===nothing && continue
+                forecast.output in recalled || continue
+                value=meal_goal_value(map,forecast.output,forecast.quality,gut,body_energy(body);cost=forecast.cost,
+                    delay_seconds=prepared ? RDLBody.FOOD_PROCESS_TICKS[kind] : 0.)
+                if value.expected>best;best=value.expected;chosen=forecast.output;end
+            end
+        end
+        (value=best,output=chosen)
+    end
+    available=copy(stock)
+    if kitchen!==nothing
+        for kind in kitchen.foods.inventory[kitchen.actor];available[kind]+=1;end
+    end
+    baseline=best_meal(available);candidates=Any[]
+    for kind in recalled
+        after=copy(available);after[kind]+=1
+        forecast=best_meal(after);gain=forecast.value-baseline.value
+        gain>0 || continue
+        push!(candidates,(kind=kind,gradient=D("total"=>gain,"material"=>gain,"meal_before"=>baseline.value,"meal_after"=>forecast.value,"meal_output"=>forecast.output)))
     end
     isempty(candidates) ? nothing : candidates[argmax([c.gradient["total"] for c in candidates])]
 end
