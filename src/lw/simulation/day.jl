@@ -799,7 +799,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             fs=mb_maps[a]["task_focus"];plans[a]=copy(fs["plan"]);homes[a]=fs["home"]
             selection_trails && (plans[a]["trail_parent"]=(energy=body_energy(w.bodies[a]),H=hunger[a]["H"]))
         end
-        trade_workers=trade_work_wait ? configured_trade_workers(previous) : ()
+        trade_workers=trade_work_wait ? configured_trade_workers(previous;sleeping=sleeping_ids) : ()
         if trade_work_wait
             for a in IDS
                 q=get(incidental_items[a],"configured_work_wait",nothing)

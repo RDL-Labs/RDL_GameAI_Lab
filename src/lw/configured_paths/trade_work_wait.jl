@@ -1,4 +1,4 @@
-# 暫定固定：相手が加工・調理中なら、取引を提示せずその場で待つ。
+# 暫定固定：相手が加工・調理中または睡眠中なら、取引を提示せずその場で待つ。
 # 目的：作業中に応答できず、30秒の提案期限が尽きることを避ける。
 # 設定：scene.configured_trade_work_wait（既定false、釣り実験ではtrue）。
 # 将来：声かけ → 作業中という応答 → 待機・中断・離脱のMB選択へ置換する。
@@ -7,8 +7,9 @@
 # 待機は成功・失敗の学習ではない。終了後は在庫・要求から取引を再評価する。
 # 安全・食事など既存の上位行動は優先。夜・離別・翌日は待機を取り消す。
 # 記録：incidental_items.configured_work_wait と events.configured_rule。
-function configured_trade_workers(previous)
-    Set(a for (a,sig) in previous if length(sig)>=5 && sig[3]=="process_food" && sig[5]=="processing")
+function configured_trade_workers(previous; sleeping=())
+    # 暫定固定：実際の睡眠ゲートを参照。古いrestイベントでは判定しない。
+    union(Set(a for (a,sig) in previous if length(sig)>=5 && sig[3]=="process_food" && sig[5]=="processing"),Set(sleeping))
 end
 
 # 暫定固定：提示済みなら返答・期限切れまでその場で待つ。
@@ -31,10 +32,14 @@ end
 # 提示未実行なので開始回数・期限を消費せず、交換失敗として学習させない。
 function configured_trade_departure_guard!(plans,states,workers,now,day_us;relations=nothing)
     departing=Set(a for (a,p) in plans if get(p,"action",nothing) in ("walk","run","climb"))
+    # 暫定固定：同時tickの加工・睡眠開始も実行前に待つ。次tickからは
+    # workersの作業/睡眠状態へ引き継ぐ。承諾済み条件や期限は変更しない。
+    unavailable=union(departing,Set(workers),Set(a for (a,p) in plans if
+        get(p,"action",nothing)=="process_food" || get(p,"method",nothing)=="capacity_sleep_start"))
     for (a,p) in plans
         get(p,"action",nothing)=="item_offer" || continue
-        p["target"] in departing || continue
-        replacement=configured_trade_wait_intercept!(states[a],p,departing,now,day_us;
+        p["target"] in unavailable || continue
+        replacement=configured_trade_wait_intercept!(states[a],p,unavailable,now,day_us;
             relation=relations===nothing ? nothing : relations[a])
         replacement["purpose_family"]=p["purpose_family"]
         # Post-selection replacement must retain the parent's frozen bookkeeping,
@@ -42,8 +47,10 @@ function configured_trade_departure_guard!(plans,states,workers,now,day_us;relat
         for key in ("trail_parent","bundle_parent")
             haskey(p,key) && (replacement[key]=p[key])
         end
-        replacement["configured_rule"]="defer_trade_departing_partner"
-        q=configured_trade_wait_state(states[a]);q["departure_deferrals"]=get(q,"departure_deferrals",0)+1
+        replacement["configured_rule"]=p["target"] in departing ? "defer_trade_departing_partner" : "defer_trade_busy_partner"
+        q=configured_trade_wait_state(states[a])
+        counter=p["target"] in departing ? "departure_deferrals" : "busy_deferrals"
+        q[counter]=get(q,counter,0)+1
         plans[a]=replacement
     end
 end

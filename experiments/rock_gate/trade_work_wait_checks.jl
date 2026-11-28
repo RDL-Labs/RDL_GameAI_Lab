@@ -29,6 +29,22 @@ const D=LW.D
  @test LW.incidental_item_snapshot(state)["configured_work_wait"]["entries"]==1
 end
 
+@testset "sleep and simultaneous processing block new offers" begin
+ @test LW.configured_trade_workers(D();sleeping=("npc_b",))==Set(["npc_b"])
+ @test isempty(LW.configured_trade_workers(D();sleeping=()))
+ for action in ("process_food","rest")
+  state=LW.incidental_item_state("npc_a",1);mind=LW.item_social_state!(state)
+  p=LW.choose_method!(mind["offer"],[D("method"=>"offer","priority"=>1.,"question"=>"subjective_possession_value","action"=>"item_offer","target"=>"npc_b")],"busy")
+  p["source"]="busy";p["purpose_family"]="home"
+  plans=D("npc_a"=>p,"npc_b"=>D("action"=>action,"method"=>"capacity_sleep_start"))
+  LW.configured_trade_departure_guard!(plans,D("npc_a"=>state),(),1,1000)
+  @test plans["npc_a"]["configured_rule"]=="defer_trade_busy_partner"
+  @test mind["offer"].trial===nothing && mind["pending"]===nothing
+  @test LW.configured_trade_wait_poll!(state,Set(["npc_b"]),["npc_b"],2,1000)["action"]=="rest"
+  @test LW.configured_trade_wait_poll!(state,Set{String}(),["npc_b"],3,1000)===nothing
+ end
+end
+
 @testset "reply wait and simultaneous departure" begin
  state=LW.incidental_item_state("npc_a",1);mind=LW.item_social_state!(state)
  w=LW.world(true);w.positions["npc_a"]=(0.,0.);w.positions["npc_b"]=(0.,0.)
