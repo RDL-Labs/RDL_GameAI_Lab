@@ -1358,3 +1358,9 @@ comfortable_distance=2、width=1.5、hot_distance=1.2、heat_penalty=2。
 通常接続はscene.fire_rest=false既定。FIRE_REST_RULES: review_us=128000000、
 travel_cost=.12、home_value=.2、arrival=.48。安全な中央火の初期知識を暫定設定とする。
 [10日接続条件](LW_Fire_Rest_10d_20261128.md)。
+# 倉庫異臭（2026-11-29）
+
+scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULEに
+感覚減衰・確認範囲・再検討間隔・確認費用・記録上限を集約。
+世界/感覚の近似であり生理実測値ではない。詳細は[LW_Store_Odor_20261129.md](LW_Store_Odor_20261129.md)。
+

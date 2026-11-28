@@ -13,10 +13,10 @@ function food_condition_aversion(map,kind)
     n=e["samples"];bad=n-e["usable"]
     (prior+max(4.,2prior)*bad)/(1+n)
 end
-function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=nothing,actor=nothing,shared_stores=false)
+function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=nothing,actor=nothing,shared_stores=false,force=false)
     map["food_clock"]=(now=now,day_us=day_us)
     s=get!(food_condition_state,map,"food_conditions");day=div(now,day_us)
-    now<s["next_us"] && day==s["day"] && return
+    !force && now<s["next_us"] && day==s["day"] && return
     s["next_us"]=now+64_000_000;s["day"]=day
     held=[count(==(k),inventory) for k in RDLBody.FOOD_KIND_IDS]
     for (scope,counts) in (("held",held),("stored",at_home ? stores : nothing))

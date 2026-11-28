@@ -1,6 +1,7 @@
 # Food alternatives use the common transition field and H-dependent distribution.
 # Recipe availability is initial knowledge; taste is updated from experienced meals.
 include("food_aroma.jl")
+include("store_odor.jl")
 food_desire_state()=D("intent"=>nothing,"next_us"=>0,"records"=>Any[])
 function food_desire_record!(state,row)
  push!(state["records"],row);length(state["records"])>64 && popfirst!(state["records"])

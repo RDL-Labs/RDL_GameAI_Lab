@@ -814,6 +814,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             integrate(a,now,obs[a]);o=obs[a];plan=nothing;home=homes[a]
             rho_profile=="home-distance" && observe_home_distance!(mb_maps[a]["home_distance"],home)
             at_home=home!==nothing && home["distance"]<=1.25
+            get(spec,:store_odor,false) && mb_simulation && store_odor_observe!(mb_maps[a],store_odor_signal(foods,w.positions[a],spec.home),now)
             foods!==nothing && mb_simulation && food_condition_observe!(mb_maps[a],foods.inventory[a],shared_stores ? foods.shared : foods.personal[a],at_home,now,clock.day_us;foods,actor=a,shared_stores)
             search_receipt=mb_simulation ? mb_maps[a]["receipt"] : nothing
             mb_simulation && mb_observe!(mb_maps[a],landmarks[a],now;home=at_home,food=any(f->f["distance"]<=1.25,moves[a]["visible"]))
@@ -1093,6 +1094,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                         busy=haskey(pending,a) || configured_camp_trade_working(mb_maps[a]))
                 end
                 plan===nothing && (plan=configured_camp_trade_approach(incidental_items[a],spec.home,w.positions[a],yaw[a],moves[a]["energy"]["rows"];sight=social_views===nothing ? nothing : get(social_views,a,nothing)))
+            end
+            if plan===nothing && get(spec,:store_odor,false) && mb_simulation && foods!==nothing && !observing
+                plan=store_odor_plan!(mb_maps[a],a,w.positions[a],spec.home,now)
             end
             if plan===nothing && item_exchange_enabled && incidental_items!==nothing && !observing && !(phase in ("night","orientation")) && at_home && w.inventory[a]==0
                 waiting=trade_work_wait && get(get(incidental_items[a],"configured_work_wait",D()),"target",nothing)!==nothing
@@ -1675,6 +1679,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     status=cargo_transfer!(dropped,w,cargo,food,stock,a,op,now,action;index=action=="recover" ? plan["food_ref"]+1 : 0)
                     foods!==nothing && food_track_cargo!(foods,dropped,food,a,op,action,status,action=="recover" ? plan["food_ref"]+1 : 0)
                 elseif action=="scan"
+                    get(plan,"method",nothing)=="inspect_store" && store_odor_inspect!(mb_maps[a],foods,a,now,clock.day_us;shared_stores)
                     yaw[a]=mod(yaw[a]+get(plan,"scan_angle",60)+180,360)-180
                     if (get(spec,:configured_identity_calls,false) || get(spec,:meeting_name_calls,false)) && (get(plan,"identity_answer",false) || haskey(plan,"identity_call_name"))
                         configured_identity_call_execute!(relations,w,a,plan,spec.peer_identity_roster,now)
