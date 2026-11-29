@@ -751,7 +751,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
         end
         expressions=relations===nothing ? nothing : Dict(a=>configured_expression(w.bodies[a];anxiety=food_anxiety(food_security(relations[a])),fear=night_fear_enabled ? mb_maps[a]["night_fear"]["H"]/8 : 0.) for a in IDS)
-        social_views=relations===nothing ? nothing : Dict(a=>social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions,rho=get(rho_baselines,a,"coarse"),attention=social_attention(relations[a],now),activities=observed_work_wait ? previous : nothing,illumination=visual_illumination) for a in thinking_ids)
+        social_views=relations===nothing ? nothing : Dict(a=>social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions,rho=get(rho_baselines,a,"coarse"),attention=social_attention(relations[a],now),activities=observed_work_wait ? previous : nothing,food_work=observed_work_wait ? foods : nothing,illumination=visual_illumination) for a in thinking_ids)
         incidental_items!==nothing && foreach(state->(state["observed_processing_wait"]=observed_work_wait),values(incidental_items))
         if observed_work_wait && incidental_items!==nothing && social_views!==nothing
             for a in thinking_ids

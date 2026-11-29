@@ -1,6 +1,8 @@
 # Sensory/decision approximation. Only social_sight's current visible cues enter.
 # Initial generic processing-duration belief, seconds; no target progress read.
 const PEER_WORK_RULE=(prior_seconds=120.,review_us=16_000_000,history_limit=64)
+# Midpoint remaining fraction of coarse thirds, not exact target progress.
+const PEER_WORK_STAGE_REMAINING=Dict("early"=>5/6,"middle"=>1/2,"late"=>1/6)
 peer_work_state!(state)=get!(() -> D("peers"=>D(),"records"=>Any[],"trial"=>nothing),state,"peer_work")
 function peer_work_observe!(state,sight,now)
     sight===nothing && return
@@ -17,6 +19,12 @@ function peer_work_observe!(state,sight,now)
             seconds=(now-record["start_us"])/1e6
             record["samples"]+=1
             record["duration"]+=(seconds-record["duration"])/record["samples"]
+        end
+        stage=get(peer,"work_stage",nothing)
+        if cue=="not_processing"
+            record["stage"]=nothing
+        elseif stage!==nothing && stage!=get(record,"stage",nothing)
+            record["stage"]=stage;record["stage_us"]=now
         end
         record["cue"]=cue;record["us"]=now
     end
@@ -36,10 +44,23 @@ function peer_work_wait_plan!(state,meeting,body,now)
         trial=D("peer"=>peer,"meeting_expires"=>get(meeting,"expires_us",nothing),"start_us"=>now,"expected_seconds"=>max(1.,seen["duration"]),"benefit"=>benefit,"next_us"=>now,"H"=>0.)
         memory["trial"]=trial
     end
+    stage=get(seen,"stage",nothing)
+    if stage!==nothing && stage!=get(trial,"stage",nothing)
+        # Preserve already incurred discrepancy; a new visual cue updates the
+        # remaining forecast once. Re-seeing the same stage never slides it.
+        prior_seconds=get(trial,"phase_seconds",trial["expected_seconds"])
+        prior_start=get(trial,"phase_start_us",trial["start_us"])
+        trial["H"]=max(trial["H"],(now-prior_start)/1e6/prior_seconds-1)
+        trial["stage"]=stage;trial["phase_start_us"]=get(seen,"stage_us",now)
+        trial["phase_seconds"]=max(1.,seen["duration"]*get(PEER_WORK_STAGE_REMAINING,stage,1.))
+        trial["next_us"]=now
+    end
     now<trial["next_us"] && return D("action"=>"scan","direction"=>0,"method"=>"observe_peer_work","target"=>peer)
     elapsed=(now-trial["start_us"])/1e6
-    trial["H"]=max(0.,elapsed/trial["expected_seconds"]-1)
-    remaining=max(0.,trial["expected_seconds"]-elapsed)
+    phase_seconds=get(trial,"phase_seconds",trial["expected_seconds"])
+    phase_elapsed=(now-get(trial,"phase_start_us",trial["start_us"]))/1e6
+    trial["H"]=max(trial["H"],0.,phase_elapsed/phase_seconds-1)
+    remaining=max(0.,phase_seconds-phase_elapsed)
     confidence=1/(1+max(0.,(now-seen["us"])/1e6)/trial["expected_seconds"])
     wait_score=trial["benefit"]*confidence/(1+remaining/PEER_WORK_RULE.prior_seconds)-body_demand(body)-trial["H"]
     loop=get!(() -> BasicLoop(state["actor"]*":peer-work";probabilistic=true,seed=state["loop"].seed),memory,"loop")
@@ -47,7 +68,7 @@ function peer_work_wait_plan!(state,meeting,body,now)
     choices=[D("method"=>"wait","priority"=>wait_score,"question"=>"communication_opportunity"),D("method"=>"leave","priority"=>0.,"question"=>"communication_opportunity")]
     choice=choose_method!(loop,choices,source)
     resolve_method!(loop,source,nothing,nothing;creditable=false,goal_H_increment=0.)
-    push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"evidence"=>seen["us"]==now ? "observation" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"]))
+    push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"stage"=>stage,"remaining_seconds"=>remaining,"phase_seconds"=>phase_seconds,"evidence"=>seen["us"]==now ? "observation" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"]))
     length(memory["records"])>PEER_WORK_RULE.history_limit && popfirst!(memory["records"])
     trial["next_us"]=now+PEER_WORK_RULE.review_us
     if choice["method"]=="wait"

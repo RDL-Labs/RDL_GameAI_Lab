@@ -1,10 +1,21 @@
 include("../../perception/load.jl")
 # Near-field visual action category, world units; provisional sensory range.
 const PEER_WORK_SIGHT_DISTANCE=4.0
+# Sensory approximation: material/handwork appearance, not an exposed timer.
+const PEER_WORK_STAGE_SIGHT=(near=1.25,early_end=1/3,late_start=2/3)
+function peer_work_appearance(foods,actor)
+    foods===nothing && return nothing
+    recipe,done=get(foods.progress,actor,(0,0))
+    kind=recipe==RDLBody.SALTED_FISH ? RDLBody.FISH_FOOD : Int(recipe)
+    kind in RDLBody.FOOD_KIND_IDS || return nothing
+    total=RDLBody.FOOD_PROCESS_TICKS[kind];total>0 || return nothing
+    fraction=done/total
+    fraction<PEER_WORK_STAGE_SIGHT.early_end ? "early" : fraction<PEER_WORK_STAGE_SIGHT.late_start ? "middle" : "late"
+end
 # World geometry is consumed here only. The decision layer receives a current,
 # coarse visual bearing/range and the existing observed peer reference. Identity
 # recognition is still an initial ability; this does not infer another's mind.
-function social_sight(w,actor,yaw,now;visual_obstacles=w.obstacles,max_distance=12.,half_fov=90.,max_peers=16,expressions=nothing,rho="coarse",attention=nothing,activities=nothing,illumination=AmbientVision.illumination(w.seconds))
+function social_sight(w,actor,yaw,now;visual_obstacles=w.obstacles,max_distance=12.,half_fov=90.,max_peers=16,expressions=nothing,rho="coarse",attention=nothing,activities=nothing,food_work=nothing,illumination=AmbientVision.illumination(w.seconds))
     check(actor in IDS,"social_sight_actor")
     check(now isa Integer && !(now isa Bool) && now>=0,"social_sight_time")
     heading=yaw isa AbstractDict ? yaw[actor] : yaw
@@ -44,7 +55,8 @@ function social_sight(w,actor,yaw,now;visual_obstacles=w.obstacles,max_distance=
             signature=get(activities,other,())
             activity=length(signature)<5 ? nothing : signature[3]=="process_food" && signature[5]=="processing" ? "processing" : "not_processing"
         end
-        push!(peers,D("ref"=>other,"activity"=>activity,"angle"=>clamp(15round(angle/15),-half_fov,half_fov),
+        stage=activity=="processing" && (distance<=PEER_WORK_STAGE_SIGHT.near || (rho=="fine" && attention==other)) ? peer_work_appearance(food_work,other) : nothing
+        push!(peers,D("ref"=>other,"activity"=>activity,"work_stage"=>stage,"angle"=>clamp(15round(angle/15),-half_fov,half_fov),
             "expression"=>face,
             "body_appearance"=>observed_appearance,
             "range_lower"=>lower,"range_upper"=>upper,"distance"=>(lower+upper)/2,
