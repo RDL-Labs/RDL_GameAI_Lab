@@ -1,0 +1,58 @@
+# Sensory/decision approximation. Only social_sight's current visible cues enter.
+# Initial generic processing-duration belief, seconds; no target progress read.
+const PEER_WORK_RULE=(prior_seconds=120.,review_us=16_000_000,history_limit=64)
+peer_work_state!(state)=get!(() -> D("peers"=>D(),"records"=>Any[],"trial"=>nothing),state,"peer_work")
+function peer_work_observe!(state,sight,now)
+    sight===nothing && return
+    memory=peer_work_state!(state)
+    for peer in sight["peers"]
+        cue=get(peer,"activity",nothing);cue===nothing && continue
+        record=get!(()->D("duration"=>PEER_WORK_RULE.prior_seconds,"samples"=>0),memory["peers"],peer["ref"])
+        old=get(record,"cue",nothing)
+        now-get(record,"us",now)>PEER_WORK_RULE.review_us && (record["complete_onset"]=false)
+        if cue=="processing" && old!="processing"
+            record["start_us"]=now
+            record["complete_onset"]=old=="not_processing" && now-get(record,"us",now)<=PEER_WORK_RULE.review_us
+        elseif cue=="not_processing" && old=="processing" && get(record,"complete_onset",false)
+            seconds=(now-record["start_us"])/1e6
+            record["samples"]+=1
+            record["duration"]+=(seconds-record["duration"])/record["samples"]
+        end
+        record["cue"]=cue;record["us"]=now
+    end
+end
+function peer_work_wait_plan!(state,meeting,body,now)
+    memory=peer_work_state!(state);peer=meeting["peer"]
+    seen=get(memory["peers"],peer,nothing)
+    # Out of view is uncertain memory, never proof that work finished.
+    seen===nothing && return nothing
+    if seen["cue"]!="processing"
+        memory["trial"]=nothing;return nothing
+    end
+    trial=memory["trial"]
+    if trial===nothing || trial["peer"]!=peer || get(trial,"meeting_expires",nothing)!=get(meeting,"expires_us",nothing)
+        pending=get(get(state,"trade_opportunity",D()),"pending",nothing)
+        benefit=pending===nothing ? 1. : max(0.,pending["benefit"])
+        trial=D("peer"=>peer,"meeting_expires"=>get(meeting,"expires_us",nothing),"start_us"=>now,"expected_seconds"=>max(1.,seen["duration"]),"benefit"=>benefit,"next_us"=>now,"H"=>0.)
+        memory["trial"]=trial
+    end
+    now<trial["next_us"] && return D("action"=>"scan","direction"=>0,"method"=>"observe_peer_work","target"=>peer)
+    elapsed=(now-trial["start_us"])/1e6
+    trial["H"]=max(0.,elapsed/trial["expected_seconds"]-1)
+    remaining=max(0.,trial["expected_seconds"]-elapsed)
+    confidence=1/(1+max(0.,(now-seen["us"])/1e6)/trial["expected_seconds"])
+    wait_score=trial["benefit"]*confidence/(1+remaining/PEER_WORK_RULE.prior_seconds)-body_demand(body)-trial["H"]
+    loop=get!(() -> BasicLoop(state["actor"]*":peer-work";probabilistic=true,seed=state["loop"].seed),memory,"loop")
+    source="peer-work:$(state["actor"]):$now"
+    choices=[D("method"=>"wait","priority"=>wait_score,"question"=>"communication_opportunity"),D("method"=>"leave","priority"=>0.,"question"=>"communication_opportunity")]
+    choice=choose_method!(loop,choices,source)
+    resolve_method!(loop,source,nothing,nothing;creditable=false,goal_H_increment=0.)
+    push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"evidence"=>seen["us"]==now ? "observation" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"]))
+    length(memory["records"])>PEER_WORK_RULE.history_limit && popfirst!(memory["records"])
+    trial["next_us"]=now+PEER_WORK_RULE.review_us
+    if choice["method"]=="wait"
+        return D("action"=>"scan","direction"=>0,"method"=>"observe_peer_work","target"=>peer)
+    end
+    memory["trial"]=nothing
+    D("action"=>"continue","method"=>"leave_peer_work")
+end

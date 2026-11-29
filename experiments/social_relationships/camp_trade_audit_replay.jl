@@ -13,8 +13,15 @@ old=bytes2hex(sha256(join([relpath(f,root)*":"*bytes2hex(sha256(read(f))) for f 
 path=joinpath(root,"lw/configured_paths/camp_trade_calls.jl")
 # Explicit experiment variant; preserve baseline checkpoint hash and frozen run.
 if length(ARGS)>3
-    ARGS[4]=="recipient-material" || error("unknown variant")
+    ARGS[4] in ("recipient-material","observed-work") || error("unknown variant")
     cp(joinpath(@__DIR__,"../../src/lw/configured_paths/camp_trade_calls.jl"),path;force=true)
+    if ARGS[4]=="observed-work"
+        for file in ("lw/simulation/day.jl","lw/perception/social_sight.jl","lw/decision/peer_work_wait.jl","lw/decision/incidental_items.jl","lw/configured_paths/trade_opportunity.jl")
+            cp(joinpath(@__DIR__,"../../src",file),joinpath(root,file);force=true)
+        end
+        input["scene"]["observed_processing_wait"]=true
+        write(joinpath(out,"input.json"),JSON3.write(input))
+    end
 end
 code=replace(read(path,String),"\r\n"=>"\n")
 code=replace(code,"push!(event[\"heard\"],peer)"=>"push!(CAMP_AUDIT,D(\"stage\"=>\"heard\",\"us\"=>now,\"caller\"=>caller,\"peer\"=>peer,\"kind\"=>event[\"kind\"],\"direction\"=>get(event,\"direction\",\"buy\"),\"sleeping\"=>sleeping(peer),\"busy\"=>busy(peer),\"caller_busy\"=>busy(caller),\"caller_sleeping\"=>sleeping(caller),\"stock\"=>copy(foods.personal[peer]),\"held\"=>copy(foods.inventory[peer])));\n            push!(event[\"heard\"],peer)")
@@ -34,7 +41,8 @@ surplus=replace(surplus,"gradient[\"total\"]>0 || return nothing"=>"push!(CAMP_A
 write(surplus_path,surplus)
 include(joinpath(out,"source/integrations/lightweight_julia/native.jl"))
 saved=checkpoint_load(joinpath(base,"checkpoints/day-"*lpad(string(day-1),3,'0')*".jls"),replay_identity,old,day)
-serialize(joinpath(out,"resume.jls"),merge(saved,(code=checkpoint_code_hash(),)))
+live_identity=deepcopy(input);delete!(live_identity["config"],"days")
+serialize(joinpath(out,"resume.jls"),merge(saved,(code=checkpoint_code_hash(),identity=live_identity)))
 timing=@timed native_main([joinpath(out,"run"),"--spec",joinpath(out,"input.json"),"--resume-from",joinpath(out,"resume.jls")])
 write(joinpath(out,"audit.json"),JSON3.write(CAMP_AUDIT))
 write(joinpath(out,"completed.json"),JSON3.write((day=day,seconds=timing.time,bytes=timing.bytes)))

@@ -1,8 +1,10 @@
 include("../../perception/load.jl")
+# Near-field visual action category, world units; provisional sensory range.
+const PEER_WORK_SIGHT_DISTANCE=4.0
 # World geometry is consumed here only. The decision layer receives a current,
 # coarse visual bearing/range and the existing observed peer reference. Identity
 # recognition is still an initial ability; this does not infer another's mind.
-function social_sight(w,actor,yaw,now;visual_obstacles=w.obstacles,max_distance=12.,half_fov=90.,max_peers=16,expressions=nothing,rho="coarse",attention=nothing,illumination=AmbientVision.illumination(w.seconds))
+function social_sight(w,actor,yaw,now;visual_obstacles=w.obstacles,max_distance=12.,half_fov=90.,max_peers=16,expressions=nothing,rho="coarse",attention=nothing,activities=nothing,illumination=AmbientVision.illumination(w.seconds))
     check(actor in IDS,"social_sight_actor")
     check(now isa Integer && !(now isa Bool) && now>=0,"social_sight_time")
     heading=yaw isa AbstractDict ? yaw[actor] : yaw
@@ -37,7 +39,12 @@ function social_sight(w,actor,yaw,now;visual_obstacles=w.obstacles,max_distance=
         else
             nothing
         end
-        push!(peers,D("ref"=>other,"angle"=>clamp(15round(angle/15),-half_fov,half_fov),
+        activity=nothing
+        if activities!==nothing && distance<=PEER_WORK_SIGHT_DISTANCE
+            signature=get(activities,other,())
+            activity=length(signature)<5 ? nothing : signature[3]=="process_food" && signature[5]=="processing" ? "processing" : "not_processing"
+        end
+        push!(peers,D("ref"=>other,"activity"=>activity,"angle"=>clamp(15round(angle/15),-half_fov,half_fov),
             "expression"=>face,
             "body_appearance"=>observed_appearance,
             "range_lower"=>lower,"range_upper"=>upper,"distance"=>(lower+upper)/2,

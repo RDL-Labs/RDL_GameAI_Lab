@@ -278,6 +278,17 @@ function configured_camp_trade_plan!(state,view,body,gut,stock,now;processing_it
         return item_social_plan!(state,view,body,gut,stock,now;kwargs...)
     end
     meeting["initiator"] && !meeting["evaluated"] && view!==nothing && meeting["peer"] in view["trade_partners"] || return nothing
+    if get(state,"observed_processing_wait",false)
+        work_plan=peer_work_wait_plan!(state,meeting,body,now)
+        if work_plan!==nothing
+            if work_plan["method"]=="leave_peer_work"
+                channel["meeting"]=nothing
+                configured_trade_opportunity_cancel!(state,now;reason="observed_work_leave")
+                return nothing
+            end
+            return work_plan
+        end
+    end
     isempty(meeting["announced"]) && return nothing # A promised product is not owned stock.
     supply=get(meeting,"supply",nothing)
     if supply!==nothing && supply["mode"]=="recipient_processing"

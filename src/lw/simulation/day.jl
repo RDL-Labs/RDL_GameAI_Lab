@@ -100,6 +100,7 @@ include(joinpath(@__DIR__, "../decision/food_exchange.jl"))
 include(joinpath(@__DIR__, "../decision/food_security.jl"))
 include(joinpath(@__DIR__, "../decision/gradient_trace.jl"))
 include(joinpath(@__DIR__, "../perception/social_sight.jl"))
+include("../decision/peer_work_wait.jl")
 include(joinpath(@__DIR__, "../decision/visual_aid.jl"))
 include(joinpath(@__DIR__, "../decision/social_approach.jl"))
 include(joinpath(@__DIR__, "../decision/approach.jl"))
@@ -446,7 +447,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     item_actions=configured_item_actions(spec,items!==nothing)
     incidental_enabled=get(spec,:incidental_items,false)
     item_exchange_enabled=get(spec,:item_exchange,incidental_enabled)
-    trade_work_wait=get(spec,:configured_trade_work_wait,false)
+    observed_work_wait=get(spec,:observed_processing_wait,false)
+    trade_work_wait=get(spec,:configured_trade_work_wait,false) && !observed_work_wait
     check(trade_work_wait isa Bool && (!trade_work_wait || item_exchange_enabled),"trade_work_wait_requires_exchange")
     check(item_exchange_enabled isa Bool,"item_exchange_flag")
     check(!item_exchange_enabled || incidental_enabled,"item_exchange_requires_incidental")
@@ -548,6 +550,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 receipt!(learning[a],now;phase="night",kind=action=="rest" ? "wait" : action,status=action=="rest" ? "waited" : status,on_complete=callback)
     end
     camp_calls=get(spec,:camp_trade_calls,false)
+    check(observed_work_wait isa Bool && (!observed_work_wait || (camp_calls && item_exchange_enabled && relations!==nothing)),"observed_work_wait_requires_social_camp_trade")
     capacity_enabled=get(spec,:activity_capacity,false)
     check(capacity_enabled isa Bool && (!capacity_enabled || (house_idle_enabled && all(w.bodies[a] isa HumanBody for a in IDS))),"activity_capacity_requires_human_houses")
     if capacity_enabled
@@ -748,7 +751,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
         end
         expressions=relations===nothing ? nothing : Dict(a=>configured_expression(w.bodies[a];anxiety=food_anxiety(food_security(relations[a])),fear=night_fear_enabled ? mb_maps[a]["night_fear"]["H"]/8 : 0.) for a in IDS)
-        social_views=relations===nothing ? nothing : Dict(a=>social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions,rho=get(rho_baselines,a,"coarse"),attention=social_attention(relations[a],now),illumination=visual_illumination) for a in thinking_ids)
+        social_views=relations===nothing ? nothing : Dict(a=>social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions,rho=get(rho_baselines,a,"coarse"),attention=social_attention(relations[a],now),activities=observed_work_wait ? previous : nothing,illumination=visual_illumination) for a in thinking_ids)
+        incidental_items!==nothing && foreach(state->(state["observed_processing_wait"]=observed_work_wait),values(incidental_items))
+        if observed_work_wait && incidental_items!==nothing && social_views!==nothing
+            for a in thinking_ids
+                incidental_items[a]["observed_processing_wait"]=true
+                peer_work_observe!(incidental_items[a],social_views[a],now)
+            end
+        end
         relations!==nothing && foreach(a->social_relations_observe!(relations[a],obs[a],now),thinking_ids)
         relations!==nothing && foreach(a->(relations[a]["social_view"]=social_views[a]),thinking_ids)
         if relations!==nothing && get(spec,:peer_identity_roster,nothing)!==nothing

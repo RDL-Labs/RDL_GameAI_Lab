@@ -1366,6 +1366,11 @@ scene.meal_goalは既定false。src/lw/decision/meal_goal.jlのMEAL_GOAL_RULEは
 
 # 倉庫異臭（2026-11-29）
 
+加工観測・待機: `social_sight.jl`のPEER_WORK_SIGHT_DISTANCE=4 world units、
+`peer_work_wait.jl`のPEER_WORK_RULE（初期120秒、再評価16秒、記録64件）。
+scene.observed_processing_waitは既定false。感覚・予測の暫定値で固定承諾ではない。
+詳細は[LW_Observed_Processing_Wait_20261129.md](LW_Observed_Processing_Wait_20261129.md)。
+
 魚の腐敗損失: `food_condition.jl` の `FOOD_STORAGE_LOSS_GAIN=1.0`。
 予測外損失を既存MEAL_ENERGYで割った無次元の保管学習重み。暫定ゲーム係数。
 身体消費ではない。詳細は [損失学習](LW_Fish_Spoilage_Loss_20261129.md)。

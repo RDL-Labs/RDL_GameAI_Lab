@@ -43,12 +43,12 @@ function configured_trade_opportunity_finish!(state,success,now;reason)
     opportunity["pending"]=nothing
     configured_camp_trade_record!(state,"opportunity_result",now;key=trial["key"],success,reason,H=evidence["H"],expected=trial["expected"])
 end
-function configured_trade_opportunity_cancel!(state,now)
+function configured_trade_opportunity_cancel!(state,now;reason="responding_to_other_call")
     configured_trade_opportunity_enabled(state) || return
     trial=state["trade_opportunity"]["pending"]
     trial===nothing && return
     state["trade_opportunity"]["pending"]=nothing
-    configured_camp_trade_record!(state,"opportunity_interrupted",now;key=trial["key"],reason="responding_to_other_call")
+    configured_camp_trade_record!(state,"opportunity_interrupted",now;key=trial["key"],reason)
 end
 # 他の用事・身体要求は呼出側が blocked/demand として渡す。帰宅先・移動は既存処理。
 function configured_trade_opportunity_house!(state,house_state,house,position,yaw,now,day_us,rows;blocked=false,demand=0.)
