@@ -11,6 +11,11 @@ root=joinpath(out,"source/src")
 files=sort([joinpath(d,f) for(d,_,fs)in walkdir(root) for f in fs if endswith(f,".jl")])
 old=bytes2hex(sha256(join([relpath(f,root)*":"*bytes2hex(sha256(read(f))) for f in files],"\n")))
 path=joinpath(root,"lw/configured_paths/camp_trade_calls.jl")
+# Explicit experiment variant; preserve baseline checkpoint hash and frozen run.
+if length(ARGS)>3
+    ARGS[4]=="recipient-material" || error("unknown variant")
+    cp(joinpath(@__DIR__,"../../src/lw/configured_paths/camp_trade_calls.jl"),path;force=true)
+end
 code=replace(read(path,String),"\r\n"=>"\n")
 code=replace(code,"push!(event[\"heard\"],peer)"=>"push!(CAMP_AUDIT,D(\"stage\"=>\"heard\",\"us\"=>now,\"caller\"=>caller,\"peer\"=>peer,\"kind\"=>event[\"kind\"],\"direction\"=>get(event,\"direction\",\"buy\"),\"sleeping\"=>sleeping(peer),\"busy\"=>busy(peer),\"caller_busy\"=>busy(caller),\"caller_sleeping\"=>sleeping(caller),\"stock\"=>copy(foods.personal[peer]),\"held\"=>copy(foods.inventory[peer])));\n            push!(event[\"heard\"],peer)")
 # Capture inputs only when the existing listener actually considers a request.

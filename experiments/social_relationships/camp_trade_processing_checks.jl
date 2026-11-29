@@ -98,6 +98,23 @@ end
     @test both.states[a]["camp_trade"]["meeting"]["supply"]["mode"]=="recipient_processing"
     @test Set(keys(both.event["processing_inputs"][5]))==Set(["input","output"])
 end
+@testset "undecided payment permits recipient processing material" begin
+    f=processing_fixture(caller_cooks=true,supplier_cooks=false);a,b,c=f.ids
+    empty!(f.event["offered"])
+    before=deepcopy(f.foods.personal)
+    LW.configured_camp_trade_tick!(f.states,f.maps,f.w,f.foods,nothing,nothing,1_000_000,
+        a->true,a->false,a->false;kitchen_for=f.kitchen,processing_requests=true,items=f.items,open_terms=true)
+    @test f.states[b]["camp_trade"]["replied"]==1
+    @test f.states[a]["camp_trade"]["meeting"]["kind"]==5
+    @test f.states[a]["camp_trade"]["meeting"]["goal_kind"]==7
+    @test f.states[a]["camp_trade"]["meeting"]["supply"]["mode"]=="recipient_processing"
+    @test !haskey(f.states[b]["camp_trade"]["meeting"],"preparation")
+    @test f.foods.personal==before # reply is not consent or transfer
+    f=processing_fixture(caller_cooks=false,supplier_cooks=true);a,b,c=f.ids
+    empty!(f.event["offered"])
+    @test LW.configured_camp_trade_interest(f.event,f.states[b],f.maps[b],f.w.bodies[b],nothing,
+        f.foods.personal[b],1;kitchen=f.kitchen(b),processing_requests=true,items=f.items,open_terms=true)===nothing
+end
 @testset "raw-only supply reaches ordinary negotiation" begin
     for caller_cooks in (false,true)
         exchanged=0

@@ -111,14 +111,15 @@ function configured_camp_trade_interest(event,state,map,body,gut,stock,now;kitch
         end
     end
     isempty(supplies) && return nothing
-    # 暫定固定・局所実験のみ(open_terms=false): direct owned supply permits
+    # 暫定固定(open_terms=true): owned supply permits
     # discussion without payment. This is not consent or a transfer; ordinary
     # negotiation must still evaluate both sides. Future: learned willingness.
-    # Unpaid preparation is excluded until its own consent is modelled.
+    # Recipient processing transfers only owned material; it is not unpaid work
+    # by the supplier. Supplier preparation still needs its own consent.
     if open_terms && isempty(event["offered"])
-        direct=findfirst(s->s["mode"]=="direct",supplies)
-        direct===nothing && return nothing
-        return (wanted=nothing,gradient=D("total"=>0.,"stage"=>"terms_pending"),supply=supplies[direct])
+        available=findfirst(s->s["mode"] in ("direct","recipient_processing"),supplies)
+        available===nothing && return nothing
+        return (wanted=nothing,gradient=D("total"=>0.,"stage"=>"terms_pending"),supply=supplies[available])
     end
     security=get(map,"food_security",food_security(relation))
     context=social_observed_context(relation,event["caller"],D("need"=>body_demand(body)))
