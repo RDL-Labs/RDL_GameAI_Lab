@@ -17,7 +17,7 @@ function processing_relation!(state,input,place,output)
     key=processing_relation_key(input,place,output)
     relation=get!(() -> D("input"=>input,"action"=>"process_food","place"=>place,"output"=>output,
         "demonstrations"=>0,"teachers"=>D(),"observed_seconds_sum"=>0.,
-        "self_successes"=>0,"self_failures"=>0,"self_seconds_sum"=>0.,
+        "self_successes"=>0,"self_failures"=>0,"self_seconds_sum"=>0.,"self_duration_samples"=>0,
         "outcome_balance"=>forecast_difference_state()),state["relations"],key)
     key,relation
 end
@@ -74,7 +74,8 @@ function processing_relation_forecast(relation)
     successes=relation["demonstrations"]+relation["self_successes"]
     probability=successes/(successes+relation["self_failures"]+PROCESSING_OBSERVATION_RULES.uncertainty_mass)
     # Personal execution time replaces the demonstration timing when available.
-    seconds=relation["self_successes"]>0 ? relation["self_seconds_sum"]/relation["self_successes"] :
+    duration_samples=get(relation,"self_duration_samples",relation["self_successes"])
+    seconds=duration_samples>0 ? relation["self_seconds_sum"]/duration_samples :
         relation["observed_seconds_sum"]/max(1,relation["demonstrations"])
     (;probability,seconds=max(1.,seconds),H=relation["outcome_balance"]["H"])
 end

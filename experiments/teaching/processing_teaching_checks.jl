@@ -47,11 +47,11 @@ function course_check_fixture(;observe_demonstration=true,taste_first=true)
     fixture
 end
 
-function course_check_plan!(fixture,now)
+function course_check_plan!(fixture,now;rest_value=0.,packet=fixture.packet)
     LW.configured_processing_teaching_plan!(fixture.map,fixture.loop,fixture.foods,
-        COURSE_CHECK_ACTOR,fixture.packet,fixture.world.positions[COURSE_CHECK_ACTOR],0.,
+        COURSE_CHECK_ACTOR,packet,fixture.world.positions[COURSE_CHECK_ACTOR],0.,
         fixture.teacher["position"],now;gut=fixture.gut,
-        energy=LW.body_energy(fixture.world.bodies[COURSE_CHECK_ACTOR]),can_eat=LW.can_ingest(fixture.gut))
+        energy=LW.body_energy(fixture.world.bodies[COURSE_CHECK_ACTOR]),can_eat=LW.can_ingest(fixture.gut),rest_value)
 end
 course_check_next_random(loop)=rand(deepcopy(loop.rng),UInt64)
 function course_check_roundtrip(fixture)
@@ -90,28 +90,30 @@ function course_check_taste_current!(fixture,started_us)
     error("course check could not ingest the teaching sample")
 end
 
-# Independent seeded worlds identify both first-choice branches. No single
-# learner retries a deferred choice, and each returned fixture chose only once.
-function course_check_selected(base,action)
+# Independent seeded worlds identify a requested branch. Retain all prior loop
+# receipts/sequence and replace only the private RNG in each independent copy.
+# A hold without new evidence must not become a draw merely by changing seeds.
+function course_check_selected(base,action;now=COURSE_CHECK_START_US,rest_value=0.)
     for seed in 1:64
         fixture=deepcopy(base)
-        seeded_loop=LW.BasicLoop(COURSE_CHECK_ACTOR*":observed_processing";probabilistic=true,seed)
-        fixture=merge(fixture,(loop=seeded_loop,))
-        plan=course_check_plan!(fixture,COURSE_CHECK_START_US)
-        plan["action"]==action && return fixture,plan
+        fixture.loop.rng=LW.BasicLoop(COURSE_CHECK_ACTOR*":observed_processing";probabilistic=true,seed).rng
+        previous_choices=length(fixture.map["processing_teaching"]["choices"])
+        plan=course_check_plan!(fixture,now;rest_value)
+        choices=fixture.map["processing_teaching"]["choices"]
+        length(choices)==previous_choices+1 && choices[end]["action"]==action && return fixture,plan
     end
     error("independent course fixtures did not produce $action")
 end
 
 # Match the normal action/body order: one body step, real food work, then one
 # common physiological second before the course records the measured outcome.
-function course_check_execute!(fixture,plan,now)
+function course_check_execute!(fixture,plan,now;facilities=COURSE_CHECK_FACILITIES)
     actor=COURSE_CHECK_ACTOR
     selected_index=findfirst(==(plan["food_kind"]),fixture.foods.inventory[actor])
     selected_index===nothing && error("course check material missing")
     before_energy=LW.body_energy(fixture.world.bodies[actor])
     receipt=LW.configured_processing_work_tick!(fixture.foods,fixture.world,actor,
-        plan["food_kind"],COURSE_CHECK_FACILITIES,now)
+        plan["food_kind"],facilities,now)
     fixture.world.bodies[actor]=LW.digest!(fixture.gut,fixture.world.bodies[actor],1.;action="process_food")
     observed_output=receipt.status=="processed" ? LW.RDLBody.FOOD_APPEARANCE[fixture.foods.inventory[actor][selected_index]] : nothing
     LW.configured_processing_teaching_result!(fixture.map,fixture.loop,plan,receipt.status,observed_output,
@@ -132,6 +134,8 @@ end
     next_random=course_check_next_random(fixture.loop)
     @test fixture.loop.sequence==1 && length(fixture.map["processing_teaching"]["choices"])==1
     @test fixed_forecast==120.
+    @test selected_plan["parent_contribution"]>0
+    @test selected_plan["priority"]≈selected_plan["expected_value"]+selected_plan["parent_contribution"]
     repeated_plans=true;frozen_forecasts=true;unchanged_random=true;statuses=String[]
     restored=nothing
     for second in 1:120
@@ -160,6 +164,8 @@ end
     @test fixture.map["processing_teaching"]["lesson_index"]==2
     @test fixture.map["processing_mb"]["relations"][selected_relation]["self_successes"]==1
     @test fixture.map["processing_mb"]["relations"][selected_relation]["self_failures"]==0
+    @test LW.processing_learning_goal_confirmed(fixture.map,selected_relation)
+    @test fixture.map["processing_mb"]["relations"][selected_relation]["self_duration_samples"]==1
     @test fixture.map["processing_mb"]["records"][end]["trial"]["elapsed"]==120.
     # Digestion of the preceding taste may offset work's energy loss entirely.
     recorded_energy=fixture.map["processing_mb"]["records"][end]["trial"]["energy"]
@@ -181,12 +187,17 @@ end
             course_check_execute!(fixture,course_check_plan!(fixture,now),now)
         end
         finished_us+=120_000_000
+        @test course_check_plan!(fixture,finished_us)["action"]=="rest"
+        @test !LW.configured_processing_teaching_active(fixture.map)
+        @test fixture.map["processing_teaching"]["stage"]=="complete"
+        @test all(key->LW.processing_learning_goal_confirmed(fixture.map,key),fixture.map["processing_teaching"]["lessons"])
     else
         finished_us+=1_000_000
+        @test LW.configured_processing_teaching_active(fixture.map)
+        @test !LW.configured_processing_teaching_engaged(fixture.map)
+        @test fixture.map["processing_teaching"]["stage"]=="hold"
+        @test fixture.map["processing_teaching"]["completed_us"]===nothing
     end
-    @test course_check_plan!(fixture,finished_us)["action"]=="rest"
-    @test !LW.configured_processing_teaching_active(fixture.map)
-    @test fixture.map["processing_teaching"]["stage"]=="complete"
     @test course_check_plan!(fixture,finished_us+1_000_000)===nothing
     @test fixture.loop.sequence==2 && fixture.loop.trial===nothing
     @test fixture.map["food_taste_experiences"]==second_tasted_before
@@ -195,36 +206,128 @@ end
     @test LW.food_age_audit!(fixture.foods)===nothing
 end
 
-@testset "deferral advances once and unseen demonstrations create no recipe" begin
-    base=course_check_fixture();fixture,plan=course_check_selected(base,"rest")
+@testset "deferral holds its relation without time-only lottery retries" begin
+    base=course_check_fixture();fixture,plan=course_check_selected(base,"rest";rest_value=20.)
     first_relation=fixture.map["processing_teaching"]["lessons"][1]
     @test plan["action"]=="rest"
-    @test fixture.map["processing_teaching"]["lesson_index"]==2
+    @test fixture.map["processing_teaching"]["lesson_index"]==1
+    @test fixture.map["processing_teaching"]["stage"]=="hold"
+    @test LW.configured_processing_teaching_active(fixture.map)
+    @test !LW.configured_processing_teaching_engaged(fixture.map)
+    @test !LW.processing_learning_goal_confirmed(fixture.map,first_relation)
     @test fixture.loop.trial===nothing && get(fixture.map["processing_mb"],"trial",nothing)===nothing
     @test fixture.foods.work_ticks[COURSE_CHECK_ACTOR]==0
     @test fixture.map["processing_mb"]["relations"][first_relation]["self_successes"]==0
     @test fixture.map["processing_mb"]["relations"][first_relation]["self_failures"]==0
-    second_choice_us=course_check_taste_current!(fixture,COURSE_CHECK_START_US+1_000_000)
-    course_check_plan!(fixture,second_choice_us)
-    @test fixture.loop.sequence==2
-    @test [row["relation"] for row in fixture.map["processing_teaching"]["choices"]]==fixture.map["processing_teaching"]["lessons"]
+    original_learning=deepcopy((fixture.map["processing_mb"],fixture.map["processing_learning_goal"],fixture.map["food_taste_experiences"]))
+    original_food=LW.food_snapshot(fixture.foods)
+    next_random=course_check_next_random(fixture.loop)
+    initial_choices=deepcopy(fixture.map["processing_teaching"]["choices"])
+    restored=course_check_roundtrip(fixture)
+    review_us=ceil(Int,LW.PROCESSING_TEACHING_RULES.hold_review_seconds*1e6)
+    for now in (COURSE_CHECK_START_US,COURSE_CHECK_START_US+1_000_000,
+            COURSE_CHECK_START_US+review_us-1_000_000,COURSE_CHECK_START_US+review_us,
+            COURSE_CHECK_START_US+2review_us,COURSE_CHECK_START_US+3_600_000_000,COURSE_CHECK_DAY_US-1_000_000)
+        @test course_check_plan!(fixture,now;rest_value=20.)===nothing
+        @test course_check_plan!(restored,now;rest_value=20.)===nothing
+    end
+    @test fixture.loop.sequence==restored.loop.sequence==1
+    @test fixture.map["processing_teaching"]["choices"]==initial_choices
+    @test course_check_next_random(fixture.loop)==course_check_next_random(restored.loop)==next_random
+    @test (fixture.map["processing_mb"],fixture.map["processing_learning_goal"],fixture.map["food_taste_experiences"])==original_learning
+    @test LW.food_snapshot(fixture.foods)==original_food
+    @test fixture.map==restored.map && LW.loop_snapshot(fixture.loop)==LW.loop_snapshot(restored.loop)
+    @test fixture.map["processing_teaching"]["completed_us"]===nothing && fixture.loop.H==0
+end
 
+@testset "held choices reconsider only changed evidence or material valuation" begin
+    base=course_check_fixture();fixture,_=course_check_selected(base,"rest";rest_value=20.)
+    review_us=ceil(Int,LW.PROCESSING_TEACHING_RULES.hold_review_seconds*1e6)
+    next_random=course_check_next_random(fixture.loop)
+    # Even an improved valuation waits for the observation/review boundary.
+    @test course_check_plan!(fixture,COURSE_CHECK_START_US+review_us-1;rest_value=0.)===nothing
+    @test course_check_next_random(fixture.loop)==next_random && fixture.loop.sequence==1
+    threshold=LW.PROCESSING_TEACHING_RULES.hold_value_change
+    @test course_check_plan!(fixture,COURSE_CHECK_START_US+review_us;rest_value=20.0 - threshold/2)===nothing
+    @test fixture.loop.sequence==1 && course_check_next_random(fixture.loop)==next_random
+    @test course_check_plan!(fixture,COURSE_CHECK_START_US+2review_us;rest_value=20.0 - 2threshold)["action"]=="rest"
+    @test fixture.loop.sequence==2 && length(fixture.map["processing_teaching"]["choices"])==2
+    @test fixture.map["processing_teaching"]["lesson_index"]==1
+    @test any(row->get(row,"event",nothing)=="practice_reconsidered" && row["reason"]=="valuation_changed",fixture.map["processing_teaching"]["records"])
+    next_random=course_check_next_random(fixture.loop)
+    @test course_check_plan!(fixture,COURSE_CHECK_START_US+2review_us;rest_value=20.0 - 2threshold)===nothing
+    @test course_check_plan!(fixture,COURSE_CHECK_START_US+10review_us;rest_value=20.0 - 2threshold)===nothing
+    @test fixture.loop.sequence==2 && course_check_next_random(fixture.loop)==next_random
+
+    # A newly observed usable place changes context; unseen/unchanged packets
+    # do not fabricate that opportunity or cause another draw.
+    without_place=merge(base,(packet=nothing,))
+    held,_=course_check_selected(without_place,"rest")
+    @test course_check_plan!(held,COURSE_CHECK_START_US+review_us-1;packet=base.packet)===nothing
+    newly_visible=merge(held,(packet=base.packet,))
+    resumed,resume_plan=course_check_selected(newly_visible,"process_food";now=COURSE_CHECK_START_US+review_us)
+    @test resumed.loop.sequence==2 && resume_plan["action"]=="process_food"
+    @test resumed.map["processing_teaching"]["lesson_index"]==1
+    @test LW.configured_processing_teaching_engaged(resumed.map)
+    @test any(row->get(row,"event",nothing)=="practice_reconsidered" && row["reason"]=="evidence_changed",resumed.map["processing_teaching"]["records"])
+    next_random=course_check_next_random(resumed.loop)
+    @test course_check_plan!(resumed,COURSE_CHECK_START_US+review_us)==resume_plan
+    @test course_check_next_random(resumed.loop)==next_random && resumed.loop.sequence==2
+end
+
+@testset "unconfirmed execution results need new evidence before reconsideration" begin
+    fixture,plan=course_check_selected(course_check_fixture(),"process_food")
+    key=plan["relation"]
+    @test course_check_execute!(fixture,plan,COURSE_CHECK_START_US;facilities=Any[])=="preparation_unavailable"
+    @test fixture.map["processing_teaching"]["stage"]=="hold"
+    @test fixture.map["processing_teaching"]["lesson_index"]==1
+    @test !LW.processing_learning_goal_confirmed(fixture.map,key)
+    @test fixture.map["processing_mb"]["relations"][key]["self_failures"]==0
+    @test fixture.foods.work_ticks[COURSE_CHECK_ACTOR]==0
+    @test fixture.loop.trial===nothing && fixture.map["processing_mb"]["trial"]===nothing
+    before_learning=deepcopy((fixture.map["processing_mb"],fixture.map["processing_learning_goal"],fixture.map["food_taste_experiences"]))
+    next_random=course_check_next_random(fixture.loop)
+    restored=course_check_roundtrip(fixture)
+    review_us=ceil(Int,LW.PROCESSING_TEACHING_RULES.hold_review_seconds*1e6)
+    for now in (COURSE_CHECK_START_US+1_000_000+review_us,COURSE_CHECK_START_US+3_600_000_000)
+        @test course_check_plan!(fixture,now)===nothing
+        @test course_check_plan!(restored,now)===nothing
+    end
+    @test fixture.loop.sequence==restored.loop.sequence==1
+    @test length(fixture.map["processing_teaching"]["choices"])==1
+    @test course_check_next_random(fixture.loop)==course_check_next_random(restored.loop)==next_random
+    @test (fixture.map["processing_mb"],fixture.map["processing_learning_goal"],fixture.map["food_taste_experiences"])==before_learning
+    @test fixture.map==restored.map && LW.loop_snapshot(fixture.loop)==LW.loop_snapshot(restored.loop)
+    @test LW.food_audit!(fixture.foods,fixture.world,Int[],0,fixture.stores)===nothing
+end
+
+@testset "unseen demonstrations remain unfulfilled without inventing knowledge" begin
     unseen=course_check_fixture(;observe_demonstration=false)
     next_random=course_check_next_random(unseen.loop)
     LW.configured_processing_teaching_observe!(unseen.map,nothing,0)
     LW.configured_processing_teaching_observe!(unseen.map,nothing,COURSE_CHECK_START_US;finished=true)
-    @test course_check_plan!(unseen,COURSE_CHECK_START_US)["action"]=="rest"
+    @test course_check_plan!(unseen,COURSE_CHECK_START_US)===nothing
     @test isempty(unseen.map["processing_mb"]["relations"])
     @test isempty(unseen.map["processing_teaching"]["choices"])
-    @test !LW.configured_processing_teaching_active(unseen.map)
+    @test LW.configured_processing_teaching_active(unseen.map)
+    @test !LW.configured_processing_teaching_engaged(unseen.map)
+    @test unseen.map["processing_teaching"]["stage"]=="hold"
+    @test unseen.map["processing_teaching"]["completed_us"]===nothing
+    @test isempty(unseen.map["processing_learning_goal"]["targets"])
     @test unseen.loop.sequence==0 && unseen.loop.trial===nothing
     @test course_check_next_random(unseen.loop)==next_random
     @test unseen.foods.work_ticks[COURSE_CHECK_ACTOR]==0
+    @test course_check_plan!(unseen,COURSE_CHECK_DAY_US-1_000_000)===nothing
+    @test unseen.loop.sequence==0 && course_check_next_random(unseen.loop)==next_random
+    LW.configured_processing_teaching_interrupt!(unseen.map,unseen.loop,COURSE_CHECK_DAY_US,"day_ended";close=true)
+    @test !LW.configured_processing_teaching_active(unseen.map)
+    @test unseen.map["processing_teaching"]["completed_us"]===nothing
+    @test course_check_plan!(course_check_roundtrip(unseen),COURSE_CHECK_DAY_US+1_000_000)===nothing
 end
 
-@testset "sleep, replacement and day end close the selected trial" begin
+@testset "sleep, safety and night hold the lesson; day end closes only its window" begin
     base=course_check_fixture()
-    for reason in ("sleep","other_action","day_ended")
+    for reason in ("sleep","other_action","night","day_ended")
         fixture,plan=course_check_selected(base,"process_food")
         relation_key=plan["relation"]
         interruption_us=reason=="day_ended" ? COURSE_CHECK_DAY_US : COURSE_CHECK_START_US+2_000_000
@@ -236,29 +339,176 @@ end
             LW.configured_processing_teaching_interrupt!(fixture.map,fixture.loop,interruption_us,reason;close=true)
         end
         @test fixture.loop.trial===nothing && fixture.map["processing_mb"]["trial"]===nothing
-        @test fixture.map["processing_teaching"]["lesson_index"]==2
+        @test fixture.map["processing_teaching"]["lesson_index"]==1
+        @test fixture.map["processing_teaching"]["stage"]=="hold"
+        @test !LW.configured_processing_teaching_engaged(fixture.map)
         recorded=fixture.map["processing_mb"]["records"][end]
         @test recorded["status"]=="interrupted" && recorded["trial"]["elapsed"]==1.
         @test recorded["actual_value"]===nothing && recorded["H"]==0
         relation=fixture.map["processing_mb"]["relations"][relation_key]
         @test relation["self_successes"]==relation["self_failures"]==0
+        @test !LW.processing_learning_goal_confirmed(fixture.map,relation_key)
+        @test fixture.map["processing_teaching"]["completed_us"]===nothing
+        @test fixture.map["processing_teaching"]["handoff"]["elapsed"]==1.
         before_replay=deepcopy(fixture.map);next_random=course_check_next_random(fixture.loop)
         LW.configured_processing_teaching_interrupt!(fixture.map,fixture.loop,interruption_us+1_000_000,reason;close=reason!="other_action")
         LW.configured_processing_teaching_result!(fixture.map,fixture.loop,plan,"processed",plan["expected_output"],1.,interruption_us+1_000_000)
         @test fixture.map==before_replay
         @test fixture.foods.work_ticks[COURSE_CHECK_ACTOR]==1
         @test course_check_next_random(fixture.loop)==next_random
-        if reason=="other_action"
-            second_choice_us=course_check_taste_current!(fixture,interruption_us+2_000_000)
-            course_check_plan!(fixture,second_choice_us)
-            @test fixture.loop.sequence==2
-            @test fixture.map["processing_teaching"]["choices"][end]["relation"]!=relation_key
-        else
+        if reason=="day_ended"
             @test !LW.configured_processing_teaching_active(fixture.map)
+            @test course_check_plan!(fixture,interruption_us+2_000_000)===nothing
+            @test fixture.loop.sequence==1
+            restored=course_check_roundtrip(fixture)
+            @test course_check_plan!(restored,interruption_us+1_000_000_000)===nothing
+            @test restored.map["processing_teaching"]["completed_us"]===nothing
+        else
+            @test LW.configured_processing_teaching_active(fixture.map)
             @test course_check_plan!(fixture,interruption_us+2_000_000)===nothing
             @test fixture.loop.sequence==1
         end
     end
+end
+
+@testset "interrupted physical work keeps full duration and cost when resumed" begin
+    fixture,plan=course_check_selected(course_check_fixture(),"process_food")
+    key=plan["relation"]
+    for second in 0:59
+        @test course_check_execute!(fixture,course_check_plan!(fixture,COURSE_CHECK_START_US+second*1_000_000),
+            COURSE_CHECK_START_US+second*1_000_000)=="processing"
+    end
+    trial=fixture.map["processing_mb"]["trial"]
+    original_source=trial["source"];spent_energy=trial["energy"]
+    interruption_us=COURSE_CHECK_START_US+60_000_000
+    LW.configured_processing_teaching_interrupt!(fixture.map,fixture.loop,interruption_us,"sleep";close=true)
+    handoff=fixture.map["processing_teaching"]["handoff"]
+    @test handoff["elapsed"]==60. && handoff["energy"]==spent_energy
+    @test fixture.foods.progress[COURSE_CHECK_ACTOR]==(UInt8(plan["food_kind"]),60)
+    @test !LW.processing_learning_goal_confirmed(fixture.map,key)
+    review_us=ceil(Int,LW.PROCESSING_TEACHING_RULES.hold_review_seconds*1e6)
+    resume_us=interruption_us+review_us
+    @test course_check_plan!(fixture,resume_us-1)===nothing
+    fixture,resumed_plan=course_check_selected(course_check_roundtrip(fixture),"process_food";now=resume_us)
+    resumed_trial=fixture.map["processing_mb"]["trial"]
+    @test resumed_trial["elapsed"]==60. && resumed_trial["energy"]==spent_energy
+    @test resumed_trial["handoff_source"]==original_source && resumed_trial["source"]!=original_source
+    @test resumed_trial["plan"]["duration_observed"]
+    @test fixture.map["processing_teaching"]["handoff"]===nothing
+    restored=course_check_roundtrip(fixture)
+    for second in 0:59
+        now=resume_us+second*1_000_000
+        expected=second==59 ? "processed" : "processing"
+        @test course_check_execute!(fixture,course_check_plan!(fixture,now),now)==expected
+        @test course_check_execute!(restored,course_check_plan!(restored,now),now)==expected
+    end
+    completed=last(fixture.map["processing_mb"]["records"])
+    @test completed["status"]=="achieved" && completed["elapsed"]==120.
+    @test completed["energy"]>=spent_energy
+    @test fixture.foods.work_ticks[COURSE_CHECK_ACTOR]==120
+    relation=fixture.map["processing_mb"]["relations"][key]
+    @test relation["self_successes"]==relation["self_duration_samples"]==1
+    @test relation["self_seconds_sum"]==120. && LW.processing_relation_forecast(relation).seconds==120.
+    @test LW.processing_learning_goal_confirmed(fixture.map,key)
+    @test fixture.map["processing_teaching"]["lesson_index"]==2
+    @test fixture.map==restored.map && LW.loop_snapshot(fixture.loop)==LW.loop_snapshot(restored.loop)
+    @test LW.food_snapshot(fixture.foods)==LW.food_snapshot(restored.foods)
+    @test LW.food_audit!(fixture.foods,fixture.world,Int[],0,fixture.stores)===nothing
+end
+
+@testset "changed physical progress cannot masquerade as a complete timed attempt" begin
+    fixture,plan=course_check_selected(course_check_fixture(),"process_food")
+    key=plan["relation"]
+    for second in 0:9
+        course_check_execute!(fixture,course_check_plan!(fixture,COURSE_CHECK_START_US+second*1_000_000),
+            COURSE_CHECK_START_US+second*1_000_000)
+    end
+    interruption_us=COURSE_CHECK_START_US+10_000_000
+    LW.configured_processing_teaching_interrupt!(fixture.map,fixture.loop,interruption_us,"other_action")
+    # One real physical work tick happens outside the course receipt stream.
+    # Its elapsed duration is consequently not evidence owned by this trial.
+    receipt=LW.configured_processing_work_tick!(fixture.foods,fixture.world,COURSE_CHECK_ACTOR,
+        plan["food_kind"],COURSE_CHECK_FACILITIES,interruption_us)
+    @test receipt.status=="processing" && fixture.foods.progress[COURSE_CHECK_ACTOR][2]==11
+    fixture.world.bodies[COURSE_CHECK_ACTOR]=LW.digest!(fixture.gut,fixture.world.bodies[COURSE_CHECK_ACTOR],1.;action="process_food")
+    resume_us=interruption_us+ceil(Int,LW.PROCESSING_TEACHING_RULES.hold_review_seconds*1e6)
+    fixture,resumed_plan=course_check_selected(fixture,"process_food";now=resume_us)
+    resumed_trial=fixture.map["processing_mb"]["trial"]
+    @test resumed_trial["elapsed"]==0. && !haskey(resumed_trial,"handoff_source")
+    @test !resumed_plan["duration_observed"]
+    for second in 0:108
+        now=resume_us+second*1_000_000
+        course_check_execute!(fixture,course_check_plan!(fixture,now),now)
+    end
+    relation=fixture.map["processing_mb"]["relations"][key]
+    @test fixture.foods.work_ticks[COURSE_CHECK_ACTOR]==120
+    @test relation["self_successes"]==1 && relation["self_duration_samples"]==0
+    @test relation["self_seconds_sum"]==0. && LW.processing_relation_forecast(relation).seconds==120.
+    @test last(fixture.map["processing_mb"]["records"])["elapsed"]==109.
+    @test LW.processing_learning_goal_confirmed(fixture.map,key)
+    @test LW.food_audit!(fixture.foods,fixture.world,Int[],0,fixture.stores)===nothing
+end
+
+@testset "teaching obligation releases houses during holds, sleep and night" begin
+    fixture=course_check_fixture();map=fixture.map
+    day_us=COURSE_CHECK_DAY_US;night_us=3day_us÷4
+    @test LW.configured_processing_teaching_house_busy(map,night_us-1,day_us,night_us)
+    @test !LW.configured_processing_teaching_house_busy(map,night_us-1,day_us,night_us;sleeping=true)
+    @test !LW.configured_processing_teaching_house_busy(map,night_us,day_us,night_us)
+    @test !LW.configured_processing_teaching_house_busy(map,day_us,day_us,night_us)
+    @test !LW.configured_processing_teaching_house_busy(map,day_us+1_000_000,day_us,night_us)
+    house_state=LW.configured_house_state!(map);learning=LW.sleeper(0)
+    LW.configured_house_wake!(house_state,0,day_us,0.;inside=true)
+    @test LW.configured_house_wake!(house_state,night_us-1,day_us,0.;inside=true,
+        busy=LW.configured_processing_teaching_house_busy(map,night_us-1,day_us,night_us))
+    nighttime_wake=LW.configured_house_wake!(house_state,night_us,day_us,0.;inside=true,
+        busy=LW.configured_processing_teaching_house_busy(map,night_us,day_us,night_us))
+    @test !nighttime_wake
+    night_rest=LW.configured_routine_priority(false,false,false,true,0,"night",night_us,night_us,false,
+        LW.configured_body_overrides(false,false))
+    @test night_rest["action"]=="rest" && night_rest["configured_rule"]=="quiet_night"
+    fixture.world.bodies[COURSE_CHECK_ACTOR],_,_,_=LW.step(fixture.world.bodies[COURSE_CHECK_ACTOR],
+        night_rest["action"],fixture.world.inventory[COURSE_CHECK_ACTOR])
+    LW.configured_sleep_gate_enter!(learning,night_us,day_us;at_home=!nighttime_wake)
+    @test LW.configured_sleep_gate_active(learning,night_us+1_000_000,day_us)
+    sleeping_busy=LW.configured_processing_teaching_house_busy(map,night_us+1_000_000,day_us,night_us;
+        sleeping=LW.configured_sleep_gate_active(learning,night_us+1_000_000,day_us))
+    @test !LW.configured_house_wake!(house_state,night_us+1_000_000,day_us,0.;inside=true,busy=sleeping_busy,sleeping=true)
+    @test LW.configured_sleep_gate_active(learning,night_us+2_000_000,day_us)
+    held,_=course_check_selected(course_check_fixture(),"rest";rest_value=20.)
+    @test LW.configured_processing_teaching_active(held.map) && !LW.configured_processing_teaching_engaged(held.map)
+    @test !LW.configured_processing_teaching_house_busy(held.map,COURSE_CHECK_START_US+1_000_000,day_us,night_us)
+    @test held.map["processing_teaching"]["completed_us"]===nothing
+end
+
+@testset "resuming teaching cannot credit an interrupted ordinary meal" begin
+    fixture=course_check_fixture();map=fixture.map
+    map["meal_goal_enabled"]=true
+    ordinary_intent=LW.D("method"=>"ordinary-meal-check","food_kind"=>1,
+        "meal_forecast"=>(fulfillment=2.,pressure=.5,nutrition=.5,taste_scale=1.))
+    map["food_desire"]=LW.food_desire_state()
+    map["food_desire"]["intent"]=deepcopy(ordinary_intent)
+    LW.meal_goal_begin!(map,ordinary_intent,COURSE_CHECK_START_US)
+    map["meal_goal"]["H"]=2.25
+    original_tastes=deepcopy(map["food_taste_experiences"])
+    original_parent=deepcopy(map["processing_learning_goal"])
+    next_random=course_check_next_random(fixture.loop)
+    @test map["meal_goal"]["pending"]!==nothing
+    LW.configured_processing_teaching_displace_meal!(map,COURSE_CHECK_START_US+1_000_000)
+    @test map["meal_goal"]["pending"]===nothing && map["food_desire"]["intent"]===nothing
+    @test map["meal_goal"]["H"]==2.25
+    @test only(map["meal_goal"]["records"])["event"]=="interrupted"
+    @test only(map["meal_goal"]["records"])["reason"]=="teaching_resumed"
+    @test only(map["food_desire"]["records"])["kind"]=="interrupted"
+    @test only(map["food_desire"]["records"])["reason"]=="teaching_resumed"
+    @test map["food_taste_experiences"]==original_tastes && map["processing_learning_goal"]==original_parent
+    before_replay=deepcopy(map)
+    LW.configured_processing_teaching_displace_meal!(map,COURSE_CHECK_START_US+2_000_000)
+    @test map==before_replay
+    # A later teaching meal cannot settle the displaced meal's old forecast.
+    LW.meal_goal_finish!(map,"ate",9.,COURSE_CHECK_START_US+3_000_000)
+    @test map==before_replay
+    @test course_check_next_random(fixture.loop)==next_random && fixture.loop.sequence==0
 end
 
 @testset "demonstration requires a supplied real taste before practice" begin

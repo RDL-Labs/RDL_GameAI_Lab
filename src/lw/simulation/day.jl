@@ -286,7 +286,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(processing_teaching isa Bool && (!processing_teaching || (one_day_tasting && get(spec,:food_processing,true))),"processing_teaching_requires_one_day_tasting_processing")
     one_day_tasting && foreach(m->configured_one_day_tasting_begin!(m,0;any_quality=processing_teaching),values(mb_maps))
     processing_teaching && foreach(m->configured_processing_teaching_begin!(m,0),values(mb_maps))
-    tasting_pending(a)=one_day_tasting && configured_one_day_tasting_active(mb_maps[a])
+    tasting_pending(a)=(one_day_tasting && configured_one_day_tasting_active(mb_maps[a])) ||
+        (processing_teaching && configured_processing_teaching_engaged(mb_maps[a]))
     quest_release=get(spec,:configured_quest_release,false)
     check(quest_release isa Bool && (!quest_release || (acorn_quest && daily_delivery_enabled)),"quest_release_requires_quest_daily_plan")
     acorn_tasting=get(spec,:configured_acorn_tasting,false)
@@ -621,6 +622,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     (relations!==nothing && configured_identity_call_notice!(relations[a],now)!==nothing)
                 house_busy=(one_day_tasting && configured_one_day_tasting_house_busy(mb_maps[a],now,clock.day_us,bounds[3];sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))) || haskey(pending,a) || configured_house_obligation(states[a],incidental_items===nothing ? nothing : incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;
                     include_camp=!configured_sleep_gate_active(learning[a],now,clock.day_us))
+                house_busy|=processing_teaching && configured_processing_teaching_house_busy(mb_maps[a],now,clock.day_us,bounds[3];
+                    sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))
                 # 暫定固定の近接危険センサー。通行人だけでは起こさない。
                 house_sources=hazard_mode ? (dynamic_hazard_mode=="off" ? spec.hazards : dynamic_hazard_sources(hazard_world,sec+div(world_offset,1_000_000);patrol=dynamic_hazard_mode=="mixed")) : ()
                 house_t=sec+div(world_offset,1_000_000)
@@ -742,7 +745,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     configured_processing_teaching_observe!(mb_maps[a],teaching_packet,now;
                         finished=processing_teacher["status"] in ("complete","interrupted"))
                     replenished+=configured_processing_teaching_taste_supply!(mb_maps[a],foods,w,cargo,replenishments,processing_teacher,a,now)
-                elseif !configured_processing_teaching_active(mb_maps[a]) && !mb_maps[a]["processing_teaching"]["tasting_supplied"]
+                end
+                if !configured_processing_teaching_engaged(mb_maps[a]) && !mb_maps[a]["processing_teaching"]["tasting_supplied"]
                     replenished+=configured_one_day_tasting_supply!(Dict(a=>mb_maps[a]),foods,stores,replenishments,now;shared_stores)
                     mb_maps[a]["processing_teaching"]["tasting_supplied"]=true
                 end
@@ -1046,9 +1050,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan!==nothing
                 # Safety has authority before social, food and night priorities.
-            elseif processing_teaching && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (processing_lesson=configured_processing_teaching_plan!(mb_maps[a],loops[a]["observed_processing"],foods,a,get(teaching_views,a,nothing),w.positions[a],yaw[a],processing_teacher["position"],now;gut=guts===nothing ? nothing : guts[a],energy=body_energy(w.bodies[a]),can_eat=guts===nothing || can_ingest(guts[a])))!==nothing
+            elseif processing_teaching && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (processing_lesson=configured_processing_teaching_plan!(mb_maps[a],loops[a]["observed_processing"],foods,a,get(teaching_views,a,nothing),w.positions[a],yaw[a],processing_teacher["position"],now;gut=guts===nothing ? nothing : guts[a],energy=body_energy(w.bodies[a]),can_eat=guts===nothing || can_ingest(guts[a]),rest_value=capacity_enabled ? configured_body_appraisal(w.bodies[a].activity_capacity) : 0.))!==nothing
+                configured_processing_teaching_displace_meal!(mb_maps[a],now)
                 plan=processing_lesson
-            elseif one_day_tasting && (!processing_teaching || !configured_processing_teaching_active(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
+            elseif one_day_tasting && (!processing_teaching || !configured_processing_teaching_engaged(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
                 plan=taste_lesson
             elseif camp_calls && item_exchange_enabled && !observing && at_home && !(a in sleeping_ids) && (processing_reply=configured_processing_reply(incidental_items[a],items,w,foods,spec.home,a,yaw[a],now;
                     map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,open_stores,illumination=visual_illumination))!==nothing

@@ -1413,6 +1413,12 @@ scene.meal_goalは既定false。src/lw/decision/meal_goal.jlのMEAL_GOAL_RULEは
 後続改訂で固定便益1を廃止。実食からの味、現在要求、香りの既存成分を共用する。
 教官の香りも `FOOD_AROMA_RULE` を共用。[試食後の実習](LW_Teacher_Aroma_Taste_Practice_20261129.md)。
 
+2026-11-30: 同じ `PROCESSING_TEACHING_RULES` にparent_strength=4（主観単位）、
+confirmation_prior=1（結果確認の事前見込み、製品成功確率ではない）、
+hold_review_seconds=64（シミュレーション秒、時間だけでは再抽選しない）、
+hold_value_change=0.5（主観評価変化幅）を追加。研修の暫定固定で既定OFF。
+休む価値には既存身体評価を共用。[親目的と保留](LW_Teaching_Parent_And_Hold_20261130.md)。
+
 加工観測・待機: `social_sight.jl`のPEER_WORK_SIGHT_DISTANCE=4 world units、
 `peer_work_wait.jl`のPEER_WORK_RULE（初期120秒、再評価16秒、記録64件）。
 scene.observed_processing_waitは既定false。感覚・予測の暫定値で固定承諾ではない。
