@@ -1587,7 +1587,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 w.positions[a]=(p[1]+s*d,p[2]+c*d);distance[a]+=d
             elseif action=="discard_food"
                 disposal_home=hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25
-                status=food_discard!(foods,w,cargo,stores,facilities,a,plan["food_kind"],plan["food_quality"],disposal_home,shared_stores,op,now)
+                status=mb_simulation ? food_discard_observed!(mb_maps[a],foods,w,cargo,stores,facilities,a,plan["food_kind"],plan["food_quality"],disposal_home,shared_stores,op,now,clock.day_us) :
+                    food_discard!(foods,w,cargo,stores,facilities,a,plan["food_kind"],plan["food_quality"],disposal_home,shared_stores,op,now)
                 shared_stores && (shared=sum(foods.shared))
                 w.bodies[a],_,_,_=step(w.bodies[a],"rest",w.inventory[a])
             elseif action=="inspect_food"

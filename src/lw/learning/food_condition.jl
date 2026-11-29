@@ -37,7 +37,7 @@ function food_condition_aversion(map,kind)
     n=e["samples"];bad=n-e["usable"]
     (prior+max(4.,2prior)*bad)/(1+n)
 end
-function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=nothing,actor=nothing,shared_stores=false,force=false)
+function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=nothing,actor=nothing,shared_stores=false,force=false,evidence="observation")
     map["food_clock"]=(now=now,day_us=day_us)
     s=get!(food_condition_state,map,"food_conditions");day=div(now,day_us)
     !force && now<s["next_us"] && day==s["day"] && return
@@ -57,7 +57,7 @@ function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=n
         since=old!==nothing && old["fresh"]>0 ? old["since_day"] : day
         if old!==nothing && day>old["day"] && old["fresh"]>fresh && bad>old["changed"]
             push!(s["pending"],D("source_kind"=>kind,"appearance"=>RDLBody.FOOD_APPEARANCE[RDLBody.SPOILED_FOOD],
-                "scope"=>scope,"observed_condition"=>get(get(get(s,"visual_conditions",D()),string(kind),D()),"condition",nothing),"observed_after_days"=>day-since,"us"=>now,"confirmed"=>false))
+                "scope"=>scope,"evidence"=>evidence,"observed_condition"=>get(get(get(s,"visual_conditions",D()),string(kind),D()),"condition",nothing),"observed_after_days"=>day-since,"us"=>now,"confirmed"=>false))
             # Quantity remains a visible-change hypothesis, not a hidden lot ID.
             pending=last(s["pending"])
             pending["observed_quantity"]=min(old["fresh"]-fresh,bad-old["changed"])
@@ -88,6 +88,23 @@ function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=n
         end
         s["visible_batches"]=rows
     end
+end
+# Handling a selected disposal is an observation opportunity, even between the
+# periodic polls. Inspect BEFORE removal so the visible fresh-to-spoiled change
+# still exists. Use the same observer-local forecast/learning as ordinary sight;
+# unknown provenance remains unknown (no expiry ledger or expired_by_kind lookup).
+# Refresh the visible baseline after removal, so later inspections/disposals do
+# not charge the same loss again. This does not force disposal or debit the body.
+function food_discard_observed!(map,foods,world,cargo,stores,facilities,actor,kind,quality,at_home,shared_stores,op,now,day_us)
+    observed_stock=shared_stores ? foods.shared : foods.personal[actor]
+    food_condition_observe!(map,foods.inventory[actor],observed_stock,at_home,now,day_us;
+        foods,actor,shared_stores,force=true,evidence="discard_inspection")
+    disposal_status=food_discard!(foods,world,cargo,stores,facilities,actor,kind,quality,at_home,shared_stores,op,now)
+    if disposal_status=="discarded"
+        food_condition_observe!(map,foods.inventory[actor],observed_stock,at_home,now,day_us;
+            foods,actor,shared_stores,force=true,evidence="after_discard")
+    end
+    disposal_status
 end
 function food_storage_failure!(s,p)
     get(p,"storage_learned",false) && return

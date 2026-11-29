@@ -1,0 +1,1076 @@
+{
+  "experiment": "actual-disposal-loss-local-replay",
+  "original_run": "C:/Users/ken_m/Documents/Codex/fresh-food-30-20261129",
+  "output_directory": "C:\\Users\\ken_m\\Documents\\Codex\\disposal-loss-local-20261129",
+  "harness": "experiments/fishing/disposal_loss_replay.jl",
+  "method": "Original day 18/22/26 serialized checkpoints; frozen four actors and input. Sequential baseline then changed; changed overlays only food_condition.jl/day.jl. Both copies receive identical observation/stop hooks. Stop after full tick physiology and native resource/item audits, before end-of-day consolidation. Each copied resume replaces only code hash after original hash/identity validation.",
+  "validation": {
+    "integration_assertions_passed": 30,
+    "comparison_assertions_passed": 18,
+    "cases_per_variant": 3,
+    "original_inputs_modified": false
+  },
+  "timing_limit": "Native integration timing includes compilation; not a performance comparison. Day 19 is the first invocation in each Julia process.",
+  "survival_calculation": "Existing food_storage_survival(map, 5, 1), evaluated from saved observer storage and visual_conditions; no world expiry data.",
+  "source_migrations": {
+    "baseline": {
+      "variant": "baseline",
+      "original_code": "2c1e940e9b8afeca423beaccc798a775c8f79099cfd5267ec784f14a41f26e77",
+      "ids": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "stop": "After full tick physiology and resource/item audits; no final consolidation.",
+      "overlay_files": [],
+      "original_source": "C:\\Users\\ken_m\\Documents\\Codex\\fresh-food-30-20261129\\source",
+      "observer_file": "lw/simulation/day.jl",
+      "checkpoint_migration": "Validate original code and identity; serialize a new copy changing code hash only.",
+      "behavior_code": "2c1e940e9b8afeca423beaccc798a775c8f79099cfd5267ec784f14a41f26e77",
+      "instrumented_code": "937747ec0305cd072546ceb2dbab2b4e4a2e19f749e08387768440bc1a33ff73"
+    },
+    "changed": {
+      "variant": "changed",
+      "original_code": "2c1e940e9b8afeca423beaccc798a775c8f79099cfd5267ec784f14a41f26e77",
+      "ids": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "stop": "After full tick physiology and resource/item audits; no final consolidation.",
+      "overlay_files": [
+        "lw/learning/food_condition.jl",
+        "lw/simulation/day.jl"
+      ],
+      "original_source": "C:\\Users\\ken_m\\Documents\\Codex\\fresh-food-30-20261129\\source",
+      "observer_file": "lw/simulation/day.jl",
+      "checkpoint_migration": "Validate original code and identity; serialize a new copy changing code hash only.",
+      "behavior_code": "e28a66005ff5365468b696ff581afbbc07a5f3bd7dc6e0ad11c417f6c2496f5f",
+      "instrumented_code": "e1a7a9412714cb43e0a80fa65877d623a73044ce51774a64c91d3d4fdbfec14d"
+    }
+  },
+  "cases": [
+    {
+      "day": 19,
+      "actor": "npc_a",
+      "baseline": {
+        "elapsed_seconds": 147.709714,
+        "simulated_seconds": 120,
+        "original_checkpoint_sha256": "5e8c79f444ac3c02994c33b61e13af3ddb15067eb4b3cf24e13a65f2b8689308",
+        "checkpoint": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.3556388888553481
+            },
+            "fresh": 1,
+            "since_day": 17,
+            "day": 17
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 17,
+            "day": 17
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "before_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.3556388888553481
+            },
+            "fresh": 1,
+            "since_day": 17,
+            "day": 17
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "after_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.3556388888553481
+            },
+            "fresh": 1,
+            "since_day": 17,
+            "day": 17
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "end": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 17,
+            "day": 18
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "discard": {
+          "us": 311049000000,
+          "status": "discarded",
+          "plan": {
+            "method": "discard:6:q2",
+            "food_quality": 2,
+            "food_desire": true,
+            "purpose_family": "food",
+            "food_kind": 6,
+            "action": "discard_food",
+            "trail_parent": {
+              "energy": 304.0243829605979,
+              "H": 0
+            }
+          }
+        },
+        "discard_count": 1,
+        "physical_energy_change_during_discard_action": 0,
+        "newly_wasted_spoiled_units": 1,
+        "energy_residuals": {
+          "npc_b": -4.271143438927538e-9,
+          "npc_a": -4.899860961415925e-9,
+          "npc_d": -5.044978657053889e-9,
+          "npc_c": -4.185707780379744e-9
+        }
+      },
+      "changed": {
+        "elapsed_seconds": 143.2507098,
+        "simulated_seconds": 120,
+        "original_checkpoint_sha256": "5e8c79f444ac3c02994c33b61e13af3ddb15067eb4b3cf24e13a65f2b8689308",
+        "checkpoint": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.3556388888553481
+            },
+            "fresh": 1,
+            "since_day": 17,
+            "day": 17
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 17,
+            "day": 17
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "before_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.3556388888553481
+            },
+            "fresh": 1,
+            "since_day": 17,
+            "day": 17
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "after_discard": {
+          "storage": {
+            "5": {
+              "cue_failures": {
+                "0": 1
+              },
+              "shortest_observed_days": 1,
+              "unusable_episodes": 1,
+              "loss_weight": 0.5169454861106918,
+              "unexpected_loss": 20.677819444427673
+            }
+          },
+          "pending": [
+            {
+              "observed_condition": 0,
+              "scope": "stored",
+              "observed_quantity": 1,
+              "source_kind": 5,
+              "loss_forecast": {
+                "effort_known": true,
+                "survival": 0.5,
+                "energy": 40,
+                "effort": 1.3556388888553481
+              },
+              "evidence": "discard_inspection",
+              "us": 311049000000,
+              "appearance": "grey_flesh",
+              "unexpected_loss": 20.677819444427673,
+              "gross_loss": 41.355638888855346,
+              "confirmed": false,
+              "observed_after_days": 1,
+              "storage_learned": true
+            }
+          ],
+          "stored_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "next_day_fish_survival": 0.19865348803109145
+        },
+        "end": {
+          "storage": {
+            "5": {
+              "cue_failures": {
+                "0": 1
+              },
+              "shortest_observed_days": 1,
+              "unusable_episodes": 1,
+              "loss_weight": 0.5169454861106918,
+              "unexpected_loss": 20.677819444427673
+            }
+          },
+          "pending": [
+            {
+              "observed_condition": 0,
+              "scope": "stored",
+              "observed_quantity": 1,
+              "source_kind": 5,
+              "loss_forecast": {
+                "effort_known": true,
+                "survival": 0.5,
+                "energy": 40,
+                "effort": 1.3556388888553481
+              },
+              "evidence": "discard_inspection",
+              "us": 311049000000,
+              "appearance": "grey_flesh",
+              "unexpected_loss": 20.677819444427673,
+              "gross_loss": 41.355638888855346,
+              "confirmed": false,
+              "observed_after_days": 1,
+              "storage_learned": true
+            }
+          ],
+          "stored_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 18,
+            "day": 18
+          },
+          "next_day_fish_survival": 0.19865348803109145
+        },
+        "discard": {
+          "us": 311049000000,
+          "status": "discarded",
+          "plan": {
+            "method": "discard:6:q2",
+            "food_quality": 2,
+            "food_desire": true,
+            "purpose_family": "food",
+            "food_kind": 6,
+            "action": "discard_food",
+            "trail_parent": {
+              "energy": 304.0243829605979,
+              "H": 0
+            }
+          }
+        },
+        "discard_count": 1,
+        "physical_energy_change_during_discard_action": 0,
+        "newly_wasted_spoiled_units": 1,
+        "energy_residuals": {
+          "npc_b": -4.271143438927538e-9,
+          "npc_a": -4.899860961415925e-9,
+          "npc_d": -5.044978657053889e-9,
+          "npc_c": -4.185707780379744e-9
+        }
+      },
+      "equality": {
+        "initial_snapshot": true,
+        "discard_plan": true,
+        "full_interval_events": true,
+        "final_resources": true,
+        "final_actor_fields": {
+          "npc_b": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_a": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_d": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_c": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          }
+        }
+      }
+    },
+    {
+      "day": 23,
+      "actor": "npc_b",
+      "baseline": {
+        "elapsed_seconds": 29.0072942,
+        "simulated_seconds": 1444,
+        "original_checkpoint_sha256": "d1e88fe141f8cfe89d5f46516003751b077c6434bd4aa768e24294d7cddaf5ff",
+        "checkpoint": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.0549340277647943
+            },
+            "fresh": 1,
+            "since_day": 21,
+            "day": 21
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 21,
+            "day": 21
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "before_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.0549340277647943
+            },
+            "fresh": 1,
+            "since_day": 21,
+            "day": 21
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "after_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.0549340277647943
+            },
+            "fresh": 1,
+            "since_day": 21,
+            "day": 21
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "end": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.0549340277647943
+            },
+            "fresh": 1,
+            "since_day": 21,
+            "day": 21
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "discard": {
+          "us": 381594000000,
+          "status": "discarded",
+          "plan": {
+            "method": "discard:6:q2",
+            "food_quality": 2,
+            "food_desire": true,
+            "purpose_family": "food",
+            "food_kind": 6,
+            "action": "discard_food",
+            "trail_parent": {
+              "energy": 204.1015859982387,
+              "H": 0.003004416872533966
+            }
+          }
+        },
+        "discard_count": 1,
+        "physical_energy_change_during_discard_action": 0,
+        "newly_wasted_spoiled_units": 1,
+        "energy_residuals": {
+          "npc_b": -4.986196344702876e-9,
+          "npc_a": -3.1726017368782777e-9,
+          "npc_d": -2.6302018341084477e-9,
+          "npc_c": -4.107448603463126e-9
+        }
+      },
+      "changed": {
+        "elapsed_seconds": 29.5403184,
+        "simulated_seconds": 1444,
+        "original_checkpoint_sha256": "d1e88fe141f8cfe89d5f46516003751b077c6434bd4aa768e24294d7cddaf5ff",
+        "checkpoint": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.0549340277647943
+            },
+            "fresh": 1,
+            "since_day": 21,
+            "day": 21
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 21,
+            "day": 21
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "before_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.0549340277647943
+            },
+            "fresh": 1,
+            "since_day": 21,
+            "day": 21
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "after_discard": {
+          "storage": {
+            "5": {
+              "cue_failures": {
+                "0": 1
+              },
+              "shortest_observed_days": 1,
+              "unusable_episodes": 1,
+              "loss_weight": 0.51318667534706,
+              "unexpected_loss": 20.527467013882397
+            }
+          },
+          "pending": [
+            {
+              "observed_condition": 0,
+              "scope": "stored",
+              "observed_quantity": 1,
+              "source_kind": 5,
+              "loss_forecast": {
+                "effort_known": true,
+                "survival": 0.5,
+                "energy": 40,
+                "effort": 1.0549340277647943
+              },
+              "evidence": "discard_inspection",
+              "us": 381594000000,
+              "appearance": "grey_flesh",
+              "unexpected_loss": 20.527467013882397,
+              "gross_loss": 41.054934027764794,
+              "confirmed": false,
+              "observed_after_days": 1,
+              "storage_learned": true
+            }
+          ],
+          "stored_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "next_day_fish_survival": 0.19895060120472435
+        },
+        "end": {
+          "storage": {
+            "5": {
+              "cue_failures": {
+                "0": 1
+              },
+              "shortest_observed_days": 1,
+              "unusable_episodes": 1,
+              "loss_weight": 0.51318667534706,
+              "unexpected_loss": 20.527467013882397
+            }
+          },
+          "pending": [
+            {
+              "observed_condition": 0,
+              "scope": "stored",
+              "observed_quantity": 1,
+              "source_kind": 5,
+              "loss_forecast": {
+                "effort_known": true,
+                "survival": 0.5,
+                "energy": 40,
+                "effort": 1.0549340277647943
+              },
+              "evidence": "discard_inspection",
+              "us": 381594000000,
+              "appearance": "grey_flesh",
+              "unexpected_loss": 20.527467013882397,
+              "gross_loss": 41.054934027764794,
+              "confirmed": false,
+              "observed_after_days": 1,
+              "storage_learned": true
+            }
+          ],
+          "stored_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 22,
+            "day": 22
+          },
+          "next_day_fish_survival": 0.19895060120472435
+        },
+        "discard": {
+          "us": 381594000000,
+          "status": "discarded",
+          "plan": {
+            "method": "discard:6:q2",
+            "food_quality": 2,
+            "food_desire": true,
+            "purpose_family": "food",
+            "food_kind": 6,
+            "action": "discard_food",
+            "trail_parent": {
+              "energy": 204.1015859982387,
+              "H": 0.003004416872533966
+            }
+          }
+        },
+        "discard_count": 1,
+        "physical_energy_change_during_discard_action": 0,
+        "newly_wasted_spoiled_units": 1,
+        "energy_residuals": {
+          "npc_b": -4.986196344702876e-9,
+          "npc_a": -3.1726017368782777e-9,
+          "npc_d": -2.6302018341084477e-9,
+          "npc_c": -4.107448603463126e-9
+        }
+      },
+      "equality": {
+        "initial_snapshot": true,
+        "discard_plan": true,
+        "full_interval_events": true,
+        "final_resources": true,
+        "final_actor_fields": {
+          "npc_b": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_a": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_d": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_c": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          }
+        }
+      }
+    },
+    {
+      "day": 27,
+      "actor": "npc_a",
+      "baseline": {
+        "elapsed_seconds": 8.2255572,
+        "simulated_seconds": 120,
+        "original_checkpoint_sha256": "acd04f15edaef4d13153c923113c5b60c74aadb8f2c389f3c8395d25ef7fa3b3",
+        "checkpoint": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.624134259218285
+            },
+            "fresh": 1,
+            "since_day": 25,
+            "day": 25
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 25,
+            "day": 25
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "before_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.624134259218285
+            },
+            "fresh": 1,
+            "since_day": 25,
+            "day": 25
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "after_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.624134259218285
+            },
+            "fresh": 1,
+            "since_day": 25,
+            "day": 25
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "end": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.624134259218285
+            },
+            "fresh": 1,
+            "since_day": 25,
+            "day": 25
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "discard": {
+          "us": 449289000000,
+          "status": "discarded",
+          "plan": {
+            "method": "discard:6:q2",
+            "food_quality": 2,
+            "food_desire": true,
+            "purpose_family": "food",
+            "food_kind": 6,
+            "action": "discard_food",
+            "trail_parent": {
+              "energy": 444.9299566992118,
+              "H": 0
+            }
+          }
+        },
+        "discard_count": 1,
+        "physical_energy_change_during_discard_action": 0,
+        "newly_wasted_spoiled_units": 1,
+        "energy_residuals": {
+          "npc_b": -4.309741896690866e-9,
+          "npc_a": -1.3140493138052989e-9,
+          "npc_d": -2.2156854129207204e-9,
+          "npc_c": -4.60721594208735e-9
+        }
+      },
+      "changed": {
+        "elapsed_seconds": 7.9272242,
+        "simulated_seconds": 120,
+        "original_checkpoint_sha256": "acd04f15edaef4d13153c923113c5b60c74aadb8f2c389f3c8395d25ef7fa3b3",
+        "checkpoint": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.624134259218285
+            },
+            "fresh": 1,
+            "since_day": 25,
+            "day": 25
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 25,
+            "day": 25
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "before_discard": {
+          "storage": {},
+          "pending": [],
+          "stored_fish_view": {
+            "changed": 0,
+            "loss_forecast": {
+              "effort_known": true,
+              "survival": 0.5,
+              "energy": 40,
+              "effort": 1.624134259218285
+            },
+            "fresh": 1,
+            "since_day": 25,
+            "day": 25
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "next_day_fish_survival": 0.5
+        },
+        "after_discard": {
+          "storage": {
+            "5": {
+              "cue_failures": {
+                "0": 1
+              },
+              "shortest_observed_days": 1,
+              "unusable_episodes": 1,
+              "loss_weight": 0.5203016782402285,
+              "unexpected_loss": 20.812067129609144
+            }
+          },
+          "pending": [
+            {
+              "observed_condition": 0,
+              "scope": "stored",
+              "observed_quantity": 1,
+              "source_kind": 5,
+              "loss_forecast": {
+                "effort_known": true,
+                "survival": 0.5,
+                "energy": 40,
+                "effort": 1.624134259218285
+              },
+              "evidence": "discard_inspection",
+              "us": 449289000000,
+              "appearance": "grey_flesh",
+              "unexpected_loss": 20.812067129609144,
+              "gross_loss": 41.62413425921829,
+              "confirmed": false,
+              "observed_after_days": 1,
+              "storage_learned": true
+            }
+          ],
+          "stored_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "next_day_fish_survival": 0.19838894855996733
+        },
+        "end": {
+          "storage": {
+            "5": {
+              "cue_failures": {
+                "0": 1
+              },
+              "shortest_observed_days": 1,
+              "unusable_episodes": 1,
+              "loss_weight": 0.5203016782402285,
+              "unexpected_loss": 20.812067129609144
+            }
+          },
+          "pending": [
+            {
+              "observed_condition": 0,
+              "scope": "stored",
+              "observed_quantity": 1,
+              "source_kind": 5,
+              "loss_forecast": {
+                "effort_known": true,
+                "survival": 0.5,
+                "energy": 40,
+                "effort": 1.624134259218285
+              },
+              "evidence": "discard_inspection",
+              "us": 449289000000,
+              "appearance": "grey_flesh",
+              "unexpected_loss": 20.812067129609144,
+              "gross_loss": 41.62413425921829,
+              "confirmed": false,
+              "observed_after_days": 1,
+              "storage_learned": true
+            }
+          ],
+          "stored_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "held_fish_view": {
+            "changed": 0,
+            "fresh": 0,
+            "since_day": 26,
+            "day": 26
+          },
+          "next_day_fish_survival": 0.19838894855996733
+        },
+        "discard": {
+          "us": 449289000000,
+          "status": "discarded",
+          "plan": {
+            "method": "discard:6:q2",
+            "food_quality": 2,
+            "food_desire": true,
+            "purpose_family": "food",
+            "food_kind": 6,
+            "action": "discard_food",
+            "trail_parent": {
+              "energy": 444.9299566992118,
+              "H": 0
+            }
+          }
+        },
+        "discard_count": 1,
+        "physical_energy_change_during_discard_action": 0,
+        "newly_wasted_spoiled_units": 1,
+        "energy_residuals": {
+          "npc_b": -4.309741896690866e-9,
+          "npc_a": -1.3140493138052989e-9,
+          "npc_d": -2.2156854129207204e-9,
+          "npc_c": -4.60721594208735e-9
+        }
+      },
+      "equality": {
+        "initial_snapshot": true,
+        "discard_plan": true,
+        "full_interval_events": true,
+        "final_resources": true,
+        "final_actor_fields": {
+          "npc_b": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_a": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_d": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          },
+          "npc_c": {
+            "body": true,
+            "position": true,
+            "inventory": true,
+            "personal": true,
+            "digestion": true,
+            "counts": true,
+            "fishing_method": true
+          }
+        }
+      }
+    }
+  ]
+}
