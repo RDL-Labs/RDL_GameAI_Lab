@@ -1,0 +1,6703 @@
+{
+  "date": "2026-11-29",
+  "base_run": "C:/Users/ken_m/Documents/Codex/trade-call-outcome-10days-20261129",
+  "replay_run": "C:/Users/ken_m/Documents/Codex/call-no-reply-audit-20261129",
+  "input_sha256": "83e91c70750e5a4c57b493e65d1914ee39c0a0f6b4734738c0caae6606e7a9e1",
+  "original_result_sha256": "dc77d7a129417e1baad798676776fbe21563cbf7206172b95ba6321b38f44144",
+  "replay_result_sha256": "dc77d7a129417e1baad798676776fbe21563cbf7206172b95ba6321b38f44144",
+  "observer_audit_sha256": "c73fcf13050555f8cdc4c2ff74fea643579f3ed4812ca93850f41a4c4b7e4c99",
+  "call_count": 15,
+  "possible_caller_peer_pairs": 45,
+  "heard_pairs": 44,
+  "first_blocker_counts": {
+    "busy": 5,
+    "sale_kind_not_recalled": 22,
+    "no_supply": 9,
+    "sale_weight_nonpositive": 5,
+    "not_heard": 1,
+    "requested_kind_not_recalled": 3
+  },
+  "by_direction": {
+    "sell:busy": 2,
+    "sell:sale_kind_not_recalled": 22,
+    "buy:busy": 3,
+    "buy:no_supply": 9,
+    "sell:sale_weight_nonpositive": 5,
+    "sell:not_heard": 1,
+    "buy:requested_kind_not_recalled": 3
+  },
+  "calls_by_actor": {
+    "npc_a": 4,
+    "npc_d": 4,
+    "npc_b": 4,
+    "npc_c": 3
+  },
+  "calls_by_day": {
+    "1": 11,
+    "2": 1,
+    "3": 1,
+    "6": 1,
+    "9": 1
+  },
+  "sale_same_item_owned_but_not_recalled": 14,
+  "busy": [
+    {
+      "call": "camp-intent:npc_a:560000000",
+      "actor": "npc_b",
+      "working": true,
+      "obligation": false,
+      "later_awake_free_ticks": 69
+    },
+    {
+      "call": "camp-intent:npc_a:560000000",
+      "actor": "npc_c",
+      "working": true,
+      "obligation": false,
+      "later_awake_free_ticks": 64
+    },
+    {
+      "call": "camp-call:npc_d:560000000",
+      "actor": "npc_b",
+      "working": true,
+      "obligation": false,
+      "later_awake_free_ticks": 124
+    },
+    {
+      "call": "camp-call:npc_d:560000000",
+      "actor": "npc_c",
+      "working": true,
+      "obligation": false,
+      "later_awake_free_ticks": 121
+    },
+    {
+      "call": "camp-call:npc_b:561000000",
+      "actor": "npc_c",
+      "working": true,
+      "obligation": false,
+      "later_awake_free_ticks": 122
+    }
+  ],
+  "verification": [
+    {
+      "day": 1,
+      "original_hash": "af30d15373260366764f414077b68aa3e172195cf12f76bc95a0112b4924db2c",
+      "replay_hash": "9a7f32244357b0be3b8ca51a5da728c7c078b3639b2d54fa8ebce2be6cdaa37f",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 2,
+      "original_hash": "5eb9cb372feae5e38780860dfa985f116000a064080080327eeddbfb30990309",
+      "replay_hash": "264a66ba3c05ca4869a96e169d6459bc67ac47b63f4ffb92e75949ffce5cefed",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 3,
+      "original_hash": "f976e82972d62bbc18383717a0715ed17b69c8348ac9f4bd9b951c512a979633",
+      "replay_hash": "8f4dbf256c2e5a75c7da0d00ff4db9c8ad7d644431669964a8358c2c34e5822f",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 4,
+      "original_hash": "9c40f9eccc66f66b0a5c462517665bcd7a14d678ec4d22c2acdf56035fab76a9",
+      "replay_hash": "93c9173f430b90958a5f2e335742c508545a63092b1e67bf99296564ae2ab62b",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 5,
+      "original_hash": "742fcedb7c1bac8832ea7eee808ee74d464ef2c997b854d6933b1ecdc386695a",
+      "replay_hash": "73d56766a93d470f1146bf844a25f64137f0f9be90bd806559b0000e898eb626",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 6,
+      "original_hash": "05f904d8e0e97131a93a330ef2f2cd8e7493a71e19984e34218bc0a38b09e874",
+      "replay_hash": "e854154c3bca7695da10b9df0a727328703af82f9f3fec283e44e7a311c75e62",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 7,
+      "original_hash": "d4360168a8785869a7568f49bf47438bb13dcbaea44c8aeadcb5ae242f8eb83d",
+      "replay_hash": "cadedebddc86f0cef6846b8b2fa1cf55680f58b8d5a35b8e8b2de080964eb754",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 8,
+      "original_hash": "ef6395f3bd13cddcc5f017b2d80add7f76f22b645b148a663f64a924dbbc8654",
+      "replay_hash": "9c71fc98a3d51267238e4f6deb1b91e3326daef482c4cf9753244524d6c12c3d",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 9,
+      "original_hash": "810325fa5c5f79846fff3312105bb2bb5ad972c1740c38d8368c9f5df8d7d477",
+      "replay_hash": "619e47654dc3266b8cb66fbb3de7f605163203774a69b4de6c7ee849acd0c5b8",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    },
+    {
+      "day": 10,
+      "original_hash": "dea5d3882ca013da4824515c6b0254f68f2b951c4399291aa2bd46d4e34a534a",
+      "replay_hash": "79f84f10cb608a5a8fa541658105ed8c679f5004431866d5f7e3551f808dd687",
+      "serialized_state_equal": false,
+      "different_fields": [
+        "food"
+      ]
+    }
+  ],
+  "semantic_verification": [
+    {
+      "day": 1,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "8dc84a615e7098d26a78b17a7c6ef4bd9b3987114d135fc5563495a065e200eb",
+      "replay_other_hash": "8dc84a615e7098d26a78b17a7c6ef4bd9b3987114d135fc5563495a065e200eb",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 2,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "3657080c9e395c08848afe1b7ba6110c6bf4b3ed9ebda1df0bf574cc4f3e6c42",
+      "replay_other_hash": "3657080c9e395c08848afe1b7ba6110c6bf4b3ed9ebda1df0bf574cc4f3e6c42",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 3,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "e94ac6c9bd280a06df2083428cf4330fc7e9fc36a7dcd5bd7a5747086c167e8b",
+      "replay_other_hash": "e94ac6c9bd280a06df2083428cf4330fc7e9fc36a7dcd5bd7a5747086c167e8b",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 4,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "67b3553f1ba28d30147ce7ca196fbd634fd77286540a14f6250c71069864c5e1",
+      "replay_other_hash": "67b3553f1ba28d30147ce7ca196fbd634fd77286540a14f6250c71069864c5e1",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 5,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "eb36c022be99accd36259899a06a7623474ac40fc5f6cabf4869619b7446ae22",
+      "replay_other_hash": "eb36c022be99accd36259899a06a7623474ac40fc5f6cabf4869619b7446ae22",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 6,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "2b6b10883bd652dbb880d884f065b531cd77cfe7cd66e30f5fd6afc43b683a35",
+      "replay_other_hash": "2b6b10883bd652dbb880d884f065b531cd77cfe7cd66e30f5fd6afc43b683a35",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 7,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "c1ddd037e47ab6a5f14d0f4b741ee8d0b439cd9cc78c025c814f41afa0270217",
+      "replay_other_hash": "c1ddd037e47ab6a5f14d0f4b741ee8d0b439cd9cc78c025c814f41afa0270217",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 8,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "8c4752af3ba7da02cd809a8f4862632452359c46e9a1624c8604a35827a11455",
+      "replay_other_hash": "8c4752af3ba7da02cd809a8f4862632452359c46e9a1624c8604a35827a11455",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 9,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "0320d2d2d152cc9670054d1786c88cb43082523174556f69d00bcaa73f390e86",
+      "replay_other_hash": "0320d2d2d152cc9670054d1786c88cb43082523174556f69d00bcaa73f390e86",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    },
+    {
+      "day": 10,
+      "food_equal": true,
+      "food_type": "@NamedTuple{renewable::Bool, food_kind::Int64, stock::Int64, z::Float64, appearance::String, x::Float64, condition::Int64}",
+      "original_other_hash": "334afb3617dbe529071335515d127e1571e24c06d688c86a513ebaa619e373e4",
+      "replay_other_hash": "334afb3617dbe529071335515d127e1571e24c06d688c86a513ebaa619e373e4",
+      "nonfood_serialized_equal": true,
+      "other_field_count": 69,
+      "food_sites": 33
+    }
+  ],
+  "top_level_json_matches": {
+    "world_checkpoint": true,
+    "exploration_horizon": true,
+    "day_starts": true,
+    "food_resources": true,
+    "retired_action_paths": true,
+    "ground_wear": true,
+    "counts": true,
+    "shared_storage": true,
+    "ambient_vision": true,
+    "movement_inertia": true,
+    "initial_food": true,
+    "home_activity": true,
+    "discarded_food": true,
+    "daily": true,
+    "orientation": true,
+    "reposition": true,
+    "ended_us": true,
+    "ground": true,
+    "replenishments": true,
+    "mb_map": true,
+    "repetition_pressure": true,
+    "general_sleep": true,
+    "home_observation": true,
+    "social_relationships": true,
+    "skyline": true,
+    "body_field": true,
+    "safety": true,
+    "wildlife": true,
+    "world_hazards": true,
+    "replenished_food": true,
+    "observed_cues": true,
+    "experience_bundles": true,
+    "incidental_items": true,
+    "dropped_cargo": true,
+    "shared_stock": true,
+    "safety_methods": true,
+    "expired_fish": true,
+    "running": true,
+    "final_agents": true,
+    "digestion": true,
+    "sleep_action_models": true,
+    "food_body": true,
+    "ground_continuity": true,
+    "relation_field": true,
+    "ground_perception": true,
+    "body_purpose": true,
+    "ground_effects": true,
+    "events": true,
+    "selection_trails": true,
+    "social_response": true,
+    "consumed": true,
+    "climbing": true,
+    "portable_items": true,
+    "parent_breadth": true
+  },
+  "completed": {
+    "calls": 15,
+    "seconds": 334.094794,
+    "bytes": 85590460138,
+    "gctime": 14.3984396
+  },
+  "limits": [
+    "First blocking gate is exclusive; other overlapping constraints may also exist.",
+    "Private stock is observer evidence only; no new actor access was introduced.",
+    "Later awake/free ticks do not establish that a renewed evaluation would reply.",
+    "Whole checkpoint byte equality failed only in food; food values were checked with Julia isequal, the remaining state graph (including stored RNG) with serialization hashes. Cross-field alias identity involving food was not separately checked.",
+    "JSON comparison is supplemental; JavaScript numbers do not preserve all UInt64 precision.",
+    "Diagnostics are not a speed benchmark. No runtime behavior change or counterfactual agreement test."
+  ],
+  "calls": [
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 70,
+          "ticks": 70,
+          "awake_free_in_camp_ticks": 69,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": true,
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 69,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 561000000,
+            "pending_action": true,
+            "reason": "busy",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.7454120860086534,
+                6.916991608182922
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 70,
+          "ticks": 70,
+          "awake_free_in_camp_ticks": 64,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.6694507036697194,
+              6.755593329110696
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 63,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 561000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.7454120860086534,
+                6.916991608182922
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.6694507036697194,
+              6.755593329110696
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 70,
+          "ticks": 70,
+          "awake_free_in_camp_ticks": 64,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              2.2763798748162536,
+              7.841680332915584
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": true,
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 64,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 561000000,
+            "pending_action": true,
+            "reason": "busy",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.7454120860086534,
+                6.916991608182922
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              2.2763798748162536,
+              7.841680332915584
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 688000000,
+      "processing_inputs": null,
+      "caller": "npc_a",
+      "created_us": 560000000,
+      "offered": {
+        "1": 1
+      },
+      "kind": 1,
+      "id": "camp-intent:npc_a:560000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 1,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 3.680602174818297,
+          "waste_before": 0,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.08217240089311141,
+            1.1810185243366028e-7,
+            0.070283054615529
+          ],
+          "total": 0.5387381148572146,
+          "security": 0.5407381148572146,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 0,
+          "waste_after": 0,
+          "need_before": 3.680602174818297
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": -0.8161608674824194,
+          "before": {
+            "value": 3.4881594771241833,
+            "goal": 1
+          },
+          "after": {
+            "value": 3.4881594771241833,
+            "goal": 1
+          }
+        }
+      },
+      "day": 1,
+      "day_second": 560
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 124,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": true,
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 124,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 561000000,
+            "pending_action": true,
+            "reason": "busy",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.6694507036697194,
+                6.755593329110696
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_a": {
+          "in_camp_ticks": 70,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 43,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.7454120860086534,
+              6.916991608182922
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 42,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 561000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.6694507036697194,
+                6.755593329110696
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.7454120860086534,
+              6.916991608182922
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 121,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              2.2763798748162536,
+              7.841680332915584
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": true,
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 121,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 561000000,
+            "pending_action": true,
+            "reason": "busy",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.6694507036697194,
+                6.755593329110696
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              2.2763798748162536,
+              7.841680332915584
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 688000000,
+      "processing_inputs": {},
+      "caller": "npc_d",
+      "created_us": 560000000,
+      "offered": {},
+      "kind": 8,
+      "id": "camp-call:npc_d:560000000",
+      "direction": "buy",
+      "addressee": null,
+      "row": null,
+      "day": 1,
+      "day_second": 560
+    },
+    {
+      "peers": {
+        "npc_a": {
+          "in_camp_ticks": 70,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 43,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.7454120860086534,
+              6.916991608182922
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 42,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 562000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8138481665195823,
+                6.651913296388684
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.7454120860086534,
+              6.916991608182922
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 107,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.6694507036697194,
+              6.755593329110696
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 106,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 562000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8138481665195823,
+                6.651913296388684
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.6694507036697194,
+              6.755593329110696
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 122,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              1.8713715417337151,
+              7.555544753696136
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": true,
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 122,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 562000000,
+            "pending_action": true,
+            "reason": "busy",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8138481665195823,
+                6.651913296388684
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              1.8713715417337151,
+              7.555544753696136
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 689000000,
+      "processing_inputs": {},
+      "caller": "npc_b",
+      "created_us": 561000000,
+      "offered": {},
+      "kind": 8,
+      "id": "camp-call:npc_b:561000000",
+      "direction": "buy",
+      "addressee": null,
+      "row": null,
+      "day": 1,
+      "day_second": 561
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 125,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 124,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 567000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.3558356753973836,
+                6.287141019181749
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_a": {
+          "in_camp_ticks": 70,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 43,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.7454120860086534,
+              6.916991608182922
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 42,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 567000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.3558356753973836,
+                6.287141019181749
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.7454120860086534,
+              6.916991608182922
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 107,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.6694507036697194,
+              6.755593329110696
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 106,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 567000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.3558356753973836,
+                6.287141019181749
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.6694507036697194,
+              6.755593329110696
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 694000000,
+      "processing_inputs": {},
+      "caller": "npc_c",
+      "created_us": 566000000,
+      "offered": {},
+      "kind": 8,
+      "id": "camp-call:npc_c:566000000",
+      "direction": "buy",
+      "addressee": null,
+      "row": null,
+      "day": 1,
+      "day_second": 566
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 126,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 125,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 689000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.20959521379418472,
+                6.987954796218993
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                3,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8147413126478684,
+              6.9368606077830615
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 689000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.20959521379418472,
+                6.987954796218993
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                3,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.8147413126478684,
+              6.9368606077830615
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.3558356753973836,
+              6.287141019181749
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 689000000,
+            "pending_action": false,
+            "reason": "no_supply",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.20959521379418472,
+                6.987954796218993
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                3,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "open_terms": true,
+            "position": [
+              0.3558356753973836,
+              6.287141019181749
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "supplies": [],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 816000000,
+      "processing_inputs": {},
+      "caller": "npc_a",
+      "created_us": 688000000,
+      "offered": {},
+      "kind": 8,
+      "id": "camp-call:npc_a:688000000",
+      "direction": "buy",
+      "addressee": null,
+      "row": null,
+      "day": 1,
+      "day_second": 688
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 126,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 125,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 689000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8147413126478684,
+                6.9368606077830615
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_a": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 126,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -0.20959521379418472,
+              6.987954796218993
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 125,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 689000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8147413126478684,
+                6.9368606077830615
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -0.20959521379418472,
+              6.987954796218993
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.3558356753973836,
+              6.287141019181749
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 689000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8147413126478684,
+                6.9368606077830615
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.3558356753973836,
+              6.287141019181749
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 816000000,
+      "processing_inputs": null,
+      "caller": "npc_d",
+      "created_us": 688000000,
+      "offered": {
+        "3": 1
+      },
+      "kind": 3,
+      "id": "camp-intent:npc_d:688000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 3,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 2.661233889277102,
+          "waste_before": 0,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.08583634211766293,
+            1.6264993661193154e-7,
+            0.06406386200748827
+          ],
+          "total": 0.5423384760577823,
+          "security": 0.5443384760577823,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 0,
+          "waste_after": 0,
+          "need_before": 2.661233889277102
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": -0.6643974585990138,
+          "before": {
+            "value": 4.692959477124183,
+            "goal": 1
+          },
+          "after": {
+            "value": 4.692959477124183,
+            "goal": 1
+          }
+        }
+      },
+      "day": 1,
+      "day_second": 688
+    },
+    {
+      "peers": {
+        "npc_a": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 126,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -0.20959521379418472,
+              6.987954796218993
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 125,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 690000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8138481665195823,
+                6.651913296388684
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -0.20959521379418472,
+              6.987954796218993
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8147413126478684,
+              6.9368606077830615
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 690000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8138481665195823,
+                6.651913296388684
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.8147413126478684,
+              6.9368606077830615
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.3558356753973836,
+              6.287141019181749
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 690000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8138481665195823,
+                6.651913296388684
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.3558356753973836,
+              6.287141019181749
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 817000000,
+      "processing_inputs": null,
+      "caller": "npc_b",
+      "created_us": 689000000,
+      "offered": {
+        "1": 1
+      },
+      "kind": 1,
+      "id": "camp-intent:npc_b:689000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 1,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 3.0103302967738355,
+          "waste_before": 0,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.08286949969093568,
+            1.1891346695928486e-7,
+            0.0639151374442544
+          ],
+          "total": 1.267245407620943,
+          "security": 0.5768346355304281,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 0.6924107720905148,
+          "waste_after": 0,
+          "need_before": 3.0103302967738355
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": -0.7855704818829718,
+          "before": {
+            "value": 3.46924183006536,
+            "goal": 1
+          },
+          "after": {
+            "value": 4.161652602155875,
+            "goal": 8
+          }
+        }
+      },
+      "day": 1,
+      "day_second": 689
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 126,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 125,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 696000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.49658547211153964,
+                5.811701632099606
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.8138481665195823,
+              6.651913296388684
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_a": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 126,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -0.20959521379418472,
+              6.987954796218993
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 125,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 696000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.49658547211153964,
+                5.811701632099606
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -0.20959521379418472,
+              6.987954796218993
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.8147413126478684,
+              6.9368606077830615
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 696000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.49658547211153964,
+                5.811701632099606
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.8147413126478684,
+              6.9368606077830615
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 823000000,
+      "processing_inputs": null,
+      "caller": "npc_c",
+      "created_us": 695000000,
+      "offered": {
+        "1": 1
+      },
+      "kind": 1,
+      "id": "camp-intent:npc_c:695000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 1,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 4.385801819633406,
+          "waste_before": 0,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.08445475282825773,
+            1.4302803111318373e-7,
+            0.0637009899702479
+          ],
+          "total": 0.7080538412261721,
+          "security": 0.5589569863714923,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 0.15109685485467983,
+          "waste_after": 0,
+          "need_before": 4.385801819633406
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": 0.04636449592068281,
+          "before": {
+            "value": 2.970324183006536,
+            "goal": 1
+          },
+          "after": {
+            "value": 3.1214210378612157,
+            "goal": 8
+          }
+        }
+      },
+      "day": 1,
+      "day_second": 695
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.3516910166349291,
+              6.83214149828337
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 817000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.20959521379418472,
+                6.987954796218993
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                3,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.3516910166349291,
+              6.83214149828337
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.9974473558994531,
+              7.146951948517979
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 817000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.20959521379418472,
+                6.987954796218993
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                3,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.9974473558994531,
+              7.146951948517979
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.49658547211153964,
+              5.811701632099606
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 817000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.20959521379418472,
+                6.987954796218993
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                3,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "fish"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.49658547211153964,
+              5.811701632099606
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "fish"
+          }
+        }
+      },
+      "expires_us": 944000000,
+      "processing_inputs": null,
+      "caller": "npc_a",
+      "created_us": 816000000,
+      "offered": {
+        "3": 1
+      },
+      "kind": 3,
+      "id": "camp-intent:npc_a:816000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 3,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 1.7862577271836773,
+          "waste_before": 0.0009342124729299379,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.09035451321099901,
+            2.2882496438111995e-7,
+            0.05816187134329663
+          ],
+          "total": 0.5440152397440337,
+          "security": 0.5460152397440337,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 0,
+          "waste_after": 0.09342124729299368,
+          "need_before": 1.6937706923636133
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": -1.2035645456576718,
+          "before": {
+            "value": 3.4881594771241833,
+            "goal": 1
+          },
+          "after": {
+            "value": 3.4881594771241833,
+            "goal": 1
+          }
+        }
+      },
+      "day": 1,
+      "day_second": 816
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -1.7939256271207686,
+              2.4335128058574873
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 1234000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.6401581951193122,
+                6.8795411401027415
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -1.7939256271207686,
+              2.4335128058574873
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_a": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.39009742536367853,
+              7.469089513516664
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 1234000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.6401581951193122,
+                6.8795411401027415
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.39009742536367853,
+              7.469089513516664
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              1.3914729643703911,
+              5.254248182171573
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 1234000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.6401581951193122,
+                6.8795411401027415
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                2,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              1.3914729643703911,
+              5.254248182171573
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        }
+      },
+      "expires_us": 1361000000,
+      "processing_inputs": null,
+      "caller": "npc_d",
+      "created_us": 1233000000,
+      "offered": {
+        "1": 1
+      },
+      "kind": 1,
+      "id": "camp-intent:npc_d:1233000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 1,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 1.4238870898540168,
+          "waste_before": 0.000394924145961196,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.08982732346772324,
+            1.9261609305191497e-7,
+            0.040574520958831635
+          ],
+          "total": 0.6191479365608255,
+          "security": 0.6211479365608255,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 0,
+          "waste_after": 0.000394924145961196,
+          "need_before": 1.4238870898540168
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": -0.17350163597845825,
+          "before": {
+            "value": 4.692959477124183,
+            "goal": 1
+          },
+          "after": {
+            "value": 4.692959477124183,
+            "goal": 1
+          }
+        }
+      },
+      "day": 1,
+      "day_second": 1233
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -1.7939256271207686,
+              2.4335128058574873
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 1539000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.5959064725214838,
+                6.8237829240834715
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                3,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -1.7939256271207686,
+              2.4335128058574873
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_a": {
+          "in_camp_ticks": 72,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 61,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.39009742536367853,
+              7.469089513516664
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 60,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 1539000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.5959064725214838,
+                6.8237829240834715
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                3,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.39009742536367853,
+              7.469089513516664
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.7468032324312192,
+              7.323890075508644
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 1539000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.5959064725214838,
+                6.8237829240834715
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                3,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.7468032324312192,
+              7.323890075508644
+            ],
+            "item_offer": false,
+            "stock": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        }
+      },
+      "expires_us": 1666000000,
+      "processing_inputs": null,
+      "caller": "npc_c",
+      "created_us": 1538000000,
+      "offered": {
+        "3": 1
+      },
+      "kind": 3,
+      "id": "camp-intent:npc_c:1538000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 3,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 1.1899406946012876,
+          "waste_before": 0.0005277294497131542,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.07951486192086175,
+            2.0344576786191607e-7,
+            0.030652364401261054
+          ],
+          "total": 0.789975173350844,
+          "security": 0.6465743741577035,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 0.14540079919314053,
+          "waste_after": 0.052772944971315364,
+          "need_before": 1.1376954790796854
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": -1.2642789990003485,
+          "before": {
+            "value": 2.970324183006536,
+            "goal": 1
+          },
+          "after": {
+            "value": 3.1157249821996764,
+            "goal": 8
+          }
+        }
+      },
+      "day": 1,
+      "day_second": 1538
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -1.8906050543117663,
+              2.4673678913424286
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 25364000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8234624199958728,
+                5.369055962594877
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                4,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "process_food"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -1.8906050543117663,
+              2.4673678913424286
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_a": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -3.702632863821573,
+              2.376792763095366
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 25364000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8234624199958728,
+                5.369055962594877
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                4,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "process_food"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -3.702632863821573,
+              2.376792763095366
+            ],
+            "item_offer": false,
+            "stock": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -0.25281568944541416,
+              2.4080247874458607
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 25364000000,
+            "pending_action": false,
+            "reason": "sale_weight_nonpositive",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.8234624199958728,
+                5.369055962594877
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                4,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "process_food"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -0.25281568944541416,
+              2.4080247874458607
+            ],
+            "item_offer": false,
+            "weight_without_kitchen": -1.1236497192772332,
+            "stock": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        }
+      },
+      "expires_us": 25491000000,
+      "processing_inputs": null,
+      "caller": "npc_d",
+      "created_us": 25363000000,
+      "offered": {
+        "3": 1
+      },
+      "kind": 3,
+      "id": "camp-intent:npc_d:25363000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 3,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 2.7410466778655866,
+          "waste_before": 0.00011330397664956237,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.0949455308352237,
+            0.2598202769475212,
+            0.021432212100992172
+          ],
+          "total": 2.162888829732054,
+          "security": 0.7792337196733818,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 1.3856551100586718,
+          "waste_after": 0.05665198832478113,
+          "need_before": 2.684507993517455
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": 0.4251921772930227,
+          "before": {
+            "value": 1.747768659911125,
+            "goal": 4
+          },
+          "after": {
+            "value": 3.133423769969797,
+            "goal": 8
+          }
+        }
+      },
+      "day": 2,
+      "day_second": 8083
+    },
+    {
+      "peers": {
+        "npc_a": {
+          "in_camp_ticks": 51,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 37,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.1250503024223662,
+              7.514847326255711
+            ],
+            "item_offer": false,
+            "stock": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 36,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 35074000000,
+            "pending_action": false,
+            "reason": "sale_weight_nonpositive",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.4115687113922676,
+                7.030081995418994
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.1250503024223662,
+              7.514847326255711
+            ],
+            "item_offer": false,
+            "weight_without_kitchen": -0.9261317229370796,
+            "stock": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 83,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 56,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              1.1453463666121986,
+              5.000709401381042
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 55,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 35074000000,
+            "pending_action": false,
+            "reason": "sale_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.4115687113922676,
+                7.030081995418994
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              1.1453463666121986,
+              5.000709401381042
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.17564983866910516,
+              2.446706989172452
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 35074000000,
+            "pending_action": false,
+            "reason": "sale_weight_nonpositive",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.4115687113922676,
+                7.030081995418994
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.17564983866910516,
+              2.446706989172452
+            ],
+            "item_offer": false,
+            "weight_without_kitchen": -1.134056079504936,
+            "stock": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        }
+      },
+      "expires_us": 35201000000,
+      "processing_inputs": null,
+      "caller": "npc_b",
+      "created_us": 35073000000,
+      "offered": {
+        "3": 1
+      },
+      "kind": 3,
+      "id": "camp-intent:npc_b:35073000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 3,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 2.81767984137109,
+          "waste_before": 0,
+          "relationship": 0,
+          "nutrient_demand": [
+            0,
+            0.8423368370139589,
+            0.08959681774865784
+          ],
+          "total": 3.7628518944624725,
+          "security": 0.8033393097457555,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 2.9615125847167167,
+          "waste_after": 0,
+          "need_before": 2.81767984137109
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": 0.9087484864275281,
+          "before": {
+            "value": 1.4987398692810456,
+            "goal": 4
+          },
+          "after": {
+            "value": 4.460252453997763,
+            "goal": 8
+          }
+        }
+      },
+      "day": 3,
+      "day_second": 513
+    },
+    {
+      "peers": {
+        "npc_b": {
+          "in_camp_ticks": 0,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 0,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "fish",
+            "in_camp": false,
+            "meeting": false,
+            "position": [
+              10.563520558059846,
+              2.697009350892744
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": true,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": true,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 0,
+          "attempt": null
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              1.0137344864010915,
+              7.132582178511173
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 86783000000,
+            "pending_action": false,
+            "reason": "sale_weight_nonpositive",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.7952739251883889,
+                6.918185712839394
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                3,
+                4,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              1.0137344864010915,
+              7.132582178511173
+            ],
+            "item_offer": false,
+            "weight_without_kitchen": -0.7537620042051831,
+            "stock": [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              1.0619212715580837,
+              7.087530787156144
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 86783000000,
+            "pending_action": false,
+            "reason": "sale_weight_nonpositive",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                -0.7952739251883889,
+                6.918185712839394
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                3,
+                4,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "rest"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              1.0619212715580837,
+              7.087530787156144
+            ],
+            "item_offer": false,
+            "weight_without_kitchen": -1.192843332269035,
+            "stock": [
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        }
+      },
+      "expires_us": 86910000000,
+      "processing_inputs": null,
+      "caller": "npc_a",
+      "created_us": 86782000000,
+      "offered": {
+        "3": 1
+      },
+      "kind": 3,
+      "id": "camp-intent:npc_a:86782000000",
+      "direction": "sell",
+      "addressee": null,
+      "row": {
+        "forecast_stage": "conditional_agreement",
+        "quantity": 1,
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": 3,
+        "terms_source": "requested_terms",
+        "experience_peer": null,
+        "payment_observed": false,
+        "gradient": {
+          "waste_relief": 0,
+          "need_after": 2.3466514934035017,
+          "waste_before": 0.0004135673282214044,
+          "relationship": 0,
+          "nutrient_demand": [
+            0.013144047253505637,
+            0.7514061137319632,
+            0.05220719492545981
+          ],
+          "total": 2.199765624939716,
+          "security": 0,
+          "aid": 0,
+          "investment": 0,
+          "cost": -0.002,
+          "material": 2.201765624939716,
+          "waste_after": 0.0004135673282214044,
+          "need_before": 2.3466514934035017
+        },
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "use_transition": {
+          "correction": 0.31768093052388235,
+          "before": {
+            "value": 1.2442105140043378,
+            "goal": 4
+          },
+          "after": {
+            "value": 3.445976138944054,
+            "goal": 8
+          }
+        }
+      },
+      "day": 6,
+      "day_second": 382
+    },
+    {
+      "peers": {
+        "npc_a": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              -3.811839722233046,
+              2.441583185674752
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 149270000000,
+            "pending_action": false,
+            "reason": "requested_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.9854885784644549,
+                5.8302582499321165
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                3,
+                4,
+                7,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "process_food"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              -3.811839722233046,
+              2.441583185674752
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_d": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              1.820404945362116,
+              2.445135503357815
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 149270000000,
+            "pending_action": false,
+            "reason": "requested_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.9854885784644549,
+                5.8302582499321165
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                3,
+                4,
+                7,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "process_food"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              1.820404945362116,
+              2.445135503357815
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        },
+        "npc_c": {
+          "in_camp_ticks": 127,
+          "ticks": 127,
+          "awake_free_in_camp_ticks": 127,
+          "first_window": {
+            "item_social_pending": false,
+            "focus_action": "rest",
+            "in_camp": true,
+            "meeting": false,
+            "position": [
+              0.30523362862645403,
+              2.3704489599871055
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "aid_delivery": false,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "pending_action": false,
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_working": false,
+            "held": []
+          },
+          "after_heard_awake_free_ticks": 126,
+          "attempt": {
+            "in_camp": true,
+            "meeting": false,
+            "aid_delivery": false,
+            "us": 149270000000,
+            "pending_action": false,
+            "reason": "requested_kind_not_recalled",
+            "caller_state": {
+              "item_social_pending": false,
+              "held": [],
+              "in_camp": true,
+              "busy": false,
+              "meeting": false,
+              "position": [
+                0.9854885784644549,
+                5.8302582499321165
+              ],
+              "sleeping": false,
+              "hearing": true,
+              "item_offer": false,
+              "social_pending": false,
+              "work_wait": false,
+              "stock": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "processing_progress": [
+                0,
+                0
+              ],
+              "alive": true,
+              "aid_delivery": false,
+              "recall": [
+                1,
+                3,
+                4,
+                7,
+                8
+              ],
+              "pending_action": false,
+              "focus_working": false,
+              "focus_action": "process_food"
+            },
+            "focus_working": false,
+            "item_social_pending": false,
+            "held": [],
+            "position": [
+              0.30523362862645403,
+              2.3704489599871055
+            ],
+            "item_offer": false,
+            "stock": [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "alive": true,
+            "recall": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "busy": false,
+            "sleeping": false,
+            "hearing": true,
+            "social_pending": false,
+            "work_wait": false,
+            "processing_progress": [
+              0,
+              0
+            ],
+            "focus_action": "rest"
+          }
+        }
+      },
+      "expires_us": 149397000000,
+      "processing_inputs": {},
+      "caller": "npc_b",
+      "created_us": 149269000000,
+      "offered": {},
+      "kind": 7,
+      "id": "camp-call:npc_b:149269000000",
+      "direction": "buy",
+      "addressee": null,
+      "row": null,
+      "day": 9,
+      "day_second": 11029
+    }
+  ]
+}
