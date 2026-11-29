@@ -143,7 +143,7 @@ scarce局所条件はE初期果実2個・教育3日各1個・教育後補充0。
 ## 既に名前付きの設定
 
 - `src/data/food_ids.jl`: `FOOD_PROCESS_TICKS`。生ドングリ／生魚は各120作業tick。
-- `src/lw/world/food_quality.jl`: `FOOD_LIFETIME_DAYS`。果実5日、生ドングリ30日等。
+- `src/lw/world/food_quality.jl`: `FOOD_LIFETIME_DAYS`。果実5日、未加工ドングリ360日、加工済みドングリ10日等。未加工ドングリは乾燥保管済みとする暫定世界設定（乾燥工程は省略）。既存保存ロットの期限は変更しない。
 - `src/body/digestion.jl`: 栄養組成、`NUTRIENT_TARGET`等の身体・味設定。
 - `experiments/fishing/river_scene.jl`: 地図別釣果率。世界の実験条件であり、個体の予測や感度ではない。
 
@@ -1389,3 +1389,6 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 将来備蓄の局所評価: experiments/social_relationships/future_stock_local.jlのSTOCK_OUTLOOK_RULE（3日、不足重み1、手間重み0.1）。通常LWには未接続。[実験結果](LW_Future_Stock_Local_20261129.md)。
 
 通常備蓄予測: trade_stock_outlook=false。TRADE_STOCK_RULE（3区分、不足1、手間0.1）、既存forecast_interval_usで材料更新。[接続](LW_Stock_Outlook_Run_20261129.md)。
+
+- 2026-11-29: `FOOD_RETENTION_PRIOR` の未加工ドングリは1日当たり0.999（従来0.99）。加工済みは0.97のまま。本人の暫定的な保存見込みで、世界の正確な期限は参照せず、観測・経験で補正する。
+

@@ -140,7 +140,9 @@ function food_storage_survival(map,kind,days_ahead)
     end
     e===nothing || days_ahead<e["shortest_observed_days"] ? prior : prior/(1+failures+get(e,"loss_weight",0.))
 end
-const FOOD_RETENTION_PRIOR=Dict("red_round_fruit"=>.9,"red_flesh"=>.7,"brown_capped_ovoid"=>.99,"brown_meal"=>.97,"silver_fish"=>.5,"roasted_fish"=>.5,"salt_grilled_fish"=>.5)
+# Subjective per-day prior for dried raw acorns; provisional, refined by experience.
+# Not a preview of exact world deadlines (0.999^360 is about 0.70).
+const FOOD_RETENTION_PRIOR=Dict("red_round_fruit"=>.9,"red_flesh"=>.7,"brown_capped_ovoid"=>.999,"brown_meal"=>.97,"silver_fish"=>.5,"roasted_fish"=>.5,"salt_grilled_fish"=>.5)
 
 # One shared meal budget for all foods, rather than one whole budget per kind.
 function food_expiry_forecast(map,body,gut;now=nothing,day_us=nothing,delay_seconds=0.)
@@ -167,3 +169,4 @@ function food_expected_waste(counts,forecast;units=nothing)
     end
     loss
 end
+
