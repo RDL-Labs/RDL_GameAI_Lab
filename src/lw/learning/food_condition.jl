@@ -3,6 +3,30 @@
 food_condition_state()=D("views"=>D(),"pending"=>Any[],"conditions"=>D(),"storage"=>D(),"records"=>Any[],"next_us"=>0,"day"=>-1)
 # Initial sensory prior, isolated game assumption, not forced refusal or toxicity.
 const FOOD_APPEARANCE_AVERSION=Dict("grey_flesh"=>8.0)
+# Dimensionless importance of one meal-equivalent of unexpected loss. Provisional
+# game learning gain; no body debit and no penalty on successful acquisition.
+const FOOD_STORAGE_LOSS_GAIN=1.0
+function food_storage_loss_forecast(map,kind)
+    fish_kinds=(RDLBody.FISH_FOOD,RDLBody.COOKED_FISH,RDLBody.SALTED_FISH)
+    kind in fish_kinds || return nothing
+    experiences=get(map,"food_taste_experiences",D())
+    energy_sum=0.;samples=0.
+    # Known processing relation permits recalling fish nutrition from a tasted
+    # preparation. Unknown fish receives no nutrition from the world catalogue.
+    for fish_kind in fish_kinds, quality in 1:4
+        experience=get(experiences,food_taste_key(fish_kind,quality),nothing)
+        experience===nothing && continue
+        haskey(experience,"composition") || continue
+        n=get(experience,"samples",0)
+        energy_sum+=n*sum(experience["composition"])*RDLBody.MEAL_ENERGY;samples+=n
+    end
+    samples>0 || return nothing
+    method=get(get(get(map,"acquisition",D()),"methods",D()),"fishing",nothing)
+    successes=method===nothing ? 0 : get(method,"energy_successes",0)
+    effort=successes>0 ? get(method,"spent_energy",0.)/successes : 0.
+    D("energy"=>energy_sum/samples,"effort"=>effort,"effort_known"=>successes>0 && haskey(method,"spent_energy"),
+      "survival"=>food_storage_survival(map,kind,1))
+end
 function food_condition_aversion(map,kind)
     appearance=RDLBody.FOOD_APPEARANCE[kind]
     prior=get(FOOD_APPEARANCE_AVERSION,appearance,0.)
@@ -21,6 +45,10 @@ function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=n
     held=[count(==(k),inventory) for k in RDLBody.FOOD_KIND_IDS]
     for (scope,counts) in (("held",held),("stored",at_home ? stores : nothing))
         counts===nothing && continue
+        decreased_kinds=count(RDLBody.FOOD_KIND_IDS) do observed_kind
+            previous=get(s["views"],scope*":"*string(observed_kind),nothing)
+            observed_kind!=RDLBody.SPOILED_FOOD && previous!==nothing && previous["fresh"]>counts[observed_kind]
+        end
         for kind in RDLBody.FOOD_KIND_IDS
         kind==RDLBody.SPOILED_FOOD && continue
         key=scope*":"*string(kind)
@@ -30,12 +58,23 @@ function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=n
         if old!==nothing && day>old["day"] && old["fresh"]>fresh && bad>old["changed"]
             push!(s["pending"],D("source_kind"=>kind,"appearance"=>RDLBody.FOOD_APPEARANCE[RDLBody.SPOILED_FOOD],
                 "scope"=>scope,"observed_condition"=>get(get(get(s,"visual_conditions",D()),string(kind),D()),"condition",nothing),"observed_after_days"=>day-since,"us"=>now,"confirmed"=>false))
+            # Quantity remains a visible-change hypothesis, not a hidden lot ID.
+            pending=last(s["pending"])
+            pending["observed_quantity"]=min(old["fresh"]-fresh,bad-old["changed"])
+            loss_forecast=get(old,"loss_forecast",nothing)
+            if loss_forecast!==nothing && decreased_kinds==1
+                pending["loss_forecast"]=copy(loss_forecast)
+                pending["gross_loss"]=pending["observed_quantity"]*(loss_forecast["energy"]+loss_forecast["effort"])
+                elapsed_days=day-old["day"]
+                pending["unexpected_loss"]=pending["gross_loss"]*loss_forecast["survival"]^elapsed_days
+            end
             # Visible change is evidence for loss of the former state, even if
             # the actor disposes of the result instead of testing edibility.
             food_storage_failure!(s,last(s["pending"]))
             length(s["pending"])>16 && popfirst!(s["pending"])
         end
         s["views"][key]=D("fresh"=>fresh,"changed"=>bad,"day"=>day,"since_day"=>since)
+        fresh>0 && (s["views"][key]["loss_forecast"]=food_storage_loss_forecast(map,kind))
         end
     end
     if foods!==nothing && foods.game.age.enabled
@@ -54,6 +93,8 @@ function food_storage_failure!(s,p)
     get(p,"storage_learned",false) && return
     model=get!(() -> D("unusable_episodes"=>0,"shortest_observed_days"=>typemax(Int)),s["storage"],string(p["source_kind"]))
     model["unusable_episodes"]+=1
+    model["unexpected_loss"]=get(model,"unexpected_loss",0.)+get(p,"unexpected_loss",0.)
+    model["loss_weight"]=get(model,"loss_weight",0.)+FOOD_STORAGE_LOSS_GAIN*get(p,"unexpected_loss",0.)/RDLBody.MEAL_ENERGY
     model["shortest_observed_days"]=min(model["shortest_observed_days"],max(1,p["observed_after_days"]))
     cue=get(p,"observed_condition",nothing)
     if cue!==nothing
@@ -97,7 +138,7 @@ function food_storage_survival(map,kind,days_ahead)
         # Specific visual experience refines the general retention hypothesis.
         failures=.5failures+.5specific
     end
-    e===nothing || days_ahead<e["shortest_observed_days"] ? prior : prior/(1+failures)
+    e===nothing || days_ahead<e["shortest_observed_days"] ? prior : prior/(1+failures+get(e,"loss_weight",0.))
 end
 const FOOD_RETENTION_PRIOR=Dict("red_round_fruit"=>.9,"red_flesh"=>.7,"brown_capped_ovoid"=>.99,"brown_meal"=>.97,"silver_fish"=>.5,"roasted_fish"=>.5,"salt_grilled_fish"=>.5)
 

@@ -1366,6 +1366,10 @@ scene.meal_goalは既定false。src/lw/decision/meal_goal.jlのMEAL_GOAL_RULEは
 
 # 倉庫異臭（2026-11-29）
 
+魚の腐敗損失: `food_condition.jl` の `FOOD_STORAGE_LOSS_GAIN=1.0`。
+予測外損失を既存MEAL_ENERGYで割った無次元の保管学習重み。暫定ゲーム係数。
+身体消費ではない。詳細は [損失学習](LW_Fish_Spoilage_Loss_20261129.md)。
+
 scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULEに
 感覚減衰・確認範囲・再検討間隔・確認費用・記録上限を集約。
 世界/感覚の近似であり生理実測値ではない。詳細は[LW_Store_Odor_20261129.md](LW_Store_Odor_20261129.md)。

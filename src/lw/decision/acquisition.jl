@@ -9,6 +9,7 @@ acquisition_key(method,site)=string(method,":",method=="explore" ? "unknown" : s
 acquisition_episode(seconds)=D("forecast"=>max(1.,Float64(seconds)),"elapsed"=>0.,"H"=>0.,"completed"=>0)
 function acquisition_publish!(state,trial;achieved=false)
  elapsed_delta=max(0.,trial["elapsed"]-get(trial,"published_elapsed",0.))
+ energy_delta=max(0.,trial["energy"]-get(trial,"published_energy",0.))
  observed_delta=achieved && !get(trial,"published_success",false) ? 1. : 0.
  for (table,key) in ((state["sites"],trial["key"]),(state["methods"],trial["method"]))
   summary=get!(() -> acquisition_episode(trial["forecast"]),table,key)
@@ -28,12 +29,15 @@ function acquisition_publish!(state,trial;achieved=false)
    forecast_reward_record!(balance,released,reward)
   end
   summary["elapsed"]+=elapsed_delta
+  summary["spent_energy"]=get(summary,"spent_energy",0.)+energy_delta
+  summary["energy_successes"]=get(summary,"energy_successes",0)+Int(observed_delta)
   summary["H"]=balance["H"];summary["trial_id"]=trial["id"]
   summary["status"]=trial["status"]
   observed_delta>0 && (summary["completed"]+=1)
  end
  trial["H"]=state["sites"][trial["key"]]["H"]
  trial["published_elapsed"]=trial["elapsed"]
+ trial["published_energy"]=trial["energy"]
  achieved && (trial["published_success"]=true)
 end
 function acquisition_finish!(map,status,evidence;clear_choice=true)
