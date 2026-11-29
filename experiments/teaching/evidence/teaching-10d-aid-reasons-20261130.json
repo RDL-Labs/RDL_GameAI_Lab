@@ -1,0 +1,2369 @@
+{
+  "run_directory": "C:/Users/ken_m/Documents/Codex/teaching-parent-hold-lw-10d-20261130",
+  "source_commit": "b99169a",
+  "basis": "Saved owner-local forecasts, candidate gradient maps and actual receipts; no replay or source changes.",
+  "requests": [
+    {
+      "requester": "npc_a",
+      "provider": "npc_d",
+      "request_us": 10367000000,
+      "day": 1.0,
+      "outcome": "refuse",
+      "received_kind": null,
+      "own_need": 0.0,
+      "shortfall": 1.9374376864900036,
+      "anxiety": 0.25526293320948545,
+      "self_reliance": {
+        "base_seconds": 22,
+        "confidence": 0.5,
+        "seconds": 44.0,
+        "sugar_forecast": {
+          "rate": 0.003564947847113807,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 44.0,
+          "required": 0.1568577052730075,
+          "pending_sugar": 0.725999999999999,
+          "available": 39.370038948214095,
+          "deficit": 0.0,
+          "runway": 11043.650745154155,
+          "penalty": 0.0,
+          "sugar": 38.644038948214096
+        },
+        "failure": 0.0,
+        "runway": 11043.650745154155,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.01573944333541506,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.1167148473136269
+    },
+    {
+      "requester": "npc_b",
+      "provider": "npc_a",
+      "request_us": 9120000000,
+      "day": 1.0,
+      "outcome": "given",
+      "received_kind": 1,
+      "own_need": 0.0,
+      "shortfall": 0.8584625418303515,
+      "anxiety": 1.0418752319577344E-07,
+      "self_reliance": {
+        "base_seconds": 256,
+        "confidence": 0.5,
+        "seconds": 512.0,
+        "sugar_forecast": {
+          "rate": 0.0030705430121643726,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 512.0,
+          "required": 1.5721180222281588,
+          "pending_sugar": 0.0,
+          "available": 40.4612340322618,
+          "deficit": 0.0,
+          "runway": 13177.224312432405,
+          "penalty": 0.0,
+          "sugar": 40.4612340322618
+        },
+        "failure": 0.0,
+        "runway": 13177.224312432405,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.01281229273649499,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_b",
+      "provider": "npc_a",
+      "request_us": 10236000000,
+      "day": 1.0,
+      "outcome": "given",
+      "received_kind": 4,
+      "own_need": 0.0,
+      "shortfall": 1.4815120952869232,
+      "anxiety": 0.19445320427070406,
+      "self_reliance": {
+        "base_seconds": 133.0,
+        "confidence": 0.16107382550335564,
+        "seconds": 133.0,
+        "sugar_forecast": {
+          "rate": 0.003068050368258468,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 133.0,
+          "required": 0.40805069897837626,
+          "pending_sugar": 3.1587499999999786,
+          "available": 45.41045987743559,
+          "deficit": 0.0,
+          "runway": 14801.08030404082,
+          "penalty": 0.0,
+          "sugar": 42.251709877435616
+        },
+        "failure": 5.208333333333336,
+        "runway": 14801.08030404082,
+        "uncertainty": 0.0
+      },
+      "target_choice_probability": 0.24158128683166566,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_b",
+      "provider": "npc_d",
+      "request_us": 10618000000,
+      "day": 1.0,
+      "outcome": "given",
+      "received_kind": 3,
+      "own_need": 0.0,
+      "shortfall": 1.306188419478298,
+      "anxiety": 0.04261014829020731,
+      "self_reliance": {
+        "base_seconds": 128.0,
+        "confidence": 0.5,
+        "seconds": 256.0,
+        "sugar_forecast": {
+          "rate": 0.0034844882231033526,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 256.0,
+          "required": 0.8920289851144583,
+          "pending_sugar": 6.079999999999961,
+          "available": 51.07999999999996,
+          "deficit": 0.0,
+          "runway": 14659.254596219334,
+          "penalty": 0.0,
+          "sugar": 45.0
+        },
+        "failure": 0.0,
+        "runway": 14659.254596219334,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.013070676262544078,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_b",
+      "provider": "npc_c",
+      "request_us": 86976000000,
+      "day": 6.0,
+      "outcome": "refuse",
+      "received_kind": null,
+      "own_need": 0.0,
+      "shortfall": 6.590441668769078,
+      "anxiety": 1.5835084128310133,
+      "self_reliance": {
+        "base_seconds": 922.0,
+        "confidence": 0.01643835616438392,
+        "seconds": 1844.0,
+        "sugar_forecast": {
+          "rate": 0.00597504265650118,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 1844.0,
+          "required": 11.017978658588175,
+          "pending_sugar": 20.905499999999794,
+          "available": 46.45643273186481,
+          "deficit": 0.0,
+          "runway": 7775.079677685249,
+          "penalty": 0.0,
+          "sugar": 25.550932731865018
+        },
+        "failure": 58.833333333332,
+        "runway": 7775.079677685249,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.6161015479017937,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_b",
+      "provider": "npc_a",
+      "request_us": 142563000000,
+      "day": 9.0,
+      "outcome": "refuse",
+      "received_kind": null,
+      "own_need": 0.561705355411628,
+      "shortfall": 11.63313832261116,
+      "anxiety": 2.1987187781661746,
+      "self_reliance": {
+        "base_seconds": 4791.0,
+        "confidence": 0.036733399925708884,
+        "seconds": 9582.0,
+        "sugar_forecast": {
+          "rate": 0.007342017670120897,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 9582.0,
+          "required": 70.35121331509843,
+          "pending_sugar": 0.0,
+          "available": 5.168478507924734,
+          "deficit": 65.1827348071737,
+          "runway": 703.9588761762851,
+          "penalty": 2.309202373240959,
+          "sugar": 5.168478507924734
+        },
+        "failure": 0.0,
+        "runway": 703.9588761762851,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.7264817729610691,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_d",
+      "provider": "npc_c",
+      "request_us": 7931000000,
+      "day": 1.0,
+      "outcome": "refuse",
+      "received_kind": null,
+      "own_need": 0.0,
+      "shortfall": 0.8577022580535671,
+      "anxiety": 0.0001572916961454275,
+      "self_reliance": {
+        "base_seconds": 256.0,
+        "confidence": 0.06783253842077372,
+        "seconds": 512.0,
+        "sugar_forecast": {
+          "rate": 0.0030697179671621538,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 512.0,
+          "required": 1.5716955991870227,
+          "pending_sugar": 3.118336333253138,
+          "available": 48.11833633325314,
+          "deficit": 0.0,
+          "runway": 15675.165226249384,
+          "penalty": 0.0,
+          "sugar": 45.0
+        },
+        "failure": 12.7421875,
+        "runway": 15675.165226249384,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.3112143762345473,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.2544827064165359
+    },
+    {
+      "requester": "npc_d",
+      "provider": "npc_c",
+      "request_us": 8030000000,
+      "day": 1.0,
+      "outcome": "given",
+      "received_kind": 4,
+      "own_need": 0.0,
+      "shortfall": 0.8236265200184731,
+      "anxiety": 1.7421891711753015E-08,
+      "self_reliance": {
+        "base_seconds": 256.0,
+        "confidence": 0.06613278222681478,
+        "seconds": 512.0,
+        "sugar_forecast": {
+          "rate": 0.00306951019435404,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 512.0,
+          "required": 1.5715892195092684,
+          "pending_sugar": 2.1684431117395424,
+          "available": 47.16844311173954,
+          "deficit": 0.0,
+          "runway": 15366.76542026141,
+          "penalty": 0.0,
+          "sugar": 45.0
+        },
+        "failure": 13.12109375,
+        "runway": 15366.76542026141,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.235767896466177,
+      "own_aid_H_before": 0.2544827064165359,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_d",
+      "provider": "npc_c",
+      "request_us": 8094000000,
+      "day": 1.0,
+      "outcome": "given",
+      "received_kind": 7,
+      "own_need": 0.0,
+      "shortfall": 0.9146226395282704,
+      "anxiety": 0.002407399594082355,
+      "self_reliance": {
+        "base_seconds": 128.0,
+        "confidence": 0.06994535519125683,
+        "seconds": 256.0,
+        "sugar_forecast": {
+          "rate": 0.0030778630586516227,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 256.0,
+          "required": 0.7879329430148154,
+          "pending_sugar": 1.5543707261145916,
+          "available": 46.55437072611459,
+          "deficit": 0.0,
+          "runway": 15125.54972036655,
+          "penalty": 0.0,
+          "sugar": 45.0
+        },
+        "failure": 12.296875,
+        "runway": 15125.54972036655,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.37775683454526837,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_d",
+      "provider": "npc_b",
+      "request_us": 8397000000,
+      "day": 1.0,
+      "outcome": "refuse",
+      "received_kind": null,
+      "own_need": 0.0,
+      "shortfall": 1.189359359425457,
+      "anxiety": 0.005544531716131369,
+      "self_reliance": {
+        "base_seconds": 128.0,
+        "confidence": 0.06705081194342588,
+        "seconds": 256.0,
+        "sugar_forecast": {
+          "rate": 0.0037541516706129678,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 256.0,
+          "required": 0.9610628276769198,
+          "pending_sugar": 0.0,
+          "available": 43.926334628793136,
+          "deficit": 0.0,
+          "runway": 11700.735208074575,
+          "penalty": 0.0,
+          "sugar": 43.926334628793136
+        },
+        "failure": 12.9140625,
+        "runway": 11700.735208074575,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.2918813150743435,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_d",
+      "provider": "npc_b",
+      "request_us": 52655000000,
+      "day": 4.0,
+      "outcome": "refuse",
+      "received_kind": null,
+      "own_need": 0.0,
+      "shortfall": 4.1152315649178695,
+      "anxiety": 0.7322712134483418,
+      "self_reliance": {
+        "base_seconds": 1200.0,
+        "confidence": 0.010126582278481153,
+        "seconds": 2400.0,
+        "sugar_forecast": {
+          "rate": 0.004903220742601617,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 2400.0,
+          "required": 11.767729782243881,
+          "pending_sugar": 21.33449999999981,
+          "available": 50.42195498081004,
+          "deficit": 0.0,
+          "runway": 10283.435649290486,
+          "penalty": 0.0,
+          "sugar": 29.087454980810236
+        },
+        "failure": 96.74999999999864,
+        "runway": 10283.435649290486,
+        "uncertainty": 1.0
+      },
+      "target_choice_probability": 0.44259632480807454,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    },
+    {
+      "requester": "npc_d",
+      "provider": "npc_b",
+      "request_us": 158121000000,
+      "day": 10.0,
+      "outcome": "refuse",
+      "received_kind": null,
+      "own_need": 0.0,
+      "shortfall": 5.0529042785653715,
+      "anxiety": 1.8963144480795981,
+      "self_reliance": {
+        "base_seconds": 2331.203530787599,
+        "confidence": 0.37345792120858134,
+        "seconds": 4457.035139875347,
+        "sugar_forecast": {
+          "rate": 0.004145222513112461,
+          "source": "sugar_and_digestible_carbohydrate",
+          "seconds": 4457.035139875347,
+          "required": 18.475402403544635,
+          "pending_sugar": 0.0,
+          "available": 22.291831165274708,
+          "deficit": 0.0,
+          "runway": 5377.716418059492,
+          "penalty": 0.0,
+          "sugar": 22.291831165274708
+        },
+        "failure": 0.7657747909018262,
+        "runway": 5377.716418059492,
+        "uncertainty": 0.9119030496532986
+      },
+      "target_choice_probability": 0.02232629143458185,
+      "own_aid_H_before": 0.0,
+      "own_aid_H_after": 0.0
+    }
+  ],
+  "responses": [
+    {
+      "actor": "npc_a",
+      "us": 9121000000,
+      "selected": "give:npc_b",
+      "candidates": [
+        {
+          "action": "give",
+          "method": "give:npc_b",
+          "probability": 0.7500150975315855,
+          "base": 1.0986928104575164,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.09869281045751635,
+            "own_need": -0.0,
+            "retention": -0.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "need": 0.0
+          },
+          "feasible": true
+        },
+        {
+          "action": "refuse",
+          "method": "refuse:npc_b",
+          "probability": 0.24998490246841454,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 9122000000,
+          "status": "transferred"
+        }
+      ]
+    },
+    {
+      "actor": "npc_a",
+      "us": 10237000000,
+      "selected": "give:npc_b",
+      "candidates": [
+        {
+          "action": "give",
+          "method": "give:npc_b",
+          "probability": 0.822927441450806,
+          "base": 1.5363084494246912,
+          "components": {
+            "anxiety": -0.00012866306423707722,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.2864371124889283,
+            "own_need": -0.0,
+            "retention": -0.0,
+            "appearance": 0.25
+          },
+          "context": {
+            "distress": 0.25,
+            "need": 0.0,
+            "fear": 0.0
+          },
+          "feasible": true
+        },
+        {
+          "action": "refuse",
+          "method": "refuse:npc_b",
+          "probability": 0.17707255854919401,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 10238000000,
+          "status": "transferred"
+        }
+      ]
+    },
+    {
+      "actor": "npc_a",
+      "us": 142564000000,
+      "selected": "refuse:npc_b",
+      "candidates": [
+        {
+          "action": "refuse",
+          "method": "refuse:npc_b",
+          "probability": 1.0,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        },
+        {
+          "action": "give",
+          "method": "give:npc_b",
+          "probability": 0.0,
+          "base": 2.393121833840569,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.487582434563157,
+            "own_need": -0.09446060072258848,
+            "retention": -0.0,
+            "appearance": 1.0
+          },
+          "context": {
+            "distress": 1.0,
+            "need": 0.04723030036129424,
+            "fear": 0.0
+          },
+          "feasible": false
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 142564000000,
+          "status": "expressed"
+        }
+      ]
+    },
+    {
+      "actor": "npc_b",
+      "us": 8398000000,
+      "selected": "refuse:npc_d",
+      "candidates": [
+        {
+          "action": "give",
+          "method": "give:npc_d",
+          "probability": 0.5246060423699209,
+          "base": 0.09850374064837907,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.09850374064837907,
+            "own_need": -0.0,
+            "retention": -1.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "distress": 0.0,
+            "need": 0.0,
+            "fear": 0.0
+          },
+          "feasible": true
+        },
+        {
+          "action": "refuse",
+          "method": "refuse:npc_d",
+          "probability": 0.4753939576300791,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 8398000000,
+          "status": "expressed"
+        }
+      ]
+    },
+    {
+      "actor": "npc_b",
+      "us": 52656000000,
+      "selected": "refuse:npc_d",
+      "candidates": [
+        {
+          "action": "refuse",
+          "method": "refuse:npc_d",
+          "probability": 1.0,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        },
+        {
+          "action": "give",
+          "method": "give:npc_d",
+          "probability": 0.0,
+          "base": 1.1719529363960528,
+          "components": {
+            "anxiety": -0.09971784653556913,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.27167078293162195,
+            "own_need": -0.0,
+            "retention": -0.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "need": 0.0
+          },
+          "feasible": false
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 52656000000,
+          "status": "expressed"
+        }
+      ]
+    },
+    {
+      "actor": "npc_b",
+      "us": 158122000000,
+      "selected": "refuse:npc_d",
+      "candidates": [
+        {
+          "action": "refuse",
+          "method": "refuse:npc_d",
+          "probability": 1.0,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        },
+        {
+          "action": "give",
+          "method": "give:npc_d",
+          "probability": 0.0,
+          "base": -0.882474251728461,
+          "components": {
+            "anxiety": -2.1535931788634977,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.2716535693117592,
+            "own_need": -0.0005346421767224112,
+            "retention": -0.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "need": 0.0002673210883612056
+          },
+          "feasible": false
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 158122000000,
+          "status": "expressed"
+        }
+      ]
+    },
+    {
+      "actor": "npc_c",
+      "us": 7932000000,
+      "selected": "refuse:npc_d",
+      "candidates": [
+        {
+          "action": "give",
+          "method": "give:npc_d",
+          "probability": 0.5247856439304448,
+          "base": 0.09922390376406676,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.09922390376406676,
+            "own_need": -0.0,
+            "retention": -1.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "distress": 0.0,
+            "need": 0.0,
+            "fear": 0.0
+          },
+          "feasible": true
+        },
+        {
+          "action": "refuse",
+          "method": "refuse:npc_d",
+          "probability": 0.4752143560695552,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 7932000000,
+          "status": "expressed"
+        }
+      ]
+    },
+    {
+      "actor": "npc_c",
+      "us": 8031000000,
+      "selected": "give:npc_d",
+      "candidates": [
+        {
+          "action": "give",
+          "method": "give:npc_d",
+          "probability": 0.5247880910793823,
+          "base": 0.0992337164750958,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.0992337164750958,
+            "own_need": -0.0,
+            "retention": -1.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "distress": 0.0,
+            "need": 0.0,
+            "fear": 0.0
+          },
+          "feasible": true
+        },
+        {
+          "action": "refuse",
+          "method": "refuse:npc_d",
+          "probability": 0.4752119089206177,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 8031000000,
+          "status": "transferred"
+        }
+      ]
+    },
+    {
+      "actor": "npc_c",
+      "us": 8095000000,
+      "selected": "give:npc_d",
+      "candidates": [
+        {
+          "action": "give",
+          "method": "give:npc_d",
+          "probability": 0.5711977089334331,
+          "base": 0.28673944733172774,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.28673944733172774,
+            "own_need": -0.0,
+            "retention": -1.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "distress": 0.0,
+            "need": 0.0,
+            "fear": 0.0
+          },
+          "feasible": true
+        },
+        {
+          "action": "refuse",
+          "method": "refuse:npc_d",
+          "probability": 0.42880229106656687,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 8095000000,
+          "status": "transferred"
+        }
+      ]
+    },
+    {
+      "actor": "npc_c",
+      "us": 86977000000,
+      "selected": "refuse:npc_b",
+      "candidates": [
+        {
+          "action": "refuse",
+          "method": "refuse:npc_b",
+          "probability": 1.0,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        },
+        {
+          "action": "give",
+          "method": "give:npc_b",
+          "probability": 0.0,
+          "base": 0.719389981613074,
+          "components": {
+            "anxiety": -0.34364341941088494,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.09925641343413062,
+            "own_need": -0.036223012410171666,
+            "retention": -0.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "need": 0.018111506205085833
+          },
+          "feasible": false
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 86977000000,
+          "status": "expressed"
+        }
+      ]
+    },
+    {
+      "actor": "npc_d",
+      "us": 10368000000,
+      "selected": "refuse:npc_a",
+      "candidates": [
+        {
+          "action": "refuse",
+          "method": "refuse:npc_a",
+          "probability": 1.0,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        },
+        {
+          "action": "give",
+          "method": "give:npc_a",
+          "probability": 0.0,
+          "base": 1.098553170966964,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.09855317096696407,
+            "own_need": -0.0,
+            "retention": -0.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "need": 0.0
+          },
+          "feasible": false
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 10368000000,
+          "status": "expressed"
+        }
+      ]
+    },
+    {
+      "actor": "npc_d",
+      "us": 10619000000,
+      "selected": "give:npc_b",
+      "candidates": [
+        {
+          "action": "give",
+          "method": "give:npc_b",
+          "probability": 0.7501196571668779,
+          "base": 1.0992505620784412,
+          "components": {
+            "anxiety": -0.0,
+            "baseline": 1.0,
+            "prior_refusal": -0.0,
+            "relation": 0.09925056207844118,
+            "own_need": -0.0,
+            "retention": -0.0,
+            "appearance": 0.0
+          },
+          "context": {
+            "distress": 0.0,
+            "need": 0.0,
+            "fear": 0.0
+          },
+          "feasible": true
+        },
+        {
+          "action": "refuse",
+          "method": "refuse:npc_b",
+          "probability": 0.2498803428331221,
+          "base": 0.0,
+          "components": null,
+          "context": null,
+          "feasible": true
+        }
+      ],
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 10620000000,
+          "status": "transferred"
+        }
+      ]
+    }
+  ],
+  "visual_selected": [
+    {
+      "actor": "npc_a",
+      "us": 10433000000,
+      "selected": "visual_give:npc_b:kind:4",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 1.8475973080594013,
+          "waste_before": 0.06000000000000005,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            1.197830335365562E-06,
+            0.0
+          ],
+          "total": -1.3719817243579473,
+          "security": -0.8833854474923145,
+          "aid": 0.23395906638752398,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -0.8705553432531566,
+          "waste_after": 0.030000000000000027,
+          "need_before": 0.8775973080594013
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_b:kind:4",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 1.8475973080594013,
+          "waste_before": 0.06000000000000005,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            1.197830335365562E-06,
+            0.0
+          ],
+          "total": -1.3719817243579473,
+          "security": -0.8833854474923145,
+          "aid": 0.23395906638752398,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -0.8705553432531566,
+          "waste_after": 0.030000000000000027,
+          "need_before": 0.8775973080594013
+        },
+        "base": -0.8819882513729662,
+        "expected": 0.6428571428571429,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [
+              "2:npc_b|trade_response|need=0.0"
+            ],
+            "probability": 0.3846153846153846,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "2:npc_b|trade_response|need=0.0",
+                "fit": 0.6
+              }
+            ]
+          },
+          "aid": {
+            "ids": [
+              "2:npc_b|aid_received|need=0.0"
+            ],
+            "probability": 0.6875,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 2,
+                "id": "2:npc_b|aid_received|need=0.0",
+                "fit": 0.6
+              }
+            ]
+          }
+        },
+        "target": "npc_b",
+        "temperature": 1.0,
+        "probability": 0.2927659338652334,
+        "prior": -0.0,
+        "learned": 0.0,
+        "relation_weight": 0.3802211934156378,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -0.8819882513729662,
+        "context": {
+          "distress": 0.25,
+          "give_kind": 4,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 10434000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.8922513080594016,
+        "required": 3.581972308059394,
+        "shortfall": 0.9922513080594015,
+        "estimate": {
+          "source": "experience",
+          "samples": 109,
+          "search_seconds": 128,
+          "horizon_seconds": 51840.0,
+          "energy": 182.6655493675256,
+          "search_energy": 0.43713111972402713,
+          "metabolic_rate": 0.0035152086853356785
+        }
+      }
+    },
+    {
+      "actor": "npc_a",
+      "us": 17724000000,
+      "selected": "visual_give:npc_d:kind:3",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 1.1190929907791947,
+          "waste_before": 0.009957578922035928,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            2.291126707452967E-08,
+            0.0
+          ],
+          "total": -0.5285159247843789,
+          "security": -0.7150768460802265,
+          "aid": 0.6660655102012796,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.477504588905432,
+          "waste_after": 0.008957578922035928,
+          "need_before": 0.12009299077919477
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_d:kind:3",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 1.1190929907791947,
+          "waste_before": 0.009957578922035928,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            2.291126707452967E-08,
+            0.0
+          ],
+          "total": -0.5285159247843789,
+          "security": -0.7150768460802265,
+          "aid": 0.6660655102012796,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.477504588905432,
+          "waste_after": 0.008957578922035928,
+          "need_before": 0.12009299077919477
+        },
+        "base": -0.26425796239218946,
+        "expected": 0.5,
+        "MB": {
+          "trade_offer": {
+            "ids": [
+              "1:npc_d|trade_offer|need=0.0"
+            ],
+            "probability": 0.3846153846153846,
+            "matches": [
+              {
+                "state": "adopted",
+                "samples": 1,
+                "id": "1:npc_d|trade_offer|need=0.0",
+                "fit": 0.6
+              }
+            ]
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [
+              "1:npc_d|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0"
+            ],
+            "probability": 0.39469779889089157,
+            "matches": [
+              {
+                "state": "adopted",
+                "samples": 1,
+                "id": "1:npc_d|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0",
+                "fit": 0.5335839287931662
+              }
+            ]
+          }
+        },
+        "target": "npc_d",
+        "temperature": 1.0,
+        "probability": 0.12378710877915704,
+        "prior": -1.3862943611198906,
+        "learned": 0.0,
+        "relation_weight": 0.09899799599198397,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -1.65055232351208,
+        "context": {
+          "distress": 0.875,
+          "give_kind": 3,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 17725000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.03929313034131274,
+        "required": 3.897010411857152,
+        "shortfall": 0.13929313034131274,
+        "estimate": {
+          "source": "bootstrap",
+          "samples": 132,
+          "search_seconds": 22,
+          "horizon_seconds": 51840.0,
+          "energy": 187.4557895025011,
+          "search_energy": 0.06901071584673774,
+          "metabolic_rate": 0.003614714096964783
+        }
+      }
+    },
+    {
+      "actor": "npc_a",
+      "us": 121741000000,
+      "selected": "visual_give:npc_d:kind:3",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 2.8217432488236875,
+          "waste_before": 0.0016266981453336917,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            0.6000453660063505,
+            0.0
+          ],
+          "total": -0.6968345040029403,
+          "security": -0.863368100374353,
+          "aid": 0.6628365082105655,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.4943029118391529,
+          "waste_after": 0.0006266981453336907,
+          "need_before": 1.8227432488236874
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_d:kind:3",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 2.8217432488236875,
+          "waste_before": 0.0016266981453336917,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            0.6000453660063505,
+            0.0
+          ],
+          "total": -0.6968345040029403,
+          "security": -0.863368100374353,
+          "aid": 0.6628365082105655,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.4943029118391529,
+          "waste_after": 0.0006266981453336907,
+          "need_before": 1.8227432488236874
+        },
+        "base": -0.46058966681899055,
+        "expected": 0.6609742545369812,
+        "MB": {
+          "trade_offer": {
+            "ids": [
+              "2:npc_d|trade_offer|distress=1.0,fear=0.0,need=0.08"
+            ],
+            "probability": 0.6344209323078747,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "2:npc_d|trade_offer|distress=1.0,fear=0.0,need=0.08",
+                "fit": 0.7353863729477976
+              }
+            ]
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [
+              "1:npc_d|aid_received|need=0.0"
+            ],
+            "probability": 0.608327067530745,
+            "matches": [
+              {
+                "state": "adopted",
+                "samples": 1,
+                "id": "1:npc_d|aid_received|need=0.0",
+                "fit": 0.5531506445840405
+              }
+            ]
+          }
+        },
+        "target": "npc_d",
+        "temperature": 1.0,
+        "probability": 0.40968215447346734,
+        "prior": -0.0,
+        "learned": 0.09531017980432487,
+        "relation_weight": 0.2759485569257836,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -0.36527948701466567,
+        "context": {
+          "distress": 0.75,
+          "give_kind": 3,
+          "need": 0.0810151220021196,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 121742000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 1.725991766646617,
+        "required": 5.41611655067834,
+        "shortfall": 1.825991766646617,
+        "estimate": {
+          "source": "experience",
+          "samples": 330,
+          "search_seconds": 133,
+          "horizon_seconds": 51840.0,
+          "energy": 247.70540311206324,
+          "search_energy": 0.4140476833039099,
+          "metabolic_rate": 0.004770280776017734
+        }
+      }
+    },
+    {
+      "actor": "npc_b",
+      "us": 10107000000,
+      "selected": "visual_give:npc_a:kind:4",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 1.2643275623742665,
+          "waste_before": 0.13,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            4.986183517481776E-07,
+            0.0
+          ],
+          "total": -1.8456621971821237,
+          "security": -0.710435719910674,
+          "aid": 0.21771897498829196,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -1.5009454522597416,
+          "waste_after": 0.09999999999999998,
+          "need_before": 0.29432756237426627
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_a:kind:4",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 1.2643275623742665,
+          "waste_before": 0.13,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            4.986183517481776E-07,
+            0.0
+          ],
+          "total": -1.8456621971821237,
+          "security": -0.710435719910674,
+          "aid": 0.21771897498829196,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -1.5009454522597416,
+          "waste_after": 0.09999999999999998,
+          "need_before": 0.29432756237426627
+        },
+        "base": -0.9228310985910618,
+        "expected": 0.5,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [
+              "2:npc_a|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0"
+            ],
+            "probability": 0.623660407253632,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "2:npc_a|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0",
+                "fit": 0.6571745818780881
+              }
+            ]
+          }
+        },
+        "target": "npc_a",
+        "temperature": 1.0,
+        "probability": 0.13490205082865983,
+        "prior": -0.6931471805599453,
+        "learned": 0.0,
+        "relation_weight": 0.2844141846156473,
+        "method_penalty": 0.0,
+        "action": "give",
+        "log_weight": -1.6159782791510071,
+        "context": {
+          "distress": 0.25,
+          "give_kind": 4,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 10107000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.42265456237426646,
+        "required": 3.043702562374274,
+        "shortfall": 0.5226545623742664,
+        "estimate": {
+          "source": "bootstrap",
+          "samples": 155,
+          "search_seconds": 256,
+          "horizon_seconds": 51840.0,
+          "energy": 161.61308398170104,
+          "search_energy": 2.56,
+          "metabolic_rate": 0.0030681536261902204
+        }
+      }
+    },
+    {
+      "actor": "npc_b",
+      "us": 10407000000,
+      "selected": "visual_give:npc_a:kind:4",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 1.2884553239348118,
+          "waste_before": 0.13,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            5.026425481033612E-07,
+            0.0
+          ],
+          "total": -1.8302131235050627,
+          "security": -0.7139691139013767,
+          "aid": 0.23670144431834989,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -1.5009454539220357,
+          "waste_after": 0.09999999999999998,
+          "need_before": 0.3184553239348116
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_a:kind:4",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 1.2884553239348118,
+          "waste_before": 0.13,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            5.026425481033612E-07,
+            0.0
+          ],
+          "total": -1.8302131235050627,
+          "security": -0.7139691139013767,
+          "aid": 0.23670144431834989,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -1.5009454539220357,
+          "waste_after": 0.09999999999999998,
+          "need_before": 0.3184553239348116
+        },
+        "base": -1.2201420823367084,
+        "expected": 0.6666666666666666,
+        "MB": {
+          "trade_offer": {
+            "ids": [
+              "2:npc_a|trade_offer|distress=0.0,fear=0.0,need=0.0"
+            ],
+            "probability": 0.36549232947183213,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "2:npc_a|trade_offer|distress=0.0,fear=0.0,need=0.0",
+                "fit": 0.7360355317034587
+              }
+            ]
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [
+              "2:npc_a|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0"
+            ],
+            "probability": 0.6982816382367232,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 2,
+                "id": "2:npc_a|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0",
+                "fit": 0.6571745818780881
+              }
+            ]
+          }
+        },
+        "target": "npc_a",
+        "temperature": 1.0,
+        "probability": 0.11365986755531525,
+        "prior": -0.6931471805599453,
+        "learned": 0.09531017980432487,
+        "relation_weight": 0.396399613850141,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -1.8179790830923288,
+        "context": {
+          "distress": 0.25,
+          "give_kind": 4,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 10408000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.5470625139348116,
+        "required": 2.8803303239348197,
+        "shortfall": 0.6470625139348116,
+        "estimate": {
+          "source": "bootstrap",
+          "samples": 159,
+          "search_seconds": 133.0,
+          "horizon_seconds": 51973.0,
+          "energy": 160.21321295739278,
+          "search_energy": 0.06897764298734428,
+          "metabolic_rate": 0.0030812967370443395
+        }
+      }
+    },
+    {
+      "actor": "npc_b",
+      "us": 10835000000,
+      "selected": "visual_give:npc_a:kind:1",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 0.9415653864263587,
+          "waste_before": 0.11826163337085391,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            6.628069721496359E-07,
+            0.0
+          ],
+          "total": -1.4129462282472431,
+          "security": -0.8577773212195783,
+          "aid": 0.22571496075923236,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -0.9288838677868972,
+          "waste_after": 0.027178490011256193,
+          "need_before": 0.03264852978595645
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_a:kind:1",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 0.9415653864263587,
+          "waste_before": 0.11826163337085391,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            6.628069721496359E-07,
+            0.0
+          ],
+          "total": -1.4129462282472431,
+          "security": -0.8577773212195783,
+          "aid": 0.22571496075923236,
+          "investment": 0.14999999999999997,
+          "cost": -0.002,
+          "material": -0.9288838677868972,
+          "waste_after": 0.027178490011256193,
+          "need_before": 0.03264852978595645
+        },
+        "base": -0.7906867736572221,
+        "expected": 0.5596014610110587,
+        "MB": {
+          "trade_offer": {
+            "ids": [
+              "2:npc_a|trade_offer|distress=0.0,fear=0.0,need=0.0"
+            ],
+            "probability": 0.36549232947183213,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "2:npc_a|trade_offer|distress=0.0,fear=0.0,need=0.0",
+                "fit": 0.7360355317034587
+              }
+            ]
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [
+              "2:npc_a|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0"
+            ],
+            "probability": 0.6982816382367232,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 2,
+                "id": "2:npc_a|aid_received|distress=0.0,fear=0.0,holding_food=0.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0",
+                "fit": 0.6571745818780881
+              }
+            ]
+          }
+        },
+        "target": "npc_a",
+        "temperature": 1.0,
+        "probability": 0.10667340817066892,
+        "prior": -1.0986122886681098,
+        "learned": 0.0,
+        "relation_weight": 0.39645720638983384,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -1.8892990623253318,
+        "context": {
+          "distress": 0.25,
+          "give_kind": 1,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 10836000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.23318084757646904,
+        "required": 3.3387618964151122,
+        "shortfall": 0.33318084757646904,
+        "estimate": {
+          "source": "experience",
+          "samples": 166,
+          "search_seconds": 256.0,
+          "horizon_seconds": 52096.0,
+          "energy": 178.5504758566045,
+          "search_energy": 0.4812540666519957,
+          "metabolic_rate": 0.0034180977769877247
+        }
+      }
+    },
+    {
+      "actor": "npc_c",
+      "us": 103740000000,
+      "selected": "visual_give:npc_a:kind:3",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 5.0435882443794195,
+          "waste_before": 0.0,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.1415451068615264,
+            1.0,
+            0.0
+          ],
+          "total": 0.17596986122036487,
+          "security": -0.30961813067643185,
+          "aid": 0.3808019331037859,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": 0.10678605879301081,
+          "waste_after": 0.0,
+          "need_before": 4.0435882443794195
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_a:kind:3",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 5.0435882443794195,
+          "waste_before": 0.0,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.1415451068615264,
+            1.0,
+            0.0
+          ],
+          "total": 0.17596986122036487,
+          "security": -0.30961813067643185,
+          "aid": 0.3808019331037859,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": 0.10678605879301081,
+          "waste_after": 0.0,
+          "need_before": 4.0435882443794195
+        },
+        "base": 0.08798493061018244,
+        "expected": 0.5,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          }
+        },
+        "target": "npc_a",
+        "temperature": 1.0,
+        "probability": 0.5219820535879542,
+        "prior": -0.0,
+        "learned": 0.0,
+        "relation_weight": 0.09876212089952549,
+        "method_penalty": 0.0,
+        "action": "give",
+        "log_weight": 0.08798493061018244,
+        "context": {
+          "distress": 0.5,
+          "give_kind": 3,
+          "need": 0.3805150356205088,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 0.0,
+          "us": 103740000000,
+          "status": "unavailable"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.951477698829137,
+        "required": 6.0435882443794195,
+        "shortfall": 1.051477698829137,
+        "estimate": {
+          "source": "experience",
+          "samples": 305,
+          "search_seconds": 2422,
+          "horizon_seconds": 51840.0,
+          "energy": 260.45678550699324,
+          "search_energy": 9.437429333516956,
+          "metabolic_rate": 0.0048421943706303296
+        }
+      }
+    },
+    {
+      "actor": "npc_c",
+      "us": 121084000000,
+      "selected": "visual_give:npc_a:kind:3",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 1.2215820771675778,
+          "waste_before": 0.0022276949131661175,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.06501114122723987,
+            0.8237126557941707,
+            0.0
+          ],
+          "total": -0.7554860419627081,
+          "security": -0.777065210681669,
+          "aid": 0.2853959763249005,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.26181680760593967,
+          "waste_after": 0.001227694913166117,
+          "need_before": 0.22258207716757772
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_a:kind:3",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 1.2215820771675778,
+          "waste_before": 0.0022276949131661175,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.06501114122723987,
+            0.8237126557941707,
+            0.0
+          ],
+          "total": -0.7554860419627081,
+          "security": -0.777065210681669,
+          "aid": 0.2853959763249005,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.26181680760593967,
+          "waste_after": 0.001227694913166117,
+          "need_before": 0.22258207716757772
+        },
+        "base": -0.37774302098135404,
+        "expected": 0.5,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          }
+        },
+        "target": "npc_a",
+        "temperature": 1.0,
+        "probability": 0.3537163848297118,
+        "prior": -0.0,
+        "learned": 0.0,
+        "relation_weight": 0.09876441515650741,
+        "method_penalty": 0.225,
+        "action": "give",
+        "log_weight": -0.602743020981354,
+        "context": {
+          "distress": 0.375,
+          "give_kind": 3,
+          "need": 0.29624126567380354,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 121084000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.1270307861368659,
+        "required": 4.220354382254412,
+        "shortfall": 0.2270307861368659,
+        "estimate": {
+          "source": "bootstrap",
+          "samples": 338,
+          "search_seconds": 22,
+          "horizon_seconds": 51840.0,
+          "energy": 191.1649905555452,
+          "search_energy": 0.08462841718251732,
+          "metabolic_rate": 0.003685963775817181
+        }
+      }
+    },
+    {
+      "actor": "npc_d",
+      "us": 8089000000,
+      "selected": "visual_give:npc_c:kind:4",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 0.47180050643779037,
+          "waste_before": 0.3582589773455986,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            2.6301389758511376E-07,
+            0.0
+          ],
+          "total": -1.5837438274143327,
+          "security": -0.5938368449032153,
+          "aid": 0.10938443106619967,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -1.0972914135773173,
+          "waste_after": 0.32825897734559856,
+          "need_before": 0.0
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_c:kind:4",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 0.47180050643779037,
+          "waste_before": 0.3582589773455986,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.0,
+            2.6301389758511376E-07,
+            0.0
+          ],
+          "total": -1.5837438274143327,
+          "security": -0.5938368449032153,
+          "aid": 0.10938443106619967,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -1.0972914135773173,
+          "waste_after": 0.32825897734559856,
+          "need_before": 0.0
+        },
+        "base": -0.7918719137071664,
+        "expected": 0.5,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "aid": {
+            "ids": [
+              "2:npc_c|aid_received|distress=0.0,fear=0.0,holding_food=1.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0"
+            ],
+            "probability": 0.5,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 2,
+                "id": "2:npc_c|aid_received|distress=0.0,fear=0.0,holding_food=1.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0",
+                "fit": 0.6851353265065273
+              }
+            ]
+          }
+        },
+        "target": "npc_c",
+        "temperature": 1.0,
+        "probability": 0.15084691798288752,
+        "prior": -0.6931471805599453,
+        "learned": 0.0,
+        "relation_weight": 0.2906079026423358,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -1.4850190942671118,
+        "context": {
+          "distress": 0.125,
+          "give_kind": 4,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 8090000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 0.0,
+        "required": 2.967307171163244,
+        "shortfall": 0.027874679803099323,
+        "estimate": {
+          "source": "bootstrap",
+          "samples": 125,
+          "search_seconds": 512.0,
+          "horizon_seconds": 52352.0,
+          "energy": 163.69228684652975,
+          "search_energy": 2.56,
+          "metabolic_rate": 0.0030778630586516227
+        }
+      }
+    },
+    {
+      "actor": "npc_d",
+      "us": 17710000000,
+      "selected": "visual_give:npc_c:kind:3",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 4.649981179733214,
+          "waste_before": 0.0005885746307705429,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.05763156524137312,
+            4.1384944293253194E-08,
+            0.0
+          ],
+          "total": -0.6485761338625723,
+          "security": -0.3134753943534281,
+          "aid": 0.548663492350362,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.8817642318595061,
+          "waste_after": 0.0,
+          "need_before": 3.6505697543639846
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_c:kind:3",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 4.649981179733214,
+          "waste_before": 0.0005885746307705429,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.05763156524137312,
+            4.1384944293253194E-08,
+            0.0
+          ],
+          "total": -0.6485761338625723,
+          "security": -0.3134753943534281,
+          "aid": 0.548663492350362,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.8817642318595061,
+          "waste_after": 0.0,
+          "need_before": 3.6505697543639846
+        },
+        "base": -0.3424795044959839,
+        "expected": 0.5280482685299555,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [
+              "3:npc_c|trade_response|need=0.0"
+            ],
+            "probability": 0.31474575555483014,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 2,
+                "id": "3:npc_c|trade_response|need=0.0",
+                "fit": 0.5885837733335143
+              }
+            ]
+          },
+          "aid": {
+            "ids": [
+              "3:npc_c|aid_received|distress=0.0,fear=0.0,holding_food=1.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0"
+            ],
+            "probability": 0.5,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 2,
+                "id": "3:npc_c|aid_received|distress=0.0,fear=0.0,holding_food=1.0,need=0.0,stock_edible=0.0,stock_faded=0.0,stock_known=0.0",
+                "fit": 0.5762526524095753
+              }
+            ]
+          }
+        },
+        "target": "npc_c",
+        "temperature": 1.0,
+        "probability": 0.2302495947916343,
+        "prior": -0.6931471805599453,
+        "learned": 0.0,
+        "relation_weight": 0.2670245750519353,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -1.0356266850559293,
+        "context": {
+          "distress": 0.625,
+          "give_kind": 3,
+          "need": 0.019210535542105802,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 17711000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 3.5517451384902077,
+        "required": 6.299981179733214,
+        "shortfall": 3.6517451384902078,
+        "estimate": {
+          "source": "bootstrap",
+          "samples": 243,
+          "search_seconds": 80,
+          "horizon_seconds": 51840.0,
+          "energy": 274.79727463194985,
+          "search_energy": 0.23026631229788166,
+          "metabolic_rate": 0.005296431487647607
+        }
+      }
+    },
+    {
+      "actor": "npc_d",
+      "us": 19222000000,
+      "selected": "visual_give:npc_a:kind:4",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 3.1112157152305526,
+          "waste_before": 0.0005444665265470901,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.07564976050854111,
+            1.9684101232494638E-07,
+            0.0
+          ],
+          "total": -2.4559994777785823,
+          "security": -0.7650863702455966,
+          "aid": 0.2198542649276033,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -1.908767372460589,
+          "waste_after": 0.0,
+          "need_before": 2.1117601817570995
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_a:kind:4",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 3.1112157152305526,
+          "waste_before": 0.0005444665265470901,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.07564976050854111,
+            1.9684101232494638E-07,
+            0.0
+          ],
+          "total": -2.4559994777785823,
+          "security": -0.7650863702455966,
+          "aid": 0.2198542649276033,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -1.908767372460589,
+          "waste_after": 0.0,
+          "need_before": 2.1117601817570995
+        },
+        "base": -0.9446151837609931,
+        "expected": 0.3846153846153846,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [
+              "3:npc_a|trade_response|need=0.0"
+            ],
+            "probability": 0.3846153846153846,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "3:npc_a|trade_response|need=0.0",
+                "fit": 0.6
+              }
+            ]
+          },
+          "aid": {
+            "ids": [
+              "2:npc_a|aid_received|need=0.02"
+            ],
+            "probability": 0.6136869494572199,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "2:npc_a|aid_received|need=0.02",
+                "fit": 0.5885742109798606
+              }
+            ]
+          }
+        },
+        "target": "npc_a",
+        "temperature": 1.0,
+        "probability": 0.1312223277593442,
+        "prior": -0.6931471805599453,
+        "learned": 0.0,
+        "relation_weight": 0.2692291880114642,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -1.6377623643209382,
+        "context": {
+          "distress": 0.25,
+          "give_kind": 4,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 19223000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 2.012847481955081,
+        "required": 4.25621571523056,
+        "shortfall": 2.112847481955081,
+        "estimate": {
+          "source": "experience",
+          "samples": 266,
+          "search_seconds": 1200,
+          "horizon_seconds": 51840.0,
+          "energy": 191.99727814655952,
+          "search_energy": 3.57856541119747,
+          "metabolic_rate": 0.0036346202302346073
+        }
+      }
+    },
+    {
+      "actor": "npc_d",
+      "us": 121853000000,
+      "selected": "visual_give:npc_a:kind:3",
+      "selected_candidate": {
+        "compound_gradient": {
+          "waste_relief": 0.0,
+          "need_after": 3.288256559066982,
+          "waste_before": 0.0016823623154929657,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.04819262896083018,
+            0.042005839405597725,
+            0.0
+          ],
+          "total": -0.9560445233759448,
+          "security": -0.7018840987602915,
+          "aid": 0.2811957559328736,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.533356180548527,
+          "waste_after": 0.0006823623154929647,
+          "need_before": 2.289256559066982
+        },
+        "repulsion": 0.0,
+        "feasible": true,
+        "method": "visual_give:npc_a:kind:3",
+        "components": {
+          "waste_relief": 0.0,
+          "need_after": 3.288256559066982,
+          "waste_before": 0.0016823623154929657,
+          "relationship": 0.0,
+          "nutrient_demand": [
+            0.04819262896083018,
+            0.042005839405597725,
+            0.0
+          ],
+          "total": -0.9560445233759448,
+          "security": -0.7018840987602915,
+          "aid": 0.2811957559328736,
+          "investment": 0.0,
+          "cost": -0.002,
+          "material": -0.533356180548527,
+          "waste_after": 0.0006823623154929647,
+          "need_before": 2.289256559066982
+        },
+        "base": -0.36770943206767104,
+        "expected": 0.3846153846153846,
+        "MB": {
+          "trade_offer": {
+            "ids": [],
+            "probability": 0.5,
+            "matches": []
+          },
+          "trade_response": {
+            "ids": [
+              "2:npc_a|trade_response|distress=0.0,fear=0.0,need=0.04"
+            ],
+            "probability": 0.6332442390465829,
+            "matches": [
+              {
+                "state": "provisional",
+                "samples": 1,
+                "id": "2:npc_a|trade_response|distress=0.0,fear=0.0,need=0.04",
+                "fit": 0.7266102034782036
+              }
+            ]
+          },
+          "aid": {
+            "ids": [
+              "1:npc_a|aid_received|need=0.02"
+            ],
+            "probability": 0.613684178586546,
+            "matches": [
+              {
+                "state": "adopted",
+                "samples": 1,
+                "id": "1:npc_a|aid_received|need=0.02",
+                "fit": 0.5885556442943384
+              }
+            ]
+          }
+        },
+        "target": "npc_a",
+        "temperature": 1.0,
+        "probability": 0.4090946192670457,
+        "prior": -0.0,
+        "learned": 0.0,
+        "relation_weight": 0.623890572796692,
+        "method_penalty": 0.0,
+        "action": "retrieve",
+        "log_weight": -0.36770943206767104,
+        "context": {
+          "distress": 0.25,
+          "give_kind": 3,
+          "need": 0.0,
+          "fear": 0.0,
+          "give_count": 1
+        }
+      },
+      "outcomes": [
+        {
+          "actual": 1.0,
+          "us": 121854000000,
+          "status": "transferred"
+        }
+      ],
+      "owner_forecast": {
+        "H": 2.1926162382933843,
+        "required": 6.223824196751488,
+        "shortfall": 2.2926162382933843,
+        "estimate": {
+          "source": "experience",
+          "samples": 496,
+          "search_seconds": 2151,
+          "horizon_seconds": 51840.0,
+          "energy": 272.36712198173603,
+          "search_energy": 8.065431257268004,
+          "metabolic_rate": 0.005098412243913349
+        }
+      }
+    }
+  ],
+  "summary": {
+    "visual_transferred": 11,
+    "accepted_with_positive_own_need": 0,
+    "request_count": 12,
+    "accepted_with_predicted_sugar_deficit": 0,
+    "visual_transferred_negative_total": 11,
+    "accepted_requests": 5
+  },
+  "limits": [
+    "Receiver distress in request context refers to the observed provider, not the requesting actor.",
+    "Visual aid need is the provider own need; the target expression is separate.",
+    "Food-delivered outcome is not evidence of the recipient recovering.",
+    "Fixed response baseline +1 and generic distress-to-food-help mapping remain in this run."
+  ],
+  "sources": [
+    "source/src/lw/decision/food_security.jl",
+    "source/src/lw/decision/social_target.jl",
+    "source/src/lw/decision/visual_aid.jl",
+    "source/src/lw/decision/social_response.jl",
+    "source/src/lw/decision/trade_necessity.jl",
+    "source/src/lw/configured_paths/expression.jl"
+  ]
+}
