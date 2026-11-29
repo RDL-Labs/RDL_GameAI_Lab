@@ -1,0 +1,29 @@
+# Read-only behavioral replay: instrument a copy of the run's frozen source.
+using JSON3, Serialization, SHA
+base=abspath(ARGS[1]);out=abspath(ARGS[2]);day=parse(Int,ARGS[3])
+ispath(out) && error("fresh output required")
+mkpath(out);cp(joinpath(base,"source"),joinpath(out,"source"))
+input=JSON3.read(read(joinpath(base,"input.json"),String),Dict{String,Any})
+input["config"]["days"]=day
+write(joinpath(out,"input.json"),JSON3.write(input))
+replay_identity=deepcopy(input);delete!(replay_identity["config"],"days")
+root=joinpath(out,"source/src")
+files=sort([joinpath(d,f) for(d,_,fs)in walkdir(root) for f in fs if endswith(f,".jl")])
+old=bytes2hex(sha256(join([relpath(f,root)*":"*bytes2hex(sha256(read(f))) for f in files],"\n")))
+path=joinpath(root,"lw/configured_paths/camp_trade_calls.jl")
+code=read(path,String)
+# Capture inputs only when the existing listener actually considers a request.
+needle="interest=configured_camp_trade_interest(event,states[peer]"
+code=replace(code,needle=>"push!(CAMP_AUDIT,D(\"us\"=>now,\"caller\"=>caller,\"peer\"=>peer,\"kind\"=>event[\"kind\"],\"offered\"=>copy(event[\"offered\"]),\"stock\"=>copy(foods.personal[peer]),\"processing_inputs\"=>get(event,\"processing_inputs\",nothing),\"open_terms\"=>open_terms,\"processing_requests\"=>processing_requests));\n            "*needle)
+code=replace(code,"if interest===nothing\n"=>"CAMP_AUDIT[end][\"interest\"]=interest\n            if interest===nothing\n")
+# Frozen source may have CRLF: normalize first, then retry outcome insertion.
+code=replace(code,"\r\n"=>"\n")
+occursin("CAMP_AUDIT[end]",code) || (code=replace(code,"if interest===nothing\n"=>"CAMP_AUDIT[end][\"interest\"]=interest\n            if interest===nothing\n"))
+code="const CAMP_AUDIT=Any[]\n"*code
+write(path,code)
+include(joinpath(out,"source/integrations/lightweight_julia/native.jl"))
+saved=checkpoint_load(joinpath(base,"checkpoints/day-"*lpad(string(day-1),3,'0')*".jls"),replay_identity,old,day)
+serialize(joinpath(out,"resume.jls"),merge(saved,(code=checkpoint_code_hash(),)))
+timing=@timed native_main([joinpath(out,"run"),"--spec",joinpath(out,"input.json"),"--resume-from",joinpath(out,"resume.jls")])
+write(joinpath(out,"audit.json"),JSON3.write(CAMP_AUDIT))
+write(joinpath(out,"completed.json"),JSON3.write((day=day,seconds=timing.time,bytes=timing.bytes)))
