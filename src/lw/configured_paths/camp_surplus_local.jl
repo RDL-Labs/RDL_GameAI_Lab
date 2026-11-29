@@ -1,5 +1,5 @@
 # 暫定固定: scene.camp_trade_surplus=false。通常LWでは明示ON時のみ接続。
-# 自己の期限予測から売却候補を作り、実験が候補を採用して呼びかける。
+# 自己の保存見込みを含む合成勾配から候補を作り、通常の買い/売り/見送り選択へ渡す。
 # 一斉通知/先着買い手は会話アダプタ。将来は注意・参加費用・MB選択へ。
 # 全在庫は公開せず、提示は1個。既存CAMP_TRADE_CALL_RULESの数量/期限を共用。
 function configured_surplus_candidates(map,body,gut,stock;relation=nothing)
@@ -16,7 +16,10 @@ function configured_surplus_candidates(map,body,gut,stock;relation=nothing)
         material=weight*(log1p(after[kind])-log1p(stock[kind]))
         gradient=trade_compound_gradient(stock,after,material,valuation)
         # A possible payment is deliberately not invented here.
-        gradient["waste_relief"]>0 && gradient["total"]>0 || continue
+        # With stock_outlook, retention is already part of security and the
+        # separate waste_relief is zero. Gate on the compound result, not one
+        # representation-specific component. Negative totals remain ineligible.
+        gradient["total"]>0 || continue
         push!(rows,D("kind"=>kind,"quantity"=>CAMP_TRADE_CALL_RULES.offered_quantity,"gradient"=>gradient))
     end
     rows
