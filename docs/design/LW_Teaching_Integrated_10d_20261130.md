@@ -36,10 +36,14 @@
 julia --startup-file=no --project=. experiments/teaching/processing_teaching_run.jl experiments/teaching/first-day-processing-20261129.json FRESH_OUTPUT 10
 ```
 
-ローカル出力予定先：`C:/Users/ken_m/Documents/Codex/teaching-parent-hold-lw-10d-20261130`。
+ローカル出力先：`C:/Users/ken_m/Documents/Codex/teaching-parent-hold-lw-10d-20261130`。
 `scripts/run_julia_scheduled.ps1` から一回限りのバックグラウンド実行を起動する。
 終了はworkerのexit、実験のcompleted.json、teaching_verified.jsonと要求日数を併せて確認する。
 研修検査はday-001保存状態に対し、全期間の身体収支と日ごとの食品収支は全10日へ行う。
 実際の行動件数を必須成功条件にせず、研修後の加工・採取・釣り・取引・身体/睡眠と実時間を集計する。
 
-状態：起動準備完了。結果は完了後に追記する。
+状態：**2026-11-30 01:23 JST、`b99169a`から起動。実行中・結果未集計**。
+凍結入力の4体/10日/研修ONと、manifest生成・Julia稼働を確認した。
+タスク名：`RDL-Julia-0f6128ab16464ff49cbaf2e9b5ec1d37`。
+workerログ接頭辞：`C:/Users/ken_m/Documents/Codex/teaching-parent-hold-lw-10d-20261130-worker`。
+完了後に結果を追記し、タスク登録を解除する。
