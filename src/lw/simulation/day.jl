@@ -101,6 +101,7 @@ include(joinpath(@__DIR__, "../decision/food_security.jl"))
 include(joinpath(@__DIR__, "../decision/gradient_trace.jl"))
 include(joinpath(@__DIR__, "../perception/social_sight.jl"))
 include("../decision/peer_work_wait.jl")
+include("../configured_paths/camp_future_products.jl")
 include(joinpath(@__DIR__, "../decision/visual_aid.jl"))
 include(joinpath(@__DIR__, "../decision/social_approach.jl"))
 include(joinpath(@__DIR__, "../decision/approach.jl"))
@@ -557,6 +558,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         for a in IDS;w.bodies[a]=configured_capacity_attach(w.bodies[a]);end
     end
     camp_processing=get(spec,:camp_trade_processing,false)
+    future_products=get(spec,:camp_future_products,false)
+    check(future_products isa Bool && (!future_products || (camp_calls && camp_processing && observed_work_wait)),"future_products_requires_processing_observation")
     camp_open_terms=get(spec,:camp_trade_open_terms,false)
     camp_surplus=get(spec,:camp_trade_surplus,false)
     camp_opportunity=get(spec,:camp_trade_opportunity,false)
@@ -586,7 +589,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             configured_camp_trade_tick!(incidental_items,mb_maps,w,foods,guts,relations,now,camp_inside,
                 a->configured_sleep_gate_active(learning[a],now,clock.day_us),
                 a->((haskey(pending,a) || configured_camp_trade_working(mb_maps[a])) && get(foods.progress,a,(0,0))[1]==0) || configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;include_camp=false);
-                kitchen_for=food_kitchen,processing_requests=camp_processing,items,open_terms=camp_open_terms)
+                kitchen_for=food_kitchen,processing_requests=camp_processing,items,open_terms=camp_open_terms,future_products=get(spec,:camp_future_products,false))
         end
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()
         if house_idle_enabled

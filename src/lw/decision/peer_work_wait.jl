@@ -34,14 +34,14 @@ function peer_work_wait_plan!(state,meeting,body,now)
     seen=get(memory["peers"],peer,nothing)
     # Out of view is uncertain memory, never proof that work finished.
     seen===nothing && return nothing
-    if seen["cue"]!="processing"
+    if seen["cue"]!="processing" && get(meeting,"agreement_id",nothing)===nothing
         memory["trial"]=nothing;return nothing
     end
     agreement_id=get(meeting,"agreement_id",nothing)
     trial=memory["trial"]
     if trial===nothing || get(trial,"agreement_id",nothing)!=agreement_id || trial["peer"]!=peer || get(trial,"meeting_expires",nothing)!=get(meeting,"expires_us",nothing)
         pending=get(get(state,"trade_opportunity",D()),"pending",nothing)
-        benefit=pending===nothing ? 1. : max(0.,pending["benefit"])
+        benefit=get(meeting,"wait_benefit",pending===nothing ? 1. : max(0.,pending["benefit"]))
         trial=D("agreement_id"=>agreement_id,"peer"=>peer,"meeting_expires"=>get(meeting,"expires_us",nothing),"start_us"=>now,"expected_seconds"=>max(1.,seen["duration"]),"benefit"=>benefit,"next_us"=>now,"H"=>0.)
         memory["trial"]=trial
     end

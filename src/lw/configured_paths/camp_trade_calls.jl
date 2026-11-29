@@ -147,12 +147,19 @@ function configured_camp_trade_working(map)
     focus=get(map,"task_focus",D())
     get(focus,"active",false) && get(get(focus,"plan",D()),"action",nothing) in ("fish","process_food")
 end
-function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,in_camp,sleeping,busy;kitchen_for=a->nothing,processing_requests=false,items=nothing,open_terms=false)
+function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,in_camp,sleeping,busy;kitchen_for=a->nothing,processing_requests=false,items=nothing,open_terms=false,future_products=false)
     # Snapshot delivery before any current-tick actions; callers' newly created
     # announcements are heard on the next tick regardless of actor iteration order.
     for actor in sort!(collect(keys(states)))
         channel=configured_camp_trade_state!(states[actor])
         meeting=channel["meeting"]
+        if meeting!==nothing && haskey(meeting,"future") && items!==nothing
+            future=meeting["future"];id=get(future,"offer_id",nothing)
+            if id!==nothing && !haskey(items["offers"],id)
+                configured_camp_trade_result!(states,actor,D("status"=>"expired"),now)
+                meeting=nothing
+            end
+        end
         if meeting!==nothing
             other=configured_camp_trade_state!(states[meeting["peer"]])["meeting"]
             if other===nothing || other["peer"]!=actor || !body_alive(world.bodies[actor]) || !body_alive(world.bodies[meeting["peer"]])
@@ -174,6 +181,7 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
             end
         end
     end
+    future_products && configured_future_questions!(states,world,foods,now,in_camp,sleeping)
     processing_requests && configured_camp_processing_ready!(states,foods,now)
     for caller in sort!(collect(keys(states)))
         channel=configured_camp_trade_state!(states[caller]);event=channel["outgoing"]
@@ -234,10 +242,15 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
                 if reply["supply"]["mode"]=="supplier_processing"
                     supplier_meeting=configured_camp_trade_state!(states[peer])["meeting"]
                     supplier_meeting["preparation"]=copy(reply["supply"])
+                    if future_products && !configured_future_begin!(states,maps,world,foods,guts,relations,caller,peer,reply,now;kitchen_for)
+                        channel["meeting"]=nothing;supplier_meeting=nothing
+                        configured_camp_trade_state!(states[peer])["meeting"]=nothing
+                        configured_trade_opportunity_cancel!(states[caller],now;reason="future_terms_declined")
+                    end
                 end
             end
             channel["outgoing"]=nothing
-            configured_camp_trade_record!(states[caller],"meeting",now;peer)
+            channel["meeting"]!==nothing && configured_camp_trade_record!(states[caller],"meeting",now;peer)
         end
     end
 end
@@ -278,6 +291,9 @@ function configured_camp_trade_approach(state,home,position,yaw,rows;sight=nothi
 end
 function configured_camp_trade_plan!(state,view,body,gut,stock,now;processing_items=nothing,kwargs...)
     channel=configured_camp_trade_state!(state);meeting=channel["meeting"]
+    if meeting!==nothing && haskey(meeting,"future")
+        return configured_future_plan!(state,meeting,view,body,now)
+    end
     incoming=view!==nothing && !isempty(get(view,"incoming",Any[]))
     if meeting===nothing || incoming
         return item_social_plan!(state,view,body,gut,stock,now;kwargs...)
@@ -303,7 +319,10 @@ end
 function configured_camp_trade_result!(states,actor,receipt,now)
     channel=configured_camp_trade_state!(states[actor]);meeting=channel["meeting"]
     meeting===nothing && return
-    receipt["status"] in ("offered","countered") && return
+    if receipt["status"] in ("offered","countered")
+        haskey(meeting,"future") && (meeting["future"]["offer_id"]=receipt["offer_id"])
+        return
+    end
     peer=meeting["peer"]
     for participant in (actor,peer)
         configured_trade_opportunity_finish!(states[participant],receipt["status"]=="exchanged",now;reason=receipt["status"])
@@ -322,5 +341,5 @@ function configured_processing_reply(state,items,w,foods,home,actor,yaw,now;map,
     any(o->o["target"]==actor && now<o["expires_us"],values(items["offers"])) || return nothing
     view=item_visible(items,w,home,actor,yaw,now;visual_obstacles,open_stores,foods,illumination)
     isempty(view["incoming"]) && return nothing
-    item_social_plan!(state,view,w.bodies[actor],gut,foods.personal[actor],now;map,kitchen,relation,allow_start=false)
+    configured_camp_trade_plan!(state,view,w.bodies[actor],gut,foods.personal[actor],now;map,kitchen,relation,allow_start=false)
 end
