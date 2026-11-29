@@ -1,0 +1,775 @@
+{
+  "run": "C:/Users/ken_m/Documents/Codex/trade-call-outcome-10days-20261129",
+  "source_commit": "b0a8e448e2d59068f30b336dace5f410b0c044c3",
+  "days": 10,
+  "exit_code": 0,
+  "nutrition_checks_pass": 22,
+  "wall_seconds": 536.6148748,
+  "runner": {
+    "seconds": 523.2412605,
+    "bytes": 85310358640,
+    "gctime": 19.4793893
+  },
+  "native_measurement": {
+    "gc_seconds": 11.9232004,
+    "process_peak_rss_bytes": 2919239680,
+    "compilation_included": true,
+    "call_seconds": 478.4755104,
+    "allocated_bytes": 71348567476
+  },
+  "checkpoint_code_hash_verified": true,
+  "actors": [
+    {
+      "actor": "npc_a",
+      "camp_counts": {
+        "opportunity_result": 4,
+        "call": 1,
+        "expired_outgoing": 4,
+        "sell_call": 3,
+        "call_skipped": 203
+      },
+      "call_ledger": {
+        "evidence": {
+          "sell:1": {
+            "H": 0.2693690574286073,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 0.2693690574286073,
+              "expected": 0.2693690574286073,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "sell:3": {
+            "H": 0.8219490261069459,
+            "trials": 2,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 0.8219490261069459,
+              "expected": 0.8219490261069459,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "buy:8": {
+            "H": 1.768526757708653,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 1.768526757708653,
+              "expected": 1.768526757708653,
+              "observed": 0.0
+            },
+            "successes": 0
+          }
+        },
+        "pending": null,
+        "ready_home": true,
+        "calls": {
+          "opportunity_result": 4,
+          "call": 1,
+          "expired_outgoing": 4,
+          "sell_call": 3,
+          "call_skipped": 203
+        }
+      },
+      "aid": {
+        "candidates": 2,
+        "decisions": 1,
+        "selected": 1,
+        "transferred": 1,
+        "abandoned": 0
+      },
+      "aid_records": [
+        {
+          "source": "visual-aid:724000000:npc_a",
+          "expected": 0.5,
+          "compound_gradient": {
+            "waste_relief": 0.0,
+            "need_after": 3.2464884533131926,
+            "waste_before": 0.0007412639485852954,
+            "relationship": 0.0,
+            "nutrient_demand": [
+              0.09001406490039952,
+              2.2882496438111995E-07,
+              0.06245228620388547
+            ],
+            "total": -0.8397246167994896,
+            "security": 0.0,
+            "aid": 0.1884014085539954,
+            "investment": 0.0,
+            "cost": -0.002,
+            "material": -1.026126025353485,
+            "waste_after": 0.0,
+            "need_before": 2.247229717261778
+          },
+          "status": "transferred",
+          "expression": {
+            "calm": 0.75,
+            "distress": 0.25,
+            "fear": 0.0
+          },
+          "food_kind": 3,
+          "question": "food_delivered",
+          "context": {
+            "distress": 0.25,
+            "give_kind": 3,
+            "need": 0.0,
+            "fear": 0.0,
+            "give_count": 1
+          },
+          "target": "npc_b"
+        }
+      ],
+      "storage_learning": {}
+    },
+    {
+      "actor": "npc_b",
+      "camp_counts": {
+        "opportunity_result": 4,
+        "call": 2,
+        "expired_outgoing": 4,
+        "sell_call": 2,
+        "call_skipped": 1685
+      },
+      "call_ledger": {
+        "evidence": {
+          "buy:7": {
+            "H": 3.0019547557131467,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 3.0019547557131467,
+              "expected": 3.0019547557131467,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "sell:1": {
+            "H": 0.6336227038104715,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 0.6336227038104715,
+              "expected": 0.6336227038104715,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "sell:3": {
+            "H": 1.8814259472312362,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 1.8814259472312362,
+              "expected": 1.8814259472312362,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "buy:8": {
+            "H": 2.261652924381956,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 2.261652924381956,
+              "expected": 2.261652924381956,
+              "observed": 0.0
+            },
+            "successes": 0
+          }
+        },
+        "pending": null,
+        "ready_home": true,
+        "calls": {
+          "opportunity_result": 4,
+          "call": 2,
+          "expired_outgoing": 4,
+          "sell_call": 2,
+          "call_skipped": 1685
+        }
+      },
+      "aid": {
+        "candidates": 7,
+        "decisions": 4,
+        "selected": 2,
+        "transferred": 2,
+        "abandoned": 0
+      },
+      "aid_records": [
+        {
+          "source": "visual-aid:727000000:npc_b",
+          "expected": 0.5,
+          "compound_gradient": {
+            "waste_relief": 0.0,
+            "need_after": 3.034399266863713,
+            "waste_before": 0.00013660887503125097,
+            "relationship": 0.0,
+            "nutrient_demand": [
+              0.08311453955416384,
+              1.2002646976167974E-07,
+              0.062102296622603616
+            ],
+            "total": -0.672366125268983,
+            "security": 0.0,
+            "aid": 0.21848118951595472,
+            "investment": 0.14999999999999997,
+            "cost": -0.002,
+            "material": -1.0388473147849377,
+            "waste_after": 0.0,
+            "need_before": 2.034535875738744
+          },
+          "status": "transferred",
+          "expression": {
+            "calm": 0.75,
+            "distress": 0.25,
+            "fear": 0.0
+          },
+          "food_kind": 3,
+          "question": "food_delivered",
+          "context": {
+            "distress": 0.25,
+            "give_kind": 3,
+            "need": 0.0,
+            "fear": 0.0,
+            "give_count": 1
+          },
+          "target": "npc_a"
+        },
+        {
+          "source": "visual-aid:35108000000:npc_b",
+          "expected": 0.6666666666666666,
+          "compound_gradient": {
+            "waste_relief": 0.0,
+            "need_after": 3.7940546782597186,
+            "waste_before": 0.0,
+            "relationship": 0.0,
+            "nutrient_demand": [
+              0.0,
+              0.8344178298762385,
+              0.0893815962652798
+            ],
+            "total": -0.6719007906183267,
+            "security": 0.0,
+            "aid": 0.21894652416661115,
+            "investment": 0.14999999999999997,
+            "cost": -0.002,
+            "material": -1.0388473147849377,
+            "waste_after": 0.0,
+            "need_before": 2.7940546782597186
+          },
+          "status": "transferred",
+          "expression": {
+            "calm": 0.75,
+            "distress": 0.25,
+            "fear": 0.0
+          },
+          "food_kind": 3,
+          "question": "food_delivered",
+          "context": {
+            "distress": 0.25,
+            "give_kind": 3,
+            "need": 0.0,
+            "fear": 0.0,
+            "give_count": 1
+          },
+          "target": "npc_a"
+        }
+      ],
+      "storage_learning": {}
+    },
+    {
+      "actor": "npc_c",
+      "camp_counts": {
+        "opportunity_result": 3,
+        "call": 1,
+        "expired_outgoing": 3,
+        "call_skipped": 865,
+        "sell_call": 2
+      },
+      "call_ledger": {
+        "evidence": {
+          "sell:1": {
+            "H": 0.35402692061308605,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 0.35402692061308605,
+              "expected": 0.35402692061308605,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "sell:3": {
+            "H": 0.394987586675422,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 0.394987586675422,
+              "expected": 0.394987586675422,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "buy:8": {
+            "H": 1.7323051957378135,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 1.7323051957378135,
+              "expected": 1.7323051957378135,
+              "observed": 0.0
+            },
+            "successes": 0
+          }
+        },
+        "pending": null,
+        "ready_home": true,
+        "calls": {
+          "opportunity_result": 3,
+          "call": 1,
+          "expired_outgoing": 3,
+          "call_skipped": 865,
+          "sell_call": 2
+        }
+      },
+      "aid": {
+        "candidates": 2,
+        "decisions": 1,
+        "selected": 1,
+        "transferred": 1,
+        "abandoned": 0
+      },
+      "aid_records": [
+        {
+          "source": "visual-aid:599000000:npc_c",
+          "expected": 0.3846153846153846,
+          "compound_gradient": {
+            "waste_relief": 0.0,
+            "need_after": 4.660422787302172,
+            "waste_before": 0.0,
+            "relationship": 0.0,
+            "nutrient_demand": [
+              0.08398112486873716,
+              1.4191700498448453E-07,
+              0.06839129899069653
+            ],
+            "total": -0.5492612035794293,
+            "security": 0.0,
+            "aid": 0.6571016123996112,
+            "investment": 0.0,
+            "cost": -0.002,
+            "material": -1.2043628159790405,
+            "waste_after": 0.0,
+            "need_before": 3.6604227873021724
+          },
+          "status": "transferred",
+          "expression": {
+            "calm": 0.125,
+            "distress": 0.875,
+            "fear": 0.0
+          },
+          "food_kind": 1,
+          "question": "food_delivered",
+          "context": {
+            "distress": 0.875,
+            "give_kind": 1,
+            "need": 0.0,
+            "fear": 0.0,
+            "give_count": 1
+          },
+          "target": "npc_d"
+        }
+      ],
+      "storage_learning": {}
+    },
+    {
+      "actor": "npc_d",
+      "camp_counts": {
+        "opportunity_result": 4,
+        "call": 1,
+        "expired_outgoing": 4,
+        "sell_call": 3,
+        "call_skipped": 142
+      },
+      "call_ledger": {
+        "evidence": {
+          "sell:1": {
+            "H": 0.3095739682804127,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 0.3095739682804127,
+              "expected": 0.3095739682804127,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "sell:3": {
+            "H": 0.8118914454619046,
+            "trials": 2,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 0.8118914454619046,
+              "expected": 0.8118914454619046,
+              "observed": 0.0
+            },
+            "successes": 0
+          },
+          "buy:8": {
+            "H": 1.667687564709347,
+            "trials": 1,
+            "terms_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "occurrence_balance": {
+              "H": 1.667687564709347,
+              "expected": 1.667687564709347,
+              "observed": 0.0
+            },
+            "successes": 0
+          }
+        },
+        "pending": null,
+        "ready_home": true,
+        "calls": {
+          "opportunity_result": 4,
+          "call": 1,
+          "expired_outgoing": 4,
+          "sell_call": 3,
+          "call_skipped": 142
+        }
+      },
+      "aid": {
+        "candidates": 4,
+        "decisions": 4,
+        "selected": 2,
+        "transferred": 2,
+        "abandoned": 0
+      },
+      "aid_records": [
+        {
+          "source": "visual-aid:592000000:npc_d",
+          "expected": 0.5,
+          "compound_gradient": {
+            "waste_relief": 0.0,
+            "need_after": 4.787909110205324,
+            "waste_before": 0.0,
+            "relationship": 0.0,
+            "nutrient_demand": [
+              0.08391369081661514,
+              1.3994952935742428E-07,
+              0.06872254820431689
+            ],
+            "total": -1.5290582242468547,
+            "security": 0.0,
+            "aid": 0.3757730974925373,
+            "investment": 0.0,
+            "cost": -0.002,
+            "material": -1.902831321739392,
+            "waste_after": 0.0,
+            "need_before": 3.787909110205324
+          },
+          "status": "transferred",
+          "expression": {
+            "calm": 0.5,
+            "distress": 0.5,
+            "fear": 0.0
+          },
+          "food_kind": 1,
+          "question": "food_delivered",
+          "context": {
+            "distress": 0.5,
+            "give_kind": 1,
+            "need": 0.0,
+            "fear": 0.0,
+            "give_count": 1
+          },
+          "target": "npc_a"
+        },
+        {
+          "source": "visual-aid:138300000000:npc_d",
+          "expected": 0.5,
+          "compound_gradient": {
+            "waste_relief": 0.0,
+            "need_after": 1.6533413706093532,
+            "waste_before": 0.001417086397164148,
+            "relationship": 0.0,
+            "nutrient_demand": [
+              0.05990808204735127,
+              1.5734217915099632E-09,
+              0.0
+            ],
+            "total": -0.9467488451288498,
+            "security": -0.5974516602373716,
+            "aid": 0.1895291086846206,
+            "investment": 0.0,
+            "cost": -0.002,
+            "material": -0.5368262935760989,
+            "waste_after": 0.0004170863971641471,
+            "need_before": 0.654341370609353
+          },
+          "status": "transferred",
+          "expression": {
+            "calm": 0.75,
+            "distress": 0.25,
+            "fear": 0.0
+          },
+          "food_kind": 3,
+          "question": "food_delivered",
+          "context": {
+            "distress": 0.25,
+            "give_kind": 3,
+            "need": 0.01996936120692435,
+            "fear": 0.0,
+            "give_count": 1
+          },
+          "target": "npc_c"
+        }
+      ],
+      "storage_learning": {}
+    }
+  ],
+  "food": {
+    "expired_fish": 0,
+    "initial": 283,
+    "consumed": 74,
+    "discarded": 0,
+    "ground": 256,
+    "personal": {
+      "npc_b": 0,
+      "npc_a": 1,
+      "npc_d": 4,
+      "npc_c": 5
+    },
+    "added": 57,
+    "shared": 0
+  },
+  "portable_counts": {
+    "given": 0,
+    "offered": 2,
+    "dropped": 0,
+    "picked_up": 5,
+    "retrieved": 0,
+    "declined": 2,
+    "unavailable": 0,
+    "exchanged": 0,
+    "stored": 0,
+    "expired": 0
+  },
+  "portable_negotiations": {
+    "mismatch": 0,
+    "agreed": 0,
+    "started": 2,
+    "adjusted": 0,
+    "ended": 2,
+    "interrupted": 0
+  },
+  "transfer_records": [
+    {
+      "expires_us": 87169000000,
+      "negotiation_id": "npc_a:87139000000:op:87139000000:npc_a",
+      "created_us": 87139000000,
+      "round": 0,
+      "us": 87139000000,
+      "give_items": [
+        104
+      ],
+      "proposer": "npc_a",
+      "target": "npc_d",
+      "give_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negotiation_status": "started",
+      "want_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_id": "npc_a:87139000000:op:87139000000:npc_a",
+      "id": "npc_a:87139000000:op:87139000000:npc_a",
+      "status": "offered",
+      "want_items": []
+    },
+    {
+      "expires_us": 87169000000,
+      "negotiation_id": "npc_a:87139000000:op:87139000000:npc_a",
+      "created_us": 87139000000,
+      "round": 0,
+      "offer_id": "npc_a:87139000000:op:87139000000:npc_a",
+      "give_items": [
+        104
+      ],
+      "us": 87140000000,
+      "proposer": "npc_a",
+      "target": "npc_d",
+      "give_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": null,
+      "negotiation_status": "ended",
+      "want_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_id": "npc_a:87139000000:op:87139000000:npc_a",
+      "id": "npc_a:87139000000:op:87139000000:npc_a",
+      "status": "declined",
+      "want_items": []
+    },
+    {
+      "expires_us": 138330000000,
+      "negotiation_id": "npc_b:138300000000:op:138300000000:npc_b",
+      "created_us": 138300000000,
+      "round": 0,
+      "us": 138300000000,
+      "give_items": [
+        101
+      ],
+      "proposer": "npc_b",
+      "target": "npc_a",
+      "give_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negotiation_status": "started",
+      "want_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_id": "npc_b:138300000000:op:138300000000:npc_b",
+      "id": "npc_b:138300000000:op:138300000000:npc_b",
+      "status": "offered",
+      "want_items": []
+    },
+    {
+      "expires_us": 138330000000,
+      "negotiation_id": "npc_b:138300000000:op:138300000000:npc_b",
+      "created_us": 138300000000,
+      "round": 0,
+      "offer_id": "npc_b:138300000000:op:138300000000:npc_b",
+      "give_items": [
+        101
+      ],
+      "us": 138301000000,
+      "proposer": "npc_b",
+      "target": "npc_a",
+      "give_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": null,
+      "negotiation_status": "ended",
+      "want_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_id": "npc_b:138300000000:op:138300000000:npc_b",
+      "id": "npc_b:138300000000:op:138300000000:npc_b",
+      "status": "declined",
+      "want_items": []
+    }
+  ],
+  "result_sha256": "DC77D7A129417E1BAAD798676776FBE21563CBF7206172B95BA6321B38F44144",
+  "summary_sha256": "81CA73911E1601B99450B8BAE542597E4E0F0B929194DE8EAD4144754565F6FE"
+}
