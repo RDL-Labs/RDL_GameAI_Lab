@@ -585,7 +585,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         if camp_calls
             configured_camp_trade_tick!(incidental_items,mb_maps,w,foods,guts,relations,now,camp_inside,
                 a->configured_sleep_gate_active(learning[a],now,clock.day_us),
-                a->haskey(pending,a) || configured_camp_trade_working(mb_maps[a]) || configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;include_camp=false);
+                a->((haskey(pending,a) || configured_camp_trade_working(mb_maps[a])) && get(foods.progress,a,(0,0))[1]==0) || configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;include_camp=false);
                 kitchen_for=food_kitchen,processing_requests=camp_processing,items,open_terms=camp_open_terms)
         end
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()
@@ -810,7 +810,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             fs=mb_maps[a]["task_focus"];plans[a]=copy(fs["plan"]);homes[a]=fs["home"]
             selection_trails && (plans[a]["trail_parent"]=(energy=body_energy(w.bodies[a]),H=hunger[a]["H"]))
         end
-        trade_workers=trade_work_wait ? configured_trade_workers(previous;sleeping=sleeping_ids) : ()
+        trade_workers=trade_work_wait ? configured_trade_workers(previous;sleeping=sleeping_ids,processing=!camp_calls) : ()
         if trade_work_wait
             for a in IDS
                 q=get(incidental_items[a],"configured_work_wait",nothing)
@@ -995,6 +995,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan!==nothing
                 # Safety has authority before social, food and night priorities.
+            elseif camp_calls && item_exchange_enabled && !observing && at_home && !(a in sleeping_ids) && (processing_reply=configured_processing_reply(incidental_items[a],items,w,foods,spec.home,a,yaw[a],now;
+                    map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,open_stores,illumination=visual_illumination))!==nothing
+                plan=processing_reply
             elseif get(spec,:configured_tasting_training,false) && (taste_lesson=configured_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,day))!==nothing
                 plan=taste_lesson
             elseif (aid_delivery_plan=aid_response_continue!(relations===nothing ? nothing : relations[a],aid_delivery_kinds,o["others"],now))!==nothing
@@ -1472,7 +1475,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
         end
         # Ordered action resolution: receipts are stamped at the end of this second.
-        trade_work_wait && configured_trade_departure_guard!(plans,incidental_items,trade_workers,now,clock.day_us;relations)
+        trade_work_wait && configured_trade_departure_guard!(plans,incidental_items,trade_workers,now,clock.day_us;relations,processing=!camp_calls)
         w.seconds=sec+1
         for a in IDS
             if a in collapsed_ids

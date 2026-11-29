@@ -53,7 +53,10 @@ end
     @test LW.observed_food_count(observed,b,1)==1
     @test LW.observed_food_count(observed,b,7)===nothing
     @test f.foods.personal[b][1]==8 # Announced quantity is NOT full stock.
-    @test !haskey(LW.configured_camp_trade_view(f.states[a],raw,200_000_000),"announced_food_offers")
+    @test haskey(LW.configured_camp_trade_view(f.states[a],raw,200_000_000),"announced_food_offers")
+    camp_tick(f,200_000_000)
+    @test LW.configured_camp_trade_state!(f.states[a])["meeting"]!==nothing
+    @test LW.configured_camp_trade_state!(f.states[b])["meeting"]!==nothing
     f2=camp_fixture();camp_event(f2);camp_tick(f2,1_000_000;sleeping=x->x==b)
     @test LW.configured_camp_trade_state!(f2.states[b])["sleep_ignored"]==1
     @test !LW.configured_camp_trade_busy(f2.states[b])

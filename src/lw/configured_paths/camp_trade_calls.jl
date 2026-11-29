@@ -152,7 +152,15 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
     # announcements are heard on the next tick regardless of actor iteration order.
     for actor in sort!(collect(keys(states)))
         channel=configured_camp_trade_state!(states[actor])
-        for key in ("meeting","outgoing")
+        meeting=channel["meeting"]
+        if meeting!==nothing
+            other=configured_camp_trade_state!(states[meeting["peer"]])["meeting"]
+            if other===nothing || other["peer"]!=actor || !body_alive(world.bodies[actor]) || !body_alive(world.bodies[meeting["peer"]])
+                channel["meeting"]=nothing
+                configured_camp_trade_record!(states[actor],"peer_ended",now)
+            end
+        end
+        for key in ("outgoing",)
             pending=channel[key]
             pending===nothing && continue
             if now>=pending["expires_us"]
@@ -217,8 +225,8 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
             configured_trade_opportunity_cancel!(states[peer],now)
             configured_camp_trade_state!(states[peer])["outgoing"]=nothing
             channel["address_H"]["$(event["kind"]):$peer"]=0.
-            channel["meeting"]=D("peer"=>peer,"initiator"=>true,"kind"=>event["kind"],"announced"=>copy(reply["offered"]),"expires_us"=>event["expires_us"],"evaluated"=>false)
-            configured_camp_trade_state!(states[peer])["meeting"]=D("peer"=>caller,"initiator"=>false,"kind"=>reply["wanted"],"announced"=>copy(event["offered"]),"expires_us"=>event["expires_us"],"evaluated"=>false)
+            channel["meeting"]=D("peer"=>peer,"initiator"=>true,"kind"=>event["kind"],"announced"=>copy(reply["offered"]),"created_us"=>now,"evaluated"=>false)
+            configured_camp_trade_state!(states[peer])["meeting"]=D("peer"=>caller,"initiator"=>false,"kind"=>reply["wanted"],"announced"=>copy(event["offered"]),"created_us"=>now,"evaluated"=>false)
             if processing_requests && reply["supply"]["mode"]!="direct"
                 channel["meeting"]["goal_kind"]=event["kind"]
                 channel["meeting"]["kind"]=reply["delivered"]
@@ -226,8 +234,6 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
                 if reply["supply"]["mode"]=="supplier_processing"
                     supplier_meeting=configured_camp_trade_state!(states[peer])["meeting"]
                     supplier_meeting["preparation"]=copy(reply["supply"])
-                    deadline=max(event["expires_us"],now+reply["supply"]["ticks"]*1_000_000+CAMP_TRADE_CALL_RULES.lifetime_us)
-                    channel["meeting"]["expires_us"]=deadline;supplier_meeting["expires_us"]=deadline
                 end
             end
             channel["outgoing"]=nothing
@@ -239,7 +245,6 @@ function configured_camp_trade_view(state,view,now)
     view===nothing && return nothing
     meeting=configured_camp_trade_state!(state)["meeting"]
     meeting===nothing && return view
-    now<meeting["expires_us"] || return view
     out=copy(view)
     out["trade_partners"]=filter(==(meeting["peer"]),view["trade_partners"])
     out["announced_food_offers"]=D(meeting["peer"]=>copy(meeting["announced"]))
@@ -278,17 +283,6 @@ function configured_camp_trade_plan!(state,view,body,gut,stock,now;processing_it
         return item_social_plan!(state,view,body,gut,stock,now;kwargs...)
     end
     meeting["initiator"] && !meeting["evaluated"] && view!==nothing && meeting["peer"] in view["trade_partners"] || return nothing
-    if get(state,"observed_processing_wait",false)
-        work_plan=peer_work_wait_plan!(state,meeting,body,now)
-        if work_plan!==nothing
-            if work_plan["method"]=="leave_peer_work"
-                channel["meeting"]=nothing
-                configured_trade_opportunity_cancel!(state,now;reason="observed_work_leave")
-                return nothing
-            end
-            return work_plan
-        end
-    end
     isempty(meeting["announced"]) && return nothing # A promised product is not owned stock.
     supply=get(meeting,"supply",nothing)
     if supply!==nothing && supply["mode"]=="recipient_processing"
@@ -299,6 +293,10 @@ function configured_camp_trade_plan!(state,view,body,gut,stock,now;processing_it
     if mind["next_us"]!=previous
         meeting["evaluated"]=true;channel["negotiated"]+=1
         configured_camp_trade_record!(state,"proposal_evaluated",now;peer=meeting["peer"],selected=plan===nothing ? nothing : get(plan,"action",nothing))
+    end
+    if meeting["evaluated"] && (plan===nothing || !(get(plan,"action",nothing) in ("item_offer","item_counter")))
+        channel["meeting"]=nothing
+        configured_trade_opportunity_cancel!(state,now;reason="proposal_not_selected")
     end
     plan
 end
@@ -314,4 +312,15 @@ function configured_camp_trade_result!(states,actor,receipt,now)
     channel["meeting"]=nothing
     other=configured_camp_trade_state!(states[peer])
     other["meeting"]!==nothing && other["meeting"]["peer"]==actor && (other["meeting"]=nothing)
+end
+
+# 暫定実行順: camp_trade_calls有効時、加工中も提示を評価する。
+# 返答の1tickだけ加工を休止し進捗保持。将来は並行発話へ置換。
+function configured_processing_reply(state,items,w,foods,home,actor,yaw,now;map,gut,kitchen,relation,visual_obstacles,open_stores,illumination)
+    recipe,done=get(foods.progress,actor,(0,0))
+    recipe==0 && return nothing
+    any(o->o["target"]==actor && now<o["expires_us"],values(items["offers"])) || return nothing
+    view=item_visible(items,w,home,actor,yaw,now;visual_obstacles,open_stores,foods,illumination)
+    isempty(view["incoming"]) && return nothing
+    item_social_plan!(state,view,w.bodies[actor],gut,foods.personal[actor],now;map,kitchen,relation,allow_start=false)
 end

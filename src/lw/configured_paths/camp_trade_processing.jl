@@ -7,7 +7,6 @@ function configured_camp_processing_plan(state,map,body,gut,kitchen,now;items=no
     kitchen===nothing && return nothing
     meeting=configured_camp_trade_state!(state)["meeting"]
     meeting===nothing && return nothing
-    now<meeting["expires_us"] || return nothing
     preparation=get(meeting,"preparation",nothing)
     preparation===nothing && return nothing
     foods=kitchen.foods;actor=state["actor"]

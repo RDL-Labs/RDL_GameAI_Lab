@@ -7,9 +7,9 @@
 # 待機は成功・失敗の学習ではない。終了後は在庫・要求から取引を再評価する。
 # 安全・食事など既存の上位行動は優先。夜・離別・翌日は待機を取り消す。
 # 記録：incidental_items.configured_work_wait と events.configured_rule。
-function configured_trade_workers(previous; sleeping=())
+function configured_trade_workers(previous; sleeping=(), processing=true)
     # 暫定固定：実際の睡眠ゲートを参照。古いrestイベントでは判定しない。
-    union(Set(a for (a,sig) in previous if length(sig)>=5 && sig[3]=="process_food" && sig[5]=="processing"),Set(sleeping))
+    union(Set(a for (a,sig) in previous if processing && length(sig)>=5 && sig[3]=="process_food" && sig[5]=="processing"),Set(sleeping))
 end
 
 # 暫定固定：提示済みなら返答・期限切れまでその場で待つ。
@@ -30,12 +30,12 @@ end
 # 暫定固定：同時tickの相手の移動計画を直接見て、提示を実行前に見送る。
 # 将来は声かけへの応答で交渉開始を合意する。現状の実行順による失敗を防ぐ。
 # 提示未実行なので開始回数・期限を消費せず、交換失敗として学習させない。
-function configured_trade_departure_guard!(plans,states,workers,now,day_us;relations=nothing)
+function configured_trade_departure_guard!(plans,states,workers,now,day_us;relations=nothing,processing=true)
     departing=Set(a for (a,p) in plans if get(p,"action",nothing) in ("walk","run","climb"))
     # 暫定固定：同時tickの加工・睡眠開始も実行前に待つ。次tickからは
     # workersの作業/睡眠状態へ引き継ぐ。承諾済み条件や期限は変更しない。
     unavailable=union(departing,Set(workers),Set(a for (a,p) in plans if
-        get(p,"action",nothing)=="process_food" || get(p,"method",nothing)=="capacity_sleep_start"))
+        (processing && get(p,"action",nothing)=="process_food") || get(p,"method",nothing)=="capacity_sleep_start"))
     for (a,p) in plans
         get(p,"action",nothing)=="item_offer" || continue
         p["target"] in unavailable || continue

@@ -16,7 +16,7 @@ if length(ARGS)>3
     ARGS[4] in ("recipient-material","observed-work") || error("unknown variant")
     cp(joinpath(@__DIR__,"../../src/lw/configured_paths/camp_trade_calls.jl"),path;force=true)
     if ARGS[4]=="observed-work"
-        for file in ("lw/simulation/day.jl","lw/perception/social_sight.jl","lw/decision/peer_work_wait.jl","lw/decision/incidental_items.jl","lw/configured_paths/trade_opportunity.jl")
+        for file in ("lw/configured_paths/trade_work_wait.jl","lw/configured_paths/camp_trade_processing.jl","lw/simulation/day.jl","lw/perception/social_sight.jl","lw/decision/peer_work_wait.jl","lw/decision/incidental_items.jl","lw/configured_paths/trade_opportunity.jl")
             cp(joinpath(@__DIR__,"../../src",file),joinpath(root,file);force=true)
         end
         input["scene"]["observed_processing_wait"]=true
