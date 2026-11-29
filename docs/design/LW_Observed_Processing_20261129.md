@@ -92,5 +92,7 @@ julia --startup-file=no --project=. experiments/teaching/processing_observation_
 ```
 
 実行結果：[保存集計](../../experiments/teaching/evidence/processing-observation-20261129.json)。
-通常LW、今回の初日試食、旧API研修にはまだ接続していない。今回の試験だけから
+上記の局所試験時点では通常LW、初日試食、旧API研修に未接続だった。今回の試験だけから
 研修全体が1日で終わる、取引や対人信頼が改善した、実時間が短縮したとは判断しない。
+
+追記: 通常LWの初日への接続は[初日加工研修](LW_First_Day_Processing_Teaching_20261129.md)を参照。

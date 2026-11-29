@@ -1,5 +1,10 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-11-29追加: 初日加工実演は `configured_processing_teaching=false`（既定）。
+独立教官ロボット、注視、教材、完成品を作る課題を設定経路へ隔離し、
+材料の変化は観測MB、本人の実習/見送りは専用BasicLoopで扱う。
+通常加工・実食へ接続する範囲と今後の置換は[初日加工研修](LW_First_Day_Processing_Teaching_20261129.md)を参照。
+
 2026-11-29：個体の判断は合成勾配を基本とし、それを迂回する固定判断・専用の決め打ち関数は
 仮置きとする方針を[共通実装方針](RDL_Common_Relational_Policy.md)へ明記した。
 現在の接続・未隔離箇所は[合成勾配の全体監査](LW_Composite_Gradient_Audit_20261129.md)を参照。

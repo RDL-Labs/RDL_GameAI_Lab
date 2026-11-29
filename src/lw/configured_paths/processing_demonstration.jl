@@ -1,6 +1,7 @@
-# 暫定固定・局所実験専用。通常LWからincludeせず、既定OFF。
+# 暫定固定。局所実験、またはscene.configured_processing_teaching=trueで使用（既定OFF）。
 # 教官の実演順序と教材1個の支給は実験設定であり、自律的な教育・生産ではない。
-# 教官はfixture内のactorを使う。支給は実在の手持ち・期限・収支へ反映し、
+# 教官はfixture内のactor、または独立した加工stationの視覚投影を使う。
+# 支給は実在の手持ち・期限・収支へ反映し、
 # 観察者へは視認できた教材の外見と作業/場所の粗い特徴だけを渡す。
 # 将来は教官への要求、教材の通常受渡し、注視対象の選択へ置換する。
 const PROCESSING_DEMONSTRATION_RULES=(quality=2,sample_quantity=1)
@@ -28,14 +29,14 @@ function configured_processing_sample!(foods,w,cargo,ledger,actor,kind,now;lesso
 end
 
 function configured_processing_demonstration_view(w,foods,observer,teacher,yaw,now,facilities;
-        activities,display_index=1,visual_obstacles=w.obstacles,illumination=1.)
+        activities,display_index=1,visual_obstacles=w.obstacles,illumination=1.,peer_ids=IDS)
     foods===nothing && return nothing
     observer==teacher && return nothing
     display_index isa Integer && !(display_index isa Bool) || error("processing display index")
     # The caller explicitly presents one actual held material/product. This is
     # not a view into the teacher's other possessions or personal warehouse.
     haskey(foods.inventory,teacher) && 1<=display_index<=length(foods.inventory[teacher]) || return nothing
-    sight=social_sight(w,observer,yaw,now;visual_obstacles,activities,illumination)
+    sight=social_sight(w,observer,yaw,now;visual_obstacles,activities,illumination,peer_ids)
     sight["capture_us"]==now || return nothing
     detail_range=PEER_WORK_STAGE_SIGHT.near*AmbientVision.range_factor(:human,illumination)
     hypot(w.positions[teacher][1]-w.positions[observer][1],w.positions[teacher][2]-w.positions[observer][2])<=detail_range || return nothing

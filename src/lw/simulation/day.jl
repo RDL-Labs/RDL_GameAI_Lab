@@ -130,6 +130,11 @@ include(joinpath(@__DIR__, "../learning/mb_exploration_relations.jl"))
 include(joinpath(@__DIR__, "../learning/mb_relation_compression.jl"))
 include(joinpath(@__DIR__, "../learning/mb_place.jl"))
 include(joinpath(@__DIR__, "../learning/mb_sleep.jl"))
+include(joinpath(@__DIR__, "../learning/processing_observation.jl"))
+include(joinpath(@__DIR__, "../decision/observed_processing.jl"))
+include(joinpath(@__DIR__, "../configured_paths/processing_demonstration.jl"))
+include(joinpath(@__DIR__, "../configured_paths/processing_teacher_station.jl"))
+include(joinpath(@__DIR__, "../configured_paths/processing_teaching.jl"))
 include(joinpath(@__DIR__, "../decision/lateral_bias.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_learning.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_field.jl"))
@@ -277,7 +282,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(one_day_tasting isa Bool,"one_day_tasting_flag")
     check(!one_day_tasting || (mb_simulation && basic_loop && get(spec,:typed_food,false) && !shared_stores &&
         !get(spec,:configured_tasting_training,false) && !acorn_quest),"one_day_tasting_requires_personal_mb_without_other_tasting_course")
-    one_day_tasting && foreach(m->configured_one_day_tasting_begin!(m,0),values(mb_maps))
+    processing_teaching=get(spec,:configured_processing_teaching,false)
+    check(processing_teaching isa Bool && (!processing_teaching || (one_day_tasting && get(spec,:food_processing,true))),"processing_teaching_requires_one_day_tasting_processing")
+    one_day_tasting && foreach(m->configured_one_day_tasting_begin!(m,0;any_quality=processing_teaching),values(mb_maps))
+    processing_teaching && foreach(m->configured_processing_teaching_begin!(m,0),values(mb_maps))
     tasting_pending(a)=one_day_tasting && configured_one_day_tasting_active(mb_maps[a])
     quest_release=get(spec,:configured_quest_release,false)
     check(quest_release isa Bool && (!quest_release || (acorn_quest && daily_delivery_enabled)),"quest_release_requires_quest_daily_plan")
@@ -401,6 +409,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     cargo=Dict(a=>Union{Nothing,String}[] for a in IDS)
     max_radius=Dict(a=>0. for a in IDS)
     loops=Dict(a=>Dict(f=>BasicLoop(a*":"*f;parent=a*(body_purpose ? ":energy-maintenance" : ":food-security"),threshold=Int(goal_switch_threshold),probabilistic=true,seed=choice_seed) for f in ("food","home")) for a in IDS)
+    processing_teaching && foreach(a->(loops[a]["observed_processing"]=BasicLoop(a*":observed_processing";probabilistic=true,seed=choice_seed)),IDS)
+    processing_teacher=processing_teaching ? configured_processing_teacher_for_camp(spec,facilities;day_us=clock.day_us) : nothing
     if inherited_mb!==nothing
         for a in keys(inherited_mb["maps"]),f in ("food","home");mb_transfer_methods!(loops[a][f],inherited_mb["methods"][a][f]);end
     end
@@ -583,6 +593,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     for sec in start_sec:days*div(clock.day_us,1_000_000)-1
         now=sec*1_000_000;w.seconds=sec
         visual_illumination=AmbientVision.illumination(sec;day_seconds=clock.day_us/1e6,night_start=clock.phase_boundaries_us[3]/1e6)
+        if processing_teaching && now<clock.day_us && any(a->configured_processing_teaching_active(mb_maps[a]),IDS)
+            now>=PROCESSING_TEACHING_RULES.attention_seconds*1_000_000 && configured_processing_teacher_start!(processing_teacher,now)
+            configured_processing_teacher_tick!(processing_teacher,now)
+        end
         foods!==nothing && (shared=food_expire_fish!(foods,w,cargo,food,stock,stores,shared,div(now,clock.day_us)))
         capacity_sleep_ids=capacity_enabled ? Set(a for a in IDS if configured_capacity_sleep_active!(mb_maps[a],w.bodies[a],now)) : Set{String}()
         collapsed_ids=Tuple(a for a in IDS if !(a in capacity_sleep_ids) && configured_collapse_active(w.bodies[a];enabled=get(spec,:collapse_cognition_gate,true)))
@@ -693,7 +707,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         day=div(now,clock.day_us);local_us=mod(now,clock.day_us)
         if local_us==0
-            one_day_tasting && day==0 && (replenished+=configured_one_day_tasting_supply!(mb_maps,foods,stores,replenishments,now;shared_stores))
+            one_day_tasting && !processing_teaching && day==0 && (replenished+=configured_one_day_tasting_supply!(mb_maps,foods,stores,replenishments,now;shared_stores))
+            processing_teaching && day==0 && (replenished+=configured_processing_teaching_supply!(foods,w,cargo,replenishments,now))
             get(spec,:configured_tasting_training,false) && configured_tasting_ready!(mb_maps,day,now)
             personal_supply=get(spec,:personal_food_supply,nothing)
             get(spec,:configured_tasting_training,false) && (personal_supply=configured_tasting_supply(personal_supply,day))
@@ -710,6 +725,20 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                         for i in eachindex(stock);foods.added[foods.site_kinds[i]]+=stock[i]-old_stock[i];end
                     end
                     push!(replenishments,D("day"=>day,"us"=>now,"added"=>added))
+                end
+            end
+        end
+        teaching_views=processing_teaching ? Dict{String,Any}() : nothing
+        if processing_teaching && day==0
+            for a in IDS
+                if configured_processing_teaching_active(mb_maps[a]) && a in thinking_ids
+                    teaching_packet=configured_processing_teacher_view(processing_teacher,w,a,yaw,now;visual_obstacles=high,illumination=visual_illumination)
+                    teaching_views[a]=teaching_packet
+                    configured_processing_teaching_observe!(mb_maps[a],teaching_packet,now;
+                        finished=processing_teacher["status"] in ("complete","interrupted"))
+                elseif !configured_processing_teaching_active(mb_maps[a]) && !mb_maps[a]["processing_teaching"]["tasting_supplied"]
+                    replenished+=configured_one_day_tasting_supply!(Dict(a=>mb_maps[a]),foods,stores,replenishments,now;shared_stores)
+                    mb_maps[a]["processing_teaching"]["tasting_supplied"]=true
                 end
             end
         end
@@ -1011,7 +1040,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan!==nothing
                 # Safety has authority before social, food and night priorities.
-            elseif one_day_tasting && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
+            elseif processing_teaching && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (processing_lesson=configured_processing_teaching_plan!(mb_maps[a],loops[a]["observed_processing"],foods,a,get(teaching_views,a,nothing),w.positions[a],yaw[a],processing_teacher["position"],now))!==nothing
+                plan=processing_lesson
+            elseif one_day_tasting && (!processing_teaching || !configured_processing_teaching_active(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
                 plan=taste_lesson
             elseif camp_calls && item_exchange_enabled && !observing && at_home && !(a in sleeping_ids) && (processing_reply=configured_processing_reply(incidental_items[a],items,w,foods,spec.home,a,yaw[a],now;
                     map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,open_stores,illumination=visual_illumination))!==nothing
@@ -1495,14 +1526,17 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         # Ordered action resolution: receipts are stamped at the end of this second.
         trade_work_wait && configured_trade_departure_guard!(plans,incidental_items,trade_workers,now,clock.day_us;relations,processing=!camp_calls)
         w.seconds=sec+1
+        processing_teaching_receipts=processing_teaching ? Dict{String,Any}() : nothing
         for a in IDS
             if a in collapsed_ids
+                processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"collapsed";close=true)
                 acquisition_finish!(mb_maps[a],"interrupted","collapsed")
                 fishing_enabled && fishing_cancel!(foods,a,now,"collapsed")
                 configured_collapse_tick!(mb_maps[a],w,a,counts,events,previous,now)
                 continue
             end
             if a in sleeping_ids
+                processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"sleep";close=true)
                 if a in capacity_sleep_ids
                     acquisition_finish!(mb_maps[a],"interrupted","sleep")
                     fishing_enabled && fishing_cancel!(foods,a,now,"sleep")
@@ -1519,12 +1553,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 continue
             end
             if a in paused_ids
+                processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"cognition_pause";close=true)
                 acquisition_finish!(mb_maps[a],"interrupted","cognition_pause")
                 fishing_enabled && fishing_cancel!(foods,a,now,"cognition_pause")
                 configured_post_return_idle_tick!(mb_maps[a],w,a,counts,events,previous,phase,now)
                 continue
             end
             if a in house_paused_ids
+                processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"house_idle";close=true)
                 acquisition_finish!(mb_maps[a],"interrupted","house_idle")
                 configured_house_idle_tick!(configured_house_state!(mb_maps[a]),w,a,counts,events,previous,phase,now)
                 continue
@@ -1541,6 +1577,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             fishing_enabled && action!="fish" && fishing_cancel!(foods,a,now,"other_action")
             daily_cargo_before=w.inventory[a]
             food_remaining_observed=nothing
+            processing_own_output=nothing
             repetition_before=w.bodies[a]
             frozen_prediction=harvest_sleep && action=="pickup" ? harvest_predict(harvest[a],sections[a]) : nothing
             leg=plan["purpose_family"] # Frozen selection-time parent, not post-drop load.
@@ -1645,6 +1682,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     aroma_kind=get(plan,"salt_id",nothing)!==nothing ? RDLBody.SALTED_FISH : RDLBody.FOOD_PROCESS_OUTPUT[foods.inventory[a][raw_index]]
                     w.bodies[a],work_status,_,_=step(w.bodies[a],"process_food",w.inventory[a])
                     status=work_status=="worked" ? food_process!(foods,a;kind=Int(foods.inventory[a][raw_index]),salt_id=get(plan,"salt_id",nothing),items,now) : work_status
+                    status=="processed" && (processing_own_output=RDLBody.FOOD_APPEARANCE[foods.inventory[a][raw_index]])
                     if mb_simulation && foods.game.enabled
                         mb_maps[a]["game_skill_mbs"]=get(foods.game.skills,a,D())
                     end
@@ -1862,6 +1900,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             fishing_training && configured_fishing_training_result!(mb_maps[a]["fishing_training"],action,status,eaten_kind,
                 hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=1.25,now+1_000_000;liking=meal_liking)
             one_day_tasting && configured_one_day_tasting_result!(mb_maps[a],plan,status,eaten_kind,now+1_000_000;liking=meal_liking)
+            if processing_teaching && configured_processing_teaching_active(mb_maps[a])
+                processing_teaching_receipts[a]=(plan=plan,status=status,output=processing_own_output,before_energy=body_energy(repetition_before))
+            end
             acorn_quest && configured_acorn_quest_result!(mb_maps[a]["training_quest"],action,status,now+1_000_000;
                 kind=action=="pickup" && status=="picked_up" ? foods.site_kinds[plan["food_ref"]+1] : eaten_kind,
                 source=action=="pickup" && status=="picked_up" ? op : nothing,delivered=delivered,liking=meal_liking)
@@ -1900,6 +1941,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         wildlife!==nothing && LWGrazing.advance!(wildlife,sec)
         advance_physiology!(w,metabolism,guts,food_body;plans,sleeping_ids)
+        if processing_teaching
+            for a in IDS
+                haskey(processing_teaching_receipts,a) || continue
+                teaching_receipt=processing_teaching_receipts[a]
+                configured_processing_teaching_result!(mb_maps[a],loops[a]["observed_processing"],teaching_receipt.plan,teaching_receipt.status,teaching_receipt.output,
+                    teaching_receipt.before_energy-body_energy(w.bodies[a]),now+1_000_000)
+            end
+        end
         @assert shared+sum(stock)+sum(values(w.inventory))+sum(values(stores))+w.consumed+food_waste_total(foods)==initial+replenished
         foods!==nothing && food_audit!(foods,w,stock,shared,stores)
         items!==nothing && item_audit!(items,w)
@@ -1907,6 +1956,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             home_activity_position!(storage_stats["home_activity"],observer_actor,w.positions[observer_actor],spec.home,w.inventory[observer_actor],now+1_000_000,clock.day_us)
         end
         if mod(now+1_000_000,clock.day_us)==0
+            if processing_teaching && now+1_000_000==clock.day_us
+                configured_processing_teacher_close!(processing_teacher,now+1_000_000)
+                foreach(a->configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now+1_000_000,"day_ended";close=true),IDS)
+            end
             one_day_tasting && now+1_000_000==clock.day_us && foreach(m->configured_one_day_tasting_close!(m,now+1_000_000),values(mb_maps))
             foods!==nothing && (shared=food_expire_fish!(foods,w,cargo,food,stock,stores,shared,div(now+1_000_000,clock.day_us)))
             for a in IDS
@@ -1919,6 +1972,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             push!(daily,D("physical"=>physical(),"sleep"=>deepcopy(learning),"counts"=>deepcopy(counts),
                 "shared_stock"=>shared,"ground"=>sum(stock),"consumed"=>w.consumed,"discarded_food"=>food_waste_total(foods),"replenished_food"=>replenished))
             daily[end]["home_activity"]=home_activity_snapshot(storage_stats["home_activity"])
+            processing_teaching && (daily[end]["processing_teacher"]=configured_processing_teacher_snapshot(processing_teacher))
             guts!==nothing && (daily[end]["digestion"]=D(a=>digestion_snapshot(guts[a]) for a in IDS))
             wildlife!==nothing && (daily[end]["wildlife"]=LWGrazing.snapshot(wildlife;
                 previous=length(daily)>1 ? get(daily[end-1],"wildlife",nothing) : nothing))

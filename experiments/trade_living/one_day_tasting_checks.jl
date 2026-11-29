@@ -79,10 +79,16 @@ end
     @test_throws ErrorException LW.configured_one_day_tasting_supply!(fixture.maps,food,fixture.stores,fixture.ledger,0;shared_stores=true)
 end
 
-function one_day_check_physical_trial(macronutrients)
+function one_day_check_physical_trial(macronutrients;any_quality=false,qualities=nothing)
     fixture=one_day_check_fixture(;begin_training=false)
     actor=first(LW.IDS);map=fixture.maps[actor]
-    LW.configured_one_day_tasting_begin!(map,0)
+    LW.configured_one_day_tasting_begin!(map,0;any_quality)
+    if qualities!==nothing
+        for (kind,quality) in zip(ONE_DAY_CHECK_KINDS,qualities)
+            LW.food_quality_store_add!(fixture.food,actor,kind,quality,1)
+            fixture.food.personal[actor][kind]+=1;fixture.stores[actor]+=1;fixture.food.added[kind]+=1
+        end
+    end
     LW.configured_one_day_tasting_supply!(fixture.maps,fixture.food,fixture.stores,fixture.ledger,0)
     gut=LW.RDLBody.Digestion(;macronutrients,reserve=70.,day_seconds=Float64(ONE_DAY_CHECK_SECONDS))
     fixture.world.bodies[actor]=macronutrients ?
@@ -126,6 +132,71 @@ function one_day_check_physical_trial(macronutrients)
         fixture.world.bodies[actor]=LW.digest!(gut,fixture.world.bodies[actor],1.;action)
     end
     (;fixture,actor,map,gut,waited_ticks,meal_kinds,finished_us)
+end
+
+@testset "any-quality tasting is opt-in and reuses owned materials" begin
+    fixture=one_day_check_fixture(;begin_training=false)
+    actor=first(LW.IDS);map=fixture.maps[actor];food=fixture.food
+    @test_throws ErrorException LW.configured_one_day_tasting_begin!(map,0;any_quality=1)
+    @test !haskey(map,"one_day_tasting")
+    LW.configured_one_day_tasting_begin!(map,0;any_quality=true)
+    @test map["one_day_tasting"]["any_quality"]
+    LW.food_push!(food,actor,1,1);fixture.world.inventory[actor]+=1;food.added[1]+=1
+    LW.food_quality_store_add!(food,actor,3,3,1)
+    food.personal[actor][3]+=1;fixture.stores[actor]+=1;food.added[3]+=1
+    @test LW.configured_one_day_tasting_supply!(fixture.maps,food,fixture.stores,fixture.ledger,0)==3
+    @test LW.food_stored_quality_count(food,actor,food.personal[actor],1,2)==0
+    @test LW.food_stored_quality_count(food,actor,food.personal[actor],3,2)==0
+    @test LW.food_stored_quality_count(food,actor,food.personal[actor],3,3)==1
+    @test sum(row["added"] for row in fixture.ledger)==3
+    @test !LW.configured_one_day_tasting_tasted(map,1)
+    meal=LW.configured_one_day_tasting_plan(map,food,actor,true,true,0)
+    @test meal["action"]=="eat" && meal["food_quality"]==1
+    @test LW.configured_one_day_tasting_plan(map,food,actor,false,true,0)["action"]=="rest"
+    LW.configured_one_day_tasting_result!(map,meal,"ate",1,1_000_000)
+    @test isempty(map["one_day_tasting"]["records"])
+    @test !haskey(map,"food_taste_experiences")
+    @test LW.food_audit!(food,fixture.world,Int[],0,fixture.stores)===nothing
+    @test LW.food_age_audit!(food)===nothing
+    checkpoint=IOBuffer();serialize(checkpoint,fixture);seekstart(checkpoint)
+    restored=deserialize(checkpoint)
+    @test restored.maps[actor]["one_day_tasting"]["any_quality"]
+    @test LW.configured_one_day_tasting_supply!(restored.maps,restored.food,restored.stores,restored.ledger,2_000_000)==0
+    @test restored.food.added==food.added && restored.ledger==fixture.ledger
+    @test LW.configured_one_day_tasting_plan(restored.maps[actor],restored.food,actor,true,true,2_000_000)==meal
+
+    # A historical/default lesson still targets Q2 even with an owned Q1 item.
+    default_map=LW.D();LW.configured_one_day_tasting_begin!(default_map,0)
+    @test !default_map["one_day_tasting"]["any_quality"]
+    default_plan=LW.configured_one_day_tasting_plan(default_map,food,actor,true,true,0)
+    @test default_plan["action"]=="retrieve" && default_plan["food_quality"]==2
+    delete!(default_map["one_day_tasting"],"any_quality")
+    @test LW.configured_one_day_tasting_plan(default_map,food,actor,true,true,0)==default_plan
+end
+
+@testset "own-product qualities count only after actual meals" begin
+    qualities=(1,3,1,4,1)
+    trial=one_day_check_physical_trial(true;any_quality=true,qualities)
+    @test trial.meal_kinds==collect(ONE_DAY_CHECK_KINDS)
+    @test trial.finished_us!==nothing && trial.finished_us<ONE_DAY_CHECK_SECONDS*1_000_000
+    @test !LW.configured_one_day_tasting_active(trial.map)
+    @test length(trial.map["one_day_tasting"]["records"])==5
+    @test all(row["added"]==0 for row in trial.fixture.ledger)
+    @test trial.gut.eaten==5 && trial.fixture.world.consumed==5
+    for (kind,quality) in zip(ONE_DAY_CHECK_KINDS,qualities)
+        @test trial.map["food_taste_experiences"][LW.food_taste_key(kind,quality)]["samples"]==1
+        @test LW.configured_one_day_tasting_tasted(trial.map,kind)
+        @test !LW.configured_tasted(trial.map,kind)
+        @test !haskey(trial.map["food_taste_experiences"],LW.food_taste_key(kind,2))
+    end
+    default_map=LW.D("food_taste_experiences"=>deepcopy(trial.map["food_taste_experiences"]))
+    LW.configured_one_day_tasting_begin!(default_map,0)
+    @test all(!LW.configured_one_day_tasting_tasted(default_map,kind) for kind in ONE_DAY_CHECK_KINDS)
+    LW.configured_one_day_tasting_close!(default_map,ONE_DAY_CHECK_SECONDS*1_000_000)
+    @test default_map["one_day_tasting"]["missing_kinds"]==collect(ONE_DAY_CHECK_KINDS)
+    @test LW.food_audit!(trial.fixture.food,trial.fixture.world,Int[],0,trial.fixture.stores)===nothing
+    @test LW.food_age_audit!(trial.fixture.food)===nothing
+    @test abs(LW.digestion_snapshot(trial.gut)["energy_residual"])<1e-6
 end
 
 @testset "unfinished first-day training releases without invented knowledge" begin

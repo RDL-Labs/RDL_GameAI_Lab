@@ -1,4 +1,4 @@
-# Local prototype; candidates come only from this actor's observed relations.
+# Teaching/local candidates come only from this actor's observed relations.
 # Owned-material descriptors and currently observed place are supplied by the
 # caller. No enumeration of world recipe outputs, durations or peer stock here.
 # The teaching fixture supplies a goal (make the demonstrated appearance).

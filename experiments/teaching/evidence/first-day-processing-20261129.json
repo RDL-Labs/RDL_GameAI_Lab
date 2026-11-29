@@ -1,0 +1,3377 @@
+{
+  "food": {
+    "initial": [
+      93,
+      0,
+      126,
+      0,
+      60,
+      0,
+      0,
+      4
+    ],
+    "age_batches": {
+      "inventory_deadlines": {
+        "npc_b": [],
+        "npc_a": [],
+        "npc_d": [],
+        "npc_c": []
+      },
+      "enabled": true,
+      "stores": {
+        "npc_b": [
+          {
+            "kind": 1,
+            "deadline": 5,
+            "quality": 2,
+            "count": 1
+          }
+        ],
+        "npc_a": [
+          {
+            "kind": 6,
+            "deadline": 9223372036854775807,
+            "quality": 2,
+            "count": 1
+          }
+        ],
+        "npc_d": [
+          {
+            "kind": 1,
+            "deadline": 5,
+            "quality": 2,
+            "count": 1
+          },
+          {
+            "kind": 3,
+            "deadline": 360,
+            "quality": 2,
+            "count": 1
+          }
+        ],
+        "npc_c": [
+          {
+            "kind": 3,
+            "deadline": 360,
+            "quality": 2,
+            "count": 1
+          }
+        ]
+      },
+      "lifetimes_days": [
+        5,
+        2,
+        360,
+        10,
+        1,
+        0,
+        1,
+        1
+      ],
+      "site_deadlines": {
+        "3": 9223372036854775807,
+        "2": 9223372036854775807,
+        "1": 9223372036854775807,
+        "4": 9223372036854775807,
+        "5": 9223372036854775807,
+        "6": 9223372036854775807,
+        "13": 9223372036854775807,
+        "8": 9223372036854775807,
+        "7": 9223372036854775807,
+        "10": 9223372036854775807,
+        "19": 9223372036854775807,
+        "22": 9223372036854775807,
+        "24": 9223372036854775807,
+        "20": 9223372036854775807,
+        "25": 9223372036854775807,
+        "17": 9223372036854775807,
+        "28": 9223372036854775807,
+        "14": 9223372036854775807,
+        "15": 9223372036854775807,
+        "18": 9223372036854775807,
+        "11": 9223372036854775807,
+        "21": 9223372036854775807,
+        "32": 9223372036854775807,
+        "31": 9223372036854775807,
+        "30": 9223372036854775807,
+        "27": 9223372036854775807,
+        "29": 9223372036854775807,
+        "23": 9223372036854775807,
+        "16": 9223372036854775807,
+        "26": 9223372036854775807,
+        "12": 9223372036854775807,
+        "33": 9223372036854775807,
+        "9": 9223372036854775807
+      }
+    },
+    "progress": {
+      "npc_b": [
+        0,
+        0
+      ],
+      "npc_a": [
+        0,
+        0
+      ],
+      "npc_d": [
+        0,
+        0
+      ],
+      "npc_c": [
+        0,
+        0
+      ]
+    },
+    "expired_total": 1,
+    "shared": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "expired_fish": 1,
+    "meals": [
+      {
+        "actor": "npc_a",
+        "kind": 1,
+        "quality": 2,
+        "liking": 0.6150859728320244,
+        "us": 379000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 1,
+        "quality": 2,
+        "liking": 0.5240495796332856,
+        "us": 379000000
+      },
+      {
+        "actor": "npc_d",
+        "kind": 1,
+        "quality": 2,
+        "liking": 0.8268920196035718,
+        "us": 379000000
+      },
+      {
+        "actor": "npc_a",
+        "kind": 3,
+        "quality": 2,
+        "liking": -0.2431052962646864,
+        "us": 381000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 3,
+        "quality": 2,
+        "liking": -0.28739962959801973,
+        "us": 381000000
+      },
+      {
+        "actor": "npc_d",
+        "kind": 3,
+        "quality": 2,
+        "liking": -0.18093312959801977,
+        "us": 381000000
+      },
+      {
+        "actor": "npc_a",
+        "kind": 4,
+        "quality": 1,
+        "liking": 0.12024652752573253,
+        "us": 382000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 4,
+        "quality": 1,
+        "liking": 0.0980716941923992,
+        "us": 382000000
+      },
+      {
+        "actor": "npc_d",
+        "kind": 4,
+        "quality": 1,
+        "liking": 0.15137144419239917,
+        "us": 382000000
+      },
+      {
+        "actor": "npc_b",
+        "kind": 1,
+        "quality": 2,
+        "liking": 0.6162541632334004,
+        "us": 498000000
+      },
+      {
+        "actor": "npc_b",
+        "kind": 3,
+        "quality": 2,
+        "liking": -0.23961993198232798,
+        "us": 500000000
+      },
+      {
+        "actor": "npc_b",
+        "kind": 4,
+        "quality": 1,
+        "liking": 0.11978185283339414,
+        "us": 501000000
+      },
+      {
+        "actor": "npc_a",
+        "kind": 7,
+        "quality": 2,
+        "liking": 0.2174549083575273,
+        "us": 1980000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 7,
+        "quality": 2,
+        "liking": 0.20731524169086163,
+        "us": 1980000000
+      },
+      {
+        "actor": "npc_d",
+        "kind": 7,
+        "quality": 2,
+        "liking": 0.1942718005143924,
+        "us": 1980000000
+      },
+      {
+        "actor": "npc_b",
+        "kind": 7,
+        "quality": 1,
+        "liking": 0.29309120098840424,
+        "us": 2099000000
+      },
+      {
+        "actor": "npc_a",
+        "kind": 8,
+        "quality": 2,
+        "liking": 0.31590521254861714,
+        "us": 3580000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 8,
+        "quality": 2,
+        "liking": 0.30576554588195254,
+        "us": 3580000000
+      },
+      {
+        "actor": "npc_d",
+        "kind": 8,
+        "quality": 2,
+        "liking": 0.2927221047054847,
+        "us": 3580000000
+      },
+      {
+        "actor": "npc_b",
+        "kind": 8,
+        "quality": 2,
+        "liking": 0.415790357574369,
+        "us": 3699000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 7,
+        "quality": 1,
+        "liking": 0.765367247473789,
+        "us": 8525000000
+      },
+      {
+        "actor": "npc_d",
+        "kind": 1,
+        "quality": 2,
+        "liking": 0.7490121808798529,
+        "us": 8730000000
+      },
+      {
+        "actor": "npc_a",
+        "kind": 7,
+        "quality": 1,
+        "liking": 0.7957683383132919,
+        "us": 8865000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 1,
+        "quality": 2,
+        "liking": 0.46190594688193337,
+        "us": 10155000000
+      },
+      {
+        "actor": "npc_d",
+        "kind": 7,
+        "quality": 1,
+        "liking": 0.7262624352523648,
+        "us": 11571000000
+      },
+      {
+        "actor": "npc_c",
+        "kind": 8,
+        "quality": 1,
+        "liking": 1.0693279162196168,
+        "us": 14727000000
+      }
+    ],
+    "game_proficiency": {
+      "fishing": {
+        "npc_a": {
+          "records": [
+            {
+              "donor_cell": null,
+              "roll": 0.14408826393998775,
+              "ticks": 180,
+              "site": 27,
+              "us": 4129000000,
+              "probability": 0.05,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.3891948298949802,
+              "ticks": 180,
+              "site": 24,
+              "us": 4620000000,
+              "probability": 0.06357029682102734,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.2519662602960966,
+              "ticks": 180,
+              "site": 24,
+              "us": 4800000000,
+              "probability": 0.06648744172973063,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.9608853720318723,
+              "ticks": 180,
+              "site": 24,
+              "us": 4980000000,
+              "probability": 0.06895385260696676,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.1497765860977599,
+              "ticks": 180,
+              "site": 24,
+              "us": 5160000000,
+              "probability": 0.07109035488895911,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.5505842308379111,
+              "ticks": 180,
+              "site": 24,
+              "us": 5340000000,
+              "probability": 0.07297488345946126,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.5569511929976904,
+              "ticks": 180,
+              "site": 24,
+              "us": 5520000000,
+              "probability": 0.07466065170998648,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.18842921738156793,
+              "ticks": 180,
+              "site": 24,
+              "us": 5700000000,
+              "probability": 0.07618561458685567,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.784179211004712,
+              "ticks": 180,
+              "site": 24,
+              "us": 5880000000,
+              "probability": 0.07757779661868976,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": 25,
+              "roll": 0.03414982965584845,
+              "ticks": 180,
+              "site": 24,
+              "us": 6060000000,
+              "probability": 0.07885847994146634,
+              "status": "picked_up",
+              "local_fraction": 1
+            }
+          ],
+          "caught": 1,
+          "active": null,
+          "attempts": 10,
+          "sites": {
+            "27": {
+              "caught": 0,
+              "recent": [
+                false
+              ],
+              "attempts": 1
+            },
+            "24": {
+              "caught": 1,
+              "recent": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "attempts": 9
+            }
+          },
+          "interrupted": 0
+        },
+        "npc_d": {
+          "records": [
+            {
+              "donor_cell": null,
+              "roll": 0.21736232863557958,
+              "ticks": 180,
+              "site": 24,
+              "us": 4140000000,
+              "probability": 0.06,
+              "status": "no_catch",
+              "local_fraction": 1
+            }
+          ],
+          "caught": 0,
+          "active": null,
+          "attempts": 1,
+          "sites": {
+            "24": {
+              "caught": 0,
+              "recent": [
+                false
+              ],
+              "attempts": 1
+            }
+          },
+          "interrupted": 0
+        },
+        "npc_c": {
+          "records": [
+            {
+              "donor_cell": null,
+              "roll": 0.7698666055321923,
+              "ticks": 180,
+              "site": 27,
+              "us": 4104000000,
+              "probability": 0.05,
+              "status": "no_catch",
+              "local_fraction": 1
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.940038977873225,
+              "ticks": 180,
+              "site": 24,
+              "us": 11700000000,
+              "probability": 0.0610502948691852,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.330314559904602,
+              "ticks": 180,
+              "site": 24,
+              "us": 11880000000,
+              "probability": 0.06385180069436439,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.20351167576558904,
+              "ticks": 180,
+              "site": 24,
+              "us": 12060000000,
+              "probability": 0.06622044011959395,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.18254195084368918,
+              "ticks": 180,
+              "site": 24,
+              "us": 12240000000,
+              "probability": 0.06827224891752261,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.17224960599040928,
+              "ticks": 180,
+              "site": 24,
+              "us": 12420000000,
+              "probability": 0.07008207254069161,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.3948374655083302,
+              "ticks": 180,
+              "site": 24,
+              "us": 12600000000,
+              "probability": 0.07170101493867068,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.7331243236215004,
+              "ticks": 180,
+              "site": 24,
+              "us": 12780000000,
+              "probability": 0.07316552647869907,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": null,
+              "roll": 0.17790278289290007,
+              "ticks": 180,
+              "site": 24,
+              "us": 12960000000,
+              "probability": 0.07450252076384985,
+              "status": "no_catch",
+              "local_fraction": 0.9603588141339526
+            },
+            {
+              "donor_cell": 22,
+              "roll": 0.0668175431924819,
+              "ticks": 180,
+              "site": 24,
+              "us": 13140000000,
+              "probability": 0.0757324362809927,
+              "status": "picked_up",
+              "local_fraction": 0.9603588141339526
+            }
+          ],
+          "caught": 1,
+          "active": null,
+          "attempts": 10,
+          "sites": {
+            "27": {
+              "caught": 0,
+              "recent": [
+                false
+              ],
+              "attempts": 1
+            },
+            "24": {
+              "caught": 1,
+              "recent": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "attempts": 9
+            }
+          },
+          "interrupted": 0
+        }
+      },
+      "skills": {
+        "npc_b": {
+          "acorn_preparation": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1
+          },
+          "fish_cooking": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1
+          }
+        },
+        "npc_a": {
+          "fishing": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 10,
+            "experience": 10
+          },
+          "acorn_preparation": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1
+          },
+          "fish_cooking": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1
+          }
+        },
+        "npc_d": {
+          "fishing": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "experience": 1
+          },
+          "acorn_preparation": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1
+          },
+          "fish_cooking": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1
+          }
+        },
+        "npc_c": {
+          "fishing": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 10,
+            "experience": 10
+          },
+          "acorn_preparation": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1
+          },
+          "fish_cooking": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 2,
+            "last_product_quality": 1,
+            "experience": 2
+          }
+        }
+      },
+      "rule": "logarithmic-v1",
+      "enabled": true,
+      "store_quality": {
+        "npc_b": [],
+        "npc_a": [],
+        "npc_d": [],
+        "npc_c": []
+      },
+      "quality_labels": [
+        "rough",
+        "ordinary",
+        "good",
+        "excellent"
+      ],
+      "inventory_quality": {
+        "npc_b": {},
+        "npc_a": {},
+        "npc_d": {},
+        "npc_c": {}
+      },
+      "site_quality": {},
+      "freshness": {
+        "store:npc_d": {},
+        "inventory:npc_b": {},
+        "store:npc_a": {},
+        "store:npc_b": {},
+        "inventory:npc_d": {},
+        "store:npc_c": {},
+        "inventory:npc_a": {},
+        "inventory:npc_c": {}
+      }
+    },
+    "storage_class": [
+      "ordinary",
+      "ordinary",
+      "long",
+      "long",
+      "same_day",
+      "spoiled",
+      "same_day",
+      "same_day"
+    ],
+    "waste": {
+      "records": [],
+      "last": {},
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "facilities": {}
+    },
+    "site_kinds": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "pleasure": {
+      "npc_b": 1.2052976426472397,
+      "npc_a": 1.8213556633125068,
+      "npc_d": 2.7595988555500464,
+      "npc_c": 3.1444035423758185
+    },
+    "personal": {
+      "npc_b": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "npc_a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "npc_d": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "npc_c": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "decay_enabled": true,
+    "processed_inputs": [
+      0,
+      0,
+      4,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "added": [
+      0,
+      0,
+      8,
+      0,
+      4,
+      0,
+      3,
+      0
+    ],
+    "inventory": {
+      "npc_b": [],
+      "npc_a": [],
+      "npc_d": [],
+      "npc_c": []
+    },
+    "consumed": [
+      6,
+      0,
+      4,
+      4,
+      0,
+      0,
+      7,
+      5
+    ],
+    "work_ticks": {
+      "npc_b": 240,
+      "npc_a": 240,
+      "npc_d": 240,
+      "npc_c": 360
+    },
+    "expiry_day": 1,
+    "expired_by_kind": {
+      "5": 1
+    },
+    "salted_fish": 1,
+    "labels": [
+      "fruit",
+      "meat",
+      "raw_acorn",
+      "acorn_meal",
+      "raw_fish",
+      "spoiled_food",
+      "cooked_fish",
+      "salt_grilled_fish"
+    ]
+  },
+  "timing": {
+    "gc_seconds": 9.826986,
+    "seconds": 172.3027264,
+    "bytes": 34671079617
+  },
+  "actors": {
+    "npc_b": {
+      "body": {
+        "mobility": 1,
+        "strain": 0,
+        "damage": 0,
+        "fat": 259.5140545354309,
+        "amino": 10.451126858233362,
+        "burst": 10,
+        "body_demand": 0.00868816730459367,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 345.1218301032453,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.013519668889448788,
+          "accumulated": 0.013519668889448788,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "tissue": 100,
+        "sugar": 25.15664870958105
+      },
+      "taste_experiences": {
+        "brown_capped_ovoid": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "mean_liking": -0.23961993198232798,
+          "liking_sum": -0.23961993198232798,
+          "last_us": 500000000,
+          "aroma_features": [
+            0.1,
+            0.1,
+            0.1
+          ]
+        },
+        "salt_grilled_fish": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "mean_liking": 0.415790357574369,
+          "liking_sum": 0.415790357574369,
+          "last_us": 3699000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "red_round_fruit": {
+          "samples": 1,
+          "composition": [
+            0.95,
+            0.03,
+            0.02
+          ],
+          "mean_liking": 0.6162541632334004,
+          "liking_sum": 0.6162541632334004,
+          "last_us": 498000000,
+          "aroma_features": [
+            0.8,
+            0.1,
+            0.1
+          ]
+        },
+        "brown_meal:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.031058125000000002,
+                "age_us": 126000000,
+                "us": 501000000,
+                "ordinary_liking": 0.08872372783339413,
+                "liking": 0.11978185283339414,
+                "strength": 0.9299999999999999
+              }
+            ]
+          },
+          "mean_liking": 0.08872372783339413,
+          "liking_sum": 0.08872372783339413,
+          "last_us": 501000000,
+          "aroma_features": [
+            0.2,
+            0.7,
+            0.2
+          ]
+        },
+        "roasted_fish:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.009079745370369438,
+                "age_us": 1604000000,
+                "us": 2099000000,
+                "ordinary_liking": 0.2840114556180348,
+                "liking": 0.29309120098840424,
+                "strength": 0.10888888888888892
+              }
+            ]
+          },
+          "mean_liking": 0.2840114556180348,
+          "liking_sum": 0.2840114556180348,
+          "last_us": 2099000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        }
+      },
+      "teaching": {
+        "records": [
+          {
+            "us": 256000000,
+            "observed_relations": 2,
+            "event": "demonstration_finished"
+          },
+          {
+            "us": 376000000,
+            "status": "processed",
+            "food_kind": 3,
+            "event": "practice_result",
+            "output": "brown_meal"
+          },
+          {
+            "us": 496000000,
+            "status": "processed",
+            "food_kind": 5,
+            "event": "practice_result",
+            "output": "roasted_fish"
+          }
+        ],
+        "choices": [
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 256000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "action": "process_food"
+          },
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "expected_output": "roasted_fish",
+                "food_kind": 5,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 376000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "action": "process_food"
+          }
+        ],
+        "completed_us": 496000000,
+        "lesson_index": 3,
+        "stage": "complete",
+        "tasting_supplied": true,
+        "missing_ticks": 10,
+        "lessons": [
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+        ],
+        "started_us": 0,
+        "visible_ticks": 247
+      },
+      "memory": {
+        "records": [
+          {
+            "source": "ob:131000000:npc_b",
+            "seconds": 120.0,
+            "work_us": 130000000,
+            "work_source": "ob:130000000:npc_b",
+            "input": "brown_capped_ovoid",
+            "before_source": "ob:11000000:npc_b",
+            "us": 131000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "brown_meal"
+          },
+          {
+            "source": "ob:254000000:npc_b",
+            "seconds": 120.0,
+            "work_us": 253000000,
+            "work_source": "ob:253000000:npc_b",
+            "input": "silver_fish",
+            "before_source": "ob:134000000:npc_b",
+            "us": 254000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "roasted_fish"
+          },
+          {
+            "trial": {
+              "source": "teaching:256000000:npc_b:1",
+              "H": 0.0,
+              "goal": "brown_meal",
+              "key": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+              "plan": {
+                "forecast_seconds": 120.0,
+                "selection_probability": 0.6066693561082114,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "candidate_count": 2,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "selection_mode": "probabilistic_H",
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food",
+                "failure_repulsion": 0.0
+              },
+              "evidence": {
+                "status": "processed",
+                "output": "brown_meal"
+              },
+              "id": "teaching:256000000:npc_b:1",
+              "energy": 0.8215724770296617,
+              "forecast": 120.0,
+              "status": "achieved",
+              "started_us": 256000000,
+              "last_us": 376000000,
+              "elapsed": 120.0
+            },
+            "H": 0.0,
+            "us": 376000000,
+            "energy": 0.8215724770296617,
+            "status": "achieved",
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "expected_value": 0.43333333333333335,
+            "event": "self_trial",
+            "actual_value": 0.9333333333333333,
+            "elapsed": 120.0
+          },
+          {
+            "trial": {
+              "source": "teaching:376000000:npc_b:2",
+              "H": 0.0,
+              "goal": "roasted_fish",
+              "key": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+              "plan": {
+                "forecast_seconds": 120.0,
+                "selection_probability": 0.6066693561082114,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "candidate_count": 2,
+                "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "selection_mode": "probabilistic_H",
+                "priority": 0.43333333333333335,
+                "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "expected_output": "roasted_fish",
+                "food_kind": 5,
+                "action": "process_food",
+                "failure_repulsion": 0.0
+              },
+              "evidence": {
+                "status": "processed",
+                "output": "roasted_fish"
+              },
+              "id": "teaching:376000000:npc_b:2",
+              "energy": 0.8223229724948169,
+              "forecast": 120.0,
+              "status": "achieved",
+              "started_us": 376000000,
+              "last_us": 496000000,
+              "elapsed": 120.0
+            },
+            "H": 0.0,
+            "us": 496000000,
+            "energy": 0.8223229724948169,
+            "status": "achieved",
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "expected_value": 0.43333333333333335,
+            "event": "self_trial",
+            "actual_value": 0.9333333333333333,
+            "elapsed": 120.0
+          }
+        ],
+        "trial": null,
+        "trace": {
+          "place": "visible_facility:brown",
+          "input": "roasted_fish",
+          "before_source": "ob:256000000:npc_b",
+          "working": false,
+          "peer": "teacher_robot",
+          "last_us": 256000000,
+          "before_us": 256000000
+        },
+        "last_us": 256000000,
+        "relations": {
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "place": "visible_facility:brown",
+            "self_successes": 1,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 120.0,
+            "observed_seconds_sum": 120.0,
+            "input": "brown_capped_ovoid",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.43333333333333335,
+              "observed": 0.9333333333333333
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "brown_meal"
+          },
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "place": "visible_facility:brown",
+            "self_successes": 1,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 120.0,
+            "observed_seconds_sum": 120.0,
+            "input": "silver_fish",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.43333333333333335,
+              "observed": 0.9333333333333333
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "roasted_fish"
+          }
+        }
+      },
+      "practice_loop": {
+        "h_mode": "forecast_difference",
+        "goal": "npc_b:observed_processing",
+        "H": 0.0,
+        "forecast_balances": {},
+        "selection_seed": 11272954818456233727,
+        "last_method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+        "sequence": 2,
+        "methods": {
+          "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 2,
+            "failure_repulsion": 0.0
+          },
+          "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 1,
+            "failure_repulsion": 0.0
+          },
+          "defer_processing": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 0,
+            "failure_repulsion": 0.0
+          }
+        },
+        "events": [
+          {
+            "source": "teaching:256000000:npc_b:1",
+            "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "question": "observed_product_created",
+            "E": 0,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          },
+          {
+            "source": "teaching:376000000:npc_b:2",
+            "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "question": "observed_product_created",
+            "E": 0,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          }
+        ],
+        "parent": null,
+        "probabilistic": true,
+        "threshold": 2.0,
+        "credit_path": []
+      },
+      "tasting": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 499000000,
+            "liking": 0.6162541632334004
+          },
+          {
+            "kind": 3,
+            "us": 501000000,
+            "liking": -0.23961993198232798
+          },
+          {
+            "kind": 4,
+            "us": 502000000,
+            "liking": 0.11978185283339414
+          },
+          {
+            "kind": 7,
+            "us": 2100000000,
+            "liking": 0.29309120098840424
+          },
+          {
+            "kind": 8,
+            "us": 3700000000,
+            "liking": 0.415790357574369
+          }
+        ],
+        "completed_us": 3700000000,
+        "any_quality": true,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "counts": {
+        "rest": 16510,
+        "eat": 5,
+        "walk": 9,
+        "process_food": 240,
+        "retrieve": 3,
+        "scan": 512,
+        "observe_salt_sample": 1
+      }
+    },
+    "npc_a": {
+      "body": {
+        "mobility": 1,
+        "strain": 0,
+        "damage": 0,
+        "fat": 291.39694252093767,
+        "amino": 10.311574421524796,
+        "burst": 10,
+        "body_demand": 0.009162759475700766,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 376.73464012609554,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.05954418366271574,
+          "accumulated": 0.05954418366271574,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "tissue": 100,
+        "sugar": 25.026123183633107
+      },
+      "taste_experiences": {
+        "brown_capped_ovoid": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "mean_liking": -0.2431052962646864,
+          "liking_sum": -0.2431052962646864,
+          "last_us": 381000000,
+          "aroma_features": [
+            0.1,
+            0.1,
+            0.1
+          ]
+        },
+        "salt_grilled_fish": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "mean_liking": 0.31590521254861714,
+          "liking_sum": 0.31590521254861714,
+          "last_us": 3580000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "red_round_fruit": {
+          "samples": 1,
+          "composition": [
+            0.95,
+            0.03,
+            0.02
+          ],
+          "mean_liking": 0.6150859728320244,
+          "liking_sum": 0.6150859728320244,
+          "last_us": 379000000,
+          "aroma_features": [
+            0.8,
+            0.1,
+            0.1
+          ]
+        },
+        "brown_meal:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.03326596064814815,
+                "age_us": 7000000,
+                "us": 382000000,
+                "ordinary_liking": 0.08698056687758438,
+                "liking": 0.12024652752573253,
+                "strength": 0.9961111111111111
+              }
+            ]
+          },
+          "mean_liking": 0.08698056687758438,
+          "liking_sum": 0.08698056687758438,
+          "last_us": 382000000,
+          "aroma_features": [
+            0.2,
+            0.7,
+            0.2
+          ]
+        },
+        "roasted_fish:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.2498612769867478,
+                "age_us": 1000000,
+                "us": 8865000000,
+                "ordinary_liking": 0.5459070613265441,
+                "liking": 0.7957683383132919,
+                "strength": 0.9994444444444445
+              }
+            ]
+          },
+          "mean_liking": 0.5459070613265441,
+          "liking_sum": 0.5459070613265441,
+          "last_us": 8865000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "roasted_fish": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "mean_liking": 0.2174549083575273,
+          "liking_sum": 0.2174549083575273,
+          "last_us": 1980000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        }
+      },
+      "teaching": {
+        "records": [
+          {
+            "us": 256000000,
+            "observed_relations": 2,
+            "event": "demonstration_finished"
+          },
+          {
+            "us": 376000000,
+            "status": "processed",
+            "food_kind": 3,
+            "event": "practice_result",
+            "output": "brown_meal"
+          },
+          {
+            "us": 376000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "event": "practice_deferred"
+          }
+        ],
+        "choices": [
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 256000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "action": "process_food"
+          },
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "expected_output": "roasted_fish",
+                "food_kind": 5,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 376000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "action": "rest"
+          }
+        ],
+        "completed_us": 377000000,
+        "lesson_index": 3,
+        "stage": "complete",
+        "tasting_supplied": true,
+        "missing_ticks": 10,
+        "lessons": [
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+        ],
+        "started_us": 0,
+        "visible_ticks": 247
+      },
+      "memory": {
+        "records": [
+          {
+            "source": "ob:131000000:npc_a",
+            "seconds": 120.0,
+            "work_us": 130000000,
+            "work_source": "ob:130000000:npc_a",
+            "input": "brown_capped_ovoid",
+            "before_source": "ob:11000000:npc_a",
+            "us": 131000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "brown_meal"
+          },
+          {
+            "source": "ob:254000000:npc_a",
+            "seconds": 120.0,
+            "work_us": 253000000,
+            "work_source": "ob:253000000:npc_a",
+            "input": "silver_fish",
+            "before_source": "ob:134000000:npc_a",
+            "us": 254000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "roasted_fish"
+          },
+          {
+            "trial": {
+              "source": "teaching:256000000:npc_a:1",
+              "H": 0.0,
+              "goal": "brown_meal",
+              "key": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+              "plan": {
+                "forecast_seconds": 120.0,
+                "selection_probability": 0.6066693561082114,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "candidate_count": 2,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "selection_mode": "probabilistic_H",
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food",
+                "failure_repulsion": 0.0
+              },
+              "evidence": {
+                "status": "processed",
+                "output": "brown_meal"
+              },
+              "id": "teaching:256000000:npc_a:1",
+              "energy": 0.8215724770296617,
+              "forecast": 120.0,
+              "status": "achieved",
+              "started_us": 256000000,
+              "last_us": 376000000,
+              "elapsed": 120.0
+            },
+            "H": 0.0,
+            "us": 376000000,
+            "energy": 0.8215724770296617,
+            "status": "achieved",
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "expected_value": 0.43333333333333335,
+            "event": "self_trial",
+            "actual_value": 0.9333333333333333,
+            "elapsed": 120.0
+          }
+        ],
+        "trial": null,
+        "trace": {
+          "place": "visible_facility:brown",
+          "input": "roasted_fish",
+          "before_source": "ob:256000000:npc_a",
+          "working": false,
+          "peer": "teacher_robot",
+          "last_us": 256000000,
+          "before_us": 256000000
+        },
+        "last_us": 256000000,
+        "relations": {
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "place": "visible_facility:brown",
+            "self_successes": 1,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 120.0,
+            "observed_seconds_sum": 120.0,
+            "input": "brown_capped_ovoid",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.43333333333333335,
+              "observed": 0.9333333333333333
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "brown_meal"
+          },
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "place": "visible_facility:brown",
+            "self_successes": 0,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 0.0,
+            "observed_seconds_sum": 120.0,
+            "input": "silver_fish",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "roasted_fish"
+          }
+        }
+      },
+      "practice_loop": {
+        "h_mode": "forecast_difference",
+        "goal": "npc_a:observed_processing",
+        "H": 0.0,
+        "forecast_balances": {},
+        "selection_seed": 5834418616434168594,
+        "last_method": "defer_processing",
+        "sequence": 2,
+        "methods": {
+          "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 0,
+            "failure_repulsion": 0.0
+          },
+          "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 1,
+            "failure_repulsion": 0.0
+          },
+          "defer_processing": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 2,
+            "failure_repulsion": 0.0
+          }
+        },
+        "events": [
+          {
+            "source": "teaching:256000000:npc_a:1",
+            "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "question": "observed_product_created",
+            "E": 0,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          },
+          {
+            "source": "teaching:376000000:npc_a:2",
+            "method": "defer_processing",
+            "question": "observed_product_created",
+            "E": null,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          }
+        ],
+        "parent": null,
+        "probabilistic": true,
+        "threshold": 2.0,
+        "credit_path": []
+      },
+      "tasting": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 380000000,
+            "liking": 0.6150859728320244
+          },
+          {
+            "kind": 3,
+            "us": 382000000,
+            "liking": -0.2431052962646864
+          },
+          {
+            "kind": 4,
+            "us": 383000000,
+            "liking": 0.12024652752573253
+          },
+          {
+            "kind": 7,
+            "us": 1981000000,
+            "liking": 0.2174549083575273
+          },
+          {
+            "kind": 8,
+            "us": 3581000000,
+            "liking": 0.31590521254861714
+          }
+        ],
+        "completed_us": 3581000000,
+        "any_quality": true,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "counts": {
+        "request": 1,
+        "rest": 14040,
+        "pickup": 1,
+        "scan": 753,
+        "eat": 6,
+        "give": 2,
+        "retrieve": 7,
+        "fish": 1800,
+        "process_food": 240,
+        "deposit": 2,
+        "observe_salt_sample": 1,
+        "walk": 427
+      }
+    },
+    "npc_d": {
+      "body": {
+        "mobility": 1,
+        "strain": 0,
+        "damage": 0,
+        "fat": 323.8684731997603,
+        "amino": 11.201183633703147,
+        "burst": 10,
+        "body_demand": 0.005056823094143098,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 411.3746030646819,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.03157970800820145,
+          "accumulated": 0.03157970800820145,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "tissue": 100,
+        "sugar": 26.3049462312185
+      },
+      "taste_experiences": {
+        "brown_capped_ovoid": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "mean_liking": -0.18093312959801977,
+          "liking_sum": -0.18093312959801977,
+          "last_us": 381000000,
+          "aroma_features": [
+            0.1,
+            0.1,
+            0.1
+          ]
+        },
+        "salt_grilled_fish": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "mean_liking": 0.2927221047054847,
+          "liking_sum": 0.2927221047054847,
+          "last_us": 3580000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "red_round_fruit": {
+          "samples": 2,
+          "composition": [
+            0.95,
+            0.03,
+            0.02
+          ],
+          "mean_liking": 0.7879521002417124,
+          "liking_sum": 1.5759042004834247,
+          "last_us": 8730000000,
+          "aroma_features": [
+            0.8,
+            0.1,
+            0.1
+          ]
+        },
+        "brown_meal:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.03326596064814815,
+                "age_us": 7000000,
+                "us": 382000000,
+                "ordinary_liking": 0.11810548354425102,
+                "liking": 0.15137144419239917,
+                "strength": 0.9961111111111111
+              }
+            ]
+          },
+          "mean_liking": 0.11810548354425102,
+          "liking_sum": 0.11810548354425102,
+          "last_us": 382000000,
+          "aroma_features": [
+            0.2,
+            0.7,
+            0.2
+          ]
+        },
+        "roasted_fish:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.24986128023539733,
+                "age_us": 1000000,
+                "us": 11571000000,
+                "ordinary_liking": 0.47640115501696745,
+                "liking": 0.7262624352523648,
+                "strength": 0.9994444444444445
+              }
+            ]
+          },
+          "mean_liking": 0.47640115501696745,
+          "liking_sum": 0.47640115501696745,
+          "last_us": 11571000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "roasted_fish": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "mean_liking": 0.1942718005143924,
+          "liking_sum": 0.1942718005143924,
+          "last_us": 1980000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        }
+      },
+      "teaching": {
+        "records": [
+          {
+            "us": 256000000,
+            "observed_relations": 2,
+            "event": "demonstration_finished"
+          },
+          {
+            "us": 376000000,
+            "status": "processed",
+            "food_kind": 3,
+            "event": "practice_result",
+            "output": "brown_meal"
+          },
+          {
+            "us": 376000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "event": "practice_deferred"
+          }
+        ],
+        "choices": [
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 256000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "action": "process_food"
+          },
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "expected_output": "roasted_fish",
+                "food_kind": 5,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 376000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "action": "rest"
+          }
+        ],
+        "completed_us": 377000000,
+        "lesson_index": 3,
+        "stage": "complete",
+        "tasting_supplied": true,
+        "missing_ticks": 10,
+        "lessons": [
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+        ],
+        "started_us": 0,
+        "visible_ticks": 247
+      },
+      "memory": {
+        "records": [
+          {
+            "source": "ob:131000000:npc_d",
+            "seconds": 120.0,
+            "work_us": 130000000,
+            "work_source": "ob:130000000:npc_d",
+            "input": "brown_capped_ovoid",
+            "before_source": "ob:11000000:npc_d",
+            "us": 131000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "brown_meal"
+          },
+          {
+            "source": "ob:254000000:npc_d",
+            "seconds": 120.0,
+            "work_us": 253000000,
+            "work_source": "ob:253000000:npc_d",
+            "input": "silver_fish",
+            "before_source": "ob:134000000:npc_d",
+            "us": 254000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "roasted_fish"
+          },
+          {
+            "trial": {
+              "source": "teaching:256000000:npc_d:1",
+              "H": 0.0,
+              "goal": "brown_meal",
+              "key": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+              "plan": {
+                "forecast_seconds": 120.0,
+                "selection_probability": 0.6066693561082114,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "candidate_count": 2,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "selection_mode": "probabilistic_H",
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food",
+                "failure_repulsion": 0.0
+              },
+              "evidence": {
+                "status": "processed",
+                "output": "brown_meal"
+              },
+              "id": "teaching:256000000:npc_d:1",
+              "energy": 0.8215724770296617,
+              "forecast": 120.0,
+              "status": "achieved",
+              "started_us": 256000000,
+              "last_us": 376000000,
+              "elapsed": 120.0
+            },
+            "H": 0.0,
+            "us": 376000000,
+            "energy": 0.8215724770296617,
+            "status": "achieved",
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "expected_value": 0.43333333333333335,
+            "event": "self_trial",
+            "actual_value": 0.9333333333333333,
+            "elapsed": 120.0
+          }
+        ],
+        "trial": null,
+        "trace": {
+          "place": "visible_facility:brown",
+          "input": "roasted_fish",
+          "before_source": "ob:256000000:npc_d",
+          "working": false,
+          "peer": "teacher_robot",
+          "last_us": 256000000,
+          "before_us": 256000000
+        },
+        "last_us": 256000000,
+        "relations": {
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "place": "visible_facility:brown",
+            "self_successes": 1,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 120.0,
+            "observed_seconds_sum": 120.0,
+            "input": "brown_capped_ovoid",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.43333333333333335,
+              "observed": 0.9333333333333333
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "brown_meal"
+          },
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "place": "visible_facility:brown",
+            "self_successes": 0,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 0.0,
+            "observed_seconds_sum": 120.0,
+            "input": "silver_fish",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "roasted_fish"
+          }
+        }
+      },
+      "practice_loop": {
+        "h_mode": "forecast_difference",
+        "goal": "npc_d:observed_processing",
+        "H": 0.0,
+        "forecast_balances": {},
+        "selection_seed": 12055255256089041721,
+        "last_method": "defer_processing",
+        "sequence": 2,
+        "methods": {
+          "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 0,
+            "failure_repulsion": 0.0
+          },
+          "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 1,
+            "failure_repulsion": 0.0
+          },
+          "defer_processing": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 2,
+            "failure_repulsion": 0.0
+          }
+        },
+        "events": [
+          {
+            "source": "teaching:256000000:npc_d:1",
+            "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "question": "observed_product_created",
+            "E": 0,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          },
+          {
+            "source": "teaching:376000000:npc_d:2",
+            "method": "defer_processing",
+            "question": "observed_product_created",
+            "E": null,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          }
+        ],
+        "parent": null,
+        "probabilistic": true,
+        "threshold": 2.0,
+        "credit_path": []
+      },
+      "tasting": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 380000000,
+            "liking": 0.8268920196035718
+          },
+          {
+            "kind": 3,
+            "us": 382000000,
+            "liking": -0.18093312959801977
+          },
+          {
+            "kind": 4,
+            "us": 383000000,
+            "liking": 0.15137144419239917
+          },
+          {
+            "kind": 7,
+            "us": 1981000000,
+            "liking": 0.1942718005143924
+          },
+          {
+            "kind": 8,
+            "us": 3581000000,
+            "liking": 0.2927221047054847
+          }
+        ],
+        "completed_us": 3581000000,
+        "any_quality": true,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "counts": {
+        "request": 1,
+        "rest": 15119,
+        "pickup": 1,
+        "refuse": 1,
+        "scan": 1011,
+        "eat": 7,
+        "give": 1,
+        "retrieve": 7,
+        "fish": 180,
+        "process_food": 240,
+        "deposit": 4,
+        "observe_salt_sample": 1,
+        "walk": 707
+      }
+    },
+    "npc_c": {
+      "body": {
+        "mobility": 1,
+        "strain": 0,
+        "damage": 0,
+        "fat": 354.271883846075,
+        "amino": 11.257024602777056,
+        "burst": 10,
+        "body_demand": 0.022385352529796634,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 437.75456269950115,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.09893167060211576,
+          "accumulated": 0.09893167060211576,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "tissue": 100,
+        "sugar": 22.225654250649068
+      },
+      "taste_experiences": {
+        "brown_capped_ovoid": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "mean_liking": -0.28739962959801973,
+          "liking_sum": -0.28739962959801973,
+          "last_us": 381000000,
+          "aroma_features": [
+            0.1,
+            0.1,
+            0.1
+          ]
+        },
+        "salt_grilled_fish": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "mean_liking": 0.30576554588195254,
+          "liking_sum": 0.30576554588195254,
+          "last_us": 3580000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "red_round_fruit": {
+          "samples": 2,
+          "composition": [
+            0.95,
+            0.03,
+            0.02
+          ],
+          "mean_liking": 0.49297776325760945,
+          "liking_sum": 0.9859555265152189,
+          "last_us": 10155000000,
+          "aroma_features": [
+            0.8,
+            0.1,
+            0.1
+          ]
+        },
+        "brown_meal:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.66,
+            0.07,
+            0.27
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.03326596064814815,
+                "age_us": 7000000,
+                "us": 382000000,
+                "ordinary_liking": 0.06480573354425104,
+                "liking": 0.0980716941923992,
+                "strength": 0.9961111111111111
+              }
+            ]
+          },
+          "mean_liking": 0.06480573354425104,
+          "liking_sum": 0.06480573354425104,
+          "last_us": 382000000,
+          "aroma_features": [
+            0.2,
+            0.7,
+            0.2
+          ]
+        },
+        "roasted_fish:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.24986114291836778,
+                "age_us": 1000000,
+                "us": 8525000000,
+                "ordinary_liking": 0.5155061045554212,
+                "liking": 0.765367247473789,
+                "strength": 0.9994444444444445
+              }
+            ]
+          },
+          "mean_liking": 0.5155061045554212,
+          "liking_sum": 0.5155061045554212,
+          "last_us": 8525000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "salt_grilled_fish:quality:1": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "fresh_experience": {
+            "records": [
+              {
+                "fresh_liking": 0.2507892915890671,
+                "age_us": 1000000,
+                "us": 14727000000,
+                "ordinary_liking": 0.8185386246305497,
+                "liking": 1.0693279162196168,
+                "strength": 0.9994444444444445
+              }
+            ]
+          },
+          "mean_liking": 0.8185386246305497,
+          "liking_sum": 0.8185386246305497,
+          "last_us": 14727000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        },
+        "roasted_fish": {
+          "samples": 1,
+          "composition": [
+            0.0,
+            0.82,
+            0.18
+          ],
+          "mean_liking": 0.20731524169086163,
+          "liking_sum": 0.20731524169086163,
+          "last_us": 1980000000,
+          "aroma_features": [
+            0.1,
+            0.9,
+            0.7
+          ]
+        }
+      },
+      "teaching": {
+        "records": [
+          {
+            "us": 256000000,
+            "observed_relations": 2,
+            "event": "demonstration_finished"
+          },
+          {
+            "us": 376000000,
+            "status": "processed",
+            "food_kind": 3,
+            "event": "practice_result",
+            "output": "brown_meal"
+          },
+          {
+            "us": 376000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "event": "practice_deferred"
+          }
+        ],
+        "choices": [
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 256000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "action": "process_food"
+          },
+          {
+            "candidates": [
+              {
+                "method": "defer_processing",
+                "priority": 0.0,
+                "question": "observed_product_created",
+                "action": "rest"
+              },
+              {
+                "forecast_seconds": 120.0,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "priority": 0.43333333333333335,
+                "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "expected_output": "roasted_fish",
+                "food_kind": 5,
+                "action": "process_food"
+              }
+            ],
+            "probabilities": [
+              0.39333064389178857,
+              0.6066693561082114
+            ],
+            "us": 376000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "action": "rest"
+          }
+        ],
+        "completed_us": 377000000,
+        "lesson_index": 3,
+        "stage": "complete",
+        "tasting_supplied": true,
+        "missing_ticks": 10,
+        "lessons": [
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+        ],
+        "started_us": 0,
+        "visible_ticks": 247
+      },
+      "memory": {
+        "records": [
+          {
+            "source": "ob:131000000:npc_c",
+            "seconds": 120.0,
+            "work_us": 130000000,
+            "work_source": "ob:130000000:npc_c",
+            "input": "brown_capped_ovoid",
+            "before_source": "ob:11000000:npc_c",
+            "us": 131000000,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "brown_meal"
+          },
+          {
+            "source": "ob:254000000:npc_c",
+            "seconds": 120.0,
+            "work_us": 253000000,
+            "work_source": "ob:253000000:npc_c",
+            "input": "silver_fish",
+            "before_source": "ob:134000000:npc_c",
+            "us": 254000000,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "peer": "teacher_robot",
+            "event": "observed_transformation",
+            "output": "roasted_fish"
+          },
+          {
+            "trial": {
+              "source": "teaching:256000000:npc_c:1",
+              "H": 0.0,
+              "goal": "brown_meal",
+              "key": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+              "plan": {
+                "forecast_seconds": 120.0,
+                "selection_probability": 0.6066693561082114,
+                "probability": 0.5,
+                "expected_value": 0.43333333333333335,
+                "question": "observed_product_created",
+                "forecast_H": 0.0,
+                "candidate_count": 2,
+                "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "benefit": 1.0,
+                "cost": 0.06666666666666667,
+                "selection_mode": "probabilistic_H",
+                "priority": 0.43333333333333335,
+                "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "expected_output": "brown_meal",
+                "food_kind": 3,
+                "action": "process_food",
+                "failure_repulsion": 0.0
+              },
+              "evidence": {
+                "status": "processed",
+                "output": "brown_meal"
+              },
+              "id": "teaching:256000000:npc_c:1",
+              "energy": 0.8215724770296617,
+              "forecast": 120.0,
+              "status": "achieved",
+              "started_us": 256000000,
+              "last_us": 376000000,
+              "elapsed": 120.0
+            },
+            "H": 0.0,
+            "us": 376000000,
+            "energy": 0.8215724770296617,
+            "status": "achieved",
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "expected_value": 0.43333333333333335,
+            "event": "self_trial",
+            "actual_value": 0.9333333333333333,
+            "elapsed": 120.0
+          }
+        ],
+        "trial": null,
+        "trace": {
+          "place": "visible_facility:brown",
+          "input": "roasted_fish",
+          "before_source": "ob:256000000:npc_c",
+          "working": false,
+          "peer": "teacher_robot",
+          "last_us": 256000000,
+          "before_us": 256000000
+        },
+        "last_us": 256000000,
+        "relations": {
+          "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "place": "visible_facility:brown",
+            "self_successes": 1,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 120.0,
+            "observed_seconds_sum": 120.0,
+            "input": "brown_capped_ovoid",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.43333333333333335,
+              "observed": 0.9333333333333333
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "brown_meal"
+          },
+          "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "place": "visible_facility:brown",
+            "self_successes": 0,
+            "self_failures": 0,
+            "teachers": {
+              "teacher_robot": 1
+            },
+            "self_seconds_sum": 0.0,
+            "observed_seconds_sum": 120.0,
+            "input": "silver_fish",
+            "outcome_balance": {
+              "H": 0.0,
+              "expected": 0.0,
+              "observed": 0.0
+            },
+            "demonstrations": 1,
+            "action": "process_food",
+            "output": "roasted_fish"
+          }
+        }
+      },
+      "practice_loop": {
+        "h_mode": "forecast_difference",
+        "goal": "npc_c:observed_processing",
+        "H": 0.0,
+        "forecast_balances": {},
+        "selection_seed": 2161851464183353508,
+        "last_method": "defer_processing",
+        "sequence": 2,
+        "methods": {
+          "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 0,
+            "failure_repulsion": 0.0
+          },
+          "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 1,
+            "failure_repulsion": 0.0
+          },
+          "defer_processing": {
+            "failure_count": 0,
+            "H": 0.0,
+            "threshold": 2.0,
+            "failure_H_total": 0.0,
+            "reward": 0.0,
+            "last_selected": 2,
+            "failure_repulsion": 0.0
+          }
+        },
+        "events": [
+          {
+            "source": "teaching:256000000:npc_c:1",
+            "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "question": "observed_product_created",
+            "E": 0,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          },
+          {
+            "source": "teaching:376000000:npc_c:2",
+            "method": "defer_processing",
+            "question": "observed_product_created",
+            "E": null,
+            "H_before": 0.0,
+            "H_after": 0.0,
+            "goal_E": null,
+            "goal_H_before": 0.0,
+            "goal_H_after": 0.0,
+            "goal_H_increment": 0.0,
+            "reward": 0.0,
+            "credit": {},
+            "failed": false,
+            "failure_H": null,
+            "method_forecast": null,
+            "goal_forecast": null,
+            "H_released": 0.0,
+            "method_H_released": 0.0,
+            "method_reward": 0.0
+          }
+        ],
+        "parent": null,
+        "probabilistic": true,
+        "threshold": 2.0,
+        "credit_path": []
+      },
+      "tasting": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 380000000,
+            "liking": 0.5240495796332856
+          },
+          {
+            "kind": 3,
+            "us": 382000000,
+            "liking": -0.28739962959801973
+          },
+          {
+            "kind": 4,
+            "us": 383000000,
+            "liking": 0.0980716941923992
+          },
+          {
+            "kind": 7,
+            "us": 1981000000,
+            "liking": 0.20731524169086163
+          },
+          {
+            "kind": 8,
+            "us": 3581000000,
+            "liking": 0.30576554588195254
+          }
+        ],
+        "completed_us": 3581000000,
+        "any_quality": true,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "counts": {
+        "fish": 1800,
+        "rest": 11587,
+        "eat": 8,
+        "walk": 2087,
+        "process_food": 360,
+        "retrieve": 5,
+        "deposit": 1,
+        "scan": 1426,
+        "observe_salt_sample": 1,
+        "item_pickup": 5
+      }
+    }
+  },
+  "teacher": {
+    "records": [
+      {
+        "input": 3,
+        "work_ticks": 120,
+        "us": 131000000,
+        "lesson": 1,
+        "output": 4
+      },
+      {
+        "input": 5,
+        "work_ticks": 120,
+        "us": 254000000,
+        "lesson": 2,
+        "output": 7
+      }
+    ],
+    "interrupted_us": null,
+    "initial": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "reason": null,
+    "processed_inputs": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "position": [
+      -0.4,
+      6.0
+    ],
+    "power": "configured_external",
+    "added": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "inventory": [
+      {
+        "kind": 4,
+        "prepared_us": 131000000,
+        "deadline": 10,
+        "quality": 1
+      },
+      {
+        "kind": 6,
+        "prepared_us": null,
+        "deadline": 9223372036854775807,
+        "quality": 2
+      }
+    ],
+    "rule": "configured-processing-teacher-station-v1",
+    "lesson_index": 2,
+    "phase_ticks": 2,
+    "completed_us": 256000000,
+    "work_ticks": 240,
+    "status": "complete",
+    "started_us": 10000000,
+    "last_tick_us": 17280000000,
+    "expired_by_kind": {
+      "7": 1
+    },
+    "actor": "teacher_robot"
+  },
+  "replenishments": [
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 3,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:3",
+      "actor": "npc_a",
+      "quality": 2,
+      "deadline": 360
+    },
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 5,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:5",
+      "actor": "npc_a",
+      "quality": 2,
+      "deadline": 1
+    },
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 3,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:3",
+      "actor": "npc_b",
+      "quality": 2,
+      "deadline": 360
+    },
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 5,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:5",
+      "actor": "npc_b",
+      "quality": 2,
+      "deadline": 1
+    },
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 3,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:3",
+      "actor": "npc_c",
+      "quality": 2,
+      "deadline": 360
+    },
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 5,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:5",
+      "actor": "npc_c",
+      "quality": 2,
+      "deadline": 1
+    },
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 3,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:3",
+      "actor": "npc_d",
+      "quality": 2,
+      "deadline": 360
+    },
+    {
+      "source": "processing_demonstration_sample",
+      "kind": 5,
+      "us": 0,
+      "added": 1,
+      "lesson": "first_day_practice:5",
+      "actor": "npc_d",
+      "quality": 2,
+      "deadline": 1
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 1,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 5,
+      "actor": "npc_a",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 3,
+      "us": 378000000,
+      "added": 1,
+      "deadline": 360,
+      "actor": "npc_a",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 4,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 10,
+      "actor": "npc_a",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 7,
+      "us": 378000000,
+      "added": 1,
+      "deadline": 1,
+      "actor": "npc_a",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 8,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 1,
+      "actor": "npc_a",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 1,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 5,
+      "actor": "npc_c",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 3,
+      "us": 378000000,
+      "added": 1,
+      "deadline": 360,
+      "actor": "npc_c",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 4,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 10,
+      "actor": "npc_c",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 7,
+      "us": 378000000,
+      "added": 1,
+      "deadline": 1,
+      "actor": "npc_c",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 8,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 1,
+      "actor": "npc_c",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 1,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 5,
+      "actor": "npc_d",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 3,
+      "us": 378000000,
+      "added": 1,
+      "deadline": 360,
+      "actor": "npc_d",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 4,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 10,
+      "actor": "npc_d",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 7,
+      "us": 378000000,
+      "added": 1,
+      "deadline": 1,
+      "actor": "npc_d",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 8,
+      "us": 378000000,
+      "added": 0,
+      "deadline": 1,
+      "actor": "npc_d",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 1,
+      "us": 497000000,
+      "added": 0,
+      "deadline": 5,
+      "actor": "npc_b",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 3,
+      "us": 497000000,
+      "added": 1,
+      "deadline": 360,
+      "actor": "npc_b",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 4,
+      "us": 497000000,
+      "added": 0,
+      "deadline": 10,
+      "actor": "npc_b",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 7,
+      "us": 497000000,
+      "added": 0,
+      "deadline": 1,
+      "actor": "npc_b",
+      "quality": 2,
+      "day": 0
+    },
+    {
+      "source": "one_day_tasting_sample",
+      "kind": 8,
+      "us": 497000000,
+      "added": 0,
+      "deadline": 1,
+      "actor": "npc_b",
+      "quality": 2,
+      "day": 0
+    }
+  ],
+  "test_assertions": {
+    "course_boundaries": 81,
+    "station_and_demonstration": 142,
+    "tasting": 231,
+    "full_lw_teaching": 77,
+    "full_lw_nutrition": 22
+  },
+  "base_commit": "1b2c35c",
+  "full_run": "C:/Users/ken_m/Documents/Codex/first-day-processing-lw-20261129",
+  "input_sha256": "c965107daeb80f45fb03a6eb43813c75008453f8a71c41264dbdd5aee6a71004"
+}

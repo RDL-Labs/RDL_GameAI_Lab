@@ -1,4 +1,5 @@
-# Local prototype: explicit include only; ordinary LW has no call site yet.
+# Observed transformation learning; ordinary LW's opt-in first-day teaching uses
+# this same local prototype. It does not replace all existing recipe priors.
 # The learner receives sensory packets, never Foods/World or the recipe table.
 # Action labels and discrete appearance matching are provisional perceptual
 # capabilities. Seeing a transformation is a hypothesis, not motor mastery,
