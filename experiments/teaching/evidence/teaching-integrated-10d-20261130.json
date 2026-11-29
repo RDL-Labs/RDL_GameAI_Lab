@@ -1,0 +1,282 @@
+{
+  "source_commit": "b99169a",
+  "run_directory": "C:/Users/ken_m/Documents/Codex/teaching-parent-hold-lw-10d-20261130",
+  "frozen_input_sha256": "E90F3D18C8686B849E370A4E9D86DF1CF67D48F44E4A0908579757F179658F51",
+  "result_sha256": "72C81891E1CAB805501E78E1CEA1CDE68C73A829E38BABECFCC2C5ED805923F4",
+  "days": 10,
+  "worker": {
+    "ended_utc": "2026-11-29T16:35:54.384471Z",
+    "error": null,
+    "started_utc": "2026-11-29T16:23:26.8596259Z",
+    "exit_code": 0
+  },
+  "verified_assertions": {
+    "daily_food_balance": 10,
+    "first_day_teaching": 229,
+    "nutrition": 22
+  },
+  "native_main_timing": {
+    "bytes": 126151764297,
+    "gc_seconds": 24.6679358,
+    "seconds": 726.1881819
+  },
+  "integrated_measurement": {
+    "gc_seconds": 16.7985424,
+    "process_peak_rss_bytes": 3155185664,
+    "compilation_included": true,
+    "call_seconds": 678.3543077,
+    "allocated_bytes": 111100389873
+  },
+  "checkpoint_intervals": [
+    {
+      "day": 2,
+      "checkpoint_completion_interval_seconds": 14.8042677
+    },
+    {
+      "day": 3,
+      "checkpoint_completion_interval_seconds": 22.7424193
+    },
+    {
+      "day": 4,
+      "checkpoint_completion_interval_seconds": 25.1071875
+    },
+    {
+      "day": 5,
+      "checkpoint_completion_interval_seconds": 45.3874741
+    },
+    {
+      "day": 6,
+      "checkpoint_completion_interval_seconds": 54.6631121
+    },
+    {
+      "day": 7,
+      "checkpoint_completion_interval_seconds": 33.0642334
+    },
+    {
+      "day": 8,
+      "checkpoint_completion_interval_seconds": 49.3389911
+    },
+    {
+      "day": 9,
+      "checkpoint_completion_interval_seconds": 109.9959698
+    },
+    {
+      "day": 10,
+      "checkpoint_completion_interval_seconds": 42.6121877
+    }
+  ],
+  "timing_note": "Checkpoint file time differences approximate day 2-10 elapsed time including checkpoint work and scheduling, not isolated per-day CPU timing. First-day compilation and final output are excluded from these differences.",
+  "actors": [
+    {
+      "actor": "npc_a",
+      "sugar": 28.107838692049942,
+      "fat": 396.05380866742973,
+      "tissue": 100.0,
+      "alive": true,
+      "incapacitated": false,
+      "mobility": 1.0,
+      "inside_house": true,
+      "inventory": 0,
+      "personal_stock": 2,
+      "meals": 24,
+      "pickup_ticks": 18,
+      "fishing_ticks": 180,
+      "fish_caught_events": 0,
+      "processing_completions": 10,
+      "processing_completions_after_day1": 7,
+      "collapsed_ticks": 0,
+      "sleep_completed_at_day_end": 10,
+      "first_day_teaching_stage": "complete",
+      "first_day_confirmed": 2,
+      "first_day_tasted": 5
+    },
+    {
+      "actor": "npc_b",
+      "sugar": 21.184506655919833,
+      "fat": 352.06646460410633,
+      "tissue": 100.0,
+      "alive": true,
+      "incapacitated": false,
+      "mobility": 1.0,
+      "inside_house": true,
+      "inventory": 0,
+      "personal_stock": 0,
+      "meals": 24,
+      "pickup_ticks": 13,
+      "fishing_ticks": 3133,
+      "fish_caught_events": 2,
+      "processing_completions": 7,
+      "processing_completions_after_day1": 5,
+      "collapsed_ticks": 0,
+      "sleep_completed_at_day_end": 9,
+      "first_day_teaching_stage": "complete",
+      "first_day_confirmed": 2,
+      "first_day_tasted": 5
+    },
+    {
+      "actor": "npc_c",
+      "sugar": 22.115961203525202,
+      "fat": 361.2090884294043,
+      "tissue": 100.0,
+      "alive": true,
+      "incapacitated": false,
+      "mobility": 1.0,
+      "inside_house": true,
+      "inventory": 0,
+      "personal_stock": 9,
+      "meals": 22,
+      "pickup_ticks": 23,
+      "fishing_ticks": 1815,
+      "fish_caught_events": 1,
+      "processing_completions": 12,
+      "processing_completions_after_day1": 10,
+      "collapsed_ticks": 0,
+      "sleep_completed_at_day_end": 10,
+      "first_day_teaching_stage": "complete",
+      "first_day_confirmed": 2,
+      "first_day_tasted": 5
+    },
+    {
+      "actor": "npc_d",
+      "sugar": 26.99190557739391,
+      "fat": 393.4004528862783,
+      "tissue": 100.0,
+      "alive": true,
+      "incapacitated": false,
+      "mobility": 1.0,
+      "inside_house": true,
+      "inventory": 0,
+      "personal_stock": 2,
+      "meals": 26,
+      "pickup_ticks": 14,
+      "fishing_ticks": 9181,
+      "fish_caught_events": 6,
+      "processing_completions": 14,
+      "processing_completions_after_day1": 12,
+      "collapsed_ticks": 0,
+      "sleep_completed_at_day_end": 9,
+      "first_day_teaching_stage": "hold",
+      "first_day_confirmed": 1,
+      "first_day_tasted": 5
+    }
+  ],
+  "food": {
+    "expired_fish": 1,
+    "initial": 283,
+    "consumed": 96,
+    "discarded": 0,
+    "ground": 252,
+    "personal": {
+      "npc_b": 0,
+      "npc_a": 2,
+      "npc_d": 2,
+      "npc_c": 9
+    },
+    "added": 78,
+    "shared": 0
+  },
+  "processed_inputs": [
+    0,
+    0,
+    31,
+    0,
+    12,
+    0,
+    0,
+    0
+  ],
+  "food_labels": [
+    "fruit",
+    "meat",
+    "raw_acorn",
+    "acorn_meal",
+    "raw_fish",
+    "spoiled_food",
+    "cooked_fish",
+    "salt_grilled_fish"
+  ],
+  "consumed_by_kind": [
+    19,
+    0,
+    22,
+    35,
+    0,
+    0,
+    9,
+    11
+  ],
+  "expired_total": 1,
+  "social": {
+    "aid": {
+      "transferred_kinds": {
+        "cooked_fish": 1,
+        "raw_acorn": 6,
+        "fruit": 2,
+        "acorn_meal": 7
+      },
+      "actual_transferred_units": 16,
+      "requested_transfers": 5,
+      "received": 5,
+      "give_actions": 17,
+      "spontaneous_visual_transfers": 11,
+      "refused": 7,
+      "requests": 12,
+      "unavailable_give_actions": 1
+    },
+    "completed_terms": [
+      {
+        "receive_actor": "npc_a",
+        "give_kind": 3,
+        "day": 1,
+        "receive_kind": 1,
+        "give_count": 1,
+        "give_actor": "npc_b",
+        "receive_count": 1
+      },
+      {
+        "receive_actor": "npc_d",
+        "give_kind": 3,
+        "day": 8,
+        "receive_count": 0,
+        "give_count": 1,
+        "give_actor": "npc_a"
+      }
+    ],
+    "calls": {
+      "heard": 68,
+      "total": 40,
+      "want_kinds": {
+        "fruit": 1,
+        "raw_acorn": 1,
+        "cooked_fish": 4
+      },
+      "sell_kinds": {
+        "raw_fish": 1,
+        "raw_acorn": 6,
+        "fruit": 13,
+        "acorn_meal": 14
+      },
+      "expired": 11,
+      "sell": 34,
+      "responses": 27,
+      "ignored": 41,
+      "want": 6
+    },
+    "negotiations": {
+      "counteroffers": 3,
+      "offers_including_counters": 11,
+      "expired": 1,
+      "declined": 5,
+      "roots": 8,
+      "completed": 2
+    },
+    "note": "Counts use cumulative counters. Capped camp history was reconstructed from daily snapshots, deduplicated by actor/event/us and checked against all 40 calls. Negotiation roots, offers, calls and aid transfers are different units."
+  },
+  "limitations": [
+    "Imitation remains unimplemented.",
+    "Teaching window ends after day 1; held task is not automatically reopened.",
+    "Ordinary processing does not automatically confirm a held teaching parent; D fish lesson remains held despite ordinary fish processing.",
+    "Single seed, no matched baseline performance or causal training-effect comparison."
+  ],
+  "task_unregistered": true
+}
