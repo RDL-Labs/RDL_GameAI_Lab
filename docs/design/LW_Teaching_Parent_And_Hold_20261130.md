@@ -142,3 +142,9 @@ julia --startup-file=no --project=. experiments/teaching/processing_teaching_run
 今回の実装で「習って自分で試す」拘束と保留の保持は接続できた。
 親価値4と事前見込み1は暫定設定のままであり、翌日の研修再開、
 通常加工の実績による保留課題の照合は未実装。
+
+## 保留した関連案
+
+「みんながやっているから自分もやる」という
+[物まねによる行動候補への吸引](../reflections/2026-11-30_imitation_action_attraction.md)を考察へ保存した。
+周囲の観測行動を合成勾配へ加える案で、今回の研修親目的には未接続。
