@@ -5,7 +5,9 @@ const teaching_input=JSON3.read(read(ARGS[1],String))
 @assert get(teaching_input.scene,:configured_processing_teaching,false)
 @assert get(teaching_input.scene,:configured_tasting_one_day,false)
 println("Conditions: fresh 1 day; ordinary LW map/positions; 4 humans; wildlife/API OFF; macro body ON.")
-println("Fixed training ON: robot acorn/fish demonstrations, attention, one material each, task instruction; single practice/defer choice.")
+println("Fixed training ON: robot acorn/fish demonstrations, attention, one material each, demonstrated-product samples, task instruction.")
+println("Order: observe/smell -> actual taste -> single practice/defer choice using experienced taste, current demand and aroma.")
+println("Samples use existing one-food units (no fractional portions); separately added supplies, no duplicated teacher custody.")
 println("Normal processing, digestion, safety/sleep, learned taste; any-quality tasting; no personal daily supply.")
 push!(ARGS,"1")
 include("../body_macronutrients/lw_run.jl")
@@ -41,7 +43,22 @@ const teaching_report=Dict{String,Any}()
         @test !configured_one_day_tasting_active(actor_map)
         @test length(actor_map["one_day_tasting"]["records"])==5
         @test actor_map["one_day_tasting"]["completed_us"]<teaching_input.clock.day_us
-        @test all(r->r["us"]>teaching["completed_us"],actor_map["one_day_tasting"]["records"])
+        @test teaching["aroma_observed_ticks"]>0 && teaching["aroma_recall_ticks"]>0
+        @test "teacher_robot" in first(teaching["aroma_records"])["source_refs"]
+        @test isempty(first(teaching["aroma_records"])["active"])
+        for choice in teaching["choices"]
+            sample=teaching["taste_samples"][choice["relation"]]
+            @test sample["supplied_us"]<sample["tasted_us"]<=choice["us"]
+            @test sample["tasted_us"] in [r["us"] for r in actor_map["one_day_tasting"]["records"]]
+            @test actor_map["processing_mb"]["relations"][choice["relation"]]["output"]==sample["appearance"]
+            candidates=filter(c->c["action"]=="process_food",choice["candidates"])
+            @test length(candidates)==1
+            candidate=only(candidates);evidence=candidate["benefit_evidence"]
+            @test evidence.samples>0 && sample["taste_key"] in evidence.keys
+            @test candidate["benefit"]==evidence.benefit
+            @test evidence.aroma_bonus>0
+            @test candidate["priority"]≈candidate["probability"]*candidate["benefit"]-candidate["cost"]
+        end
         @test get(memory,"trace",nothing)===nothing || memory["trace"]["peer"]=="teacher_robot"
         teaching_report[actor]=D("teaching"=>teaching,"memory"=>memory,
             "tasting"=>actor_map["one_day_tasting"],"taste_experiences"=>actor_map["food_taste_experiences"],

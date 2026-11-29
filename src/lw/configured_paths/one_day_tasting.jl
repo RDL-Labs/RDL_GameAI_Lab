@@ -90,10 +90,13 @@ function configured_one_day_tasting_plan(map,foods,actor,can_eat,at_home,now)
 end
 function configured_one_day_tasting_result!(map,plan,status,kind,now;liking=nothing)
     configured_one_day_tasting_active(map) || return
-    get(plan,"configured_rule",nothing)=="one_day_tasting" && get(plan,"action",nothing)=="eat" && status=="ate" || return
+    teaching_meal=configured_one_day_tasting_any_quality(map) && get(plan,"configured_rule",nothing)=="processing_teaching_taste"
+    (get(plan,"configured_rule",nothing)=="one_day_tasting" || teaching_meal) && get(plan,"action",nothing)=="eat" && status=="ate" || return
     kind==get(plan,"food_kind",nothing) && kind in ONE_DAY_TASTING_RULES.kinds && configured_one_day_tasting_tasted(map,kind) || return
     index=findfirst(==(kind),ONE_DAY_TASTING_RULES.kinds)
-    all(k->configured_one_day_tasting_tasted(map,k),ONE_DAY_TASTING_RULES.kinds[1:index-1]) || return
+    # The opt-in processing course tastes its demonstrated products first.
+    # Other courses keep their authored order; knowledge still requires eating.
+    (teaching_meal || all(k->configured_one_day_tasting_tasted(map,k),ONE_DAY_TASTING_RULES.kinds[1:index-1])) || return
     records=map["one_day_tasting"]["records"]
     any(r->r["kind"]==kind,records) || push!(records,D("kind"=>kind,"us"=>now,"liking"=>liking))
     configured_one_day_tasting_finish!(map,now)

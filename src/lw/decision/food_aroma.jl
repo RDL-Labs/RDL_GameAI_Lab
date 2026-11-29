@@ -63,7 +63,8 @@ function food_aroma_observe!(map,actor,position,rows,now)
  !isempty(active) && (sensory["recall_ticks"]+=1)
  # Bounded diagnostics; decision uses current activation, not these samples.
  if detected>0 && (isempty(sensory["records"]) || now-last(sensory["records"])["us"]>=FOOD_AROMA_RULE.tail_us)
-  push!(sensory["records"],D("us"=>now,"sources"=>detected,"active"=>copy(active)))
+  push!(sensory["records"],D("us"=>now,"sources"=>detected,
+   "source_refs"=>[cue.actor for cue in rows if cue.actor!=actor],"active"=>copy(active)))
   length(sensory["records"])>FOOD_AROMA_RULE.history_limit && popfirst!(sensory["records"])
  end
 end

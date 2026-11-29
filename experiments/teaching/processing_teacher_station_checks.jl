@@ -11,8 +11,8 @@ const STATION_CHECK_FACILITIES=[(id=1,x=0.,z=.5,work_radius=1.25,height=1.,radiu
     color="brown",processing_kinds=[3,5])]
 const STATION_CHECK_FIELDS=Set(["observer","peer","source","capture_us","appearance","place","activity"])
 
-station_check_new(;facilities=STATION_CHECK_FACILITIES)=LW.configured_processing_teacher_station(
-    (food_batch_expiry=true,game_proficiency=true),facilities,(0.,.75);day_us=STATION_CHECK_DAY_US)
+station_check_new(;facilities=STATION_CHECK_FACILITIES,aroma=false)=LW.configured_processing_teacher_station(
+    (food_batch_expiry=true,game_proficiency=true,food_aroma=aroma),facilities,(0.,.75);day_us=STATION_CHECK_DAY_US)
 function station_check_world()
     station_observer_world=LW.world(true)
     for (index,actor) in enumerate(LW.IDS)
@@ -144,4 +144,134 @@ end
     @test LW.configured_processing_teacher_tick!(restored,STATION_CHECK_DAY_US+1_000_000)=="interrupted"
     @test restored["foods"].work_ticks[restored["internal_actor"]]==0
     @test LW.configured_processing_teacher_audit!(restored)===nothing
+end
+
+@testset "teacher aroma shares real processing, public features and learned distance recall" begin
+    off=station_check_new()
+    LW.configured_processing_teacher_start!(off,0)
+    for sec in 0:2;LW.configured_processing_teacher_tick!(off,sec*1_000_000);end
+    @test LW.configured_processing_teacher_aroma(off,2_000_000)===nothing
+    @test all(isempty,values(off["aroma_states"])) && isempty(off["aroma_memory"])
+    station=station_check_new(aroma=true);w=station_check_world()
+    original_world=station_check_world_snapshot(w)
+    @test LW.configured_processing_teacher_aroma(station,0)===nothing
+    LW.configured_processing_teacher_start!(station,0)
+    LW.configured_processing_teacher_tick!(station,0)
+    @test LW.configured_processing_teacher_aroma(station,0)===nothing
+    LW.configured_processing_teacher_tick!(station,1_000_000)
+    @test LW.configured_processing_teacher_aroma(station,1_000_000)===nothing
+    LW.configured_processing_teacher_tick!(station,2_000_000)
+    cooking=LW.configured_processing_teacher_aroma(station,2_000_000)
+    @test Set(propertynames(cooking))==Set((:actor,:position,:features,:strength))
+    @test cooking.actor=="teacher_robot" && cooking.position==station["position"]
+    @test cooking.features==LW.food_aroma_feature(4)
+    @test cooking.strength==LW.FOOD_AROMA_RULE.cooking
+    @test station["aroma_memory"]["food_aroma_stats"]["cooking"]==1
+    before_repeat=deepcopy(station["aroma_states"])
+    @test LW.configured_processing_teacher_tick!(station,2_000_000)=="working"
+    @test LW.configured_processing_teacher_aroma(station,2_000_000)==cooking
+    @test station["aroma_states"]==before_repeat
+    @test station["aroma_memory"]["food_aroma_stats"]["cooking"]==1
+    unexperienced=LW.D()
+    LW.food_aroma_observe!(unexperienced,STATION_CHECK_OBSERVER,cooking.position,[cooking],2_000_000)
+    @test unexperienced["food_aroma"]["observed_ticks"]==1
+    @test unexperienced["food_aroma"]["recall_ticks"]==0 && isempty(unexperienced["food_aroma"]["active"])
+    @test !haskey(unexperienced,"food_taste_experiences") && !haskey(unexperienced,"processing_mb")
+    # This separate fixture begins with one recorded real-meal experience.
+    # Smelling must neither create that experience nor add another sample.
+    experienced=LW.D()
+    LW.food_remember_taste!(experienced,4,2,1.,0);LW.food_aroma_learn!(experienced,4,2)
+    LW.food_aroma_observe!(experienced,STATION_CHECK_OBSERVER,cooking.position,[cooking],2_000_000)
+    taste_key=LW.food_taste_key(4,2)
+    @test experienced["food_aroma"]["active"][taste_key]≈LW.FOOD_AROMA_RULE.cooking
+    near_bonus=LW.food_aroma_bonus(experienced,4,2,1.)
+    far_position=(cooking.position[1]+LW.FOOD_AROMA_RULE.distance_scale,cooking.position[2])
+    LW.food_aroma_observe!(experienced,STATION_CHECK_OBSERVER,far_position,[cooking],3_000_000)
+    @test experienced["food_aroma"]["active"][taste_key]≈LW.FOOD_AROMA_RULE.cooking/2
+    @test LW.food_aroma_bonus(experienced,4,2,1.)≈near_bonus/2
+    @test experienced["food_taste_experiences"][taste_key]["samples"]==1
+    LW.food_aroma_observe!(experienced,"teacher_robot",cooking.position,[cooking],4_000_000)
+    @test isempty(experienced["food_aroma"]["active"])
+    @test station_check_world_snapshot(w)==original_world
+    for sec in 3:121;LW.configured_processing_teacher_tick!(station,sec*1_000_000);end
+    ready=LW.configured_processing_teacher_aroma(station,121_000_000)
+    @test ready.features==LW.food_aroma_feature(4) && ready.strength==LW.FOOD_AROMA_RULE.ready
+    @test station["aroma_memory"]["food_aroma_stats"]["ready"]==1
+    for sec in 122:124;LW.configured_processing_teacher_tick!(station,sec*1_000_000);end
+    @test LW.configured_processing_teacher_aroma(station,124_000_000)==ready
+    LW.configured_processing_teacher_tick!(station,125_000_000)
+    fish_cooking=LW.configured_processing_teacher_aroma(station,125_000_000)
+    @test fish_cooking.features==LW.food_aroma_feature(7) && fish_cooking.strength==LW.FOOD_AROMA_RULE.cooking
+    @test LW.configured_processing_teacher_audit!(station)===nothing
+end
+
+@testset "teacher scent survives restore and expires without more station work" begin
+    station=station_check_new(aroma=true)
+    LW.configured_processing_teacher_start!(station,0)
+    for sec in 0:150;LW.configured_processing_teacher_tick!(station,sec*1_000_000);end
+    LW.configured_processing_teacher_aroma(station,150_000_000)
+    restored=station_check_roundtrip(station)
+    @test LW.configured_processing_teacher_aroma(restored,150_000_000)==LW.configured_processing_teacher_aroma(station,150_000_000)
+    restored_emission=deepcopy(restored["aroma_states"])
+    LW.configured_processing_teacher_tick!(restored,150_000_000)
+    @test restored["aroma_states"]==restored_emission
+    for sec in 151:246
+        LW.configured_processing_teacher_tick!(station,sec*1_000_000)
+        LW.configured_processing_teacher_tick!(restored,sec*1_000_000)
+    end
+    @test station["status"]==restored["status"]=="complete"
+    @test station["aroma_states"]==restored["aroma_states"]
+    @test station["aroma_memory"]==restored["aroma_memory"]
+    @test station["aroma_memory"]["food_aroma_stats"]["ready"]==2
+    @test station["foods"].work_ticks[station["internal_actor"]]==240
+    finished_tick=station["last_tick_us"];completed=station["completed_us"]
+    held=LW.configured_processing_teacher_aroma(station,completed+LW.FOOD_AROMA_RULE.tail_us)
+    @test held.features==LW.food_aroma_feature(7) && held.strength==LW.FOOD_AROMA_RULE.ready
+    @test station["last_tick_us"]==finished_tick && station["completed_us"]==completed
+    # No station tick runs at expiry. The first late observation must already
+    # have lost half its ordinary 60-second tail, not restart it at observation.
+    halfway=STATION_CHECK_DAY_US+div(LW.FOOD_AROMA_RULE.tail_us,2)
+    tail=LW.configured_processing_teacher_aroma(station,halfway)
+    @test tail.strength≈LW.FOOD_AROMA_RULE.ready/2
+    @test tail.features==LW.food_aroma_feature(7)
+    @test station["foods"].inventory[station["internal_actor"]]==[4,LW.RDLBody.SPOILED_FOOD]
+    @test station["aroma_states"][station["internal_actor"]]["world_food_aroma"]["us"]==STATION_CHECK_DAY_US
+    @test LW.configured_processing_teacher_aroma(station,halfway)==tail
+    @test LW.configured_processing_teacher_aroma(restored,halfway)==tail
+    restored_tail=station_check_roundtrip(station)
+    @test LW.configured_processing_teacher_aroma(restored_tail,halfway)==tail
+    @test LW.configured_processing_teacher_aroma(station,STATION_CHECK_DAY_US+LW.FOOD_AROMA_RULE.tail_us)===nothing
+    @test station["foods"].work_ticks[station["internal_actor"]]==240
+    @test station["last_tick_us"]==finished_tick && station["completed_us"]==completed
+    @test LW.configured_processing_teacher_audit!(station)===nothing
+    @test_throws ErrorException LW.configured_processing_teacher_aroma(station,halfway)
+end
+
+@testset "interrupted cooking scent follows the common time tail" begin
+    station=station_check_new(aroma=true)
+    LW.configured_processing_teacher_start!(station,0)
+    for sec in 0:2;LW.configured_processing_teacher_tick!(station,sec*1_000_000);end
+    empty!(station["facilities"])
+    @test LW.configured_processing_teacher_tick!(station,3_000_000)=="interrupted"
+    emission=station["aroma_states"][station["internal_actor"]]["world_food_aroma"]
+    @test emission["phase"]=="tail" && emission["us"]==3_000_000
+    half_time=3_000_000+div(LW.FOOD_AROMA_RULE.tail_us,2)
+    @test LW.configured_processing_teacher_aroma(station,half_time).strength≈LW.FOOD_AROMA_RULE.cooking/2
+    @test LW.configured_processing_teacher_aroma(station,3_000_000+LW.FOOD_AROMA_RULE.tail_us)===nothing
+    @test station["foods"].inventory[station["internal_actor"]]==[3,5]
+    @test station["foods"].work_ticks[station["internal_actor"]]==1 && isempty(station["records"])
+    @test LW.configured_processing_teacher_audit!(station)===nothing
+    stopped=station_check_new(aroma=true)
+    LW.configured_processing_teacher_start!(stopped,0)
+    for sec in 0:2;LW.configured_processing_teacher_tick!(stopped,sec*1_000_000);end
+    @test LW.configured_processing_teacher_aroma(stopped,2_000_000+LW.FOOD_AROMA_RULE.tail_us)===nothing
+    before_rewind=LW.configured_processing_teacher_snapshot(stopped)
+    before_rewind_emission=deepcopy(stopped["aroma_states"])
+    @test_throws ErrorException LW.configured_processing_teacher_tick!(stopped,3_000_000)
+    @test LW.configured_processing_teacher_snapshot(stopped)==before_rewind
+    @test stopped["aroma_states"]==before_rewind_emission
+    @test LW.configured_processing_teacher_close!(stopped,STATION_CHECK_DAY_US)=="interrupted"
+    @test LW.configured_processing_teacher_aroma(stopped,STATION_CHECK_DAY_US)===nothing
+    @test stopped["aroma_states"][stopped["internal_actor"]]["world_food_aroma"]["us"]==2_000_000
+    @test LW.configured_processing_teacher_audit!(stopped)===nothing
 end

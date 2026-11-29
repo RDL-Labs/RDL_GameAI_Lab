@@ -1,5 +1,8 @@
 # 初日の加工実演・本人実習・試食
 
+これは `245f13e` 時点の初回記録。後続で教官の香りと試食先行を接続し、
+固定便益を変更した結果は[香り・試食版](LW_Teacher_Aroma_Taste_Practice_20261129.md)を参照。
+
 開始時HEAD: `1b2c35c`。局所実演の観測MBを、通常LWの初日研修へ接続する。
 設定は `scene.configured_processing_teaching=false` が既定で、
 `configured_tasting_one_day=true`、個人食品倉庫、MB、BasicLoop、加工有効が必要。

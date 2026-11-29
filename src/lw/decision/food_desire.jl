@@ -17,6 +17,10 @@ function food_remember_taste!(map,kind,quality,liking,now;fresh_context=nothing,
  # that the actor can measure a real food's hidden sensory components exactly.
  entry["liking_sum"]+=liking-fresh_liking
  entry["mean_liking"]=entry["liking_sum"]/entry["samples"]
+ # Bind only this actually tasted item to its observed appearance/quality.
+ # Consumers can recall a known product without reverse-mapping all food IDs.
+ entry["kind"]=Int(kind);entry["quality"]=Int(quality)
+ entry["appearance"]=RDLBody.FOOD_APPEARANCE[kind]
  entry["composition"]=RDLBody.FOOD_COMPOSITION[kind]
  entry["last_us"]=now
  if fresh_context!==nothing
@@ -76,6 +80,50 @@ function food_nutrient_trade_evidence(map,gut,kind)
         RDLBody.Macronutrients.body_signals(gut.macro_body.body,RDLBody.MACRO_PARAMETERS).fullness
     relief=(1-fullness)*sum(demand[i]*composition[i] for i in 1:3)
     (;demand,composition,samples,fullness,relief,utility=FOOD_NUTRIENT_TRADE_GAIN*relief)
+end
+
+# Recalled product value uses actual taste records only. An observed processing
+# relation currently distinguishes appearance, not predicted product quality;
+# average its experienced quality variants by sample count, without assuming
+# the learner can reproduce the teacher's skill. Missing/legacy unbound records
+# remain unknown here instead of acquiring the global catalogue's taste prior.
+function food_experienced_product_value(map,appearance,gut,energy)
+    experiences=map===nothing ? D() : get(map,"food_taste_experiences",D())
+    matched_keys=String[];matched_kinds=Int[];matched_qualities=Int[];sample_counts=Float64[]
+    for key in sort!(collect(keys(experiences)))
+        experience=experiences[key]
+        get(experience,"appearance",nothing)==appearance || continue
+        kind=get(experience,"kind",nothing);quality=get(experience,"quality",nothing)
+        kind isa Integer && !(kind isa Bool) && kind in RDLBody.FOOD_KIND_IDS || continue
+        quality isa Integer && !(quality isa Bool) && 1<=quality<=4 || continue
+        key==food_taste_key(kind,quality) || continue
+        samples=get(experience,"samples",0);liking=get(experience,"mean_liking",nothing)
+        samples isa Real && !(samples isa Bool) && isfinite(samples) && samples>0 || continue
+        liking isa Real && !(liking isa Bool) && isfinite(liking) || continue
+        push!(matched_keys,key);push!(matched_kinds,Int(kind));push!(matched_qualities,Int(quality))
+        push!(sample_counts,Float64(samples))
+    end
+    isempty(matched_keys) && return nothing
+    samples=sum(sample_counts);weights=sample_counts./samples
+    expected_liking=0.;pressure=0.;nutrition=0.;aroma_bonus=0.;benefit=0.
+    for index in eachindex(matched_keys)
+        kind=matched_kinds[index];quality=matched_qualities[index];weight=weights[index]
+        # The validated mean_liking makes the ordinary taste-prior fallback
+        # unreachable. This recalls ordinary taste, not unobserved freshness.
+        meal=meal_goal_enabled(map) ? meal_goal_value(map,kind,quality,gut,energy;cost=0.,delay_seconds=0.) : nothing
+        liking=meal===nothing ? food_expected_taste(map,kind,gut,energy;quality) : meal.taste
+        current_pressure=meal===nothing ? 5food_eating_demand(gut,energy) : meal.pressure
+        current_nutrition=meal===nothing ? 0. : meal.nutrition
+        current_aroma=food_aroma_bonus(map,kind,quality,liking)
+        expected_liking+=weight*liking;pressure+=weight*current_pressure
+        nutrition+=weight*current_nutrition;aroma_bonus+=weight*current_aroma
+        # Keep aversion negative, as ordinary food_desire does. Reuse meal-goal
+        # components without its nonnegative fulfillment clamp, and add aroma
+        # once. Product availability is not meal completion or nutrient uptake.
+        benefit+=weight*(current_pressure+food_taste_value(liking,energy,gut)+current_nutrition+current_aroma)
+    end
+    (;keys=matched_keys,kinds=matched_kinds,qualities=matched_qualities,weights,samples,
+        expected_liking,pressure,nutrition,aroma_bonus,benefit)
 end
 
 # Same local recipe forecast for an owned ingredient and a proposed ingredient.

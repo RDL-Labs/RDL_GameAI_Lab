@@ -674,8 +674,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             # One pre-action snapshot: later actors cannot smell earlier actors'
             # current-tick meals. Existing sleep/focus gates remain intact.
             aroma_sources=food_aroma_snapshot(observation_states,w.positions,foods.inventory,now)
+            if processing_teaching
+                teacher_aroma=configured_processing_teacher_aroma(processing_teacher,now)
+                teacher_aroma!==nothing && push!(aroma_sources,teacher_aroma)
+            end
             for a in thinking_ids
                 food_aroma_observe!(mb_maps[a],a,w.positions[a],aroma_sources,now)
+                processing_teaching && configured_processing_teaching_aroma_record!(mb_maps[a],a,aroma_sources,now)
             end
         elseif mb_simulation
             for a in thinking_ids
@@ -736,6 +741,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     teaching_views[a]=teaching_packet
                     configured_processing_teaching_observe!(mb_maps[a],teaching_packet,now;
                         finished=processing_teacher["status"] in ("complete","interrupted"))
+                    replenished+=configured_processing_teaching_taste_supply!(mb_maps[a],foods,w,cargo,replenishments,processing_teacher,a,now)
                 elseif !configured_processing_teaching_active(mb_maps[a]) && !mb_maps[a]["processing_teaching"]["tasting_supplied"]
                     replenished+=configured_one_day_tasting_supply!(Dict(a=>mb_maps[a]),foods,stores,replenishments,now;shared_stores)
                     mb_maps[a]["processing_teaching"]["tasting_supplied"]=true
@@ -1040,7 +1046,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan!==nothing
                 # Safety has authority before social, food and night priorities.
-            elseif processing_teaching && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (processing_lesson=configured_processing_teaching_plan!(mb_maps[a],loops[a]["observed_processing"],foods,a,get(teaching_views,a,nothing),w.positions[a],yaw[a],processing_teacher["position"],now))!==nothing
+            elseif processing_teaching && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (processing_lesson=configured_processing_teaching_plan!(mb_maps[a],loops[a]["observed_processing"],foods,a,get(teaching_views,a,nothing),w.positions[a],yaw[a],processing_teacher["position"],now;gut=guts===nothing ? nothing : guts[a],energy=body_energy(w.bodies[a]),can_eat=guts===nothing || can_ingest(guts[a])))!==nothing
                 plan=processing_lesson
             elseif one_day_tasting && (!processing_teaching || !configured_processing_teaching_active(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
                 plan=taste_lesson
@@ -1900,6 +1906,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             fishing_training && configured_fishing_training_result!(mb_maps[a]["fishing_training"],action,status,eaten_kind,
                 hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=1.25,now+1_000_000;liking=meal_liking)
             one_day_tasting && configured_one_day_tasting_result!(mb_maps[a],plan,status,eaten_kind,now+1_000_000;liking=meal_liking)
+            processing_teaching && configured_processing_teaching_taste_result!(mb_maps[a],plan,status,eaten_kind,now+1_000_000;liking=meal_liking)
             if processing_teaching && configured_processing_teaching_active(mb_maps[a])
                 processing_teaching_receipts[a]=(plan=plan,status=status,output=processing_own_output,before_energy=body_energy(repetition_before))
             end
