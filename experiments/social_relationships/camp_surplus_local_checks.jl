@@ -67,7 +67,7 @@ end
 @testset "normal tick delivers sale after call, then expires unmatched" begin
  f=camp_fixture();a,b,c=f.ids
  row=D("kind"=>7,"quantity"=>1,"gradient"=>D("total"=>1.))
- event=D("direction"=>"sell","caller"=>a,"kind"=>7,"row"=>row,"created_us"=>0,"expires_us"=>128_000_000,"addressee"=>nothing,"heard"=>Set{String}(),"replies"=>Any[])
+ event=D("id"=>"camp-sell:$a:0","direction"=>"sell","caller"=>a,"kind"=>7,"row"=>row,"created_us"=>0,"expires_us"=>128_000_000,"addressee"=>nothing,"heard"=>Set{String}(),"replies"=>Any[])
  f.states[a]["camp_trade"]=LW.configured_camp_trade_state!(f.states[a]);f.states[a]["camp_trade"]["outgoing"]=event
  before=deepcopy(f.foods.personal)
  camp_tick(f,0);@test f.states[b]["camp_trade"]["meeting"]===nothing

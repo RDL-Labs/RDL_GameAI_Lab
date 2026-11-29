@@ -84,6 +84,18 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/social_relationships/trade_call_valuation_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/social_relationships/trade_call_forecast_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/social_relationships/trade_call_outcome_integration_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/social_relationships/sale_outlook_checks.jl"
     },
     {

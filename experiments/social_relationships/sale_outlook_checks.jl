@@ -119,10 +119,9 @@ end
         @test LW.configured_camp_trade_call!(state,f.map,f.body,nothing,f.stock,2_000_000,SALE_DAY;surplus_calls=true)===nothing
     end
 end
-@testset "known limitation: call H closes on status without realized compensation" begin
-    # Boundary documentation, not a guarantee of forecast-difference learning.
-    # These direct lifecycle calls perform no exchange and provide no actual
-    # compensation: the current finish API receives only success/status.
+@testset "call compares actual compensation with its frozen conditional terms" begin
+    # Controlled own-receipt boundary; no market or long-run frequency claim.
+    # The same one-fruit payment fulfills one forecast but falls short of two.
     boundary_fixture=sale_fixture()
     requested=sale_row(LW.configured_surplus_candidates(boundary_fixture.map,boundary_fixture.body,nothing,
         boundary_fixture.stock;state=boundary_fixture.state),7)
@@ -142,23 +141,32 @@ end
         key="sell:7"
         opportunity["evidence"][key]=LW.D("trials"=>1,"successes"=>0,"H"=>1.)
         LW.configured_trade_opportunity_begin!(boundary_state,key,forecast["gradient"]["total"],
-            LW.D("id"=>"boundary:$index"))
+            LW.D("id"=>"boundary:$index");evaluation_model=forecast["evaluation_model"],stock=boundary_fixture.stock)
         pending_before=deepcopy(opportunity["pending"])
-        LW.configured_trade_opportunity_finish!(boundary_state,true,10;reason="exchanged")
+        actual_after=copy(boundary_fixture.stock);actual_after[7]-=1;actual_after[1]+=1
+        own(food)=LW.D("items"=>LW.D("held"=>Any[],"stored"=>Any[]),"food"=>copy(food))
+        receipt=LW.D("status"=>"exchanged","own_before"=>own(boundary_fixture.stock),"own_after"=>own(actual_after))
+        LW.configured_trade_opportunity_finish!(boundary_state,true,10;reason="exchanged",result=receipt,event_id="boundary:$index")
         recorded=last(boundary_state["camp_trade"]["records"])
-        @test opportunity["evidence"][key]["H"]==0.
+        terms=opportunity["evidence"][key]["terms_balance"]
+        @test terms["expected"]≈forecast["gradient"]["total"]
+        @test terms["observed"]≈requested["gradient"]["total"]
+        @test isapprox(terms["H"],max(0.,forecast["gradient"]["total"]-requested["gradient"]["total"]);atol=1e-12)
+        @test opportunity["evidence"][key]["H"]==opportunity["evidence"][key]["occurrence_balance"]["H"]+terms["H"]
         @test opportunity["evidence"][key]["trials"]==2 && opportunity["evidence"][key]["successes"]==1
         @test opportunity["pending"]===nothing
-        @test !haskey(recorded,"actual") && !haskey(recorded,"want_food")
+        @test recorded["terms_evaluated"] && recorded["actual"]≈requested["gradient"]["total"]
         push!(boundary_records,LW.D("forecast_terms"=>LW.D("give_food"=>forecast["give_food"],"want_food"=>forecast["want_food"]),
             "conditional_benefit"=>forecast["gradient"]["total"],"pending_before"=>pending_before,
             "H_before"=>1.,"evidence_after"=>deepcopy(opportunity["evidence"][key]),
-            "recorded_outcome"=>deepcopy(recorded),"actual_compensation"=>nothing))
+            "recorded_outcome"=>deepcopy(recorded),"actual_compensation"=>receipt))
     end
     @test boundary_records[1]["pending_before"]["expected"]!=boundary_records[2]["pending_before"]["expected"]
-    SALE_EVIDENCE["known_limit_call_H_status_only"]=LW.D(
-        "scope"=>"Direct lifecycle boundary test, no actual exchange simulated.",
-        "limitation"=>"Different conditional payment forecasts both release H on exchanged; actual compensation/value is absent from the call finish API. Per-negotiation realized utility is evaluated separately and is not yet connected to call H.",
+    @test isapprox(boundary_records[1]["evidence_after"]["terms_balance"]["H"],0.;atol=1e-12)
+    @test boundary_records[2]["evidence_after"]["terms_balance"]["H"]>0.
+    SALE_EVIDENCE["call_H_frozen_compensation"]=LW.D(
+        "scope"=>"Direct lifecycle boundary with controlled own receipts; no market exchange simulated.",
+        "result"=>"One fruit fulfills the one-fruit conditional forecast but leaves the two-fruit forecast short. Occurrence and compensation keep separate local residuals.",
         "cases"=>boundary_records)
 end
 if !isempty(ARGS)

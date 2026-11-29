@@ -6,7 +6,7 @@
 include("../decision/sale_outlook.jl")
 configured_surplus_candidates(map,body,gut,stock;state=nothing,relation=nothing,kitchen=nothing,items=nothing)=
     sale_offer_candidates(map,body,gut,stock;state,relation,kitchen,items,quantity=CAMP_TRADE_CALL_RULES.offered_quantity)
-function configured_surplus_reply!(seller,buyer,row,states,maps,world,foods,now;gut=nothing,announced=false)
+function configured_surplus_reply!(seller,buyer,row,states,maps,world,foods,now;gut=nothing,announced=false,call_event=nothing)
     # Local delivery assumes both awake, available and in audible camp range.
     # It consults each owner's own state only; buyer sees the announced row.
     seller==buyer && return nothing
@@ -27,10 +27,11 @@ function configured_surplus_reply!(seller,buyer,row,states,maps,world,foods,now;
     configured_camp_trade_state!(states[buyer])["outgoing"]=nothing
     # Buyer proposes terms through the existing private-stock negotiation.
     expiry=now+CAMP_TRADE_CALL_RULES.lifetime_us
+    call_event===nothing && (call_event="camp-sell:$seller:$now")
     configured_camp_trade_state!(states[buyer])["meeting"]=D("peer"=>seller,"initiator"=>true,"kind"=>kind,
-        "announced"=>Dict(kind=>row["quantity"]),"expires_us"=>expiry,"evaluated"=>false)
+        "announced"=>Dict(kind=>row["quantity"]),"expires_us"=>expiry,"created_us"=>now,"evaluated"=>false,"call_event"=>call_event,"call_owner"=>seller)
     configured_camp_trade_state!(states[seller])["meeting"]=D("peer"=>buyer,"initiator"=>false,"kind"=>nothing,
-        "announced"=>Dict{Int,Int}(),"expires_us"=>expiry,"evaluated"=>false)
+        "announced"=>Dict{Int,Int}(),"expires_us"=>expiry,"created_us"=>now,"evaluated"=>false,"call_event"=>call_event,"call_owner"=>seller)
     !announced && configured_camp_trade_record!(states[seller],"sell_call",now;kind,quantity=row["quantity"],gradient=row["gradient"])
     configured_camp_trade_record!(states[buyer],"sell_reply",now;peer=seller,kind,gradient)
     gradient

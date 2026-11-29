@@ -27,12 +27,13 @@ include("camp_trade_processing_checks.jl")
         @test plan["action"]=="item_offer"
         offered=LW.item_execute!(f.items,f.foods,f.w,f.stores,(0.,0.),a,"future-offer","item_offer",now;target=b,give_food=plan["give_food"],want_food=plan["want_food"])
         @test offered["status"]=="offered"
+        LW.configured_camp_trade_result!(f.states,a,offered,now;items=f.items)
         viewb=LW.item_visible(f.items,f.w,(0.,0.),b,0.,now+1;foods=f.foods)
         reply=LW.configured_camp_trade_plan!(f.states[b],viewb,f.w.bodies[b],nothing,f.foods.personal[b],now+1)
         @test reply["action"]=="item_accept"
         receipt=LW.item_execute!(f.items,f.foods,f.w,f.stores,(0.,0.),b,"future-receive","item_accept",now+1;offer_id=reply["offer_id"])
         @test receipt["status"]=="exchanged"
-        LW.configured_camp_trade_result!(f.states,b,receipt,now+1)
+        LW.configured_camp_trade_result!(f.states,b,receipt,now+1;items=f.items)
         @test f.states[a]["camp_trade"]["meeting"]===nothing
         @test f.states[b]["camp_trade"]["meeting"]===nothing
         LW.food_audit!(f.foods,f.w,Int[],0,f.stores)

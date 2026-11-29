@@ -1338,6 +1338,12 @@ initial_probability=0.5（未知の成立見込み）、effort=0.25（勾配単�
 ONにはcamp_trade_callsとpersonal_house_idleが必要。
 詳細: [回数上限なし局所試験](LW_Trade_Opportunity_Local_20261127.md)。
 
+2026-11-29後続：[呼びかけの成立・対価見込み差H](LW_Trade_Call_Outcome_H_20261129.md)を実装し、局所検査を実施。
+成立はp×benefit対成立時benefit／不成立時0、対価は成立かつ実利観測時だけbenefit対actualで照合する。
+共通 `forecast_difference!` の二台帳それぞれの非負残差を合算し、台帳間で有利差を相殺しない。
+新しい重み・許容誤差はなく、既定tolerance=0、確率0.5・呼びかけ費用0.25も据置。
+本人の開始時評価モデルを固定し、受渡前後の本人通知で実利を計算する。検査結果は後続文書を参照。
+
 ## 活動容量の通常LW接続（2026-11-27）
 
 2026-11-28食材調整: digestion.jl MEAL_ENERGY=40 E/個（旧20）。食品の栄養比率・消化容量と速度は維持。[2倍比較条件](LW_Food_Double_10Days_20261128.md)。

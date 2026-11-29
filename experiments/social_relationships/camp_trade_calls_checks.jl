@@ -108,6 +108,10 @@ end
     @test f.states[a]["camp_trade"]["meeting"]["peer"]==b
     @test f.states[b]["camp_trade"]["meeting"]["peer"]==a
     @test f.states[b]["camp_trade"]["outgoing"]===nothing
-    LW.configured_camp_trade_result!(f.states,a,D("status"=>"declined"),2_000_000)
+    offered=LW.item_execute!(f.items,f.foods,f.w,f.stores,(0.,0.),a,"simultaneous-offer","item_offer",2_000_000;
+        target=b,give_food=[0,0,0,0,0,0,1,0],want_food=[1,0,0,0,0,0,0,0])
+    LW.configured_camp_trade_result!(f.states,a,offered,2_000_000;items=f.items)
+    declined=LW.item_execute!(f.items,f.foods,f.w,f.stores,(0.,0.),b,"simultaneous-decline","item_decline",3_000_000;offer_id=offered["offer_id"])
+    LW.configured_camp_trade_result!(f.states,b,declined,3_000_000;items=f.items)
     @test !LW.configured_camp_trade_busy(f.states[a]) && !LW.configured_camp_trade_busy(f.states[b])
 end

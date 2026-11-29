@@ -35,6 +35,7 @@ end
 function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen=nothing,relation=nothing,allow_start=true,processing_requests=false,items=nothing,surplus_calls=false)
     channel=configured_camp_trade_state!(state)
     opportunity_enabled=configured_trade_opportunity_enabled(state)
+    opportunity_enabled && state["trade_opportunity"]["pending"]!==nothing && return nothing
     allow_start && (opportunity_enabled || channel["last_day"]!=div(now,day_us)) && channel["outgoing"]===nothing && channel["meeting"]===nothing || return nothing
     desire=trade_request_desire(body,gut,stock;map,kitchen,relation)
     if surplus_calls || opportunity_enabled
@@ -66,12 +67,13 @@ function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen
             return nothing
         elseif startswith(selected["method"],"sell:")
             row=rows[parse(Int,split(selected["method"],":")[2])]
-            event=D("id"=>source,"caller"=>state["actor"],"direction"=>"sell","kind"=>row["kind"],"row"=>row,
+            public_row=D(k=>v for (k,v) in row if k!="evaluation_model")
+            event=D("id"=>source,"caller"=>state["actor"],"direction"=>"sell","kind"=>row["kind"],"row"=>public_row,
                 "offered"=>Dict(row["kind"]=>row["quantity"]),"created_us"=>now,"expires_us"=>now+CAMP_TRADE_CALL_RULES.lifetime_us,
                 "addressee"=>nothing,"expected_reply"=>0.,"heard"=>Set{String}(),"replies"=>Any[])
             channel["outgoing"]=event;channel["calls"]+=1
-            opportunity_enabled && configured_trade_opportunity_begin!(state,"sell:$(row["kind"])",row["gradient"]["total"],event)
-            configured_camp_trade_record!(state,"sell_call",now;kind=row["kind"],quantity=row["quantity"],gradient=row["gradient"],forecast=row)
+            opportunity_enabled && configured_trade_opportunity_begin!(state,"sell:$(row["kind"])",row["gradient"]["total"],event;evaluation_model=row["evaluation_model"],stock)
+            configured_camp_trade_record!(state,"sell_call",now;kind=row["kind"],quantity=row["quantity"],gradient=row["gradient"],forecast=public_row)
             return event
         end
     end
@@ -92,7 +94,8 @@ function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen
     # Public conditional request: "I can cook ingredient X myself". No peer read.
     processing_requests && (event["processing_inputs"]=trade_request_processing_inputs(map,body,gut,kitchen,desire.kind;items))
     channel["last_day"]=div(now,day_us);channel["outgoing"]=event;channel["calls"]+=1
-    opportunity_enabled && configured_trade_opportunity_begin!(state,"buy:$(desire.kind)",desire.gradient["total"],event)
+    opportunity_enabled && configured_trade_opportunity_begin!(state,"buy:$(desire.kind)",desire.gradient["total"],event;
+        evaluation_model=desire.evaluation_model,stock,object_weights=food_trade_weights(body,gut;map,kitchen))
     configured_camp_trade_record!(state,"call",now;kind=desire.kind,offered=copy(offered),addressee=address.peer,
         gradient=desire.gradient,support=address.support,probabilities=address.probabilities)
     event
@@ -151,28 +154,64 @@ end
 function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,in_camp,sleeping,busy;kitchen_for=a->nothing,processing_requests=false,items=nothing,open_terms=false,future_products=false)
     # Snapshot delivery before any current-tick actions; callers' newly created
     # announcements are heard on the next tick regardless of actor iteration order.
+    function interrupt_meeting!(actor,meeting,reason)
+        call_event=get(meeting,"call_event",nothing)
+        caller=get(meeting,"call_owner",nothing)
+        if caller!==nothing && call_event!==nothing
+            trial=get(get(states[caller],"trade_opportunity",D()),"pending",nothing)
+            trial!==nothing && trial["event"]==call_event &&
+                configured_trade_opportunity_cancel!(states[caller],now;reason)
+        end
+        for participant in (actor,meeting["peer"])
+            participant_channel=configured_camp_trade_state!(states[participant])
+            participant_meeting=participant_channel["meeting"]
+            participant_meeting===nothing && continue
+            same_call=call_event===nothing ? get(participant_meeting,"call_event",nothing)===nothing &&
+                participant_meeting["peer"]==(participant==actor ? meeting["peer"] : actor) :
+                get(participant_meeting,"call_event",nothing)==call_event
+            participant_meeting===meeting || same_call || continue
+            call_event===nothing && configured_trade_opportunity_cancel!(states[participant],now;reason)
+            participant_channel["meeting"]=nothing
+            configured_camp_trade_record!(states[participant],reason,now;call_event)
+        end
+    end
     for actor in sort!(collect(keys(states)))
         channel=configured_camp_trade_state!(states[actor])
         meeting=channel["meeting"]
+        # Saved meetings predating call/offer binding cannot safely attribute a
+        # later result. Retire them without claiming a failed or paid exchange.
+        if meeting!==nothing && get(meeting,"call_event",nothing)===nothing
+            interrupt_meeting!(actor,meeting,"legacy_unbound_meeting")
+            meeting=nothing
+        end
+        # These are already delivered, owner-specific results, including normal
+        # offer expiry. Never infer an exchange outcome from a missing offer.
+        if meeting!==nothing && items!==nothing
+            for notice in Iterators.reverse(get(items["notices"],actor,Any[]))
+                configured_camp_trade_result!(states,actor,notice,now;items)
+                channel["meeting"]===nothing && break
+            end
+            meeting=channel["meeting"]
+        end
         if meeting!==nothing && haskey(meeting,"future") && items!==nothing
             future=meeting["future"];id=get(future,"offer_id",nothing)
             if id!==nothing && !haskey(items["offers"],id)
-                configured_camp_trade_result!(states,actor,D("status"=>"expired"),now)
+                interrupt_meeting!(actor,meeting,"offer_result_unobserved")
                 meeting=nothing
             end
         end
         if meeting!==nothing
             other=configured_camp_trade_state!(states[meeting["peer"]])["meeting"]
-            if other===nothing || other["peer"]!=actor || !body_alive(world.bodies[actor]) || !body_alive(world.bodies[meeting["peer"]])
-                channel["meeting"]=nothing
-                configured_camp_trade_record!(states[actor],"peer_ended",now)
+            if other===nothing || other["peer"]!=actor || get(other,"call_event",nothing)!=get(meeting,"call_event",nothing) ||
+                    !body_alive(world.bodies[actor]) || !body_alive(world.bodies[meeting["peer"]])
+                interrupt_meeting!(actor,meeting,"peer_ended")
             end
         end
         for key in ("outgoing",)
             pending=channel[key]
             pending===nothing && continue
             if now>=pending["expires_us"]
-                configured_trade_opportunity_finish!(states[actor],false,now;reason="expired_$key")
+                configured_trade_opportunity_finish!(states[actor],false,now;reason="expired_$key",event_id=pending["id"])
                 if key=="outgoing" && pending["addressee"]!==nothing
                     address_key="$(pending["kind"]):$(pending["addressee"])"
                     channel["address_H"][address_key]=get(channel["address_H"],address_key,0.)+pending["expected_reply"]
@@ -204,7 +243,7 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
                     listener["ignored"]+=1;continue
                 end
                 response=configured_surplus_reply!(caller,peer,event["row"],states,maps,world,foods,now;
-                    gut=guts===nothing ? nothing : guts[peer],announced=true)
+                    gut=guts===nothing ? nothing : guts[peer],announced=true,call_event=event["id"])
                 if response===nothing
                     listener["ignored"]+=1;continue
                 end
@@ -234,8 +273,8 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
             configured_trade_opportunity_cancel!(states[peer],now)
             configured_camp_trade_state!(states[peer])["outgoing"]=nothing
             channel["address_H"]["$(event["kind"]):$peer"]=0.
-            channel["meeting"]=D("peer"=>peer,"initiator"=>true,"kind"=>event["kind"],"announced"=>copy(reply["offered"]),"created_us"=>now,"evaluated"=>false)
-            configured_camp_trade_state!(states[peer])["meeting"]=D("peer"=>caller,"initiator"=>false,"kind"=>reply["wanted"],"announced"=>copy(event["offered"]),"created_us"=>now,"evaluated"=>false)
+            channel["meeting"]=D("peer"=>peer,"initiator"=>true,"kind"=>event["kind"],"announced"=>copy(reply["offered"]),"created_us"=>now,"evaluated"=>false,"call_event"=>event["id"],"call_owner"=>caller)
+            configured_camp_trade_state!(states[peer])["meeting"]=D("peer"=>caller,"initiator"=>false,"kind"=>reply["wanted"],"announced"=>copy(event["offered"]),"created_us"=>now,"evaluated"=>false,"call_event"=>event["id"],"call_owner"=>caller)
             if processing_requests && reply["supply"]["mode"]!="direct"
                 channel["meeting"]["goal_kind"]=event["kind"]
                 channel["meeting"]["kind"]=reply["delivered"]
@@ -318,21 +357,82 @@ function configured_camp_trade_plan!(state,view,body,gut,stock,now;processing_it
     end
     plan
 end
-function configured_camp_trade_result!(states,actor,receipt,now)
+function configured_camp_trade_result!(states,actor,receipt,now;items=nothing)
     channel=configured_camp_trade_state!(states[actor]);meeting=channel["meeting"]
     meeting===nothing && return
-    if receipt["status"] in ("offered","countered")
-        haskey(meeting,"future") && (meeting["future"]["offer_id"]=receipt["offer_id"])
+    call_event=get(meeting,"call_event",nothing)
+    call_event===nothing && return
+    peer=meeting["peer"];status=get(receipt,"status",nothing)
+    status in ("offered","countered","exchanged","declined","expired","unavailable") || return
+    status=="declined" && get(receipt,"reason",nothing)=="countered" && return
+    action=get(receipt,"action",nothing)
+    action===nothing || action in ("item_offer","item_counter","item_accept","item_decline") || return
+    get(receipt,"actor",actor)==actor || return
+    receipt_us=get(receipt,"us",nothing)
+    receipt_us!==nothing && get(meeting,"created_us",0)<=receipt_us<=now || return
+    if haskey(receipt,"proposer")
+        ((receipt["proposer"]==actor && receipt["target"]==peer) ||
+            (receipt["proposer"]==peer && receipt["target"]==actor)) || return
+    end
+    offer_id=get(receipt,"offer_id",nothing)
+    bound_root=get(meeting,"root_id",nothing)
+    if status in ("offered","countered")
+        action in ("item_offer","item_counter") && get(receipt,"target",nothing)==peer && offer_id!==nothing || return
+        offered=items===nothing ? nothing : get(items["offers"],offer_id,nothing)
+        root_id=offered===nothing ? (action=="item_counter" ? bound_root : offer_id) : get(offered,"root_id",offer_id)
+        root_id===nothing && return
+        bound_root!==nothing && root_id!=bound_root && return
+        bound_root===nothing && !get(meeting,"initiator",false) && return
+        # Bind the call to this negotiation before either participant can act.
+        # Only offer identity metadata is consulted; no peer stock is read.
+        for participant in (actor,peer)
+            participant_meeting=configured_camp_trade_state!(states[participant])["meeting"]
+            participant_meeting===nothing && continue
+            get(participant_meeting,"call_event",nothing)==call_event || continue
+            participant_meeting["offer_id"]=offer_id;participant_meeting["root_id"]=root_id
+            haskey(participant_meeting,"future") && (participant_meeting["future"]["offer_id"]=offer_id)
+            trial=get(get(states[participant],"trade_opportunity",D()),"pending",nothing)
+            if trial!==nothing && trial["event"]==call_event
+                trial["offer_id"]=offer_id;trial["root_id"]=root_id
+            end
+        end
         return
     end
-    peer=meeting["peer"]
-    for participant in (actor,peer)
-        configured_trade_opportunity_finish!(states[participant],receipt["status"]=="exchanged",now;reason=receipt["status"])
+    function own_notice(participant)
+        items===nothing && return nothing
+        for notice in Iterators.reverse(get(items["notices"],participant,Any[]))
+            get(notice,"offer_id",nothing)==offer_id && get(notice,"status",nothing)==status || continue
+            get(notice,"reason",nothing)=="countered" && continue
+            get(meeting,"created_us",0)<=get(notice,"us",-1)<=now || continue
+            return notice
+        end
+        nothing
     end
-    configured_camp_trade_record!(states[actor],"outcome",now;peer,status=receipt["status"])
-    channel["meeting"]=nothing
-    other=configured_camp_trade_state!(states[peer])
-    other["meeting"]!==nothing && other["meeting"]["peer"]==actor && (other["meeting"]=nothing)
+    actor_notice=own_notice(actor)
+    evidence=actor_notice===nothing ? receipt : actor_notice
+    if bound_root===nothing
+        # An initial proposal can fail before an offer exists. That operation is
+        # still tied to the initiating participant and this meeting's peer.
+        status=="unavailable" && action=="item_offer" && offer_id===nothing &&
+            get(meeting,"initiator",false) && get(receipt,"target",nothing)==peer || return
+    else
+        offer_id!==nothing && (offer_id==get(meeting,"offer_id",nothing) || get(evidence,"root_id",nothing)==bound_root) || return
+        # A failed counter/accept can leave the original offer live. It is not
+        # terminal merely because this particular operation was unavailable.
+        status=="unavailable" && items!==nothing && haskey(items["offers"],offer_id) && return
+    end
+    for participant in (actor,peer)
+        participant_result=participant==actor ? evidence : own_notice(participant)
+        configured_trade_opportunity_finish!(states[participant],status=="exchanged",now;
+            reason=status,result=participant_result,event_id=call_event)
+    end
+    configured_camp_trade_record!(states[actor],"outcome",now;peer,status,call_event,offer_id,root_id=bound_root)
+    for participant in (actor,peer)
+        participant_channel=configured_camp_trade_state!(states[participant])
+        participant_meeting=participant_channel["meeting"]
+        participant_meeting!==nothing && get(participant_meeting,"call_event",nothing)==call_event &&
+            (participant_channel["meeting"]=nothing)
+    end
 end
 
 # 暫定実行順: camp_trade_calls有効時、加工中も提示を評価する。

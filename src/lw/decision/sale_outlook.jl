@@ -56,6 +56,7 @@ function sale_offer_candidates(map,body,gut,stock;state=nothing,relation=nothing
     salt=actor===nothing ? nothing : owned_cooking_salt(items,map,actor,true)
     salts=salt===nothing ? Int[] : [salt]
     use_model=get(map,"trade_use_outlook",false) ? trade_use_model(map,kitchen,body,gut,salts) : nothing
+    evaluation_model=D("mode"=>"compound","weights"=>weights,"valuation"=>valuation,"use_model"=>use_model)
     rows=Any[]
     for kind in sale_known_foods(map,state)
         stock[kind]>=quantity || continue
@@ -75,7 +76,7 @@ function sale_offer_candidates(map,body,gut,stock;state=nothing,relation=nothing
                     "forecast_stage"=>"conditional_agreement","terms_source"=>terms.source,
                     "give_food"=>terms.give,"want_food"=>terms.want,
                     "experience_peer"=>terms.peer,"payment_observed"=>false,
-                    "use_transition"=>use_transition)
+                    "use_transition"=>use_transition,"evaluation_model"=>evaluation_model)
             end
         end
         best!==nothing && best["gradient"]["total"]>0 && push!(rows,best)

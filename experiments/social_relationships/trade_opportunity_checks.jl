@@ -44,13 +44,16 @@ end
     @test plan["method"]=="personal_house_rest"
     @test house["mode"]=="idle"
     @test LW.configured_trade_opportunity_house!(state,house,target,(0.,0.),0.,200_000_001,day,Any[];blocked=true)===nothing
-    # Successful outcome releases only the corresponding trial, allowing same-day retries.
-    LW.configured_trade_opportunity_begin!(state,key,10.,event)
+    # A known occurrence releases only its forecast difference. With no frozen
+    # valuation/receipt, compensation remains unobserved rather than free success.
+    before_H=opportunity["evidence"][key]["H"]
+    retry_event=D("id"=>"opportunity:retry")
+    LW.configured_trade_opportunity_begin!(state,key,10.,retry_event)
+    retry_expected=opportunity["pending"]["expected"]
     channel=LW.configured_camp_trade_state!(state)
-    channel["meeting"]=D("peer"=>b)
-    LW.configured_camp_trade_state!(f.states[b])["meeting"]=D("peer"=>a)
-    LW.configured_camp_trade_result!(f.states,a,D("status"=>"exchanged"),200_000_002)
-    @test opportunity["evidence"][key]["H"]==0
+    LW.configured_trade_opportunity_finish!(state,true,200_000_002;reason="exchanged",event_id=retry_event["id"])
+    @test opportunity["evidence"][key]["H"]≈max(0.,before_H+retry_expected-10.)
+    @test opportunity["evidence"][key]["terms_balance"]==LW.forecast_difference_state()
     @test opportunity["evidence"][key]["successes"]==1
     next_event=nothing
     for now in 200_000_003:200_000_103
@@ -63,11 +66,15 @@ end
     io=IOBuffer();serialize(io,state);seekstart(io)
     @test deserialize(io)["trade_opportunity"]==opportunity
     # Rejection lowers the originating call; interrupted calls do not inherit others' results.
-    channel["meeting"]=D("peer"=>b)
-    LW.configured_camp_trade_result!(f.states,a,D("status"=>"rejected"),200_000_104)
-    @test opportunity["evidence"][key]["H"]>0
+    rejection_before=LW.configured_trade_opportunity_score(state,key,10.).priority
+    occurrence_before=deepcopy(opportunity["evidence"][key]["occurrence_balance"])
+    rejected_expected=opportunity["pending"]["expected"]
+    LW.configured_trade_opportunity_finish!(state,false,200_000_104;reason="rejected",event_id=next_event["id"])
+    @test LW.configured_trade_opportunity_score(state,key,10.).priority<rejection_before
+    @test opportunity["evidence"][key]["occurrence_balance"]["expected"]≈occurrence_before["expected"]+rejected_expected
+    @test opportunity["evidence"][key]["occurrence_balance"]["observed"]==occurrence_before["observed"]
     saved=deepcopy(opportunity["evidence"])
-    LW.configured_trade_opportunity_begin!(state,key,10.,event)
+    LW.configured_trade_opportunity_begin!(state,key,10.,D("id"=>"opportunity:interrupted"))
     LW.configured_trade_opportunity_cancel!(state,200_000_105)
     LW.configured_trade_opportunity_finish!(state,true,200_000_106;reason="other_trade")
     @test opportunity["evidence"]==saved

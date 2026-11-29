@@ -1609,7 +1609,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     give_food=get(plan,"give_food",[0,0,0,0]),want_food=get(plan,"want_food",[0,0,0,0]))
                 # Item acquisition must never count as food acquisition.
                 status="item_"*receipt["status"]
-                camp_calls && configured_camp_trade_result!(incidental_items,a,receipt,now)
+                camp_calls && configured_camp_trade_result!(incidental_items,a,receipt,now;items)
                 trade_start_record!(states[a],action,receipt["status"],now,clock.day_us,op)
                 haskey(plan,"item_social_role") && item_social_executed!(incidental_items[a],plan,receipt;
                     relation=relations===nothing ? nothing : relations[a])

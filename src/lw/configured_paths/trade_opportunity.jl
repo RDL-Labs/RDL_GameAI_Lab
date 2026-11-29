@@ -3,6 +3,7 @@
 # 初期成功見込みと呼びかけ費用は暫定。将来は実際の所要時間・経験から見積もる。
 # 他者の非公開在庫は読まない。無返答は在庫不存在の証明ではない。
 const TRADE_OPPORTUNITY_RULES=(initial_probability=.5,effort=.25)
+include("../decision/trade_call_outcome.jl")
 configured_trade_opportunity_enabled(state)=haskey(state,"trade_opportunity") && get(state,"configured_trade_opportunity_active",true)
 function configured_trade_opportunity_enable!(state)
     state["configured_trade_opportunity_active"]=true
@@ -27,21 +28,40 @@ function configured_trade_opportunity_score(state,key,benefit)
     expected=max(0.,benefit)*probability
     (priority=expected-residual-TRADE_OPPORTUNITY_RULES.effort,expected=expected,probability=probability,H=residual)
 end
-function configured_trade_opportunity_begin!(state,key,benefit,event)
+function configured_trade_opportunity_begin!(state,key,benefit,event;evaluation_model=nothing,stock=nothing,object_weights=nothing)
+    state["trade_opportunity"]["pending"]===nothing || return false
     forecast=configured_trade_opportunity_score(state,key,benefit)
-    state["trade_opportunity"]["pending"]=D("key"=>key,"expected"=>forecast.expected,"benefit"=>benefit,"event"=>event["id"])
+    state["trade_opportunity"]["pending"]=D("key"=>key,"expected"=>forecast.expected,"benefit"=>benefit,"event"=>event["id"],
+        "started_us"=>get(event,"created_us",0),"probability"=>forecast.probability,
+        "evaluation_model"=>trade_call_evaluation_model(state,evaluation_model,stock;object_weights))
     state["trade_opportunity"]["ready_home"]=false
+    true
 end
-function configured_trade_opportunity_finish!(state,success,now;reason)
+function configured_trade_opportunity_finish!(state,success,now;reason,result=nothing,event_id=nothing)
     configured_trade_opportunity_enabled(state) || return
     opportunity=state["trade_opportunity"];trial=opportunity["pending"]
     trial===nothing && return
+    event_id!==nothing && event_id!=trial["event"] && return
+    check(result===nothing || (get(result,"status",nothing)=="exchanged")==success,"call_result_status")
     evidence=get!(() -> D("trials"=>0,"successes"=>0,"H"=>0.),opportunity["evidence"],trial["key"])
+    occurrence=get!(() -> forecast_difference_state(evidence["H"]),evidence,"occurrence_balance")
+    terms=get!(() -> forecast_difference_state(),evidence,"terms_balance")
+    actual=success ? trade_call_actual(get(trial,"evaluation_model",nothing),result) : nothing
+    previous_H=evidence["H"]
+    # Distinct forecasts: will an exchange occur, and what will it return IF it
+    # occurs? A lucky completion must not erase a shortfall in compensation.
+    forecast_difference!(occurrence,trial["expected"],success ? trial["benefit"] : 0.)
+    evaluated=success && forecast_difference!(terms,trial["benefit"],actual)
     evidence["trials"]+=1;evidence["successes"]+=success
-    # 成立時はこの試行の見込みだけを実現した近似。身体・他目的のHを消さない。
-    evidence["H"]=success ? 0. : evidence["H"]+trial["expected"]
+    evidence["H"]=occurrence["H"]+terms["H"]
     opportunity["pending"]=nothing
-    configured_camp_trade_record!(state,"opportunity_result",now;key=trial["key"],success,reason,H=evidence["H"],expected=trial["expected"])
+    configured_camp_trade_record!(state,"opportunity_result",now;key=trial["key"],event_id=trial["event"],success,reason,
+        H=evidence["H"],H_before=previous_H,expected=trial["expected"],conditional_expected=trial["benefit"],actual,
+        occurrence_actual=success ? trial["benefit"] : 0.,
+        terms_evaluated=evaluated,occurrence_H=occurrence["H"],terms_H=terms["H"],
+        terms_residual=evaluated ? trial["benefit"]-actual : nothing,
+        food_delta=actual===nothing ? nothing : result["own_after"]["food"].-result["own_before"]["food"],
+        offer_id=result===nothing ? nothing : get(result,"offer_id",nothing))
 end
 function configured_trade_opportunity_cancel!(state,now;reason="responding_to_other_call")
     configured_trade_opportunity_enabled(state) || return
