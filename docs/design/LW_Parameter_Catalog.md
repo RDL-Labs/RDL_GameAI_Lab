@@ -1385,3 +1385,5 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 加工への質問（局所のみ）: allow_work_question=falseが既定。質問候補はbenefit/(1+質問回数)-H、返答解釈は既存PEER_WORK_STAGE_REMAININGを再利用。暫定式・限界は [質問局所実験](LW_Ask_Processing_Local_20261129.md) を参照。
 
 加工後履行: scene.camp_future_products=false。共通語彙のsoon境界は予定作業の2/3（暫定）。合意・待機・質問・履行は [通常接続](LW_Future_Products_Run_20261129.md) を参照。
+
+将来備蓄の局所評価: experiments/social_relationships/future_stock_local.jlのSTOCK_OUTLOOK_RULE（3日、不足重み1、手間重み0.1）。通常LWには未接続。[実験結果](LW_Future_Stock_Local_20261129.md)。
