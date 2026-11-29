@@ -1,5 +1,15 @@
 # 数値設定の配置と意味
 
+## 初日まとめ試食（2026-11-29）
+
+`scene.configured_tasting_one_day` 既定false。
+`configured_paths/one_day_tasting.jl` の `ONE_DAY_TASTING_RULES` は
+順序 `(果実, 生ドングリ, 加工ドングリ, 焼き魚, 塩焼き魚)`、品質2、試供品は不足分各1個。
+これは現在世界の食品を教える暫定研修であり、未知の全食品を自動的に知る規則ではない。
+通常の摂食・消化・味学習を使い、満腹時は待つ。完了した個体から解放し、翌日まで固定待機しない。
+`configured_tasting_training` の従来3日研修、旧ドングリクエストとは排他。
+詳細は[初日試食試験](LW_One_Day_Tasting_20261129.md)。
+
 ## 容量超過時の直帰／先行休息（局所、2026-11-27）
 
 `RETURN_REST_RULES`（configured_paths/return_rest_local.jl）:

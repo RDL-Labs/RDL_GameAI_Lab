@@ -1,0 +1,380 @@
+{
+  "base_commit": "0fe1cc05b2a44c0f8abd961080c61915e1aee65e",
+  "runtime": "Julia 1.13.1 / Windows / 1 thread",
+  "input": "experiments/trade_living/one-day-tasting-20261129.json",
+  "input_sha256": "106ded4383119c213f6cfefaa03ea27b843f242588899287a8789a3c34caf9d4",
+  "output": "C:/Users/ken_m/Documents/Codex/one-day-tasting-night-safe-lw-20261129",
+  "tests": {
+    "local_one_day": 163,
+    "existing_supply_and_tasting": 24,
+    "full_lw_nutrition": 22,
+    "full_lw_tasting": 43
+  },
+  "timing": {
+    "seconds": 140.8294151,
+    "bytes": 28358156978,
+    "gc_seconds": 8.600587,
+    "scope": "native_main including compilation and saving, one run; not a speed comparison"
+  },
+  "day_us": 17280000000,
+  "actors": {
+    "npc_b": {
+      "fishing_training": {
+        "records": [
+          {
+            "kind": "salted_fish_tasted",
+            "us": 3202000000,
+            "liking": 0.4154524720212992
+          },
+          {
+            "kind": "salt_appearance_observed",
+            "us": 3203000000
+          }
+        ],
+        "stage": "trial",
+        "visual": true,
+        "salt": false
+      },
+      "recalled_kinds": [
+        1,
+        3,
+        4,
+        7,
+        8
+      ],
+      "sample_added": 3,
+      "training_eat_us": [
+        1000000,
+        3000000,
+        5000000,
+        1601000000,
+        3201000000
+      ],
+      "lesson": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 2000000,
+            "liking": 0.6060733045390736
+          },
+          {
+            "kind": 3,
+            "us": 4000000,
+            "liking": -0.2429348157665281
+          },
+          {
+            "kind": 4,
+            "us": 6000000,
+            "liking": 0.12050235247672524
+          },
+          {
+            "kind": 7,
+            "us": 1602000000,
+            "liking": 0.31701643737983265
+          },
+          {
+            "kind": 8,
+            "us": 3202000000,
+            "liking": 0.4154524720212992
+          }
+        ],
+        "completed_us": 3202000000,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "taste_samples": {
+        "3": 1,
+        "4": 1,
+        "1": 1,
+        "7": 1,
+        "8": 1
+      }
+    },
+    "npc_a": {
+      "fishing_training": {
+        "records": [
+          {
+            "kind": "salted_fish_tasted",
+            "us": 3202000000,
+            "liking": 0.31565639358991093
+          },
+          {
+            "kind": "salt_appearance_observed",
+            "us": 3203000000
+          },
+          {
+            "kind": "attempt_completed",
+            "caught": false,
+            "us": 3863000000
+          },
+          {
+            "kind": "training_completed",
+            "us": 3901000000
+          }
+        ],
+        "stage": "completed",
+        "visual": true,
+        "salt": false
+      },
+      "recalled_kinds": [
+        1,
+        3,
+        4,
+        7,
+        8
+      ],
+      "sample_added": 3,
+      "training_eat_us": [
+        1000000,
+        3000000,
+        5000000,
+        1601000000,
+        3201000000
+      ],
+      "lesson": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 2000000,
+            "liking": 0.6093882961801556
+          },
+          {
+            "kind": 3,
+            "us": 4000000,
+            "liking": -0.24497530596260653
+          },
+          {
+            "kind": 4,
+            "us": 6000000,
+            "liking": 0.11948019561398014
+          },
+          {
+            "kind": 7,
+            "us": 1602000000,
+            "liking": 0.2172203589484516
+          },
+          {
+            "kind": 8,
+            "us": 3202000000,
+            "liking": 0.31565639358991093
+          }
+        ],
+        "completed_us": 3202000000,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "taste_samples": {
+        "3": 1,
+        "4": 1,
+        "1": 1,
+        "7": 1,
+        "8": 1
+      }
+    },
+    "npc_d": {
+      "fishing_training": {
+        "records": [
+          {
+            "kind": "salted_fish_tasted",
+            "us": 3202000000,
+            "liking": 0.29248776613892685
+          },
+          {
+            "kind": "salt_appearance_observed",
+            "us": 3203000000
+          },
+          {
+            "kind": "attempt_completed",
+            "caught": false,
+            "us": 4119000000
+          },
+          {
+            "kind": "training_completed",
+            "us": 4150000000
+          }
+        ],
+        "stage": "completed",
+        "visual": true,
+        "salt": false
+      },
+      "recalled_kinds": [
+        1,
+        3,
+        4,
+        7,
+        8
+      ],
+      "sample_added": 3,
+      "training_eat_us": [
+        1000000,
+        3000000,
+        5000000,
+        1601000000,
+        3201000000
+      ],
+      "lesson": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 2000000,
+            "liking": 0.8205087339786096
+          },
+          {
+            "kind": 3,
+            "us": 4000000,
+            "liking": -0.18280313929593991
+          },
+          {
+            "kind": 4,
+            "us": 6000000,
+            "liking": 0.15062452894731346
+          },
+          {
+            "kind": 7,
+            "us": 1602000000,
+            "liking": 0.19405173149746924
+          },
+          {
+            "kind": 8,
+            "us": 3202000000,
+            "liking": 0.29248776613892685
+          }
+        ],
+        "completed_us": 3202000000,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "taste_samples": {
+        "3": 1,
+        "4": 1,
+        "1": 1,
+        "7": 1,
+        "8": 1
+      }
+    },
+    "npc_c": {
+      "fishing_training": {
+        "records": [
+          {
+            "kind": "salted_fish_tasted",
+            "us": 3202000000,
+            "liking": 0.30552306025657594
+          },
+          {
+            "kind": "salt_appearance_observed",
+            "us": 3203000000
+          }
+        ],
+        "stage": "trial",
+        "visual": true,
+        "salt": false
+      },
+      "recalled_kinds": [
+        1,
+        3,
+        4,
+        7,
+        8
+      ],
+      "sample_added": 3,
+      "training_eat_us": [
+        1000000,
+        3000000,
+        5000000,
+        1601000000,
+        3201000000
+      ],
+      "lesson": {
+        "records": [
+          {
+            "kind": 1,
+            "us": 2000000,
+            "liking": 0.5186465846914363
+          },
+          {
+            "kind": 3,
+            "us": 4000000,
+            "liking": -0.28926963929593985
+          },
+          {
+            "kind": 4,
+            "us": 6000000,
+            "liking": 0.09729152894731348
+          },
+          {
+            "kind": 7,
+            "us": 1602000000,
+            "liking": 0.20708702561511738
+          },
+          {
+            "kind": 8,
+            "us": 3202000000,
+            "liking": 0.30552306025657594
+          }
+        ],
+        "completed_us": 3202000000,
+        "started_us": 0,
+        "kinds": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "taste_samples": {
+        "3": 1,
+        "4": 1,
+        "1": 1,
+        "7": 1,
+        "8": 1
+      }
+    }
+  },
+  "food_accounting": {
+    "initial": 283,
+    "added": 12,
+    "consumed": 20,
+    "discarded": 0,
+    "ground": 268,
+    "shared_stock": 0,
+    "personal": {
+      "npc_c": {
+        "inventory": 0,
+        "personal_stock": 1
+      },
+      "npc_a": {
+        "inventory": 0,
+        "personal_stock": 2
+      },
+      "npc_d": {
+        "inventory": 0,
+        "personal_stock": 3
+      },
+      "npc_b": {
+        "inventory": 0,
+        "personal_stock": 1
+      }
+    },
+    "expired_total": 0
+  },
+  "checked": "Real retrieve/eat, all four five-kind taste records and request recall, checkpoint code hash, food and nutritional balances; no claim that fishing or processing training completed for all"
+}
