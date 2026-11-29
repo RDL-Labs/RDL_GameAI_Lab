@@ -9,13 +9,19 @@ sell_proposals=0;sell_exchanges=0;sell_paid=0;sell_free=0
   security=LW.food_security_state();security["required"]=1.
   security["expiry"]=LW.food_expiry_forecast(f.maps[seller],body,gut)
   f.maps[seller]["food_security"]=security
-  rows=LW.configured_surplus_candidates(f.maps[seller],body,gut,f.foods.personal[seller])
+  initial_stock=deepcopy(f.foods.personal)
+  rows=LW.configured_surplus_candidates(f.maps[seller],body,gut,f.foods.personal[seller];state=f.states[seller])
   @test length(rows)==1 && rows[1]["kind"]==7
+  @test rows[1]["forecast_stage"]=="conditional_agreement"
+  @test rows[1]["want_food"][1]==1 && !rows[1]["payment_observed"]
+  @test f.foods.personal==initial_stock
   if seed==1
    println(JSON3.write((sale_candidate=rows[1],forecast=security["expiry"])))
   end
   saved=deepcopy(security["expiry"]);security["expiry"]["capacity"]=100.
-  @test isempty(LW.configured_surplus_candidates(f.maps[seller],body,gut,f.foods.personal[seller]))
+  without_waste=LW.configured_surplus_candidates(f.maps[seller],body,gut,f.foods.personal[seller];state=f.states[seller])
+  @test any(row->row["kind"]==7 && row["want_food"][1]==1,without_waste)
+  @test f.foods.personal==initial_stock # proposed compensation is not received stock
   security["expiry"]=saved
   # A familiar fish may still be unwanted when the listener also expects waste.
   f.maps[other]["food_security"]=deepcopy(security)

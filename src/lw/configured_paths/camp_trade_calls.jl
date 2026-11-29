@@ -38,7 +38,7 @@ function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen
     allow_start && (opportunity_enabled || channel["last_day"]!=div(now,day_us)) && channel["outgoing"]===nothing && channel["meeting"]===nothing || return nothing
     desire=trade_request_desire(body,gut,stock;map,kitchen,relation)
     if surplus_calls || opportunity_enabled
-        rows=surplus_calls ? configured_surplus_candidates(map,body,gut,stock;relation) : Any[]
+        rows=surplus_calls ? configured_surplus_candidates(map,body,gut,stock;state,relation,kitchen,items) : Any[]
         choices=Any[D("method"=>"hold","priority"=>0.)]
         desire!==nothing && push!(choices,D("method"=>"buy","priority"=>desire.gradient["total"]))
         append!(choices,[D("method"=>"sell:$i","priority"=>row["gradient"]["total"]) for (i,row) in enumerate(rows)])
@@ -71,7 +71,7 @@ function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen
                 "addressee"=>nothing,"expected_reply"=>0.,"heard"=>Set{String}(),"replies"=>Any[])
             channel["outgoing"]=event;channel["calls"]+=1
             opportunity_enabled && configured_trade_opportunity_begin!(state,"sell:$(row["kind"])",row["gradient"]["total"],event)
-            configured_camp_trade_record!(state,"sell_call",now;kind=row["kind"],quantity=row["quantity"],gradient=row["gradient"])
+            configured_camp_trade_record!(state,"sell_call",now;kind=row["kind"],quantity=row["quantity"],gradient=row["gradient"],forecast=row)
             return event
         end
     end

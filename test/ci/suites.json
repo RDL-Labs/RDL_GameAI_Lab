@@ -84,6 +84,18 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/social_relationships/sale_outlook_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/social_relationships/visual_aid_compound_items_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/social_relationships/visual_aid_delivery_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/social_relationships/surplus_spoilage_checks.jl"
     },
     {

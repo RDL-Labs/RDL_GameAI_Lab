@@ -28,11 +28,13 @@ function surplus_diagnostic(map,body,stock,kind;future=true)
     valuation=LW.trade_valuation_context(body,nothing,map["food_security"],LW.D(),nothing)
     after_stock=copy(stock);after_stock[kind]-=1
     material=LW.food_trade_weight(body,nothing,kind;map)*(log1p(after_stock[kind])-log1p(stock[kind]))
-    gradient=LW.trade_compound_gradient(stock,after_stock,material,valuation)
+    unconditional=LW.trade_compound_gradient(stock,after_stock,material,valuation)
     rows=LW.configured_surplus_candidates(map,body,nothing,stock)
-    eligible=any(row->row["kind"]==kind,rows)
+    selected=findfirst(row->row["kind"]==kind,rows)
+    sale=selected===nothing ? nothing : rows[selected]
+    eligible=sale!==nothing
     # Same seeds enter the real buy/sell/hold call selector, with the ordinary
-    # opportunity cost enabled. No forced sale or assumed buyer/payment.
+    # opportunity cost enabled. Requested payment is conditional, not observed.
     modes=Dict("sell"=>0,"buy"=>0,"hold"=>0)
     for seed in 1:64
         state=LW.incidental_item_state(SURPLUS_ACTOR,seed)
@@ -42,16 +44,17 @@ function surplus_diagnostic(map,body,stock,kind;future=true)
     end
     opportunity=LW.incidental_item_state(SURPLUS_ACTOR,1)
     LW.configured_trade_opportunity_enable!(opportunity)
-    score=LW.configured_trade_opportunity_score(opportunity,"sell:$kind",gradient["total"])
+    score=sale===nothing ? nothing : LW.configured_trade_opportunity_score(opportunity,"sell:$kind",sale["gradient"]["total"])
     LW.D("kind"=>kind,"future_stock"=>future,"stock"=>copy(stock),"survival"=>LW.food_storage_survival(map,kind,1),
-        "gradient"=>gradient,"candidate"=>eligible,"candidate_count"=>length(rows),
-        "legacy_gate_would_pass"=>LW.RDLBody.food_edible(kind) && gradient["waste_relief"]>0 && gradient["total"]>0,
-        "opportunity_priority"=>score.priority,"call_modes_64_seeds"=>modes)
+        "unconditional_give_gradient"=>unconditional,"sale_candidate"=>sale,
+        "gradient"=>sale===nothing ? nothing : sale["gradient"],"candidate"=>eligible,"candidate_count"=>length(rows),
+        "legacy_gate_would_pass"=>LW.RDLBody.food_edible(kind) && unconditional["waste_relief"]>0 && unconditional["total"]>0,
+        "opportunity_priority"=>score===nothing ? nothing : score.priority,"call_modes_64_seeds"=>modes)
 end
 const surplus_report=LW.D("conditions"=>LW.D("body"=>"full legacy-body fixture", "food_stock"=>"same fresh replacement stock in both arms",
     "learned_episode"=>"one observed fish spoilage; before and after at identical decision time",
     "forecast_need"=>3.,"today_need_in_stock_model"=>0.,"seeds"=>"1:64 paired; opportunity cost ON",
-    "limits"=>"Function-level comparison, not a long-run. No counterparty/payment invented; raw-fish eligibility unchanged."),"cases"=>Any[])
+    "limits"=>"Function-level comparison, not a long-run. Requested terms are conditional hypotheses, never observed counterpart stock. Unconditional give diagnostics are distinct from the selected sale forecast."),"cases"=>Any[])
 @testset "spoilage experience enters the compound sale evaluation" begin
     for kind in (5,7), future in (false,true)
         pair=surplus_experience_pair(kind);body=LW.Body(10.,0.,100.,0.)
@@ -61,19 +64,27 @@ const surplus_report=LW.D("conditions"=>LW.D("body"=>"full legacy-body fixture",
         before=surplus_diagnostic(pair.before,body,stock,kind;future)
         after=surplus_diagnostic(pair.after,body,stock,kind;future)
         @test after["survival"]<before["survival"]
-        @test after["gradient"]["material"]==before["gradient"]["material"]
+        @test after["unconditional_give_gradient"]["material"]==before["unconditional_give_gradient"]["material"]
         @test stock==stock_before
-        if kind==5
-            @test !before["candidate"] && !after["candidate"] # existing raw-food restriction
-        elseif future
-            @test before["gradient"]["waste_relief"]==after["gradient"]["waste_relief"]==0.
-            @test before["gradient"]["total"]<0 && after["gradient"]["total"]<0
-            @test !before["candidate"] && !after["candidate"] # a nonpositive total is still rejected
-            @test before["call_modes_64_seeds"]["sell"]==after["call_modes_64_seeds"]["sell"]==0
+        @test kind in LW.sale_known_foods(pair.before,nothing)
+        @test kind in LW.sale_known_foods(pair.after,nothing)
+        # Only this food is recalled, so same-quantity round trips are omitted
+        # and no_payment is the sole hypothesis. Raw material has no edible gate.
+        for diagnostic in (before,after)
+            @test diagnostic["candidate"]==(diagnostic["unconditional_give_gradient"]["total"]>0)
+            if diagnostic["candidate"]
+                sale=diagnostic["sale_candidate"]
+                @test sale["terms_source"]=="no_payment"
+                @test all(iszero,sale["want_food"])
+                @test sale["gradient"]==diagnostic["unconditional_give_gradient"]
+            else
+                @test diagnostic["gradient"]===nothing
+            end
+        end
+        if future
+            @test before["unconditional_give_gradient"]["waste_relief"]==after["unconditional_give_gradient"]["waste_relief"]==0.
         else
-            @test before["candidate"] && after["candidate"]
-            @test after["gradient"]["total"]>before["gradient"]["total"]
-            @test after["opportunity_priority"]>before["opportunity_priority"]
+            @test after["unconditional_give_gradient"]["total"]>before["unconditional_give_gradient"]["total"]
         end
         push!(surplus_report["cases"],LW.D("before"=>before,"after"=>after))
     end
@@ -89,6 +100,9 @@ end
     @test row["gradient"]["waste_relief"]==0.
     @test row["gradient"]["total"]>0
     @test !row["legacy_gate_would_pass"] && row["candidate"]
+    @test row["sale_candidate"]["terms_source"]=="requested_terms"
+    @test row["sale_candidate"]["want_food"][1]==1
+    @test !row["sale_candidate"]["payment_observed"]
     @test row["call_modes_64_seeds"]["sell"]>0
     @test stock[3]==1 && stock[1]==10 # calling is not physical transfer
     io=IOBuffer();serialize(io,map);seekstart(io)
@@ -96,9 +110,14 @@ end
     @test isempty(LW.configured_surplus_candidates(LW.D(),body,nothing,stock))
     empty_stock=zeros(Int,8)
     @test isempty(LW.configured_surplus_candidates(map,body,nothing,empty_stock))
+    no_security=deepcopy(map);delete!(no_security,"food_security")
+    @test any(candidate->candidate["kind"]==3,LW.configured_surplus_candidates(no_security,body,nothing,stock))
+    no_expiry=deepcopy(map);delete!(no_expiry["food_security"],"expiry")
+    @test any(candidate->candidate["kind"]==3,LW.configured_surplus_candidates(no_expiry,body,nothing,stock))
     surplus_report["positive_other_component"]=row
 end
 if !isempty(ARGS)
+    ispath(ARGS[1]) && error("fresh evidence path required; historical evidence is not overwritten")
     mkpath(dirname(abspath(ARGS[1])))
     write(ARGS[1],JSON3.write(surplus_report))
 end

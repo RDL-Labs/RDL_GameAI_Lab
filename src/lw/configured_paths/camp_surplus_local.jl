@@ -1,29 +1,11 @@
 # 暫定固定: scene.camp_trade_surplus=false。通常LWでは明示ON時のみ接続。
-# 自己の保存見込みを含む合成勾配から候補を作り、通常の買い/売り/見送り選択へ渡す。
+# 自己の保存見込みと交換条件の仮説を合成し、通常の買い/売り/見送り選択へ渡す。
 # 一斉通知/先着買い手は会話アダプタ。将来は注意・参加費用・MB選択へ。
-# 全在庫は公開せず、提示は1個。既存CAMP_TRADE_CALL_RULESの数量/期限を共用。
-function configured_surplus_candidates(map,body,gut,stock;relation=nothing)
-    security=get(map,"food_security",food_security(relation))
-    security===nothing && return Any[]
-    get(security,"expiry",nothing)===nothing && return Any[]
-    valuation=trade_valuation_context(body,gut,security,D(),nothing)
-    rows=Any[]
-    for kind in trade_request_recall(map)
-        stock[kind]>=CAMP_TRADE_CALL_RULES.offered_quantity || continue
-        RDLBody.food_edible(kind) || continue
-        after=copy(stock);after[kind]-=CAMP_TRADE_CALL_RULES.offered_quantity
-        weight=food_trade_weight(body,gut,kind;map)
-        material=weight*(log1p(after[kind])-log1p(stock[kind]))
-        gradient=trade_compound_gradient(stock,after,material,valuation)
-        # A possible payment is deliberately not invented here.
-        # With stock_outlook, retention is already part of security and the
-        # separate waste_relief is zero. Gate on the compound result, not one
-        # representation-specific component. Negative totals remain ineligible.
-        gradient["total"]>0 || continue
-        push!(rows,D("kind"=>kind,"quantity"=>CAMP_TRADE_CALL_RULES.offered_quantity,"gradient"=>gradient))
-    end
-    rows
-end
+# 全在庫は公開しない。未経験の対価は既存の1個単位による希望条件の仮説。
+# 相手の所持・受諾の証拠ではない。将来は経験からの条件探索へ広げる。
+include("../decision/sale_outlook.jl")
+configured_surplus_candidates(map,body,gut,stock;state=nothing,relation=nothing,kitchen=nothing,items=nothing)=
+    sale_offer_candidates(map,body,gut,stock;state,relation,kitchen,items,quantity=CAMP_TRADE_CALL_RULES.offered_quantity)
 function configured_surplus_reply!(seller,buyer,row,states,maps,world,foods,now;gut=nothing,announced=false)
     # Local delivery assumes both awake, available and in audible camp range.
     # It consults each owner's own state only; buyer sees the announced row.

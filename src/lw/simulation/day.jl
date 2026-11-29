@@ -1105,7 +1105,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             if plan===nothing && relations!==nothing && !observing && !(phase in ("night","orientation"))
                 kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]
                 plan=visual_aid_plan!(relations[a],social_views[a],w.bodies[a],guts===nothing ? nothing : guts[a],
-                    shared_stores || foods===nothing ? nothing : foods.personal[a],kinds,now;at_home,contacts=o["others"])
+                    shared_stores || foods===nothing ? nothing : foods.personal[a],kinds,now;at_home,contacts=o["others"],map=mb_maps[a],kitchen=food_kitchen(a))
             end
             if plan===nothing && items!==nothing
                 plan=configured_item_plan(item_actions,a,now)
@@ -1645,10 +1645,18 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 premeal=w.bodies[a]
                 meal_index=foods===nothing || action!="eat" ? 1 : food_meal_index(foods,a,guts===nothing ? nothing : guts[a],body_energy(premeal),get(plan,"food_kind",0);quality=get(plan,"food_quality",0))
                 actual_kind=foods===nothing ? meal_kind : meal_index>0 && action=="eat" ? Int(foods.inventory[a][meal_index]) : 0
+                # Bind delivery to the selected food, just as eating binds to its
+                # selected kind. Missing goods are not replaced by the first lot.
+                aid_selected_kind=get(plan,"food_kind",0)
+                aid_delivery_index=action=="give" && foods!==nothing && aid_selected_kind>0 ?
+                    something(findfirst(==(aid_selected_kind),foods.inventory[a]),0) : 1
+                delivered_kind=nothing
                 if action=="eat" && (meal_index==0 || (guts!==nothing && !can_ingest(guts[a])))
                     r=D("status"=>meal_index==0 ? "no_edible_food" : "gut_full")
+                elseif action=="give" && aid_delivery_index==0
+                    r=D("status"=>"unavailable")
                 else
-                    delivered_kind=action=="give" && w.inventory[a]>0 ? (foods===nothing ? meal_kind : Int(first(foods.inventory[a]))) : nothing
+                    delivered_kind=action=="give" && w.inventory[a]>0 ? (foods===nothing ? meal_kind : Int(foods.inventory[a][aid_delivery_index])) : nothing
                     r=communicate!(w,a,op,action,get(plan,"target",nothing),get(plan,"reply_to",nothing);food_kind=delivered_kind,unsolicited=get(plan,"visual_aid",false) && get(plan,"reply_to",nothing)===nothing)
                 end
                 status=r["status"]
@@ -1684,8 +1692,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                         get(spec,:food_aroma,false) && food_aroma_learn!(mb_maps[a],actual_kind,quality)
                     end
                 elseif status=="transferred"
-                    push!(cargo[plan["target"]],popfirst!(cargo[a]))
-                    foods!==nothing && food_give!(foods,a,plan["target"])
+                    push!(cargo[plan["target"]],cargo[a][aid_delivery_index])
+                    deleteat!(cargo[a],aid_delivery_index)
+                    foods!==nothing && food_give!(foods,a,plan["target"],aid_delivery_index)
                     assisted_record=configured_assisted_feeding!(w,foods,guts,cargo,a,plan["target"],op,delivered_kind,now;
                         enabled=get(spec,:assisted_feeding,CONFIGURED_ASSISTED_FEEDING.enabled),map=mb_simulation ? mb_maps[plan["target"]] : nothing)
                     if assisted_record!==nothing
