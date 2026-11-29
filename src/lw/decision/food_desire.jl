@@ -27,12 +27,17 @@ function food_remember_taste!(map,kind,quality,liking,now;fresh_context=nothing,
   length(contextual["records"])>32 && popfirst!(contextual["records"])
  end
 end
-function food_expected_taste(map,kind,gut,reserve;quality=2)
+function food_expected_taste(map,kind,gut,reserve;quality=2,fresh_strength=0.)
  experiences=map===nothing ? nothing : get(map,"food_taste_experiences",nothing)
  experience=experiences===nothing ? nothing : get(experiences,food_taste_key(kind,quality),nothing)
  # Expected pleasure is remembered experience, not a preview of the body's
  # current sensory result. Nutrient demand/fullness act when eating instead.
- experience!==nothing && haskey(experience,"mean_liking") && return experience["mean_liking"]
+ if experience!==nothing && haskey(experience,"mean_liking")
+  records=get(get(experience,"fresh_experience",D()),"records",Any[])
+  observed=filter(r->r["strength"]>0,records)
+  bonus=isempty(observed) ? 0. : sum(r["fresh_liking"]/r["strength"] for r in observed)/length(observed)
+  return experience["mean_liking"]+clamp(fresh_strength,0.,1.)*bonus
+ end
  base=RDLBody.food_base_taste(gut,kind)+game_food_bonus(kind,quality)
  # Older fixtures can supply a baseline without any observed meal.
  if experience!==nothing && !haskey(experience,"mean_liking")
@@ -104,7 +109,19 @@ function food_use_forecast(map,foods,actor,kind,prepared,gut,reserve,facilities,
  cost=ticks/1800.0*(1+5food_physical_demand(gut,reserve))
  skill=prepared && hasproperty(foods,:game) ? food_skill_forecast(foods,actor,kind) : nothing
  quality=prepared ? (skill===nothing ? 2 : skill.quality) : source_quality
- liking=food_expected_taste(map,output,gut,reserve;quality)
+ # A planned freshly prepared meal can recall its experienced context. Ordinary
+ # stored products remain conservatively context-free until inspected/held.
+ fresh_strength=prepared ? 1. : 0.
+ if !prepared && held && foods!==nothing && actor!==nothing && hasproperty(foods,:game)
+  index=findfirst(i->foods.inventory[actor][i]==kind && food_quality(foods,actor,i)==source_quality,eachindex(foods.inventory[actor]))
+  if index!==nothing
+   clock=get(map===nothing ? D() : map,"food_clock",(now=0,))
+   stamp=food_prepared_us(foods,actor,index)
+   context=stamp===nothing || stamp>clock.now ? nothing : food_fresh_context(kind,stamp,clock.now)
+   fresh_strength=context===nothing ? 0. : context.strength
+  end
+ end
+ liking=food_expected_taste(map,output,gut,reserve;quality,fresh_strength)
  (;output,cost,skill,quality,liking)
 end
 function food_desire_candidates(map,foods,a,gut,reserve,at_home,stores,facilities,position;processing=true,items=nothing)

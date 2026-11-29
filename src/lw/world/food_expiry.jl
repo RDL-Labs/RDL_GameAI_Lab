@@ -11,12 +11,16 @@ function food_expire_fish!(r,w,cargo,food,stock,stores,shared,day)
         for i in eachindex(r.inventory[a])
             r.inventory[a][i]==kind || continue
             r.inventory[a][i]=UInt8(spoiled);food_quality_set!(r,a,i,2);expired+=1
+            delete!(food_fresh_inventory(r,a),i)
         end
         n=r.personal[a][kind];r.personal[a][kind]=0;r.personal[a][spoiled]+=n;expired+=n
     end
     n=r.shared[kind];r.shared[kind]=0;r.shared[spoiled]+=n;expired+=n
     for entries in values(r.game.stores)
         for q in 1:4;delete!(entries,(kind,q));end
+    end
+    for owner in (IDS...,"shared"),q in 1:4
+        delete!(food_fresh_store(r,owner),(Int(kind),q,0))
     end
     for j in eachindex(stock)
         r.site_kinds[j]==kind && !fishing_site(food[j]) || continue
@@ -62,6 +66,7 @@ function food_expire_batches!(r,food,stock,shared,day)
         k=r.inventory[a][i]
         k!=spoiled && age.inventory[a][i]<=day || continue
         r.inventory[a][i]=UInt8(spoiled);age.inventory[a][i]=typemax(Int);food_quality_set!(r,a,i,2)
+        delete!(food_fresh_inventory(r,a),i)
         r.progress[a]=(UInt8(0),0);expired!(k,1)
     end
     for (owner,lots) in age.stores
@@ -69,6 +74,7 @@ function food_expire_batches!(r,food,stock,shared,day)
         for ((k,q,d),n) in collect(lots)
             k!=spoiled && d<=day || continue
             delete!(lots,(k,q,d));counts[k]-=n;counts[spoiled]+=n
+            delete!(food_fresh_store(r,owner),(k,q,d))
             if q!=2
                 entries=r.game.stores[owner];left=entries[(k,q)]-n
                 left==0 ? delete!(entries,(k,q)) : (entries[(k,q)]=left)

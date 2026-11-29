@@ -113,6 +113,7 @@ function food_best_edible(r,a,gut,reserve)
     best
 end
 function food_remove!(r,a,i)
+    food_fresh_remove!(r,a,i)
     r.game.age.enabled && deleteat!(r.game.age.inventory[a],i)
     food_quality_remove!(r,a,i)
     kind=r.inventory[a][i];deleteat!(r.inventory[a],i)
@@ -122,9 +123,10 @@ end
 function food_deposit!(r,a,shared_stores)
     store=shared_stores ? r.shared : r.personal[a]
     for (i,k) in enumerate(r.inventory[a])
-        food_quality_store_add!(r,shared_stores ? "shared" : a,k,food_quality(r,a,i);deadline=food_inventory_deadline(r,a,i));store[k]+=1
+        food_quality_store_add!(r,shared_stores ? "shared" : a,k,food_quality(r,a,i);deadline=food_inventory_deadline(r,a,i),prepared_us=food_prepared_us(r,a,i));store[k]+=1
     end
     delete!(r.game.inventory,a)
+    empty!(food_fresh_inventory(r,a))
     empty!(r.inventory[a]);r.progress[a]=(UInt8(0),0)
     r.game.age.enabled && empty!(r.game.age.inventory[a])
 end
@@ -140,8 +142,8 @@ function food_retrieve!(r,a,shared_stores,gut,reserve;kind=0,quality=0)
         if value>score;best=k;score=value;end
     end
     best>0 || error("retrieve from empty typed store")
-    q,deadline=food_quality_store_take!(r,shared_stores ? "shared" : a,best,store[best];q=quality,with_deadline=true)
-    store[best]-=1;food_push!(r,a,best,q;deadline)
+    q,deadline,prepared_us=food_quality_store_take!(r,shared_stores ? "shared" : a,best,store[best];q=quality,with_freshness=true)
+    store[best]-=1;food_push!(r,a,best,q;deadline,prepared_us)
     best
 end
 function food_meal_index(r,a,gut,reserve,kind;quality=0)
@@ -180,6 +182,7 @@ function food_process!(r,a;kind=0,salt_id=nothing,items=nothing,now=0)
             r.game.salted_fish+=1
         end
         r.game.age.enabled && (r.game.age.inventory[a][raw]=food_deadline(r,r.inventory[a][raw]))
+        food_fresh_inventory(r,a)[raw]=now
         r.processed[kind]+=1;r.progress[a]=(UInt8(0),0)
         return "processed"
     end
@@ -194,13 +197,15 @@ end
 function food_track_cargo!(r,dropped,food,a,op,action,status,index)
     if status=="dropped"
         j=only(i for (i,origin) in dropped["origins"] if origin.drop_operation==op && origin.dropper==a)
-        q=food_quality(r,a,1);deadline=food_inventory_deadline(r,a,1);kind=food_remove!(r,a,1)
+        q=food_quality(r,a,1);deadline=food_inventory_deadline(r,a,1);prepared_us=food_prepared_us(r,a,1);kind=food_remove!(r,a,1)
+        get!(() -> Dict{Int,Int}(),r.game.freshness,"sites")[j]=something(prepared_us,-1)
         r.game.age.enabled && (r.game.age.sites[j]=deadline)
         q==2 ? delete!(r.game.sites,j) : (r.game.sites[j]=q)
         j>length(r.site_kinds) ? push!(r.site_kinds,kind) : (r.site_kinds[j]=kind)
         food[j]=merge((;pairs(food[j])...),(food_kind=Int(kind),))
     elseif status=="recovered"
-        food_push!(r,a,r.site_kinds[index],get(r.game.sites,index,2);deadline=food_acquisition_deadline(r,index))
+        stamp=get(get(r.game.freshness,"sites",Dict()),index,-1)
+        food_push!(r,a,r.site_kinds[index],get(r.game.sites,index,2);deadline=food_acquisition_deadline(r,index),prepared_us=stamp<0 ? nothing : stamp)
     end
 end
 function food_snapshot(r)

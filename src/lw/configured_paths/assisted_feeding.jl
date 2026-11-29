@@ -4,7 +4,7 @@
 # 受領者の身体限界は世界側の実行条件で、提供側の認知へ内部値は渡さない。
 const CONFIGURED_ASSISTED_FEEDING=(enabled=true,)
 function configured_assisted_feeding!(w,foods,guts,cargo,donor,receiver,op,kind,now;
-        enabled=CONFIGURED_ASSISTED_FEEDING.enabled)
+        enabled=CONFIGURED_ASSISTED_FEEDING.enabled,map=nothing)
     receipt_key=donor*"|"*op*"|assisted_feeding"
     haskey(w.receipts,receipt_key) && return nothing
     enabled && guts!==nothing && w.bodies[receiver] isa HumanBody || return nothing
@@ -17,7 +17,8 @@ function configured_assisted_feeding!(w,foods,guts,cargo,donor,receiver,op,kind,
     foods!==nothing && Int(foods.inventory[receiver][item_index])!=kind && error("assisted food mismatch")
     check(length(w.receipts)<w.capacity,"capacity")
     quality=foods===nothing ? 2 : food_quality(foods,receiver,item_index)
-    liking=ingest!(guts[receiver],kind,body_energy(body),now;quality_bonus=game_food_bonus(kind,quality))
+    liking=food_fresh_ingest!(map,guts[receiver],kind,quality,body_energy(body),now;
+        prepared_us=foods===nothing ? nothing : food_prepared_us(foods,receiver,item_index))
     w.inventory[receiver]-=1;w.consumed+=1
     deleteat!(cargo[receiver],item_index)
     if foods!==nothing

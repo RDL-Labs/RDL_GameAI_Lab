@@ -1393,5 +1393,4 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 - 2026-11-29: `FOOD_RETENTION_PRIOR` の未加工ドングリは1日当たり0.999（従来0.99）。加工済みは0.97のまま。本人の暫定的な保存見込みで、世界の正確な期限は参照せず、観測・経験で補正する。
 
 
-- 出来立て局所版: `src/lw/game_rules/fresh_food.jl` の `FRESH_FOOD_RULE`。減衰1,800秒、加工ドングリ+0.2、焼き魚類+0.5。他0。暫定ゲーム感覚設定。通常LW未接続。詳細: [局所試験](LW_Fresh_Food_Local_20261129.md)。
-
+- 出来立て局所版: `src/lw/game_rules/fresh_food.jl` の `FRESH_FOOD_RULE`。減衰1,800秒、加工ドングリ+0.2、焼き魚類+0.5。他0。暫定ゲーム感覚設定。通常LWの加工・摂食・移送へ接続済み。旧バイナリ保存の直接再開は対象外。詳細: [局所試験](LW_Fresh_Food_Local_20261129.md)。

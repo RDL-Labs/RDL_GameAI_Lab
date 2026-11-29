@@ -1,5 +1,5 @@
 # Provisional game sensory rule, not nutrition, spoilage, or skill quality.
-# Local experiment only: caller supplies a product's actual processing completion
+# World sensory input: caller supplies a product's actual processing completion
 # time. Never infer it from the current holder or from a transfer/retrieval time.
 const FRESH_FOOD_RULE=(duration_us=1_800_000_000,
     bonuses=(0.,0.,0.,.2,0.,0.,.5,.5))
@@ -20,6 +20,6 @@ function food_fresh_ingest!(map,gut,kind,quality,energy,now;prepared_us=nothing)
     liking=RDLBody.ingest!(gut,kind,energy,now;quality_bonus=game_food_bonus(kind,quality)+bonus)
     # Preserve actual pleasure and the observed meal context in the eating log.
     gut.records[end]=merge(gut.records[end],(fresh_context=context,fresh_liking=experienced_bonus))
-    food_remember_taste!(map,kind,quality,liking,now;fresh_context=context,fresh_liking=experienced_bonus)
+    map===nothing || food_remember_taste!(map,kind,quality,liking,now;fresh_context=context,fresh_liking=experienced_bonus)
     liking
 end

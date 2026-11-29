@@ -1664,10 +1664,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 if status=="ate"
                     quality=foods===nothing ? 2 : food_quality(foods,a,meal_index)
                     quality_bonus=game_food_bonus(actual_kind,quality)
-                    liking=FOOD_LIKING[actual_kind]+quality_bonus
+                    meal_fresh_context=food_fresh_context(actual_kind,foods===nothing ? nothing : food_prepared_us(foods,a,meal_index),now)
+                    meal_fresh_bonus=meal_fresh_context===nothing ? 0. : meal_fresh_context.bonus
+                    liking=FOOD_LIKING[actual_kind]+quality_bonus+meal_fresh_bonus
                     if guts!==nothing
                         w.bodies[a]=premeal # food transfer stays committed; energy waits for digestion
-                        liking=ingest!(guts[a],actual_kind,body_energy(premeal),now;quality_bonus)
+                        liking=food_fresh_ingest!(mb_simulation ? mb_maps[a] : nothing,guts[a],actual_kind,quality,body_energy(premeal),now;
+                            prepared_us=foods===nothing ? nothing : food_prepared_us(foods,a,meal_index))
                     end
                     deleteat!(cargo[a],meal_index)
                     if foods!==nothing
@@ -1676,14 +1679,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     end
                     eaten_kind=actual_kind;meal_liking=liking
                     if mb_simulation
-                        food_remember_taste!(mb_maps[a],actual_kind,quality,liking,now)
+                        guts===nothing && food_remember_taste!(mb_maps[a],actual_kind,quality,liking,now;fresh_context=meal_fresh_context,fresh_liking=meal_fresh_bonus)
                         get(spec,:food_aroma,false) && food_aroma_learn!(mb_maps[a],actual_kind,quality)
                     end
                 elseif status=="transferred"
                     push!(cargo[plan["target"]],popfirst!(cargo[a]))
                     foods!==nothing && food_give!(foods,a,plan["target"])
                     assisted_record=configured_assisted_feeding!(w,foods,guts,cargo,a,plan["target"],op,delivered_kind,now;
-                        enabled=get(spec,:assisted_feeding,CONFIGURED_ASSISTED_FEEDING.enabled))
+                        enabled=get(spec,:assisted_feeding,CONFIGURED_ASSISTED_FEEDING.enabled),map=mb_simulation ? mb_maps[plan["target"]] : nothing)
                     if assisted_record!==nothing
                         counts[a]["assisted_feed"]=get(counts[a],"assisted_feed",0)+1
                         push!(events,merge(assisted_record,D("actor"=>a,"target"=>plan["target"],"action"=>"assist_feed",
@@ -1711,7 +1714,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     j=plan["food_ref"]+1;f=food[j]
                     legal=!fishing_site(f) && stock[j]>0 && hypot(f.x-p[1],f.z-p[2])<=1.25 && !any(o->segment_hit(p,(Float64(f.x),Float64(f.z)),o,0.),w.obstacles)
                     if legal;stock[j]-=1;w.inventory[a]+=1;push!(cargo[a],op);end
-                    legal && foods!==nothing && food_push!(foods,a,foods.site_kinds[j],get(foods.game.sites,j,2);deadline=food_acquisition_deadline(foods,j))
+                    legal && foods!==nothing && food_push!(foods,a,foods.site_kinds[j],get(foods.game.sites,j,2);deadline=food_acquisition_deadline(foods,j),prepared_us=get(get(foods.game.freshness,"sites",Dict()),j,-1)<0 ? nothing : foods.game.freshness["sites"][j])
                     status=legal ? "picked_up" : "not_found"
                 elseif action in ("deposit","retrieve")
                     legal=hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25
