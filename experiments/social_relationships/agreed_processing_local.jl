@@ -9,7 +9,7 @@ function agreed_processing_case(seed;stalled=false,wait_benefit=1.)
     interest=LW.configured_camp_trade_interest(f.event,f.states[b],f.maps[b],f.w.bodies[b],nothing,f.foods.personal[b],1;kitchen=f.kitchen(b),processing_requests=true,items=f.items)
     @test interest!==nothing
     f.states[a]["trade_opportunity"]=D("pending"=>D("benefit"=>wait_benefit))
-    meeting=D("peer"=>b,"expires_us"=>nothing)
+    meeting=D("peer"=>b,"expires_us"=>nothing,"agreement_id"=>"local:$seed")
     completion=0;receipt=nothing
     for tick in 2:600
         now=tick*1_000_000
@@ -67,6 +67,9 @@ end
     stalls=[agreed_processing_case(seed;stalled=true,wait_benefit=5.) for seed in 1:8]
     @test any(r->r["agreement"]["status"]=="fulfilled",results)
     @test all(r->!r["agreement"]["settled"],stalls)
+    for r in vcat(low,results,stalls), row in r["waiting"]
+        @test row["H"]>0 || (row["choice"]=="wait" && row["selection"]=="agreed_within_forecast")
+    end
     output=length(ARGS)>0 ? ARGS[1] : joinpath(tempdir(),"agreed_processing_local.json")
     write(output,JSON3.write(D("low_value"=>low,"ordinary"=>results,"stalled"=>stalls)))
     println(JSON3.write(D("output"=>output,"fulfilled"=>count(r->r["agreement"]["status"]=="fulfilled",results),"cancelled"=>count(r->r["agreement"]["status"]=="cancelled",results))))

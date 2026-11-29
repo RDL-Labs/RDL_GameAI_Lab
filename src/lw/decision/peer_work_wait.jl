@@ -37,11 +37,12 @@ function peer_work_wait_plan!(state,meeting,body,now)
     if seen["cue"]!="processing"
         memory["trial"]=nothing;return nothing
     end
+    agreement_id=get(meeting,"agreement_id",nothing)
     trial=memory["trial"]
-    if trial===nothing || trial["peer"]!=peer || get(trial,"meeting_expires",nothing)!=get(meeting,"expires_us",nothing)
+    if trial===nothing || get(trial,"agreement_id",nothing)!=agreement_id || trial["peer"]!=peer || get(trial,"meeting_expires",nothing)!=get(meeting,"expires_us",nothing)
         pending=get(get(state,"trade_opportunity",D()),"pending",nothing)
         benefit=pending===nothing ? 1. : max(0.,pending["benefit"])
-        trial=D("peer"=>peer,"meeting_expires"=>get(meeting,"expires_us",nothing),"start_us"=>now,"expected_seconds"=>max(1.,seen["duration"]),"benefit"=>benefit,"next_us"=>now,"H"=>0.)
+        trial=D("agreement_id"=>agreement_id,"peer"=>peer,"meeting_expires"=>get(meeting,"expires_us",nothing),"start_us"=>now,"expected_seconds"=>max(1.,seen["duration"]),"benefit"=>benefit,"next_us"=>now,"H"=>0.)
         memory["trial"]=trial
     end
     stage=get(seen,"stage",nothing)
@@ -63,12 +64,21 @@ function peer_work_wait_plan!(state,meeting,body,now)
     remaining=max(0.,phase_seconds-phase_elapsed)
     confidence=1/(1+max(0.,(now-seen["us"])/1e6)/trial["expected_seconds"])
     wait_score=trial["benefit"]*confidence/(1+remaining/PEER_WORK_RULE.prior_seconds)-body_demand(body)-trial["H"]
-    loop=get!(() -> BasicLoop(state["actor"]*":peer-work";probabilistic=true,seed=state["loop"].seed),memory,"loop")
-    source="peer-work:$(state["actor"]):$now"
-    choices=[D("method"=>"wait","priority"=>wait_score,"question"=>"communication_opportunity"),D("method"=>"leave","priority"=>0.,"question"=>"communication_opportunity")]
-    choice=choose_method!(loop,choices,source)
-    resolve_method!(loop,source,nothing,nothing;creditable=false,goal_H_increment=0.)
-    push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"stage"=>stage,"remaining_seconds"=>remaining,"phase_seconds"=>phase_seconds,"evidence"=>seen["us"]==now ? "observation" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"]))
+    # An agreed action continues within its own forecast, without another draw.
+    # Positive discrepancy reopens ordinary H-penalized selection. No success
+    # or reward is inferred from merely waiting. Opt-in agreement identifier.
+    within_agreement=agreement_id!==nothing && iszero(trial["H"])
+    choice=if within_agreement
+        D("method"=>"wait")
+    else
+        loop=get!(() -> BasicLoop(state["actor"]*":peer-work";probabilistic=true,seed=state["loop"].seed),memory,"loop")
+        source="peer-work:$(state["actor"]):$now"
+        choices=[D("method"=>"wait","priority"=>wait_score,"question"=>"communication_opportunity"),D("method"=>"leave","priority"=>0.,"question"=>"communication_opportunity")]
+        choice=choose_method!(loop,choices,source)
+        resolve_method!(loop,source,nothing,nothing;creditable=false,goal_H_increment=0.)
+        choice
+    end
+    push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"stage"=>stage,"remaining_seconds"=>remaining,"phase_seconds"=>phase_seconds,"evidence"=>seen["us"]==now ? "observation" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"],"selection"=>within_agreement ? "agreed_within_forecast" : "reconsider"))
     length(memory["records"])>PEER_WORK_RULE.history_limit && popfirst!(memory["records"])
     trial["next_us"]=now+PEER_WORK_RULE.review_us
     if choice["method"]=="wait"
