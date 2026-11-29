@@ -1,5 +1,16 @@
 # 数値設定の配置と意味
 
+## 加工実演からの関係学習（局所、2026-11-29）
+
+通常LWへ未接続、明示includeする局所試験のみ。
+`PROCESSING_OBSERVATION_RULES`: 連続観測の最大間隔16秒（等号は継続）、履歴64、
+確信度の未知分1、作業費用の時間尺度1800秒。仮の関係形成と候補評価の近似であり身体値ではない。
+`PROCESSING_DEMONSTRATION_RULES`: 教材は品質2・各1個、actor+lessonで一度だけ支給。
+近距離は既存 `PEER_WORK_STAGE_SIGHT.near` に照度補正を掛け、視野・遮蔽も確認する。
+`TEACHING_LOCAL_RULES`: 1日17280世界秒、課題便益1、32seed、局所作業上限600tick。
+目標の指示・教官・注視・教材は固定研修、学習者の加工/保留は共通の確率選択。
+詳細は[加工実演の局所試験](LW_Observed_Processing_20261129.md)。
+
 ## 初日まとめ試食（2026-11-29）
 
 `scene.configured_tasting_one_day` 既定false。

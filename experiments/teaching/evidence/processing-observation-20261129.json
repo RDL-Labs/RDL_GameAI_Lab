@@ -1,0 +1,739 @@
+{
+  "conditions": {
+    "day_seconds": 17280.0,
+    "goal_benefit": 1.0,
+    "seeds": 32,
+    "max_work_ticks": 600
+  },
+  "scope": "local demonstration and practice, not ordinary LW",
+  "results": {
+    "3": {
+      "representative": {
+        "learner_skill": {
+          "acorn_preparation": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1.0
+          }
+        },
+        "probabilities": [
+          0.39333064389178857,
+          0.6066693561082114
+        ],
+        "supplied": [
+          {
+            "source": "processing_demonstration_sample",
+            "kind": 3,
+            "us": 0,
+            "added": 1,
+            "lesson": "demonstration",
+            "actor": "npc_a",
+            "quality": 2,
+            "deadline": 360
+          },
+          {
+            "source": "processing_demonstration_sample",
+            "kind": 3,
+            "us": 0,
+            "added": 1,
+            "lesson": "practice",
+            "actor": "npc_b",
+            "quality": 2,
+            "deadline": 360
+          }
+        ],
+        "before_candidates": [
+          {
+            "method": "defer_processing",
+            "priority": 0.0,
+            "question": "observed_product_created",
+            "action": "rest"
+          }
+        ],
+        "memory": {
+          "records": [
+            {
+              "source": "ob:120000000:npc_b",
+              "input": "brown_capped_ovoid",
+              "us": 120000000,
+              "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+              "event": "observed_transformation",
+              "output": "brown_meal",
+              "seconds": 120.0,
+              "work_us": 119000000,
+              "work_source": "ob:119000000:npc_b",
+              "before_source": "ob:0:npc_b",
+              "peer": "npc_a"
+            },
+            {
+              "trial": {
+                "source": "practice:2",
+                "H": 0.0,
+                "evidence": {
+                  "status": "processed",
+                  "output": "brown_meal"
+                },
+                "energy": 0.8791238960624241,
+                "forecast": 120.0,
+                "started_us": 200000000,
+                "last_us": 320000000,
+                "goal": "brown_meal",
+                "key": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "plan": {
+                  "selection_probability": 0.6066693561082114,
+                  "expected_value": 0.43333333333333335,
+                  "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                  "benefit": 1.0,
+                  "priority": 0.43333333333333335,
+                  "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                  "expected_output": "brown_meal",
+                  "forecast_seconds": 120.0,
+                  "probability": 0.5,
+                  "question": "observed_product_created",
+                  "forecast_H": 0.0,
+                  "candidate_count": 2,
+                  "cost": 0.06666666666666667,
+                  "selection_mode": "probabilistic_H",
+                  "food_kind": 3,
+                  "action": "process_food",
+                  "failure_repulsion": 0.0
+                },
+                "id": "practice:2",
+                "status": "achieved",
+                "elapsed": 120.0
+              },
+              "H": 0.0,
+              "us": 320000000,
+              "energy": 0.8791238960624241,
+              "status": "achieved",
+              "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+              "expected_value": 0.43333333333333335,
+              "event": "self_trial",
+              "actual_value": 0.9333333333333333,
+              "elapsed": 120.0
+            }
+          ],
+          "trial": null,
+          "trace": {
+            "place": "visible_facility:brown",
+            "input": "brown_meal",
+            "before_source": "ob:120000000:npc_b",
+            "working": false,
+            "peer": "npc_a",
+            "last_us": 120000000,
+            "before_us": 120000000
+          },
+          "last_us": 120000000,
+          "relations": {
+            "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540": {
+              "place": "visible_facility:brown",
+              "self_successes": 1,
+              "input": "brown_capped_ovoid",
+              "outcome_balance": {
+                "H": 0.0,
+                "expected": 0.43333333333333335,
+                "observed": 0.9333333333333333
+              },
+              "demonstrations": 1,
+              "output": "brown_meal",
+              "self_failures": 0,
+              "teachers": {
+                "npc_a": 1
+              },
+              "self_seconds_sum": 120.0,
+              "observed_seconds_sum": 120.0,
+              "action": "process_food"
+            }
+          }
+        },
+        "processed": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seed": 2,
+        "after_observation_candidates": [
+          {
+            "method": "defer_processing",
+            "priority": 0.0,
+            "question": "observed_product_created",
+            "action": "rest"
+          },
+          {
+            "forecast_seconds": 120.0,
+            "probability": 0.5,
+            "question": "observed_product_created",
+            "expected_value": 0.43333333333333335,
+            "forecast_H": 0.0,
+            "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "benefit": 1.0,
+            "cost": 0.06666666666666667,
+            "priority": 0.43333333333333335,
+            "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+            "food_kind": 3,
+            "action": "process_food",
+            "expected_output": "brown_meal"
+          }
+        ],
+        "after_own_success_candidate": {
+          "forecast_seconds": 120.0,
+          "probability": 0.6666666666666666,
+          "question": "observed_product_created",
+          "expected_value": 0.6,
+          "forecast_H": 0.0,
+          "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+          "benefit": 1.0,
+          "cost": 0.06666666666666667,
+          "priority": 0.6,
+          "relation": "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+          "food_kind": 3,
+          "action": "process_food",
+          "expected_output": "brown_meal"
+        }
+      },
+      "goal": "brown_meal",
+      "trials": [
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 1
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 2
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 3
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 4
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 5
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 6
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 7
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 8
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 9
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 10
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 11
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 12
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 13
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 14
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 15
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 16
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 17
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 18
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 19
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 20
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 21
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 22
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 23
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 24
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 25
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 26
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 27
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 28
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 29
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 30
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 31
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 32
+        }
+      ],
+      "demo_seconds": 120,
+      "trained": 15
+    },
+    "5": {
+      "representative": {
+        "learner_skill": {
+          "fish_cooking": {
+            "type": "game_skill_mb",
+            "rule": "logarithmic-v1",
+            "completed": 1,
+            "last_product_quality": 1,
+            "experience": 1.0
+          }
+        },
+        "probabilities": [
+          0.39333064389178857,
+          0.6066693561082114
+        ],
+        "supplied": [
+          {
+            "source": "processing_demonstration_sample",
+            "kind": 5,
+            "us": 0,
+            "added": 1,
+            "lesson": "demonstration",
+            "actor": "npc_a",
+            "quality": 2,
+            "deadline": 1
+          },
+          {
+            "source": "processing_demonstration_sample",
+            "kind": 5,
+            "us": 0,
+            "added": 1,
+            "lesson": "practice",
+            "actor": "npc_b",
+            "quality": 2,
+            "deadline": 1
+          }
+        ],
+        "before_candidates": [
+          {
+            "method": "defer_processing",
+            "priority": 0.0,
+            "question": "observed_product_created",
+            "action": "rest"
+          }
+        ],
+        "memory": {
+          "records": [
+            {
+              "source": "ob:120000000:npc_b",
+              "input": "silver_fish",
+              "us": 120000000,
+              "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+              "event": "observed_transformation",
+              "output": "roasted_fish",
+              "seconds": 120.0,
+              "work_us": 119000000,
+              "work_source": "ob:119000000:npc_b",
+              "before_source": "ob:0:npc_b",
+              "peer": "npc_a"
+            },
+            {
+              "trial": {
+                "source": "practice:2",
+                "H": 0.0,
+                "evidence": {
+                  "status": "processed",
+                  "output": "roasted_fish"
+                },
+                "energy": 0.8791238960624241,
+                "forecast": 120.0,
+                "started_us": 200000000,
+                "last_us": 320000000,
+                "goal": "roasted_fish",
+                "key": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                "plan": {
+                  "selection_probability": 0.6066693561082114,
+                  "expected_value": 0.43333333333333335,
+                  "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                  "benefit": 1.0,
+                  "priority": 0.43333333333333335,
+                  "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                  "expected_output": "roasted_fish",
+                  "forecast_seconds": 120.0,
+                  "probability": 0.5,
+                  "question": "observed_product_created",
+                  "forecast_H": 0.0,
+                  "candidate_count": 2,
+                  "cost": 0.06666666666666667,
+                  "selection_mode": "probabilistic_H",
+                  "food_kind": 5,
+                  "action": "process_food",
+                  "failure_repulsion": 0.0
+                },
+                "id": "practice:2",
+                "status": "achieved",
+                "elapsed": 120.0
+              },
+              "H": 0.0,
+              "us": 320000000,
+              "energy": 0.8791238960624241,
+              "status": "achieved",
+              "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+              "expected_value": 0.43333333333333335,
+              "event": "self_trial",
+              "actual_value": 0.9333333333333333,
+              "elapsed": 120.0
+            }
+          ],
+          "trial": null,
+          "trace": {
+            "place": "visible_facility:brown",
+            "input": "roasted_fish",
+            "before_source": "ob:120000000:npc_b",
+            "working": false,
+            "peer": "npc_a",
+            "last_us": 120000000,
+            "before_us": 120000000
+          },
+          "last_us": 120000000,
+          "relations": {
+            "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce": {
+              "place": "visible_facility:brown",
+              "self_successes": 1,
+              "input": "silver_fish",
+              "outcome_balance": {
+                "H": 0.0,
+                "expected": 0.43333333333333335,
+                "observed": 0.9333333333333333
+              },
+              "demonstrations": 1,
+              "output": "roasted_fish",
+              "self_failures": 0,
+              "teachers": {
+                "npc_a": 1
+              },
+              "self_seconds_sum": 120.0,
+              "observed_seconds_sum": 120.0,
+              "action": "process_food"
+            }
+          }
+        },
+        "processed": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "seed": 2,
+        "after_observation_candidates": [
+          {
+            "method": "defer_processing",
+            "priority": 0.0,
+            "question": "observed_product_created",
+            "action": "rest"
+          },
+          {
+            "forecast_seconds": 120.0,
+            "probability": 0.5,
+            "question": "observed_product_created",
+            "expected_value": 0.43333333333333335,
+            "forecast_H": 0.0,
+            "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "benefit": 1.0,
+            "cost": 0.06666666666666667,
+            "priority": 0.43333333333333335,
+            "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+            "food_kind": 5,
+            "action": "process_food",
+            "expected_output": "roasted_fish"
+          }
+        ],
+        "after_own_success_candidate": {
+          "forecast_seconds": 120.0,
+          "probability": 0.6666666666666666,
+          "question": "observed_product_created",
+          "expected_value": 0.6,
+          "forecast_H": 0.0,
+          "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+          "benefit": 1.0,
+          "cost": 0.06666666666666667,
+          "priority": 0.6,
+          "relation": "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+          "food_kind": 5,
+          "action": "process_food",
+          "expected_output": "roasted_fish"
+        }
+      },
+      "goal": "roasted_fish",
+      "trials": [
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 1
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 2
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 3
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 4
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 5
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 6
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 7
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 8
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 9
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 10
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 11
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 12
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 13
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 14
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 15
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 16
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 17
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 18
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 19
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 20
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 21
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 22
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 23
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 24
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 25
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 26
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 27
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 28
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 29
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 30
+        },
+        {
+          "choice": "process_food",
+          "status": "achieved",
+          "seed": 31
+        },
+        {
+          "choice": "rest",
+          "status": "deferred",
+          "seed": 32
+        }
+      ],
+      "demo_seconds": 120,
+      "trained": 15
+    }
+  },
+  "validation": {
+    "world_boundary_checks": 70,
+    "observed_learning_and_practice_checks": 340,
+    "runtime": "Windows Julia 1.13.1, 1 thread",
+    "base_commit": "367f86e0ba0f820fbc58d2edb57eccf7bfa8d27b",
+    "normal_lw_connected": false
+  },
+  "source_sha256": {
+    "src/lw/configured_paths/processing_demonstration.jl": "f13e25e1c1597cb61c4c66dfd29a6ee739a387dd276739fd5f61556dc106a8d7",
+    "src/lw/learning/processing_observation.jl": "f97cad8e8cc67dc45ee50e8d080d5449b599cbfdf8da70e52f4e3db03f668231",
+    "src/lw/decision/observed_processing.jl": "821fbda9290939c437cfd8190bb99c8cff887fed754f459f07602b9fd2153b0e",
+    "experiments/teaching/processing_observation_local.jl": "4b3fb9bcb91da62d44de1a98ffaba63e8687ae5036a36d2325bd1da66a83e74f",
+    "experiments/teaching/processing_demonstration_checks.jl": "c474e191468122bd82358e43907b44d6ffe1c9777dd77680a9ac23bd7cbc9f3d"
+  }
+}
