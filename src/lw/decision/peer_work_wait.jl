@@ -60,7 +60,7 @@ function peer_work_wait_plan!(state,meeting,body,now)
     elapsed=(now-trial["start_us"])/1e6
     phase_seconds=get(trial,"phase_seconds",trial["expected_seconds"])
     phase_elapsed=(now-get(trial,"phase_start_us",trial["start_us"]))/1e6
-    trial["H"]=max(trial["H"],0.,phase_elapsed/phase_seconds-1)
+    trial["H"]=max(trial["H"],0.,get(trial,"reported_H_base",0.)+max(0.,phase_elapsed/phase_seconds-1))
     remaining=max(0.,phase_seconds-phase_elapsed)
     confidence=1/(1+max(0.,(now-seen["us"])/1e6)/trial["expected_seconds"])
     wait_score=trial["benefit"]*confidence/(1+remaining/PEER_WORK_RULE.prior_seconds)-body_demand(body)-trial["H"]
@@ -74,6 +74,9 @@ function peer_work_wait_plan!(state,meeting,body,now)
         loop=get!(() -> BasicLoop(state["actor"]*":peer-work";probabilistic=true,seed=state["loop"].seed),memory,"loop")
         source="peer-work:$(state["actor"]):$now"
         choices=[D("method"=>"wait","priority"=>wait_score,"question"=>"communication_opportunity"),D("method"=>"leave","priority"=>0.,"question"=>"communication_opportunity")]
+        if get(meeting,"allow_work_question",false) && trial["H"]>0
+            push!(choices,D("method"=>"ask","priority"=>trial["benefit"]/(1+get(trial,"questions",0))-trial["H"],"question"=>"communication_opportunity"))
+        end
         choice=choose_method!(loop,choices,source)
         resolve_method!(loop,source,nothing,nothing;creditable=false,goal_H_increment=0.)
         choice
@@ -81,9 +84,30 @@ function peer_work_wait_plan!(state,meeting,body,now)
     push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"stage"=>stage,"remaining_seconds"=>remaining,"phase_seconds"=>phase_seconds,"evidence"=>seen["us"]==now ? "observation" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"],"selection"=>within_agreement ? "agreed_within_forecast" : "reconsider"))
     length(memory["records"])>PEER_WORK_RULE.history_limit && popfirst!(memory["records"])
     trial["next_us"]=now+PEER_WORK_RULE.review_us
+    if choice["method"]=="ask"
+        trial["questions"]=get(trial,"questions",0)+1
+        return D("action"=>"ask_work","method"=>"ask_peer_work","target"=>peer)
+    end
     if choice["method"]=="wait"
         return D("action"=>"scan","direction"=>0,"method"=>"observe_peer_work","target"=>peer)
     end
     memory["trial"]=nothing
     D("action"=>"continue","method"=>"leave_peer_work")
+end
+
+# Local experiment opt-in only. Reports are subjective categories, not world timers.
+# Seconds are provisional interpretations using existing coarse stage forecasts.
+function peer_work_report!(state,peer,category,revision,now)
+    memory=peer_work_state!(state);trial=memory["trial"]
+    trial===nothing && return false
+    trial["peer"]==peer || return false
+    key=(peer,category,revision)
+    key in get!(()->Any[],trial,"reports") && return false
+    push!(trial["reports"],key)
+    category in ("soon","more") || return false
+    trial["reported_H_base"]=trial["H"]
+    trial["phase_start_us"]=now
+    trial["phase_seconds"]=trial["expected_seconds"]*PEER_WORK_STAGE_REMAINING[category=="soon" ? "late" : "middle"]
+    trial["next_us"]=now # reply informs a fresh decision; does not erase H
+    true
 end

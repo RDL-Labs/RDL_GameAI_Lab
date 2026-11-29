@@ -1381,3 +1381,5 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 
 
 加工段階: PEER_WORK_STAGE_SIGHT（近距離1.25、進捗境界1/3・2/3）と PEER_WORK_STAGE_REMAINING（残り比5/6・1/2・1/6）。感覚の暫定三段階と、その区間中央による主観予測。observed_processing_waitで有効。詳細は加工観測文書を参照。
+
+加工への質問（局所のみ）: allow_work_question=falseが既定。質問候補はbenefit/(1+質問回数)-H、返答解釈は既存PEER_WORK_STAGE_REMAININGを再利用。暫定式・限界は [質問局所実験](LW_Ask_Processing_Local_20261129.md) を参照。
