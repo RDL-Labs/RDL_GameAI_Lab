@@ -80,11 +80,15 @@ function meal_goal_trade_desire(map,body,gut,stock;kitchen=nothing,relation=noth
         for kind in kitchen.foods.inventory[kitchen.actor];available[kind]+=1;end
     end
     baseline=best_meal(available);candidates=Any[]
+    stock_model=get(get(map,"food_security",D()),"stock_outlook",nothing)
+    stock_baseline=stock_model===nothing ? 0. : trade_stock_value(available,stock_model).value
     for kind in recalled
         after=copy(available);after[kind]+=1
         forecast=best_meal(after);gain=forecast.value-baseline.value
+        stock_gain=stock_model===nothing ? 0. : trade_stock_value(after,stock_model).value-stock_baseline
+        gain+=stock_gain
         gain>0 || continue
-        push!(candidates,(kind=kind,gradient=D("total"=>gain,"material"=>gain,"meal_before"=>baseline.value,"meal_after"=>forecast.value,"meal_output"=>forecast.output)))
+        push!(candidates,(kind=kind,gradient=D("total"=>gain,"material"=>gain,"stock_future"=>stock_gain,"meal_before"=>baseline.value,"meal_after"=>forecast.value,"meal_output"=>forecast.output)))
     end
     isempty(candidates) ? nothing : candidates[argmax([c.gradient["total"] for c in candidates])]
 end

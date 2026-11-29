@@ -1387,3 +1387,5 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 加工後履行: scene.camp_future_products=false。共通語彙のsoon境界は予定作業の2/3（暫定）。合意・待機・質問・履行は [通常接続](LW_Future_Products_Run_20261129.md) を参照。
 
 将来備蓄の局所評価: experiments/social_relationships/future_stock_local.jlのSTOCK_OUTLOOK_RULE（3日、不足重み1、手間重み0.1）。通常LWには未接続。[実験結果](LW_Future_Stock_Local_20261129.md)。
+
+通常備蓄予測: trade_stock_outlook=false。TRADE_STOCK_RULE（3区分、不足1、手間0.1）、既存forecast_interval_usで材料更新。[接続](LW_Stock_Outlook_Run_20261129.md)。

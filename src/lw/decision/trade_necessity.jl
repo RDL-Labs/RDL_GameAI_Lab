@@ -13,7 +13,7 @@ end
 function trade_valuation_context(body,gut,security,situation,trace;food_enabled=true)
     profile=trace===nothing ? D() : trace["profile"]
     benefit=get(profile,"benefit",0.);credit=get(profile,"aid_credit",0.);familiar=get(profile,"familiarity",0.)
-    D("required"=>food_enabled ? max(1.,body_food_gap(body)/RDLBody.meal_energy(gut),security===nothing ? 0. : security["required"]) : 0.,
+    D("stock_outlook"=>security===nothing ? nothing : get(security,"stock_outlook",nothing),"required"=>food_enabled ? max(1.,body_food_gap(body)/RDLBody.meal_energy(gut),security===nothing ? 0. : security["required"]) : 0.,
         "digesting"=>gut===nothing ? 0. : gut.gut,
         "nutrient_demand"=>gut===nothing || gut.macro_body===nothing ? (0.,0.,0.) : RDLBody.nutrient_need(gut),
         "food_units"=>[RDLBody.food_edible(k) ? 1. : RDLBody.FOOD_PROCESS_OUTPUT[k]!=0 ? (security===nothing ? 1. : .65) : 0. for k in RDLBody.FOOD_KIND_IDS],
@@ -30,6 +30,8 @@ function trade_compound_gradient(before,after,material,valuation;cost=.002,reali
     deficit(x)=max(0.,valuation["required"]-valuation["digesting"]-supplied(x))
     initial=deficit(before);final=deficit(after)
     security=.5*((1+initial)^2-(1+final)^2)
+    stock_model=get(valuation,"stock_outlook",nothing)
+    stock_model===nothing || (security=trade_stock_value(after,stock_model).value-trade_stock_value(before,stock_model).value)
     delivered=max(0.,supplied(before)-supplied(after))
     # A prediction of helping, not proof that the recipient recovered. Fear can
     # make food a weaker response to the visible distress. No return promise.
@@ -39,7 +41,7 @@ function trade_compound_gradient(before,after,material,valuation;cost=.002,reali
     future=investment===nothing || realized ? 0. : (investment["probability"]-investment["baseline"])*investment["value"]
     waste_before=expiry===nothing ? 0. : food_expected_waste(before,expiry)
     waste_after=expiry===nothing ? 0. : food_expected_waste(after,expiry)
-    waste_relief=2*(waste_before-waste_after)
+    waste_relief=stock_model===nothing ? 2*(waste_before-waste_after) : 0. # retention is already in stock forecast
     D("material"=>material,"nutrient_demand"=>get(valuation,"nutrient_demand",(0.,0.,0.)),"security"=>security,"aid"=>aid,"relationship"=>relationship,
         "waste_before"=>waste_before,"waste_after"=>waste_after,"waste_relief"=>waste_relief,
         "investment"=>future,"cost"=>-cost,"total"=>material+security+aid+relationship+waste_relief-cost+future,

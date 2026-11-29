@@ -1,3 +1,4 @@
+include("trade_stock_outlook.jl")
 # Frozen, owner-local one-meal reachability. Recipes use the existing initial
 # cooking knowledge and current reachable facilities; no peer inventory access.
 # Opt-in scene.trade_use_outlook, default false. Multi-acquisition plans deferred.

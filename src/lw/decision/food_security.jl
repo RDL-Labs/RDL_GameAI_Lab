@@ -112,6 +112,14 @@ function food_security_update!(state,map,body,gut,stock,kinds,metabolic_loss,now
         supplied+=units(k)*(immediate+(n-immediate)*food_storage_survival(map,k,days_ahead))
     end
     before=state["H"];shortfall=max(0.,required-supplied)
+    if map!==nothing && get(map,"trade_stock_outlook",false)
+        if get(state,"stock_outlook",nothing)===nothing || now>=get(state,"stock_outlook_next_us",0)
+            state["stock_outlook"]=trade_stock_model(map,max(0.,required-(gut===nothing ? 0. : gut.gut)),expiry["capacity"])
+            state["stock_outlook_next_us"]=now+FOOD_SECURITY_RULES.forecast_interval_us
+        end
+    else
+        state["stock_outlook"]=nothing
+    end
     state["required"]=required;state["shortfall"]=shortfall;state["supplied"]=supplied
     state["H"]=max(0.,shortfall-FOOD_SECURITY_RULES.raw_residual_band) # residual band, never a per-tick failure counter
     state["body_shortfall"]=body_demand(body)
