@@ -1,17 +1,21 @@
 # Fresh normal LW, four humans; teaching is an explicit first-day scaffold.
 using JSON3, Serialization, Test
-length(ARGS)==2 || error("usage: processing_teaching_run.jl INPUT FRESH_OUTPUT | --verify EXISTING_OUTPUT")
+length(ARGS) in (2,3) || error("usage: processing_teaching_run.jl INPUT FRESH_OUTPUT [DAYS] | --verify EXISTING_OUTPUT")
 const teaching_verify_only=ARGS[1]=="--verify"
+teaching_verify_only && length(ARGS)!=2 && error("verify reads the day count from the saved input")
 const teaching_input=JSON3.read(read(teaching_verify_only ? joinpath(ARGS[2],"input.json") : ARGS[1],String))
+const teaching_run_days=teaching_verify_only ? Int(teaching_input.config.days) : length(ARGS)==3 ? parse(Int,ARGS[3]) : 1
+teaching_run_days>0 || error("positive days required")
 @assert get(teaching_input.scene,:configured_processing_teaching,false)
 @assert get(teaching_input.scene,:configured_tasting_one_day,false)
-println(teaching_verify_only ? "Verification only: read the completed day and its frozen source; do not simulate again." :
-    "Conditions: fresh 1 day; ordinary LW map/positions; 4 humans; wildlife/API OFF; macro body ON.")
+println(teaching_verify_only ? "Verification only: read the completed run and its frozen source; do not simulate again." :
+    "Conditions: fresh $teaching_run_days days; ordinary LW map/positions; 4 humans; wildlife/API OFF; macro body ON.")
 println("Fixed training ON: robot acorn/fish demonstrations, attention, one material each, demonstrated-product samples, task instruction.")
 println("Order: observe/smell -> actual taste -> practice/hold under the configured learn-by-trying parent goal.")
 println("Parent value 4, confirmation prior 1; own product outcome stays separate. Hold releases ordinary life; no repeated draw from time alone.")
 println("Samples use existing one-food units (no fractional portions); separately added supplies, no duplicated teacher custody.")
 println("Normal processing, digestion, safety/sleep, learned taste; any-quality tasting; no personal daily supply.")
+println("Teaching window: day 1 only. Held tasks remain unconfirmed after that window; imitation is not implemented.")
 if teaching_verify_only
     const out=abspath(ARGS[2])
     const source=joinpath(out,"source")
@@ -21,7 +25,7 @@ if teaching_verify_only
     const teaching_completed=JSON3.read(read(joinpath(out,"completed.json"),String))
     const timing=(time=teaching_completed.seconds,bytes=teaching_completed.bytes,gctime=teaching_completed.gctime)
 else
-    push!(ARGS,"1")
+    length(ARGS)==2 && push!(ARGS,"1")
     include("../body_macronutrients/lw_run.jl")
 end
 cp(@__FILE__,joinpath(out,teaching_verify_only ? "teaching_verifier.jl" : "teaching_runner.jl"))
@@ -30,7 +34,7 @@ const teaching_state=teaching_checkpoint.state
 const teaching_report=Dict{String,Any}()
 @testset "normal first-day observed teaching" begin
     @test teaching_checkpoint.code==checkpoint_code_hash()
-    @test length(result.daily)==1 && length(roster)==4
+    @test length(result.daily)==teaching_run_days && length(roster)==4
     @test Set(keys(teaching_state[:w].inventory))==Set(roster)
     @test configured_processing_teacher_audit!(teaching_state[:processing_teacher])===nothing
     station=configured_processing_teacher_snapshot(teaching_state[:processing_teacher])
@@ -105,7 +109,13 @@ const teaching_report=Dict{String,Any}()
         @test loop_snapshot(restored[:loops][actor]["observed_processing"])==loop_snapshot(teaching_state[:loops][actor]["observed_processing"])
     end
 end
+@testset "teaching run daily food balance" begin
+    for daily in result.daily
+        @test result.initial_food+daily.replenished_food==daily.consumed+daily.discarded_food+daily.ground+daily.shared_stock+sum(p.inventory+p.personal_stock for p in values(daily.physical))
+    end
+end
 write(joinpath(out,"teaching_verified.json"),JSON3.write(D("actors"=>teaching_report,
+    "days"=>teaching_run_days,"teaching_checkpoint_day"=>1,
     "teacher"=>configured_processing_teacher_snapshot(teaching_state[:processing_teacher]),
     "replenishments"=>result.replenishments,"food"=>result.food_resources,"timing"=>D("seconds"=>timing.time,"bytes"=>timing.bytes,"gc_seconds"=>timing.gctime))))
 println("Teaching, actual processing, tasting, resource ledgers and checkpoint: verified.")
