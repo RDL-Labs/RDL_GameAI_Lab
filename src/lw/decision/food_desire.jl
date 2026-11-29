@@ -3,18 +3,29 @@
 include("food_aroma.jl")
 include("store_odor.jl")
 include("meal_goal.jl")
+include("../game_rules/fresh_food.jl")
 food_desire_state()=D("intent"=>nothing,"next_us"=>0,"records"=>Any[])
 function food_desire_record!(state,row)
  push!(state["records"],row);length(state["records"])>64 && popfirst!(state["records"])
 end
-function food_remember_taste!(map,kind,quality,liking,now)
+function food_remember_taste!(map,kind,quality,liking,now;fresh_context=nothing,fresh_liking=0.)
  experiences=get!(map,"food_taste_experiences",D())
  entry=get!(() -> D("samples"=>0,"liking_sum"=>0.),experiences,food_taste_key(kind,quality))
  entry["samples"]+=1
- entry["liking_sum"]+=liking
+ # Keep transient warmth/freshness separate from ordinary expected taste.
+ # This decomposition is an explicit local-model approximation, not a claim
+ # that the actor can measure a real food's hidden sensory components exactly.
+ entry["liking_sum"]+=liking-fresh_liking
  entry["mean_liking"]=entry["liking_sum"]/entry["samples"]
  entry["composition"]=RDLBody.FOOD_COMPOSITION[kind]
  entry["last_us"]=now
+ if fresh_context!==nothing
+  contextual=get!(() -> D("records"=>Any[]),entry,"fresh_experience")
+  push!(contextual["records"],D("us"=>now,"liking"=>liking,
+   "ordinary_liking"=>liking-fresh_liking,"fresh_liking"=>fresh_liking,
+   "age_us"=>fresh_context.age_us,"strength"=>fresh_context.strength))
+  length(contextual["records"])>32 && popfirst!(contextual["records"])
+ end
 end
 function food_expected_taste(map,kind,gut,reserve;quality=2)
  experiences=map===nothing ? nothing : get(map,"food_taste_experiences",nothing)
