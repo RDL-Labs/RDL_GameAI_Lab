@@ -1,3 +1,16 @@
+# Current visible posture only; missing observation is not proof of wakefulness.
+function trade_observed_sleep!(state,sight)
+    state["observed_sleeping"]=sight===nothing ? String[] : String[p["ref"] for p in sight["peers"] if get(p,"sleeping",nothing)===true]
+end
+trade_peer_sleeping(state,peer)=peer in get(state,"observed_sleeping",String[])
+function trade_awake_view(state,view)
+    view===nothing && return nothing
+    isempty(get(state,"observed_sleeping",String[])) && return view
+    filtered=copy(view)
+    filtered["trade_partners"]=filter(p->!trade_peer_sleeping(state,p),get(view,"trade_partners",String[]))
+    filtered["incoming"]=filter(o->!trade_peer_sleeping(state,o["proposer"]),get(view,"incoming",Any[]))
+    filtered
+end
 # Optional possession changes use the same observable interest as pickup,
 # common BasicLoop selection, and owner-local social MB predictions. Unobserved
 # peer stock, hidden kind, preference and valuation are not read by this policy.
@@ -123,6 +136,7 @@ end
 
 function item_social_plan!(state,view,body,gut,stock,now;map=nothing,kitchen=nothing,relation=nothing,require_need=false,allow_start=true,communication=nothing,compare_incoming=false,requested_food=nothing,supply_request=nothing)
     require_need && error("necessity admission was replaced by compound trade valuation")
+    view=trade_awake_view(state,view)
     view===nothing && return nothing
     body_alive(body) && body.strain<.8 && body.damage<1 || return nothing
     mind=item_social_state!(state)

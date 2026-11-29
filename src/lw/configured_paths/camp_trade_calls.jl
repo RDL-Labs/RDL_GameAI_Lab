@@ -19,6 +19,7 @@ end
 function configured_camp_trade_address!(state,kind,now)
     # Peers are retrieved from successful exchanges, not the world's actor list.
     peers=unique([m["partner"] for m in get(state,"exchange_relations",Any[])])
+    filter!(p->!trade_peer_sleeping(state,p),peers)
     support=item_exchange_supplier_support(state,kind,peers)
     residual=configured_camp_trade_state!(state)["address_H"]
     loop=get!(() -> BasicLoop(state["actor"]*":camp-address";probabilistic=true,seed=state["loop"].seed),state,"camp_address_loop")
@@ -291,6 +292,7 @@ function configured_camp_trade_approach(state,home,position,yaw,rows;sight=nothi
 end
 function configured_camp_trade_plan!(state,view,body,gut,stock,now;processing_items=nothing,kwargs...)
     channel=configured_camp_trade_state!(state);meeting=channel["meeting"]
+    meeting!==nothing && trade_peer_sleeping(state,meeting["peer"]) && return nothing
     if meeting!==nothing && haskey(meeting,"future")
         return configured_future_plan!(state,meeting,view,body,now)
     end
