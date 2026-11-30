@@ -1487,5 +1487,9 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
   `AID_DELIBERATION_RULES` は初期確認確率0.5、思考費用0.05、遅延損失係数0.02、
   履歴32件。費用は主観評価単位で、身体への追加消費や世界時間の停止ではない。
   本人の既存備蓄見込みから確認の価値を仮定し、選択後に既知食品の栄養を想起。
-  1回・再考後最大評価という暫定制御は `configured_paths/aid_deliberation.jl` に隔離。
+  再考最大1回・再考開始の価値判定は `configured_paths/aid_deliberation.jl` に隔離。
+  同日後続修正で、再考後の最大評価選択は廃止。評価が変われば共通softmaxから1回再抽選、
+  不変なら仮案を維持する。`RECONSIDERATION_SCORE_ROUNDING` は相対・絶対許容とも
+  `8eps(Float64)`。短い浮動小数点演算の丸め同等判定であり、認知感度・選択温度ではない。
   詳細：[通常接続と10日試験](LW_Aid_Deliberation_10d_20261130.md)。
+  後続の局所検証：[評価変更時の再抽選](LW_Aid_Reconsider_Softmax_Local_20261130.md)。

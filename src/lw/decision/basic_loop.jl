@@ -101,6 +101,8 @@ function method_choice(s::BasicLoop,candidates)
     s.probabilistic ? candidates[argmax(method_distribution(s,candidates))] : ranked_method_choice(s,candidates)
 end
 
+include("reconsider_choice.jl")
+
 "同じ関係の列挙数で重みを増やさず、最強の見込みをまとまりの代表にする。"
 function relational_candidate_distribution(s::BasicLoop,candidates,relation_keys)
     length(candidates)==length(relation_keys) || error("candidate relation binding")
@@ -148,7 +150,8 @@ function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing)
     if reconsider!==nothing
         # Observe/refine AFTER the one tentative choice, BEFORE registering any
         # trial. The callback must treat the candidate list as read-only and must
-        # not draw again or resolve the tentative action as if it were executed.
+        # not resolve the tentative action as if it were executed. A callback may
+        # use reconsider_method_choice! for one extra draw when scores change.
         # Freeze identity bindings before it runs; revised metadata is allowed.
         bindings=Dict(c["method"]=>c["question"] for c in candidates)
         tentative_snapshot=deepcopy(selected)

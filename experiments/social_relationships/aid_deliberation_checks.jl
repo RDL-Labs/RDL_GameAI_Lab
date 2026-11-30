@@ -38,9 +38,9 @@ function aid_review_rows(;give_score=.4,coarse=0.,feasible=true)
             "food_kind"=>1,"target"=>AID_REVIEW_PEER,"feasible"=>feasible,
             "aid_coarse_security"=>coarse,"context"=>LW.D("distress"=>1.))]
 end
-function aid_review_call(f,rows,tentative;loop=LW.BasicLoop("aid-review"),source="review:0",channel="fixture",stock=f.stock,kinds=Int[],at_home=true)
+function aid_review_call(f,rows,tentative;loop=LW.BasicLoop("aid-review"),source="review:0",channel="fixture",stock=f.stock,kinds=Int[],at_home=true,draw=nothing)
     LW.configured_aid_deliberation!(f.relation,loop,rows,tentative,source,0;
-        map=f.map,body=f.body,gut=nothing,stock,kinds,at_home,channel,day_us=AID_REVIEW_DAY_US)
+        map=f.map,body=f.body,gut=nothing,stock,kinds,at_home,channel,day_us=AID_REVIEW_DAY_US,draw)
 end
 function aid_review_stable_record(record)
     out=deepcopy(record);pop!(out,"seconds",nothing);out
@@ -58,15 +58,20 @@ function aid_review_response(f;seed="review-response",available=true,pressure=no
         stock=f.stock,kinds=Int[],at_home=true,food_kind=available ? 1 : 0,day_us=AID_REVIEW_DAY_US)
 end
 
-@testset "aid review replaces security and leaves action H/RNG untouched" begin
+@testset "aid review replaces security without changing action H or registering a trial" begin
     f=aid_review_fixture();rows=aid_review_rows()
     loop=LW.BasicLoop("aid-review";probabilistic=true,seed=38)
     loop.H=9.;loop.methods["give"]=LW.MethodNode(.2,2.,4)
     before=aid_review_bytes(loop);stock_before=copy(f.stock);memory_before=aid_review_bytes(f.map)
-    selected=aid_review_call(f,rows,rows[2];loop)
+    selected=aid_review_call(f,rows,rows[2];loop,draw=()->0.)
     @test selected["method"]=="hold"
     record=selected["aid_deliberation_trace"]
     @test record["reviewed"] && record["changed"]
+    @test record["evaluation_changed"] && record["resampled"]
+    @test record["probabilities"]≈LW.method_distribution(loop,
+        LW.aid_deliberation_refine(f.relation,rows;map=f.map,body=f.body,gut=nothing,
+            stock=f.stock,kinds=Int[],at_home=true).candidates)
+    @test record["probability_scope"]=="conditional_on_refined_evaluation"
     @test record["observation"]=="owner_taste_recalled"
     @test record["cost"]>0 && f.relation["aid_deliberation"]["cost_total"]==record["cost"]
     @test only(record["evidence"])["recalled_units"]==1.5
@@ -99,6 +104,7 @@ end
     @test selected["aid_deliberation_trace"]["observation"]=="no_new_material"
     @test unknown.relation["aid_deliberation"]["unobserved"]==1
     @test unknown.relation["aid_deliberation"]["changed"]==0
+    @test !selected["aid_deliberation_trace"]["resampled"]
     @test isempty(get(unknown.map,"food_taste_experiences",LW.D()))
     identical=aid_review_fixture(nutrition=1.)
     same=aid_review_call(identical,rows,rows[2])
@@ -109,6 +115,8 @@ end
     unchanged=aid_review_call(aid_review_fixture(),unchanged_rows,unchanged_rows[2])
     @test unchanged["method"]=="give"
     @test !unchanged["aid_deliberation_trace"]["changed"]
+    @test !unchanged["aid_deliberation_trace"]["evaluation_changed"]
+    @test !unchanged["aid_deliberation_trace"]["resampled"]
     disabled=aid_review_fixture(enabled=false)
     @test aid_review_call(disabled,rows,rows[2])===rows[2]
     @test !haskey(disabled.relation,"aid_deliberation")
@@ -139,18 +147,23 @@ end
 end
 
 @testset "same-source receipt, serialization, bounded audit and aggregate totals" begin
-    f=aid_review_fixture();rows=aid_review_rows();first=aid_review_call(f,rows,rows[2])
+    f=aid_review_fixture();rows=aid_review_rows();draws=Ref(0)
+    draw=()->(draws[]+=1;0.)
+    first=aid_review_call(f,rows,rows[2];draw)
     state=f.relation["aid_deliberation"];before=aid_review_bytes(state)
-    @test aid_review_call(f,rows,rows[2])==first
+    @test aid_review_call(f,rows,rows[2];draw)==first
+    @test draws[]==1
     @test aid_review_bytes(state)==before
     restored=merge(f,(relation=aid_review_roundtrip(f.relation),))
-    @test aid_review_call(restored,rows,rows[2])==first
+    @test aid_review_call(restored,rows,rows[2];draw)==first
+    @test draws[]==1
     @test aid_review_bytes(restored.relation["aid_deliberation"])==before
     for index in 1:40
-        aid_review_call(f,rows,rows[2];source="review:$index")
+        aid_review_call(f,rows,rows[2];source="review:$index",draw)
     end
     @test state["decisions"]==41 && state["reviewed"]==41
     @test state["changed"]==41 && state["held"]==41
+    @test state["resampled"]==state["evaluation_changed"]==draws[]==41
     @test state["cost_total"]≈41first["aid_deliberation_trace"]["cost"]
     @test state["seconds_total"]>=sum(r["seconds"] for r in state["records"])
     @test length(state["records"])==LW.AID_DELIBERATION_RULES.history_limit
@@ -177,9 +190,25 @@ end
     @test haskey(known[2],"deliberation")
     @test known[2]["give_probability_scope"]=="initial_tentative_draw"
     @test aid_review_bytes(pressure.loop)==snapshot
+    draws=Float64[]
+    for index in 1:12
+        seed="response-refined:$index"
+        first=aid_review_response(aid_review_fixture();seed)
+        repeated=aid_review_response(aid_review_fixture();seed)
+        record=first[2]["deliberation"]
+        @test record["resampled"]
+        @test record["draw"]==LW.response_choice_draw("aid_response:reconsider\0"*seed)
+        @test record["draw"]!=first[2]["draw"]
+        @test first[1]==repeated[1]
+        @test record["draw"]==repeated[2]["deliberation"]["draw"]
+        expected=record["draw"]<record["probabilities"][1] ? "refuse" : "give"
+        @test first[1][1]==expected
+        push!(draws,record["draw"])
+    end
+    @test length(unique(draws))==12 # no reset-to-identical per-owner draw
 end
 
-@testset "visual aid commits only the final method and consumes one draw" begin
+@testset "visual aid commits only the final method and draws again only on changed evaluation" begin
     changed_count=0
     for seed in 1:16
         baseline=aid_review_fixture(enabled=false,required=2.;seed)
@@ -192,7 +221,10 @@ end
             at_home=true,map=reviewed.map)
         state=reviewed.relation["aid_deliberation"];record=only(state["records"])
         @test state["decisions"]==1
-        @test rand(copy(baseline_loop.rng),UInt64)==rand(copy(reviewed_loop.rng),UInt64)
+        expected_rng=copy(baseline_loop.rng)
+        record["resampled"] && rand(expected_rng)
+        @test rand(expected_rng,UInt64)==rand(copy(reviewed_loop.rng),UInt64)
+        @test record["resampled"]==record["evaluation_changed"]
         @test reviewed_loop.H==0. && all(n.H==0. for n in values(reviewed_loop.methods))
         @test reviewed_loop.sequence==1
         @test reviewed_loop.last_method==record["final"]

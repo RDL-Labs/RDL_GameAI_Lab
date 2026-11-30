@@ -11,7 +11,7 @@ end
 aid_summary_optional(path)=isfile(path) ? aid_summary_json(path) : nothing
 aid_summary_get(value,key,default=nothing)=value===nothing ? default : get(value,key,default)
 aid_summary_fields(value,keys)=value===nothing ? nothing : Dict(key=>get(value,key,nothing) for key in keys)
-const AID_SUMMARY_COUNTERS=("decisions","reviewed","changed","unobserved","committed","held","cost_total","seconds_total")
+const AID_SUMMARY_COUNTERS=("decisions","reviewed","evaluation_changed","resampled","changed","unobserved","committed","held","cost_total","seconds_total")
 const AID_SUMMARY_ACTIONS=("request","give","refuse","eat","retrieve","pickup","fish","process_food",
     "walk","rest","collapsed","item_offer","item_accept","item_decline")
 

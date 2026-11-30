@@ -1,11 +1,12 @@
 # Owner-local aid forecasts; this file never reads the recipient's body/store.
-# The execution budget/ranked reconsideration is isolated in configured_paths.
+# The one-review execution budget is isolated in configured_paths.
 const AID_DELIBERATION_RULES=(correction_prior=.5,thinking_cost=.05,delay_loss_scale=.02,
     history_limit=32)
 # Initial subjective utility calibration, not measured biology or a learned
 # review policy. One review occurs within the current tick, not a world-time wait.
 
 aid_deliberation_state()=D("decisions"=>0,"reviewed"=>0,"changed"=>0,"unobserved"=>0,
+    "evaluation_changed"=>0,"resampled"=>0,
     "committed"=>0,"held"=>0,"cost_total"=>0.,"seconds_total"=>0.,
     "records"=>Any[],"receipts"=>D())
 

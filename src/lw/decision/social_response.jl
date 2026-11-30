@@ -1,4 +1,8 @@
 using SHA
+function response_choice_draw(seed)
+    digest=sha256(seed);bits=foldl((x,b)->(x<<8)|UInt64(b),digest[1:8];init=UInt64(0))
+    Float64(bits)/18446744073709551616.0
+end
 # Port of runtime/refusal_relation_field.py's respond path (affiliation=0).
 function experienced_response(obs,records,pressure,owner,seed;retention=0.,relation=nothing,now=nothing,available_food=obs["inventory"]>0,
         map=nothing,body=nothing,gut=nothing,stock=nothing,kinds=Int[],at_home=false,food_kind=0,day_us=17_280_000_000)
@@ -33,8 +37,7 @@ function experienced_response(obs,records,pressure,owner,seed;retention=0.,relat
     else
         exp(score)/(1+exp(score))
     end
-    digest=sha256(seed);bits=foldl((x,b)->(x<<8)|UInt64(b),digest[1:8];init=UInt64(0))
-    draw=Float64(bits)/18446744073709551616.0
+    draw=response_choice_draw(seed)
     action=draw<1-probability ? "refuse" : "give"
     components=D("own_need"=>-need,"prior_refusal"=>-weight,"retention"=>-retention,
         "anxiety"=>-food_anxiety(food_security(relation)),"appearance"=>get(situation,"distress",0.),
@@ -48,7 +51,11 @@ function experienced_response(obs,records,pressure,owner,seed;retention=0.,relat
         candidates[2]["food_kind"]=food_kind
         candidates[2]["aid_coarse_security"]=-food_anxiety(food_security(relation))
         selected=configured_aid_deliberation!(relation,response_loop,candidates,selected,seed,now;
-            map,body,gut,stock,kinds,at_home,day_us,channel="aid_response")
+            map,body,gut,stock,kinds,at_home,day_us,channel="aid_response",
+            # This loop is temporary. Domain-separate a source-bound draw instead
+            # of restarting the same actor RNG on every aid response. Lazy: no
+            # second hash/draw when recalled evaluation is unchanged.
+            draw=()->response_choice_draw("aid_response:reconsider\0"*string(seed)))
         action=selected["action"]
     end
     gradient_capture!(relation,response_loop,candidates,selected,seed,now;

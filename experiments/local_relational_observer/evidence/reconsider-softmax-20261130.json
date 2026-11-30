@@ -1,0 +1,150 @@
+{
+    "model": "controlled_refinement_softmax",
+    "cases": [
+        {
+            "selected_probability": null,
+            "H": 0,
+            "evaluation_changed": false,
+            "probabilities": null,
+            "refined_scores": [
+                0,
+                0.4
+            ],
+            "sequence": 0,
+            "methods": [
+                "hold",
+                "give"
+            ],
+            "tentative": "give",
+            "trial": null,
+            "draws": 0,
+            "resampled": false,
+            "rough_scores": [
+                0,
+                0.4
+            ],
+            "draw": null,
+            "final": "give",
+            "case": "unchanged"
+        },
+        {
+            "selected_probability": null,
+            "H": 0,
+            "evaluation_changed": false,
+            "probabilities": null,
+            "refined_scores": [
+                0,
+                0.4000000000000001
+            ],
+            "sequence": 0,
+            "methods": [
+                "hold",
+                "give"
+            ],
+            "tentative": "give",
+            "trial": null,
+            "draws": 0,
+            "resampled": false,
+            "rough_scores": [
+                0,
+                0.4
+            ],
+            "draw": null,
+            "final": "give",
+            "case": "rounding_only"
+        },
+        {
+            "selected_probability": 0.6456563062257954,
+            "H": 0,
+            "evaluation_changed": true,
+            "probabilities": [
+                0.6456563062257954,
+                0.35434369377420455
+            ],
+            "refined_scores": [
+                0,
+                -0.6
+            ],
+            "sequence": 0,
+            "methods": [
+                "hold",
+                "give"
+            ],
+            "tentative": "give",
+            "trial": null,
+            "draws": 1,
+            "resampled": true,
+            "rough_scores": [
+                0,
+                0.4
+            ],
+            "draw": 0.2,
+            "final": "hold",
+            "case": "loss_recalled_hold"
+        },
+        {
+            "selected_probability": 0.35434369377420455,
+            "H": 0,
+            "evaluation_changed": true,
+            "probabilities": [
+                0.6456563062257954,
+                0.35434369377420455
+            ],
+            "refined_scores": [
+                0,
+                -0.6
+            ],
+            "sequence": 0,
+            "methods": [
+                "hold",
+                "give"
+            ],
+            "tentative": "give",
+            "trial": null,
+            "draws": 1,
+            "resampled": true,
+            "rough_scores": [
+                0,
+                0.4
+            ],
+            "draw": 0.9,
+            "final": "give",
+            "case": "loss_recalled_still_give"
+        },
+        {
+            "selected_probability": 0.8021838885585817,
+            "H": 0,
+            "evaluation_changed": true,
+            "probabilities": [
+                0.19781611144141825,
+                0.8021838885585817
+            ],
+            "refined_scores": [
+                0,
+                1.4
+            ],
+            "sequence": 0,
+            "methods": [
+                "hold",
+                "give"
+            ],
+            "tentative": "give",
+            "trial": null,
+            "draws": 1,
+            "resampled": true,
+            "rough_scores": [
+                0,
+                0.4
+            ],
+            "draw": 0.8,
+            "final": "give",
+            "case": "gain_recalled"
+        }
+    ],
+    "scope": "Local selection fixtures. Scores and draws are supplied for comparison; no world or hidden peer state is read.",
+    "base_commit": "4d94531",
+    "rounding": {
+        "rtol": 1.7763568394002505e-15,
+        "atol": 1.7763568394002505e-15
+    }
+}
