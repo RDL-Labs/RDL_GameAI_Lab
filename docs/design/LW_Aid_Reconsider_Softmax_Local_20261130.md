@@ -80,6 +80,9 @@ julia --startup-file=no --project=. experiments/local_relational_observer/recons
 
 今回は局所検証と短い接続検査まで。新方式の10日試験や処理時間比較は未実施。
 
+同日後続：[通常LW10日試験](LW_Aid_Reconsider_Softmax_10d_20261130.md)が完了。
+再考52回・評価変更0・再抽選0、保存込み703.272秒。評価不変時の仮案維持を確認した。
+
 ## 範囲の限界
 
 前回10日では通常食品の栄養組成を合計すると1になり、意味ある追加評価が生まれなかった。

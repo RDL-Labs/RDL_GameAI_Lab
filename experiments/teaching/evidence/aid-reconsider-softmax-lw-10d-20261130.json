@@ -1,0 +1,3934 @@
+{
+  "source_commit": "3f082c9f4918de0a26d6d7d120b27a51a3e18ad3",
+  "frozen_source_check": "src and lightweight_julia match the clean launch commit except the declared four-actor IDS override",
+  "run_directory": "C:/Users/ken_m/Documents/Codex/aid-reconsider-softmax-lw-10d-20261130",
+  "frozen_input_sha256": "A6F46F9A91B2A152203F37D2589FAC15DC48957A6A91750DCF7101B2F721A1A5",
+  "result_sha256": "4DA0F7DB2B34E70F14942505EAE238C8BE116CE33C699BA23500A3C689C75DA1",
+  "days": 10,
+  "worker": {
+    "exit_code": 0,
+    "ended_utc": "2026-11-30T13:20:28.7756865Z",
+    "wall_seconds": 727.112,
+    "started_utc": "2026-11-30T13:08:21.6630518Z",
+    "error": null
+  },
+  "verified_assertions": {
+    "first_day_teaching": 245,
+    "daily_food_balance": 10,
+    "nutrition": 22
+  },
+  "native_main_timing": {
+    "gc_seconds": 25.5217407,
+    "seconds": 703.2717675,
+    "allocated_bytes": 105047012429
+  },
+  "integrated_measurement": {
+    "gc_seconds": 17.8564133,
+    "process_peak_rss_bytes": 3246022656,
+    "compilation_included": true,
+    "call_seconds": 653.1099617,
+    "allocated_bytes": 89583812887
+  },
+  "checkpoint_gaps": [
+    {
+      "seconds_between_saved_checkpoints": 12.38457989692688,
+      "day": 2
+    },
+    {
+      "seconds_between_saved_checkpoints": 14.220879554748535,
+      "day": 3
+    },
+    {
+      "seconds_between_saved_checkpoints": 117.39571690559387,
+      "day": 4
+    },
+    {
+      "seconds_between_saved_checkpoints": 46.340251445770264,
+      "day": 5
+    },
+    {
+      "seconds_between_saved_checkpoints": 28.334582090377808,
+      "day": 6
+    },
+    {
+      "seconds_between_saved_checkpoints": 30.52961540222168,
+      "day": 7
+    },
+    {
+      "seconds_between_saved_checkpoints": 29.37044882774353,
+      "day": 8
+    },
+    {
+      "seconds_between_saved_checkpoints": 19.261025190353394,
+      "day": 9
+    },
+    {
+      "seconds_between_saved_checkpoints": 68.4652054309845,
+      "day": 10
+    }
+  ],
+  "deliberation": {
+    "recalled_record": [
+      {
+        "source": "visual-aid:17825000000:npc_c",
+        "probability_methods": null,
+        "evaluation_changed": false,
+        "observation": "owner_taste_recalled",
+        "tentative": "continue",
+        "changed": false,
+        "rough": [
+          {
+            "method": "visual_give:npc_b:kind:1",
+            "score": -1.913471425352407,
+            "priority": -0.8148591366842972
+          },
+          {
+            "method": "visual_give:npc_b:kind:3",
+            "score": -1.7374177541771676,
+            "priority": -0.6388054655090579
+          },
+          {
+            "method": "visual_give:npc_b:kind:4",
+            "score": -2.0629003740600496,
+            "priority": -0.9642880853919399
+          },
+          {
+            "method": "continue",
+            "score": 0,
+            "priority": 0
+          }
+        ],
+        "resampled": false,
+        "evidence": [
+          {
+            "samples": 3,
+            "recalled_units": 0.9999999999999999,
+            "kind": 1,
+            "coarse_units": 1
+          },
+          {
+            "samples": 1,
+            "recalled_units": 1,
+            "kind": 3,
+            "coarse_units": 1
+          },
+          {
+            "samples": 1,
+            "recalled_units": 1,
+            "kind": 4,
+            "coarse_units": 1
+          }
+        ],
+        "us": 17825000000,
+        "channel": "visual_aid",
+        "configured_rule": "aid_deliberation_one_review",
+        "selected_probability": null,
+        "seconds": 0.1266125,
+        "probabilities": null,
+        "probability_scope": "tentative_preserved",
+        "refined": [
+          {
+            "method": "visual_give:npc_b:kind:1",
+            "score": -1.913471425352407,
+            "priority": -0.8148591366842972
+          },
+          {
+            "method": "visual_give:npc_b:kind:3",
+            "score": -1.7374177541771676,
+            "priority": -0.6388054655090579
+          },
+          {
+            "method": "visual_give:npc_b:kind:4",
+            "score": -2.0629003740600496,
+            "priority": -0.9642880853919399
+          },
+          {
+            "method": "continue",
+            "score": 0,
+            "priority": 0
+          }
+        ],
+        "prior": {
+          "observed_us": 17825000000,
+          "branches": [
+            {
+              "label": "useful_recall",
+              "gains": {
+                "avoided_loss": 1.7141908044387406
+              },
+              "probability": 0.5,
+              "losses": {}
+            },
+            {
+              "label": "no_useful_recall",
+              "gains": {},
+              "probability": 0.5,
+              "losses": {}
+            }
+          ],
+          "unit": "aid_subjective_value",
+          "horizon_seconds": 51840,
+          "owner": "npc_c",
+          "expected": {
+            "net": 0.8020954022193703,
+            "gain": 0.8570954022193703,
+            "cost": 0.055,
+            "loss": 0
+          },
+          "costs": {
+            "delay": 0.005,
+            "thinking": 0.05
+          }
+        },
+        "cost": 0.055,
+        "reviewed": true,
+        "draw": null,
+        "final": "continue"
+      }
+    ],
+    "note": "No meaningful evaluation change. The recalled fruit composition sum differs from one only by floating-point rounding.",
+    "totals": {
+      "changed": 0,
+      "resampled": 0,
+      "evaluation_changed": 0,
+      "reviewed": 52,
+      "cost_total": 3.019982065572487,
+      "decisions": 52,
+      "committed": 0,
+      "unobserved": 51,
+      "seconds_total": 0.3606765,
+      "held": 32
+    },
+    "daily_snapshot_unique_records": 52,
+    "record_coverage_of_decisions": 1
+  },
+  "actors": [
+    {
+      "deliberation_state_present": true,
+      "actions": {
+        "request": 4,
+        "rest": 162885,
+        "item_accept": 0,
+        "pickup": 14,
+        "item_offer": 4,
+        "refuse": 2,
+        "give": 8,
+        "eat": 22,
+        "retrieve": 23,
+        "fish": 1800,
+        "process_food": 1200,
+        "collapsed": 0,
+        "item_decline": 5,
+        "walk": 3980
+      },
+      "deliberation_enabled": true,
+      "deliberation": {
+        "changed": 0,
+        "resampled": 0,
+        "evaluation_changed": 0,
+        "reviewed": 14,
+        "cost_total": 0.8328103459973359,
+        "decisions": 14,
+        "committed": 0,
+        "unobserved": 14,
+        "seconds_total": 0.0015605999999999999,
+        "held": 6
+      },
+      "personal_stock": 0,
+      "aid_request_outcomes": {
+        "given": 0,
+        "no_response_observed": 1,
+        "refuse": 3,
+        "request_not_executed": 0,
+        "unobserved": 0
+      },
+      "visual_aid": {
+        "candidates": 13,
+        "abandoned": 0,
+        "selected": 5,
+        "decisions": 9,
+        "transferred": 5
+      },
+      "nutrition": {
+        "unmet": 0,
+        "energy": 496.902195331304,
+        "excreted": 16.543669890817895,
+        "spent": 556.1549833961283,
+        "conversion_loss": 80.7991513836515,
+        "ingested": 879.999999999999
+      },
+      "inventory": 0,
+      "eaten": 22,
+      "actor": "npc_a",
+      "body": {
+        "mobility": 1,
+        "damage": 0,
+        "fat": 366.9585951688741,
+        "burst": 10,
+        "body_demand": 0.13616008143114147,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 446.902195331304,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.18099181083585572,
+          "accumulated": 0.18099181083586902,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "sugar": 27.751897713695502,
+        "strain": 0,
+        "amino": 2.191702448734372,
+        "tissue": 100
+      },
+      "energy_residual": -1.902748181237257E-09
+    },
+    {
+      "deliberation_state_present": true,
+      "actions": {
+        "request": 2,
+        "rest": 146760,
+        "item_accept": 0,
+        "pickup": 16,
+        "item_offer": 2,
+        "refuse": 3,
+        "give": 5,
+        "eat": 22,
+        "retrieve": 17,
+        "fish": 2468,
+        "process_food": 1440,
+        "collapsed": 0,
+        "item_decline": 0,
+        "walk": 15997
+      },
+      "deliberation_enabled": true,
+      "deliberation": {
+        "changed": 0,
+        "resampled": 0,
+        "evaluation_changed": 0,
+        "reviewed": 10,
+        "cost_total": 0.5956611698255961,
+        "decisions": 10,
+        "committed": 0,
+        "unobserved": 10,
+        "seconds_total": 0.0010396,
+        "held": 5
+      },
+      "personal_stock": 0,
+      "aid_request_outcomes": {
+        "given": 1,
+        "no_response_observed": 0,
+        "refuse": 1,
+        "request_not_executed": 0,
+        "unobserved": 0
+      },
+      "visual_aid": {
+        "candidates": 12,
+        "abandoned": 0,
+        "selected": 4,
+        "decisions": 6,
+        "transferred": 4
+      },
+      "nutrition": {
+        "unmet": 0,
+        "energy": 449.2600155825686,
+        "excreted": 1.8274180555418742,
+        "spent": 617.691807360679,
+        "conversion_loss": 81.62075900290772,
+        "ingested": 879.999999999999
+      },
+      "inventory": 0,
+      "eaten": 22,
+      "actor": "npc_b",
+      "body": {
+        "mobility": 0.9145756498119486,
+        "damage": 0,
+        "fat": 340.2447050714758,
+        "burst": 10,
+        "body_demand": 0.49004350261226953,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 399.2600155825686,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.3609733326455916,
+          "accumulated": 0.43874558279085735,
+          "fatigue": 0,
+          "wear": 0.07777225014531937,
+          "capacity": 0.9222277498546806
+        },
+        "sugar": 9.430180918318028,
+        "strain": 0,
+        "amino": 0,
+        "tissue": 99.58512959277479
+      },
+      "energy_residual": -1.6982728556769189E-09
+    },
+    {
+      "deliberation_state_present": true,
+      "actions": {
+        "request": 6,
+        "rest": 164621,
+        "item_accept": 0,
+        "pickup": 13,
+        "item_offer": 1,
+        "refuse": 8,
+        "give": 3,
+        "eat": 21,
+        "retrieve": 15,
+        "fish": 265,
+        "process_food": 600,
+        "collapsed": 0,
+        "item_decline": 3,
+        "walk": 4531
+      },
+      "deliberation_enabled": true,
+      "deliberation": {
+        "changed": 0,
+        "resampled": 0,
+        "evaluation_changed": 0,
+        "reviewed": 16,
+        "cost_total": 0.8600000000000003,
+        "decisions": 16,
+        "committed": 0,
+        "unobserved": 15,
+        "seconds_total": 0.3564912,
+        "held": 13
+      },
+      "personal_stock": 2,
+      "aid_request_outcomes": {
+        "given": 1,
+        "no_response_observed": 2,
+        "refuse": 2,
+        "request_not_executed": 1,
+        "unobserved": 0
+      },
+      "visual_aid": {
+        "candidates": 12,
+        "abandoned": 0,
+        "selected": 2,
+        "decisions": 7,
+        "transferred": 2
+      },
+      "nutrition": {
+        "unmet": 0,
+        "energy": 474.50736276665697,
+        "excreted": 1.59600561829359,
+        "spent": 555.8245645497927,
+        "conversion_loss": 78.4720670670807,
+        "ingested": 839.999999999999
+      },
+      "inventory": 0,
+      "eaten": 21,
+      "actor": "npc_c",
+      "body": {
+        "mobility": 1,
+        "damage": 0,
+        "fat": 350.1308223820603,
+        "burst": 10,
+        "body_demand": 0.14986486654597037,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 424.50736276665697,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.12810035092012673,
+          "accumulated": 0.12810035092013491,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "sugar": 22.074198037343205,
+        "strain": 0,
+        "amino": 2.3023423472535174,
+        "tissue": 100
+      },
+      "energy_residual": -1.8251014033410229E-09
+    },
+    {
+      "deliberation_state_present": true,
+      "actions": {
+        "request": 15,
+        "rest": 153785,
+        "item_accept": 1,
+        "pickup": 19,
+        "item_offer": 2,
+        "refuse": 4,
+        "give": 5,
+        "eat": 25,
+        "retrieve": 17,
+        "fish": 1980,
+        "process_food": 1320,
+        "collapsed": 0,
+        "item_decline": 0,
+        "walk": 6896
+      },
+      "deliberation_enabled": true,
+      "deliberation": {
+        "changed": 0,
+        "resampled": 0,
+        "evaluation_changed": 0,
+        "reviewed": 12,
+        "cost_total": 0.7315105497495549,
+        "decisions": 12,
+        "committed": 0,
+        "unobserved": 12,
+        "seconds_total": 0.0015851,
+        "held": 8
+      },
+      "personal_stock": 3,
+      "aid_request_outcomes": {
+        "given": 3,
+        "no_response_observed": 1,
+        "refuse": 11,
+        "request_not_executed": 0,
+        "unobserved": 0
+      },
+      "visual_aid": {
+        "candidates": 24,
+        "abandoned": 0,
+        "selected": 4,
+        "decisions": 8,
+        "transferred": 4
+      },
+      "nutrition": {
+        "unmet": 0,
+        "energy": 507.4825444924217,
+        "excreted": 97.46700144768405,
+        "spent": 571.4380011192488,
+        "conversion_loss": 94.01245294224704,
+        "ingested": 1000
+      },
+      "inventory": 0,
+      "eaten": 25,
+      "actor": "npc_d",
+      "body": {
+        "mobility": 1,
+        "damage": 0,
+        "fat": 378.21361880401105,
+        "burst": 10,
+        "body_demand": 0.0183178248284704,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 457.4825444924217,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.2476263147618021,
+          "accumulated": 0.2476263147618247,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "sugar": 22.96735277176012,
+        "strain": 0,
+        "amino": 6.3015729166505094,
+        "tissue": 100
+      },
+      "energy_residual": -1.6016059589674114E-09
+    }
+  ],
+  "aid": {
+    "visual_transfer_events": 15,
+    "give_event_statuses": {
+      "unavailable": 1,
+      "transferred": 20
+    },
+    "note": "Requested received and visual transferred are separate cumulative counters. Give actions/events are shown separately; events may be coalesced and are not a universal quantity ledger.",
+    "give_action_count": 21,
+    "give_transfer_events": 20,
+    "other_transfer_events": 5,
+    "requested_transfers_counter": 5,
+    "visual_transfers_counter": 15,
+    "transfers_from_counters": 20
+  },
+  "trade": {
+    "item_counts": {
+      "given": 0,
+      "offered": 22,
+      "dropped": 0,
+      "picked_up": 10,
+      "retrieved": 0,
+      "declined": 21,
+      "unavailable": 0,
+      "exchanged": 1,
+      "stored": 0,
+      "expired": 0
+    },
+    "negotiation_counts": {
+      "mismatch": 13,
+      "agreed": 1,
+      "started": 9,
+      "adjusted": 13,
+      "ended": 8,
+      "interrupted": 0
+    }
+  },
+  "food": {
+    "expired_fish": 3,
+    "initial": 283,
+    "consumed": 90,
+    "discarded": 3,
+    "ground": 264,
+    "added": 79,
+    "shared": 0
+  },
+  "daily_food_balance_residuals": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "baseline_reference": {
+    "native_main_timing": {
+      "gc_seconds": 25.6678699,
+      "seconds": 707.0435817,
+      "allocated_bytes": 104990638247
+    },
+    "deliberation": {
+      "latest_bounded_records": {
+        "npc_b": [
+          {
+            "source": "respond:8553000000:npc_b:npc_d:op:8552000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.7086885302468674,
+                "priority": -0.7086885302468674
+              }
+            ],
+            "evidence": null,
+            "us": 8553000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001148,
+            "refined": null,
+            "prior": {
+              "observed_us": 8553000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.348937768437249
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.6194688842186244,
+                "gain": 0.6744688842186245,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "respond:8617000000:npc_b:npc_d:op:8616000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.7228455036766436,
+                "priority": -0.7228455036766436
+              }
+            ],
+            "evidence": null,
+            "us": 8617000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001473,
+            "refined": null,
+            "prior": {
+              "observed_us": 8617000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.348902718627821
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.6194513593139105,
+                "gain": 0.6744513593139105,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "visual-aid:8618000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_d:kind:1",
+                "score": -0.9460251927466654,
+                "priority": -0.2528780121867201
+              },
+              {
+                "method": "visual_give:npc_d:kind:7",
+                "score": -1.8586620269014875,
+                "priority": -1.1655148463415421
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 8618000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.62E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 8618000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.348902718627821
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.6194513593139105,
+                "gain": 0.6744513593139105,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "respond:8681000000:npc_b:npc_d:op:8680000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.7385726564072491,
+                "priority": -0.7385726564072491
+              }
+            ],
+            "evidence": null,
+            "us": 8681000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001357,
+            "refined": null,
+            "prior": {
+              "observed_us": 8681000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3488711727489433
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.6194355863744716,
+                "gain": 0.6744355863744717,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "visual-aid:8682000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_d:kind:7",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_d:kind:1",
+                "score": -0.9047850160877511,
+                "priority": -0.21163783552780577
+              },
+              {
+                "method": "visual_give:npc_d:kind:7",
+                "score": -1.6519162813469863,
+                "priority": -0.958769100787041
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 8682000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.42E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 8682000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3488711727489433
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.6194355863744716,
+                "gain": 0.6744355863744717,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "visual_give:npc_d:kind:7"
+          },
+          {
+            "source": "visual-aid:9622000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_c:kind:1",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_c:kind:1",
+                "score": -1.092013870658254,
+                "priority": -0.3988666900983088
+              },
+              {
+                "method": "visual_give:npc_c:kind:7",
+                "score": -2.890615276542652,
+                "priority": -2.1974680959827064
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9622000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.33E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 9622000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.656050433278783
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52606,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.7655252166393915,
+                "gain": 0.8280252166393915,
+                "cost": 0.0625,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.0125,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.0625,
+            "reviewed": true,
+            "final": "visual_give:npc_c:kind:1"
+          },
+          {
+            "source": "visual-aid:17596000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -1.8038914421208871,
+                "priority": -0.4175970810009966
+              },
+              {
+                "method": "visual_give:npc_a:kind:3",
+                "score": -1.6897909878253004,
+                "priority": -0.3034966267054098
+              },
+              {
+                "method": "visual_give:npc_c:kind:1",
+                "score": -2.0744691576912313,
+                "priority": -0.7834849763756657
+              },
+              {
+                "method": "visual_give:npc_c:kind:3",
+                "score": -1.8969958350834948,
+                "priority": -0.5107014739636042
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 17596000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001288,
+            "refined": null,
+            "prior": {
+              "observed_us": 17596000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.9339301475544113
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.9044650737772056,
+                "gain": 0.9669650737772056,
+                "cost": 0.0625,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.0125,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.0625,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "respond:17631000000:npc_b:npc_c:op:17630000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "give:npc_c",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_c",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_c",
+                "score": 0.3154226974990563,
+                "priority": 0.3154226974990563
+              }
+            ],
+            "evidence": null,
+            "us": 17631000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001468,
+            "refined": null,
+            "prior": {
+              "observed_us": 17631000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.9457405486151242
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.9178702743075621,
+                "gain": 0.9728702743075621,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "give:npc_c"
+          },
+          {
+            "source": "visual-aid:73424000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_a:kind:1",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -0.25445715340781194,
+                "priority": -0.25445715340781194
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 73424000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001063,
+            "refined": null,
+            "prior": {
+              "observed_us": 73424000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 2.262711801983695
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 1.0612346682228602,
+                "gain": 1.1313559009918475,
+                "cost": 0.0701212327689872,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.0201212327689872,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.0701212327689872,
+            "reviewed": true,
+            "final": "visual_give:npc_a:kind:1"
+          },
+          {
+            "source": "visual-aid:73724000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_a:kind:1",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -0.43711473075288776,
+                "priority": -0.5324249105572126
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 73724000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001119,
+            "refined": null,
+            "prior": {
+              "observed_us": 73724000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.958111610279101
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_b",
+              "expected": {
+                "net": 0.9085158680829416,
+                "gain": 0.9790558051395505,
+                "cost": 0.07053993705660884,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02053993705660884,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07053993705660884,
+            "reviewed": true,
+            "final": "visual_give:npc_a:kind:1"
+          }
+        ],
+        "npc_a": [
+          {
+            "source": "visual-aid:8748000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_d:kind:4",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_d:kind:1",
+                "score": -1.2795521503475618,
+                "priority": -0.5864049697876164
+              },
+              {
+                "method": "visual_give:npc_d:kind:4",
+                "score": -1.7817379259111812,
+                "priority": -1.0885907453512358
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 8748000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 8.42E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 8748000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.5296278054378516
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.7098139027189257,
+                "gain": 0.7648139027189258,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "visual_give:npc_d:kind:4"
+          },
+          {
+            "source": "respond:9027000000:npc_a:npc_c:op:9026000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_c",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_c",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_c",
+                "score": -0.18319324709746723,
+                "priority": -0.18319324709746723
+              }
+            ],
+            "evidence": null,
+            "us": 9027000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001044,
+            "refined": null,
+            "prior": {
+              "observed_us": 9027000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.5076825403740062
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.703841270187003,
+                "gain": 0.7538412701870031,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_c"
+          },
+          {
+            "source": "visual-aid:9048000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -0.5257312876751935,
+                "priority": -0.5257312876751935
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9048000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 8.05E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 9048000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.508333734836432
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.694166867418216,
+                "gain": 0.754166867418216,
+                "cost": 0.060000000000000005,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.01,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.060000000000000005,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:9112000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_c:kind:1",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -1.1865124947890622,
+                "priority": -0.493365314229117
+              },
+              {
+                "method": "visual_give:npc_c:kind:1",
+                "score": -1.1743604369315253,
+                "priority": -0.4812132563715801
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9112000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001089,
+            "refined": null,
+            "prior": {
+              "observed_us": 9112000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.5080970505940647
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.6915485252970324,
+                "gain": 0.7540485252970324,
+                "cost": 0.0625,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.0125,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.0625,
+            "reviewed": true,
+            "final": "visual_give:npc_c:kind:1"
+          },
+          {
+            "source": "respond:9259000000:npc_a:npc_b:op:9258000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "give:npc_b",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_b",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_b",
+                "score": 0.07409599710017771,
+                "priority": 0.07409599710017771
+              }
+            ],
+            "evidence": null,
+            "us": 9259000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001244,
+            "refined": null,
+            "prior": {
+              "observed_us": 9259000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4902171091802412
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.6951085545901206,
+                "gain": 0.7451085545901206,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "give:npc_b"
+          },
+          {
+            "source": "respond:9449000000:npc_a:npc_d:op:9448000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "give:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.005936257336795481,
+                "priority": -0.005936257336795481
+              }
+            ],
+            "evidence": null,
+            "us": 9449000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001338,
+            "refined": null,
+            "prior": {
+              "observed_us": 9449000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4673426823613598
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.6836713411806798,
+                "gain": 0.7336713411806799,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "give:npc_d"
+          },
+          {
+            "source": "visual-aid:9476000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:4",
+                "score": -1.987047823136555,
+                "priority": -1.2939006425766095
+              },
+              {
+                "method": "visual_give:npc_c:kind:4",
+                "score": -1.2418133376397582,
+                "priority": -0.5486661570798129
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9476000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001151,
+            "refined": null,
+            "prior": {
+              "observed_us": 9476000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4606236128385048
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.6603118064192524,
+                "gain": 0.7303118064192524,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:9540000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_c:kind:4",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_c:kind:4",
+                "score": -1.2455119374052432,
+                "priority": -0.5523647568452978
+              },
+              {
+                "method": "visual_give:npc_d:kind:4",
+                "score": -2.0402013627581477,
+                "priority": -1.4423643620025273
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9540000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001161,
+            "refined": null,
+            "prior": {
+              "observed_us": 9540000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4601618810183958
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.6600809405091979,
+                "gain": 0.7300809405091979,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "visual_give:npc_c:kind:4"
+          },
+          {
+            "source": "respond:9769000000:npc_a:npc_d:op:9768000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "give:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.6943347641296552,
+                "priority": -0.6943347641296552
+              }
+            ],
+            "evidence": null,
+            "us": 9769000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001409,
+            "refined": null,
+            "prior": {
+              "observed_us": 9769000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.5295042120169247
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.7147521060084623,
+                "gain": 0.7647521060084623,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "give:npc_d"
+          },
+          {
+            "source": "visual-aid:17660000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:3",
+                "score": -0.8632940317750247,
+                "priority": -0.8632940317750247
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 17660000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001061,
+            "refined": null,
+            "prior": {
+              "observed_us": 17660000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.9521081573627432
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.9210540786813716,
+                "gain": 0.9760540786813716,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "respond:52561000000:npc_a:npc_d:op:52560000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": 0.194848128897362,
+                "priority": 0.194848128897362
+              }
+            ],
+            "evidence": null,
+            "us": 52561000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 7.89E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 52561000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.5809344566629466
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.7401568823341377,
+                "gain": 0.7904672283314733,
+                "cost": 0.05031034599733563,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.0003103459973356254,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05031034599733563,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "visual-aid:73427000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_b:kind:1",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -0.3664232118923268,
+                "priority": -0.3664232118923268
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 73427000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 7.66E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 73427000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.8616674131673656
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52284,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.8608337065836829,
+                "gain": 0.9308337065836828,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "visual_give:npc_b:kind:1"
+          },
+          {
+            "source": "visual-aid:73855000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -0.2964967876306295,
+                "priority": -0.39180696743495436
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 73855000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 7.51E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 73855000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.6456100642149756
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.7528050321074877,
+                "gain": 0.8228050321074878,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:104032000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_c:kind:3",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_c:kind:3",
+                "score": -0.42090173476825365,
+                "priority": -0.42090173476825365
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 104032000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 8.67E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 104032000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.824513416375359
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_a",
+              "expected": {
+                "net": 0.8422567081876795,
+                "gain": 0.9122567081876795,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "visual_give:npc_c:kind:3"
+          }
+        ],
+        "npc_d": [
+          {
+            "source": "visual-aid:8725000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_b:kind:7",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -1.4861557175441182,
+                "priority": -0.793008536984173
+              },
+              {
+                "method": "visual_give:npc_b:kind:7",
+                "score": -1.6766685349627792,
+                "priority": -0.9835213544028338
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 8725000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 8.17E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 8725000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4195960346405578
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52096,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.6572980173202789,
+                "gain": 0.7097980173202789,
+                "cost": 0.052500000000000005,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.0025,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.052500000000000005,
+            "reviewed": true,
+            "final": "visual_give:npc_b:kind:7"
+          },
+          {
+            "source": "visual-aid:9025000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -2.521812551650987,
+                "priority": -0.7300530824229319
+              },
+              {
+                "method": "visual_give:npc_b:kind:4",
+                "score": -3.1892427413881412,
+                "priority": -1.3974832721600863
+              },
+              {
+                "method": "visual_give:npc_b:kind:7",
+                "score": -3.659900881927986,
+                "priority": -1.963451592504256
+              },
+              {
+                "method": "visual_give:npc_c:kind:1",
+                "score": -2.5028846695596476,
+                "priority": -0.7111252003315924
+              },
+              {
+                "method": "visual_give:npc_c:kind:4",
+                "score": -3.138669338531728,
+                "priority": -1.346909869303673
+              },
+              {
+                "method": "visual_give:npc_c:kind:7",
+                "score": -3.2760184137506823,
+                "priority": -1.484258944522627
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9025000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.000101,
+            "refined": null,
+            "prior": {
+              "observed_us": 9025000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.653596418123259
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52248,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.7667982090616294,
+                "gain": 0.8267982090616295,
+                "cost": 0.060000000000000005,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.01,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.060000000000000005,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:9089000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -1.6015960334357349,
+                "priority": -0.5029837447676251
+              },
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -2.2381538154123604,
+                "priority": -1.1395415267442508
+              },
+              {
+                "method": "visual_give:npc_a:kind:7",
+                "score": -2.385743640014784,
+                "priority": -1.2871313513466742
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9089000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.00012,
+            "refined": null,
+            "prior": {
+              "observed_us": 9089000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.6261027238650303
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52248,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.7580513619325151,
+                "gain": 0.8130513619325151,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:9153000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_a:kind:1",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -1.6166112150945517,
+                "priority": -0.5179989264264421
+              },
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -2.2543376539258473,
+                "priority": -1.1557253652577375
+              },
+              {
+                "method": "visual_give:npc_a:kind:7",
+                "score": -2.406592665964355,
+                "priority": -1.3079803772962453
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9153000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.94E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 9153000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.6022663929892749
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52248,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.7461331964946374,
+                "gain": 0.8011331964946374,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "visual_give:npc_a:kind:1"
+          },
+          {
+            "source": "visual-aid:9645000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -1.8625953836978026,
+                "priority": -0.763983095029693
+              },
+              {
+                "method": "visual_give:npc_b:kind:4",
+                "score": -2.532245708761282,
+                "priority": -1.4336334200931724
+              },
+              {
+                "method": "visual_give:npc_b:kind:7",
+                "score": -3.085013104032986,
+                "priority": -2.081710995169201
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9645000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.000101,
+            "refined": null,
+            "prior": {
+              "observed_us": 9645000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.5162072997141058
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52410,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.6981036498570529,
+                "gain": 0.7581036498570529,
+                "cost": 0.060000000000000005,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.01,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.060000000000000005,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:9709000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_a:kind:7",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -1.3209779701689526,
+                "priority": -0.3176758613051677
+              },
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -2.0076101762910037,
+                "priority": -0.9089978876228938
+              },
+              {
+                "method": "visual_give:npc_a:kind:7",
+                "score": -2.3707800055896717,
+                "priority": -1.272167716921562
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9709000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.99E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 9709000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4981720473775293
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52410,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.6790860236887646,
+                "gain": 0.7490860236887646,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "visual_give:npc_a:kind:7"
+          },
+          {
+            "source": "visual-aid:35170000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -1.337469273045991,
+                "priority": -0.334167164182206
+              },
+              {
+                "method": "visual_give:npc_a:kind:3",
+                "score": -1.3328871427482891,
+                "priority": -0.23427485408017928
+              },
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -2.0357064096829034,
+                "priority": -0.9370941210147935
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 35170000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.22E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 35170000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.7144475333660412
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.7872237666830206,
+                "gain": 0.8572237666830206,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "respond:52367000000:npc_d:npc_b:op:52366000000:npc_b",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_b",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_b",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_b",
+                "score": 0.9802185168048889,
+                "priority": 0.9802185168048889
+              }
+            ],
+            "evidence": null,
+            "us": 52367000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 7.34E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 52367000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.7956222136064968
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.8278111068032483,
+                "gain": 0.8978111068032484,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "refuse:npc_b"
+          },
+          {
+            "source": "visual-aid:52562000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_a:kind:3",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:3",
+                "score": -0.16585068953714446,
+                "priority": -0.16585068953714446
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 52562000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.77E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 52562000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.9295801884720865
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52466,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.9097900942360432,
+                "gain": 0.9647900942360432,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "visual_give:npc_a:kind:3"
+          },
+          {
+            "source": "respond:121153000000:npc_d:npc_c:op:121152000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_c",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_c",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_c",
+                "score": 0.3035381263277323,
+                "priority": 0.3035381263277323
+              }
+            ],
+            "evidence": null,
+            "us": 121153000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 7.24E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 121153000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.9673161972232969
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52816,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.9216521279958446,
+                "gain": 0.9836580986116484,
+                "cost": 0.06200597061580381,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.01200597061580381,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.06200597061580381,
+            "reviewed": true,
+            "final": "refuse:npc_c"
+          },
+          {
+            "source": "respond:121154000000:npc_d:npc_a:op:121152000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_a",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_a",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_a",
+                "score": 0.8608818928504056,
+                "priority": 0.8608818928504056
+              }
+            ],
+            "evidence": null,
+            "us": 121154000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.00012,
+            "refined": null,
+            "prior": {
+              "observed_us": 121154000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.9672597466726636
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52816,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.9116252942025809,
+                "gain": 0.9836298733363318,
+                "cost": 0.07200457913375094,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.022004579133750944,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07200457913375094,
+            "reviewed": true,
+            "final": "refuse:npc_a"
+          },
+          {
+            "source": "respond:138845000000:npc_d:npc_a:op:138844000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_a",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_a",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_a",
+                "score": 0.3489488437281009,
+                "priority": 0.3489488437281009
+              }
+            ],
+            "evidence": null,
+            "us": 138845000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 8.31E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 138845000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.041458176042413
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_d",
+              "expected": {
+                "net": 0.47072908802120655,
+                "gain": 0.5207290880212065,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_a"
+          }
+        ],
+        "npc_c": [
+          {
+            "source": "respond:7869000000:npc_c:npc_d:op:7868000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.9007815552950371,
+                "priority": -0.9007815552950371
+              }
+            ],
+            "evidence": null,
+            "us": 7869000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.2293163,
+            "refined": null,
+            "prior": {
+              "observed_us": 7869000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3502311771393547
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6251155885696773,
+                "gain": 0.6751155885696773,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "respond:8168000000:npc_c:npc_d:op:8167000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.9007522567703109,
+                "priority": -0.9007522567703109
+              }
+            ],
+            "evidence": null,
+            "us": 8168000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001529,
+            "refined": null,
+            "prior": {
+              "observed_us": 8168000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.349933937733971
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6249669688669854,
+                "gain": 0.6749669688669855,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "respond:8296000000:npc_c:npc_d:op:8295000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.901162396146506,
+                "priority": -0.901162396146506
+              }
+            ],
+            "evidence": null,
+            "us": 8296000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.000145,
+            "refined": null,
+            "prior": {
+              "observed_us": 8296000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3498524878906264
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6249262439453132,
+                "gain": 0.6749262439453132,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "visual-aid:8462000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_d:kind:7",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_d:kind:4",
+                "score": -1.081899912544291,
+                "priority": -0.3887527319843456
+              },
+              {
+                "method": "visual_give:npc_d:kind:7",
+                "score": -1.3741823231829873,
+                "priority": -0.681035142623042
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 8462000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.000207,
+            "refined": null,
+            "prior": {
+              "observed_us": 8462000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3497865086540617
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6198932543270308,
+                "gain": 0.6748932543270308,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "visual_give:npc_d:kind:7"
+          },
+          {
+            "source": "visual-aid:8762000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:4",
+                "score": -0.9291657645293564,
+                "priority": -0.9291657645293564
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 8762000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 6.96E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 8762000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.367178654050052
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6285893270250259,
+                "gain": 0.683589327025026,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:8890000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -0.9137824777050562,
+                "priority": -0.9137824777050562
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 8890000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 7.15E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 8890000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3684293563211956
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6292146781605977,
+                "gain": 0.6842146781605978,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:9018000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -0.878908074643688,
+                "priority": -0.878908074643688
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9018000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001019,
+            "refined": null,
+            "prior": {
+              "observed_us": 9018000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3702008985329084
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6301004492664541,
+                "gain": 0.6851004492664542,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "visual-aid:9082000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -1.5545948923809707,
+                "priority": -0.8614477118210254
+              },
+              {
+                "method": "visual_give:npc_b:kind:4",
+                "score": -1.4611598492169349,
+                "priority": -0.7680126686569896
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9082000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 9.91E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 9082000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3681504087371352
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6240752043685676,
+                "gain": 0.6840752043685676,
+                "cost": 0.060000000000000005,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.01,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.060000000000000005,
+            "reviewed": true,
+            "final": "continue"
+          },
+          {
+            "source": "respond:9129000000:npc_c:npc_d:op:9128000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.9006763611768684,
+                "priority": -0.9006763611768684
+              }
+            ],
+            "evidence": null,
+            "us": 9129000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001285,
+            "refined": null,
+            "prior": {
+              "observed_us": 9129000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3663013661722427
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6331506830861213,
+                "gain": 0.6831506830861214,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "visual-aid:9146000000:npc_c",
+            "observation": "no_new_material",
+            "tentative": "visual_give:npc_a:kind:1",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_a:kind:1",
+                "score": -1.0557748207262119,
+                "priority": -0.3626276401662666
+              },
+              {
+                "method": "visual_give:npc_a:kind:4",
+                "score": -1.2633780281125417,
+                "priority": -0.5702308475525965
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": null,
+            "us": 9146000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001219,
+            "refined": null,
+            "prior": {
+              "observed_us": 9146000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3663013661722427
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6131506830861213,
+                "gain": 0.6831506830861214,
+                "cost": 0.07,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.02,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.07,
+            "reviewed": true,
+            "final": "visual_give:npc_a:kind:1"
+          },
+          {
+            "source": "respond:9193000000:npc_c:npc_d:op:9192000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "give:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -0.9080576599608438,
+                "priority": -0.9080576599608438
+              }
+            ],
+            "evidence": null,
+            "us": 9193000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001148,
+            "refined": null,
+            "prior": {
+              "observed_us": 9193000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3646342996002092
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6273171498001046,
+                "gain": 0.6823171498001046,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "give:npc_d"
+          },
+          {
+            "source": "respond:9321000000:npc_c:npc_d:op:9320000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -1.3523211274936868,
+                "priority": -1.3523211274936868
+              }
+            ],
+            "evidence": null,
+            "us": 9321000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 7.01E-05,
+            "refined": null,
+            "prior": {
+              "observed_us": 9321000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3731157648074948
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52352,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6365578824037473,
+                "gain": 0.6865578824037474,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "respond:9385000000:npc_c:npc_d:op:9384000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -1.4171878114080185,
+                "priority": -1.4171878114080185
+              }
+            ],
+            "evidence": null,
+            "us": 9385000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001146,
+            "refined": null,
+            "prior": {
+              "observed_us": 9385000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.3716863439457765
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 52352,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6358431719728882,
+                "gain": 0.6858431719728882,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "respond:9577000000:npc_c:npc_d:op:9576000000:npc_d",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_d",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_d",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_d",
+                "score": -1.4482475526353384,
+                "priority": -1.4482475526353384
+              }
+            ],
+            "evidence": null,
+            "us": 9577000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001026,
+            "refined": null,
+            "prior": {
+              "observed_us": 9577000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4334069389439406
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51973,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6667034694719702,
+                "gain": 0.7167034694719703,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_d"
+          },
+          {
+            "source": "respond:9583000000:npc_c:npc_a:op:9582000000:npc_a",
+            "observation": "no_new_material",
+            "tentative": "refuse:npc_a",
+            "changed": false,
+            "rough": [
+              {
+                "method": "refuse:npc_a",
+                "score": 0,
+                "priority": 0
+              },
+              {
+                "method": "give:npc_a",
+                "score": -1.076972548191443,
+                "priority": -1.076972548191443
+              }
+            ],
+            "evidence": null,
+            "us": 9583000000,
+            "channel": "aid_response",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0001164,
+            "refined": null,
+            "prior": {
+              "observed_us": 9583000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.4334069389439406
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51973,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.6667034694719702,
+                "gain": 0.7167034694719703,
+                "cost": 0.05,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.05,
+            "reviewed": true,
+            "final": "refuse:npc_a"
+          },
+          {
+            "source": "visual-aid:17825000000:npc_c",
+            "observation": "owner_taste_recalled",
+            "tentative": "continue",
+            "changed": false,
+            "rough": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -1.913471425352407,
+                "priority": -0.8148591366842972
+              },
+              {
+                "method": "visual_give:npc_b:kind:3",
+                "score": -1.7374177541771676,
+                "priority": -0.6388054655090579
+              },
+              {
+                "method": "visual_give:npc_b:kind:4",
+                "score": -2.0629003740600496,
+                "priority": -0.9642880853919399
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "evidence": [
+              {
+                "samples": 3,
+                "recalled_units": 0.9999999999999999,
+                "kind": 1,
+                "coarse_units": 1
+              },
+              {
+                "samples": 1,
+                "recalled_units": 1,
+                "kind": 3,
+                "coarse_units": 1
+              },
+              {
+                "samples": 1,
+                "recalled_units": 1,
+                "kind": 4,
+                "coarse_units": 1
+              }
+            ],
+            "us": 17825000000,
+            "channel": "visual_aid",
+            "configured_rule": "aid_deliberation_one_review",
+            "seconds": 0.0044676,
+            "refined": [
+              {
+                "method": "visual_give:npc_b:kind:1",
+                "score": -1.913471425352407,
+                "priority": -0.8148591366842972
+              },
+              {
+                "method": "visual_give:npc_b:kind:3",
+                "score": -1.7374177541771676,
+                "priority": -0.6388054655090579
+              },
+              {
+                "method": "visual_give:npc_b:kind:4",
+                "score": -2.0629003740600496,
+                "priority": -0.9642880853919399
+              },
+              {
+                "method": "continue",
+                "score": 0,
+                "priority": 0
+              }
+            ],
+            "prior": {
+              "observed_us": 17825000000,
+              "branches": [
+                {
+                  "label": "useful_recall",
+                  "gains": {
+                    "avoided_loss": 1.7141908044387406
+                  },
+                  "probability": 0.5,
+                  "losses": {}
+                },
+                {
+                  "label": "no_useful_recall",
+                  "gains": {},
+                  "probability": 0.5,
+                  "losses": {}
+                }
+              ],
+              "unit": "aid_subjective_value",
+              "horizon_seconds": 51840,
+              "owner": "npc_c",
+              "expected": {
+                "net": 0.8020954022193703,
+                "gain": 0.8570954022193703,
+                "cost": 0.055,
+                "loss": 0
+              },
+              "costs": {
+                "delay": 0.005,
+                "thinking": 0.05
+              }
+            },
+            "cost": 0.055,
+            "reviewed": true,
+            "final": "continue"
+          }
+        ]
+      },
+      "daily_snapshot_unique_records": 52,
+      "record_coverage_of_decisions": 1,
+      "captured_changed_records": [],
+      "state_actors": 4,
+      "totals": {
+        "changed": 0,
+        "resampled": null,
+        "evaluation_changed": null,
+        "reviewed": 52,
+        "cost_total": 3.019982065572487,
+        "decisions": 52,
+        "committed": 0,
+        "unobserved": 51,
+        "seconds_total": 0.2391486,
+        "held": 32
+      },
+      "missing_note": "Absent state means not recorded; it is not a measured zero."
+    },
+    "run_directory": "C:\\Users\\ken_m\\Documents\\Codex\\aid-deliberation-lw-10d-20261130",
+    "integrated_measurement": {
+      "gc_seconds": 17.3687663,
+      "process_peak_rss_bytes": 3278716928,
+      "compilation_included": true,
+      "call_seconds": 657.0922271,
+      "allocated_bytes": 89559175170
+    },
+    "days": 10,
+    "aid": {
+      "visual_transfer_events": 15,
+      "give_event_statuses": {
+        "unavailable": 1,
+        "transferred": 20
+      },
+      "note": "Requested received and visual transferred are separate cumulative counters. Give actions/events are shown separately; events may be coalesced and are not a universal quantity ledger.",
+      "give_action_count": 21,
+      "give_transfer_events": 20,
+      "other_transfer_events": 5,
+      "requested_transfers_counter": 5,
+      "visual_transfers_counter": 15,
+      "transfers_from_counters": 20
+    },
+    "trade": {
+      "item_counts": {
+        "given": 0,
+        "offered": 22,
+        "dropped": 0,
+        "picked_up": 10,
+        "retrieved": 0,
+        "declined": 21,
+        "unavailable": 0,
+        "exchanged": 1,
+        "stored": 0,
+        "expired": 0
+      },
+      "negotiation_counts": {
+        "mismatch": 13,
+        "agreed": 1,
+        "started": 9,
+        "adjusted": 13,
+        "ended": 8,
+        "interrupted": 0
+      }
+    }
+  },
+  "comparison_note": "Separate runs can differ in code, behavior, compilation and machine load. Timing differences are descriptive, not the isolated cost of deliberation.",
+  "timing_note": "Checkpoint gaps are saved-file wall-time intervals, including saving and scheduling, not per-day CPU time. Deliberation seconds_total is elapsed call time, not CPU time, and may include compilation."
+}

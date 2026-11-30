@@ -1,0 +1,845 @@
+{
+    "old_input_vs_new_input": {
+        "new_leaves": 2212,
+        "old_leaves": 2212,
+        "equal": true
+    },
+    "new_event_count": 29922,
+    "old_event_count": 29922,
+    "top_level": {
+        "food_resources": {
+            "new_leaves": 991,
+            "old_leaves": 991,
+            "equal": true
+        },
+        "ambient_vision": {
+            "new_leaves": 5,
+            "old_leaves": 5,
+            "equal": true
+        },
+        "home_activity": {
+            "new_leaves": 159,
+            "old_leaves": 159,
+            "equal": true
+        },
+        "movement_inertia": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "discarded_food": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "daily": {
+            "new_leaves": 1170594,
+            "old_leaves": 1163521,
+            "equal": false
+        },
+        "reposition": {
+            "new_leaves": 907,
+            "old_leaves": 907,
+            "equal": true
+        },
+        "general_sleep": {
+            "new_leaves": 55343,
+            "old_leaves": 55343,
+            "equal": true
+        },
+        "social_relationships": {
+            "new_leaves": 55057,
+            "old_leaves": 54265,
+            "equal": false
+        },
+        "world_hazards": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "replenished_food": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "observed_cues": {
+            "new_leaves": 1074,
+            "old_leaves": 1074,
+            "equal": true
+        },
+        "incidental_items": {
+            "new_leaves": 6760,
+            "old_leaves": 6760,
+            "equal": true
+        },
+        "dropped_cargo": {
+            "new_leaves": 3,
+            "old_leaves": 3,
+            "equal": true
+        },
+        "safety_methods": {
+            "new_leaves": 36,
+            "old_leaves": 36,
+            "equal": true
+        },
+        "expired_fish": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "running": {
+            "new_leaves": 16,
+            "old_leaves": 16,
+            "equal": true
+        },
+        "final_agents": {
+            "new_leaves": 7023,
+            "old_leaves": 7023,
+            "equal": true
+        },
+        "sleep_action_models": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "food_body": {
+            "new_leaves": 81,
+            "old_leaves": 81,
+            "equal": true
+        },
+        "ground_perception": {
+            "new_leaves": 8354,
+            "old_leaves": 8354,
+            "equal": true
+        },
+        "body_purpose": {
+            "new_leaves": 36,
+            "old_leaves": 36,
+            "equal": true
+        },
+        "consumed": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "climbing": {
+            "new_leaves": 16,
+            "old_leaves": 16,
+            "equal": true
+        },
+        "world_checkpoint": {
+            "new_leaves": 19362,
+            "old_leaves": 19362,
+            "equal": true
+        },
+        "day_starts": {
+            "new_leaves": 475776,
+            "old_leaves": 475776,
+            "equal": true
+        },
+        "exploration_horizon": {
+            "new_leaves": 24,
+            "old_leaves": 24,
+            "equal": true
+        },
+        "retired_action_paths": {
+            "new_leaves": 4,
+            "old_leaves": 4,
+            "equal": true
+        },
+        "counts": {
+            "new_leaves": 67,
+            "old_leaves": 67,
+            "equal": true
+        },
+        "ground_wear": {
+            "new_leaves": 13905,
+            "old_leaves": 13905,
+            "equal": true
+        },
+        "shared_storage": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "initial_food": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "ended_us": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "ground": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "orientation": {
+            "new_leaves": 9332,
+            "old_leaves": 9332,
+            "equal": true
+        },
+        "replenishments": {
+            "new_leaves": 347,
+            "old_leaves": 347,
+            "equal": true
+        },
+        "mb_map": {
+            "new_leaves": 462856,
+            "old_leaves": 462856,
+            "equal": true
+        },
+        "repetition_pressure": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "home_observation": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "skyline": {
+            "new_leaves": 15064,
+            "old_leaves": 15064,
+            "equal": true
+        },
+        "body_field": {
+            "new_leaves": 8,
+            "old_leaves": 8,
+            "equal": true
+        },
+        "safety": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "wildlife": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "experience_bundles": {
+            "new_leaves": 582,
+            "old_leaves": 582,
+            "equal": true
+        },
+        "shared_stock": {
+            "new_leaves": 1,
+            "old_leaves": 1,
+            "equal": true
+        },
+        "digestion": {
+            "new_leaves": 1562,
+            "old_leaves": 1562,
+            "equal": true
+        },
+        "ground_continuity": {
+            "new_leaves": 1449,
+            "old_leaves": 1449,
+            "equal": true
+        },
+        "relation_field": {
+            "new_leaves": 3690,
+            "old_leaves": 3690,
+            "equal": true
+        },
+        "ground_effects": {
+            "new_leaves": 1848,
+            "old_leaves": 1848,
+            "equal": true
+        },
+        "events": {
+            "new_leaves": 389094,
+            "old_leaves": 389094,
+            "equal": true
+        },
+        "selection_trails": {
+            "new_leaves": 8212,
+            "old_leaves": 8212,
+            "equal": true
+        },
+        "social_response": {
+            "new_leaves": 3655,
+            "old_leaves": 3501,
+            "equal": false
+        },
+        "portable_items": {
+            "new_leaves": 2301,
+            "old_leaves": 2301,
+            "equal": true
+        },
+        "parent_breadth": {
+            "new_leaves": 28,
+            "old_leaves": 28,
+            "equal": true
+        }
+    },
+    "new_run": "C:/Users/ken_m/Documents/Codex/aid-reconsider-softmax-lw-10d-20261130",
+    "old_days": 10,
+    "daily_fields": {
+        "incidental_items": {
+            "all_equal": true,
+            "new_leaves": 63511,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 63511,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "food_resources": {
+            "all_equal": true,
+            "new_leaves": 8439,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 8439,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "shared_stock": {
+            "all_equal": true,
+            "new_leaves": 10,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 10,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "counts": {
+            "all_equal": true,
+            "new_leaves": 656,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 656,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "sleep": {
+            "all_equal": true,
+            "new_leaves": 3836,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 3836,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "processing_teacher": {
+            "all_equal": true,
+            "new_leaves": 570,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 570,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "digestion": {
+            "all_equal": true,
+            "new_leaves": 11182,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 11182,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "home_activity": {
+            "all_equal": true,
+            "new_leaves": 4140,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 4140,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "discarded_food": {
+            "all_equal": true,
+            "new_leaves": 10,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 10,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "ground": {
+            "all_equal": true,
+            "new_leaves": 10,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 10,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "social_relationships": {
+            "all_equal": false,
+            "new_leaves": 509445,
+            "different_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "matched_days": [
+            ],
+            "old_leaves": 502372,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "consumed": {
+            "all_equal": true,
+            "new_leaves": 10,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 10,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "portable_items": {
+            "all_equal": true,
+            "new_leaves": 21612,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 21612,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "physical": {
+            "all_equal": true,
+            "new_leaves": 547153,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 547153,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        },
+        "replenished_food": {
+            "all_equal": true,
+            "new_leaves": 10,
+            "different_days": [
+            ],
+            "matched_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "old_leaves": 10,
+            "present_in_both_days": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ]
+        }
+    },
+    "comparison": "Julia isequal on parsed JSON values; order preserved for arrays, object-key order ignored; no tolerance",
+    "event_fields": {
+        "landmark_color": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "item_id": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "position": {
+            "new_leaves": 29925,
+            "old_leaves": 29925,
+            "equal": true
+        },
+        "method": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "us": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "purpose_family": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "incidental_item": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "configured_rule": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "food_facility_id": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "target": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "route": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "selection_mode": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "direction": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "status": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "action": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "actor": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        },
+        "phase": {
+            "new_leaves": 29922,
+            "old_leaves": 29922,
+            "equal": true
+        }
+    },
+    "old_run": "C:/Users/ken_m/Documents/Codex/aid-deliberation-lw-10d-20261130",
+    "new_days": 10,
+    "not_checked": [
+        "binary checkpoint RNG state",
+        "all serialized internal states",
+        "object alias identity"
+    ]
+}
