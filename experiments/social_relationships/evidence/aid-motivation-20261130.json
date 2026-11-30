@@ -1,0 +1,198 @@
+{
+    "retention_one": {
+        "repulsion": 0,
+        "feasible": true,
+        "method": "give:npc_b",
+        "components": {
+            "anxiety": 0,
+            "prior_refusal": 0,
+            "relation": 0,
+            "own_need": 0,
+            "retention": -1,
+            "appearance": 0
+        },
+        "base": -1,
+        "MB": {
+            "trade_offer": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "trade_response": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "aid": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            }
+        },
+        "temperature": 1,
+        "probability": 0.2689414213699951,
+        "prior": 0,
+        "learned": 0,
+        "relation_weight": 0,
+        "method_penalty": 0,
+        "action": "give",
+        "log_weight": -1,
+        "context": {
+            "need": 0
+        }
+    },
+    "neutral": {
+        "repulsion": 0,
+        "feasible": true,
+        "method": "give:npc_b",
+        "components": {
+            "anxiety": 0,
+            "prior_refusal": 0,
+            "relation": 0,
+            "own_need": 0,
+            "retention": 0,
+            "appearance": 0
+        },
+        "base": 0,
+        "MB": {
+            "trade_offer": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "trade_response": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "aid": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            }
+        },
+        "temperature": 1,
+        "probability": 0.5,
+        "prior": 0,
+        "learned": 0,
+        "relation_weight": 0,
+        "method_penalty": 0,
+        "action": "give",
+        "log_weight": 0,
+        "context": {
+            "need": 0
+        }
+    },
+    "healthy_visible": {
+        "repulsion": 0,
+        "feasible": true,
+        "method": "give:npc_b",
+        "components": {
+            "anxiety": 0,
+            "prior_refusal": 0,
+            "relation": 0,
+            "own_need": 0,
+            "retention": -1,
+            "appearance": 0
+        },
+        "base": -1,
+        "MB": {
+            "trade_offer": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "trade_response": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "aid": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            }
+        },
+        "temperature": 1,
+        "probability": 0.2689414213699951,
+        "prior": 0,
+        "learned": 0,
+        "relation_weight": 0,
+        "method_penalty": 0,
+        "action": "give",
+        "log_weight": -1,
+        "context": {
+            "distress": 0,
+            "need": 0,
+            "fear": 0
+        }
+    },
+    "weak_visible": {
+        "repulsion": 0,
+        "feasible": true,
+        "method": "give:npc_b",
+        "components": {
+            "anxiety": 0,
+            "prior_refusal": 0,
+            "relation": 0,
+            "own_need": 0,
+            "retention": -1,
+            "appearance": 0.25
+        },
+        "base": -0.75,
+        "MB": {
+            "trade_offer": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "trade_response": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            },
+            "aid": {
+                "ids": [
+                ],
+                "probability": 0.5,
+                "matches": [
+                ]
+            }
+        },
+        "temperature": 1,
+        "probability": 0.32082130082460697,
+        "prior": 0,
+        "learned": 0,
+        "relation_weight": 0,
+        "method_penalty": 0,
+        "action": "give",
+        "log_weight": -0.75,
+        "context": {
+            "distress": 0.25,
+            "need": 0,
+            "fear": 0
+        }
+    }
+}

@@ -18,8 +18,11 @@ function experienced_response(obs,records,pressure,owner,seed;retention=0.,relat
         social_relation_bias(relation,other,"give";situation,H=0.) :
         social_relation_bias(relation,other,"give")
     relationship!==nothing && (relationship["applies_to"]="give")
-    reserve=body_observed_energy(obs["body"]);need=2body_observed_demand(obs["body"])
-    score=1.0 - need - weight - retention - food_anxiety(food_security(relation)) + get(situation,"distress",0.) + (relationship===nothing ? 0. : relationship["weight"])
+    need=2body_observed_demand(obs["body"])
+    # No unconditional gift bonus. Observed distress (including visible weakness)
+    # and owner-local relationship experience supply the positive evidence.
+    # A zero score remains a stochastic tie, not proof of need or a forced refusal.
+    score=-need - weight - retention - food_anxiety(food_security(relation)) + get(situation,"distress",0.) + (relationship===nothing ? 0. : relationship["weight"])
     probability=if !available_food
         0.
     elseif unified
@@ -32,7 +35,7 @@ function experienced_response(obs,records,pressure,owner,seed;retention=0.,relat
     digest=sha256(seed);bits=foldl((x,b)->(x<<8)|UInt64(b),digest[1:8];init=UInt64(0))
     draw=Float64(bits)/18446744073709551616.0
     action=draw<1-probability ? "refuse" : "give"
-    components=D("baseline"=>1.,"own_need"=>-need,"prior_refusal"=>-weight,"retention"=>-retention,
+    components=D("own_need"=>-need,"prior_refusal"=>-weight,"retention"=>-retention,
         "anxiety"=>-food_anxiety(food_security(relation)),"appearance"=>get(situation,"distress",0.),
         "relation"=>relationship===nothing ? 0. : relationship["weight"])
     candidates=Any[D("method"=>"refuse:"*other,"action"=>"refuse","priority"=>0.),

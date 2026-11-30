@@ -84,7 +84,7 @@ H05の身体参照は [human.jl:17](../../src/body/human.jl#L17) の糖・脂肪
 |ID・優先|所在・現在の接続|残る判断・区分|
 |---|---|---|
 |T01 高|[food_desire.jl:191](../../src/lw/decision/food_desire.jl#L191)、[day.jl:1019](../../src/lw/simulation/day.jl#L1019)|食事要求なし／摂食不可の条件で、廃棄・保留以外を除外。摂食不可は身体制約だが、加工まで除くことは目的範囲の方針。共通分布の独立抽選自体を非合成とせず、前段の門・上位優先・試行との接続を監査する|
-|T02 高|[social_response.jl:3](../../src/lw/decision/social_response.jl#L3)、[保持費用:65](../../src/lw/decision/food_body.jl#L65)|援助応答は身体要求・不安・困窮・関係の専用合成式。応答ごとに新loopを作り、具体的な資源移転前後の取引評価や持続する方法MBとは異なる。通常コード内の部分統合。相手からの依頼という文脈は維持したまま評価材料を共通化する|
+|T02 高|[social_response.jl:3](../../src/lw/decision/social_response.jl#L3)、[保持費用:65](../../src/lw/decision/food_body.jl#L65)|援助応答は身体要求・不安・困窮・関係の専用合成式。応答ごとに新loopを作り、具体的な資源移転前後の取引評価や持続する方法MBとは異なる。通常コード内の部分統合。2026-11-30に[固定提供＋1を撤去](LW_Aid_Response_Motivation_20261130.md)し、既存の可視衰弱による評価を局所検証。相手からの依頼という文脈を維持した評価材料の共通化は残る|
 |T03 高|[visual_aid.jl:51](../../src/lw/decision/visual_aid.jl#L51)、[同:66](../../src/lw/decision/visual_aid.jl#L66)|自発援助の品は手持ち先頭、手持ちがなければ倉庫の最初の可食品。手持ち先頭が不可食でも後続の可食品を探さない。その後securityと困窮・関係・別waste relief等で専用評価。品目比較とstock-outlook／腐敗利益の重なりは要確認。二重計上の実発生は未測定。人間関係有効・昼間・先行planなしで接続|
 |T04 高|[camp_surplus_local.jl:5](../../src/lw/configured_paths/camp_surplus_local.jl#L5)|売却候補はtotal>0へ修正済みだが、security/expiry必須、可食限定、在庫−1で対価なしの評価が残る。売り募集と無償放出が同じ形。生魚の加工必要性は売却不能を意味しない。camp_trade_surplus既定false、代表条件true。隔離済み|
 |T05 中|[trade_request.jl:41](../../src/lw/decision/trade_request.jl#L41)、[meal版:93](../../src/lw/decision/trade_request.jl#L93)|異なる購入品目をargmaxで一件に絞ってから買い／売り／保留比較へ渡す。通常版はweight>0も先行条件。同一関係内の数量最適化とは区別する。味見・食事観測からの想起境界は維持し、知識入口の不足は別課題にする|

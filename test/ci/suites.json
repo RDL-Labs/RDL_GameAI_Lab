@@ -84,6 +84,10 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/social_relationships/aid_motivation_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/social_relationships/trade_call_valuation_checks.jl"
     },
     {
