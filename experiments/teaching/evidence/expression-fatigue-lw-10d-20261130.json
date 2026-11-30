@@ -1,0 +1,4667 @@
+{
+    "source_commit": "218f688f25c8233231946179cd2b9a6c94b6b505",
+    "frozen_input_sha256": "a6f46f9a91b2a152203f37d2589fac15dc48957a6a91750dcf7101b2f721a1a5",
+    "activity_comparison": {
+        "new": {
+            "action_ticks_total_by_actor": {
+                "npc_b": {
+                    "request": 3,
+                    "rest": 140363,
+                    "pickup": 17,
+                    "item_offer": 2,
+                    "refuse": 5,
+                    "scan": 8509,
+                    "eat": 23,
+                    "give": 5,
+                    "retrieve": 16,
+                    "fish": 180,
+                    "process_food": 720,
+                    "item_counter": 2,
+                    "deposit": 9,
+                    "discard_food": 1,
+                    "observe_salt_sample": 1,
+                    "item_pickup": 3,
+                    "walk": 22941
+                },
+                "npc_a": {
+                    "request": 2,
+                    "rest": 135702,
+                    "pickup": 32,
+                    "item_offer": 3,
+                    "refuse": 1,
+                    "scan": 7425,
+                    "eat": 28,
+                    "give": 10,
+                    "retrieve": 26,
+                    "fish": 1800,
+                    "process_food": 1560,
+                    "item_counter": 3,
+                    "deposit": 14,
+                    "observe_salt_sample": 1,
+                    "item_decline": 4,
+                    "item_pickup": 5,
+                    "walk": 26184
+                },
+                "npc_d": {
+                    "request": 14,
+                    "rest": 155781,
+                    "item_accept": 1,
+                    "pickup": 18,
+                    "item_offer": 2,
+                    "refuse": 1,
+                    "scan": 8531,
+                    "eat": 23,
+                    "give": 4,
+                    "retrieve": 17,
+                    "fish": 540,
+                    "process_food": 1080,
+                    "item_counter": 4,
+                    "deposit": 14,
+                    "discard_food": 1,
+                    "observe_salt_sample": 1,
+                    "item_pickup": 1,
+                    "walk": 6767
+                },
+                "npc_c": {
+                    "request": 3,
+                    "rest": 132957,
+                    "pickup": 21,
+                    "item_offer": 1,
+                    "refuse": 8,
+                    "scan": 7028,
+                    "eat": 30,
+                    "give": 4,
+                    "retrieve": 20,
+                    "fish": 6710,
+                    "process_food": 1920,
+                    "item_counter": 1,
+                    "deposit": 14,
+                    "observe_salt_sample": 1,
+                    "item_decline": 3,
+                    "item_pickup": 7,
+                    "walk": 24072
+                }
+            },
+            "daily": [
+                {
+                    "action_ticks_daily": {
+                        "request": 18,
+                        "rest": 53416,
+                        "item_accept": 1,
+                        "pickup": 2,
+                        "item_offer": 7,
+                        "refuse": 12,
+                        "scan": 9871,
+                        "eat": 27,
+                        "give": 15,
+                        "retrieve": 27,
+                        "fish": 2340,
+                        "process_food": 1200,
+                        "item_counter": 10,
+                        "deposit": 16,
+                        "observe_salt_sample": 4,
+                        "item_decline": 6,
+                        "walk": 2148
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 291.4434424226705,
+                            "burst": 10,
+                            "body_demand": 0.0057411582780184465,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 378.4988041962543,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.028046939468132637,
+                                "accumulated": 0.028046939468132637,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 26.06285289192164,
+                            "strain": 0,
+                            "amino": 10.992508881662134,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 324.9641855561926,
+                            "burst": 10,
+                            "body_demand": 0.010785900094841936,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 409.73535450677537,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.07296196214311994,
+                                "accumulated": 0.07296196214311994,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.603526127546505,
+                            "strain": 0,
+                            "amino": 10.167642823036275,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 358.4772360411843,
+                            "burst": 10,
+                            "body_demand": 0.00033530033325492324,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 449.45182758989796,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.03531500784377947,
+                                "accumulated": 0.03531500784377947,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 29.04852172920855,
+                            "strain": 0,
+                            "amino": 11.926069819505075,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 291.2270699541957,
+                            "burst": 10,
+                            "body_demand": 0.0058358681978498295,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 378.25405884109773,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.02251139150286537,
+                                "accumulated": 0.02251139150286537,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 26.030510847200294,
+                            "strain": 0,
+                            "amino": 10.996478039701726,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 1
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 3,
+                        "rest": 52822,
+                        "item_accept": 0,
+                        "pickup": 7,
+                        "item_offer": 0,
+                        "refuse": 2,
+                        "scan": 5799,
+                        "eat": 10,
+                        "give": 6,
+                        "retrieve": 11,
+                        "fish": 3946,
+                        "process_food": 360,
+                        "item_counter": 0,
+                        "deposit": 10,
+                        "discard_food": 2,
+                        "observe_salt_sample": 0,
+                        "item_decline": 0,
+                        "item_pickup": 7,
+                        "walk": 6135
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 314.6955063192465,
+                            "burst": 10,
+                            "body_demand": 0.0195472947046413,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 394.8919318742138,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.03254210739646804,
+                                "accumulated": 0.03254210739646798,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.735174076240263,
+                            "strain": 0,
+                            "amino": 7.461251478727068,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 346.4236777754255,
+                            "burst": 10,
+                            "body_demand": 0.019600707965424593,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 426.5931739855159,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.07683269251353407,
+                                "accumulated": 0.07683269251353435,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.725255227387947,
+                            "strain": 0,
+                            "amino": 7.444240982702416,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 351.57329215897096,
+                            "burst": 10,
+                            "body_demand": 0.022386661477921097,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 430.17388441760625,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.04208008659192191,
+                                "accumulated": 0.04208008659192179,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.225426957678835,
+                            "strain": 0,
+                            "amino": 6.37516530095645,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 0.9322114192817071,
+                            "damage": 0,
+                            "fat": 382.2979723595524,
+                            "burst": 10,
+                            "body_demand": 0.08232477410573244,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 454.0589215513562,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.164718237977918,
+                                "accumulated": 0.22797966311779394,
+                                "fatigue": 0,
+                                "wear": 0.06326142513987341,
+                                "capacity": 0.9367385748601266
+                            },
+                            "sugar": 15.091751647755435,
+                            "strain": 0,
+                            "amino": 6.910842102088255,
+                            "tissue": 99.75835544196013
+                        }
+                    },
+                    "day": 2
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 58137,
+                        "item_accept": 0,
+                        "pickup": 9,
+                        "item_offer": 1,
+                        "refuse": 0,
+                        "scan": 3107,
+                        "eat": 10,
+                        "give": 2,
+                        "retrieve": 6,
+                        "fish": 424,
+                        "process_food": 240,
+                        "item_counter": 0,
+                        "deposit": 5,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 4,
+                        "item_decline": 1,
+                        "walk": 7174
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 292.7452979647857,
+                            "burst": 10,
+                            "body_demand": 0.1962772520836256,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 367.31710524572367,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.07167507160338903,
+                                "accumulated": 0.07167507160339207,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.955034599387062,
+                            "strain": 0,
+                            "amino": 1.6167726815509296,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 390.09690297945787,
+                            "burst": 10,
+                            "body_demand": 0.0064045304960898,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 476.76258018657126,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.10789781990104341,
+                                "accumulated": 0.1078978199010491,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 25.841607000361503,
+                            "strain": 0,
+                            "amino": 10.824070206751902,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 377.8142294070439,
+                            "burst": 10,
+                            "body_demand": 0.018689135264616803,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 458.4286563656724,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.07770731981252176,
+                                "accumulated": 0.07770731981252207,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.896432923209257,
+                            "strain": 0,
+                            "amino": 7.717994035419203,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 381.7965435977921,
+                            "burst": 10,
+                            "body_demand": 0.014620225371189685,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 461.3995060034043,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.28222830473128724,
+                                "accumulated": 0.282228304731289,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.91873947238302,
+                            "strain": 0,
+                            "amino": 5.684222933229165,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 3
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 1,
+                        "rest": 64703,
+                        "item_accept": 0,
+                        "pickup": 6,
+                        "item_offer": 0,
+                        "refuse": 1,
+                        "scan": 524,
+                        "eat": 6,
+                        "give": 0,
+                        "retrieve": 4,
+                        "fish": 0,
+                        "process_food": 120,
+                        "item_counter": 0,
+                        "deposit": 4,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 3751
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 341.2262891268631,
+                            "burst": 10,
+                            "body_demand": 0.16606302427429961,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 416.9182009312474,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.0801023022633255,
+                                "accumulated": 0.08010230226332989,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.737403363696068,
+                            "strain": 0,
+                            "amino": 1.9545084406882582,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 373.95858672392893,
+                            "burst": 10,
+                            "body_demand": 0.02201372314138929,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 452.75341509596973,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.12978420896405762,
+                                "accumulated": 0.1297842089640672,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.29045705104699,
+                            "strain": 0,
+                            "amino": 6.5043713209937914,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 365.0305643831251,
+                            "burst": 10,
+                            "body_demand": 0.05103182605815096,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 441.3710342671743,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.07949772169781698,
+                                "accumulated": 0.07949772169781757,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.071686515828205,
+                            "strain": 0,
+                            "amino": 4.268783368220981,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 359.9064135114209,
+                            "burst": 10,
+                            "body_demand": 0.3537336249609652,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 432.33465734597837,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.33208387829437,
+                                "accumulated": 0.33208387829433983,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.420336942405278,
+                            "strain": 0,
+                            "amino": 0.00790689215215903,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 4
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 64869,
+                        "item_accept": 0,
+                        "pickup": 10,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 803,
+                        "eat": 7,
+                        "give": 0,
+                        "retrieve": 4,
+                        "fish": 0,
+                        "process_food": 480,
+                        "item_counter": 0,
+                        "deposit": 4,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 1,
+                        "item_decline": 0,
+                        "walk": 2942
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 352.34180534798406,
+                            "burst": 10,
+                            "body_demand": 0.011960817823909384,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 434.8125639555201,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.10045382591935013,
+                                "accumulated": 0.10045382591935734,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 27.490495761981663,
+                            "strain": 0,
+                            "amino": 4.980262845554339,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 378.1331302539045,
+                            "burst": 10,
+                            "body_demand": 0.018406605994258064,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 458.70642677368943,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.161847750129901,
+                                "accumulated": 0.16184775012991118,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.95033077481668,
+                            "strain": 0,
+                            "amino": 7.622965744968292,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 349.74375078883014,
+                            "burst": 10,
+                            "body_demand": 0.31347539357691806,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 422.08863053022213,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.09079350282134792,
+                                "accumulated": 0.0907935028213503,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 21.935391915043848,
+                            "strain": 0,
+                            "amino": 0.40948782634814895,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 376.3168381712709,
+                            "burst": 10,
+                            "body_demand": 0.2630933948387003,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 449.95846021046026,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.3528653231461884,
+                                "accumulated": 0.3528653231461488,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.77236654957286,
+                            "strain": 0,
+                            "amino": 0.8692554896165117,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 5
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 56837,
+                        "item_accept": 0,
+                        "pickup": 5,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 1249,
+                        "eat": 9,
+                        "give": 0,
+                        "retrieve": 5,
+                        "fish": 1800,
+                        "process_food": 720,
+                        "item_counter": 0,
+                        "deposit": 1,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 8494
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 342.7381814480265,
+                            "burst": 10,
+                            "body_demand": 0.16539953887328634,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 417.0311620166325,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.10833225535639908,
+                                "accumulated": 0.10833225535640713,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.222838112781712,
+                            "strain": 0,
+                            "amino": 2.0701424558242705,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 355.17333277034635,
+                            "burst": 10,
+                            "body_demand": 0.2380464195706449,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 427.61288334941054,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.21990015010209246,
+                                "accumulated": 0.2199001501021145,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 21.194272420048907,
+                            "strain": 0,
+                            "amino": 1.2452781590152724,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 365.7140365420676,
+                            "burst": 10,
+                            "body_demand": 0.17486678885968915,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 440.759534659958,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.1035973059934585,
+                                "accumulated": 0.10359730599346247,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.171056819229992,
+                            "strain": 0,
+                            "amino": 1.8744412986603831,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 395.30108373943006,
+                            "burst": 10,
+                            "body_demand": 0.0018743333587055843,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 484.7252807369678,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.523445618850988,
+                                "accumulated": 0.5234456188509129,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 27.75040002033582,
+                            "strain": 0,
+                            "amino": 11.673796977201976,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 6
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 52534,
+                        "item_accept": 0,
+                        "pickup": 35,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 4694,
+                        "eat": 15,
+                        "give": 0,
+                        "retrieve": 5,
+                        "fish": 720,
+                        "process_food": 360,
+                        "item_counter": 0,
+                        "deposit": 5,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 10752
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 394.00513495017776,
+                            "burst": 10,
+                            "body_demand": 0.00396161065361988,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 476.88361233386564,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.1794859379026329,
+                                "accumulated": 0.17948593790266137,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 27.224470827359568,
+                            "strain": 0,
+                            "amino": 5.654006556328268,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 386.3937996552115,
+                            "burst": 10,
+                            "body_demand": 0.09593650495995627,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 466.05780118344205,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.28240913681611096,
+                                "accumulated": 0.2824091368161102,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 26.819392465026485,
+                            "strain": 0,
+                            "amino": 2.8446090632040426,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 390.97328174763254,
+                            "burst": 10,
+                            "body_demand": 0.005554752736738621,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 474.000759906139,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.15225270928753118,
+                                "accumulated": 0.1522527092875417,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 26.127296501254676,
+                            "strain": 0,
+                            "amino": 6.900181657251786,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 394.2047878606725,
+                            "burst": 10,
+                            "body_demand": 0.002693328871578524,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 482.9039503733277,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.5967081589950595,
+                                "accumulated": 0.5967081589949532,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 27.303337627128304,
+                            "strain": 0,
+                            "amino": 11.395824885526862,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 7
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 53171,
+                        "item_accept": 0,
+                        "pickup": 6,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 2275,
+                        "eat": 7,
+                        "give": 0,
+                        "retrieve": 5,
+                        "fish": 0,
+                        "process_food": 480,
+                        "item_counter": 0,
+                        "deposit": 2,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 3,
+                        "item_decline": 0,
+                        "walk": 13171
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 378.9876152877845,
+                            "burst": 10,
+                            "body_demand": 0.019131023252794782,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 457.68226862537347,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.2255364615972166,
+                                "accumulated": 0.22553646159725219,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.089694951699926,
+                            "strain": 0,
+                            "amino": 5.60495838588906,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 397.22805475328744,
+                            "burst": 10,
+                            "body_demand": 0.0007233573243764922,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 482.49400379252967,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.43818483085759974,
+                                "accumulated": 0.4381848308575735,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 28.60247906068763,
+                            "strain": 0,
+                            "amino": 6.66346997855459,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 376.71690304937476,
+                            "burst": 10,
+                            "body_demand": 0.08560961265440305,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 454.39586586239324,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.1691380292055463,
+                                "accumulated": 0.16913802920555895,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.514870487067412,
+                            "strain": 0,
+                            "amino": 3.1640923259510427,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 373.9099215443198,
+                            "burst": 10,
+                            "body_demand": 0.019325407033572578,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 453.0465886671464,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.6491645125671734,
+                                "accumulated": 0.6491645125670089,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.776524452132065,
+                            "strain": 0,
+                            "amino": 6.360142670694513,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 8
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 59275,
+                        "item_accept": 0,
+                        "pickup": 2,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 735,
+                        "eat": 7,
+                        "give": 0,
+                        "retrieve": 7,
+                        "fish": 0,
+                        "process_food": 720,
+                        "item_counter": 0,
+                        "deposit": 1,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 8373
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 379.70560990655895,
+                            "burst": 10,
+                            "body_demand": 0.017717705665760294,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 458.6549588410159,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.3168047216058419,
+                                "accumulated": 0.31680472160584794,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.258814472736443,
+                            "strain": 0,
+                            "amino": 5.690534461720522,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 386.0675276260134,
+                            "burst": 10,
+                            "body_demand": 0.01052146014197822,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 470.7511663754209,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.5306715975960055,
+                                "accumulated": 0.5306715975959144,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.670089833464246,
+                            "strain": 0,
+                            "amino": 10.013548915943277,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 0.9999479166666632,
+                            "damage": 0,
+                            "fat": 365.01165537783265,
+                            "burst": 10,
+                            "body_demand": 0.356477067693439,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 437.1041108083364,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.17632552920554598,
+                                "accumulated": 0.1763255292055594,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.095059597170557,
+                            "strain": 0,
+                            "amino": 0,
+                            "tissue": 99.99739583333316
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 360.2605155683851,
+                            "burst": 10,
+                            "body_demand": 0.11934313081475934,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 435.08802308945894,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.6597092220049736,
+                                "accumulated": 0.6597092220048041,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.04595166910321,
+                            "strain": 0,
+                            "amino": 2.7815558519706554,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 9
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 49039,
+                        "item_accept": 0,
+                        "pickup": 6,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 2436,
+                        "eat": 6,
+                        "give": 0,
+                        "retrieve": 5,
+                        "fish": 0,
+                        "process_food": 600,
+                        "item_counter": 0,
+                        "deposit": 3,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 1,
+                        "item_decline": 0,
+                        "walk": 17024
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 0.9023286941224418,
+                            "damage": 0,
+                            "fat": 310.5528704499964,
+                            "burst": 10,
+                            "body_demand": 0.6666666666666666,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 359.3787829156274,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.4133011088624129,
+                                "accumulated": 0.4892746559440081,
+                                "fatigue": 0,
+                                "wear": 0.07597354708158434,
+                                "capacity": 0.9240264529184157
+                            },
+                            "sugar": 0,
+                            "strain": 0,
+                            "amino": 0,
+                            "tissue": 98.82591246563102
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 384.0081086809494,
+                            "burst": 10,
+                            "body_demand": 0.012644113651763569,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 467.656389371029,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.628028292467723,
+                                "accumulated": 0.6280282924675353,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.157131966254788,
+                            "strain": 0,
+                            "amino": 9.491148723824766,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 377.2008308789889,
+                            "burst": 10,
+                            "body_demand": 0.27033631283315085,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 450.78350489335435,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.20353768085581658,
+                                "accumulated": 0.20353768085583168,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.79007256257179,
+                            "strain": 0,
+                            "amino": 0.7926014517936989,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 366.86663618167097,
+                            "burst": 10,
+                            "body_demand": 0.20197920624904533,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 442.06004487545226,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.7238833273502197,
+                                "accumulated": 0.7238833273500095,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.69020932776544,
+                            "strain": 0,
+                            "amino": 1.5031993660158594,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 10
+                }
+            ],
+            "all_dayend_alive": true,
+            "distance_total": 38352.43729745704,
+            "action_ticks_total": {
+                "request": 22,
+                "rest": 564803,
+                "item_accept": 1,
+                "pickup": 88,
+                "item_offer": 8,
+                "refuse": 15,
+                "scan": 31493,
+                "eat": 104,
+                "give": 23,
+                "retrieve": 79,
+                "fish": 9230,
+                "process_food": 5280,
+                "item_counter": 10,
+                "deposit": 51,
+                "discard_food": 2,
+                "observe_salt_sample": 4,
+                "item_pickup": 16,
+                "item_decline": 7,
+                "walk": 79964
+            },
+            "distance_by_actor": {
+                "npc_b": 10989.392108339229,
+                "npc_a": 12537.475089493542,
+                "npc_d": 3315.4933347661654,
+                "npc_c": 11510.07676485811
+            },
+            "final_bodies": {
+                "npc_b": {
+                    "mobility": 0.9023286941224418,
+                    "damage": 0,
+                    "fat": 310.5528704499964,
+                    "burst": 10,
+                    "body_demand": 0.6666666666666666,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 359.3787829156274,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.4133011088624129,
+                        "accumulated": 0.4892746559440081,
+                        "fatigue": 0,
+                        "wear": 0.07597354708158434,
+                        "capacity": 0.9240264529184157
+                    },
+                    "sugar": 0,
+                    "strain": 0,
+                    "amino": 0,
+                    "tissue": 98.82591246563102
+                },
+                "npc_a": {
+                    "mobility": 1,
+                    "damage": 0,
+                    "fat": 384.0081086809494,
+                    "burst": 10,
+                    "body_demand": 0.012644113651763569,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 467.656389371029,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.628028292467723,
+                        "accumulated": 0.6280282924675353,
+                        "fatigue": 0,
+                        "wear": 0,
+                        "capacity": 1
+                    },
+                    "sugar": 24.157131966254788,
+                    "strain": 0,
+                    "amino": 9.491148723824766,
+                    "tissue": 100
+                },
+                "npc_d": {
+                    "mobility": 1,
+                    "damage": 0,
+                    "fat": 377.2008308789889,
+                    "burst": 10,
+                    "body_demand": 0.27033631283315085,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 450.78350489335435,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.20353768085581658,
+                        "accumulated": 0.20353768085583168,
+                        "fatigue": 0,
+                        "wear": 0,
+                        "capacity": 1
+                    },
+                    "sugar": 22.79007256257179,
+                    "strain": 0,
+                    "amino": 0.7926014517936989,
+                    "tissue": 100
+                },
+                "npc_c": {
+                    "mobility": 1,
+                    "damage": 0,
+                    "fat": 366.86663618167097,
+                    "burst": 10,
+                    "body_demand": 0.20197920624904533,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 442.06004487545226,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.7238833273502197,
+                        "accumulated": 0.7238833273500095,
+                        "fatigue": 0,
+                        "wear": 0,
+                        "capacity": 1
+                    },
+                    "sugar": 23.69020932776544,
+                    "strain": 0,
+                    "amino": 1.5031993660158594,
+                    "tissue": 100
+                }
+            },
+            "recorded_event_count": 64157,
+            "run": "expression-fatigue-lw-10d-20261130",
+            "dayend_min_mobility": 0.9023286941224418
+        },
+        "baseline": {
+            "action_ticks_total_by_actor": {
+                "npc_b": {
+                    "request": 2,
+                    "rest": 146760,
+                    "pickup": 16,
+                    "item_offer": 2,
+                    "refuse": 3,
+                    "scan": 6053,
+                    "eat": 22,
+                    "give": 5,
+                    "retrieve": 17,
+                    "fish": 2468,
+                    "process_food": 1440,
+                    "item_counter": 2,
+                    "deposit": 7,
+                    "discard_food": 1,
+                    "observe_salt_sample": 1,
+                    "item_pickup": 4,
+                    "walk": 15997
+                },
+                "npc_a": {
+                    "request": 4,
+                    "rest": 162885,
+                    "pickup": 14,
+                    "item_offer": 4,
+                    "refuse": 2,
+                    "scan": 2834,
+                    "eat": 22,
+                    "give": 8,
+                    "retrieve": 23,
+                    "fish": 1800,
+                    "process_food": 1200,
+                    "item_counter": 4,
+                    "deposit": 14,
+                    "observe_salt_sample": 1,
+                    "item_decline": 5,
+                    "walk": 3980
+                },
+                "npc_d": {
+                    "request": 15,
+                    "rest": 153785,
+                    "item_accept": 1,
+                    "pickup": 19,
+                    "item_offer": 2,
+                    "refuse": 4,
+                    "scan": 8703,
+                    "eat": 25,
+                    "give": 5,
+                    "retrieve": 17,
+                    "fish": 1980,
+                    "process_food": 1320,
+                    "item_counter": 6,
+                    "deposit": 13,
+                    "discard_food": 2,
+                    "observe_salt_sample": 1,
+                    "item_pickup": 6,
+                    "walk": 6896
+                },
+                "npc_c": {
+                    "request": 6,
+                    "rest": 164621,
+                    "pickup": 13,
+                    "item_offer": 1,
+                    "refuse": 8,
+                    "scan": 2701,
+                    "eat": 21,
+                    "give": 3,
+                    "retrieve": 15,
+                    "fish": 265,
+                    "process_food": 600,
+                    "item_counter": 1,
+                    "deposit": 10,
+                    "observe_salt_sample": 1,
+                    "item_decline": 3,
+                    "walk": 4531
+                }
+            },
+            "daily": [
+                {
+                    "action_ticks_daily": {
+                        "request": 18,
+                        "rest": 53416,
+                        "item_accept": 1,
+                        "pickup": 2,
+                        "item_offer": 7,
+                        "refuse": 12,
+                        "scan": 9871,
+                        "eat": 27,
+                        "give": 15,
+                        "retrieve": 27,
+                        "fish": 2340,
+                        "process_food": 1200,
+                        "item_counter": 10,
+                        "deposit": 16,
+                        "observe_salt_sample": 4,
+                        "item_decline": 6,
+                        "walk": 2148
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 291.4434424226705,
+                            "burst": 10,
+                            "body_demand": 0.0057411582780184465,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 378.4988041962543,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.028046939468132637,
+                                "accumulated": 0.028046939468132637,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 26.06285289192164,
+                            "strain": 0,
+                            "amino": 10.992508881662134,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 324.9641855561926,
+                            "burst": 10,
+                            "body_demand": 0.010785900094841936,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 409.73535450677537,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.07296196214311994,
+                                "accumulated": 0.07296196214311994,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.603526127546505,
+                            "strain": 0,
+                            "amino": 10.167642823036275,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 358.4772360411843,
+                            "burst": 10,
+                            "body_demand": 0.00033530033325492324,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 449.45182758989796,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.03531500784377947,
+                                "accumulated": 0.03531500784377947,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 29.04852172920855,
+                            "strain": 0,
+                            "amino": 11.926069819505075,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 291.2270699541957,
+                            "burst": 10,
+                            "body_demand": 0.0058358681978498295,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 378.25405884109773,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.02251139150286537,
+                                "accumulated": 0.02251139150286537,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 26.030510847200294,
+                            "strain": 0,
+                            "amino": 10.996478039701726,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 1
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 2,
+                        "rest": 66793,
+                        "item_accept": 0,
+                        "pickup": 6,
+                        "item_offer": 1,
+                        "refuse": 0,
+                        "scan": 852,
+                        "eat": 4,
+                        "give": 1,
+                        "retrieve": 2,
+                        "fish": 445,
+                        "process_food": 120,
+                        "item_counter": 3,
+                        "deposit": 3,
+                        "discard_food": 2,
+                        "observe_salt_sample": 0,
+                        "item_decline": 1,
+                        "walk": 885
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 281.6521968252259,
+                            "burst": 10,
+                            "body_demand": 0.02279442466045209,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 360.017776067806,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.03350529582505991,
+                                "accumulated": 0.033505295825059664,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.154941263239603,
+                            "strain": 0,
+                            "amino": 6.210637979340495,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 312.9220304070794,
+                            "burst": 10,
+                            "body_demand": 0.023070147946461256,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 391.12148784833687,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.0801431811529371,
+                                "accumulated": 0.08014318115293777,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.107636636884653,
+                            "strain": 0,
+                            "amino": 6.091820804372845,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 355.5063333048992,
+                            "burst": 10,
+                            "body_demand": 0.19104049255889108,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 428.08940229310997,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.05140075854214485,
+                                "accumulated": 0.051400758542144244,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 20.729737867722957,
+                            "strain": 0,
+                            "amino": 1.8533311204877898,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 280.1778857546191,
+                            "burst": 10,
+                            "body_demand": 0.022481444113742744,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 358.73100333329995,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.0277201789718259,
+                                "accumulated": 0.027720178971825788,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.20898600263705,
+                            "strain": 0,
+                            "amino": 6.344131576043792,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 2
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 67224,
+                        "item_accept": 0,
+                        "pickup": 4,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 225,
+                        "eat": 7,
+                        "give": 0,
+                        "retrieve": 5,
+                        "fish": 0,
+                        "process_food": 360,
+                        "item_counter": 0,
+                        "deposit": 2,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_decline": 0,
+                        "walk": 1293
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 268.17182012551143,
+                            "burst": 10,
+                            "body_demand": 0.12868396636030277,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 342.855219504883,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.04099050828618745,
+                                "accumulated": 0.04099050828618759,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.055860542711894,
+                            "strain": 0,
+                            "amino": 2.627538836659638,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 359.9109636451983,
+                            "burst": 10,
+                            "body_demand": 0.013045245077993439,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 443.3526943073328,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.10901290137671857,
+                                "accumulated": 0.10901290137672287,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.065173826422352,
+                            "strain": 0,
+                            "amino": 9.376556835712162,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 371.3623314244808,
+                            "burst": 10,
+                            "body_demand": 0.1167840028901587,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 446.93034089845474,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.05819585675923187,
+                                "accumulated": 0.05819585675923114,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.8158033484377,
+                            "strain": 0,
+                            "amino": 2.7522061255362313,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 266.1397747021436,
+                            "burst": 10,
+                            "body_demand": 0.19897947695780488,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 339.98297449051114,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.030370025180644623,
+                                "accumulated": 0.030370025180644505,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.20919544662064,
+                            "strain": 0,
+                            "amino": 1.6340043417469292,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 3
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 3,
+                        "rest": 54732,
+                        "item_accept": 0,
+                        "pickup": 8,
+                        "item_offer": 0,
+                        "refuse": 2,
+                        "scan": 3908,
+                        "eat": 8,
+                        "give": 1,
+                        "retrieve": 4,
+                        "fish": 2160,
+                        "process_food": 240,
+                        "item_counter": 0,
+                        "deposit": 3,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 6,
+                        "item_decline": 0,
+                        "walk": 8045
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 0.9292890435366418,
+                            "damage": 0,
+                            "fat": 271.8346278286187,
+                            "burst": 10,
+                            "body_demand": 0.4529870420459581,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 333.52619398306,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.13172694495879658,
+                                "accumulated": 0.1961805092595574,
+                                "fatigue": 0,
+                                "wear": 0.0644535643007577,
+                                "capacity": 0.9355464356992423
+                            },
+                            "sugar": 12.025990610771148,
+                            "strain": 0,
+                            "amino": 0,
+                            "tissue": 99.66557554367017
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 347.6109787635399,
+                            "burst": 10,
+                            "body_demand": 0.021989118284692334,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 426.02552691656916,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.11167520577599722,
+                                "accumulated": 0.11167520577600192,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.294766754427915,
+                            "strain": 0,
+                            "amino": 6.119781398601321,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 376.94360169786137,
+                            "burst": 10,
+                            "body_demand": 0.315788062374918,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 450.03598951847863,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.08116168457312545,
+                                "accumulated": 0.08116168457312674,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.749444337936513,
+                            "strain": 0,
+                            "amino": 0.3429434826807754,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 308.87489261285594,
+                            "burst": 10,
+                            "body_demand": 0.013675831248754324,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 389.74180926265285,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.06198116297571599,
+                                "accumulated": 0.06198116297571494,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.9234265929196,
+                            "strain": 0,
+                            "amino": 6.943490056877268,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 4
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 62608,
+                        "item_accept": 0,
+                        "pickup": 9,
+                        "item_offer": 1,
+                        "refuse": 0,
+                        "scan": 1752,
+                        "eat": 10,
+                        "give": 3,
+                        "retrieve": 8,
+                        "fish": 0,
+                        "process_food": 360,
+                        "item_counter": 0,
+                        "deposit": 6,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 1,
+                        "walk": 4362
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 332.089906198016,
+                            "burst": 10,
+                            "body_demand": 0.21041414666676647,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 407.7805491337805,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.25367645998617666,
+                                "accumulated": 0.25367645998618127,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.320373097439028,
+                            "strain": 0,
+                            "amino": 1.3702698383254552,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 382.31759938046093,
+                            "burst": 10,
+                            "body_demand": 0.01432532106083054,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 465.16173218752,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.13243325723635638,
+                                "accumulated": 0.13243325723636365,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.780806574463014,
+                            "strain": 0,
+                            "amino": 9.063326232596049,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 377.1721695321965,
+                            "burst": 10,
+                            "body_demand": 0.25017597993074386,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 450.97122112160804,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.10190928236937961,
+                                "accumulated": 0.10190928236938362,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.79319668881294,
+                            "strain": 0,
+                            "amino": 1.005854900598615,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 295.65444861914546,
+                            "burst": 10,
+                            "body_demand": 0.08192584469814938,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 371.21179774484034,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.069531941125639,
+                                "accumulated": 0.06953194112563918,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.07436379766883,
+                            "strain": 0,
+                            "amino": 3.482985328026069,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 5
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 65155,
+                        "item_accept": 0,
+                        "pickup": 14,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 485,
+                        "eat": 8,
+                        "give": 0,
+                        "retrieve": 4,
+                        "fish": 128,
+                        "process_food": 360,
+                        "item_counter": 0,
+                        "deposit": 5,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 2961
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 377.9403266506596,
+                            "burst": 10,
+                            "body_demand": 0.01232423963890767,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 458.8907538133246,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.2902012874806729,
+                                "accumulated": 0.29020128748066637,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.231512587770457,
+                            "strain": 0,
+                            "amino": 6.718914574894557,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 369.95683352217327,
+                            "burst": 10,
+                            "body_demand": 0.04582961879185749,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 446.54597902246,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.13356537624695924,
+                                "accumulated": 0.13356537624696654,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.16926688277342,
+                            "strain": 0,
+                            "amino": 4.419878617513374,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 381.5642410391994,
+                            "burst": 10,
+                            "body_demand": 0.04901021618773567,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 459.2589830508608,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.13566731903352258,
+                                "accumulated": 0.13566731903353207,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.607469215119878,
+                            "strain": 0,
+                            "amino": 4.087272796541585,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 0.9997347222222044,
+                            "damage": 0,
+                            "fat": 280.89166063648656,
+                            "burst": 10,
+                            "body_demand": 0.35865297329388013,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 352.6102029972377,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.07828310383092467,
+                                "accumulated": 0.07828310383092595,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 21.73180624964095,
+                            "strain": 0,
+                            "amino": 0,
+                            "tissue": 99.98673611111022
+                        }
+                    },
+                    "day": 6
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 65498,
+                        "item_accept": 0,
+                        "pickup": 2,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 593,
+                        "eat": 5,
+                        "give": 1,
+                        "retrieve": 6,
+                        "fish": 0,
+                        "process_food": 480,
+                        "item_counter": 0,
+                        "deposit": 2,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 2533
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 359.91901030787574,
+                            "burst": 10,
+                            "body_demand": 0.1536787654458391,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 434.4752604325335,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.3265469597796875,
+                                "accumulated": 0.32654695977966536,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.330427228080413,
+                            "strain": 0,
+                            "amino": 2.2258228965773457,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 355.23381797245645,
+                            "burst": 10,
+                            "body_demand": 0.28856853465601967,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 427.923076544837,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.14708027459687173,
+                                "accumulated": 0.14708027459688047,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.040050067648146,
+                            "strain": 0,
+                            "amino": 0.6492085047323897,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 368.17573420068084,
+                            "burst": 10,
+                            "body_demand": 0.2923704069125726,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 440.9442529465306,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.14741429075176862,
+                                "accumulated": 0.14741429075177973,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.1648529432982,
+                            "strain": 0,
+                            "amino": 0.6036658025515017,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 297.08840958584966,
+                            "burst": 10,
+                            "body_demand": 0.2644829775244706,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 370.7531308640743,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.09224073133237796,
+                                "accumulated": 0.09224073133238107,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.812307574386587,
+                            "strain": 0,
+                            "amino": 0.8524137038380788,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 7
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 3,
+                        "rest": 64247,
+                        "item_accept": 0,
+                        "pickup": 9,
+                        "item_offer": 0,
+                        "refuse": 2,
+                        "scan": 604,
+                        "eat": 10,
+                        "give": 0,
+                        "retrieve": 7,
+                        "fish": 1440,
+                        "process_food": 600,
+                        "item_counter": 0,
+                        "deposit": 3,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 2195
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 371.6139095673668,
+                            "burst": 10,
+                            "body_demand": 0.008605123828981242,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 454.6111507328328,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.34300279778683257,
+                                "accumulated": 0.34300279778680215,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 27.861167810587773,
+                            "strain": 0,
+                            "amino": 5.136073354878241,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 366.5310148988606,
+                            "burst": 10,
+                            "body_demand": 0.050495396462036025,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 447.12223533183703,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.1574655193011702,
+                                "accumulated": 0.15746551930118038,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 26.839309449840577,
+                            "strain": 0,
+                            "amino": 3.7519109831358524,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 379.0116255992317,
+                            "burst": 10,
+                            "body_demand": 0.16852254721830437,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 454.08524125550133,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.20110008721559722,
+                                "accumulated": 0.20110008721561262,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 23.111216633157436,
+                            "strain": 0,
+                            "amino": 1.9623990231121897,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 376.68395033288044,
+                            "burst": 10,
+                            "body_demand": 0.010836113463786443,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 460.81959973359386,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.11592354939910081,
+                                "accumulated": 0.1159235493991073,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 24.590979168812215,
+                            "strain": 0,
+                            "amino": 9.54467023190117,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 8
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 1,
+                        "rest": 67063,
+                        "item_accept": 0,
+                        "pickup": 7,
+                        "item_offer": 0,
+                        "refuse": 1,
+                        "scan": 284,
+                        "eat": 5,
+                        "give": 0,
+                        "retrieve": 3,
+                        "fish": 0,
+                        "process_food": 360,
+                        "item_counter": 0,
+                        "deposit": 3,
+                        "discard_food": 1,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 0,
+                        "item_decline": 0,
+                        "walk": 1392
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 359.9418323068832,
+                            "burst": 10,
+                            "body_demand": 0.1551270127011407,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 434.47495403207944,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.3609733326455916,
+                                "accumulated": 0.3609733326455525,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.32774667768526,
+                            "strain": 0,
+                            "amino": 2.205375047510964,
+                            "tissue": 100
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 355.5253961030416,
+                            "burst": 10,
+                            "body_demand": 0.28491392515319186,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 428.3581395137375,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.1697819590083592,
+                                "accumulated": 0.1697819590083711,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.153255405543728,
+                            "strain": 0,
+                            "amino": 0.6794880051521753,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 391.1683369147793,
+                            "burst": 10,
+                            "body_demand": 0.009675059693099085,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 473.76021410951245,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.21424883204050002,
+                                "accumulated": 0.21424883204051762,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 27.481350420072772,
+                            "strain": 0,
+                            "amino": 5.110526774660419,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 364.8244516324679,
+                            "burst": 10,
+                            "body_demand": 0.02307534748743336,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 443.0279332994116,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.11999974640953497,
+                                "accumulated": 0.11999974640954224,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.10674729809883,
+                            "strain": 0,
+                            "amino": 6.096734368844847,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 9
+                },
+                {
+                    "action_ticks_daily": {
+                        "request": 0,
+                        "rest": 61315,
+                        "item_accept": 0,
+                        "pickup": 1,
+                        "item_offer": 0,
+                        "refuse": 0,
+                        "scan": 1717,
+                        "eat": 6,
+                        "give": 0,
+                        "retrieve": 6,
+                        "fish": 0,
+                        "process_food": 480,
+                        "item_counter": 0,
+                        "deposit": 1,
+                        "discard_food": 0,
+                        "observe_salt_sample": 0,
+                        "item_pickup": 4,
+                        "item_decline": 0,
+                        "walk": 5590
+                    },
+                    "bodies_at_day_end": {
+                        "npc_b": {
+                            "mobility": 0.9145756498119486,
+                            "damage": 0,
+                            "fat": 340.2447050714758,
+                            "burst": 10,
+                            "body_demand": 0.49004350261226953,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 399.2600155825686,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.3609733326455916,
+                                "accumulated": 0.43874558279085735,
+                                "fatigue": 0,
+                                "wear": 0.07777225014531937,
+                                "capacity": 0.9222277498546806
+                            },
+                            "sugar": 9.430180918318028,
+                            "strain": 0,
+                            "amino": 0,
+                            "tissue": 99.58512959277479
+                        },
+                        "npc_a": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 366.9585951688741,
+                            "burst": 10,
+                            "body_demand": 0.13616008143114147,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 446.902195331304,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.18099181083585572,
+                                "accumulated": 0.18099181083586902,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 27.751897713695502,
+                            "strain": 0,
+                            "amino": 2.191702448734372,
+                            "tissue": 100
+                        },
+                        "npc_d": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 378.21361880401105,
+                            "burst": 10,
+                            "body_demand": 0.0183178248284704,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 457.4825444924217,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.2476263147618021,
+                                "accumulated": 0.2476263147618247,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.96735277176012,
+                            "strain": 0,
+                            "amino": 6.3015729166505094,
+                            "tissue": 100
+                        },
+                        "npc_c": {
+                            "mobility": 1,
+                            "damage": 0,
+                            "fat": 350.1308223820603,
+                            "burst": 10,
+                            "body_demand": 0.14986486654597037,
+                            "alive": true,
+                            "rule": "three-nutrient-human-v2",
+                            "energy": 424.50736276665697,
+                            "incapacitated": false,
+                            "activity_capacity": {
+                                "repaired": 0.12810035092012673,
+                                "accumulated": 0.12810035092013491,
+                                "fatigue": 0,
+                                "wear": 0,
+                                "capacity": 1
+                            },
+                            "sugar": 22.074198037343205,
+                            "strain": 0,
+                            "amino": 2.3023423472535174,
+                            "tissue": 100
+                        }
+                    },
+                    "day": 10
+                }
+            ],
+            "all_dayend_alive": true,
+            "distance_total": 15217.94996697441,
+            "action_ticks_total": {
+                "request": 27,
+                "rest": 628051,
+                "item_accept": 1,
+                "pickup": 62,
+                "item_offer": 9,
+                "refuse": 17,
+                "scan": 20291,
+                "eat": 90,
+                "give": 21,
+                "retrieve": 72,
+                "fish": 6513,
+                "process_food": 4560,
+                "item_counter": 13,
+                "deposit": 44,
+                "discard_food": 3,
+                "observe_salt_sample": 4,
+                "item_pickup": 10,
+                "item_decline": 8,
+                "walk": 31404
+            },
+            "distance_by_actor": {
+                "npc_b": 7660.925831033432,
+                "npc_a": 1940.4551968947749,
+                "npc_d": 3388.9985658230353,
+                "npc_c": 2227.5703732231686
+            },
+            "final_bodies": {
+                "npc_b": {
+                    "mobility": 0.9145756498119486,
+                    "damage": 0,
+                    "fat": 340.2447050714758,
+                    "burst": 10,
+                    "body_demand": 0.49004350261226953,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 399.2600155825686,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.3609733326455916,
+                        "accumulated": 0.43874558279085735,
+                        "fatigue": 0,
+                        "wear": 0.07777225014531937,
+                        "capacity": 0.9222277498546806
+                    },
+                    "sugar": 9.430180918318028,
+                    "strain": 0,
+                    "amino": 0,
+                    "tissue": 99.58512959277479
+                },
+                "npc_a": {
+                    "mobility": 1,
+                    "damage": 0,
+                    "fat": 366.9585951688741,
+                    "burst": 10,
+                    "body_demand": 0.13616008143114147,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 446.902195331304,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.18099181083585572,
+                        "accumulated": 0.18099181083586902,
+                        "fatigue": 0,
+                        "wear": 0,
+                        "capacity": 1
+                    },
+                    "sugar": 27.751897713695502,
+                    "strain": 0,
+                    "amino": 2.191702448734372,
+                    "tissue": 100
+                },
+                "npc_d": {
+                    "mobility": 1,
+                    "damage": 0,
+                    "fat": 378.21361880401105,
+                    "burst": 10,
+                    "body_demand": 0.0183178248284704,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 457.4825444924217,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.2476263147618021,
+                        "accumulated": 0.2476263147618247,
+                        "fatigue": 0,
+                        "wear": 0,
+                        "capacity": 1
+                    },
+                    "sugar": 22.96735277176012,
+                    "strain": 0,
+                    "amino": 6.3015729166505094,
+                    "tissue": 100
+                },
+                "npc_c": {
+                    "mobility": 1,
+                    "damage": 0,
+                    "fat": 350.1308223820603,
+                    "burst": 10,
+                    "body_demand": 0.14986486654597037,
+                    "alive": true,
+                    "rule": "three-nutrient-human-v2",
+                    "energy": 424.50736276665697,
+                    "incapacitated": false,
+                    "activity_capacity": {
+                        "repaired": 0.12810035092012673,
+                        "accumulated": 0.12810035092013491,
+                        "fatigue": 0,
+                        "wear": 0,
+                        "capacity": 1
+                    },
+                    "sugar": 22.074198037343205,
+                    "strain": 0,
+                    "amino": 2.3023423472535174,
+                    "tissue": 100
+                }
+            },
+            "recorded_event_count": 29922,
+            "run": "aid-reconsider-softmax-lw-10d-20261130",
+            "dayend_min_mobility": 0.9145756498119486
+        },
+        "counter_note": "counts are cumulative action/gate ticks; daily counts computed by adjacent subtraction. Event arrays are change records, not per-tick counts."
+    },
+    "input_matches_baseline": true,
+    "baseline": {
+        "native_main_timing": {
+            "gc_seconds": 25.5217407,
+            "seconds": 703.2717675,
+            "allocated_bytes": 105047012429
+        },
+        "run_directory": "C:\\Users\\ken_m\\Documents\\Codex\\aid-reconsider-softmax-lw-10d-20261130",
+        "integrated_measurement": {
+            "gc_seconds": 17.8564133,
+            "process_peak_rss_bytes": 3246022656,
+            "compilation_included": true,
+            "call_seconds": 653.1099617,
+            "allocated_bytes": 89583812887
+        },
+        "days": 10,
+        "aid": {
+            "visual_transfer_events": 15,
+            "give_event_statuses": {
+                "unavailable": 1,
+                "transferred": 20
+            },
+            "note": "Requested received and visual transferred are separate cumulative counters. Give actions/events are shown separately; events may be coalesced and are not a universal quantity ledger.",
+            "give_action_count": 21,
+            "give_transfer_events": 20,
+            "other_transfer_events": 5,
+            "requested_transfers_counter": 5,
+            "visual_transfers_counter": 15,
+            "transfers_from_counters": 20
+        },
+        "trade": {
+            "item_counts": {
+                "given": 0,
+                "offered": 22,
+                "dropped": 0,
+                "picked_up": 10,
+                "retrieved": 0,
+                "declined": 21,
+                "unavailable": 0,
+                "exchanged": 1,
+                "stored": 0,
+                "expired": 0
+            },
+            "negotiation_counts": {
+                "mismatch": 13,
+                "agreed": 1,
+                "started": 9,
+                "adjusted": 13,
+                "ended": 8,
+                "interrupted": 0
+            }
+        }
+    },
+    "deliberation": {
+        "changed": 0,
+        "resampled": 0,
+        "evaluation_changed": 0,
+        "reviewed": 69,
+        "cost_total": 4.0950000000000015,
+        "decisions": 69,
+        "committed": 0,
+        "unobserved": 65,
+        "seconds_total": 0.3917922,
+        "held": 47
+    },
+    "verified_assertions": {
+        "daily_food_balance": 10,
+        "first_day_teaching": 245,
+        "nutrition": 22
+    },
+    "days": 10,
+    "daily": [
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 1,
+                    "rest": 15067,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 1,
+                    "refuse": 3,
+                    "give": 2,
+                    "eat": 6,
+                    "retrieve": 4,
+                    "fish": 180,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 546
+                },
+                "npc_a": {
+                    "request": 1,
+                    "rest": 12887,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 3,
+                    "refuse": 1,
+                    "give": 6,
+                    "eat": 7,
+                    "retrieve": 11,
+                    "fish": 1800,
+                    "process_food": 360,
+                    "collapsed": 0,
+                    "item_decline": 3,
+                    "walk": 758
+                },
+                "npc_d": {
+                    "request": 14,
+                    "rest": 9915,
+                    "item_accept": 1,
+                    "pickup": 2,
+                    "item_offer": 2,
+                    "refuse": 0,
+                    "give": 4,
+                    "eat": 8,
+                    "retrieve": 8,
+                    "fish": 180,
+                    "process_food": 360,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 579
+                },
+                "npc_c": {
+                    "request": 2,
+                    "rest": 15547,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 1,
+                    "refuse": 8,
+                    "give": 3,
+                    "eat": 6,
+                    "retrieve": 4,
+                    "fish": 180,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 3,
+                    "walk": 265
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 1
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 2,
+                    "rest": 15503,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 1,
+                    "give": 3,
+                    "eat": 2,
+                    "retrieve": 4,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 224
+                },
+                "npc_a": {
+                    "request": 1,
+                    "rest": 15639,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 3,
+                    "eat": 2,
+                    "retrieve": 4,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 197
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 16593,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 1,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 337
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 5087,
+                    "item_accept": 0,
+                    "pickup": 1,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 5,
+                    "retrieve": 3,
+                    "fish": 3946,
+                    "process_food": 360,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 5377
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 2
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 14150,
+                    "item_accept": 0,
+                    "pickup": 3,
+                    "item_offer": 1,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2027
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 15076,
+                    "item_accept": 0,
+                    "pickup": 4,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 1,
+                    "eat": 4,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 1,
+                    "walk": 1289
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 15054,
+                    "item_accept": 0,
+                    "pickup": 1,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 3,
+                    "retrieve": 2,
+                    "fish": 360,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 1095
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 13857,
+                    "item_accept": 0,
+                    "pickup": 1,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 1,
+                    "eat": 2,
+                    "retrieve": 3,
+                    "fish": 64,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2763
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 3
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 16747,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 1,
+                    "give": 0,
+                    "eat": 3,
+                    "retrieve": 2,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 461
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 16242,
+                    "item_accept": 0,
+                    "pickup": 1,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 755
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 17135,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 99
+                },
+                "npc_c": {
+                    "request": 1,
+                    "rest": 14579,
+                    "item_accept": 0,
+                    "pickup": 3,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2436
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 4
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 16072,
+                    "item_accept": 0,
+                    "pickup": 3,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 667
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 15612,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 1286
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 16601,
+                    "item_accept": 0,
+                    "pickup": 3,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 594
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 16584,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 2,
+                    "fish": 0,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 395
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 5
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 17078,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 67
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 13876,
+                    "item_accept": 0,
+                    "pickup": 1,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2855
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 16694,
+                    "item_accept": 0,
+                    "pickup": 3,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 319
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 9189,
+                    "item_accept": 0,
+                    "pickup": 1,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 5,
+                    "retrieve": 3,
+                    "fish": 1800,
+                    "process_food": 480,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 5253
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 6
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 12218,
+                    "item_accept": 0,
+                    "pickup": 6,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 4,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 3380
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 13573,
+                    "item_accept": 0,
+                    "pickup": 22,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 3,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 3076
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 14301,
+                    "item_accept": 0,
+                    "pickup": 3,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 3,
+                    "retrieve": 2,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2115
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 12442,
+                    "item_accept": 0,
+                    "pickup": 4,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 5,
+                    "retrieve": 2,
+                    "fish": 720,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2181
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 7
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 14521,
+                    "item_accept": 0,
+                    "pickup": 1,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2435
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 7812,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 3,
+                    "retrieve": 3,
+                    "fish": 0,
+                    "process_food": 360,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 7543
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 16412,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 536
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 14426,
+                    "item_accept": 0,
+                    "pickup": 3,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2657
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 8
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 12566,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 2,
+                    "fish": 0,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 4045
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 12668,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 3,
+                    "retrieve": 3,
+                    "fish": 0,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 4085
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 17121,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 30
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 16920,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 1,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 213
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 9
+        },
+        {
+            "actions": {
+                "npc_b": {
+                    "request": 0,
+                    "rest": 6441,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 0,
+                    "retrieve": 0,
+                    "fish": 0,
+                    "process_food": 0,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 9089
+                },
+                "npc_a": {
+                    "request": 0,
+                    "rest": 12317,
+                    "item_accept": 0,
+                    "pickup": 0,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 2,
+                    "fish": 0,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 4340
+                },
+                "npc_d": {
+                    "request": 0,
+                    "rest": 15955,
+                    "item_accept": 0,
+                    "pickup": 2,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 1,
+                    "fish": 0,
+                    "process_food": 120,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 1063
+                },
+                "npc_c": {
+                    "request": 0,
+                    "rest": 14326,
+                    "item_accept": 0,
+                    "pickup": 4,
+                    "item_offer": 0,
+                    "refuse": 0,
+                    "give": 0,
+                    "eat": 2,
+                    "retrieve": 2,
+                    "fish": 0,
+                    "process_food": 240,
+                    "collapsed": 0,
+                    "item_decline": 0,
+                    "walk": 2532
+                }
+            },
+            "food_balance_residual": 0,
+            "day": 10
+        }
+    ],
+    "food": {
+        "expired_fish": 2,
+        "initial": 283,
+        "consumed": 104,
+        "discarded": 2,
+        "ground": 263,
+        "added": 107,
+        "shared": 0
+    },
+    "actors": [
+        {
+            "deliberation_state_present": true,
+            "actions": {
+                "request": 2,
+                "rest": 135702,
+                "item_accept": 0,
+                "pickup": 32,
+                "item_offer": 3,
+                "refuse": 1,
+                "give": 10,
+                "eat": 28,
+                "retrieve": 26,
+                "fish": 1800,
+                "process_food": 1560,
+                "collapsed": 0,
+                "item_decline": 4,
+                "walk": 26184
+            },
+            "deliberation_enabled": true,
+            "deliberation": {
+                "changed": 0,
+                "resampled": 0,
+                "evaluation_changed": 0,
+                "reviewed": 15,
+                "cost_total": 0.9125000000000003,
+                "decisions": 15,
+                "committed": 0,
+                "unobserved": 15,
+                "seconds_total": 0.0013697000000000002,
+                "held": 5
+            },
+            "personal_stock": 11,
+            "aid_request_outcomes": {
+                "given": 0,
+                "no_response_observed": 0,
+                "refuse": 2,
+                "request_not_executed": 0,
+                "unobserved": 0
+            },
+            "visual_aid": {
+                "candidates": 17,
+                "abandoned": 0,
+                "selected": 7,
+                "decisions": 11,
+                "transferred": 7
+            },
+            "nutrition": {
+                "ingested": 1119.999999999999,
+                "energy": 517.6563893710289,
+                "excreted": 107.45333899143706,
+                "spent": 669.0104749931922,
+                "conversion_loss": 96.27979664567671,
+                "unmet": 0
+            },
+            "inventory": 0,
+            "eaten": 28,
+            "actor": "npc_a",
+            "body": {
+                "mobility": 1,
+                "damage": 0,
+                "fat": 384.0081086809494,
+                "burst": 10,
+                "body_demand": 0.012644113651763569,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 467.656389371029,
+                "incapacitated": false,
+                "activity_capacity": {
+                    "repaired": 0.628028292467723,
+                    "accumulated": 0.6280282924675353,
+                    "fatigue": 0,
+                    "wear": 0,
+                    "capacity": 1
+                },
+                "sugar": 24.157131966254788,
+                "strain": 0,
+                "amino": 9.491148723824766,
+                "tissue": 100
+            },
+            "energy_residual": -1.3357634998101275e-9
+        },
+        {
+            "deliberation_state_present": true,
+            "actions": {
+                "request": 3,
+                "rest": 140363,
+                "item_accept": 0,
+                "pickup": 17,
+                "item_offer": 2,
+                "refuse": 5,
+                "give": 5,
+                "eat": 23,
+                "retrieve": 16,
+                "fish": 180,
+                "process_food": 720,
+                "collapsed": 0,
+                "item_decline": 0,
+                "walk": 22941
+            },
+            "deliberation_enabled": true,
+            "deliberation": {
+                "changed": 0,
+                "resampled": 0,
+                "evaluation_changed": 0,
+                "reviewed": 23,
+                "cost_total": 1.4050000000000005,
+                "decisions": 23,
+                "committed": 0,
+                "unobserved": 19,
+                "seconds_total": 0.1116312,
+                "held": 18
+            },
+            "personal_stock": 0,
+            "aid_request_outcomes": {
+                "given": 1,
+                "no_response_observed": 1,
+                "refuse": 1,
+                "request_not_executed": 0,
+                "unobserved": 0
+            },
+            "visual_aid": {
+                "candidates": 25,
+                "abandoned": 0,
+                "selected": 5,
+                "decisions": 18,
+                "transferred": 5
+            },
+            "nutrition": {
+                "ingested": 919.999999999999,
+                "energy": 409.3787829156274,
+                "excreted": 39.970745926652796,
+                "spent": 648.8486074450924,
+                "conversion_loss": 92.20186371366405,
+                "unmet": 0
+            },
+            "inventory": 0,
+            "eaten": 23,
+            "actor": "npc_b",
+            "body": {
+                "mobility": 0.9023286941224418,
+                "damage": 0,
+                "fat": 310.5528704499964,
+                "burst": 10,
+                "body_demand": 0.6666666666666666,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 359.3787829156274,
+                "incapacitated": false,
+                "activity_capacity": {
+                    "repaired": 0.4133011088624129,
+                    "accumulated": 0.4892746559440081,
+                    "fatigue": 0,
+                    "wear": 0.07597354708158434,
+                    "capacity": 0.9240264529184157
+                },
+                "sugar": 0,
+                "strain": 0,
+                "amino": 0,
+                "tissue": 98.82591246563102
+            },
+            "energy_residual": -1.037719243868196e-9
+        },
+        {
+            "deliberation_state_present": true,
+            "actions": {
+                "request": 3,
+                "rest": 132957,
+                "item_accept": 0,
+                "pickup": 21,
+                "item_offer": 1,
+                "refuse": 8,
+                "give": 4,
+                "eat": 30,
+                "retrieve": 20,
+                "fish": 6710,
+                "process_food": 1920,
+                "collapsed": 0,
+                "item_decline": 3,
+                "walk": 24072
+            },
+            "deliberation_enabled": true,
+            "deliberation": {
+                "changed": 0,
+                "resampled": 0,
+                "evaluation_changed": 0,
+                "reviewed": 17,
+                "cost_total": 0.9350000000000003,
+                "decisions": 17,
+                "committed": 0,
+                "unobserved": 17,
+                "seconds_total": 0.2774099,
+                "held": 13
+            },
+            "personal_stock": 5,
+            "aid_request_outcomes": {
+                "given": 0,
+                "no_response_observed": 1,
+                "refuse": 2,
+                "request_not_executed": 0,
+                "unobserved": 0
+            },
+            "visual_aid": {
+                "candidates": 14,
+                "abandoned": 0,
+                "selected": 3,
+                "decisions": 8,
+                "transferred": 3
+            },
+            "nutrition": {
+                "ingested": 1199.999999999999,
+                "energy": 492.06004487545226,
+                "excreted": 203.25322676968366,
+                "spent": 667.8642577682855,
+                "conversion_loss": 107.22247058958787,
+                "unmet": 0
+            },
+            "inventory": 0,
+            "eaten": 30,
+            "actor": "npc_c",
+            "body": {
+                "mobility": 1,
+                "damage": 0,
+                "fat": 366.86663618167097,
+                "burst": 10,
+                "body_demand": 0.20197920624904533,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 442.06004487545226,
+                "incapacitated": false,
+                "activity_capacity": {
+                    "repaired": 0.7238833273502197,
+                    "accumulated": 0.7238833273500095,
+                    "fatigue": 0,
+                    "wear": 0,
+                    "capacity": 1
+                },
+                "sugar": 23.69020932776544,
+                "strain": 0,
+                "amino": 1.5031993660158594,
+                "tissue": 100
+            },
+            "energy_residual": -3.010114824064658e-9
+        },
+        {
+            "deliberation_state_present": true,
+            "actions": {
+                "request": 14,
+                "rest": 155781,
+                "item_accept": 1,
+                "pickup": 18,
+                "item_offer": 2,
+                "refuse": 1,
+                "give": 4,
+                "eat": 23,
+                "retrieve": 17,
+                "fish": 540,
+                "process_food": 1080,
+                "collapsed": 0,
+                "item_decline": 0,
+                "walk": 6767
+            },
+            "deliberation_enabled": true,
+            "deliberation": {
+                "changed": 0,
+                "resampled": 0,
+                "evaluation_changed": 0,
+                "reviewed": 14,
+                "cost_total": 0.8425000000000002,
+                "decisions": 14,
+                "committed": 0,
+                "unobserved": 14,
+                "seconds_total": 0.0013814000000000003,
+                "held": 11
+            },
+            "personal_stock": 5,
+            "aid_request_outcomes": {
+                "given": 3,
+                "no_response_observed": 1,
+                "refuse": 10,
+                "request_not_executed": 0,
+                "unobserved": 0
+            },
+            "visual_aid": {
+                "candidates": 44,
+                "abandoned": 0,
+                "selected": 3,
+                "decisions": 13,
+                "transferred": 3
+            },
+            "nutrition": {
+                "ingested": 920,
+                "energy": 500.78350489335435,
+                "excreted": 35.71109542744933,
+                "spent": 569.0598392035795,
+                "conversion_loss": 84.84556047598879,
+                "unmet": 0
+            },
+            "inventory": 0,
+            "eaten": 23,
+            "actor": "npc_d",
+            "body": {
+                "mobility": 1,
+                "damage": 0,
+                "fat": 377.2008308789889,
+                "burst": 10,
+                "body_demand": 0.27033631283315085,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 450.78350489335435,
+                "incapacitated": false,
+                "activity_capacity": {
+                    "repaired": 0.20353768085581658,
+                    "accumulated": 0.20353768085583168,
+                    "fatigue": 0,
+                    "wear": 0,
+                    "capacity": 1
+                },
+                "sugar": 22.79007256257179,
+                "strain": 0,
+                "amino": 0.7926014517936989,
+                "tissue": 100
+            },
+            "energy_residual": -3.7186254076004843e-10
+        }
+    ],
+    "deliberation_record_count": 69,
+    "recipient_need_audit": {
+        "summary": {
+            "day1_transfers": 14,
+            "visual_receipt_need_positive_below_002": 0,
+            "transfers": 22,
+            "visual_receipt_need_max": 0,
+            "visual_receipt_need_samples": 17,
+            "requested_transfers": 4,
+            "visual_transfers": 18,
+            "request_need_zero": 4,
+            "request_sugar_deficit_zero": 4,
+            "visual_receipt_need_zero": 17
+        },
+        "scope": "Saved logs only. Public expression is not an actual physical snapshot. Visual-aid recipient receipt context.need is body_demand at transfer time. Requested-aid context.need and sugar forecast are requester-local at request time, not necessarily transfer time. No full body or stock snapshot is available at every transfer.",
+        "rows": [
+            {
+                "provider": "npc_c",
+                "recipient": "npc_d",
+                "seconds": 8462,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.25,
+                    "calm": 0.75,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_c:op:8462000000:npc_c",
+                    "us": 8462000000,
+                    "outcome": "given",
+                    "other": "npc_c",
+                    "food_kind": 7,
+                    "channel": "aid_received",
+                    "actor": "npc_d",
+                    "value": 2.5350395702346447,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_b",
+                "recipient": "npc_d",
+                "seconds": 8682,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.25,
+                    "calm": 0.75,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": null,
+                "day": 1
+            },
+            {
+                "provider": "npc_d",
+                "recipient": "npc_b",
+                "seconds": 8725,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.125,
+                    "calm": 0.875,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_d:op:8725000000:npc_d",
+                    "us": 8725000000,
+                    "outcome": "given",
+                    "other": "npc_d",
+                    "food_kind": 7,
+                    "channel": "aid_received",
+                    "actor": "npc_b",
+                    "value": 4.06922718177278,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_d",
+                "seconds": 8749,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.25,
+                    "calm": 0.75,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_a:op:8749000000:npc_a",
+                    "us": 8749000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 4,
+                    "channel": "aid_received",
+                    "actor": "npc_d",
+                    "value": 1.875832060784114,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_c",
+                "seconds": 9113,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.25,
+                    "calm": 0.75,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_a:op:9113000000:npc_a",
+                    "us": 9113000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_c",
+                    "value": 0.809214533840552,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_c",
+                "recipient": "npc_a",
+                "seconds": 9146,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 1,
+                    "calm": 0,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_c:op:9146000000:npc_c",
+                    "us": 9146000000,
+                    "outcome": "given",
+                    "other": "npc_c",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_a",
+                    "value": 0.5890090482426883,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_d",
+                "recipient": "npc_a",
+                "seconds": 9154,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.25,
+                    "calm": 0.75,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_d:op:9154000000:npc_d",
+                    "us": 9154000000,
+                    "outcome": "given",
+                    "other": "npc_d",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_a",
+                    "value": 0.5890090483290509,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_c",
+                "recipient": "npc_d",
+                "seconds": 9193,
+                "recipient_request_us": 9192000000,
+                "recipient_request_context": {
+                    "anxiety": 0.3682148440721564,
+                    "stock_edible": 0,
+                    "self_reliance": {
+                        "base_seconds": 204,
+                        "confidence": 0.05463081519419548,
+                        "seconds": 408,
+                        "sugar_forecast": {
+                            "rate": 0.003810208944716958,
+                            "source": "sugar_and_digestible_carbohydrate",
+                            "seconds": 408,
+                            "required": 1.554565249444519,
+                            "pending_sugar": 6.731999999999989,
+                            "available": 51.731999999999985,
+                            "deficit": 0,
+                            "runway": 13577.208166425871,
+                            "penalty": 0,
+                            "sugar": 45
+                        },
+                        "failure": 16.3046875,
+                        "runway": 13577.208166425871,
+                        "uncertainty": 1
+                    },
+                    "shortfall": 2.232352262618465,
+                    "stock_faded": 0,
+                    "energy": 391.71430822826653,
+                    "holding_food": 1,
+                    "need": 0,
+                    "resource_prediction": {
+                        "source": "observed_resources_and_expression",
+                        "factor": 1,
+                        "availability": 1,
+                        "retention": 1,
+                        "stock_known": false
+                    },
+                    "stock_known": 0
+                },
+                "channel": "requested",
+                "observed_expression": null,
+                "recipient_receipt": {
+                    "source": "npc_d:op:9192000000:npc_d",
+                    "us": 9194000000,
+                    "outcome": "given",
+                    "other": "npc_c",
+                    "food_kind": 4,
+                    "channel": "aid_received",
+                    "actor": "npc_d",
+                    "value": 1.8758320715972545,
+                    "context": {
+                        "stock_edible": 0,
+                        "stock_faded": 0,
+                        "holding_food": 1,
+                        "need": 0,
+                        "stock_known": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_b",
+                "seconds": 9260,
+                "recipient_request_us": 9258000000,
+                "recipient_request_context": {
+                    "self_reliance": {
+                        "base_seconds": 304,
+                        "confidence": 0.40861931364724796,
+                        "seconds": 608,
+                        "sugar_forecast": {
+                            "rate": 0.0043862741986742575,
+                            "source": "sugar_and_digestible_carbohydrate",
+                            "seconds": 608,
+                            "required": 2.6668547127939486,
+                            "pending_sugar": 10.031999999999982,
+                            "available": 55.03199999999998,
+                            "deficit": 0,
+                            "runway": 12546.411260981653,
+                            "penalty": 0,
+                            "sugar": 45
+                        },
+                        "failure": 0.44726562499999223,
+                        "runway": 12546.411260981653,
+                        "uncertainty": 1
+                    },
+                    "fear": 0,
+                    "stock_known": 0,
+                    "anxiety": 0.6066816884577002,
+                    "distress": 0,
+                    "fatigue": 0,
+                    "stock_edible": 0,
+                    "shortfall": 3.0614880574495524,
+                    "energy": 390.89819653874025,
+                    "need": 0,
+                    "holding_food": 0,
+                    "resource_prediction": {
+                        "source": "observed_resources_and_expression",
+                        "factor": 0.5,
+                        "availability": 0.5,
+                        "retention": 1,
+                        "stock_known": false
+                    },
+                    "stock_faded": 0
+                },
+                "channel": "requested",
+                "observed_expression": null,
+                "recipient_receipt": {
+                    "source": "npc_b:op:9258000000:npc_b",
+                    "us": 9261000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_b",
+                    "value": 0.586490296012132,
+                    "context": {
+                        "distress": 0,
+                        "fatigue": 0,
+                        "stock_edible": 0,
+                        "stock_faded": 0,
+                        "holding_food": 0,
+                        "need": 0,
+                        "fear": 0,
+                        "stock_known": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_d",
+                "seconds": 9450,
+                "recipient_request_us": 9448000000,
+                "recipient_request_context": {
+                    "anxiety": 0.015565816679958544,
+                    "stock_edible": 0,
+                    "self_reliance": {
+                        "base_seconds": 267,
+                        "confidence": 0.05478279477851487,
+                        "seconds": 534,
+                        "sugar_forecast": {
+                            "rate": 0.0036450421585676553,
+                            "source": "sugar_and_digestible_carbohydrate",
+                            "seconds": 534,
+                            "required": 1.946452512675128,
+                            "pending_sugar": 6.748499999999325,
+                            "available": 51.748499999999325,
+                            "deficit": 0,
+                            "runway": 14196.955137642155,
+                            "penalty": 0,
+                            "sugar": 45
+                        },
+                        "failure": 16.25390625,
+                        "runway": 14196.955137642155,
+                        "uncertainty": 1
+                    },
+                    "shortfall": 1.239849173797893,
+                    "stock_faded": 0,
+                    "energy": 396.59862192175467,
+                    "holding_food": 0,
+                    "need": 0,
+                    "resource_prediction": {
+                        "source": "observed_resources_and_expression",
+                        "factor": 0.5,
+                        "availability": 0.5,
+                        "retention": 1,
+                        "stock_known": false
+                    },
+                    "stock_known": 0
+                },
+                "channel": "requested",
+                "observed_expression": null,
+                "recipient_receipt": {
+                    "source": "npc_d:op:9448000000:npc_d",
+                    "us": 9451000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_d",
+                    "value": 0.7122340378690464,
+                    "context": {
+                        "stock_edible": 0,
+                        "stock_faded": 0,
+                        "holding_food": 0,
+                        "need": 0,
+                        "stock_known": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_c",
+                "seconds": 9541,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 1,
+                    "calm": 0,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_a:op:9541000000:npc_a",
+                    "us": 9541000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 4,
+                    "channel": "aid_received",
+                    "actor": "npc_c",
+                    "value": 1.2120743268763798,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_b",
+                "recipient": "npc_c",
+                "seconds": 9623,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.625,
+                    "calm": 0.375,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_b:op:9623000000:npc_b",
+                    "us": 9623000000,
+                    "outcome": "given",
+                    "other": "npc_b",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_c",
+                    "value": 0.8092145360915628,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_d",
+                "recipient": "npc_a",
+                "seconds": 9710,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 1,
+                    "calm": 0,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_d:op:9710000000:npc_d",
+                    "us": 9710000000,
+                    "outcome": "given",
+                    "other": "npc_d",
+                    "food_kind": 7,
+                    "channel": "aid_received",
+                    "actor": "npc_a",
+                    "value": 2.8241076247398214,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_d",
+                "seconds": 9770,
+                "recipient_request_us": 9768000000,
+                "recipient_request_context": {
+                    "self_reliance": {
+                        "base_seconds": 285,
+                        "confidence": 0.05142627561269586,
+                        "seconds": 570,
+                        "sugar_forecast": {
+                            "rate": 0.003464566199303709,
+                            "source": "sugar_and_digestible_carbohydrate",
+                            "seconds": 570,
+                            "required": 1.9748027336031142,
+                            "pending_sugar": 1.468499999999392,
+                            "available": 46.468499999999395,
+                            "deficit": 0,
+                            "runway": 13412.501689053712,
+                            "penalty": 0,
+                            "sugar": 45
+                        },
+                        "failure": 17.4453125,
+                        "runway": 13412.501689053712,
+                        "uncertainty": 1
+                    },
+                    "fear": 0,
+                    "stock_known": 0,
+                    "anxiety": 0.07621446234219009,
+                    "distress": 1,
+                    "fatigue": 0,
+                    "stock_edible": 0,
+                    "shortfall": 1.4320896616753802,
+                    "energy": 402.7426356336047,
+                    "need": 0,
+                    "holding_food": 0,
+                    "resource_prediction": {
+                        "source": "observed_resources_and_expression",
+                        "factor": 0.16666666666666666,
+                        "availability": 0.5,
+                        "retention": 0.3333333333333333,
+                        "stock_known": false
+                    },
+                    "stock_faded": 0
+                },
+                "channel": "requested",
+                "observed_expression": null,
+                "recipient_receipt": {
+                    "source": "npc_d:op:9768000000:npc_d",
+                    "us": 9771000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 7,
+                    "channel": "aid_received",
+                    "actor": "npc_d",
+                    "value": 2.5350398158932212,
+                    "context": {
+                        "distress": 1,
+                        "fatigue": 0,
+                        "stock_edible": 0,
+                        "stock_faded": 0,
+                        "holding_food": 0,
+                        "need": 0,
+                        "fear": 0,
+                        "stock_known": 0
+                    }
+                },
+                "day": 1
+            },
+            {
+                "provider": "npc_b",
+                "recipient": "npc_a",
+                "seconds": 381,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.5,
+                    "calm": 0.5,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_b:op:17661000000:npc_b",
+                    "us": 17661000000,
+                    "outcome": "given",
+                    "other": "npc_b",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_a",
+                    "value": 0.5908896486347986,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 2
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_c",
+                "seconds": 470,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.25,
+                    "calm": 0.75,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_a:op:17750000000:npc_a",
+                    "us": 17750000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 3,
+                    "channel": "aid_received",
+                    "actor": "npc_c",
+                    "value": -0.18033477315328625,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 2
+            },
+            {
+                "provider": "npc_b",
+                "recipient": "npc_a",
+                "seconds": 681,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.5,
+                    "calm": 0.5,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_b:op:17961000000:npc_b",
+                    "us": 17961000000,
+                    "outcome": "given",
+                    "other": "npc_b",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_a",
+                    "value": 0.5890090101183967,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 2
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_b",
+                "seconds": 834,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 1,
+                    "calm": 0,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_a:op:18114000000:npc_a",
+                    "us": 18114000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_b",
+                    "value": 0.5864902767723859,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 2
+            },
+            {
+                "provider": "npc_b",
+                "recipient": "npc_a",
+                "seconds": 981,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 0.5,
+                    "calm": 0.5,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_b:op:18261000000:npc_b",
+                    "us": 18261000000,
+                    "outcome": "given",
+                    "other": "npc_b",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_a",
+                    "value": 0.5890090102191806,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 2
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_b",
+                "seconds": 1198,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 1,
+                    "calm": 0,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_a:op:18478000000:npc_a",
+                    "us": 18478000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 1,
+                    "channel": "aid_received",
+                    "actor": "npc_b",
+                    "value": 0.5864902769453229,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 2
+            },
+            {
+                "provider": "npc_c",
+                "recipient": "npc_a",
+                "seconds": 4734,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 1,
+                    "calm": 0,
+                    "fatigue": 0,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_c:op:39294000000:npc_c",
+                    "us": 39294000000,
+                    "outcome": "given",
+                    "other": "npc_c",
+                    "food_kind": 3,
+                    "channel": "aid_received",
+                    "actor": "npc_a",
+                    "value": 0.816299346401726,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 3
+            },
+            {
+                "provider": "npc_a",
+                "recipient": "npc_c",
+                "seconds": 4735,
+                "recipient_request_us": null,
+                "recipient_request_context": null,
+                "channel": "visual",
+                "observed_expression": {
+                    "distress": 1,
+                    "calm": 0,
+                    "fatigue": 0.5,
+                    "fear": 0
+                },
+                "recipient_receipt": {
+                    "source": "npc_a:op:39295000000:npc_a",
+                    "us": 39295000000,
+                    "outcome": "given",
+                    "other": "npc_a",
+                    "food_kind": 3,
+                    "channel": "aid_received",
+                    "actor": "npc_c",
+                    "value": 0.46753769708256043,
+                    "context": {
+                        "need": 0
+                    }
+                },
+                "day": 3
+            }
+        ]
+    },
+    "aid": {
+        "visual_transfer_events": 18,
+        "give_event_statuses": {
+            "unavailable": 1,
+            "transferred": 22
+        },
+        "note": "Requested received and visual transferred are separate cumulative counters. Give actions/events are shown separately; events may be coalesced and are not a universal quantity ledger.",
+        "give_action_count": 23,
+        "give_transfer_events": 22,
+        "other_transfer_events": 4,
+        "requested_transfers_counter": 4,
+        "visual_transfers_counter": 18,
+        "transfers_from_counters": 22
+    },
+    "worker": {
+        "exit_code": 0,
+        "ended_utc": "2026-11-30T14:19:58.4665135Z",
+        "wall_seconds": 968.863,
+        "started_utc": "2026-11-30T14:03:49.6032659Z",
+        "error": null
+    },
+    "native_main_timing": {
+        "gc_seconds": 32.6445794,
+        "seconds": 947.8972002,
+        "allocated_bytes": 176910338736
+    },
+    "run_directory": "C:\\Users\\ken_m\\Documents\\Codex\\expression-fatigue-lw-10d-20261130",
+    "integrated_measurement": {
+        "gc_seconds": 23.4918281,
+        "process_peak_rss_bytes": 3461386240,
+        "compilation_included": true,
+        "call_seconds": 897.2192951,
+        "allocated_bytes": 161055633052
+    },
+    "checkpoint_gaps": [
+        {
+            "seconds_between_saved_checkpoints": 63.60761618614197,
+            "day": 2
+        },
+        {
+            "seconds_between_saved_checkpoints": 65.40581440925598,
+            "day": 3
+        },
+        {
+            "seconds_between_saved_checkpoints": 27.21425771713257,
+            "day": 4
+        },
+        {
+            "seconds_between_saved_checkpoints": 30.265960931777954,
+            "day": 5
+        },
+        {
+            "seconds_between_saved_checkpoints": 59.00991749763489,
+            "day": 6
+        },
+        {
+            "seconds_between_saved_checkpoints": 112.72010898590088,
+            "day": 7
+        },
+        {
+            "seconds_between_saved_checkpoints": 105.34497165679932,
+            "day": 8
+        },
+        {
+            "seconds_between_saved_checkpoints": 54.16332745552063,
+            "day": 9
+        },
+        {
+            "seconds_between_saved_checkpoints": 140.12464666366577,
+            "day": 10
+        }
+    ],
+    "trade": {
+        "item_counts": {
+            "given": 0,
+            "offered": 18,
+            "dropped": 0,
+            "picked_up": 16,
+            "retrieved": 0,
+            "declined": 17,
+            "unavailable": 0,
+            "exchanged": 1,
+            "stored": 0,
+            "expired": 0
+        },
+        "negotiation_counts": {
+            "mismatch": 10,
+            "agreed": 1,
+            "started": 8,
+            "adjusted": 10,
+            "ended": 7,
+            "interrupted": 0
+        }
+    },
+    "timing_note": "Checkpoint gaps are saved-file wall-time intervals, including saving and scheduling, not per-day CPU time. Deliberation seconds_total is elapsed call time, not CPU time, and may include compilation.",
+    "result_sha256": "a0230301e83c6daf6fa73db23940e7ec778bb51c579bae60705ae1acf5a239c9"
+}
