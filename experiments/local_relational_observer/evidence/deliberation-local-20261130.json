@@ -1,0 +1,875 @@
+{
+    "scope": "controlled local forecasts, no normal LW connection",
+    "choice_mode": "ranked composed score; softmax probabilities diagnostic only",
+    "horizon_seconds": 60,
+    "cases": [
+        {
+            "name": "own_shortage_recalled",
+            "record": {
+                "tentative": "give",
+                "gate": "review",
+                "final_method": "hold",
+                "changed": true,
+                "rough_evidence": "rough",
+                "refined_evidence": "recalled_own_next_meal",
+                "observation_status": "observed",
+                "detail_calls": 1,
+                "review_prior": {
+                    "owner": "local_actor",
+                    "observed_us": 0,
+                    "horizon_seconds": 60,
+                    "unit": "local_utility",
+                    "costs": {
+                        "thinking": 0.05,
+                        "delay": 0.02
+                    },
+                    "expected": {
+                        "gain": 1.0499999999999998,
+                        "loss": 0,
+                        "cost": 0.07,
+                        "net": 0.9799999999999998
+                    },
+                    "branches": [
+                        {
+                            "label": "useful_revision",
+                            "probability": 0.7,
+                            "gains": {
+                                "avoided_loss": 1.5
+                            },
+                            "losses": {
+                            }
+                        },
+                        {
+                            "label": "no_helpful_revision",
+                            "probability": 0.30000000000000004,
+                            "gains": {
+                            },
+                            "losses": {
+                                "misleading_revision": 0
+                            }
+                        }
+                    ]
+                },
+                "review_evaluation": {
+                    "methods": [
+                        "commit",
+                        "review"
+                    ],
+                    "values": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "scores": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.2728917836588705,
+                        0.7271082163411294
+                    ]
+                },
+                "rough_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "refined_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        -2
+                    ],
+                    "scores": [
+                        0,
+                        -2
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.8807970779778823,
+                        0.11920292202211755
+                    ]
+                },
+                "incumbent_forecast_revision": -2.4,
+                "estimated_switch_benefit": 2,
+                "paid_review_cost": 0.07,
+                "final_forecast_net": -0.07
+            },
+            "harness_outcome": {
+                "observed_net": -0.07,
+                "without_review": -2,
+                "difference": 1.93
+            }
+        },
+        {
+            "name": "urgent_help",
+            "record": {
+                "tentative": "give",
+                "gate": "commit",
+                "final_method": "give",
+                "changed": false,
+                "rough_evidence": "rough",
+                "refined_evidence": "rough",
+                "observation_status": "not_requested",
+                "detail_calls": 0,
+                "review_prior": {
+                    "owner": "local_actor",
+                    "observed_us": 0,
+                    "horizon_seconds": 60,
+                    "unit": "local_utility",
+                    "costs": {
+                        "thinking": 0.05,
+                        "delay": 2
+                    },
+                    "expected": {
+                        "gain": 1.0499999999999998,
+                        "loss": 0,
+                        "cost": 2.05,
+                        "net": -1
+                    },
+                    "branches": [
+                        {
+                            "label": "useful_revision",
+                            "probability": 0.7,
+                            "gains": {
+                                "avoided_loss": 1.5
+                            },
+                            "losses": {
+                            }
+                        },
+                        {
+                            "label": "no_helpful_revision",
+                            "probability": 0.30000000000000004,
+                            "gains": {
+                            },
+                            "losses": {
+                                "misleading_revision": 0
+                            }
+                        }
+                    ]
+                },
+                "review_evaluation": {
+                    "methods": [
+                        "commit",
+                        "review"
+                    ],
+                    "values": [
+                        0,
+                        -1
+                    ],
+                    "scores": [
+                        0,
+                        -1
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.7310585786300049,
+                        0.2689414213699951
+                    ]
+                },
+                "rough_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "refined_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "incumbent_forecast_revision": 0,
+                "estimated_switch_benefit": 0,
+                "paid_review_cost": 0,
+                "final_forecast_net": 0.4
+            },
+            "harness_outcome": {
+                "observed_net": 0.4,
+                "without_review": 0.4,
+                "difference": 0
+            }
+        },
+        {
+            "name": "familiar_low_information",
+            "record": {
+                "tentative": "give",
+                "gate": "commit",
+                "final_method": "give",
+                "changed": false,
+                "rough_evidence": "rough",
+                "refined_evidence": "rough",
+                "observation_status": "not_requested",
+                "detail_calls": 0,
+                "review_prior": {
+                    "owner": "local_actor",
+                    "observed_us": 0,
+                    "horizon_seconds": 60,
+                    "unit": "local_utility",
+                    "costs": {
+                        "thinking": 0.05,
+                        "delay": 0.02
+                    },
+                    "expected": {
+                        "gain": 0.004,
+                        "loss": 0,
+                        "cost": 0.07,
+                        "net": -0.066
+                    },
+                    "branches": [
+                        {
+                            "label": "useful_revision",
+                            "probability": 0.2,
+                            "gains": {
+                                "avoided_loss": 0.02
+                            },
+                            "losses": {
+                            }
+                        },
+                        {
+                            "label": "no_helpful_revision",
+                            "probability": 0.8,
+                            "gains": {
+                            },
+                            "losses": {
+                                "misleading_revision": 0
+                            }
+                        }
+                    ]
+                },
+                "review_evaluation": {
+                    "methods": [
+                        "commit",
+                        "review"
+                    ],
+                    "values": [
+                        0,
+                        -0.066
+                    ],
+                    "scores": [
+                        0,
+                        -0.066
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.5164940131078767,
+                        0.4835059868921233
+                    ]
+                },
+                "rough_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "refined_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "incumbent_forecast_revision": 0,
+                "estimated_switch_benefit": 0,
+                "paid_review_cost": 0,
+                "final_forecast_net": 0.4
+            },
+            "harness_outcome": {
+                "observed_net": 0.4,
+                "without_review": 0.4,
+                "difference": 0
+            }
+        },
+        {
+            "name": "review_confirms_give",
+            "record": {
+                "tentative": "give",
+                "gate": "review",
+                "final_method": "give",
+                "changed": false,
+                "rough_evidence": "rough",
+                "refined_evidence": "confirmed_surplus",
+                "observation_status": "observed",
+                "detail_calls": 1,
+                "review_prior": {
+                    "owner": "local_actor",
+                    "observed_us": 0,
+                    "horizon_seconds": 60,
+                    "unit": "local_utility",
+                    "costs": {
+                        "thinking": 0.05,
+                        "delay": 0.02
+                    },
+                    "expected": {
+                        "gain": 1.0499999999999998,
+                        "loss": 0,
+                        "cost": 0.07,
+                        "net": 0.9799999999999998
+                    },
+                    "branches": [
+                        {
+                            "label": "useful_revision",
+                            "probability": 0.7,
+                            "gains": {
+                                "avoided_loss": 1.5
+                            },
+                            "losses": {
+                            }
+                        },
+                        {
+                            "label": "no_helpful_revision",
+                            "probability": 0.30000000000000004,
+                            "gains": {
+                            },
+                            "losses": {
+                                "misleading_revision": 0
+                            }
+                        }
+                    ]
+                },
+                "review_evaluation": {
+                    "methods": [
+                        "commit",
+                        "review"
+                    ],
+                    "values": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "scores": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.2728917836588705,
+                        0.7271082163411294
+                    ]
+                },
+                "rough_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "refined_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.6
+                    ],
+                    "scores": [
+                        0,
+                        0.6
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.35434369377420455,
+                        0.6456563062257954
+                    ]
+                },
+                "incumbent_forecast_revision": 0.19999999999999996,
+                "estimated_switch_benefit": 0,
+                "paid_review_cost": 0.07,
+                "final_forecast_net": 0.53
+            },
+            "harness_outcome": {
+                "observed_net": 0.53,
+                "without_review": 0.6,
+                "difference": -0.06999999999999995
+            }
+        },
+        {
+            "name": "review_has_no_observation",
+            "record": {
+                "tentative": "give",
+                "gate": "review",
+                "final_method": "give",
+                "changed": false,
+                "rough_evidence": "rough",
+                "refined_evidence": "rough",
+                "observation_status": "unobserved",
+                "detail_calls": 1,
+                "review_prior": {
+                    "owner": "local_actor",
+                    "observed_us": 0,
+                    "horizon_seconds": 60,
+                    "unit": "local_utility",
+                    "costs": {
+                        "thinking": 0.05,
+                        "delay": 0.02
+                    },
+                    "expected": {
+                        "gain": 1.0499999999999998,
+                        "loss": 0,
+                        "cost": 0.07,
+                        "net": 0.9799999999999998
+                    },
+                    "branches": [
+                        {
+                            "label": "useful_revision",
+                            "probability": 0.7,
+                            "gains": {
+                                "avoided_loss": 1.5
+                            },
+                            "losses": {
+                            }
+                        },
+                        {
+                            "label": "no_helpful_revision",
+                            "probability": 0.30000000000000004,
+                            "gains": {
+                            },
+                            "losses": {
+                                "misleading_revision": 0
+                            }
+                        }
+                    ]
+                },
+                "review_evaluation": {
+                    "methods": [
+                        "commit",
+                        "review"
+                    ],
+                    "values": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "scores": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.2728917836588705,
+                        0.7271082163411294
+                    ]
+                },
+                "rough_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "refined_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "incumbent_forecast_revision": 0,
+                "estimated_switch_benefit": 0,
+                "paid_review_cost": 0.07,
+                "final_forecast_net": 0.33
+            },
+            "harness_outcome": {
+                "observed_net": 0.33,
+                "without_review": 0.4,
+                "difference": -0.07
+            }
+        },
+        {
+            "name": "review_is_misleading",
+            "record": {
+                "tentative": "give",
+                "gate": "review",
+                "final_method": "hold",
+                "changed": true,
+                "rough_evidence": "rough",
+                "refined_evidence": "mistaken_shortage",
+                "observation_status": "observed",
+                "detail_calls": 1,
+                "review_prior": {
+                    "owner": "local_actor",
+                    "observed_us": 0,
+                    "horizon_seconds": 60,
+                    "unit": "local_utility",
+                    "costs": {
+                        "thinking": 0.05,
+                        "delay": 0.02
+                    },
+                    "expected": {
+                        "gain": 1.0499999999999998,
+                        "loss": 0,
+                        "cost": 0.07,
+                        "net": 0.9799999999999998
+                    },
+                    "branches": [
+                        {
+                            "label": "useful_revision",
+                            "probability": 0.7,
+                            "gains": {
+                                "avoided_loss": 1.5
+                            },
+                            "losses": {
+                            }
+                        },
+                        {
+                            "label": "no_helpful_revision",
+                            "probability": 0.30000000000000004,
+                            "gains": {
+                            },
+                            "losses": {
+                                "misleading_revision": 0
+                            }
+                        }
+                    ]
+                },
+                "review_evaluation": {
+                    "methods": [
+                        "commit",
+                        "review"
+                    ],
+                    "values": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "scores": [
+                        0,
+                        0.9799999999999998
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.2728917836588705,
+                        0.7271082163411294
+                    ]
+                },
+                "rough_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        0.4
+                    ],
+                    "scores": [
+                        0,
+                        0.4
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.401312339887548,
+                        0.598687660112452
+                    ]
+                },
+                "refined_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        -2
+                    ],
+                    "scores": [
+                        0,
+                        -2
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.8807970779778823,
+                        0.11920292202211755
+                    ]
+                },
+                "incumbent_forecast_revision": -2.4,
+                "estimated_switch_benefit": 2,
+                "paid_review_cost": 0.07,
+                "final_forecast_net": -0.07
+            },
+            "harness_outcome": {
+                "observed_net": -0.07,
+                "without_review": 0.4,
+                "difference": -0.47000000000000003
+            }
+        },
+        {
+            "name": "already_hold_without_review",
+            "record": {
+                "tentative": "hold",
+                "gate": "commit",
+                "final_method": "hold",
+                "changed": false,
+                "rough_evidence": "rough",
+                "refined_evidence": "rough",
+                "observation_status": "not_requested",
+                "detail_calls": 0,
+                "review_prior": {
+                    "owner": "local_actor",
+                    "observed_us": 0,
+                    "horizon_seconds": 60,
+                    "unit": "local_utility",
+                    "costs": {
+                        "thinking": 0.05,
+                        "delay": 0.02
+                    },
+                    "expected": {
+                        "gain": 0,
+                        "loss": 0,
+                        "cost": 0.07,
+                        "net": -0.07
+                    },
+                    "branches": [
+                        {
+                            "label": "useful_revision",
+                            "probability": 0.7,
+                            "gains": {
+                                "avoided_loss": 0
+                            },
+                            "losses": {
+                            }
+                        },
+                        {
+                            "label": "no_helpful_revision",
+                            "probability": 0.30000000000000004,
+                            "gains": {
+                            },
+                            "losses": {
+                                "misleading_revision": 0
+                            }
+                        }
+                    ]
+                },
+                "review_evaluation": {
+                    "methods": [
+                        "commit",
+                        "review"
+                    ],
+                    "values": [
+                        0,
+                        -0.07
+                    ],
+                    "scores": [
+                        0,
+                        -0.07
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.5174928576663897,
+                        0.4825071423336103
+                    ]
+                },
+                "rough_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        -1
+                    ],
+                    "scores": [
+                        0,
+                        -1
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.7310585786300049,
+                        0.2689414213699951
+                    ]
+                },
+                "refined_evaluation": {
+                    "methods": [
+                        "hold",
+                        "give"
+                    ],
+                    "values": [
+                        0,
+                        -1
+                    ],
+                    "scores": [
+                        0,
+                        -1
+                    ],
+                    "penalties": [
+                        0,
+                        0
+                    ],
+                    "probabilities": [
+                        0.7310585786300049,
+                        0.2689414213699951
+                    ]
+                },
+                "incumbent_forecast_revision": 0,
+                "estimated_switch_benefit": 0,
+                "paid_review_cost": 0,
+                "final_forecast_net": 0
+            },
+            "harness_outcome": {
+                "observed_net": 0,
+                "without_review": 0,
+                "difference": 0
+            }
+        }
+    ]
+}
