@@ -47,8 +47,12 @@ function social_sight(w,actor,yaw,now;visual_obstacles=w.obstacles,max_distance=
         # appearance never includes reserve, damage, inventory or cause labels.
         face=if distance<=max_distance
             emitted=expressions===nothing ? configured_expression(w.bodies[other]) : expressions[other]
+            # Older/custom emissions did not expose fatigue. Missing is unknown,
+            # not evidence that the observed person is rested.
+            emitted_fatigue=get(emitted,:fatigue,nothing)
             (calm=round(resolution*emitted.calm)/resolution,
-             distress=round(resolution*emitted.distress)/resolution,fear=round(resolution*emitted.fear)/resolution)
+             distress=round(resolution*emitted.distress)/resolution,fear=round(resolution*emitted.fear)/resolution,
+             fatigue=emitted_fatigue===nothing ? nothing : round(resolution*emitted_fatigue)/resolution)
         else
             nothing
         end

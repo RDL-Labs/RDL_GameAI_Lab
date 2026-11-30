@@ -75,7 +75,7 @@ end
     @test weak.candidate["components"]["appearance"]==.25
     @test weak.trace["give_probability"]>healthy.trace["give_probability"]
     @test weak.candidate["base"]≈sum(values(weak.candidate["components"]))
-    @test Set(keys(weak.candidate["context"]))==Set(("need","distress","fear"))
+    @test Set(keys(weak.candidate["context"]))==Set(("need","distress","fear","fatigue"))
     public_peer=only(relation["social_view"]["peers"])
     @test !any(haskey(public_peer,key) for key in ("body","fat","tissue","sugar","alive","reserve"))
     @test public_peer["body_appearance"].build<1.
@@ -96,6 +96,23 @@ end
     @test aid_motive_response(relation;retention=1.).trace["give_probability"]==healthy.trace["give_probability"]
     AID_MOTIVE_RESULTS["healthy_visible"]=healthy.candidate
     AID_MOTIVE_RESULTS["weak_visible"]=weak.candidate
+end
+
+@testset "visible fatigue does not itself increase food provision" begin
+    relation=LW.social_relations_state(AID_MOTIVE_OWNER;relational=true)
+    face(fatigue)=(calm=1.,distress=0.,fear=0.,fatigue=fatigue)
+    observed(fatigue)=LW.D("peers"=>[LW.D("ref"=>AID_MOTIVE_PEER,"expression"=>face(fatigue))])
+    relation["social_view"]=observed(0.)
+    rested=aid_motive_response(relation;retention=1.)
+    relation["social_view"]=observed(1.)
+    tired=aid_motive_response(relation;retention=1.)
+    @test tired.trace["give_probability"]==rested.trace["give_probability"]
+    @test tired.candidate["context"]["fatigue"]==1.
+    @test tired.candidate["components"]["appearance"]==0.
+    @test tired.candidate["base"]==rested.candidate["base"]
+    # Explicit requests remain eligible; no global fatigue-based refusal was added.
+    @test tired.candidate["feasible"]
+    AID_MOTIVE_RESULTS["fatigue_only"]=tired.candidate
 end
 
 if !isempty(ARGS)

@@ -24,8 +24,9 @@ function experienced_response(obs,records,pressure,owner,seed;retention=0.,relat
         social_relation_bias(relation,other,"give")
     relationship!==nothing && (relationship["applies_to"]="give")
     need=2body_observed_demand(obs["body"])
-    # No unconditional gift bonus. Observed distress (including visible weakness)
+    # No unconditional gift bonus. Observed distress (including tissue weakness)
     # and owner-local relationship experience supply the positive evidence.
+    # Visible fatigue is a separate MB condition, not an automatic food-help bonus.
     # A zero score remains a stochastic tie, not proof of need or a forced refusal.
     score=-need - weight - retention - food_anxiety(food_security(relation)) + get(situation,"distress",0.) + (relationship===nothing ? 0. : relationship["weight"])
     probability=if !available_food

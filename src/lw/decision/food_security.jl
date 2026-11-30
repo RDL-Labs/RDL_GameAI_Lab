@@ -198,6 +198,8 @@ function social_observed_context(relation,other,context=D())
     face=view["peers"][i]["expression"]
     face===nothing && return out
     out["distress"]=face.distress;out["fear"]=face.fear
+    fatigue=get(face,:fatigue,nothing)
+    fatigue===nothing || (out["fatigue"]=fatigue)
     out
 end
 function social_aid_context(relation,other,context=D())
@@ -242,7 +244,7 @@ function social_attention(relation,now)
     best=nothing;weight=0.
     for p in view["peers"]
         f=p["expression"];f===nothing && continue
-        w=max(f.distress,f.fear)/(1+p["distance"])
+        w=max(f.distress,f.fear,something(get(f,:fatigue,nothing),0.))/(1+p["distance"])
         w>weight && (best=p["ref"];weight=w)
     end
     best

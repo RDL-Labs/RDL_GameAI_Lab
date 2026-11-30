@@ -12,7 +12,7 @@ function social_peer_scope!(relation,partners,loop,need,now)
         for p in view["peers"]
             p["ref"] in peers || continue
             face=p["expression"];face===nothing && continue
-            faces[p["ref"]]=max(face.distress,face.fear)
+            faces[p["ref"]]=max(face.distress,face.fear,something(get(face,:fatigue,nothing),0.))
             signal=max(signal,faces[p["ref"]])
         end
     end

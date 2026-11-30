@@ -45,6 +45,9 @@ function visual_aid_candidates(relation,view,body,gut,stock,kinds;at_home=false,
             action=kind in kinds ? "give" : "retrieve"
             context=D("need"=>body_demand(body),"distress"=>face.distress,"fear"=>face.fear,
                 "give_kind"=>Int(kind),"give_count"=>1)
+            # Visible tiredness is a distinct memory condition, not extra food need.
+            fatigue=get(face,:fatigue,nothing)
+            fatigue===nothing || (context["fatigue"]=fatigue)
             trace=social_relation_bias(relation,other,"give";situation=context,H=loop.H)
             prediction=social_mb_predict(relation,other,"aid_given";situation=context,H=loop.H)
             valuation=trade_valuation_context(body,gut,security,context,trace)

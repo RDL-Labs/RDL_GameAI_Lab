@@ -1254,6 +1254,10 @@ api_transport.jl: CONFIGURED_API_RETRY_LIMIT=8（初回込み）。429のrate_li
 行動の固定選択ではない。人間の roundness=脂肪/(2×脂肪基準量)、build=組織/組織基準量、
 weakness=1−活動能力を0..1に収める。正常基準の丸みは0.5、肉付き1、衰弱0。
 痩せと現在の空腹を同一視せず、衰弱のみ既存distressの原因にも加える。
+2026-11-30更新：空腹の身体要求値を表情へ直結しない。`fatigue` はstrain・
+活動容量有効時のwear・疲労量/容量の最大値を0..1に収め、distressと独立して観測する。
+新しい係数は追加せず、上記の距離/ρによる量子化を共用。distressの衰弱は組織由来のみとし、
+活動wearを重ねない。詳細・未変更範囲は[表情と疲労の分離](LW_Expression_Fatigue_Separation_20261130.md)。
 `social_sight` の視界・遮蔽を通った個体に `body_appearance` を添付。
 4以下は4段、注視対象かつfineρなら8段、遠方は1段の丸め幅（それぞれ5/9/2値）。
 他者の実栄養量、生死フラグや原因の診断を公開しない。旧Bodyの外見はnothing。
