@@ -1,0 +1,2533 @@
+{
+  "date": "2026-12-01",
+  "investigation_head": "79e7619",
+  "original_source_commit": "86e4fab8f317db6977f122fd847b9990b3805bc3",
+  "original_run": "C:/Users/ken_m/Documents/Codex/expression-fatigue-lw-30d-20261130",
+  "diagnostic_run": "C:/Users/ken_m/Documents/Codex/campfire-observation-day14-20261201",
+  "behavior_changed": false,
+  "definitions": {
+    "simulated_seconds_per_day": 17280,
+    "total_simulated_seconds": 518400,
+    "fire_center": [
+      0,
+      6
+    ],
+    "fire_rest_max_radius": 2.48,
+    "replay_near_radius": 2.5,
+    "full_30d_scope": "Executed fire_rest intervals only; transit, processing and training near the fire excluded.",
+    "sight": "Fresh current-tick social_sight updates, not continuous awareness or detailed attention. Mutual requires opposite directed observations in the same tick.",
+    "geometry_contact_caution": "Probe geometric_contact uses high occluders; actual contact uses all world obstacles. Do not equate them.",
+    "diagnostic_day_selection": "Day 14 has the most simultaneous fire rest; it is not a random or average day."
+  },
+  "full_30d": {
+    "summary": {
+      "at_least_three_seconds": 372,
+      "at_least_two_percent": 2.1205632716049383,
+      "longest_uninterrupted_three_or_more": {
+        "start_day_offset_seconds": 3061,
+        "end_us": 37877000000,
+        "seconds": 256,
+        "end_day_offset_seconds": 3317,
+        "start_day": 3,
+        "end_day": 3,
+        "start_us": 37621000000,
+        "actors_union": [
+          "npc_a",
+          "npc_b",
+          "npc_d"
+        ],
+        "peak_actor_count": 3
+      },
+      "days_with_at_least_three": [
+        3,
+        19
+      ],
+      "longest_uninterrupted_gathering": {
+        "start_day_offset_seconds": 1009,
+        "end_us": 53670000000,
+        "seconds": 821,
+        "end_day_offset_seconds": 1830,
+        "start_day": 4,
+        "end_day": 4,
+        "start_us": 52849000000,
+        "actors_union": [
+          "npc_a",
+          "npc_b"
+        ],
+        "peak_actor_count": 2
+      },
+      "at_least_two_seconds": 10993,
+      "actors": {
+        "npc_b": {
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 3266,
+            "end_us": 402386000000,
+            "seconds": 1680,
+            "end_day_offset_seconds": 4946,
+            "start_day": 24,
+            "end_day": 24,
+            "start_us": 400706000000,
+            "actors_union": [
+              "npc_a",
+              "npc_b"
+            ],
+            "peak_actor_count": 2
+          },
+          "rest_seconds": 23748,
+          "rest_percent": 4.581018518518518,
+          "with_other_seconds": 5323,
+          "merged_intervals": 55
+        },
+        "npc_a": {
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 1474,
+            "end_us": 314401000000,
+            "seconds": 1887,
+            "end_day_offset_seconds": 3361,
+            "start_day": 19,
+            "end_day": 19,
+            "start_us": 312514000000,
+            "actors_union": [
+              "npc_a",
+              "npc_c",
+              "npc_d"
+            ],
+            "peak_actor_count": 2
+          },
+          "rest_seconds": 24535,
+          "rest_percent": 4.7328317901234565,
+          "with_other_seconds": 8723,
+          "merged_intervals": 65
+        },
+        "npc_d": {
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 363,
+            "end_us": 382570000000,
+            "seconds": 2047,
+            "end_day_offset_seconds": 2410,
+            "start_day": 23,
+            "end_day": 23,
+            "start_us": 380523000000,
+            "actors_union": [
+              "npc_c",
+              "npc_d"
+            ],
+            "peak_actor_count": 2
+          },
+          "rest_seconds": 22335,
+          "rest_percent": 4.308449074074074,
+          "with_other_seconds": 3762,
+          "merged_intervals": 56
+        },
+        "npc_c": {
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 9292,
+            "end_us": 28492000000,
+            "seconds": 1920,
+            "end_day_offset_seconds": 11212,
+            "start_day": 2,
+            "end_day": 2,
+            "start_us": 26572000000,
+            "actors_union": [
+              "npc_c"
+            ],
+            "peak_actor_count": 1
+          },
+          "rest_seconds": 24287,
+          "rest_percent": 4.684992283950617,
+          "with_other_seconds": 4550,
+          "merged_intervals": 50
+        }
+      },
+      "total_seconds": 518400,
+      "pairs": {
+        "npc_a:npc_d": {
+          "seconds": 2936,
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 2933,
+            "end_us": 38274000000,
+            "seconds": 781,
+            "end_day_offset_seconds": 3714,
+            "start_day": 3,
+            "end_day": 3,
+            "start_us": 37493000000,
+            "actors_union": [
+              "npc_a",
+              "npc_b",
+              "npc_d"
+            ],
+            "peak_actor_count": 3
+          },
+          "days": [
+            1,
+            3,
+            5,
+            14,
+            19
+          ]
+        },
+        "npc_b:npc_c": {
+          "seconds": 1444,
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 627,
+            "end_us": 364075000000,
+            "seconds": 568,
+            "end_day_offset_seconds": 1195,
+            "start_day": 22,
+            "end_day": 22,
+            "start_us": 363507000000,
+            "actors_union": [
+              "npc_b",
+              "npc_c"
+            ],
+            "peak_actor_count": 2
+          },
+          "days": [
+            4,
+            14,
+            22,
+            24
+          ]
+        },
+        "npc_c:npc_d": {
+          "seconds": 798,
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 3226,
+            "end_us": 159245000000,
+            "seconds": 499,
+            "end_day_offset_seconds": 3725,
+            "start_day": 10,
+            "end_day": 10,
+            "start_us": 158746000000,
+            "actors_union": [
+              "npc_c",
+              "npc_d"
+            ],
+            "peak_actor_count": 2
+          },
+          "days": [
+            10,
+            19,
+            23
+          ]
+        },
+        "npc_a:npc_c": {
+          "seconds": 2424,
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 1997,
+            "end_us": 296256000000,
+            "seconds": 499,
+            "end_day_offset_seconds": 2496,
+            "start_day": 18,
+            "end_day": 18,
+            "start_us": 295757000000,
+            "actors_union": [
+              "npc_a",
+              "npc_c"
+            ],
+            "peak_actor_count": 2
+          },
+          "days": [
+            2,
+            9,
+            14,
+            18,
+            19,
+            20
+          ]
+        },
+        "npc_b:npc_d": {
+          "seconds": 400,
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 3061,
+            "end_us": 37877000000,
+            "seconds": 256,
+            "end_day_offset_seconds": 3317,
+            "start_day": 3,
+            "end_day": 3,
+            "start_us": 37621000000,
+            "actors_union": [
+              "npc_a",
+              "npc_b",
+              "npc_d"
+            ],
+            "peak_actor_count": 3
+          },
+          "days": [
+            3,
+            15
+          ]
+        },
+        "npc_a:npc_b": {
+          "seconds": 3735,
+          "longest_uninterrupted": {
+            "start_day_offset_seconds": 1009,
+            "end_us": 53670000000,
+            "seconds": 821,
+            "end_day_offset_seconds": 1830,
+            "start_day": 4,
+            "end_day": 4,
+            "start_us": 52849000000,
+            "actors_union": [
+              "npc_a",
+              "npc_b"
+            ],
+            "peak_actor_count": 2
+          },
+          "days": [
+            2,
+            3,
+            4,
+            12,
+            14,
+            15,
+            18,
+            24
+          ]
+        }
+      },
+      "seconds_by_actor_count": [
+        434860,
+        72547,
+        10621,
+        372,
+        0
+      ],
+      "days_with_at_least_two": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        12,
+        14,
+        15,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24
+      ],
+      "merged_gathering_intervals": 53
+    },
+    "periods": [
+      {
+        "at_least_three_seconds": 256,
+        "days_with_at_least_three": [
+          3
+        ],
+        "actor_rest_seconds": {
+          "npc_b": 836,
+          "npc_a": 6775,
+          "npc_d": 3534,
+          "npc_c": 2749
+        },
+        "pair_seconds": {
+          "npc_a:npc_d": 2076,
+          "npc_b:npc_c": 0,
+          "npc_c:npc_d": 0,
+          "npc_a:npc_c": 129,
+          "npc_b:npc_d": 256,
+          "npc_a:npc_b": 444
+        },
+        "seconds_by_actor_count": [
+          40595,
+          8852,
+          2137,
+          256,
+          0
+        ],
+        "at_least_two_percent": 4.616126543209877,
+        "total_seconds": 51840,
+        "at_least_two_seconds": 2393,
+        "days_with_at_least_two": [
+          1,
+          2,
+          3
+        ],
+        "days": [
+          1,
+          3
+        ]
+      },
+      {
+        "at_least_three_seconds": 0,
+        "days_with_at_least_three": [],
+        "actor_rest_seconds": {
+          "npc_b": 4149,
+          "npc_a": 4382,
+          "npc_d": 6397,
+          "npc_c": 8574
+        },
+        "pair_seconds": {
+          "npc_a:npc_d": 97,
+          "npc_b:npc_c": 128,
+          "npc_c:npc_d": 499,
+          "npc_a:npc_c": 128,
+          "npc_b:npc_d": 0,
+          "npc_a:npc_b": 1133
+        },
+        "seconds_by_actor_count": [
+          99443,
+          19532,
+          1985,
+          0,
+          0
+        ],
+        "at_least_two_percent": 1.6410383597883598,
+        "total_seconds": 120960,
+        "at_least_two_seconds": 1985,
+        "days_with_at_least_two": [
+          4,
+          5,
+          9,
+          10
+        ],
+        "days": [
+          4,
+          10
+        ]
+      },
+      {
+        "at_least_three_seconds": 116,
+        "days_with_at_least_three": [
+          19
+        ],
+        "actor_rest_seconds": {
+          "npc_b": 10323,
+          "npc_a": 10159,
+          "npc_d": 4527,
+          "npc_c": 8065
+        },
+        "pair_seconds": {
+          "npc_a:npc_d": 763,
+          "npc_b:npc_c": 401,
+          "npc_c:npc_d": 116,
+          "npc_a:npc_c": 2167,
+          "npc_b:npc_d": 144,
+          "npc_a:npc_b": 1516
+        },
+        "seconds_by_actor_count": [
+          144717,
+          23208,
+          4759,
+          116,
+          0
+        ],
+        "at_least_two_percent": 2.8211805555555554,
+        "total_seconds": 172800,
+        "at_least_two_seconds": 4875,
+        "days_with_at_least_two": [
+          12,
+          14,
+          15,
+          18,
+          19,
+          20
+        ],
+        "days": [
+          11,
+          20
+        ]
+      },
+      {
+        "at_least_three_seconds": 0,
+        "days_with_at_least_three": [],
+        "actor_rest_seconds": {
+          "npc_b": 8440,
+          "npc_a": 3219,
+          "npc_d": 7877,
+          "npc_c": 4899
+        },
+        "pair_seconds": {
+          "npc_a:npc_d": 0,
+          "npc_b:npc_c": 915,
+          "npc_c:npc_d": 183,
+          "npc_a:npc_c": 0,
+          "npc_b:npc_d": 0,
+          "npc_a:npc_b": 642
+        },
+        "seconds_by_actor_count": [
+          150105,
+          20955,
+          1740,
+          0,
+          0
+        ],
+        "at_least_two_percent": 1.0069444444444444,
+        "total_seconds": 172800,
+        "at_least_two_seconds": 1740,
+        "days_with_at_least_two": [
+          22,
+          23,
+          24
+        ],
+        "days": [
+          21,
+          30
+        ]
+      }
+    ],
+    "daily": [
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 1606,
+          "npc_d": 1080,
+          "npc_c": 0
+        },
+        "pair_seconds": {
+          "npc_a:npc_d": 563
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 563,
+          "npc_d": 563,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15157,
+          1560,
+          563,
+          0,
+          0
+        ],
+        "day": 1
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 580,
+          "npc_a": 391,
+          "npc_d": 0,
+          "npc_c": 2600
+        },
+        "pair_seconds": {
+          "npc_a:npc_c": 129,
+          "npc_a:npc_b": 188
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 188,
+          "npc_a": 317,
+          "npc_d": 0,
+          "npc_c": 129
+        },
+        "seconds_by_actor_count": [
+          14026,
+          2937,
+          317,
+          0,
+          0
+        ],
+        "day": 2
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 256,
+          "npc_a": 4778,
+          "npc_d": 2454,
+          "npc_c": 149
+        },
+        "pair_seconds": {
+          "npc_a:npc_b": 256,
+          "npc_b:npc_d": 256,
+          "npc_a:npc_d": 1513
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 256,
+          "npc_a": 1513,
+          "npc_d": 1513,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          11412,
+          4355,
+          1257,
+          256,
+          0
+        ],
+        "day": 3
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 3504,
+          "npc_a": 1205,
+          "npc_d": 0,
+          "npc_c": 128
+        },
+        "pair_seconds": {
+          "npc_b:npc_c": 128,
+          "npc_a:npc_b": 1133
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 1261,
+          "npc_a": 1133,
+          "npc_d": 0,
+          "npc_c": 128
+        },
+        "seconds_by_actor_count": [
+          13704,
+          2315,
+          1261,
+          0,
+          0
+        ],
+        "day": 4
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 1536,
+          "npc_d": 694,
+          "npc_c": 0
+        },
+        "pair_seconds": {
+          "npc_a:npc_d": 97
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 97,
+          "npc_d": 97,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15147,
+          2036,
+          97,
+          0,
+          0
+        ],
+        "day": 5
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 2918,
+          "npc_c": 896
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          13466,
+          3814,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 128,
+          "npc_d": 0,
+          "npc_c": 4770
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          12382,
+          4898,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 512,
+          "npc_d": 513,
+          "npc_c": 1125
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15130,
+          2150,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 645,
+          "npc_a": 734,
+          "npc_d": 0,
+          "npc_c": 809
+        },
+        "pair_seconds": {
+          "npc_a:npc_c": 128
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 128,
+          "npc_d": 0,
+          "npc_c": 128
+        },
+        "seconds_by_actor_count": [
+          15220,
+          1932,
+          128,
+          0,
+          0
+        ],
+        "day": 9
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 267,
+          "npc_d": 2272,
+          "npc_c": 846
+        },
+        "pair_seconds": {
+          "npc_c:npc_d": 499
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 499,
+          "npc_c": 499
+        },
+        "seconds_by_actor_count": [
+          14394,
+          2387,
+          499,
+          0,
+          0
+        ],
+        "day": 10
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 309,
+          "npc_d": 0,
+          "npc_c": 1444
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15527,
+          1753,
+          0,
+          0,
+          0
+        ],
+        "day": 11
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 4300,
+          "npc_a": 601,
+          "npc_d": 820,
+          "npc_c": 0
+        },
+        "pair_seconds": {
+          "npc_a:npc_b": 466
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 466,
+          "npc_a": 466,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          12025,
+          4789,
+          466,
+          0,
+          0
+        ],
+        "day": 12
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 633,
+          "npc_a": 0,
+          "npc_d": 256,
+          "npc_c": 510
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15881,
+          1399,
+          0,
+          0,
+          0
+        ],
+        "day": 13
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 1041,
+          "npc_a": 3908,
+          "npc_d": 527,
+          "npc_c": 1415
+        },
+        "pair_seconds": {
+          "npc_b:npc_c": 401,
+          "npc_a:npc_d": 443,
+          "npc_a:npc_c": 702,
+          "npc_a:npc_b": 160
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 561,
+          "npc_a": 1305,
+          "npc_d": 443,
+          "npc_c": 1103
+        },
+        "seconds_by_actor_count": [
+          12095,
+          3479,
+          1706,
+          0,
+          0
+        ],
+        "day": 14
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 1760,
+          "npc_a": 548,
+          "npc_d": 855,
+          "npc_c": 0
+        },
+        "pair_seconds": {
+          "npc_b:npc_d": 144,
+          "npc_a:npc_b": 128
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 272,
+          "npc_a": 128,
+          "npc_d": 144,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          14389,
+          2619,
+          272,
+          0,
+          0
+        ],
+        "day": 15
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 512,
+          "npc_c": 0
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          16768,
+          512,
+          0,
+          0,
+          0
+        ],
+        "day": 16
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 383,
+          "npc_d": 0,
+          "npc_c": 768
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          16129,
+          1151,
+          0,
+          0,
+          0
+        ],
+        "day": 17
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 1941,
+          "npc_a": 1316,
+          "npc_d": 0,
+          "npc_c": 1599
+        },
+        "pair_seconds": {
+          "npc_a:npc_c": 499,
+          "npc_a:npc_b": 762
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 762,
+          "npc_a": 1261,
+          "npc_d": 0,
+          "npc_c": 499
+        },
+        "seconds_by_actor_count": [
+          13685,
+          2334,
+          1261,
+          0,
+          0
+        ],
+        "day": 18
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 2954,
+          "npc_d": 1557,
+          "npc_c": 1207
+        },
+        "pair_seconds": {
+          "npc_c:npc_d": 116,
+          "npc_a:npc_c": 932,
+          "npc_a:npc_d": 320
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 1136,
+          "npc_d": 320,
+          "npc_c": 932
+        },
+        "seconds_by_actor_count": [
+          12814,
+          3330,
+          1020,
+          116,
+          0
+        ],
+        "day": 19
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 648,
+          "npc_a": 140,
+          "npc_d": 0,
+          "npc_c": 1122
+        },
+        "pair_seconds": {
+          "npc_a:npc_c": 34
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 34,
+          "npc_d": 0,
+          "npc_c": 34
+        },
+        "seconds_by_actor_count": [
+          15404,
+          1842,
+          34,
+          0,
+          0
+        ],
+        "day": 20
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 998,
+          "npc_a": 1202,
+          "npc_d": 0,
+          "npc_c": 1201
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          13879,
+          3401,
+          0,
+          0,
+          0
+        ],
+        "day": 21
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 829,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 1224
+        },
+        "pair_seconds": {
+          "npc_b:npc_c": 756
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 756,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 756
+        },
+        "seconds_by_actor_count": [
+          15983,
+          541,
+          756,
+          0,
+          0
+        ],
+        "day": 22
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 1012,
+          "npc_a": 0,
+          "npc_d": 2175,
+          "npc_c": 256
+        },
+        "pair_seconds": {
+          "npc_c:npc_d": 183
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 183,
+          "npc_c": 183
+        },
+        "seconds_by_actor_count": [
+          14020,
+          3077,
+          183,
+          0,
+          0
+        ],
+        "day": 23
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 3084,
+          "npc_a": 950,
+          "npc_d": 316,
+          "npc_c": 1286
+        },
+        "pair_seconds": {
+          "npc_b:npc_c": 159,
+          "npc_a:npc_b": 642
+        },
+        "actor_social_rest_seconds": {
+          "npc_b": 801,
+          "npc_a": 642,
+          "npc_d": 0,
+          "npc_c": 159
+        },
+        "seconds_by_actor_count": [
+          12445,
+          4034,
+          801,
+          0,
+          0
+        ],
+        "day": 24
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 780,
+          "npc_a": 0,
+          "npc_d": 520,
+          "npc_c": 0
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15980,
+          1300,
+          0,
+          0,
+          0
+        ],
+        "day": 25
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 128,
+          "npc_d": 2161,
+          "npc_c": 0
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          14991,
+          2289,
+          0,
+          0,
+          0
+        ],
+        "day": 26
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 932
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          16348,
+          932,
+          0,
+          0,
+          0
+        ],
+        "day": 27
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 1737,
+          "npc_a": 747,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          14796,
+          2484,
+          0,
+          0,
+          0
+        ],
+        "day": 28
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 1553,
+          "npc_c": 0
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15727,
+          1553,
+          0,
+          0,
+          0
+        ],
+        "day": 29
+      },
+      {
+        "actor_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 192,
+          "npc_d": 1152,
+          "npc_c": 0
+        },
+        "pair_seconds": {},
+        "actor_social_rest_seconds": {
+          "npc_b": 0,
+          "npc_a": 0,
+          "npc_d": 0,
+          "npc_c": 0
+        },
+        "seconds_by_actor_count": [
+          15936,
+          1344,
+          0,
+          0,
+          0
+        ],
+        "day": 30
+      }
+    ],
+    "validation_errors": [],
+    "bounded_saved_sight_samples": 281,
+    "bounded_saved_sight_during_fire_rest": 0,
+    "bounded_sight_caution": "Zero retained samples cannot establish absence of actual visual updates.",
+    "action_count_validation_errors": []
+  },
+  "day14": {
+    "interpretation": "Actual visible ticks require this tick's prebuilt social_sight. Geometry is only potential visibility; focused/sleeping actors may have no actual view. One selected day is not a 30-day observation census.",
+    "fire_rest_actor_count_histogram": {
+      "0": 12095,
+      "1": 3479,
+      "2": 1706
+    },
+    "probe_ticks": 17280,
+    "directed": {
+      "npc_b->npc_d": {
+        "geometric_visibility_ticks": 15,
+        "actual_visible_ticks": 12,
+        "actual_contact_observation_ticks": 2,
+        "both_near_ticks": 173
+      },
+      "npc_b->npc_a": {
+        "geometric_visibility_ticks": 69,
+        "actual_visible_ticks": 6,
+        "both_fire_rest_ticks": 160,
+        "actual_contact_observation_ticks": 8,
+        "both_near_ticks": 308
+      },
+      "npc_d->npc_a": {
+        "geometric_visibility_ticks": 84,
+        "actual_visible_ticks": 21,
+        "both_fire_rest_ticks": 443,
+        "actual_contact_observation_ticks": 21,
+        "both_near_ticks": 676
+      },
+      "npc_d->npc_c": {
+        "geometric_visibility_ticks": 15,
+        "actual_visible_ticks": 15,
+        "both_near_ticks": 162
+      },
+      "npc_c->npc_b": {
+        "geometric_visibility_ticks": 28,
+        "actual_visible_ticks": 28,
+        "both_fire_rest_ticks": 401,
+        "actual_contact_observation_ticks": 90,
+        "both_near_ticks": 571
+      },
+      "npc_a->npc_d": {
+        "geometric_visibility_ticks": 75,
+        "actual_visible_ticks": 9,
+        "both_fire_rest_ticks": 443,
+        "actual_contact_observation_ticks": 15,
+        "both_near_ticks": 676
+      },
+      "npc_d->npc_b": {
+        "geometric_visibility_ticks": 36,
+        "actual_visible_ticks": 36,
+        "actual_contact_observation_ticks": 4,
+        "both_near_ticks": 173
+      },
+      "npc_a->npc_b": {
+        "geometric_visibility_ticks": 70,
+        "actual_visible_ticks": 70,
+        "both_fire_rest_ticks": 160,
+        "actual_contact_observation_ticks": 68,
+        "both_near_ticks": 308
+      },
+      "npc_b->npc_c": {
+        "geometric_visibility_ticks": 152,
+        "actual_visible_ticks": 31,
+        "both_fire_rest_ticks": 401,
+        "actual_contact_observation_ticks": 27,
+        "both_near_ticks": 571
+      },
+      "npc_c->npc_d": {
+        "geometric_visibility_ticks": 1,
+        "actual_visible_ticks": 1,
+        "both_near_ticks": 162
+      },
+      "npc_a->npc_c": {
+        "geometric_visibility_ticks": 103,
+        "actual_visible_ticks": 103,
+        "both_fire_rest_ticks": 702,
+        "actual_contact_observation_ticks": 27,
+        "both_near_ticks": 1210
+      },
+      "npc_c->npc_a": {
+        "geometric_visibility_ticks": 140,
+        "actual_visible_ticks": 22,
+        "both_fire_rest_ticks": 702,
+        "actual_contact_observation_ticks": 34,
+        "both_near_ticks": 1210
+      }
+    },
+    "parity": {
+      "hook_ticks_exact": true,
+      "daily_counts_exact": true,
+      "daily_physical_exact": true,
+      "source_hash_unchanged": true,
+      "checkpoint_unchanged": true,
+      "all_replayed_daily_counts_exact": true,
+      "food_balance_fields_exact": true
+    },
+    "trace_rows": 2642,
+    "seconds": 292.6170029,
+    "actors": {
+      "npc_b": {
+        "near_ticks_seeing_near_peer": 48,
+        "fire_rest_ticks": 1041,
+        "fire_rest_focused_ticks": 965,
+        "fire_rest_ticks_seeing_near_peer": 4,
+        "near_focused_ticks": 1160,
+        "near_thinking_ticks": 192,
+        "fire_rest_thinking_ticks": 76,
+        "near_ticks": 1352,
+        "near_ticks_seen_by_near_peer": 133
+      },
+      "npc_a": {
+        "near_ticks_seeing_near_peer": 118,
+        "fire_rest_ticks": 3908,
+        "fire_rest_focused_ticks": 3719,
+        "fire_rest_ticks_seeing_near_peer": 6,
+        "near_focused_ticks": 4252,
+        "near_thinking_ticks": 422,
+        "fire_rest_thinking_ticks": 189,
+        "near_ticks": 4674,
+        "near_ticks_seen_by_near_peer": 49
+      },
+      "npc_d": {
+        "near_ticks_seeing_near_peer": 58,
+        "fire_rest_ticks": 527,
+        "fire_rest_focused_ticks": 507,
+        "fire_rest_ticks_seeing_near_peer": 2,
+        "near_focused_ticks": 633,
+        "near_thinking_ticks": 227,
+        "fire_rest_thinking_ticks": 20,
+        "near_ticks": 860,
+        "near_ticks_seen_by_near_peer": 20
+      },
+      "npc_c": {
+        "near_sleeping_ticks": 719,
+        "near_ticks_seeing_near_peer": 51,
+        "fire_rest_ticks": 1415,
+        "fire_rest_focused_ticks": 1259,
+        "fire_rest_ticks_seeing_near_peer": 4,
+        "near_focused_ticks": 1621,
+        "near_thinking_ticks": 342,
+        "fire_rest_thinking_ticks": 156,
+        "near_ticks": 2682,
+        "near_ticks_seen_by_near_peer": 148
+      }
+    },
+    "global": {
+      "near_ticks_with_any_actual_sight": 253,
+      "at_least_two_fire_rest_ticks": 1706,
+      "at_least_two_near_ticks": 2642,
+      "near_ticks_with_any_actual_mutual_sight": 20
+    },
+    "pairs": {
+      "npc_b|npc_c": {
+        "geometric_contact_ticks": 90,
+        "actual_either_direction_visible_ticks": 54,
+        "both_focused_ticks": 331,
+        "both_thinking_ticks": 41,
+        "geometric_mutual_visibility_ticks": 17,
+        "actual_mutual_visible_ticks": 5,
+        "both_fire_rest_ticks": 401,
+        "both_near_ticks": 571
+      },
+      "npc_a|npc_b": {
+        "geometric_contact_ticks": 68,
+        "actual_either_direction_visible_ticks": 76,
+        "both_focused_ticks": 216,
+        "both_thinking_ticks": 13,
+        "both_fire_rest_ticks": 160,
+        "both_near_ticks": 308
+      },
+      "npc_a|npc_c": {
+        "geometric_contact_ticks": 725,
+        "actual_either_direction_visible_ticks": 121,
+        "both_focused_ticks": 1037,
+        "both_thinking_ticks": 17,
+        "geometric_mutual_visibility_ticks": 4,
+        "actual_mutual_visible_ticks": 4,
+        "both_fire_rest_ticks": 702,
+        "both_near_ticks": 1210
+      },
+      "npc_b|npc_d": {
+        "geometric_contact_ticks": 4,
+        "actual_either_direction_visible_ticks": 41,
+        "both_thinking_ticks": 15,
+        "geometric_mutual_visibility_ticks": 10,
+        "actual_mutual_visible_ticks": 7,
+        "both_near_ticks": 173
+      },
+      "npc_a|npc_d": {
+        "geometric_contact_ticks": 587,
+        "actual_either_direction_visible_ticks": 26,
+        "both_focused_ticks": 617,
+        "both_thinking_ticks": 10,
+        "geometric_mutual_visibility_ticks": 7,
+        "actual_mutual_visible_ticks": 4,
+        "both_fire_rest_ticks": 443,
+        "both_near_ticks": 676
+      },
+      "npc_c|npc_d": {
+        "actual_either_direction_visible_ticks": 15,
+        "both_thinking_ticks": 3,
+        "geometric_mutual_visibility_ticks": 1,
+        "actual_mutual_visible_ticks": 1,
+        "both_near_ticks": 162
+      }
+    },
+    "near_radius": 2.5,
+    "near_actor_count_histogram": {
+      "0": 10583,
+      "3": 229,
+      "1": 4055,
+      "2": 2413
+    },
+    "day": 14
+  },
+  "provenance": {
+    "original_run": "C:/Users/ken_m/Documents/Codex/expression-fatigue-lw-30d-20261130",
+    "trace_scope": "Pre-action poses and existing actual views, only ticks with at least two actors within radius. No views recomputed, no RNG used.",
+    "tick_seconds": 1,
+    "source_changes": "none; one observer-only in-memory lw_day hook",
+    "original_checkpoint": "C:/Users/ken_m/Documents/Codex/expression-fatigue-lw-30d-20261130\\checkpoints/day-013.jls",
+    "in_memory_override_sha256": "64697339735f9500ab528a17a5e6d4d17fdce91012dfdec66ba2789c7a91e05f",
+    "input_change": "config.days only, for stop boundary",
+    "checkpoint_sha256": "04e46b6a01f487a73516e43d09fea3d0e04accc4cc84c8ccd04769d98409bb38",
+    "source_code_hash": "866d98505444380a092bc7214fbbc3f9c38220d84a2d468a5672f4b47f19906a",
+    "state_changes": "none; original checkpoint loaded with original code/identity checks",
+    "radius": 2.5,
+    "day": 14
+  },
+  "additional_parity": {
+    "differences": [
+      {
+        "path": "daily14/social_relationships/npc_b/gradient_maps/records/33/deliberation/seconds",
+        "replay": 0.261951,
+        "original": 7.43E-05
+      },
+      {
+        "path": "daily14/social_relationships/npc_b/aid_deliberation/records/25/seconds",
+        "replay": 0.261951,
+        "original": 7.43E-05
+      },
+      {
+        "path": "daily14/social_relationships/npc_b/aid_deliberation/seconds_total",
+        "replay": 0.38918569999999997,
+        "original": 0.12730899999999998
+      },
+      {
+        "path": "daily14/social_relationships/npc_b/aid_deliberation/receipts/visual_aid/selected/aid_deliberation_trace/seconds",
+        "replay": 0.261951,
+        "original": 7.43E-05
+      },
+      {
+        "path": "daily14/social_relationships/npc_a/gradient_maps/records/27/deliberation/seconds",
+        "replay": 0.000286,
+        "original": 7.15E-05
+      },
+      {
+        "path": "daily14/social_relationships/npc_a/aid_deliberation/records/16/seconds",
+        "replay": 0.000286,
+        "original": 7.15E-05
+      },
+      {
+        "path": "daily14/social_relationships/npc_a/aid_deliberation/seconds_total",
+        "replay": 0.0015442,
+        "original": 0.0013296999999999998
+      },
+      {
+        "path": "daily14/social_relationships/npc_a/aid_deliberation/receipts/aid_response/selected/aid_deliberation_trace/seconds",
+        "replay": 0.000286,
+        "original": 7.15E-05
+      }
+    ],
+    "runtime_exception": {
+      "source": "frozen src/lw/configured_paths/aid_deliberation.jl: started=time_ns() at line13; elapsed wall-clock seconds at line45; sum at line50",
+      "excluded_scope": "Only the recorded deliberation.seconds leaves, their trace copies, and aid_deliberation.seconds_total; no simulation-time, cost, probability, decision, observation, or relationship fields excluded.",
+      "differing_leaf_count": 8,
+      "all_differences_are_measured_runtime": true
+    },
+    "notes": [
+      "Comparison uses saved day14 snapshots and original/replay event subsequences, not final original day30 state.",
+      "Perception/cognition parity covers identity observations, current social_view, peer_resolution, food_security, gradient_maps, aid deliberation, and all other fields in daily social_relationships.",
+      "Full task_focus cognition state is not in daily snapshots; no same-day full original checkpoint was loaded by this check."
+    ],
+    "checks": {
+      "daily14_all_fields_equal_except_measured_deliberation_runtime": true,
+      "daily14_social_fields_equal_except_measured_deliberation_runtime": true,
+      "daily14_social_relationships_exact": false,
+      "day14_start_exact": true,
+      "events_through_day14_exact": true,
+      "daily14_all_fields_exact": false,
+      "daily14_all_actor_social_fields_exact": false,
+      "day14_events_exact": true
+    },
+    "social_field_checks": {
+      "npc_b": {
+        "gradient_maps": false,
+        "mb": true,
+        "gradient_logging": true,
+        "trade_relationship_investment": true,
+        "aid_deliberation": false,
+        "use_receipts": true,
+        "last_observed_us": true,
+        "trade_investment": true,
+        "peer_rho_enabled": true,
+        "peers": true,
+        "records": true,
+        "choices": true,
+        "use_counts": true,
+        "social_view": true,
+        "food_security": true,
+        "visual_aid": true,
+        "aid": true,
+        "aid_deliberation_enabled": true,
+        "aid_resources": true,
+        "approach": true,
+        "peer_resolution": true,
+        "current_contacts": true,
+        "relational": true,
+        "identity_observation": true,
+        "actor": true
+      },
+      "npc_a": {
+        "gradient_maps": false,
+        "mb": true,
+        "gradient_logging": true,
+        "trade_relationship_investment": true,
+        "aid_deliberation": false,
+        "use_receipts": true,
+        "last_observed_us": true,
+        "trade_investment": true,
+        "peer_rho_enabled": true,
+        "peers": true,
+        "records": true,
+        "choices": true,
+        "use_counts": true,
+        "social_view": true,
+        "food_security": true,
+        "visual_aid": true,
+        "aid": true,
+        "aid_deliberation_enabled": true,
+        "aid_resources": true,
+        "approach": true,
+        "peer_resolution": true,
+        "current_contacts": true,
+        "relational": true,
+        "identity_observation": true,
+        "actor": true
+      },
+      "npc_d": {
+        "gradient_maps": true,
+        "mb": true,
+        "gradient_logging": true,
+        "trade_relationship_investment": true,
+        "aid_deliberation": true,
+        "use_receipts": true,
+        "last_observed_us": true,
+        "trade_investment": true,
+        "peer_rho_enabled": true,
+        "peers": true,
+        "records": true,
+        "choices": true,
+        "use_counts": true,
+        "social_view": true,
+        "food_security": true,
+        "visual_aid": true,
+        "aid": true,
+        "aid_deliberation_enabled": true,
+        "aid_resources": true,
+        "approach": true,
+        "peer_resolution": true,
+        "current_contacts": true,
+        "relational": true,
+        "identity_observation": true,
+        "actor": true
+      },
+      "npc_c": {
+        "gradient_maps": true,
+        "mb": true,
+        "gradient_logging": true,
+        "trade_relationship_investment": true,
+        "aid_deliberation": true,
+        "use_receipts": true,
+        "last_observed_us": true,
+        "trade_investment": true,
+        "peer_rho_enabled": true,
+        "peers": true,
+        "records": true,
+        "choices": true,
+        "use_counts": true,
+        "social_view": true,
+        "food_security": true,
+        "visual_aid": true,
+        "aid": true,
+        "aid_deliberation_enabled": true,
+        "aid_resources": true,
+        "approach": true,
+        "peer_resolution": true,
+        "current_contacts": true,
+        "relational": true,
+        "identity_observation": true,
+        "actor": true
+      }
+    },
+    "counts": {
+      "original_day14_social_fields": {
+        "npc_b": 25,
+        "npc_a": 25,
+        "npc_d": 25,
+        "npc_c": 25
+      },
+      "original_day14_identity_observations": {
+        "npc_b": 50044,
+        "npc_a": 44982,
+        "npc_d": 28113,
+        "npc_c": 56410
+      },
+      "replay_day14_identity_observations": {
+        "npc_b": 50044,
+        "npc_a": 44982,
+        "npc_d": 28113,
+        "npc_c": 56410
+      },
+      "original_day14_event_count": 4295,
+      "replay_day14_event_count": 4295
+    },
+    "day": 14
+  },
+  "worker_exit": {
+    "ended_utc": "2026-11-30T18:21:55.0986534Z",
+    "error": null,
+    "started_utc": "2026-11-30T18:16:38.7457142Z",
+    "exit_code": 0
+  },
+  "day14_pose_audit": {
+    "top_intervals": [
+      {
+        "illumination": 1,
+        "start_second": 4660,
+        "a_to_b": {
+          "relative_bearing_degrees": 110.32342015486904,
+          "distance": 1.0558497385598014,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_c",
+        "both_focused_seconds": 369,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_a": {
+            "yaw_degrees": 1.7558552828940606,
+            "position": [
+              0.04657380221369339,
+              7.519286306443706
+            ]
+          },
+          "npc_c": {
+            "yaw_degrees": 42.40269559263217,
+            "position": [
+              1.0249924359603637,
+              7.1224038962085086
+            ]
+          }
+        },
+        "end_second_exclusive": 5040,
+        "a_thinking_seconds": 5,
+        "b_to_a": {
+          "relative_bearing_degrees": -110.32342015486908,
+          "distance": 1.0558497385598014,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 380,
+        "b_thinking_seconds": 6
+      },
+      {
+        "illumination": 1,
+        "start_second": 176,
+        "a_to_b": {
+          "relative_bearing_degrees": -167.2008922678377,
+          "distance": 2.9644645252684905,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_b|npc_c",
+        "both_focused_seconds": 194,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_b": {
+            "yaw_degrees": 48.09187599897041,
+            "position": [
+              1.1312096065175705,
+              7.015265889372022
+            ]
+          },
+          "npc_c": {
+            "yaw_degrees": -106.30990853670501,
+            "position": [
+              -1.4588302449208506,
+              5.573134310931213
+            ]
+          }
+        },
+        "end_second_exclusive": 435,
+        "a_thinking_seconds": 20,
+        "b_to_a": {
+          "relative_bearing_degrees": 167.2008922678377,
+          "distance": 2.9644645252684905,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 259,
+        "b_thinking_seconds": 45
+      },
+      {
+        "illumination": 1,
+        "start_second": 4249,
+        "a_to_b": {
+          "relative_bearing_degrees": 139.63213219277347,
+          "distance": 2.316181051089093,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_c",
+        "both_focused_seconds": 248,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_a": {
+            "yaw_degrees": 1.7558552828940606,
+            "position": [
+              0.04657380221369339,
+              7.519286306443706
+            ]
+          },
+          "npc_c": {
+            "yaw_degrees": 101.02011966844094,
+            "position": [
+              1.4919713816363491,
+              5.709446396721495
+            ]
+          }
+        },
+        "end_second_exclusive": 4505,
+        "a_thinking_seconds": 4,
+        "b_to_a": {
+          "relative_bearing_degrees": -139.6321321927734,
+          "distance": 2.316181051089093,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 256,
+        "b_thinking_seconds": 4
+      },
+      {
+        "illumination": 1,
+        "start_second": 3235,
+        "a_to_b": {
+          "relative_bearing_degrees": 112.98336581351668,
+          "distance": 1.187010164313325,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_d",
+        "both_focused_seconds": 245,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_a": {
+            "yaw_degrees": 1.7558552828940606,
+            "position": [
+              0.04657380221369339,
+              7.519286306443706
+            ]
+          },
+          "npc_d": {
+            "yaw_degrees": 47.72258690992743,
+            "position": [
+              1.1246424516425653,
+              7.0225357480124595
+            ]
+          }
+        },
+        "end_second_exclusive": 3487,
+        "a_thinking_seconds": 4,
+        "b_to_a": {
+          "relative_bearing_degrees": -112.9833658135167,
+          "distance": 1.187010164313325,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 252,
+        "b_thinking_seconds": 3
+      },
+      {
+        "illumination": 1,
+        "start_second": 2960,
+        "a_to_b": {
+          "relative_bearing_degrees": 107.0083105008231,
+          "distance": 0.8892316447147497,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_d",
+        "both_focused_seconds": 186,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_a": {
+            "yaw_degrees": 13.705965908281343,
+            "position": [
+              0.36014774676672606,
+              7.476717170110394
+            ]
+          },
+          "npc_d": {
+            "yaw_degrees": 47.72258690992743,
+            "position": [
+              1.1246424516425653,
+              7.0225357480124595
+            ]
+          }
+        },
+        "end_second_exclusive": 3151,
+        "a_thinking_seconds": 2,
+        "b_to_a": {
+          "relative_bearing_degrees": -107.00831050082301,
+          "distance": 0.8892316447147497,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 191,
+        "b_thinking_seconds": 3
+      },
+      {
+        "illumination": 1,
+        "start_second": 791,
+        "a_to_b": {
+          "relative_bearing_degrees": 130.75379181830527,
+          "distance": 1.9845420548605133,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_b",
+        "both_focused_seconds": 154,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_b": {
+            "yaw_degrees": 128.89572776046765,
+            "position": [
+              1.1830007547127748,
+              5.04558435975252
+            ]
+          },
+          "npc_a": {
+            "yaw_degrees": 47.388144123857046,
+            "position": [
+              1.11865465433098,
+              7.029082972526334
+            ]
+          }
+        },
+        "end_second_exclusive": 951,
+        "a_thinking_seconds": 3,
+        "b_to_a": {
+          "relative_bearing_degrees": -130.75379181830533,
+          "distance": 1.9845420548605133,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 160,
+        "b_thinking_seconds": 3
+      },
+      {
+        "illumination": 1,
+        "start_second": 488,
+        "a_to_b": {
+          "relative_bearing_degrees": -174.03170847871533,
+          "distance": 3.0235219564406703,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_b|npc_c",
+        "both_focused_seconds": 92,
+        "both_thinking_seconds": 2,
+        "poses": {
+          "npc_b": {
+            "yaw_degrees": 61.753508420725666,
+            "position": [
+              1.3389979737471982,
+              6.719363903946325
+            ]
+          },
+          "npc_c": {
+            "yaw_degrees": -106.30990853670501,
+            "position": [
+              -1.4588302449208506,
+              5.573134310931213
+            ]
+          }
+        },
+        "end_second_exclusive": 630,
+        "a_thinking_seconds": 15,
+        "b_to_a": {
+          "relative_bearing_degrees": 174.03170847871536,
+          "distance": 3.0235219564406703,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 142,
+        "b_thinking_seconds": 37
+      },
+      {
+        "illumination": 1,
+        "start_second": 5271,
+        "a_to_b": {
+          "relative_bearing_degrees": 91.41705372948819,
+          "distance": 0.07517838511475979,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_c",
+        "both_focused_seconds": 63,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_a": {
+            "yaw_degrees": 39.56858813365454,
+            "position": [
+              0.9682422304724523,
+              7.1717111346785645
+            ]
+          },
+          "npc_c": {
+            "yaw_degrees": 42.40269559263217,
+            "position": [
+              1.0249924359603637,
+              7.1224038962085086
+            ]
+          }
+        },
+        "end_second_exclusive": 5337,
+        "a_thinking_seconds": 2,
+        "b_to_a": {
+          "relative_bearing_degrees": -91.41705372948944,
+          "distance": 0.07517838511475979,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 66,
+        "b_thinking_seconds": 1
+      }
+    ],
+    "notes": "Day14 local seconds, zero based; intervals end exclusive. One trace row = one simulated second. Angles measured from observer forward, +right. Geometry uses saved poses and original high circle obstacles, no simulation.",
+    "resting_observer_nonresting_peer_edge_seconds": 16,
+    "counts": {
+      "fov_failed_directed_pair_seconds": 3412,
+      "both_fire_rest_seconds": 1706,
+      "both_fire_directed_pair_seconds": 3412
+    },
+    "resting_observer_sight_records": [
+      {
+        "second": 346,
+        "peer_method": "cue:shape:gray:5",
+        "observer": "npc_b",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -87.37742976344003,
+          "distance": 1.7531221520946398,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_d",
+        "peer_action": "walk"
+      },
+      {
+        "second": 432,
+        "peer_method": "cue:sky:ochre:-4",
+        "observer": "npc_b",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -23.45649154769787,
+          "distance": 0.3076312587175339,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_d",
+        "peer_action": "walk"
+      },
+      {
+        "second": 433,
+        "peer_method": "cue:sky:ochre:-4",
+        "observer": "npc_b",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": 17.601481689765304,
+          "distance": 0.6829926933949423,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_d",
+        "peer_action": "walk"
+      },
+      {
+        "second": 954,
+        "peer_method": "step_45",
+        "observer": "npc_b",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -83.57661323310207,
+          "distance": 1.5828860271024379,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_a",
+        "peer_action": "walk"
+      },
+      {
+        "second": 2358,
+        "peer_method": "cue:arrangement:shape-brown/shape-gray/4:0",
+        "observer": "npc_a",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -86.83714870572362,
+          "distance": 1.0013597530216989,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_d",
+        "peer_action": "scan"
+      },
+      {
+        "second": 3153,
+        "peer_method": "opening:0",
+        "observer": "npc_d",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -84.61037583432895,
+          "distance": 1.723889372518467,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_a",
+        "peer_action": "walk"
+      },
+      {
+        "second": 3167,
+        "peer_method": "step_-45",
+        "observer": "npc_d",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -86.87684066656531,
+          "distance": 1.9003554100369546,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_a",
+        "peer_action": "walk"
+      },
+      {
+        "second": 4522,
+        "peer_method": "step_0",
+        "observer": "npc_a",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": 79.30532605018549,
+          "distance": 1.5850110275862006,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_c",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5042,
+        "peer_method": "cue:shape:gray:6",
+        "observer": "npc_c",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -44.534425289708736,
+          "distance": 0.4306896854869418,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_a",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5043,
+        "peer_method": "cue:shape:gray:6",
+        "observer": "npc_c",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": 3.728801707104498,
+          "distance": 0.6452267311202038,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_a",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5144,
+        "peer_method": "step_45",
+        "observer": "npc_c",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -8.089923966421466,
+          "distance": 0.8204494600121698,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_a",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5145,
+        "peer_method": "step_45",
+        "observer": "npc_c",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -15.431869078524032,
+          "distance": 0.3445833609702503,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_a",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5338,
+        "peer_method": "opening:2",
+        "observer": "npc_a",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -86.88756328864756,
+          "distance": 0.3827171191395152,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_c",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5339,
+        "peer_method": "cue:sky:gray:-3",
+        "observer": "npc_a",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -70.66791409378098,
+          "distance": 0.8126884745280154,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_c",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5340,
+        "peer_method": "cue:sky:gray:-3",
+        "observer": "npc_a",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -81.91355575085981,
+          "distance": 1.2266288785173334,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_c",
+        "peer_action": "walk"
+      },
+      {
+        "second": 5341,
+        "peer_method": "cue:sky:gray:-3",
+        "observer": "npc_a",
+        "observer_focused": false,
+        "observer_thinking": true,
+        "geometry": {
+          "relative_bearing_degrees": -87.37973375710995,
+          "distance": 1.6637297465762864,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": true,
+          "range": 12
+        },
+        "peer": "npc_c",
+        "peer_action": "walk"
+      }
+    ],
+    "absolute_bearing_minmax": [
+      91.41705372948819,
+      174.03170847871536
+    ],
+    "resting_observer_nonresting_peer_actor_seconds": 16,
+    "interval_count": 8,
+    "resting_observer_nonresting_peer_directed_counts": {
+      "npc_b->npc_d": 3,
+      "npc_b->npc_a": 1,
+      "npc_a->npc_d": 1,
+      "npc_a->npc_c": 5,
+      "npc_c->npc_a": 4,
+      "npc_d->npc_a": 2
+    },
+    "longest_interval_per_pair": {
+      "npc_b|npc_c": {
+        "illumination": 1,
+        "start_second": 176,
+        "a_to_b": {
+          "relative_bearing_degrees": -167.2008922678377,
+          "distance": 2.9644645252684905,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_b|npc_c",
+        "both_focused_seconds": 194,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_b": {
+            "yaw_degrees": 48.09187599897041,
+            "position": [
+              1.1312096065175705,
+              7.015265889372022
+            ]
+          },
+          "npc_c": {
+            "yaw_degrees": -106.30990853670501,
+            "position": [
+              -1.4588302449208506,
+              5.573134310931213
+            ]
+          }
+        },
+        "end_second_exclusive": 435,
+        "a_thinking_seconds": 20,
+        "b_to_a": {
+          "relative_bearing_degrees": 167.2008922678377,
+          "distance": 2.9644645252684905,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 259,
+        "b_thinking_seconds": 45
+      },
+      "npc_a|npc_b": {
+        "illumination": 1,
+        "start_second": 791,
+        "a_to_b": {
+          "relative_bearing_degrees": 130.75379181830527,
+          "distance": 1.9845420548605133,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_b",
+        "both_focused_seconds": 154,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_b": {
+            "yaw_degrees": 128.89572776046765,
+            "position": [
+              1.1830007547127748,
+              5.04558435975252
+            ]
+          },
+          "npc_a": {
+            "yaw_degrees": 47.388144123857046,
+            "position": [
+              1.11865465433098,
+              7.029082972526334
+            ]
+          }
+        },
+        "end_second_exclusive": 951,
+        "a_thinking_seconds": 3,
+        "b_to_a": {
+          "relative_bearing_degrees": -130.75379181830533,
+          "distance": 1.9845420548605133,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 160,
+        "b_thinking_seconds": 3
+      },
+      "npc_a|npc_c": {
+        "illumination": 1,
+        "start_second": 4660,
+        "a_to_b": {
+          "relative_bearing_degrees": 110.32342015486904,
+          "distance": 1.0558497385598014,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_c",
+        "both_focused_seconds": 369,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_a": {
+            "yaw_degrees": 1.7558552828940606,
+            "position": [
+              0.04657380221369339,
+              7.519286306443706
+            ]
+          },
+          "npc_c": {
+            "yaw_degrees": 42.40269559263217,
+            "position": [
+              1.0249924359603637,
+              7.1224038962085086
+            ]
+          }
+        },
+        "end_second_exclusive": 5040,
+        "a_thinking_seconds": 5,
+        "b_to_a": {
+          "relative_bearing_degrees": -110.32342015486908,
+          "distance": 1.0558497385598014,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 380,
+        "b_thinking_seconds": 6
+      },
+      "npc_a|npc_d": {
+        "illumination": 1,
+        "start_second": 3235,
+        "a_to_b": {
+          "relative_bearing_degrees": 112.98336581351668,
+          "distance": 1.187010164313325,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "pair": "npc_a|npc_d",
+        "both_focused_seconds": 245,
+        "both_thinking_seconds": 0,
+        "poses": {
+          "npc_a": {
+            "yaw_degrees": 1.7558552828940606,
+            "position": [
+              0.04657380221369339,
+              7.519286306443706
+            ]
+          },
+          "npc_d": {
+            "yaw_degrees": 47.72258690992743,
+            "position": [
+              1.1246424516425653,
+              7.0225357480124595
+            ]
+          }
+        },
+        "end_second_exclusive": 3487,
+        "a_thinking_seconds": 4,
+        "b_to_a": {
+          "relative_bearing_degrees": -112.9833658135167,
+          "distance": 1.187010164313325,
+          "occluders": [],
+          "range_pass": true,
+          "fov_pass": false,
+          "range": 12
+        },
+        "duration_seconds": 252,
+        "b_thinking_seconds": 3
+      }
+    },
+    "distance_minmax": [
+      0.07517838511475979,
+      3.0235219564406703
+    ]
+  },
+  "day14_metric_corrections": {
+    "unaffected_metrics": [
+      "near_ticks_seeing_near_peer and fire_rest_ticks_seeing_near_peer: the actor's own outgoing edges are already complete when counted; verified independently from trace",
+      "all global, pair, and directed metrics: computed after completing the per-actor edge assembly loop",
+      "near/fire_rest state, thinking/focused/sleeping/etc. counters and histograms: independent of visible edge-set assembly",
+      "saved trace poses, flags and edges: emitted after the entire edge set is complete",
+      "simulation state, native outputs, parity results, source files and checkpoint: this postprocessing performs no replay or mutation"
+    ],
+    "recomputed_unaffected": {
+      "near_ticks_seeing_near_peer": {
+        "npc_b": 48,
+        "npc_a": 118,
+        "npc_d": 58,
+        "npc_c": 51
+      },
+      "near_ticks_with_any_actual_sight": 253,
+      "fire_rest_ticks_seeing_near_peer": {
+        "npc_b": 4,
+        "npc_a": 6,
+        "npc_d": 2,
+        "npc_c": 4
+      },
+      "near_ticks_with_any_actual_mutual_sight": 20
+    },
+    "provenance": "Supplemental correction only. Original audit.json and runner.jl preserved unchanged.",
+    "correction_method": "Read the complete actual_visible_edges from all 2642 near_fire_ticks.jsonl rows and count each unique target once per tick. Every possible nonzero incoming metric needs at least two near actors, so rows omitted by the near>=2 trace gate contribute zero and require no imputation.",
+    "definition": "Number of distinct ticks where at least one other actor within fire radius 2.5 has a current actual_visible_edge pointing to this actor, also within radius; multiple observers in one tick count once.",
+    "original_sha256": {
+      "audit.json": "fb4f78c25a195fba55ee9779e88355986d02528d531c65290fe8feaae3b7b276",
+      "runner.jl": "1a12c11579ec9e92e35b1318563d5c2a14be4766f2df9d5467d1afd24e3ca09f"
+    },
+    "corrected_metric": "actors.<actor>.near_ticks_seen_by_near_peer",
+    "original_per_actor_missing_as_zero": {
+      "npc_b": 70,
+      "npc_a": 0,
+      "npc_d": 20,
+      "npc_c": 134
+    },
+    "checks": {
+      "near_ticks_with_any_actual_mutual_sight_exact": true,
+      "original_runner_unchanged": true,
+      "near_ticks_seeing_near_peer_exact": true,
+      "near_ticks_with_any_actual_sight_exact": true,
+      "trace_rows_exact": true,
+      "fire_rest_ticks_seeing_near_peer_exact": true,
+      "original_audit_unchanged": true
+    },
+    "corrected_per_actor": {
+      "npc_b": 133,
+      "npc_a": 49,
+      "npc_d": 20,
+      "npc_c": 148
+    },
+    "issue": "runner.jl increments near_ticks_seen_by_near_peer inside the per-actor loop while the visible edge set is still being assembled. For an actor it sees only incoming edges from earlier actors, so the result depends on actor iteration order and can undercount. The complete visible edge set is available in every trace row.",
+    "original_key_present": {
+      "npc_b": true,
+      "npc_a": false,
+      "npc_d": true,
+      "npc_c": true
+    },
+    "day": 14
+  }
+}
