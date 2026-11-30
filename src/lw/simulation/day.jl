@@ -1413,7 +1413,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                             mb_simulation && phase=="exploration" && (candidates=mb_project_return!(mb_maps[a],candidates,moves[a],family,body_energy(w.bodies[a]),now))
                             mb_simulation && (candidates=mb_route_control!(mb_maps[a],candidates,s,family,now))
                             mb_simulation && food_goal_navigation_filter!(mb_maps[a],candidates,family)
-                            goal_arrival_enabled && goal_arrival_project!(mb_maps[a]["goal_arrival"][family],candidates,moves[a],family,now)
+                            goal_arrival_enabled && goal_arrival_project!(mb_maps[a]["goal_arrival"][family],candidates,moves[a],family,now;loop=s)
                             goal_arrival_enabled && mb_parent_arrival_sync!(mb_maps[a],s,family,now)
                             # Food-source absence is evaluated before navigation in
                             # acquisition_targets!; do not penalize mere passage here.

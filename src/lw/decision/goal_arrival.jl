@@ -1,6 +1,10 @@
 # Provisional goal hypotheses: observation -> approach -> actual completion elsewhere.
 # Only egocentric observations/receipts enter; never world positions.
 # Explicit rho-off remains an experiment ablation; all enabled profiles refine arrival.
+# Existing provisional arrival valuation coefficients, in candidate score units.
+# These do not force an action. H belongs to the arrival proposal and is deducted
+# by the common selector, rather than flattening every alternative's geometry.
+const GOAL_ARRIVAL_VALUATION=(proposal_priority=3.,alignment_strength=8.)
 goal_arrival_rho(s,baseline)=baseline=="off" ? "off" : s["mode"]=="approach" ? "fine" : baseline
 
 function goal_arrival_rho_record!(s,baseline,effective)
@@ -46,7 +50,7 @@ function goal_arrival_update!(s,observed,id,confidence,now;completed=false)
         goal_arrival_event!(s,"contradicted",now);s["mode"]="search";s["rejections"]+=1;s["cooldown"]=60
     end
 end
-function goal_arrival_project!(s,candidates,move,family,now)
+function goal_arrival_project!(s,candidates,move,family,now;loop=nothing)
     s["mode"]=="approach" || return
     s["ticks"]+=1
     residual=max(0.,(s["ticks"]-s["budget"])/30)
@@ -56,14 +60,22 @@ function goal_arrival_project!(s,candidates,move,family,now)
     end
     e=s["estimate"];f=e["forward"];r=e["right"];d=hypot(f,r);angle=wrap_angle(atand(r,f))
     direction=argmin(abs.(ANGLES.-angle))-1
+    arrival_method="goal_arrival:"*family
+    arrival_node=loop===nothing ? nothing : get(loop.methods,arrival_method,nothing)
+    # The same proposal also accumulates movement-forecast evidence. Do not
+    # erase it with a smaller arrival-hypothesis H, or add overlapping delay
+    # evidence twice. This is one candidate-local penalty, never parent H.
+    arrival_H=max(s["H"],arrival_node===nothing ? 0. : arrival_node.H)
     if abs(angle)<=90 && any(x->parse(Int,x["ref"])==direction && x["cost"]!==nothing,move["energy"]["rows"])
-        push!(candidates,D("method"=>"goal_arrival:"*family,"action"=>"walk","direction"=>direction,
-            "steering_angle"=>angle,"priority"=>3.,"question"=>"target_observed"))
+        push!(candidates,D("method"=>arrival_method,"action"=>"walk","direction"=>direction,
+            "steering_angle"=>angle,"priority"=>GOAL_ARRIVAL_VALUATION.proposal_priority,
+            "forecast_H"=>arrival_H,"question"=>"target_observed"))
     else
-        push!(candidates,D("method"=>"goal_arrival:"*family,"action"=>"scan",
-            "scan_angle"=>clamp(angle,-90.,90.),"priority"=>3.,"question"=>"target_observed"))
+        push!(candidates,D("method"=>arrival_method,"action"=>"scan",
+            "scan_angle"=>clamp(angle,-90.,90.),"priority"=>GOAL_ARRIVAL_VALUATION.proposal_priority,
+            "forecast_H"=>arrival_H,"question"=>"target_observed"))
     end
-    strength=8/(1+s["H"]/4) # Pressure broadens local alternatives, not the goal identity.
+    strength=GOAL_ARRIVAL_VALUATION.alignment_strength
     for c in candidates
         action=c["action"];alignment=-1.
         if action in ("walk","run")

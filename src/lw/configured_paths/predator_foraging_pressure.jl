@@ -1,4 +1,4 @@
-# 暫定認知設定: 採食方法全体の不成果を選択時のHへ接続する。既定ON。
+# 暫定認知設定: 採食不成果を探索幅、餌場自身の不成果をその候補の減点へ接続する。既定ON。
 # 身体の自己消費・摂取だけを使用し、獲物の真の分布は読まない。
 # 強制離脱や巡回禁止はしない。将来は維持需要の学習予測に置換する。
 const PREDATOR_FORAGING_PRESSURE=(enabled=true,hunger_gain=1.)
@@ -27,7 +27,8 @@ function configured_predator_foraging_pressure!(rows,mind,p;physiology=nothing)
         # Existing visit penalty is already present. Hunt must also evaluate its current site.
         prior=get(candidate,"food_site_repulsion",0.)
         candidate["priority"]-=site_pressure*amplification-prior
-        candidate["decision_H"]=selection_H
+        # Parent/uncovered-cost pressure remains a search-breadth diagnostic.
+        # It must not heat every alternative or become an unrelated method's H.
         candidate["foraging_pressure"]=(unresolved=unresolved,hunger=hunger,selection_H=selection_H,site_pressure=site_pressure*amplification)
     end
     rows

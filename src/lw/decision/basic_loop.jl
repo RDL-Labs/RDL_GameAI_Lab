@@ -1,6 +1,7 @@
 # GameAI-local reusable selection loop. Candidate generation/evaluation are adapters.
 using Random
 include("forecast_difference.jl")
+include("../../common/relational_selection.jl")
 goal_result_H(H,success;increment=1.)=success ? 0. : min(32.,H+increment)
 mutable struct MethodNode
     H::Float64
@@ -26,7 +27,7 @@ mutable struct BasicLoop
     seed::UInt64
     last_method::Union{Nothing,String}
     credit_path::Vector{String}
-    h_mode::Symbol
+    h_mode::Symbol # Evidence-update compatibility only; selection always uses own-H penalties.
     forecast_balances::Dict{Union{Nothing,String},Any}
 end
 BasicLoop(goal;parent=nothing,threshold=2,probabilistic=false,seed=0,h_mode=:forecast_difference)=begin
@@ -63,19 +64,10 @@ end
 
 function ranked_method_choice(s::BasicLoop,candidates)
     isempty(candidates) && return nothing
-    node(name)=get(s.methods,name,nothing)
-    # Once all current methods are unresolved, bounded penalties alone would
-    # restore the original priority forever. Reconsider the least recent method.
-    reconsider=s.h_mode==:legacy && all(c->begin
-        n=node(c["method"]);n!==nothing && n.H>=n.threshold
-    end,candidates)
     key(c)=begin
-        n=node(c["method"])
-        h=n===nothing ? 0 : n.H;t=n===nothing ? s.threshold : n.threshold
+        n=get(s.methods,c["method"],nothing)
         last=n===nothing ? 0 : n.last_selected
-        s.h_mode==:forecast_difference ? (-c["priority"]+get(c,"forecast_H",h)/t,Float64(last),c["method"]) :
-        reconsider ? (Float64(last),-c["priority"],c["method"]) :
-            (-c["priority"]+min(2.,h/t),Float64(last),c["method"])
+        (-method_score_parts(s,c).score,Float64(last),c["method"])
     end
     selected=first(candidates);best=key(selected)
     for c in Iterators.drop(candidates,1)
@@ -85,16 +77,16 @@ function ranked_method_choice(s::BasicLoop,candidates)
     selected
 end
 
-"Read-only distribution: learned/current candidate scores define probabilities; no recency bonus."
+"Historical diagnostic only; cumulative failure is not a second selection penalty."
 failure_repulsion(n::MethodNode)=log1p(n.failure_H_total)
 function method_score_parts(s::BasicLoop,c)
     n=get(s.methods,c["method"],MethodNode(0,s.threshold,0))
     learned=log1p(n.reward)
-    modern=s.h_mode==:forecast_difference
-    repulsion=modern ? 0. : failure_repulsion(n)
-    penalty=modern ? get(c,"forecast_H",n.H)/n.threshold : min(2.,n.H/n.threshold)
-    temperature=modern || get(c,"goal_arrival",false) ? 1. : 1+max(s.H,get(c,"decision_H",s.H))/s.threshold
-    score=(c["priority"]+learned-repulsion-penalty)/temperature+get(c,"observation_log_prior",0.)
+    # One unresolved difference belongs to this candidate. Legacy callers keep
+    # their evidence updates, never parent-H flattening or a second failure sum.
+    penalty=get(c,"forecast_H",n.H)/n.threshold
+    repulsion=0.;temperature=1. # Stable diagnostic schema, not adjustable controls.
+    score=c["priority"]+learned-penalty+get(c,"observation_log_prior",0.)
     (;learned,repulsion,penalty,temperature,score)
 end
 function method_distribution(s::BasicLoop,candidates)
@@ -102,8 +94,7 @@ function method_distribution(s::BasicLoop,candidates)
     length(candidates)==1 && return [1.]
     # Selection and diagnostic traces share exactly the same score components.
     scores=map(c->method_score_parts(s,c).score,candidates)
-    weights=exp.(max.(-600.,scores.-maximum(scores)));weights./=sum(weights)
-    weights
+    relational_score_distribution(scores)
 end
 function method_choice(s::BasicLoop,candidates)
     isempty(candidates) && return nothing
@@ -140,7 +131,6 @@ function choose_method!(s::BasicLoop,candidates,source)
             MethodNode(0,s.threshold,0)
         end
     end
-    reconsider=all(s.methods[name].H>=s.methods[name].threshold for name in names)
     probabilities=s.probabilistic ? method_distribution(s,candidates) : nothing
     selected=if probabilities===nothing
         method_choice(s,candidates)
@@ -154,7 +144,7 @@ function choose_method!(s::BasicLoop,candidates,source)
     end
     s.sequence+=1;s.methods[selected["method"]].last_selected=s.sequence
     s.trial=(source=source,method=selected["method"],question=selected["question"])
-    out=copy(selected);out["selection_mode"]=s.probabilistic ? "probabilistic_H" : reconsider ? "reconsider_unresolved" : "weighted"
+    out=copy(selected);out["selection_mode"]=s.probabilistic ? "probabilistic_H" : "weighted"
     if probabilities!==nothing
         index=findfirst(c->c===selected,candidates)
         out["selection_probability"]=probabilities[index]
@@ -232,7 +222,7 @@ loop_snapshot(s::BasicLoop)=D("goal"=>s.goal,"parent"=>s.parent,"H"=>s.H,"thresh
     "probabilistic"=>s.probabilistic,"selection_seed"=>s.seed,"last_method"=>s.last_method,
     "credit_path"=>copy(s.credit_path),
     "sequence"=>s.sequence,"methods"=>D(k=>D("H"=>v.H,"threshold"=>v.threshold,"last_selected"=>v.last_selected,"reward"=>v.reward,
-        "failure_count"=>v.failure_count,"failure_H_total"=>v.failure_H_total,"failure_repulsion"=>s.h_mode==:forecast_difference ? 0. : failure_repulsion(v)) for (k,v) in s.methods),
+        "failure_count"=>v.failure_count,"failure_H_total"=>v.failure_H_total,"failure_repulsion"=>0.) for (k,v) in s.methods),
     "events"=>copy(s.events))
 
 function search_candidates(move,target,loop)

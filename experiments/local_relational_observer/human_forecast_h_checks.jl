@@ -30,7 +30,8 @@ end
     legacy=LW.BasicLoop("animal";probabilistic=true,h_mode=:legacy)
     base=LW.method_distribution(legacy,[candidate("a";priority=2.),candidate("b")])
     legacy.H=32.
-    @test LW.method_distribution(legacy,[candidate("a";priority=2.),candidate("b")])[1]<base[1]
+    # Legacy is an evidence-update compatibility mode, not a temperature mode.
+    @test LW.method_distribution(legacy,[candidate("a";priority=2.),candidate("b")])==base
 end
 @testset "real fishing acquisition ledger" begin
     map=LW.mb_map_state(first(LW.IDS))

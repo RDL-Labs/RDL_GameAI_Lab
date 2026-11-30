@@ -84,6 +84,10 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/local_relational_observer/selection_penalty_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/social_relationships/outcome_forecast_checks.jl"
     },
     {
@@ -216,6 +220,10 @@
   "navigation": [
     {
       "args": [],
+      "path": "experiments/local_relational_observer/arrival_penalty_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/julia_migration/lw_integrated/mb_return_outlook_checks.jl"
     },
     {
@@ -324,6 +332,10 @@
     }
   ],
   "wildlife": [
+    {
+      "args": [],
+      "path": "experiments/lw_wildlife/rabbit_penalty_selection_checks.jl"
+    },
     {
       "args": [],
       "path": "experiments/lw_wildlife/rabbit_approach_checks.jl"

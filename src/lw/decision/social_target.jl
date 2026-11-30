@@ -37,7 +37,7 @@ function select_target(targets,model,pressure;relation=nothing,seed=nothing,situ
         push!(candidates,D("target"=>nothing,"score"=>.25+FOOD_SECURITY_RULES.self_reliance_weight*confidence,"reason"=>"reconsider_existing_activity"))
     end
     if (unified || relation!==nothing) && !isempty(candidates)
-        # Reuse the common H-temperature distribution. Existing aid pressure
+        # Reuse the common candidate-own-H penalty distribution. Existing aid pressure
         # remains the experience owner; this read-only adapter creates no trial.
         loop=unified ? pressure.loop : BasicLoop(relation["actor"]*":social-target";threshold=pressure.parent.threshold,probabilistic=true)
         !unified && (loop.H=pressure.parent.H)

@@ -1,5 +1,21 @@
 # 数値設定の配置と意味
 
+## H減点による選択の統一（2026-11-30）
+
+BasicLoopは全h_modeで候補自身のH/MethodNode.thresholdを減点する（既定threshold=2）。
+親Hによる温度、減点上限2、累積失敗の別減点は撤去。ログのtemperature=1、repulsion=0は
+旧キーを読む診断用の定数であり、設定ノブではない。softmaxの数値安定化床−600は
+`src/common/relational_selection.jl`の`RELATIONAL_SELECTION_LOG_FLOOR`へ移動し、既存値を維持。
+兎も同じ変換関数を使用し、区画自身のHを既存の尺度で引く。旧temperature_scale=2は削除。
+Hによる候補幅・探索半径拡張の値は変更しない。
+
+`GOAL_ARRIVAL_VALUATION`はproposal_priority=3、alignment_strength=8（旧H=0時の値）。
+到着Hによる8/(1+H/4)の全方向弱化を廃止し、到着候補自身のforecast_Hとして渡す。
+既存の同一方法の移動残差を失わないよう、到着仮説Hとの最大を生成時に採用する。
+減点尺度は共通thresholdであり、旧幾何減衰の除数4を流用しない。
+到着仮説の棄却H>=8、保留60tick、既存のH生成は今回変更しない。
+[範囲・検証・残件](LW_Selection_H_Penalty_20261130.md)。
+
 ## 加工実演からの関係学習（局所、2026-11-29）
 
 通常LWへ未接続、明示includeする局所試験のみ。
@@ -89,7 +105,7 @@ scene.assisted_feeding既定trueは選択済み提供の介助摂食を簡略化
 ## 人側の見込み差H（2026-11-23）
 
 BasicLoopの既定h_mode=:forecast_differenceでは温度1、H減点は既存MethodNode.thresholdで尺度化する。
-新しい減点係数は追加しない。旧上限2と親H温度はlegacyのみ。
+新しい減点係数は追加しない。2026-11-30に旧上限2と親H温度をlegacyからも撤去した。
 取引の許容幅は既存値（食品0.05、物品0.01）、acquisitionは0。許容幅は累積差へ一度適用する。
 詳細・未移行範囲は [人側見込み差H](LW_Human_Forecast_Difference_H_20261123.md)。
 
@@ -652,7 +668,7 @@ food_site_evidenceとして日次mind報告、候補にはfood_site_repulsionを
 `LWGrazing.advance!(...;grazing_policy=...)`へ渡して明示ON。既定は従来FSM。
 `configured_paths/rabbit_approach_parameters.jl`のRABBIT_APPROACH:
 移動見積もりspeed=.2m/tick、minimum_ticks=10、許容距離distance_band=.25m、
-H上限32、温度尺度2、個体別セル記憶上限64、診断履歴64。
+H上限32、個体別セル記憶上限64、診断履歴64。旧温度尺度2は2026-11-30に撤去。
 自己位置と近傍8セル観測は既存のショートカットで、将来は経験/ρの見積もりへ置換。
 
 見積もりは選択時の距離/.2（最低10tick）で固定。SEARCH実行tickだけを数え、
@@ -662,8 +678,11 @@ H上限32、温度尺度2、個体別セル記憶上限64、診断履歴64。
 局所到達から採食/身体維持の報酬を作らない。餌の不成果や親維持Hはこの試作では未追加。
 
 候補は従来の草量/距離/向き/直前セルのスコアからセルHを引く。
-近傍候補のHが0なら最大スコアを選び、H>0なら温度1+最大H/2のsoftmaxで選ぶ。
-共通の残差・H平坦化の考え方を使う軽量版で、BasicLoop本体の利用ではない。
+2026-11-30以後、複数候補の比較はHで温度を変えない共通softmaxへ接続。
+既定の指数候補幅（最小1、最大8）を維持。全候補へ戻す設定でも、圧0のargmaxと
+圧>0の抽選への切替を撤去。同じ候補集合なら圧によらず同じ確率変換。
+候補1件は乱数不要、複数なら1回抽選。旧全候補版の圧0/1候補時は乱数消費が変わる。
+区画自身のH減点を使う軽量版で、BasicLoopの証拠更新本体の利用ではない。
 一時的に目標から離れる隣接セルも候補で、特別な脱出/ワープ/餌場禁止はない。
 記憶上限ではH最小（同値はセルID順）を忘れる。長期保持保証ではない。
 
@@ -678,7 +697,8 @@ policyオブジェクトが個体別H・見積もり・RNGを所有し、直列�
 ## 捕食者の任意渡河（2026-11-08）
 
 `predator_crossing.jl` の `PREDATOR_CROSSING`。mind.estimates["crossing_enabled"]=1でON、既定OFF。
-同じ維持親MBの候補cross:east/westとして共通のchoose_method!/H平坦化へ渡す。
+同じ維持親MBの候補cross:east/westとして共通のchoose_method!へ渡す。
+2026-11-30以後は渡河候補自身のH減点であり、親Hの平坦化はない。
 priorityは食料圧−2.5−見積費用/900。Hや失敗回数による強制選択はしない。
 身体備蓄が渡河見積費用の1.2倍以下、予測移動strainで1以上、着地点が岩/水なら候補を出さない。
 満腹時は既存の食料需要フィルタを適用。到岸は局所成功のみ、親Hと食料報酬は変更しない。

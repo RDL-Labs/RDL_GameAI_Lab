@@ -14,7 +14,8 @@ include("animals_only.jl")
  p.food=900.;a=rows();configured_predator_foraging_pressure!(a,m,p)
  p.food=100.;b=rows();configured_predator_foraging_pressure!(b,m,p)
  @test b[1]["priority"]<a[1]["priority"]
- @test b[1]["decision_H"]>a[1]["decision_H"]
+ @test b[1]["foraging_pressure"].selection_H>a[1]["foraging_pressure"].selection_H
+ @test all(!haskey(c,"decision_H") for c in b)
  @test m.loop.H==0
  @test length(b)==2
  io=IOBuffer();serialize(io,m);seekstart(io)

@@ -1,3 +1,4 @@
+include("../../common/relational_selection.jl")
 include("../../lw/configured_paths/rabbit_approach_parameters.jl")
 include("../../lw/configured_paths/rabbit_cover_foraging.jl")
 include("../../lw/configured_paths/rabbit_sparse_departure.jl")
@@ -29,6 +30,13 @@ function approach_record!(m,row)
     push!(m.records,row)
     length(m.records)>RABBIT_APPROACH.history_limit && popfirst!(m.records)
 end
+function rabbit_approach_choice(observations,a,i,m,pressure;bounded=RABBIT_EXPONENTIAL_CANDIDATES.enabled)
+    bounded && return configured_rabbit_candidate_choice(observations,a,i,m,pressure)
+    scores=configured_rabbit_candidate_scores(observations,a,i,m)
+    # The full candidate set uses the same choice rule at zero and positive
+    # parent pressure. Only each cell's own H changes its score.
+    configured_rabbit_candidate_draw(eachindex(scores),scores,m.rng)
+end
 function target!(w,a,i,t,policy::RabbitApproachPolicy)
     m=approach_memory(policy,i)
     # Reobserving or an action interruption must not reset the fixed forecast.
@@ -41,23 +49,7 @@ function target!(w,a,i,t,policy::RabbitApproachPolicy)
     isempty(observations) && (a.target[i]=0;return)
     pressure=maximum(get(m.H,o.cell,0.) for o in observations)
     pressure=configured_rabbit_food_selection!(m,a,i,t,pressure)
-    chosen=if RABBIT_EXPONENTIAL_CANDIDATES.enabled
-        configured_rabbit_candidate_choice(observations,a,i,m,pressure,RABBIT_APPROACH.temperature_scale)
-    else
-      scores=[o.grass+configured_rabbit_cover_bonus(o,a.energy[i])-.25o.distance+.2cos(o.direction-a.heading[i])-
-          (o.cell==a.previous_cell[i] ? 1. : 0.)-get(m.H,o.cell,0.) for o in observations]
-      if pressure==0
-        argmax(scores)
-      else
-        weights=exp.((scores.-maximum(scores))./(1+pressure/RABBIT_APPROACH.temperature_scale))
-        threshold=rand(m.rng)*sum(weights);index=length(weights)
-        for j in eachindex(weights)
-            threshold-=weights[j]
-            if threshold<=0;index=j;break;end
-        end
-        index
-      end
-    end
+    chosen=rabbit_approach_choice(observations,a,i,m,pressure)
     o=observations[chosen]
     if !haskey(m.H,o.cell) && length(m.H)>=RABBIT_APPROACH.memory_limit
         # Deterministic bounded memory: remove the smallest unresolved relation first.

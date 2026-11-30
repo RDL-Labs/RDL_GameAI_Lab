@@ -1,5 +1,5 @@
 include("animals_only.jl")
-@testset "optional crossing, H breadth, local credit and water cost" begin
+@testset "optional crossing, own H penalty, local credit and water cost" begin
     s,predators=animal_trial_world();p=predators[1];b=p.visual.body;w=s.world
     empty!(w.obstacles)
     z=0.;river=12+5sin((z-6)/22+w.phase);b.x=river-3;b.z=z;p.food=400.
@@ -12,7 +12,9 @@ include("animals_only.jl")
     crossing=rows[index];@test crossing["priority"]<rows[1]["priority"]
     low=LW.method_distribution(mind.loop,rows)[index]
     mind.loop.H=10.;high=LW.method_distribution(mind.loop,rows)[index]
-    @test high>low
+    @test high==low # Parent pressure does not flatten an unchanged candidate set.
+    mind.loop.methods[crossing["method"]]=LW.MethodNode(4.,2.,0)
+    @test LW.method_distribution(mind.loop,rows)[index]<low
     # Water is now traversable terrain with a cost, not an absolute barrier.
     @test H.clear(w,(river-1.,z),(river+1.,z))
     @test H.configured_rabbit_terrain_distance(w,(river-1.,z),(river+1.,z))>2.

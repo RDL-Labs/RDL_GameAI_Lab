@@ -38,7 +38,20 @@ end
     after=only(filter(c->get(c,"site",nothing)==site,unpenalized))
     @test after["priority"]-before["priority"]≈r3
     @test after["target"]==before["target"] && after["forecast"]==before["forecast"]
-    @test only(filter(c->c["action"]==:hunt,penalized))==only(filter(c->c["action"]==:hunt,unpenalized))
+    # Four metres is still inside this remembered food site (radius eight).
+    # Its unsuccessful food history applies to hunting here as well as visiting.
+    hunt_before=only(filter(c->c["action"]==:hunt,penalized))
+    hunt_after=only(filter(c->c["action"]==:hunt,unpenalized))
+    @test hunt_after["priority"]-hunt_before["priority"]≈r3
+    @test hunt_before["forecast"]==hunt_after["forecast"]
+    @test hunt_before["expected"]==hunt_after["expected"]
+    # The same site evidence cannot penalize hunting at an unrelated location.
+    p.visual.body.x+=PREDATOR_COGNITION.place_cell
+    far_clear=predator_candidates(mind,p,rival,nothing,1)
+    mind.estimates[u_key]=3.
+    far_penalized=predator_candidates(mind,p,rival,nothing,1)
+    @test only(filter(c->c["action"]==:hunt,far_clear))==only(filter(c->c["action"]==:hunt,far_penalized))
+    p.visual.body.x-=PREDATOR_COGNITION.place_cell
     mind.estimates[u_key]=3.
     p.visual.body.x-=4
     predator_food_site_gain!(mind,p,67.5)
