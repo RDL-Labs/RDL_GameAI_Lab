@@ -84,6 +84,14 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/local_relational_observer/tentative_choice_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/social_relationships/aid_deliberation_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/local_relational_observer/deliberation_checks.jl"
     },
     {

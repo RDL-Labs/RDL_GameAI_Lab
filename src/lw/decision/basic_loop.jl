@@ -117,7 +117,7 @@ function relational_candidate_distribution(s::BasicLoop,candidates,relation_keys
     adjusted./sum(adjusted)
 end
 
-function choose_method!(s::BasicLoop,candidates,source)
+function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing)
     check(s.trial===nothing,"loop_active_trial")
     isempty(candidates) && return nothing # Unknown/blocked is not made feasible here.
     names=[c["method"] for c in candidates]
@@ -142,14 +142,41 @@ function choose_method!(s::BasicLoop,candidates,source)
         end
         candidates[index]
     end
+    tentative_method=selected["method"]
+    tentative_index=probabilities===nothing ? nothing : findfirst(c->c===selected,candidates)
+    reconsidered=false
+    if reconsider!==nothing
+        # Observe/refine AFTER the one tentative choice, BEFORE registering any
+        # trial. The callback must treat the candidate list as read-only and must
+        # not draw again or resolve the tentative action as if it were executed.
+        # Freeze identity bindings before it runs; revised metadata is allowed.
+        bindings=Dict(c["method"]=>c["question"] for c in candidates)
+        tentative_snapshot=deepcopy(selected)
+        revised=reconsider(deepcopy(selected),candidates)
+        check(revised isa AbstractDict && haskey(revised,"method") && haskey(revised,"question"),"loop_reconsider_candidate")
+        check(haskey(bindings,revised["method"]) && bindings[revised["method"]]==revised["question"],"loop_reconsider_binding")
+        check(haskey(revised,"priority") && isfinite(revised["priority"]),"loop_reconsider_score")
+        check(isfinite(get(revised,"observation_log_prior",0.)),"loop_reconsider_observation_score")
+        check(!haskey(revised,"decision_H") || (revised["decision_H"] isa Real && isfinite(revised["decision_H"]) && revised["decision_H"]>=0),"loop_reconsider_decision_H")
+        check(!haskey(revised,"forecast_H") || (revised["forecast_H"] isa Real && !(revised["forecast_H"] isa Bool) && isfinite(revised["forecast_H"]) && revised["forecast_H"]>=0),"loop_reconsider_forecast_H")
+        reconsidered=!isequal(revised,tentative_snapshot)
+        selected=revised
+    end
     s.sequence+=1;s.methods[selected["method"]].last_selected=s.sequence
     s.trial=(source=source,method=selected["method"],question=selected["question"])
     out=copy(selected);out["selection_mode"]=s.probabilistic ? "probabilistic_H" : "weighted"
     if probabilities!==nothing
-        index=findfirst(c->c===selected,candidates)
-        out["selection_probability"]=probabilities[index]
+        out["selection_probability"]=reconsidered ? nothing : probabilities[tentative_index]
         out["candidate_count"]=length(candidates)
         out["failure_repulsion"]=method_score_parts(s,selected).repulsion
+    end
+    if reconsider!==nothing
+        out["tentative_method"]=tentative_method
+        out["tentative_selection_probability"]=probabilities===nothing ? nothing : probabilities[tentative_index]
+        if reconsidered
+            out["selection_mode"]="reconsidered"
+            out["selection_probability"]=nothing # No inferred final conditional distribution.
+        end
     end
     s.last_method=selected["method"];out
 end

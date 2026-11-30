@@ -1482,3 +1482,10 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
   これらは学習結果ではなく対照実験の入力。再考最大1回、最大評価を採用、同点は仮案を保持する
   実験用の固定制御を `experiments/` に隔離。通常設定は変更せず、共通選択の温度も変更しない。
   [条件・結果・未接続範囲](LW_Deliberation_Local_20261130.md)。
+
+- 2026-11-30 援助再考の通常LW接続：`scene.aid_deliberation=false` 既定。
+  `AID_DELIBERATION_RULES` は初期確認確率0.5、思考費用0.05、遅延損失係数0.02、
+  履歴32件。費用は主観評価単位で、身体への追加消費や世界時間の停止ではない。
+  本人の既存備蓄見込みから確認の価値を仮定し、選択後に既知食品の栄養を想起。
+  1回・再考後最大評価という暫定制御は `configured_paths/aid_deliberation.jl` に隔離。
+  詳細：[通常接続と10日試験](LW_Aid_Deliberation_10d_20261130.md)。

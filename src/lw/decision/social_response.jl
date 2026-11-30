@@ -1,6 +1,7 @@
 using SHA
 # Port of runtime/refusal_relation_field.py's respond path (affiliation=0).
-function experienced_response(obs,records,pressure,owner,seed;retention=0.,relation=nothing,now=nothing,available_food=obs["inventory"]>0)
+function experienced_response(obs,records,pressure,owner,seed;retention=0.,relation=nothing,now=nothing,available_food=obs["inventory"]>0,
+        map=nothing,body=nothing,gut=nothing,stock=nothing,kinds=Int[],at_home=false,food_kind=0,day_us=17_280_000_000)
     check(obs["self_id"]==owner && pressure.parent.goal_id==owner*":obtain-aid","response_owner")
     m=first(obs["messages"]);other=m["sender"]
     if m["kind"]!="request" || !any(x->x["ref"]==other,obs["others"])
@@ -42,6 +43,14 @@ function experienced_response(obs,records,pressure,owner,seed;retention=0.,relat
         D("method"=>"give:"*other,"action"=>"give","priority"=>score,"context"=>situation,
           "components"=>components,"gradient_relation"=>relationship,"feasible"=>available_food)]
     selected=action=="give" ? candidates[2] : candidates[1]
+    tentative_action=action
+    if relation!==nothing && get(relation,"aid_deliberation_enabled",false)
+        candidates[2]["food_kind"]=food_kind
+        candidates[2]["aid_coarse_security"]=-food_anxiety(food_security(relation))
+        selected=configured_aid_deliberation!(relation,response_loop,candidates,selected,seed,now;
+            map,body,gut,stock,kinds,at_home,day_us,channel="aid_response")
+        action=selected["action"]
+    end
     gradient_capture!(relation,response_loop,candidates,selected,seed,now;
         channel="aid_response",probabilities=[1-probability,probability])
     trace=D("source"=>seed,"other"=>other,"weight"=>weight,"sources"=>sources,
@@ -49,6 +58,11 @@ function experienced_response(obs,records,pressure,owner,seed;retention=0.,relat
         "authority"=>"local response use rule; not inferred intent")
     trace["pressure_scope"]="provide-aid-current-evaluation"
     trace["response_H"]=0.
+    if haskey(selected,"aid_deliberation_trace")
+        trace["deliberation"]=selected["aid_deliberation_trace"]
+        trace["tentative_selected"]=tentative_action
+        trace["give_probability_scope"]="initial_tentative_draw"
+    end
     unified && (trace["selection"]="common_H_distribution")
     relationship!==nothing && (trace["relationship"]=relationship)
     (action,other,m["id"]),trace

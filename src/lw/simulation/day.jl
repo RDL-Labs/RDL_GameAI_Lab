@@ -99,6 +99,8 @@ include(joinpath(@__DIR__, "../learning/social_aid.jl"))
 include(joinpath(@__DIR__, "../configured_paths/legacy_trade_evaluation.jl"))
 include(joinpath(@__DIR__, "../decision/food_exchange.jl"))
 include(joinpath(@__DIR__, "../decision/food_security.jl"))
+include(joinpath(@__DIR__, "../decision/aid_deliberation.jl"))
+include(joinpath(@__DIR__, "../configured_paths/aid_deliberation.jl"))
 include(joinpath(@__DIR__, "../decision/gradient_trace.jl"))
 include(joinpath(@__DIR__, "../perception/social_sight.jl"))
 include("../decision/peer_work_wait.jl")
@@ -485,6 +487,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(!exchange_enabled || (foods!==nothing && !shared_stores),"food_exchange_requires_personal_typed_food")
     relationship_enabled=get(spec,:social_relationships,false)
     check(relationship_enabled isa Bool,"social_relationships_flag")
+    aid_deliberation_enabled=get(spec,:aid_deliberation,false)
+    check(aid_deliberation_enabled isa Bool && (!aid_deliberation_enabled ||
+        (relationship_enabled && mb_simulation && foods!==nothing && !shared_stores)),"aid_deliberation_requires_owner_food_mb")
     check(get(spec,:meeting_name_calls,false) isa Bool,"meeting_name_calls_flag")
     check(!get(spec,:meeting_name_calls,false) || (relationship_enabled && get(spec,:camp_trade_calls,false) && get(spec,:peer_identity_roster,nothing)!==nothing),"meeting_name_calls_requires_relations_calls_roster")
     # The historical checkpoint slot remains reserved; no food-only controller runs.
@@ -495,6 +500,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         for a in IDS
             relations[a]["aid"]=social_aid_state(a;seed=choice_seed)
             relations[a]["visual_aid"]=visual_aid_state(a;seed=choice_seed)
+            relations[a]["aid_deliberation_enabled"]=aid_deliberation_enabled
             relations[a]["gradient_logging"]=get(spec,:gradient_logging,true)
             relations[a]["peer_rho_enabled"]=get(spec,:social_peer_rho,true)
             check(relations[a]["peer_rho_enabled"] isa Bool,"social_peer_rho_flag")
@@ -537,7 +543,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         start_sec=saved.day*div(clock.day_us,1_000_000)
     end
     if relations!==nothing
-        for a in IDS;relations[a]["trade_relationship_investment"]=get(spec,:trade_relationship_investment,false);end
+        for a in IDS
+            relations[a]["trade_relationship_investment"]=get(spec,:trade_relationship_investment,false)
+            relations[a]["aid_deliberation_enabled"]=aid_deliberation_enabled
+        end
     end
     home_activity_attach!(storage_stats,w.positions,spec.home,start_sec*1_000_000)
     for a in IDS;mb_maps[a]["trade_use_outlook"]=get(spec,:trade_use_outlook,false);mb_maps[a]["trade_stock_outlook"]=get(spec,:trade_stock_outlook,false);end
@@ -1078,11 +1087,15 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             elseif acorn_quest && (!quest_release || !configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us)) && (quest_rest=configured_acorn_quest_finished_plan(mb_maps[a]["training_quest"]))!==nothing
                 plan=quest_rest
             elseif !isempty(messages)
+                aid_response_deliberation=nothing
                 m=first(messages);current=merge(copy(o),D("messages"=>[m]))
                 aid_reply_kind=aid_response_food(aid_delivery_kinds,foods===nothing || relations===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],at_home)
                 if social_response || food_body || relations!==nothing
-                    decision,trace=experienced_response(current,states[a]["records"],aid_view(a),a,"respond:$now:$a:$(m["id"])";retention=food_body ? retention_cost(current,hunger[a]) : 0.,relation=relations===nothing ? nothing : relations[a],now,available_food=aid_reply_kind>0)
+                    decision,trace=experienced_response(current,states[a]["records"],aid_view(a),a,"respond:$now:$a:$(m["id"])";retention=food_body ? retention_cost(current,hunger[a]) : 0.,relation=relations===nothing ? nothing : relations[a],now,available_food=aid_reply_kind>0,
+                        map=mb_simulation ? mb_maps[a] : nothing,body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],
+                        stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],kinds=aid_delivery_kinds,at_home,food_kind=aid_reply_kind,day_us=clock.day_us)
                     act,t,r=decision
+                    trace!==nothing && (aid_response_deliberation=get(trace,"deliberation",nothing))
                     if trace!==nothing
                         rs=response_stats[a];rs["decisions"]+=1;rs[act]+=1
                         (trace["weight"]>0 || (haskey(trace,"relationship") && trace["relationship"]["weight"]!=0)) && (rs["experienced"]+=1)
@@ -1093,6 +1106,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     act,t,r=response(current,configured_legacy_generosity(a))
                 end
                 plan=D("action"=>act,"target"=>t,"reply_to"=>r)
+                if aid_response_deliberation!==nothing
+                    plan["configured_rule"]="aid_deliberation_one_review"
+                    plan["aid_deliberation_trace"]=aid_response_deliberation
+                end
                 (m["kind"]=="request" && any(x->x["ref"]==m["sender"],o["others"])) && (plan["gradient_source"]="respond:$now:$a:$(m["id"])")
                 relations!==nothing && t!==nothing && (plan["context"]=social_observed_context(relations[a],t,food_social_context(w.bodies[a])))
                 if act=="give" && isempty(aid_delivery_kinds) && relations!==nothing && aid_reply_kind>0
@@ -1157,7 +1174,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             if plan===nothing && relations!==nothing && !observing && !(phase in ("night","orientation"))
                 kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]
                 plan=visual_aid_plan!(relations[a],social_views[a],w.bodies[a],guts===nothing ? nothing : guts[a],
-                    shared_stores || foods===nothing ? nothing : foods.personal[a],kinds,now;at_home,contacts=o["others"],map=mb_maps[a],kitchen=food_kitchen(a))
+                    shared_stores || foods===nothing ? nothing : foods.personal[a],kinds,now;at_home,contacts=o["others"],map=mb_maps[a],kitchen=food_kitchen(a),day_us=clock.day_us)
             end
             if plan===nothing && items!==nothing
                 plan=configured_item_plan(item_actions,a,now)

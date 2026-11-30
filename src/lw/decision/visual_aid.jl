@@ -68,7 +68,7 @@ function visual_aid_candidates(relation,view,body,gut,stock,kinds;at_home=false,
     sort!(candidates;by=p->(p["target"],p["food_kind"]))
     candidates
 end
-function visual_aid_plan!(relation,view,body,gut,stock,kinds,now;at_home=false,contacts=Any[],map=nothing,kitchen=nothing)
+function visual_aid_plan!(relation,view,body,gut,stock,kinds,now;at_home=false,contacts=Any[],map=nothing,kitchen=nothing,day_us=17_280_000_000)
     (relation===nothing || view===nothing) && return nothing
     check(view["actor"]==relation["actor"] && view["capture_us"]==now,"visual_aid_observation")
     s=get!(()->visual_aid_state(relation["actor"]),relation,"visual_aid")
@@ -98,7 +98,17 @@ function visual_aid_plan!(relation,view,body,gut,stock,kinds,now;at_home=false,c
     prior=-log(length(candidates))
     for p in candidates;p["observation_log_prior"]=prior;end
     push!(candidates,D("method"=>"continue","action"=>"continue","priority"=>0.,"question"=>"food_delivered"))
-    p=choose_method!(s["loop"],candidates,source)
+    reconsider=if get(relation,"aid_deliberation_enabled",false)
+        for candidate in candidates
+            candidate["aid_coarse_security"]=get(candidate,"visual_aid",false) ?
+                candidate["expected"]*candidate["compound_gradient"]["security"] : 0.
+        end
+        (tentative,options)->configured_aid_deliberation!(relation,s["loop"],options,tentative,source,now;
+            map,body,gut,stock,kinds,at_home,day_us,channel="visual_aid")
+    else
+        nothing
+    end
+    p=choose_method!(s["loop"],candidates,source;reconsider)
     gradient_capture!(relation,s["loop"],candidates,p,source,now;channel="visual_aid")
     if p["action"]=="continue"
         gradient_result!(relation,source,"continued";now)

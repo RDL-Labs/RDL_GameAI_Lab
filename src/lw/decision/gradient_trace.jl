@@ -37,6 +37,11 @@ function gradient_capture!(relation,loop,candidates,chosen,source,now;channel="s
         "probabilities_supplied"=>probabilities!==nothing,"H"=>loop===nothing ? nothing : loop.H,"candidates"=>rows,"candidate_count"=>length(candidates),
         "omitted_probability"=>max(0.,1-sum(probs[keep])),"owner_forecast"=>state,
         "observation"=>deepcopy(get(relation,"social_view",nothing)),"outcomes"=>Any[]))
+    if haskey(chosen,"aid_deliberation_trace")
+        record=last(log["records"])
+        record["probability_scope"]="initial_tentative_distribution_not_final_choice"
+        record["deliberation"]=deepcopy(chosen["aid_deliberation_trace"])
+    end
     log["captured"]+=1
     length(log["records"])>64 && (popfirst!(log["records"]);log["evicted"]+=1)
     source
