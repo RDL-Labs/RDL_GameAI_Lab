@@ -1,0 +1,4127 @@
+{
+    "scope": "local aid forecast; no normal LW hookup or long-run outcome",
+    "prototype": "one known homogeneous fish pile; no meals before horizon; independent unit retention",
+    "cases": {
+        "delivery_0.2": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 0.5,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.2,
+                "delivery_source": "controlled_local_hypothesis"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 1.4350861227678238,
+                    "cost": 0.4,
+                    "net": -1.835086122767824
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.0730711193377076,
+                "additional_cost": 0.4,
+                "advantage": -0.32692888066229253
+            },
+            "give_probability": 0.41898806089023033,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0.375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.4
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.4350861227678238,
+                    "cost": 0.4,
+                    "net": -1.835086122767824
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0.05,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0.2,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0.30000000000000004,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0.2,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.05,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0.025,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0.07500000000000001,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0.07500000000000001,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.025,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "delivery_0.8": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 0.5,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.8,
+                "delivery_source": "controlled_local_hypothesis"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 1.2158727647546996,
+                    "cost": 0.4,
+                    "net": -1.6158727647546995
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.29228447735083174,
+                "additional_cost": 0.4,
+                "advantage": -0.10771552264916817
+            },
+            "give_probability": 0.47309712632496104,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0.375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.4
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.2158727647546996,
+                    "cost": 0.4,
+                    "net": -1.6158727647546995
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0.012499999999999997,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0.04999999999999999,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0.07499999999999998,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0.04999999999999999,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.012499999999999997,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0.1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0.30000000000000004,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0.30000000000000004,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "unneeded_stable": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 0,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 0.4860383098513537,
+                    "cost": 0.002,
+                    "net": -0.4880383098513537
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.20710887070859157,
+                "additional_cost": 0.002,
+                "advantage": 0.20510887070859157
+            },
+            "give_probability": 0.5510982028700099,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.4860383098513537,
+                    "cost": 0.002,
+                    "net": -0.4880383098513537
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "delivery_0.0": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 0.5,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0,
+                "delivery_source": "controlled_local_hypothesis"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0.4,
+                    "net": -1.9081572421055313
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0,
+                "additional_cost": 0.4,
+                "advantage": -0.3999999999999999
+            },
+            "give_probability": 0.401312339887548,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0.375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.4
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0.4,
+                    "net": -1.9081572421055313
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0.375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "no_visible_distress": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 6,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 0,
+                "unresolved_peer_hypothesis": 0,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 0.09634417489203642,
+                    "cost": 0.002,
+                    "net": -0.09834417489203642
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0,
+                    "cost": 0,
+                    "net": 0
+                },
+                "gain_difference": 0,
+                "avoided_loss": -0.09634417489203642,
+                "additional_cost": 0.002,
+                "advantage": -0.09834417489203642
+            },
+            "give_probability": 0.4754337526150712,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0,
+                    "cost": 0,
+                    "net": 0
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.4323876863191414,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.56595371061921,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.0591223254840043,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6995197349192783,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.4205902957765162,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_5",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.19268834978407284,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_6",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.09634417489203642,
+                    "cost": 0.002,
+                    "net": -0.09834417489203642
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.4323876863191414,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.56595371061921,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.0591223254840043,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6995197349192783,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.4205902957765162,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_5",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.19268834978407284,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_6",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.4323876863191414,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.56595371061921,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.0591223254840043,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6995197349192783,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_4",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.4205902957765162,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_5",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.19268834978407284,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 6,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 5,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 4
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 5
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 6
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 5,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 4,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 3
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 5
+                }
+            ]
+        },
+        "scarce": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 1,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 1.5297905781299386,
+                    "cost": 0.002,
+                    "net": -1.5317905781299386
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "gain_difference": 0,
+                "avoided_loss": -0.8366433975699933,
+                "additional_cost": 0.002,
+                "advantage": -0.8386433975699933
+            },
+            "give_probability": 0.3018205770515143,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.8664339756999316,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.5297905781299386,
+                    "cost": 0.002,
+                    "net": -1.5317905781299386
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.8664339756999316,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.8664339756999316,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 1,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 1,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 1,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 0
+                }
+            ]
+        },
+        "stable": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 0.4860383098513537,
+                    "cost": 0.002,
+                    "net": -0.4880383098513537
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.20710887070859157,
+                "additional_cost": 0.002,
+                "advantage": 0.20510887070859157
+            },
+            "give_probability": 0.5510982028700099,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.4860383098513537,
+                    "cost": 0.002,
+                    "net": -0.4880383098513537
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "delivery_1.0": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 0.5,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 1,
+                "delivery_source": "controlled_local_hypothesis"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 1.1428016454169918,
+                    "cost": 0.4,
+                    "net": -1.5428016454169917
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.36535559668853956,
+                "additional_cost": 0.4,
+                "advantage": -0.03464440331146035
+            },
+            "give_probability": 0.4913397653476393,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.5081572421055314,
+                    "cost": 0,
+                    "net": -1.5081572421055314
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0.375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0.25,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0.0625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.4
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.1428016454169918,
+                    "cost": 0.4,
+                    "net": -1.5428016454169917
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0.125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0.375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0.375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "real_healthy_observation": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 0,
+                "unresolved_peer_hypothesis": 0,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 0.13946471957138107,
+                    "cost": 0.002,
+                    "net": -0.14146471957138107
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0,
+                    "cost": 0,
+                    "net": 0
+                },
+                "gain_difference": 0,
+                "avoided_loss": -0.13946471957138107,
+                "additional_cost": 0.002,
+                "advantage": -0.14146471957138107
+            },
+            "give_probability": 0.4646926820996587,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0,
+                    "cost": 0,
+                    "net": 0
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.13946471957138107,
+                    "cost": 0.002,
+                    "net": -0.14146471957138107
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "unneeded_perishable": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 0,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 0.25,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 1.6933684303552385,
+                    "cost": 0.002,
+                    "net": -1.6953684303552385
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 1.9606578067743248,
+                    "cost": 0,
+                    "net": -1.9606578067743248
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.26728937641908623,
+                "additional_cost": 0.002,
+                "advantage": 0.26528937641908623
+            },
+            "give_probability": 0.5659360902724695,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.9606578067743248,
+                    "cost": 0,
+                    "net": -1.9606578067743248
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0.31640625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0.421875,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0.046875,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0.00390625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 1.6933684303552385,
+                    "cost": 0.002,
+                    "net": -1.6953684303552385
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0.158203125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0.10546875,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0.0234375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.001953125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0.0703125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.0078125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "perishable": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 0.25,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 2.2470793678552385,
+                    "cost": 0.002,
+                    "net": -2.2490793678552383
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 2.4352671817743246,
+                    "cost": 0,
+                    "net": -2.4352671817743246
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.188187813919086,
+                "additional_cost": 0.002,
+                "advantage": 0.18618781391908623
+            },
+            "give_probability": 0.5464129519780561,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 2.4352671817743246,
+                    "cost": 0,
+                    "net": -2.4352671817743246
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0.31640625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0.421875,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0.046875,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0.00390625,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 2.2470793678552385,
+                    "cost": 0.002,
+                    "net": -2.2490793678552383
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0.158203125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0.10546875,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0.0234375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.001953125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0.2109375,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0.0703125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.0078125,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "high_acquisition_effort": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 3,
+                "remembered_nutrition": 40,
+                "remembered_effort": 80,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 0.6812889172512873,
+                    "cost": 0.002,
+                    "net": -0.6832889172512873
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.011858263308658024,
+                "additional_cost": 0.002,
+                "advantage": 0.009858263308658022
+            },
+            "give_probability": 0.502464545867383,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 4.828313737302301,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.748872195622465,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.5324768712979715,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6694306539426291,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.6812889172512873,
+                    "cost": 0.002,
+                    "net": -0.6832889172512873
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 4.828313737302301,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.748872195622465,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.5324768712979715,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6694306539426291,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 4.828313737302301,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.748872195622465,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.5324768712979715,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6694306539426291,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        },
+        "surplus": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 6,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 1,
+                "unresolved_peer_hypothesis": 0.6931471805599453,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 0.4429177651720091,
+                    "cost": 0.002,
+                    "net": -0.4449177651720091
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "gain_difference": 0,
+                "avoided_loss": 0.2502294153879362,
+                "additional_cost": 0.002,
+                "advantage": 0.2482294153879362
+            },
+            "give_probability": 0.5617406517981792,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.6931471805599453,
+                    "cost": 0,
+                    "net": -0.6931471805599453
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.4323876863191414,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.56595371061921,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.0591223254840043,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6995197349192783,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.4205902957765162,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_5",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.19268834978407284,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "hold_6",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.4429177651720091,
+                    "cost": 0.002,
+                    "net": -0.4449177651720091
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.4323876863191414,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.56595371061921,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.0591223254840043,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6995197349192783,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.4205902957765162,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_5",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.19268834978407284,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "failed_6",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.6931471805599453
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.4323876863191414,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.56595371061921,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.0591223254840043,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6995197349192783,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_4",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.4205902957765162,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_5",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.19268834978407284,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 6,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 5,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 4
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 5
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 6,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 6
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 5,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 4,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 3
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 6,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 5
+                }
+            ]
+        },
+        "real_weak_observation": {
+            "evidence": {
+                "target": "npc_b",
+                "food_kind": 7,
+                "own_count": 4,
+                "required": 1,
+                "asset_value": 1.25,
+                "remembered_nutrition": 40,
+                "remembered_effort": 10,
+                "effort_known": true,
+                "distress": 0.25,
+                "unresolved_peer_hypothesis": 0.17328679513998632,
+                "peer_recovery_confirmed": false,
+                "future_relationship_gain": "deferred_without_horizon_aligned_counterfactual",
+                "retention_probability": 1,
+                "retention_source": "controlled_local_hypothesis",
+                "delivery_probability": 0.5,
+                "delivery_source": "owner_relation_MB"
+            },
+            "comparison": {
+                "action": {
+                    "gain": 0,
+                    "loss": 0.22610811714137424,
+                    "cost": 0.002,
+                    "net": -0.22810811714137424
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.17328679513998632,
+                    "cost": 0,
+                    "net": -0.17328679513998632
+                },
+                "gain_difference": 0,
+                "avoided_loss": -0.05282132200138792,
+                "additional_cost": 0.002,
+                "advantage": -0.05482132200138792
+            },
+            "give_probability": 0.48629810094252907,
+            "hold": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.17328679513998632,
+                    "cost": 0,
+                    "net": -0.17328679513998632
+                },
+                "branches": [
+                    {
+                        "label": "hold_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "hold_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "hold_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "hold_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "hold_4",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    }
+                ]
+            },
+            "give": {
+                "owner": "npc_a",
+                "observed_us": 0,
+                "horizon_seconds": 17280,
+                "unit": "subjective_meal_value",
+                "costs": {
+                    "attempt": 0.002
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.22610811714137424,
+                    "cost": 0.002,
+                    "net": -0.22810811714137424
+                },
+                "branches": [
+                    {
+                        "label": "failed_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "failed_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "failed_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "failed_3",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "failed_4",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0.17328679513998632
+                        }
+                    },
+                    {
+                        "label": "given_0",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 2.0117973905426254,
+                            "own_shortage": 1.5,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_1",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 1.1453634148426937,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_2",
+                        "probability": 0,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.6385320297074881,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    },
+                    {
+                        "label": "given_3",
+                        "probability": 0.5,
+                        "gains": {
+                        },
+                        "losses": {
+                            "food_asset": 0.27892943914276214,
+                            "own_shortage": 0,
+                            "unresolved_peer": 0
+                        }
+                    }
+                ]
+            },
+            "trajectories": [
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 4,
+                    "usable": 0
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 3,
+                    "usable": 1
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 2,
+                    "usable": 2
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 1,
+                    "usable": 3
+                },
+                {
+                    "mode": "hold_or_failed",
+                    "initial": 4,
+                    "transferred": 0,
+                    "spoiled": 0,
+                    "usable": 4
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 3,
+                    "usable": 0
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 2,
+                    "usable": 1
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 1,
+                    "usable": 2
+                },
+                {
+                    "mode": "given",
+                    "initial": 4,
+                    "transferred": 1,
+                    "spoiled": 0,
+                    "usable": 3
+                }
+            ]
+        }
+    }
+}

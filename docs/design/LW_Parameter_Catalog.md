@@ -1447,3 +1447,9 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 
 
 - 出来立て局所版: `src/lw/game_rules/fresh_food.jl` の `FRESH_FOOD_RULE`。減衰1,800秒、加工ドングリ+0.2、焼き魚類+0.5。他0。暫定ゲーム感覚設定。通常LWの加工・摂食・移送へ接続済み。旧バイナリ保存の直接再開は対象外。詳細: [局所試験](LW_Fresh_Food_Local_20261129.md)。
+
+- 2026-11-30 損失見込みの援助局所版：`experiments/social_relationships/aid_loss_model.jl` の
+  `AID_LOSS_PROBE_RULES`（同種食品最大32個、不足評価係数0.5、試行費用0.002）。
+  32は保存結果の正確な枝列挙の局所範囲。係数・費用は既存取引の主観尺度を再利用する暫定評価。
+  試験期間17,280秒、必要量0/1食、保存確率1/0.25、試行費用0.4などは対照実験の入力であり、
+  通常LWの固定行動・既定値は変えない。[共通型と局所結果](LW_Expected_Loss_Aid_Local_20261130.md)。

@@ -84,6 +84,14 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/social_relationships/outcome_forecast_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/social_relationships/aid_loss_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/social_relationships/aid_motivation_checks.jl"
     },
     {

@@ -1,5 +1,6 @@
 # Common finite transition field. Domain adapters supply owner-observed utility
 # before/after, outcome probability and cost. No coordinates/assets are read here.
+include("outcome_forecast.jl")
 function relational_transition(before,after;probability=1.,cost=0.)
     all(isfinite,(before,after,probability,cost)) || error("nonfinite relational field")
     0<=probability<=1 && cost>=0 || error("invalid relational field")
