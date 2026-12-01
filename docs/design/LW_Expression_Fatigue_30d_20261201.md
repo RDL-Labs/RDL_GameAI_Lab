@@ -2,6 +2,7 @@
 
 追跡：[序盤の援助集中と備蓄不安・接触機会の調査](LW_Early_Aid_Anxiety_Audit_20261201.md)。
 続報：[焚火周辺の集合と人物観測](LW_Campfire_Gathering_30d_20261201.md)。
+取引：[呼びかけ・会合・提示で止まる段階の調査](LW_Trade_Funnel_Audit_20261201.md)。
 
 2026-12-01。実行ソース `86e4fab8f317db6977f122fd847b9990b3805bc3`。
 前回の[10日試験](LW_Expression_Fatigue_10d_20261130.md)と同じ条件で、初期状態から30日実行した。
