@@ -1,6 +1,6 @@
 # 学習したA–Zを通常LWへ接続する30日試験
 
-2026-12-01。**局所・初日接続検査済み。30日の完了報告ではない。**
+2026-12-01。**局所・初日接続検査済み。30日実行を起動済みで、完了報告ではない。**
 開始時のリポジトリHEADは `83c8c59`。実行コミット・時刻はworker起動記録と
 出力先の `source_commit.txt` に保存する。
 
@@ -124,6 +124,9 @@ Windowsのバックグラウンド実行には `scripts/run_julia_scheduled.ps1`
 
 worker接頭辞：`C:/Users/ken_m/Documents/Codex/alphabet-language-lw-30d-20261201-worker`
 
-実行前にコードをコミットし、起動後に凍結先へsource_commitを記録する。
+実行コードは `c0f382e`（mainへpush済み）。2026-12-01 **23:00:13 JST** にworker開始。
+タスク名は `RDL-Julia-72a60efa0c654eff9d56bf624e19fb3f`。
+入力の30日・4体・alphabet_trade_language=true、凍結ソース、開始ログを確認し、
+凍結先へsource_commitを記録した。起動確認時にstderrなし、終了記録なし。
 日次checkpointあり。停止する場合はこのworkerとJulia子プロセスを指定し、
 他の実験をまとめて停止しない。現段階では30日の結果は未取得。
