@@ -1,5 +1,10 @@
 # 簡易言語の局所接続試験（2026-11-15）
 
+2026-12-01追加: [A–Zとpoint/show/?の確認実験](../../docs/design/LW_Alphabet_Gesture_Local_20261201.md)。
+`julia --startup-file=no --project=. experiments/simple_language/alphabet_gesture_checks.jl`。
+私的な記号生成と観測共起を試す別の局所入口。通常LW未接続、804項目PASS。
+以下は元の初期試験の記録。
+
 設計案v0.1の段階Aに向けた、小さな実行可能プロトタイプ。
 通常LWから読み込まない experiments/simple_language 内のみ。段階A完成ではない。
 初期語彙・同位置の配置・渡す/断る選択は検査用固定。自律判断・学習の成果ではない。

@@ -1,5 +1,16 @@
 # 数値設定の配置と意味
 
+## 一文字と確認ジェスチャー（局所、2026-12-01）
+
+`ALPHABET_GESTURE_LOCAL`（configured_paths/alphabet_gesture_local.jl）は明示includeのみ・通常OFF。
+文字集合A–Z、指方向の半幅30度、声量1。質問の情報取得見込み2、示す便益1・費用0.4、
+反復の便益0.3・費用0.2。質問費用は既存VOICE_DIALOGUE.reply_cost=0.4を共用。
+いずれも局所用の暫定固定で、通常MBの学習済み見込みではない。
+`ALPHABET_EXPERIMENT`は64 seed、12会話機会、warm計測40回、初期energy90、近距離3/遠距離40。
+役割はpoint/show/?固定。初期2回の曖昧な指示、最大1回の確認、話題交代、注視も設定経路。
+語彙の最低支持2・最多比率0.7は既存TRADE_OBSERVATIONを再利用。
+条件と計測は[一文字と確認の局所実験](LW_Alphabet_Gesture_Local_20261201.md)。
+
 ## 成果報告と第三者の取引要求（局所、2026-12-01）
 
 `SOCIAL_REPORT_LOCAL`（configured_paths/social_report_local.jl）は通常未接続・明示includeのみ。

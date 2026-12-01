@@ -1,0 +1,2525 @@
+{
+    "conditions": {
+        "seeds": 64,
+        "rounds": 12,
+        "benchmark_repeats": 40,
+        "initial_energy": 90,
+        "near_distance": 3,
+        "far_distance": 40
+    },
+    "summary": {
+        "back_turned": {
+            "trials": 64,
+            "questions": 634,
+            "shows": 320,
+            "repeats": 180,
+            "correct_word_probes": 0,
+            "probe_count": 128,
+            "both_words": 0
+        },
+        "no_gesture": {
+            "trials": 64,
+            "questions": 634,
+            "shows": 0,
+            "repeats": 0,
+            "correct_word_probes": 0,
+            "probe_count": 128,
+            "both_words": 0
+        },
+        "repair": {
+            "trials": 64,
+            "questions": 397,
+            "shows": 196,
+            "repeats": 111,
+            "correct_word_probes": 123,
+            "probe_count": 128,
+            "both_words": 59
+        },
+        "no_question": {
+            "trials": 64,
+            "questions": 0,
+            "shows": 0,
+            "repeats": 0,
+            "correct_word_probes": 0,
+            "probe_count": 128,
+            "both_words": 0
+        },
+        "clear_show_no_question": {
+            "trials": 64,
+            "questions": 0,
+            "shows": 0,
+            "repeats": 0,
+            "correct_word_probes": 128,
+            "probe_count": 128,
+            "both_words": 64
+        },
+        "far": {
+            "trials": 64,
+            "questions": 0,
+            "shows": 0,
+            "repeats": 0,
+            "correct_word_probes": 0,
+            "probe_count": 128,
+            "both_words": 0
+        }
+    },
+    "examples": {
+        "back_turned": {
+            "questions": 10,
+            "shows": 4,
+            "repeats": 1,
+            "probes": [
+                {
+                    "word": "A",
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    },
+                    "correct": false
+                },
+                {
+                    "word": "S",
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    },
+                    "correct": false
+                }
+            ],
+            "correct": 0,
+            "outsider_words": 0,
+            "rows": [
+                {
+                    "round": 1,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:1",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "repeat",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:1:clarify",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 2,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:2",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "show",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:2:clarify",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 3,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:3",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 4,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:4",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 5,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:5",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 6,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:6",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 7,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:7",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "show",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:7:clarify",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 8,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:8",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "show",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:8:clarify",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 9,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:9",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 10,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:10",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "show",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:10:clarify",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 11,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:11",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 12,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:12",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                }
+            ]
+        },
+        "no_gesture": {
+            "questions": 10,
+            "shows": 0,
+            "repeats": 0,
+            "probes": [
+                {
+                    "word": "A",
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    },
+                    "correct": false
+                },
+                {
+                    "word": "S",
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    },
+                    "correct": false
+                }
+            ],
+            "correct": 0,
+            "outsider_words": 0,
+            "rows": [
+                {
+                    "round": 1,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:1",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 2,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:2",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 3,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:3",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 4,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:4",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 5,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:5",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 6,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:6",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 7,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:7",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 8,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:8",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 9,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:9",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 10,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:10",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 11,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:11",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 12,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:12",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                }
+            ]
+        },
+        "repair": {
+            "questions": 7,
+            "shows": 3,
+            "repeats": 1,
+            "probes": [
+                {
+                    "word": "A",
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 0.75,
+                        "samples": 2
+                    },
+                    "correct": true
+                },
+                {
+                    "word": "S",
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 0.8333333333333334,
+                        "samples": 3
+                    },
+                    "correct": true
+                }
+            ],
+            "correct": 2,
+            "outsider_words": 0,
+            "rows": [
+                {
+                    "round": 1,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:1",
+                        "text": "A",
+                        "motion": "point",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "repeat",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:1:clarify",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 2,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:2",
+                        "text": "S",
+                        "motion": "point",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "show",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:2:clarify",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 0.75,
+                        "samples": 2
+                    }
+                },
+                {
+                    "round": 3,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:3",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 4,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:4",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.6570104626734988,
+                            "question": 0.3429895373265012
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 0.75,
+                        "samples": 2
+                    }
+                },
+                {
+                    "round": 5,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:5",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 6,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:6",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.6570104626734988,
+                            "question": 0.3429895373265012
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 0.75,
+                        "samples": 2
+                    }
+                },
+                {
+                    "round": 7,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:7",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 8,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:8",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.6570104626734988,
+                            "question": 0.3429895373265012
+                        }
+                    },
+                    "repair": {
+                        "method": "show",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:8:clarify",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 0.8333333333333334,
+                        "samples": 3
+                    }
+                },
+                {
+                    "round": 9,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:9",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.1679816148660755,
+                            "question": 0.8320183851339245
+                        }
+                    },
+                    "repair": {
+                        "method": "show",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": {
+                        "id": "round:9:clarify",
+                        "text": "A",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}"
+                        ]
+                    },
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 0.75,
+                        "samples": 2
+                    }
+                },
+                {
+                    "round": 10,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:10",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.710949502625004,
+                            "question": 0.289050497374996
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 0.8333333333333334,
+                        "samples": 3
+                    }
+                },
+                {
+                    "round": 11,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:11",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "question",
+                        "probabilities": {
+                            "continue": 0.6570104626734988,
+                            "question": 0.3429895373265012
+                        }
+                    },
+                    "repair": {
+                        "method": "leave",
+                        "probabilities": {
+                            "show": 0.46396342796480927,
+                            "repeat": 0.28140804404603065,
+                            "leave": 0.25462852798915997
+                        }
+                    },
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 0.75,
+                        "samples": 2
+                    }
+                },
+                {
+                    "round": 12,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:12",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 0.710949502625004,
+                            "question": 0.289050497374996
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 0.8333333333333334,
+                        "samples": 3
+                    }
+                }
+            ]
+        },
+        "no_question": {
+            "questions": 0,
+            "shows": 0,
+            "repeats": 0,
+            "probes": [
+                {
+                    "word": "A",
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    },
+                    "correct": false
+                },
+                {
+                    "word": "S",
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    },
+                    "correct": false
+                }
+            ],
+            "correct": 0,
+            "outsider_words": 0,
+            "rows": [
+                {
+                    "round": 1,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:1",
+                        "text": "A",
+                        "motion": "point",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 2,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:2",
+                        "text": "S",
+                        "motion": "point",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 3,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:3",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 4,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:4",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 5,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:5",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 6,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:6",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 7,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:7",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 8,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:8",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 9,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:9",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 10,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:10",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 11,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:11",
+                        "text": "A",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 12,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:12",
+                        "text": "S",
+                        "motion": null,
+                        "appearances": [
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 0.5,
+                        "samples": 1
+                    }
+                }
+            ]
+        },
+        "clear_show_no_question": {
+            "questions": 0,
+            "shows": 0,
+            "repeats": 0,
+            "probes": [
+                {
+                    "word": "A",
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 1,
+                        "samples": 6
+                    },
+                    "correct": true
+                },
+                {
+                    "word": "S",
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 1,
+                        "samples": 6
+                    },
+                    "correct": true
+                }
+            ],
+            "correct": 2,
+            "outsider_words": 0,
+            "rows": [
+                {
+                    "round": 1,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:1",
+                        "text": "A",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 1,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 2,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:2",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "ambiguous",
+                        "appearance": null,
+                        "share": 1,
+                        "samples": 1
+                    }
+                },
+                {
+                    "round": 3,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:3",
+                        "text": "A",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 1,
+                        "samples": 2
+                    }
+                },
+                {
+                    "round": 4,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:4",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 1,
+                        "samples": 2
+                    }
+                },
+                {
+                    "round": 5,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:5",
+                        "text": "A",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 1,
+                        "samples": 3
+                    }
+                },
+                {
+                    "round": 6,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:6",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 1,
+                        "samples": 3
+                    }
+                },
+                {
+                    "round": 7,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:7",
+                        "text": "A",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 1,
+                        "samples": 4
+                    }
+                },
+                {
+                    "round": 8,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:8",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 1,
+                        "samples": 4
+                    }
+                },
+                {
+                    "round": 9,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:9",
+                        "text": "A",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 1,
+                        "samples": 5
+                    }
+                },
+                {
+                    "round": 10,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:10",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 1,
+                        "samples": 5
+                    }
+                },
+                {
+                    "round": 11,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": {
+                        "id": "round:11",
+                        "text": "A",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"red\",\"size\":0.1,\"light\":0.02}",
+                        "share": 1,
+                        "samples": 6
+                    }
+                },
+                {
+                    "round": 12,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": {
+                        "id": "round:12",
+                        "text": "S",
+                        "motion": "show",
+                        "appearances": [
+                            "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}"
+                        ]
+                    },
+                    "response": {
+                        "method": "continue",
+                        "probabilities": {
+                            "continue": 1
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "provisional",
+                        "appearance": "{\"color\":\"blue\",\"size\":0.2,\"light\":0.0}",
+                        "share": 1,
+                        "samples": 6
+                    }
+                }
+            ]
+        },
+        "far": {
+            "questions": 0,
+            "shows": 0,
+            "repeats": 0,
+            "probes": [
+                {
+                    "word": "A",
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    },
+                    "correct": false
+                },
+                {
+                    "word": "S",
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    },
+                    "correct": false
+                }
+            ],
+            "correct": 0,
+            "outsider_words": 0,
+            "rows": [
+                {
+                    "round": 1,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 2,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 3,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 4,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 5,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 6,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 7,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 8,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 9,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 10,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 11,
+                    "word": "A",
+                    "target_for_audit": 1,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                },
+                {
+                    "round": 12,
+                    "word": "S",
+                    "target_for_audit": 2,
+                    "observation": null,
+                    "response": {
+                        "method": "unobserved",
+                        "probabilities": {
+                        }
+                    },
+                    "repair": null,
+                    "repaired": null,
+                    "prediction": {
+                        "status": "unknown",
+                        "appearance": null,
+                        "share": 0,
+                        "samples": 0
+                    }
+                }
+            ]
+        }
+    },
+    "benchmark": {
+        "repeats": 40,
+        "rounds": 12,
+        "median_seconds": 0.0005024000000000001,
+        "min_seconds": 0.0004069,
+        "max_seconds": 0.0007704,
+        "median_bytes": 314840,
+        "gc_seconds": 0
+    },
+    "measurements": [
+        {
+            "seconds": 0.0007671,
+            "bytes": 318032,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0007327,
+            "bytes": 285824,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.000503,
+            "bytes": 354160,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005082,
+            "bytes": 332496,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.000507,
+            "bytes": 321616,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005003,
+            "bytes": 332560,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.000454,
+            "bytes": 313520,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004501,
+            "bytes": 311632,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004577,
+            "bytes": 311664,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005003,
+            "bytes": 353472,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004069,
+            "bytes": 285840,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005018,
+            "bytes": 332464,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005551,
+            "bytes": 384304,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004438,
+            "bytes": 307152,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004488,
+            "bytes": 296720,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004804,
+            "bytes": 312112,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005472,
+            "bytes": 322640,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0007226,
+            "bytes": 300720,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004887,
+            "bytes": 280768,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005325,
+            "bytes": 318128,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.000409,
+            "bytes": 259408,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.000529,
+            "bytes": 321616,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0006443,
+            "bytes": 384784,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005076,
+            "bytes": 327584,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004802,
+            "bytes": 296256,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004562,
+            "bytes": 285392,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005861,
+            "bytes": 352384,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004899,
+            "bytes": 295776,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005718,
+            "bytes": 348528,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.000589,
+            "bytes": 337088,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004904,
+            "bytes": 296368,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004942,
+            "bytes": 301360,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0006144,
+            "bytes": 281344,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.00056,
+            "bytes": 316160,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004698,
+            "bytes": 281296,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0007704,
+            "bytes": 322192,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004875,
+            "bytes": 281616,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0004958,
+            "bytes": 296672,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.000558,
+            "bytes": 338480,
+            "gc_seconds": 0
+        },
+        {
+            "seconds": 0.0005853,
+            "bytes": 337024,
+            "gc_seconds": 0
+        }
+    ]
+}
