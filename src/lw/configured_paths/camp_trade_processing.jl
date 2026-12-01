@@ -42,7 +42,11 @@ function configured_camp_processing_ready!(states,foods,now)
         peer=meeting["peer"];receiver=configured_camp_trade_state!(states[peer])["meeting"]
         receiver===nothing && continue
         receiver["peer"]==actor || continue
-        receiver["announced"]=Dict(output=>1)
+        # Physical completion uses the supplier's own recipe and stock. A
+        # listener of learned symbols retains its own interpretation of the
+        # promised output; completion must not reveal the speaker's true kind.
+        announced_output=get(receiver,"alphabet_language",false) ? receiver["supply"]["output"] : output
+        receiver["announced"]=Dict(announced_output=>1)
         delete!(meeting,"preparation")
         configured_camp_trade_record!(states[actor],"prepared_supply_ready",now;peer,input=preparation["input"],output)
     end

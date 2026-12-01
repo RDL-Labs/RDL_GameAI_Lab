@@ -1,5 +1,16 @@
 # 数値設定の配置と意味
 
+## 学習した一文字の通常LW接続（2026-12-01）
+
+`scene.alphabet_trade_language=false` が既定。`ALPHABET_LANGUAGE_RULES`
+（configured_paths/alphabet_language.jl）に局所版の語彙判定を移植：支持数 `>=2`、
+最多外見の比率 `>=0.7`。教官からは外見ごとに実際に観測した2frameを保持し、
+言語の直近記録は128件、累積counterは残す。音は共通の距離減衰で、声量1、
+基準距離4世界単位、認識強度 `>=0.15`。認知・教示の暫定値で生理実測値ではない。
+通常LWはexperiments/をincludeせず、保存可能な個体別辞書に証拠を置く。
+発話役割・数量・加工約束の文型は暫定固定、通常の取引評価係数は変えない。
+[条件・検査・30日試験](LW_Alphabet_Language_30d_20261201.md)。
+
 ## 学習した一文字による取引（局所、2026-12-01）
 
 `ALPHABET_TRADE_LOCAL`（configured_paths/alphabet_trade_local.jl）は通常OFF・明示includeのみ。

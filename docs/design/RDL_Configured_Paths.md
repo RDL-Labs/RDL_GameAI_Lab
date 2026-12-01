@@ -1,5 +1,16 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-01: `scene.alphabet_trade_language=false` が既定。通常LWの呼びかけを
+個体別に覚えたA–Zで表現・解釈する。`camp_trade_calls` と
+`configured_processing_teaching` が必要。初日の実演中の命名・同一外見2観測までの
+教示、既存の注視・要求/売却/返答の役割と数量/加工約束の文型は暫定固定。
+`configured_paths/alphabet_language.jl` と `alphabet_camp_packets.jl` に隔離。
+未知の文字を内部kindで補わず、表現できない要求は呼びかけ候補から外して保留へ渡す。
+記録は個体のalphabet_languageと日別snapshot、checkpointで保持。
+既存の通常直接取引・援助も残るため、記号経由の成立と全取引を区別する。
+将来は通常の共同注意・自由な命名・会話からの更新・文型学習へ置換する。
+[接続範囲と試験条件](LW_Alphabet_Language_30d_20261201.md)。
+
 2026-12-01: `configured_paths/alphabet_trade_local.jl` は通常未接続・明示includeのみ（既定OFF）。
 学習者B/Cが覚えた文字を逆引きし、要求・対価の返答・実物交換へ接続する局所試験。
 役割ジェスチャー、対面注視、1会話の固定時刻/一対一数量、初期好み/物品配布は暫定設定。

@@ -249,5 +249,7 @@ function configured_processing_teacher_snapshot(station)
             for (index,kind) in enumerate(station_foods.inventory[internal_actor])],
         "initial"=>copy(station_foods.initial),"added"=>copy(station_foods.added),
         "processed_inputs"=>copy(station_foods.processed),"expired_by_kind"=>copy(station_foods.game.expired_by_kind),
-        "work_ticks"=>station_foods.work_ticks[internal_actor],"records"=>deepcopy(station["records"]))
+        "work_ticks"=>station_foods.work_ticks[internal_actor],"records"=>deepcopy(station["records"]),
+        "alphabet_teacher"=>haskey(station,"alphabet_teacher") ? D("production"=>copy(station["alphabet_teacher"]["production"]),
+            "emitted"=>station["alphabet_teacher"]["emitted"]) : nothing)
 end

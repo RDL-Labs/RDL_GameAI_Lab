@@ -22,11 +22,17 @@ function configured_future_begin!(states,maps,world,foods,guts,relations,caller,
         choice["method"]=="agree" || return false
     end
     id="$caller:$peer:$now"
+    owner_reply=get(reply,"owner_reply",reply)
     for actor in (caller,peer)
         meeting=states[actor]["camp_trade"]["meeting"]
-        meeting["future"]=D("id"=>id,"buyer"=>caller,"supplier"=>peer,"output"=>output,"payment"=>payment,"benefit"=>max(0.,buyer),"start_us"=>now,"seconds"=>reply["supply"]["ticks"],"work_start"=>foods.work_ticks[peer])
+        # A learned reply can be interpreted differently by each participant.
+        # Supplier execution and its own agreement memory use its own terms;
+        # the buyer keeps the terms decoded from the audible reply.
+        agreed_output=actor==peer ? owner_reply["supply"]["output"] : output
+        agreed_payment=actor==peer ? owner_reply["wanted"] : payment
+        meeting["future"]=D("id"=>id,"buyer"=>caller,"supplier"=>peer,"output"=>agreed_output,"payment"=>agreed_payment,"benefit"=>max(0.,buyer),"start_us"=>now,"seconds"=>reply["supply"]["ticks"],"work_start"=>foods.work_ticks[peer])
         meeting["agreement_id"]=id;meeting["allow_work_question"]=true
-        configured_camp_trade_record!(states[actor],"future_agreed",now;id,output,payment)
+        configured_camp_trade_record!(states[actor],"future_agreed",now;id,output=agreed_output,payment=agreed_payment)
     end
     memory=peer_work_state!(states[caller])
     # Heard promise is evidence of intended work, not a visual completion cue.

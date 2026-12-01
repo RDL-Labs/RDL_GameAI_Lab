@@ -1,8 +1,11 @@
 # 暫定固定: scene.camp_trade_calls=false. Whole-camp semantic announcements,
-# known voice/identity, one call/day and a central meeting point are shortcuts.
-# No lexicon learning or warehouse observation is supplied by this adapter.
-# Future: learned speech, recognition, attention and meeting-place MBs.
+# known voice/identity and a common meeting area are shortcuts. The legacy
+# one-call/day rule applies only when trade_opportunity is disabled.
+# Optional alphabet packets use private learned words; the flag-OFF legacy path
+# retains semantic announcements. Camp audibility/roles/identity remain shortcuts.
+# Future: recognition, attention, learned roles and meeting-place MBs.
 # State lives inside incidental_items and is serialized by existing checkpoints.
+include("alphabet_camp_packets.jl")
 const CAMP_TRADE_CALL_RULES=(lifetime_us=128_000_000,records=128,offered_quantity=1)
 function configured_camp_trade_state!(state)
     get!(() -> D("last_day"=>-1,"outgoing"=>nothing,"meeting"=>nothing,
@@ -38,8 +41,13 @@ function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen
     opportunity_enabled && state["trade_opportunity"]["pending"]!==nothing && return nothing
     allow_start && (opportunity_enabled || channel["last_day"]!=div(now,day_us)) && channel["outgoing"]===nothing && channel["meeting"]===nothing || return nothing
     desire=trade_request_desire(body,gut,stock;map,kitchen,relation)
-    if surplus_calls || opportunity_enabled
+    if desire!==nothing && !configured_alphabet_expressible(state,map,desire.kind)
+        configured_alphabet_record!(state,"expression_unavailable",now;stage="request",kind=desire.kind)
+        desire=nothing
+    end
+    if surplus_calls || opportunity_enabled || configured_alphabet_enabled(state)
         rows=surplus_calls ? configured_surplus_candidates(map,body,gut,stock;state,relation,kitchen,items) : Any[]
+        filter!(row->configured_alphabet_expressible(state,map,row["kind"]),rows)
         choices=Any[D("method"=>"hold","priority"=>0.)]
         desire!==nothing && push!(choices,D("method"=>"buy","priority"=>desire.gradient["total"]))
         append!(choices,[D("method"=>"sell:$i","priority"=>row["gradient"]["total"]) for (i,row) in enumerate(rows)])
@@ -71,6 +79,7 @@ function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen
             event=D("id"=>source,"caller"=>state["actor"],"direction"=>"sell","kind"=>row["kind"],"row"=>public_row,
                 "offered"=>Dict(row["kind"]=>row["quantity"]),"created_us"=>now,"expires_us"=>now+CAMP_TRADE_CALL_RULES.lifetime_us,
                 "addressee"=>nothing,"expected_reply"=>0.,"heard"=>Set{String}(),"replies"=>Any[])
+            configured_alphabet_encode_call!(state,map,event,now) || return nothing
             channel["outgoing"]=event;channel["calls"]+=1
             opportunity_enabled && configured_trade_opportunity_begin!(state,"sell:$(row["kind"])",row["gradient"]["total"],event;evaluation_model=row["evaluation_model"],stock)
             configured_camp_trade_record!(state,"sell_call",now;kind=row["kind"],quantity=row["quantity"],gradient=row["gradient"],forecast=public_row)
@@ -93,6 +102,7 @@ function configured_camp_trade_call!(state,map,body,gut,stock,now,day_us;kitchen
         "addressee"=>address.peer,"expected_reply"=>address.peer===nothing ? 0. : address.support[address.peer]/(1+address.support[address.peer]),"heard"=>Set{String}(),"replies"=>Any[])
     # Public conditional request: "I can cook ingredient X myself". No peer read.
     processing_requests && (event["processing_inputs"]=trade_request_processing_inputs(map,body,gut,kitchen,desire.kind;items))
+    configured_alphabet_encode_call!(state,map,event,now) || return nothing
     channel["last_day"]=div(now,day_us);channel["outgoing"]=event;channel["calls"]+=1
     opportunity_enabled && configured_trade_opportunity_begin!(state,"buy:$(desire.kind)",desire.gradient["total"],event;
         evaluation_model=desire.evaluation_model,stock,object_weights=food_trade_weights(body,gut;map,kitchen))
@@ -238,29 +248,42 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
             if (event["addressee"]!==nothing && event["addressee"]!=peer) || busy(peer) || listener["meeting"]!==nothing || !body_alive(world.bodies[peer])
                 listener["ignored"]+=1;continue
             end
+            observed_event=configured_alphabet_decode_call(states[peer],maps[peer],event,now)
+            if observed_event===nothing
+                listener["ignored"]+=1;continue
+            end
             if get(event,"direction","buy")=="sell"
                 if sleeping(caller) || busy(caller) || !body_alive(world.bodies[caller])
                     listener["ignored"]+=1;continue
                 end
-                response=configured_surplus_reply!(caller,peer,event["row"],states,maps,world,foods,now;
-                    gut=guts===nothing ? nothing : guts[peer],announced=true,call_event=event["id"])
+                response=if haskey(event,"alphabet_packet")
+                    configured_alphabet_sell_reply!(caller,peer,event,observed_event,states,maps,world,foods,now;
+                        gut=guts===nothing ? nothing : guts[peer])
+                else
+                    configured_surplus_reply!(caller,peer,event["row"],states,maps,world,foods,now;
+                        gut=guts===nothing ? nothing : guts[peer],announced=true,call_event=event["id"])
+                end
                 if response===nothing
                     listener["ignored"]+=1;continue
                 end
                 listener["replied"]+=1;channel["outgoing"]=nothing
                 break
             end
-            interest=configured_camp_trade_interest(event,states[peer],maps[peer],world.bodies[peer],guts===nothing ? nothing : guts[peer],foods.personal[peer],now;
+            interest=configured_camp_trade_interest(observed_event,states[peer],maps[peer],world.bodies[peer],guts===nothing ? nothing : guts[peer],foods.personal[peer],now;
                 kitchen=kitchen_for(peer),relation=relations===nothing ? nothing : relations[peer],processing_requests,items,open_terms)
             if interest===nothing
                 listener["ignored"]+=1;continue
             end
-            listener["replied"]+=1
             supply=interest.supply
             delivered=supply["mode"]=="recipient_processing" ? supply["input"] : supply["output"]
             reply=D("peer"=>peer,"wanted"=>interest.wanted,"offered"=>supply["mode"]=="supplier_processing" ? Dict{Int,Int}() : Dict(delivered=>1),"gradient"=>interest.gradient,"supply"=>supply,"delivered"=>delivered)
+            reply=configured_alphabet_reply_projection!(states[peer],maps[peer],states[caller],maps[caller],reply,event,observed_event,now)
+            if reply===nothing
+                listener["ignored"]+=1;continue
+            end
+            listener["replied"]+=1
             push!(event["replies"],reply)
-            configured_camp_trade_record!(states[peer],"reply",now;caller,kind=event["kind"],wanted=interest.wanted,gradient=interest.gradient,supply)
+            configured_camp_trade_record!(states[peer],"reply",now;caller,kind=observed_event["kind"],wanted=interest.wanted,gradient=interest.gradient,supply)
         end
         get(event,"direction","buy")=="sell" && continue
         filter!(reply->begin
@@ -270,18 +293,24 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
         if !isempty(event["replies"]) && !sleeping(caller) && !busy(caller) && body_alive(world.bodies[caller])
             # First willing reply is a declared temporary partner-selection rule.
             reply=first(event["replies"]);peer=reply["peer"]
+            owner_reply=haskey(reply,"alphabet_packet") ? reply["owner_reply"] : reply
             configured_trade_opportunity_cancel!(states[peer],now)
             configured_camp_trade_state!(states[peer])["outgoing"]=nothing
             channel["address_H"]["$(event["kind"]):$peer"]=0.
-            channel["meeting"]=D("peer"=>peer,"initiator"=>true,"kind"=>event["kind"],"announced"=>copy(reply["offered"]),"created_us"=>now,"evaluated"=>false,"call_event"=>event["id"],"call_owner"=>caller)
-            configured_camp_trade_state!(states[peer])["meeting"]=D("peer"=>caller,"initiator"=>false,"kind"=>reply["wanted"],"announced"=>copy(event["offered"]),"created_us"=>now,"evaluated"=>false,"call_event"=>event["id"],"call_owner"=>caller)
+            channel["meeting"]=D("peer"=>peer,"initiator"=>true,"kind"=>haskey(reply,"alphabet_packet") ? reply["delivered"] : event["kind"],"announced"=>copy(reply["offered"]),"created_us"=>now,"evaluated"=>false,"call_event"=>event["id"],"call_owner"=>caller)
+            owner_announced=haskey(reply,"alphabet_packet") ? reply["owner_call_offered"] : event["offered"]
+            configured_camp_trade_state!(states[peer])["meeting"]=D("peer"=>caller,"initiator"=>false,"kind"=>owner_reply["wanted"],"announced"=>copy(owner_announced),"created_us"=>now,"evaluated"=>false,"call_event"=>event["id"],"call_owner"=>caller)
+            if haskey(reply,"alphabet_packet")
+                channel["meeting"]["alphabet_language"]=true
+                configured_camp_trade_state!(states[peer])["meeting"]["alphabet_language"]=true
+            end
             if processing_requests && reply["supply"]["mode"]!="direct"
                 channel["meeting"]["goal_kind"]=event["kind"]
                 channel["meeting"]["kind"]=reply["delivered"]
                 channel["meeting"]["supply"]=copy(reply["supply"])
                 if reply["supply"]["mode"]=="supplier_processing"
                     supplier_meeting=configured_camp_trade_state!(states[peer])["meeting"]
-                    supplier_meeting["preparation"]=copy(reply["supply"])
+                    supplier_meeting["preparation"]=copy(owner_reply["supply"])
                     if future_products && !configured_future_begin!(states,maps,world,foods,guts,relations,caller,peer,reply,now;kitchen_for)
                         channel["meeting"]=nothing;supplier_meeting=nothing
                         configured_camp_trade_state!(states[peer])["meeting"]=nothing
@@ -383,6 +412,18 @@ function configured_camp_trade_result!(states,actor,receipt,now;items=nothing)
         root_id===nothing && return
         bound_root!==nothing && root_id!=bound_root && return
         bound_root===nothing && !get(meeting,"initiator",false) && return
+        if get(meeting,"alphabet_language",false)
+            # One cumulative bind per physical negotiation root. Later counter
+            # offers retain the same root and receive separate, deduplicated
+            # observations. Only the executing actor records this receipt.
+            if bound_root===nothing
+                configured_alphabet_record!(states[actor],"meeting_bind",now;
+                    peer,call_event,offer_id,root_id,status)
+            elseif offer_id!=get(meeting,"offer_id",nothing)
+                configured_alphabet_record!(states[actor],"meeting_counter",now;
+                    peer,call_event,offer_id,root_id,status)
+            end
+        end
         # Bind the call to this negotiation before either participant can act.
         # Only offer identity metadata is consulted; no peer stock is read.
         for participant in (actor,peer)
@@ -427,6 +468,13 @@ function configured_camp_trade_result!(states,actor,receipt,now;items=nothing)
             reason=status,result=participant_result,event_id=call_event)
     end
     configured_camp_trade_record!(states[actor],"outcome",now;peer,status,call_event,offer_id,root_id=bound_root)
+    if get(meeting,"alphabet_language",false)
+        # Bounded detailed records may age out during a long run; the vocabulary
+        # event counter remains cumulative. Clearing both meetings below makes
+        # the same terminal receipt idempotent without a growing root-ID set.
+        configured_alphabet_record!(states[actor],"trade_outcome_"*status,now;
+            peer,call_event,offer_id,root_id=bound_root)
+    end
     for participant in (actor,peer)
         participant_channel=configured_camp_trade_state!(states[participant])
         participant_meeting=participant_channel["meeting"]

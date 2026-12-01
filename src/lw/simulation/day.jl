@@ -595,6 +595,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(camp_open_terms isa Bool && camp_surplus isa Bool && (!(camp_open_terms || camp_surplus) || camp_calls),"camp_trade_extensions_require_calls")
     check(camp_processing isa Bool && (!camp_processing || camp_calls),"camp_trade_processing_requires_calls")
     camp_calls && (incidental_items===nothing || foods===nothing || shared_stores || !item_exchange_enabled) && error("camp_trade_calls requires private typed food and item exchange")
+    alphabet_trade_language=get(spec,:alphabet_trade_language,false)
+    check(alphabet_trade_language isa Bool && (!alphabet_trade_language || (camp_calls && processing_teaching)),
+        "alphabet_trade_language_requires_calls_and_processing_teacher")
+    if incidental_items!==nothing
+        foreach(a->configured_alphabet_setup!(incidental_items[a],alphabet_trade_language),IDS)
+    end
+    alphabet_trade_language && configured_alphabet_teacher_setup!(processing_teacher,choice_seed)
     camp_radius=maximum([1.25;[hypot(h.x-spec.home[1],h.z-spec.home[2])+h.radius for h in values(house_by_actor)]])
     camp_inside(a)=hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=camp_radius
     focus_enabled=get(spec,:task_focus,true)
@@ -747,10 +754,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         teaching_views=processing_teaching ? Dict{String,Any}() : nothing
         if processing_teaching && day==0
+            teaching_speech=alphabet_trade_language ? configured_alphabet_teacher_emit!(processing_teacher,now) : nothing
             for a in IDS
                 if configured_processing_teaching_active(mb_maps[a]) && a in thinking_ids
                     teaching_packet=configured_processing_teacher_view(processing_teacher,w,a,yaw,now;visual_obstacles=high,illumination=visual_illumination)
                     teaching_views[a]=teaching_packet
+                    alphabet_trade_language && configured_alphabet_teacher_observe!(incidental_items[a],teaching_packet,
+                        teaching_speech,w,a,now)
                     configured_processing_teaching_observe!(mb_maps[a],teaching_packet,now;
                         finished=processing_teacher["status"] in ("complete","interrupted"))
                     replenished+=configured_processing_teaching_taste_supply!(mb_maps[a],foods,w,cargo,replenishments,processing_teacher,a,now)
