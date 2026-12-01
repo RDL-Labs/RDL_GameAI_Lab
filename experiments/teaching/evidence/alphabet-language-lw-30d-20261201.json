@@ -1,0 +1,2303 @@
+{
+  "source": "C:/Users/ken_m/Documents/Codex/alphabet-language-lw-30d-20261201",
+  "source_commit": "c0f382ed9ce521f62f89599c68cc891a33e9501d",
+  "days": 30,
+  "worker_exit": {
+    "ended_utc": "2026-12-01T14:43:06.5284359Z",
+    "error": null,
+    "started_utc": "2026-12-01T14:00:13.2051Z",
+    "exit_code": 0
+  },
+  "worker_seconds": 2573.3233359,
+  "native_main_seconds": 2549.160101,
+  "integrated_seconds": 2487.7379902,
+  "allocated_bytes": 477664468016,
+  "gc_seconds": 79.3451581,
+  "measurement": {
+    "gc_seconds": 69.1715109,
+    "process_peak_rss_bytes": 3424989184,
+    "compilation_included": true,
+    "call_seconds": 2487.7379902,
+    "allocated_bytes": 457146966618
+  },
+  "actors": {
+    "npc_a": {
+      "body": {
+        "mobility": 1.0,
+        "strain": 0.0,
+        "damage": 0.0,
+        "fat": 399.19140937602316,
+        "amino": 11.963559254332319,
+        "burst": 10.0,
+        "body_demand": 6.846590308981482E-05,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 490.72501754204137,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 1.2126256839196825,
+          "accumulated": 1.2126256839199077,
+          "fatigue": 0.0,
+          "wear": 0.0,
+          "capacity": 1.0
+        },
+        "tissue": 100.0,
+        "sugar": 29.570048911685877
+      },
+      "store_total": 3,
+      "operations": 518400,
+      "known_words": {
+        "O": "roasted_fish",
+        "A": "brown_meal",
+        "C": "silver_fish",
+        "F": "brown_capped_ovoid"
+      },
+      "language_counters": {
+        "call_understood": 22,
+        "learned_observation": 8,
+        "expression_unavailable": 18,
+        "reply_spoken": 1,
+        "call_spoken": 3
+      },
+      "camp_trade": {
+        "replied": 1,
+        "event_counts": {
+          "reply": 1,
+          "opportunity_result": 3,
+          "peer_ended": 1,
+          "expired_outgoing": 3,
+          "call": 1,
+          "call_skipped": 1903,
+          "sell_call": 2
+        },
+        "ignored": 22,
+        "sleep_ignored": 0,
+        "expired": 3,
+        "calls": 3,
+        "negotiated": 0,
+        "heard": 23
+      }
+    },
+    "npc_b": {
+      "body": {
+        "mobility": 1.0,
+        "strain": 0.0,
+        "damage": 0.0,
+        "fat": 374.0241998824857,
+        "amino": 6.538879294812115,
+        "burst": 10.0,
+        "body_demand": 0.0219466493333467,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 452.86529032594336,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 1.9059976299199564,
+          "accumulated": 1.9059976299207078,
+          "fatigue": 0.0,
+          "wear": 0.0,
+          "capacity": 1.0
+        },
+        "tissue": 100.0,
+        "sugar": 22.3022111486456
+      },
+      "store_total": 5,
+      "operations": 518400,
+      "known_words": {
+        "O": "roasted_fish",
+        "A": "brown_meal",
+        "C": "silver_fish",
+        "F": "brown_capped_ovoid"
+      },
+      "language_counters": {
+        "call_understood": 14,
+        "learned_observation": 8,
+        "reply_spoken": 9,
+        "meeting_bind": 1,
+        "reply_understood": 2,
+        "call_spoken": 6,
+        "meeting_counter": 2
+      },
+      "camp_trade": {
+        "replied": 9,
+        "event_counts": {
+          "proposal_evaluated": 2,
+          "opportunity_interrupted": 3,
+          "reply": 9,
+          "opportunity_result": 3,
+          "call": 4,
+          "meeting": 2,
+          "peer_ended": 8,
+          "expired_outgoing": 2,
+          "call_skipped": 1839,
+          "sell_call": 2
+        },
+        "ignored": 13,
+        "sleep_ignored": 0,
+        "expired": 2,
+        "calls": 6,
+        "negotiated": 2,
+        "heard": 22
+      }
+    },
+    "npc_c": {
+      "body": {
+        "mobility": 1.0,
+        "strain": 0.0,
+        "damage": 0.0,
+        "fat": 382.73821924477363,
+        "amino": 8.890728573630225,
+        "burst": 10.0,
+        "body_demand": 0.014141108184850256,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 465.4498708566647,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 2.731103599886139,
+          "accumulated": 2.731103599882883,
+          "fatigue": 0.0,
+          "wear": 0.0,
+          "capacity": 1.0
+        },
+        "tissue": 100.0,
+        "sugar": 23.820923038260837
+      },
+      "store_total": 1,
+      "operations": 518400,
+      "known_words": {
+        "O": "roasted_fish",
+        "A": "brown_meal",
+        "C": "silver_fish",
+        "F": "brown_capped_ovoid"
+      },
+      "language_counters": {
+        "call_understood": 3,
+        "learned_observation": 8,
+        "meeting_counter": 1,
+        "expression_unavailable": 80,
+        "reply_understood": 17,
+        "sale_reply_spoken": 1,
+        "trade_outcome_declined": 1,
+        "call_spoken": 13,
+        "meeting_bind": 1
+      },
+      "camp_trade": {
+        "replied": 1,
+        "event_counts": {
+          "proposal_evaluated": 12,
+          "opportunity_interrupted": 10,
+          "opportunity_result": 3,
+          "call": 11,
+          "sell_reply": 1,
+          "meeting": 11,
+          "outcome": 1,
+          "call_skipped": 2698,
+          "sell_call": 2,
+          "expired_outgoing": 2
+        },
+        "ignored": 11,
+        "sleep_ignored": 0,
+        "expired": 2,
+        "calls": 13,
+        "negotiated": 12,
+        "heard": 12
+      }
+    },
+    "npc_d": {
+      "body": {
+        "mobility": 1.0,
+        "strain": 0.0,
+        "damage": 0.0,
+        "fat": 373.7893793338746,
+        "amino": 6.474858224112591,
+        "burst": 10.0,
+        "body_demand": 0.022146996723719076,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 452.5313925993681,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 1.6673009959715552,
+          "accumulated": 1.6673009959716933,
+          "fatigue": 0.0,
+          "wear": 0.0,
+          "capacity": 1.0
+        },
+        "tissue": 100.0,
+        "sugar": 22.267155041380857
+      },
+      "store_total": 18,
+      "operations": 518400,
+      "known_words": {
+        "O": "roasted_fish",
+        "A": "brown_meal",
+        "C": "silver_fish",
+        "F": "brown_capped_ovoid"
+      },
+      "language_counters": {
+        "call_understood": 11,
+        "learned_observation": 8,
+        "reply_spoken": 9,
+        "expression_unavailable": 1009,
+        "trade_outcome_declined": 1,
+        "sale_reply_understood": 1,
+        "call_spoken": 7
+      },
+      "camp_trade": {
+        "replied": 9,
+        "event_counts": {
+          "opportunity_interrupted": 2,
+          "reply": 9,
+          "opportunity_result": 5,
+          "peer_ended": 3,
+          "expired_outgoing": 5,
+          "outcome": 1,
+          "call": 2,
+          "sell_call": 5,
+          "call_skipped": 1596
+        },
+        "ignored": 9,
+        "sleep_ignored": 0,
+        "expired": 5,
+        "calls": 7,
+        "negotiated": 0,
+        "heard": 18
+      }
+    }
+  },
+  "food": {
+    "expired_fish": 16,
+    "initial": 283,
+    "consumed": 273,
+    "discarded": 31,
+    "ground": 238,
+    "personal": {
+      "npc_b": 5,
+      "npc_a": 3,
+      "npc_d": 18,
+      "npc_c": 1
+    },
+    "added": 286,
+    "shared": 0
+  },
+  "world_items_counts": {
+    "given": 0,
+    "offered": 13,
+    "dropped": 0,
+    "picked_up": 32,
+    "retrieved": 0,
+    "declined": 8,
+    "unavailable": 0,
+    "exchanged": 5,
+    "stored": 0,
+    "expired": 0
+  },
+  "negotiation_counts": {
+    "mismatch": 3,
+    "agreed": 5,
+    "started": 10,
+    "adjusted": 3,
+    "ended": 5,
+    "interrupted": 0
+  },
+  "daily": [
+    {
+      "day": 1,
+      "actors": {
+        "npc_a": {
+          "call_understood": 18.0,
+          "learned_observation": 8.0,
+          "expression_unavailable": 18.0,
+          "reply_spoken": 1.0,
+          "call_spoken": 2.0
+        },
+        "npc_b": {
+          "call_understood": 10.0,
+          "learned_observation": 8.0,
+          "reply_spoken": 9.0,
+          "meeting_counter": 2.0,
+          "reply_understood": 2.0,
+          "call_spoken": 4.0,
+          "meeting_bind": 1.0
+        },
+        "npc_c": {
+          "call_understood": 3.0,
+          "learned_observation": 8.0,
+          "meeting_bind": 1.0,
+          "reply_understood": 17.0,
+          "sale_reply_spoken": 1.0,
+          "trade_outcome_declined": 1.0,
+          "meeting_counter": 1.0,
+          "call_spoken": 11.0
+        },
+        "npc_d": {
+          "call_understood": 9.0,
+          "learned_observation": 8.0,
+          "reply_spoken": 9.0,
+          "expression_unavailable": 7.0,
+          "trade_outcome_declined": 1.0,
+          "sale_reply_understood": 1.0,
+          "call_spoken": 4.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 5,
+          "dropped": 0,
+          "picked_up": 3,
+          "retrieved": 0,
+          "declined": 5,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 0,
+          "started": 2,
+          "adjusted": 3,
+          "ended": 2,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 2,
+      "actors": {
+        "npc_a": {
+          "call_understood": 2.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 1.0
+        },
+        "npc_b": {
+          "call_understood": 3.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 1.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 1.0
+        },
+        "npc_d": {
+          "call_understood": 2.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 3.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 5,
+          "dropped": 0,
+          "picked_up": 4,
+          "retrieved": 0,
+          "declined": 5,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 0,
+          "started": 2,
+          "adjusted": 3,
+          "ended": 2,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 3,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 5,
+          "dropped": 0,
+          "picked_up": 6,
+          "retrieved": 0,
+          "declined": 5,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 0,
+          "started": 2,
+          "adjusted": 3,
+          "ended": 2,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 4,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 5,
+          "dropped": 0,
+          "picked_up": 8,
+          "retrieved": 0,
+          "declined": 5,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 0,
+          "started": 2,
+          "adjusted": 3,
+          "ended": 2,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 5,
+      "actors": {
+        "npc_a": {
+          "call_understood": 1.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 1.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 1.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 7,
+          "dropped": 0,
+          "picked_up": 12,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 1,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 1,
+          "started": 4,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 6,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 7,
+          "dropped": 0,
+          "picked_up": 12,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 1,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 1,
+          "started": 4,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 7,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 7,
+          "dropped": 0,
+          "picked_up": 12,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 1,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 1,
+          "started": 4,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 8,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 8,
+          "dropped": 0,
+          "picked_up": 12,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 2,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 2,
+          "started": 5,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 9,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 0.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 9,
+          "dropped": 0,
+          "picked_up": 14,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 3,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 3,
+          "started": 6,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 10,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 23.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 9,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 3,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 3,
+          "started": 6,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 11,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 51.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 9,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 3,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 3,
+          "started": 6,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 12,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 46.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 9,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 3,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 3,
+          "started": 6,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 13,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 36.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 4.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 9,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 6,
+          "unavailable": 0,
+          "exchanged": 3,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 3,
+          "started": 6,
+          "adjusted": 3,
+          "ended": 3,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 14,
+      "actors": {
+        "npc_a": {
+          "call_understood": 1.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 1.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 44.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 5.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 15,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 5.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 16,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 31.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 17,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 12.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 18,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 4.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 19,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 4.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 20,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 19.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 21,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 32.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 22,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 8.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 11,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 4,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 4,
+          "started": 8,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 23,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 2.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 12,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 9,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 24,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 14.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 12,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 9,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 25,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 696.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 12,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 9,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 26,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 6.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 12,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 9,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 27,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 2.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 12,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 7,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 9,
+          "adjusted": 3,
+          "ended": 4,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 28,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 9.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 13,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 8,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 10,
+          "adjusted": 3,
+          "ended": 5,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 29,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 14.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 13,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 8,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 10,
+          "adjusted": 3,
+          "ended": 5,
+          "interrupted": 0
+        }
+      }
+    },
+    {
+      "day": 30,
+      "actors": {
+        "npc_a": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "reply_spoken": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_b": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "meeting_counter": 0.0,
+          "reply_understood": 0.0,
+          "call_spoken": 0.0,
+          "meeting_bind": 0.0
+        },
+        "npc_c": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "expression_unavailable": 0.0,
+          "meeting_bind": 0.0,
+          "reply_understood": 0.0,
+          "sale_reply_spoken": 0.0,
+          "trade_outcome_declined": 0.0,
+          "meeting_counter": 0.0,
+          "call_spoken": 0.0
+        },
+        "npc_d": {
+          "call_understood": 0.0,
+          "learned_observation": 0.0,
+          "reply_spoken": 0.0,
+          "expression_unavailable": 15.0,
+          "trade_outcome_declined": 0.0,
+          "sale_reply_understood": 0.0,
+          "call_spoken": 0.0
+        }
+      },
+      "portable_items": {
+        "counts": {
+          "given": 0,
+          "offered": 13,
+          "dropped": 0,
+          "picked_up": 32,
+          "retrieved": 0,
+          "declined": 8,
+          "unavailable": 0,
+          "exchanged": 5,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_counts": {
+          "mismatch": 3,
+          "agreed": 5,
+          "started": 10,
+          "adjusted": 3,
+          "ended": 5,
+          "interrupted": 0
+        }
+      }
+    }
+  ],
+  "checkpoint_intervals": [
+    {
+      "day": 2,
+      "seconds": 32.9918282
+    },
+    {
+      "day": 3,
+      "seconds": 60.1261279
+    },
+    {
+      "day": 4,
+      "seconds": 101.4624474
+    },
+    {
+      "day": 5,
+      "seconds": 103.6229607
+    },
+    {
+      "day": 6,
+      "seconds": 85.3087305
+    },
+    {
+      "day": 7,
+      "seconds": 48.5049403
+    },
+    {
+      "day": 8,
+      "seconds": 37.324711
+    },
+    {
+      "day": 9,
+      "seconds": 62.0346865
+    },
+    {
+      "day": 10,
+      "seconds": 118.1190369
+    },
+    {
+      "day": 11,
+      "seconds": 164.2121354
+    },
+    {
+      "day": 12,
+      "seconds": 101.3933167
+    },
+    {
+      "day": 13,
+      "seconds": 53.891405
+    },
+    {
+      "day": 14,
+      "seconds": 104.5768482
+    },
+    {
+      "day": 15,
+      "seconds": 128.3466223
+    },
+    {
+      "day": 16,
+      "seconds": 109.8784926
+    },
+    {
+      "day": 17,
+      "seconds": 130.4929789
+    },
+    {
+      "day": 18,
+      "seconds": 40.4458172
+    },
+    {
+      "day": 19,
+      "seconds": 59.1897557
+    },
+    {
+      "day": 20,
+      "seconds": 57.3558612
+    },
+    {
+      "day": 21,
+      "seconds": 36.1993905
+    },
+    {
+      "day": 22,
+      "seconds": 49.8314113
+    },
+    {
+      "day": 23,
+      "seconds": 55.1826973
+    },
+    {
+      "day": 24,
+      "seconds": 41.1233918
+    },
+    {
+      "day": 25,
+      "seconds": 47.8875373
+    },
+    {
+      "day": 26,
+      "seconds": 75.0582777
+    },
+    {
+      "day": 27,
+      "seconds": 44.4559319
+    },
+    {
+      "day": 28,
+      "seconds": 125.0965494
+    },
+    {
+      "day": 29,
+      "seconds": 79.5958535
+    },
+    {
+      "day": 30,
+      "seconds": 63.6095279
+    }
+  ],
+  "scope": "Final physiology, cumulative/private language counters and physical item counters. Checkpoint intervals include saving/scheduling. Bounded detailed records are not a complete event log."
+}
