@@ -1,0 +1,3318 @@
+{
+    "fixture": "scripted joint attention; sensed nonfood item/place; supplied own action/episode experiences",
+    "misinterpretation_feedback": {
+        "fixed_expected": 0.8,
+        "target_payloads_unchanged": true,
+        "after": [
+            {
+                "ref": "owner:remembered-action",
+                "support": 1,
+                "H": 0,
+                "priority": 0.6931471805599453,
+                "score": 0.6931471805599453,
+                "probability": 0.2489766928976642,
+                "expected": 0.1
+            },
+            {
+                "ref": "owner:remembered-place",
+                "support": 8,
+                "H": 0.8,
+                "priority": 2.1972245773362196,
+                "score": 1.7972245773362197,
+                "probability": 0.7510233071023358,
+                "expected": 0.4
+            }
+        ],
+        "scope": "comparable follow-up points to another own MB; reduced probability combines relation H and newly observed alternative support",
+        "word": "Q",
+        "selected_ref": "owner:remembered-place",
+        "followup_observed": {
+            "owner:remembered-action": 1
+        },
+        "before": [
+            {
+                "ref": "owner:remembered-place",
+                "support": 8,
+                "H": 0,
+                "priority": 2.1972245773362196,
+                "score": 2.1972245773362196,
+                "probability": 1,
+                "expected": 0.8888888888888888
+            }
+        ],
+        "parent_H": 0,
+        "other_symbol_unchanged": true
+    },
+    "scope": "local symbol-MB prototype; normal LW unchanged",
+    "rules": {
+        "seeds": 32,
+        "teaching_rounds": 4,
+        "benchmark_repeats": 40,
+        "normal_lw": false,
+        "shared_dictionary": false
+    },
+    "contract_tests_passed": true,
+    "distribution_cost": {
+        "samples": 40,
+        "median_seconds": 6.7e-6,
+        "median_allocated_bytes": 4768,
+        "minimum_seconds": 6.3e-6,
+        "maximum_seconds": 0.0001243
+    },
+    "ambiguity_choice_counts": {
+        "place": 12,
+        "object": 20
+    },
+    "recall_by_topic": {
+        "place": {
+            "matched": 64,
+            "trials": 64
+        },
+        "object": {
+            "matched": 64,
+            "trials": 64
+        },
+        "action": {
+            "matched": 64,
+            "trials": 64
+        },
+        "episode": {
+            "matched": 64,
+            "trials": 64
+        }
+    },
+    "seed_results": [
+        {
+            "seed": 1,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "L",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "V",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "Y",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "L",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "V",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "Y",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 2,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "T",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "G",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "T",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "G",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 3,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "J",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "I",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "J",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "I",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 4,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "T",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "B",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "R",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "T",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "B",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "R",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 5,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "B",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "Z",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "Q",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "V",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "B",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "Z",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "Q",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "V",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 6,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "W",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "P",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "V",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "W",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "P",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "V",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 7,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "F",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "Q",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "A",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "K",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "F",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "Q",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "A",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "K",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 8,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "T",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "W",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "K",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "T",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "W",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "K",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 9,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "X",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "C",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "P",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "H",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "X",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "C",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "P",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "H",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 10,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "W",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "D",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "F",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "W",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "D",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "F",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 11,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "L",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "V",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "X",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "J",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "L",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "V",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "X",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "J",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 12,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "J",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "S",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "G",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "N",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "J",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "S",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "G",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "N",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 13,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "I",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "P",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "Z",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "I",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "P",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "Z",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 14,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "S",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "C",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "H",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "S",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "C",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "H",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 15,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "H",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "T",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "G",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "H",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "T",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "G",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 16,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "H",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "H",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 17,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "Z",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "T",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "Z",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "T",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 18,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "P",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "C",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "Y",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "P",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "C",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "Y",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 19,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "L",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "R",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "C",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "L",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "R",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "C",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 20,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "W",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "J",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "W",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "J",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 21,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "P",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "P",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 22,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "S",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "R",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "V",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "S",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "R",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "V",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 23,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "H",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "Q",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "H",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "Q",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 24,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "A",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "V",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "A",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "D",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "V",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 25,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "C",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "J",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "N",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "C",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "J",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "S",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "N",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 26,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "N",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "A",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "Z",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "N",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "A",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "Z",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 27,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "K",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "L",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "Z",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "W",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "K",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "L",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "Z",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "W",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 28,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "K",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "Z",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "C",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "N",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "K",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "Z",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "C",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 29,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "Q",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "W",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "B",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "Z",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "Q",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "W",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "B",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "Z",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 30,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "K",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "G",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "U",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "B",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "K",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "G",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "U",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "B",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:2",
+                "selected_topic": "place",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 31,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "L",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "J",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "Q",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "F",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "L",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "J",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "Q",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "F",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        },
+        {
+            "seed": 32,
+            "recalls": [
+                {
+                    "actor": "npc_b",
+                    "topic": "object",
+                    "word": "P",
+                    "expected_ref": "npc_b:local-symbol-target:1",
+                    "selected_ref": "npc_b:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_b:local-symbol-target:2",
+                    "selected_ref": "npc_b:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_b:local-symbol-target:3",
+                    "selected_ref": "npc_b:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_b",
+                    "topic": "episode",
+                    "word": "O",
+                    "expected_ref": "npc_b:local-symbol-target:4",
+                    "selected_ref": "npc_b:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "object",
+                    "word": "P",
+                    "expected_ref": "npc_c:local-symbol-target:1",
+                    "selected_ref": "npc_c:local-symbol-target:1",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "place",
+                    "word": "X",
+                    "expected_ref": "npc_c:local-symbol-target:2",
+                    "selected_ref": "npc_c:local-symbol-target:2",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "action",
+                    "word": "E",
+                    "expected_ref": "npc_c:local-symbol-target:3",
+                    "selected_ref": "npc_c:local-symbol-target:3",
+                    "probability": 1,
+                    "matches_local_episode": true
+                },
+                {
+                    "actor": "npc_c",
+                    "topic": "episode",
+                    "word": "O",
+                    "expected_ref": "npc_c:local-symbol-target:4",
+                    "selected_ref": "npc_c:local-symbol-target:4",
+                    "probability": 1,
+                    "matches_local_episode": true
+                }
+            ],
+            "ambiguity": {
+                "selected_ref": "npc_b:local-symbol-target:1",
+                "selected_topic": "object",
+                "distribution": [
+                    {
+                        "ref": "npc_b:local-symbol-target:1",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    },
+                    {
+                        "ref": "npc_b:local-symbol-target:2",
+                        "support": 0.5,
+                        "H": 0,
+                        "priority": 0.4054651081081644,
+                        "score": 0.4054651081081644,
+                        "probability": 0.5,
+                        "expected": 0.25
+                    }
+                ]
+            }
+        }
+    ]
+}

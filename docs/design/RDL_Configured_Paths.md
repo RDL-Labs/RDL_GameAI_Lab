@@ -1,5 +1,13 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-02: `configured_paths/symbol_mb_local.jl` は明示includeだけの局所fixture。
+物・場所・行為・複合経験を題材に、話題順・発話機会・共同注意・実演系列を固定する。
+食品以外も扱える本人MB参照の入口を検査する設定で、一般的な意味理解を保証しない。
+通常LWは変更しない。記号/対象の関係評価は `learning/symbol_relations.jl`、
+実験設定と観測活性の暫定変換はconfigured側へ隔離。
+将来は本人の目的からの発話と、実観測による共同注意・経験形成へ置換する。
+[検査・記録先・制約](LW_Symbol_MB_Local_20261202.md)。
+
 2026-12-01: `scene.alphabet_trade_language=false` が既定。通常LWの呼びかけを
 個体別に覚えたA–Zで表現・解釈する。`camp_trade_calls` と
 `configured_processing_teaching` が必要。初日の実演中の命名・同一外見2観測までの

@@ -1,5 +1,20 @@
 # 数値設定の配置と意味
 
+## 全種類の本人MBと記号（局所、2026-12-02）
+
+`SYMBOL_RELATION_RULES`（learning/symbol_relations.jl）は明示includeのみ。
+関係支持は1発話最大1、log1pで評価へ。結果見込みの事前重み1、現在文脈の重み1、
+直近診断128件。活性は本人の認識側から渡す0〜1の暫定尺度。H/threshold・softmaxは
+BasicLoopを変更せず共用し、親Hで温度を変更しない。
+A〜Z一文字は暫定形式。26対象上限ではなく、使い切った後の再使用は多義性を生む。
+`SYMBOL_MB_LOCAL`（configured_paths/symbol_mb_local.jl）は4回の教示、初期energy90、
+近距離3・遠距離40世界単位、発話間隔1秒、経験bundle形成時刻3秒、形成用H/threshold各2。
+明るさ1・向き0度、非食品の試験用kind65000・大きさ0.4。音響は既存
+ALPHABET_LANGUAGE_RULESを再利用する。物・地形の固定配置はfixtureだけの観測材料。
+`SYMBOL_MB_CHECK_RULES`は32 seed、教示4回、温まった分布計算の計測40回。
+いずれも共同注意を揃える局所条件であり、通常の知覚・身体設定には適用しない。
+[局所の条件・限界・結果](LW_Symbol_MB_Local_20261202.md)。
+
 ## 学習した一文字の通常LW接続（2026-12-01）
 
 `scene.alphabet_trade_language=false` が既定。`ALPHABET_LANGUAGE_RULES`
