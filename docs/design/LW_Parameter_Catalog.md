@@ -1,5 +1,15 @@
 # 数値設定の配置と意味
 
+## 学習した一文字による取引（局所、2026-12-01）
+
+`ALPHABET_TRADE_LOCAL`（configured_paths/alphabet_trade_local.jl）は通常OFF・明示includeのみ。
+要求・返答・受諾の費用は既存VOICE_DIALOGUE.reply_cost=0.4を共用。
+開始10,000,000μs、受渡し間隔1,000,000μs、1 fixtureに1会話を暫定固定する。
+`ALPHABET_TRADE_EXPERIMENT`は64 seed、計測40回、初期私的好み4/0.5。
+初期配布は赤/青各1個、数量交渉は未実装。教示は既存の12機会をB/Cそれぞれに実施。
+役割ジェスチャーは固定、品物の文字は各自の学習語彙から選ぶ。
+[条件と検査結果](LW_Alphabet_Trade_Local_20261201.md)を参照。
+
 ## 一文字と確認ジェスチャー（局所、2026-12-01）
 
 `ALPHABET_GESTURE_LOCAL`（configured_paths/alphabet_gesture_local.jl）は明示includeのみ・通常OFF。

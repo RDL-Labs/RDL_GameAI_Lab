@@ -1,5 +1,9 @@
 # 簡易言語の局所接続試験（2026-11-15）
 
+2026-12-01追加: [覚えた記号を要求・対価返答へ使う実験](../../docs/design/LW_Alphabet_Trade_Local_20261201.md)。
+`julia --startup-file=no --project=. experiments/simple_language/alphabet_trade_checks.jl`。
+B/Cが独立に学習して発話、既存worldで実物交換。通常LW未接続、4,400項目PASS。
+
 2026-12-01追加: [A–Zとpoint/show/?の確認実験](../../docs/design/LW_Alphabet_Gesture_Local_20261201.md)。
 `julia --startup-file=no --project=. experiments/simple_language/alphabet_gesture_checks.jl`。
 私的な記号生成と観測共起を試す別の局所入口。通常LW未接続、804項目PASS。

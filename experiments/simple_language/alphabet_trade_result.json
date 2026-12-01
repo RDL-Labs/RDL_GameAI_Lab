@@ -1,0 +1,1385 @@
+{
+    "conditions": {
+        "seeds": 64,
+        "benchmark_repeats": 40,
+        "preferred": 4,
+        "ordinary": 0.5,
+        "teaching": "independent 12-opportunity clarification lessons",
+        "normal_lw": false
+    },
+    "summary": {
+        "no_reply_symbol": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 55,
+            "world_offers": 0,
+            "statuses": {
+                "no_expressible_payment": 1,
+                "request_held": 1,
+                "reply_held": 2,
+                "no_request_candidate": 3,
+                "reply_unknown": 55,
+                "request_unknown": 2
+            }
+        },
+        "learned": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 55,
+            "world_offers": 50,
+            "statuses": {
+                "price_declined": 3,
+                "no_expressible_payment": 1,
+                "request_held": 1,
+                "reply_held": 2,
+                "no_request_candidate": 3,
+                "exchanged": 50,
+                "reply_unknown": 2,
+                "request_unknown": 2
+            }
+        },
+        "supplier_swapped": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 0,
+            "world_offers": 0,
+            "statuses": {
+                "request_held": 1,
+                "no_request_candidate": 3,
+                "request_unknown": 2,
+                "interpreted_item_not_held": 58
+            }
+        },
+        "supplier_keeps_own": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 1,
+            "world_offers": 0,
+            "statuses": {
+                "no_expressible_payment": 1,
+                "reply_held": 56,
+                "request_held": 1,
+                "no_request_candidate": 3,
+                "reply_unknown": 1,
+                "request_unknown": 2
+            }
+        },
+        "no_request_symbol": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 0,
+            "world_offers": 0,
+            "statuses": {
+                "request_held": 1,
+                "no_request_candidate": 3,
+                "request_unknown": 60
+            }
+        },
+        "no_payment": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 0,
+            "world_offers": 0,
+            "statuses": {
+                "no_expressible_payment": 58,
+                "request_held": 1,
+                "no_request_candidate": 3,
+                "request_unknown": 2
+            }
+        },
+        "supplier_unlearned": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 0,
+            "world_offers": 0,
+            "statuses": {
+                "request_held": 1,
+                "no_request_candidate": 3,
+                "request_unknown": 60
+            }
+        },
+        "no_stock": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 0,
+            "price_replies": 0,
+            "world_offers": 0,
+            "statuses": {
+                "no_request_candidate": 64
+            }
+        },
+        "deaf_supplier": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 60,
+            "price_replies": 0,
+            "world_offers": 0,
+            "statuses": {
+                "request_held": 1,
+                "no_request_candidate": 3,
+                "request_unknown": 60
+            }
+        },
+        "requester_unlearned": {
+            "seeds": 64,
+            "both_learned_before_ablation": 56,
+            "requests": 0,
+            "price_replies": 0,
+            "world_offers": 0,
+            "statuses": {
+                "no_request_candidate": 64
+            }
+        }
+    },
+    "examples": {
+        "successful": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    },
+                    {
+                        "actor": "npc_c",
+                        "stage": "reply",
+                        "scores": {
+                            "counter:1": 3.1,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "counter:1",
+                            "probabilities": {
+                                "counter:1": 0.9568927450589139,
+                                "hold": 0.043107254941086116
+                            }
+                        }
+                    },
+                    {
+                        "actor": "npc_b",
+                        "stage": "accept",
+                        "scores": {
+                            "accept": 3.1,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "accept",
+                            "probabilities": {
+                                "accept": 0.9568927450589139,
+                                "hold": 0.043107254941086116
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "S",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:offer-word",
+                            "source": "npc_c",
+                            "text": "S",
+                            "motion": "offer",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:offer-word",
+                            "text": "S",
+                            "motion": "offer",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:payment-word",
+                            "source": "npc_c",
+                            "text": "A",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:payment-word",
+                            "text": "A",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:consent",
+                            "source": "npc_b",
+                            "text": "",
+                            "motion": "accept",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:consent",
+                            "text": "",
+                            "motion": "accept",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "receipt": {
+                    "item_id": 0,
+                    "us": 11000000,
+                    "offer_id": "npc_c:10000000:trade:offer",
+                    "target": null,
+                    "reason": null,
+                    "operation": "trade:finish",
+                    "status": "exchanged",
+                    "own_before": {
+                        "food": null,
+                        "items": {
+                            "stored": [
+                            ],
+                            "held": [
+                                {
+                                    "kind": 1,
+                                    "light_source": 0.02,
+                                    "ref": 1,
+                                    "size": 0.1,
+                                    "mass": 0.2,
+                                    "location": 2,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    },
+                    "own_after": {
+                        "food": null,
+                        "items": {
+                            "stored": [
+                            ],
+                            "held": [
+                                {
+                                    "kind": 2,
+                                    "light_source": 0,
+                                    "ref": 2,
+                                    "size": 0.2,
+                                    "mass": 0.05,
+                                    "location": 2,
+                                    "color": "blue"
+                                }
+                            ]
+                        }
+                    },
+                    "action": "item_accept",
+                    "actor": "npc_b"
+                },
+                "status": "exchanged",
+                "offer": {
+                    "reason": null,
+                    "us": 10000000,
+                    "item_id": 0,
+                    "status": "offered",
+                    "operation": "trade:offer",
+                    "offer_id": "npc_c:10000000:trade:offer",
+                    "action": "item_offer",
+                    "actor": "npc_c",
+                    "target": "npc_b"
+                }
+            }
+        },
+        "supplier_unlearned": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "S",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:request-unknown",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "question",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request-unknown",
+                            "text": "",
+                            "motion": "question",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "status": "request_unknown"
+            }
+        },
+        "deaf_supplier": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:request-unknown",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "question",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request-unknown",
+                            "text": "",
+                            "motion": "question",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "status": "request_unknown"
+            }
+        },
+        "supplier_keeps_own": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    },
+                    {
+                        "actor": "npc_c",
+                        "stage": "reply",
+                        "scores": {
+                            "counter:1": -3.9,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "hold",
+                            "probabilities": {
+                                "counter:1": 0.01984030573407751,
+                                "hold": 0.9801596942659225
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "S",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:reply-held",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "decline",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:reply-held",
+                            "text": "",
+                            "motion": "decline",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "status": "reply_held"
+            }
+        },
+        "no_request_symbol": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:request-unknown",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "question",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request-unknown",
+                            "text": "",
+                            "motion": "question",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "status": "request_unknown"
+            }
+        },
+        "no_reply_symbol": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    },
+                    {
+                        "actor": "npc_c",
+                        "stage": "reply",
+                        "scores": {
+                            "counter:1": 3.1,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "counter:1",
+                            "probabilities": {
+                                "counter:1": 0.9568927450589139,
+                                "hold": 0.043107254941086116
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "S",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:offer-word",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "offer",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:offer-word",
+                            "text": "",
+                            "motion": "offer",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:payment-word",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:payment-word",
+                            "text": "",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:reply-unknown",
+                            "source": "npc_b",
+                            "text": "",
+                            "motion": "question",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:reply-unknown",
+                            "text": "",
+                            "motion": "question",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "status": "reply_unknown"
+            }
+        },
+        "learned": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    },
+                    {
+                        "actor": "npc_c",
+                        "stage": "reply",
+                        "scores": {
+                            "counter:1": 3.1,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "counter:1",
+                            "probabilities": {
+                                "counter:1": 0.9568927450589139,
+                                "hold": 0.043107254941086116
+                            }
+                        }
+                    },
+                    {
+                        "actor": "npc_b",
+                        "stage": "accept",
+                        "scores": {
+                            "accept": 3.1,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "accept",
+                            "probabilities": {
+                                "accept": 0.9568927450589139,
+                                "hold": 0.043107254941086116
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "S",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:offer-word",
+                            "source": "npc_c",
+                            "text": "S",
+                            "motion": "offer",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:offer-word",
+                            "text": "S",
+                            "motion": "offer",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:payment-word",
+                            "source": "npc_c",
+                            "text": "A",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:payment-word",
+                            "text": "A",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:consent",
+                            "source": "npc_b",
+                            "text": "",
+                            "motion": "accept",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:consent",
+                            "text": "",
+                            "motion": "accept",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "receipt": {
+                    "item_id": 0,
+                    "us": 11000000,
+                    "offer_id": "npc_c:10000000:trade:offer",
+                    "target": null,
+                    "reason": null,
+                    "operation": "trade:finish",
+                    "status": "exchanged",
+                    "own_before": {
+                        "food": null,
+                        "items": {
+                            "stored": [
+                            ],
+                            "held": [
+                                {
+                                    "kind": 1,
+                                    "light_source": 0.02,
+                                    "ref": 1,
+                                    "size": 0.1,
+                                    "mass": 0.2,
+                                    "location": 2,
+                                    "color": "red"
+                                }
+                            ]
+                        }
+                    },
+                    "own_after": {
+                        "food": null,
+                        "items": {
+                            "stored": [
+                            ],
+                            "held": [
+                                {
+                                    "kind": 2,
+                                    "light_source": 0,
+                                    "ref": 2,
+                                    "size": 0.2,
+                                    "mass": 0.05,
+                                    "location": 2,
+                                    "color": "blue"
+                                }
+                            ]
+                        }
+                    },
+                    "action": "item_accept",
+                    "actor": "npc_b"
+                },
+                "status": "exchanged",
+                "offer": {
+                    "reason": null,
+                    "us": 10000000,
+                    "item_id": 0,
+                    "status": "offered",
+                    "operation": "trade:offer",
+                    "offer_id": "npc_c:10000000:trade:offer",
+                    "action": "item_offer",
+                    "actor": "npc_c",
+                    "target": "npc_b"
+                }
+            }
+        },
+        "supplier_swapped": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "S",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:not-held",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "decline",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:not-held",
+                            "text": "",
+                            "motion": "decline",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "status": "interpreted_item_not_held"
+            }
+        },
+        "no_payment": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "request:2": 3.6,
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "request:2",
+                            "probabilities": {
+                                "request:2": 0.973403006423134,
+                                "hold": 0.02659699357686585
+                            }
+                        }
+                    },
+                    {
+                        "actor": "npc_c",
+                        "stage": "reply",
+                        "scores": {
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "hold",
+                            "probabilities": {
+                                "hold": 1
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                    {
+                        "source": "npc_b",
+                        "listener": "npc_c",
+                        "event": {
+                            "id": "trade:request",
+                            "source": "npc_b",
+                            "text": "S",
+                            "motion": "request",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:request",
+                            "text": "S",
+                            "motion": "request",
+                            "appearances": [
+                            ]
+                        }
+                    },
+                    {
+                        "source": "npc_c",
+                        "listener": "npc_b",
+                        "event": {
+                            "id": "trade:reply-held",
+                            "source": "npc_c",
+                            "text": "",
+                            "motion": "decline",
+                            "raised_ref": null,
+                            "bearing": 0
+                        },
+                        "observed": {
+                            "id": "trade:reply-held",
+                            "text": "",
+                            "motion": "decline",
+                            "appearances": [
+                            ]
+                        }
+                    }
+                ],
+                "status": "no_expressible_payment"
+            }
+        },
+        "no_stock": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "hold",
+                            "probabilities": {
+                                "hold": 1
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                ],
+                "status": "no_request_candidate"
+            }
+        },
+        "requester_unlearned": {
+            "seed": 1,
+            "lessons": {
+                "requester": 2,
+                "supplier": 2
+            },
+            "result": {
+                "choices": [
+                    {
+                        "actor": "npc_b",
+                        "stage": "request",
+                        "scores": {
+                            "hold": 0
+                        },
+                        "decision": {
+                            "method": "hold",
+                            "probabilities": {
+                                "hold": 1
+                            }
+                        }
+                    }
+                ],
+                "messages": [
+                ],
+                "status": "no_request_candidate"
+            }
+        }
+    },
+    "benchmark": {
+        "repeats": 40,
+        "median_seconds": 0.0003735,
+        "min_seconds": 6.36e-5,
+        "max_seconds": 0.0006932,
+        "median_bytes": 215446,
+        "gc_seconds": 0,
+        "exchanges": 34,
+        "exchange_median_seconds": 0.0003782
+    },
+    "measurements": [
+        {
+            "seconds": 0.0005058,
+            "bytes": 217573,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0006932,
+            "bytes": 216462,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0006698,
+            "bytes": 218670,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003612,
+            "bytes": 217525,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003633,
+            "bytes": 218686,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003574,
+            "bytes": 215454,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003747,
+            "bytes": 215422,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.000429,
+            "bytes": 217525,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003657,
+            "bytes": 215390,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003605,
+            "bytes": 217541,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 8.19e-5,
+            "bytes": 42496,
+            "gc_seconds": 0,
+            "status": "request_unknown"
+        },
+        {
+            "seconds": 0.0003761,
+            "bytes": 215438,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003832,
+            "bytes": 215422,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0005482,
+            "bytes": 213303,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.000452,
+            "bytes": 217557,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0004907,
+            "bytes": 215422,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003559,
+            "bytes": 213303,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0001149,
+            "bytes": 60752,
+            "gc_seconds": 0,
+            "status": "no_expressible_payment"
+        },
+        {
+            "seconds": 0.0004081,
+            "bytes": 221692,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0002157,
+            "bytes": 112720,
+            "gc_seconds": 0,
+            "status": "price_declined"
+        },
+        {
+            "seconds": 6.36e-5,
+            "bytes": 32640,
+            "gc_seconds": 0,
+            "status": "request_held"
+        },
+        {
+            "seconds": 0.0003771,
+            "bytes": 215374,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003723,
+            "bytes": 215454,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0004121,
+            "bytes": 215422,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0004054,
+            "bytes": 215454,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003693,
+            "bytes": 217557,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003793,
+            "bytes": 217477,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003688,
+            "bytes": 221861,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003699,
+            "bytes": 215438,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0004081,
+            "bytes": 220805,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003981,
+            "bytes": 215470,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003661,
+            "bytes": 215390,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003597,
+            "bytes": 218686,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003582,
+            "bytes": 215422,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.000359,
+            "bytes": 217557,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.00056,
+            "bytes": 216510,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0003513,
+            "bytes": 84752,
+            "gc_seconds": 0,
+            "status": "reply_unknown"
+        },
+        {
+            "seconds": 0.0004027,
+            "bytes": 214375,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        },
+        {
+            "seconds": 0.0001435,
+            "bytes": 73664,
+            "gc_seconds": 0,
+            "status": "reply_held"
+        },
+        {
+            "seconds": 0.0004491,
+            "bytes": 215422,
+            "gc_seconds": 0,
+            "status": "exchanged"
+        }
+    ]
+}

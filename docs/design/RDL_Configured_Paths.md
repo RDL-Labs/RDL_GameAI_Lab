@@ -1,5 +1,12 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-01: `configured_paths/alphabet_trade_local.jl` は通常未接続・明示includeのみ（既定OFF）。
+学習者B/Cが覚えた文字を逆引きし、要求・対価の返答・実物交換へ接続する局所試験。
+役割ジェスチャー、対面注視、1会話の固定時刻/一対一数量、初期好み/物品配布は暫定設定。
+判断は本人の語彙・可視物・私的評価から、既存差分効用と共通選択へ渡す。
+記録はalphabet_trade_result.json。将来は通常の要求・会話機会・役割/数量の経験へ置換。
+[接続範囲と仮置き](LW_Alphabet_Trade_Local_20261201.md)を参照。
+
 2026-12-01: `configured_paths/alphabet_gesture_local.jl` は通常LW未接続・明示includeのみ（既定OFF）。
 point/show/?の役割、確認の便益・費用、文字を私的に生成する初期規則を暫定固定として隔離。
 局所fixtureの静止・注視・交互の話題・1機会最大1修復も、学習で生じた行動ではない。
