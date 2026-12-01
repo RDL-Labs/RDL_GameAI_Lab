@@ -191,6 +191,17 @@ identity_confirmation_probe.jlのconfigured_confirm_candidates/orbit!は実験�
 名前呼び・回り込みの固定費用と再試行抑制を用いる。通常OFF、明示includeで有効。
 相手の反応は合成fixture、通常の応答や移動への接続ではない。
 設定・観測の制限・置換予定は[外見局所実験](../../experiments/simple_language/APPEARANCE.md)参照。
+## 成果報告を聞いた第三者からの取引（局所、2026-12-01）
+
+`configured_paths/social_report_local.jl` の `configured_report_*`。
+通常LWはincludeせず既定OFF、`report_trade_checks.jl`からのみ実験する。
+暫定固定は報告/要求の語句役割、直近獲得経験の報告機会、初期の接触・味・語句・人物教示、
+静止覚醒と報告者の聞き返しへの注意、交渉8操作までの診断。
+関心と取引は共通選択・合成勾配を使うが、自律的に雑談習慣や文法を学んだとは扱わない。
+相手の私有在庫を読むショートカットはなく、報告は伝聞、数量は未観測として残す。
+記録は`report_trade_result.json`。将来は通常の経験想起・発話機会・聴覚注意へ置換。
+条件・結果：[局所実験](LW_Social_Report_Trade_Local_20261201.md)。
+
 # 追加：有限備蓄の取引生活実験
 
 `configured_paths/trade_living.jl` の `configured_trade_living_wait`。

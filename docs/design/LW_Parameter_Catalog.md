@@ -1,5 +1,16 @@
 # 数値設定の配置と意味
 
+## 成果報告と第三者の取引要求（局所、2026-12-01）
+
+`SOCIAL_REPORT_LOCAL`（configured_paths/social_report_local.jl）は通常未接続・明示includeのみ。
+獲得経験履歴64、発話3,000,000μs、声量1、取得の仮説数量1個。
+報告の関係係数1・経験量log1pの係数1、費用は既存VOICE_DIALOGUE.reply_cost=.4を共用。
+語句役割・直近経験を話す規則は暫定。音響/注視/返答は既存VOICE_BROADCAST/VOICE_DIALOGUE。
+`REPORT_FIXTURE_RULES`は食品各8個、教示3例、接触60秒、初期energy90、好み1/.2、生魚−.8、
+施設半径2、遠距離40。`REPORT_EXPERIMENT`は開始61,000,000μs、64seed、交渉上限8操作、
+計測40回。身体の通常値を変更する設定ではない。
+条件・範囲は[報告から取引の局所実験](LW_Social_Report_Trade_Local_20261201.md)。
+
 ## H減点による選択の統一（2026-11-30）
 
 BasicLoopは全h_modeで候補自身のH/MethodNode.thresholdを減点する（既定threshold=2）。
