@@ -1,0 +1,213 @@
+{
+  "bytes": 42586847861,
+  "base_commit": "544b40f",
+  "gc_seconds": 11.1039619,
+  "actors": {
+    "npc_d": {
+      "interpretations": 4,
+      "counters": {
+        "call_understood": 2,
+        "learned_observation": 14,
+        "reply_spoken": 1,
+        "symbol_named": 1,
+        "trade_outcome_declined": 1,
+        "sale_reply_understood": 2,
+        "call_spoken": 6,
+        "meeting_counter": 2
+      },
+      "receipts": {
+        "completed": 10,
+        "observations": 14
+      },
+      "targets_by_domain": {
+        "place": [
+          "npc_d:symbol-target:place:9c1b602a1034407878d945cb572b4c1455dc9c1b9dbc97e1a6793db1abebdd91",
+          "npc_d:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18"
+        ],
+        "object": [
+          "npc_d:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+          "npc_d:symbol-target:object:64d46652bdbb66bad2a2bc296e77f9f0b38780f8c04a4a5c50d0908b7a4e489c",
+          "npc_d:symbol-target:object:6f296b6efb1f4f30ed73ad846501be65d0f7fe273a97c56a99d68b02bca44ae2",
+          "npc_d:symbol-target:object:7020326a6aec2598a44d192a15e048b5e4b2b3b74131ee1e1767315880922f78",
+          "npc_d:symbol-target:object:93d93dca44739d4315db1f2a231eaf0ec53aeb5a83be0364d6ce9ee7fd9afe23",
+          "npc_d:symbol-target:object:a06bb83adad8cc91ba3661000180de0967948482e7e38144949ff5e6221223a4"
+        ],
+        "action": [
+          "npc_d:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858"
+        ],
+        "episode": [
+          "npc_d:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+          "npc_d:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b"
+        ]
+      },
+      "words": {
+        "Q": "red_round_fruit",
+        "D": "npc_d:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+        "G": "silver_fish",
+        "O": "npc_d:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b",
+        "R": "npc_d:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858",
+        "C": "npc_d:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18",
+        "P": "roasted_fish",
+        "W": "brown_meal",
+        "E": "brown_capped_ovoid"
+      }
+    },
+    "npc_c": {
+      "interpretations": 15,
+      "counters": {
+        "call_understood": 6,
+        "learned_observation": 14,
+        "meeting_counter": 1,
+        "call_unknown": 3,
+        "reply_understood": 2,
+        "trade_outcome_declined": 2,
+        "sale_reply_understood": 2,
+        "call_spoken": 3,
+        "meeting_bind": 1
+      },
+      "receipts": {
+        "completed": 17,
+        "observations": 14
+      },
+      "targets_by_domain": {
+        "place": [
+          "npc_c:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18"
+        ],
+        "object": [
+          "npc_c:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+          "npc_c:symbol-target:object:64d46652bdbb66bad2a2bc296e77f9f0b38780f8c04a4a5c50d0908b7a4e489c",
+          "npc_c:symbol-target:object:6f296b6efb1f4f30ed73ad846501be65d0f7fe273a97c56a99d68b02bca44ae2",
+          "npc_c:symbol-target:object:7020326a6aec2598a44d192a15e048b5e4b2b3b74131ee1e1767315880922f78",
+          "npc_c:symbol-target:object:93d93dca44739d4315db1f2a231eaf0ec53aeb5a83be0364d6ce9ee7fd9afe23",
+          "npc_c:symbol-target:object:a06bb83adad8cc91ba3661000180de0967948482e7e38144949ff5e6221223a4"
+        ],
+        "action": [
+          "npc_c:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858"
+        ],
+        "episode": [
+          "npc_c:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+          "npc_c:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b"
+        ]
+      },
+      "words": {
+        "D": "npc_c:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+        "G": "silver_fish",
+        "O": "npc_c:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b",
+        "R": "npc_c:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858",
+        "C": "npc_c:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18",
+        "P": "roasted_fish",
+        "W": "brown_meal",
+        "E": "brown_capped_ovoid"
+      }
+    },
+    "npc_b": {
+      "interpretations": 10,
+      "counters": {
+        "call_spoken": 3,
+        "reply_spoken": 2,
+        "symbol_named": 1,
+        "sale_reply_spoken": 2,
+        "meeting_counter": 2,
+        "call_understood": 7,
+        "trade_outcome_exchanged": 1,
+        "learned_observation": 14,
+        "reply_understood": 1,
+        "trade_outcome_declined": 1,
+        "meeting_bind": 3
+      },
+      "receipts": {
+        "completed": 15,
+        "observations": 14
+      },
+      "targets_by_domain": {
+        "place": [
+          "npc_b:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18"
+        ],
+        "object": [
+          "npc_b:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+          "npc_b:symbol-target:object:64d46652bdbb66bad2a2bc296e77f9f0b38780f8c04a4a5c50d0908b7a4e489c",
+          "npc_b:symbol-target:object:6f296b6efb1f4f30ed73ad846501be65d0f7fe273a97c56a99d68b02bca44ae2",
+          "npc_b:symbol-target:object:7020326a6aec2598a44d192a15e048b5e4b2b3b74131ee1e1767315880922f78",
+          "npc_b:symbol-target:object:93d93dca44739d4315db1f2a231eaf0ec53aeb5a83be0364d6ce9ee7fd9afe23",
+          "npc_b:symbol-target:object:a06bb83adad8cc91ba3661000180de0967948482e7e38144949ff5e6221223a4"
+        ],
+        "action": [
+          "npc_b:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858"
+        ],
+        "episode": [
+          "npc_b:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+          "npc_b:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b"
+        ]
+      },
+      "words": {
+        "D": "npc_b:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+        "G": "silver_fish",
+        "M": "red_round_fruit",
+        "O": "npc_b:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b",
+        "R": "npc_b:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858",
+        "C": "npc_b:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18",
+        "P": "roasted_fish",
+        "W": "brown_meal",
+        "E": "brown_capped_ovoid"
+      }
+    },
+    "npc_a": {
+      "interpretations": 8,
+      "counters": {
+        "call_spoken": 4,
+        "reply_spoken": 1,
+        "symbol_named": 1,
+        "call_unknown": 1,
+        "sale_reply_spoken": 3,
+        "meeting_counter": 2,
+        "call_understood": 5,
+        "sale_reply_understood": 1,
+        "learned_observation": 14,
+        "reply_understood": 1,
+        "trade_outcome_declined": 2,
+        "meeting_bind": 3
+      },
+      "receipts": {
+        "completed": 13,
+        "observations": 14
+      },
+      "targets_by_domain": {
+        "place": [
+          "npc_a:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18"
+        ],
+        "object": [
+          "npc_a:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+          "npc_a:symbol-target:object:64d46652bdbb66bad2a2bc296e77f9f0b38780f8c04a4a5c50d0908b7a4e489c",
+          "npc_a:symbol-target:object:6f296b6efb1f4f30ed73ad846501be65d0f7fe273a97c56a99d68b02bca44ae2",
+          "npc_a:symbol-target:object:7020326a6aec2598a44d192a15e048b5e4b2b3b74131ee1e1767315880922f78",
+          "npc_a:symbol-target:object:93d93dca44739d4315db1f2a231eaf0ec53aeb5a83be0364d6ce9ee7fd9afe23",
+          "npc_a:symbol-target:object:a06bb83adad8cc91ba3661000180de0967948482e7e38144949ff5e6221223a4"
+        ],
+        "action": [
+          "npc_a:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858"
+        ],
+        "episode": [
+          "npc_a:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+          "npc_a:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b"
+        ]
+      },
+      "words": {
+        "Y": "red_round_fruit",
+        "D": "npc_a:symbol-target:episode:3d16e9524fea9049913ad857240c50db974856358960ba1a1d49cbed5911a93d",
+        "G": "silver_fish",
+        "O": "npc_a:symbol-target:episode:f861a955c89f7009d61135de45e38503fa977ea5ddc568d10589d2b7be72bc1b",
+        "R": "npc_a:symbol-target:action:0a63dd9aa0a90420bef07f7cd5411b183caca9cb3150cf19733a0316f5335858",
+        "C": "npc_a:symbol-target:place:f87e5ca6385836f38c4574403a9357dec258e83ff8d1ac1371b09c950dfdfe18",
+        "P": "roasted_fish",
+        "W": "brown_meal",
+        "E": "brown_capped_ovoid"
+      }
+    }
+  },
+  "seconds": 208.6299874,
+  "run_directory": "C:/Users/ken_m/Documents/Codex/symbol-mb-language-lw-smoke1d-20261202",
+  "scope": "one-day normal LW smoke, not ten-day outcome",
+  "assertions": 288,
+  "days": 1,
+  "source_note": "frozen integration worktree before commit; only later owner guard/snapshot annotation differ"
+}

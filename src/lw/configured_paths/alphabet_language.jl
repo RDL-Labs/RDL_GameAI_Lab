@@ -11,16 +11,19 @@ isdefined(@__MODULE__,:received_sound_strength) || include("../../perception/sou
 # These are experimental recognition/teaching settings, not measured physiology.
 const ALPHABET_LANGUAGE_RULES=(minimum_samples=2.,minimum_share=.7,records=128,
     teacher_samples_per_appearance=2,volume=1.,reference_distance=4.,word_strength=.15)
+include("symbol_mb_language.jl")
 
 configured_alphabet_enabled(state)=get(get(state,"alphabet_language",D()),"enabled",false)
-function configured_alphabet_setup!(state,enabled)
+function configured_alphabet_setup!(state,enabled;symbol_mb=false,seed=1)
     enabled isa Bool || error("alphabet language flag must be Bool")
+    symbol_mb isa Bool && (!symbol_mb || enabled) || error("symbol MB language requires alphabet language")
     if enabled
         get!(() -> D("enabled"=>true,"evidence"=>D(),"seen"=>Set{String}(),
             "teacher_samples"=>D(),"counters"=>D(),"records"=>Any[]),state,"alphabet_language")["enabled"]=true
     elseif haskey(state,"alphabet_language")
         state["alphabet_language"]["enabled"]=false
     end
+    configured_symbol_mb_setup!(state,symbol_mb;seed)
     nothing
 end
 function configured_alphabet_record!(state,event,now;kwargs...)
@@ -42,6 +45,7 @@ function configured_alphabet_prediction(state,word)
 end
 function configured_alphabet_learn!(state,id,word,appearance,now)
     configured_alphabet_enabled(state) || return false
+    configured_symbol_mb_enabled(state) && error("symbol MB mode requires owner-local observation activations")
     length(word)==1 && only(word) in 'A':'Z' || return false
     memory=state["alphabet_language"]
     id in memory["seen"] && return false
@@ -53,6 +57,7 @@ function configured_alphabet_learn!(state,id,word,appearance,now)
 end
 function configured_alphabet_word(state,map,kind)
     configured_alphabet_enabled(state) || return nothing
+    configured_symbol_mb_enabled(state) && return configured_symbol_mb_word!(state,map,kind)
     kind isa Integer && 1<=kind<=length(RDLBody.FOOD_APPEARANCE) || return nothing
     appearance=RDLBody.FOOD_APPEARANCE[kind]
     matches=Any[]
@@ -63,7 +68,8 @@ function configured_alphabet_word(state,map,kind)
     end
     isempty(matches) ? nothing : first(sort!(matches;by=p->(-p.share,-p.samples,p.word))).word
 end
-function configured_alphabet_kind(state,map,word)
+function configured_alphabet_kind(state,map,word;cache=nothing)
+    configured_symbol_mb_enabled(state) && return configured_symbol_mb_kind!(state,map,word;cache)
     word isa AbstractString || return nothing
     prediction=configured_alphabet_prediction(state,word)
     prediction===nothing && return nothing
@@ -73,6 +79,7 @@ function configured_alphabet_kind(state,map,word)
 end
 function configured_alphabet_snapshot(state)
     haskey(state,"alphabet_language") || return nothing
+    configured_symbol_mb_enabled(state) && return configured_symbol_mb_snapshot(state)
     memory=state["alphabet_language"]
     known=D()
     for word in keys(memory["evidence"])
@@ -84,11 +91,13 @@ function configured_alphabet_snapshot(state)
         "counters"=>copy(memory["counters"]),"records"=>deepcopy(memory["records"]))
 end
 
-function configured_alphabet_teacher_setup!(station,seed)
+function configured_alphabet_teacher_setup!(station,seed;symbol_mb=false)
     get!(() -> D("production"=>D(),"rng"=>Random.Xoshiro(seed),"emitted"=>0),station,"alphabet_teacher")
+    symbol_mb && configured_symbol_mb_teacher_setup!(station,seed)
     nothing
 end
 function configured_alphabet_teacher_emit!(station,now)
+    configured_symbol_mb_enabled(station) && return configured_symbol_mb_teacher_emit!(station,now)
     station["status"] in ("before","working","after","complete") || return nothing
     station["last_tick_us"]==now || return nothing
     memory=station["alphabet_teacher"]
@@ -104,8 +113,10 @@ function configured_alphabet_teacher_emit!(station,now)
     (id="alphabet-teacher:$(station["actor"]):$now",speaker=station["actor"],
         text=word,us=Int(now),position=station["position"])
 end
-function configured_alphabet_teacher_observe!(state,packet,emission,w,actor,now)
+function configured_alphabet_teacher_observe!(state,packet,emission,w,actor,now;map=nothing)
     configured_alphabet_enabled(state) && packet!==nothing && emission!==nothing || return false
+    configured_symbol_mb_enabled(state) &&
+        return configured_symbol_mb_teacher_observe!(state,map,packet,emission,w,actor,now)
     packet["peer"]==emission.speaker && packet["capture_us"]==emission.us==now || return false
     w.hearing[actor] || return false
     position=w.positions[actor]

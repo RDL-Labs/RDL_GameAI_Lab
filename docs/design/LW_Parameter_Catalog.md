@@ -1,5 +1,16 @@
 # 数値設定の配置と意味
 
+## 本人MB記号の通常LW接続（2026-12-02）
+
+`scene.symbol_mb_language=false` が既定。ONには `alphabet_trade_language=true` が必要。
+`SYMBOL_MB_LANGUAGE_RULES`（configured_paths/symbol_mb_language.jl）は、教官の同じ
+記号・共同注意roleについて観測上限2frame、診断記録は既存一文字版の128件を再利用。
+2frameは最低確信条件ではなく、同じ提示から毎tick証拠が増えるのを防ぐ上限。
+物/場所/加工動作の提示順と、完成後の系列・完成品の提示は暫定固定。教師の作業時間は延ばさない。
+音の距離減衰は既存ALPHABET_LANGUAGE_RULES、関係評価はSYMBOL_RELATION_RULESとBasicLoopを共用。
+新たな確信の足切りや選択温度は追加せず、最高確率の表示も暫定仮説として扱う。
+[接続範囲・試験条件](LW_Symbol_MB_Language_10d_20261202.md)。
+
 ## 全種類の本人MBと記号（局所、2026-12-02）
 
 `SYMBOL_RELATION_RULES`（learning/symbol_relations.jl）は明示includeのみ。

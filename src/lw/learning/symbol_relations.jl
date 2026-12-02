@@ -1,5 +1,5 @@
-# Experimental owner-local symbol MB adapter. Explicit include only; normal LW
-# keeps its existing food-language path. Targets are references to existing MBs,
+# Experimental owner-local symbol MB adapter. Loading defines the shared API;
+# configured adapters decide whether it runs. Targets reference existing MBs,
 # never entries in a global meaning table. This layer does not perceive the world.
 # Its input activations must already have been formed in the receiver's memory.
 using Random

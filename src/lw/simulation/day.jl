@@ -598,10 +598,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     alphabet_trade_language=get(spec,:alphabet_trade_language,false)
     check(alphabet_trade_language isa Bool && (!alphabet_trade_language || (camp_calls && processing_teaching)),
         "alphabet_trade_language_requires_calls_and_processing_teacher")
+    symbol_mb_language=get(spec,:symbol_mb_language,false)
+    check(symbol_mb_language isa Bool && (!symbol_mb_language || alphabet_trade_language),
+        "symbol_mb_language_requires_alphabet_trade_language")
     if incidental_items!==nothing
-        foreach(a->configured_alphabet_setup!(incidental_items[a],alphabet_trade_language),IDS)
+        foreach(a->configured_alphabet_setup!(incidental_items[a],alphabet_trade_language;
+            symbol_mb=symbol_mb_language,seed=choice_seed),IDS)
     end
-    alphabet_trade_language && configured_alphabet_teacher_setup!(processing_teacher,choice_seed)
+    alphabet_trade_language && configured_alphabet_teacher_setup!(processing_teacher,choice_seed;symbol_mb=symbol_mb_language)
     camp_radius=maximum([1.25;[hypot(h.x-spec.home[1],h.z-spec.home[2])+h.radius for h in values(house_by_actor)]])
     camp_inside(a)=hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=camp_radius
     focus_enabled=get(spec,:task_focus,true)
@@ -759,10 +763,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 if configured_processing_teaching_active(mb_maps[a]) && a in thinking_ids
                     teaching_packet=configured_processing_teacher_view(processing_teacher,w,a,yaw,now;visual_obstacles=high,illumination=visual_illumination)
                     teaching_views[a]=teaching_packet
-                    alphabet_trade_language && configured_alphabet_teacher_observe!(incidental_items[a],teaching_packet,
+                    alphabet_trade_language && !symbol_mb_language && configured_alphabet_teacher_observe!(incidental_items[a],teaching_packet,
                         teaching_speech,w,a,now)
                     configured_processing_teaching_observe!(mb_maps[a],teaching_packet,now;
                         finished=processing_teacher["status"] in ("complete","interrupted"))
+                    # 暫定固定: the same visible teaching frame can refer to the
+                    # learner's own newly observed transformation, never a teacher MB.
+                    symbol_mb_language && configured_alphabet_teacher_observe!(incidental_items[a],teaching_packet,
+                        teaching_speech,w,a,now;map=mb_maps[a])
                     replenished+=configured_processing_teaching_taste_supply!(mb_maps[a],foods,w,cargo,replenishments,processing_teacher,a,now)
                 end
                 if !configured_processing_teaching_engaged(mb_maps[a]) && !mb_maps[a]["processing_teaching"]["tasting_supplied"]

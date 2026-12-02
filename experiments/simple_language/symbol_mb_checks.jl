@@ -1,6 +1,7 @@
 using Test, JSON3, Random, Serialization, Statistics
 include("../../src/lw/LW.jl")
-Base.include(LW, normpath(joinpath(@__DIR__, "../../src/lw/learning/symbol_relations.jl")))
+isdefined(LW, :symbol_memory) ||
+    Base.include(LW, normpath(joinpath(@__DIR__, "../../src/lw/learning/symbol_relations.jl")))
 include("symbol_mb_fixture.jl")
 
 # Contract probes use explicit private MBs and observed activations. These are
