@@ -82,4 +82,17 @@ OFFでは既存の食品外見による一文字版を維持する。
 
 ### 10日実行
 
-実行先・開始時刻は起動後に追記する。初期状態から開始し、上記1日smokeの続きにはしない。
+**2026-12-02 10:22:35 JST開始。起動確認時点で実行中、10日の結果は未確定。**
+実行コミット `a57cddc`。初期状態から開始し、上記1日smokeの続きにはしない。
+
+- 出力：`C:/Users/ken_m/Documents/Codex/symbol-mb-language-lw-10d-20261202`
+- runner：`experiments/teaching/symbol_mb_language_run.jl`、指定日数10。
+- ソース・入力を出力先へ凍結。実行元コミットは `source_commit.txt`。
+- worker prefix：`C:/Users/ken_m/Documents/Codex/symbol-mb-language-lw-10d-20261202-worker-retry`。
+- タスク：`RDL-Julia-3ec8420ef961470f8bdac18026470375`。一回限り、1 thread、上限24時間。
+
+既存の `scripts/run_julia_scheduled.ps1` で起動。最初のsandbox内の起動はCIMアクセスで
+失敗し、別worker prefixで通常ホスト権限へ再試行した。実験は1プロセスのみ。
+開始記録、凍結ファイル、stdoutの4体・10日指定、タスクのRunningを確認。
+終了時はworker exit code、`completed.json`、10日目checkpoint、
+`symbol_mb_language_verified.json` を合わせて確認し、一回限りのタスクを登録解除する。
