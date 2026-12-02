@@ -1,5 +1,13 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-02: `symbol_consensus_meeting.jl` / `symbol_name_agreement.jl` は教官進行の名称合意。
+`scene.symbol_consensus_meeting=false` が既定。2日目以降の開催、果実教材、集合、
+確認役割、全員名簿、合意語のhome文脈優先は暫定固定。実物の視認/聴取と本人の
+指し返しを通じて自分のMBへ記録し、全員確認の通知を聞くまで合意を保存しない。
+未完了は翌日へ持越し、別名を保持。展示物は独立台帳の1個で初日材料を変更しない。
+将来は共同注意と参加動機、関係文脈からの名称交渉へ置換する。
+[仕様・記録先・検証](LW_Symbol_Consensus_Meeting_20261202.md)。
+
 2026-12-02: `configured_paths/symbol_meeting.jl` は毎朝の記号共有会議を設定する。
 `scene.symbol_meeting=false` が既定、ONには本人MB記号接続が必要。2日目からの時間枠、
 集合、発言順、実物を示す/見る役割は暫定固定。参加・語義の一致・取引を学習成果として強制しない。

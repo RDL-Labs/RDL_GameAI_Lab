@@ -99,12 +99,16 @@ function configured_symbol_mb_sync_food!(state,map;kind=nothing)
     nothing
 end
 
-function configured_symbol_mb_word!(state,map,kind)
+function configured_symbol_mb_word!(state,map,kind;group="home")
     kind isa Integer && !(kind isa Bool) || return nothing
     configured_symbol_mb_sync_food!(state,map;kind)
     channel=state["symbol_mb_language"]
     ref=get(channel["kind_refs"],Int(kind),nothing)
     ref===nothing && return nothing
+    # 暫定固定の明示合意context優先。意味の支持量/Hや以前の別名は変更しない。
+    # 合意を観測していない、再検討中、別集団の場合は従来の本人命名へ戻る。
+    agreed_word=configured_symbol_agreement_word(state,ref;group)
+    agreed_word===nothing || return agreed_word
     memory=channel["memory"]
     previously_named=any(haskey(node["links"],ref) for node in values(memory["words"]))
     word=symbol_name!(memory,ref)
@@ -221,7 +225,7 @@ function configured_symbol_mb_snapshot(state)
         known[word]=get(payload,"appearance",strongest.ref)
     end
     alphabet=state["alphabet_language"]
-    D("enabled"=>alphabet["enabled"],"evidence"=>evidence,"known_words"=>known,
+    snapshot=D("enabled"=>alphabet["enabled"],"evidence"=>evidence,"known_words"=>known,
         "known_words_semantics"=>"best owner-local hypothesis, not confirmed shared meaning",
         "seen_count"=>length(memory["observations"]),"counters"=>copy(alphabet["counters"]),
         "records"=>deepcopy(alphabet["records"]),
@@ -229,4 +233,9 @@ function configured_symbol_mb_snapshot(state)
             for domain in ("object","place","action","episode")),
             "word_distributions"=>distributions,"kind_refs"=>copy(channel["kind_refs"]),
             "interpretations"=>channel["interpretations"],"memory"=>symbol_snapshot(memory)))
+    agreements=configured_symbol_agreement_snapshot(state)
+    agreements===nothing || (snapshot["symbol_mb"]["name_agreements"]=agreements)
+    snapshot
 end
+
+isdefined(@__MODULE__,:configured_symbol_agreement_setup!) || include("symbol_name_agreement.jl")

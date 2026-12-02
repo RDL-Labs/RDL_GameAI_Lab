@@ -6,7 +6,9 @@ const symbol_run_verify=ARGS[1]=="--verify"
 const symbol_run_input=JSON3.read(read(symbol_run_verify ? joinpath(ARGS[2],"input.json") : ARGS[1],String))
 get(symbol_run_input.scene,:symbol_mb_language,false)===true || error("symbol_mb_language must be enabled")
 println("MB symbols ON: privately remembered objects, observed places/actions and processing relations; no shared dictionary.")
-println(get(symbol_run_input.scene,:symbol_meeting,false) ?
+println(get(symbol_run_input.scene,:symbol_consensus_meeting,false) ?
+    "Temporary scaffold: first-day teaching, then teacher-led naming confirmation; private MBs and old aliases remain." :
+    get(symbol_run_input.scene,:symbol_meeting,false) ?
     "Temporary scaffold: first-day teacher joint attention, then configured daily peer meetings alongside ordinary life/trade." :
     "Temporary scaffold: first-day teacher joint-attention roles; ordinary life/trade decides later speaking opportunities.")
 println("No wildlife/API; no extra daily personal supply; checkpoint each day; unknown meaning is not a trade rejection.")

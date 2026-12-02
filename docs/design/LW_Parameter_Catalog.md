@@ -1,5 +1,15 @@
 # 数値設定の配置と意味
 
+## 教官進行の名称合意（2026-12-02）
+
+`scene.symbol_consensus_meeting=false` が既定、ONには既存 `symbol_meeting` が必要。
+ON時は持寄り会議を教官会議へ切替。`SYMBOL_CONSENSUS_RULES` は時間窓1,800秒、
+10秒周期の提示2/返答3/確認4/発表5秒目、集合半径0.6・許容幅0.12世界単位、
+注視角30度、診断128件。身体要求・音・視覚詳細は既存設定を共用する。
+`SYMBOL_NAME_AGREEMENT_RULES.records` は既存記号履歴上限を再利用。
+日程と役割、合意語の発語優先は暫定固定。支持量やHの強制加点ではない。
+[接続・保存・検査条件](LW_Symbol_Consensus_Meeting_20261202.md)。
+
 ## 毎日の記号会議（2026-12-02）
 
 `scene.symbol_meeting=false` が既定、ONには `symbol_mb_language=true` が必要。
