@@ -32,6 +32,16 @@ end
 configured_symbol_meeting_window(now,day_us)=div(now,day_us)>=1 &&
     mod(now,day_us)<min(day_us,SYMBOL_MEETING_RULES.duration_us)
 
+# The normal action receipt remains in pending until this tick's observation
+# resolves its forecast. It is not unfinished work: keep it intact and allow
+# that normal resolution before considering a meeting plan. Only an action
+# without an execution receipt still blocks participation at this stage.
+function configured_symbol_meeting_pending_busy(pending,actor)
+    trial=get(pending,actor,nothing)
+    trial===nothing && return false
+    get(trial,:status,"unexecuted")=="unexecuted"
+end
+
 function configured_symbol_meeting_prepare!(states,maps,w,foods,home,now,day_us;eligible=a->true)
     participants=Set{String}()
     for actor in IDS

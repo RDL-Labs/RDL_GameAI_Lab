@@ -643,7 +643,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             incidental_items,mb_maps,w,foods,spec.home,now,clock.day_us;
             eligible=a->camp_inside(a) && !(a in paused_ids) && !(a in collapsed_ids) &&
                 !(a in capacity_sleep_ids) && !configured_sleep_gate_active(learning[a],now,clock.day_us) &&
-                !tasting_pending(a) && !haskey(pending,a) && get(foods.progress,a,(0,0))[1]==0 &&
+                !tasting_pending(a) && !configured_symbol_meeting_pending_busy(pending,a) && get(foods.progress,a,(0,0))[1]==0 &&
                 !configured_camp_trade_working(mb_maps[a]) &&
                 !configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now)) : ()
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()

@@ -47,7 +47,7 @@ julia --startup-file=no --project=. experiments/teaching/symbol_meeting_run.jl e
 julia --startup-file=no --project=. experiments/teaching/symbol_meeting_run.jl --verify EXISTING_OUTPUT
 ```
 
-局所検査は267項目PASS（Windows Julia 1.13.1、1スレッド）。毎日の再参加、注視後の発語、
+局所検査は284項目PASS（Windows Julia 1.13.1、1スレッド）。毎日の再参加、注視後の発語、
 本人MBへのY/M/Qの結び付け、視聴覚・私有情報の境界、同一発話の二重適用防止、
 持出し/片付けの収支、途中保存後のtick結果・私有RNG・payload参照の保持、OFF不変を確認した。
 誤認した語義関係ではHが0→0.75へ増え、別記号や物のMBは変えなかった。
@@ -56,6 +56,11 @@ julia --startup-file=no --project=. experiments/teaching/symbol_meeting_run.jl -
 
 既存の本人MB記号381項目、一文字取引接続641項目もPASS。
 通常LWの3日接続結果は別途追記する。
+
+接続レビューで、前tickに実行済みの行動を次の観測で評価するpendingまで「作業中」として
+参加から外していたため、連続行動時に会議へ入れない可能性を修正した。
+未実行・状態不明のpendingは待つ。実行済みなら通常の結果評価を先に完了し、その後に会議計画を選ぶ。
+評価を省いたり、会議側でpendingを消したりしない。17項目の回帰検査を上記件数に含む。
 
 固定設定の将来の置換先は、本人の目的・相手との関係・確認したい不一致から生まれる会話と、
 実際の指示・注視による共同注意である。

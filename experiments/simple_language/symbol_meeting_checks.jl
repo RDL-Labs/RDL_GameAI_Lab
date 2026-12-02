@@ -131,6 +131,33 @@ sm_check_counter(f,actor,key)=get(f.states[actor]["symbol_meeting"]["counters"],
     @test all(a->sm_check_counter(f,a,"joined")==0,f.ids)
 end
 
+@testset "completed action awaiting evaluation does not block attendance" begin
+    actor=first(LW.IDS);pending=Dict{String,Any}()
+    @test !LW.configured_symbol_meeting_pending_busy(pending,actor)
+    for status in ("unexecuted","performed","picked_up","not_found","unavailable")
+        trial=(status=status,source="prior-op",family="food")
+        pending[actor]=trial;before=sm_check_bytes(pending)
+        @test LW.configured_symbol_meeting_pending_busy(pending,actor)==(status=="unexecuted")
+        @test sm_check_bytes(pending)==before
+    end
+    pending[actor]=(source="prior-op",family="food")
+    @test LW.configured_symbol_meeting_pending_busy(pending,actor)
+    f=sm_check_enable!(sm_check_fixture());language=sm_check_snapshots(f)
+    pending[actor]=(status="performed",source="prior-op",family="food")
+    participants=LW.configured_symbol_meeting_prepare!(f.states,f.maps,f.w,f.foods,
+        f.home,SM_CHECK_DAY_US,SM_CHECK_DAY_US;
+        eligible=a->!LW.configured_symbol_meeting_pending_busy(pending,a))
+    @test actor in participants
+    @test pending[actor].source=="prior-op" # Normal LW still resolves this later.
+    @test sm_check_snapshots(f)==language   # Preparing attendance is not learning.
+    pending[actor]=(status="unexecuted",source="next-op",family="food")
+    participants=LW.configured_symbol_meeting_prepare!(f.states,f.maps,f.w,f.foods,
+        f.home,SM_CHECK_DAY_US+1_000_000,SM_CHECK_DAY_US;
+        eligible=a->!LW.configured_symbol_meeting_pending_busy(pending,a))
+    @test !(actor in participants)
+    @test all(a->a==actor || a in participants,f.ids)
+end
+
 @testset "daily real presentation learns owner-local aliases" begin
     f=sm_check_enable!(sm_check_fixture());before=sm_check_resources(f)
     own_maps=deepcopy(f.maps);frames=Any[];scans=0
