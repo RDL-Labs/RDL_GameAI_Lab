@@ -127,8 +127,44 @@ julia --startup-file=no --project=. experiments/simple_language/symbol_requested
 次の生活試験用に`experiments/teaching/symbol-starter-10d-20261202.json`を用意した。
 前の要請型10日入力からの意味上の変更は`symbol_starter_vocabulary=true`の追加だけ。
 人4体・動物なし・要請会議ON・毎日会議OFF・初日研修・身体・資源条件は同じ。
-今回の変更確認は局所検査で、次の10日生活試験はまだ開始していない。
+実装時の変更確認は上記の局所検査。10日生活試験の起動記録は後記する。
 
 ```powershell
 julia --startup-file=no --project=. experiments/simple_language/requested_symbol_lw_run.jl experiments/teaching/symbol-starter-10d-20261202.json FRESH_OUTPUT 10
 ```
+
+## 複合表現版の10日試験・起動記録
+
+2026-12-02 23:38:50 JST、実装コミット `b2049ba9d8fce507f3b7a811fa7ceeb68c4ccafe` の
+clean mainからWindows Julia 1.13.1、1 threadで開始。既存の一回限りの
+`scripts/run_julia_scheduled.ps1`を使用、実時間上限24時間。
+この記録時点ではタスクRunning・JuliaのCPU消費を確認し、stderrは空。完走結果ではない。
+
+| 条件 | 今回 |
+|---|---|
+| 期間・個体 | 初日研修を含む10日、A〜Dの4体、初期状態から |
+| 基本語・構成関係 | `food-composition-v2`を固定初期知識として付与 |
+| 語形・整理 | ひらがな、実使用・経験更新・睡眠時の未使用語整理ON |
+| 会議 | 要請型ON、毎日の教官／個体間会議OFF |
+| 生活 | 通常LW、取引・援助・加工・身体評価ON、個人倉庫非公開 |
+| 資源 | 前回と同じ再生型、追加の日次個人供給なし |
+| 既存の暫定設定 | 初日の教官実演・試食・練習、釣り研修、共同注意・会議の役割を保持 |
+| 野生動物・API | OFF |
+| 保存 | ソースと入力を凍結、毎日チェックポイント |
+
+地形・初期備蓄・感度等は[前回の要請型10日試験](LW_Requested_Name_Meeting_Run_20261202.md)と同じ。
+入力の意味上の差は `scene.symbol_starter_vocabulary=true` のみ。
+共通表を受信時に引いて意味を確定する方式ではなく、初期付与後は本人のMBから解釈する。
+会議開催・取引成立を強制する試験ではない。
+
+出力先: `C:/Users/ken_m/Documents/Codex/symbol-composition-lw-10d-20261202`。
+ワーカー接頭辞: `C:/Users/ken_m/Documents/Codex/symbol-composition-lw-10d-20261202-worker`。
+タスク名: `RDL-Julia-e57ed5cde337441daf7873f7a561c1fc`。
+スケジュール環境ではgitのHEAD取得ができなかったため、実装コミット・入力SHA256・
+主要2ソースの凍結後SHA256を別途 `launch_provenance.json` に保存した。
+4体IDが凍結先の `lw_actor_ids.jl` に接続されていることも確認した。
+
+完了判定ではworkerのexit code 0、10日分のチェックポイント、`completed.json`、
+`requested_symbol_verified.json`、`experiment_provenance.json`のverifiedと要求日数を合わせる。
+内側の`completed.json`は言語等の外側検査より先に書かれるため、それ単独で成功としない。
+複合表現の実使用／理解、未知語・修復、取引・援助、身体、実時間は完走後に集計する。
