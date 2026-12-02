@@ -14,9 +14,10 @@ const SYMBOL_RELATION_RULES=(prior_samples=1.,context_gain=1.,records=128)
 # below 0.1 association units they leave retrieval, while their audit/H remains.
 const SYMBOL_FORGETTING_RULES=(retention=.8,minimum_support=.1)
 
-function symbol_memory(owner;seed=1)
+function symbol_memory(owner;seed=1,word_profile="hiragana")
+    symbol_profile=configured_symbol_word_profile(word_profile)
     naming=BasicLoop(String(owner)*":symbol-naming";probabilistic=true,seed)
-    D("owner"=>String(owner),"seed"=>seed,"rng"=>naming.rng,"targets"=>D(),
+    D("owner"=>String(owner),"seed"=>seed,"word_profile"=>symbol_profile,"rng"=>naming.rng,"targets"=>D(),
       "words"=>D(),"observations"=>Dict{Tuple{Symbol,String},Any}(),"completed"=>D(),"pending"=>nothing,
       "records"=>Any[])
 end
@@ -197,10 +198,11 @@ function symbol_name!(memory,ref)
     # Collisions concern this owner's active names only; ambiguity remains legal.
     word=configured_symbol_new_word(memory["rng"],candidate ->
         haskey(memory["words"],candidate) &&
-        any(symbol_link_active,values(memory["words"][candidate]["links"])))
+        any(symbol_link_active,values(memory["words"][candidate]["links"]));
+        profile=get(memory,"word_profile","hiragana"))
     named_link=symbol_link!(symbol_node!(memory,word),String(ref))
     named_link["support"]+=1.;named_link["active"]=true
-    symbol_record!(memory,"self_named";word,ref=String(ref))
+    symbol_record!(memory,"self_named";word,ref=String(ref),word_profile=get(memory,"word_profile","hiragana"))
     word
 end
 
@@ -257,7 +259,8 @@ function symbol_feedback!(memory,source,observed_activations)
 end
 
 function symbol_snapshot(memory)
-    D("owner"=>memory["owner"],"target_refs"=>sort!(collect(keys(memory["targets"]))),
+    D("owner"=>memory["owner"],"word_profile"=>get(memory,"word_profile","hiragana"),
+        "target_refs"=>sort!(collect(keys(memory["targets"]))),
         "words"=>D(word=>D("links"=>deepcopy(node["links"]),"loop"=>loop_snapshot(node["loop"]))
             for (word,node) in memory["words"]),
         "pending"=>memory["pending"],"observations"=>length(memory["observations"]),

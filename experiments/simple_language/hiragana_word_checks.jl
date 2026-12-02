@@ -40,10 +40,13 @@ hw_check_rng(memory)=(naming=rand(deepcopy(memory["rng"]),UInt64,8),
     for word in ("", "あいうえお", "きゃきゅきょしゅちゃ", "ん", "んか", "かんん", "っ", "っか",
             "かっ", "かっあ", "かっな", "かっが", "かっば", "かっは", "かっっか", "かんっか",
             "ゃ", "きゃゅ", "あゃ", "ぢゃ", "てぃ", "ふぁ", "ぁ", "ゎ", "ゕ", "ゖ", "を", "ゔ",
-            "カナ", "漢字", "かなー", "か な", "かな\n", "かな!", "AB", "a", "1", "か\u3099", "かA")
+            "カナ", "漢字", "かなー", "か な", "かな\n", "かな!", "AB", "1", "か\u3099", "かA")
         @test LW.configured_symbol_mora_count(word)===nothing
         @test !LW.symbol_valid_word(word)
     end
+    # English-profile coinages are recognized across profiles but have no moras.
+    @test LW.configured_symbol_mora_count("a")===nothing
+    @test LW.symbol_valid_word("a")
     for word in string.(collect('A':'Z'))
         @test LW.configured_symbol_legacy_word(word)
         @test LW.symbol_valid_word(word)

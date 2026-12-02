@@ -9,13 +9,19 @@ isdefined(@__MODULE__,:symbol_memory) || include("../learning/symbol_relations.j
 const SYMBOL_MB_LANGUAGE_RULES=(teacher_samples=2,records=ALPHABET_LANGUAGE_RULES.records)
 
 configured_symbol_mb_enabled(state)=get(get(state,"symbol_mb_language",D()),"enabled",false)
-function configured_symbol_mb_setup!(state,enabled;seed=1)
+function configured_symbol_mb_setup!(state,enabled;seed=1,word_profile=nothing)
     enabled isa Bool || error("symbol MB language flag must be Bool")
+    symbol_profile=word_profile===nothing ? nothing : configured_symbol_word_profile(word_profile)
     if enabled
-        get!(() -> D("enabled"=>true,"memory"=>symbol_memory(state["actor"];seed),
+        symbol_channel=get!(() -> D("enabled"=>true,"memory"=>symbol_memory(state["actor"];seed,
+                word_profile=symbol_profile===nothing ? "hiragana" : symbol_profile),
             "objects"=>D(),"places"=>D(),"actions"=>D(),"domains"=>D(),
             "kind_refs"=>Dict{Int,String}(),"teacher_samples"=>D(),
-            "observation_frames"=>D(),"interpretations"=>0),state,"symbol_mb_language")["enabled"]=true
+            "observation_frames"=>D(),"interpretations"=>0),state,"symbol_mb_language")
+        symbol_channel["enabled"]=true
+        # 暫定固定の命名設定のみ。既存語・参照・H・未決試行・RNGを初期化しない。
+        symbol_profile===nothing ? get!(symbol_channel["memory"],"word_profile","hiragana") :
+            (symbol_channel["memory"]["word_profile"]=symbol_profile)
     elseif haskey(state,"symbol_mb_language")
         state["symbol_mb_language"]["enabled"]=false
     end
@@ -156,8 +162,8 @@ function configured_symbol_mb_sleep!(state,day,now;enabled=true)
     result
 end
 
-function configured_symbol_mb_teacher_setup!(station,seed)
-    configured_symbol_mb_setup!(station,true;seed)
+function configured_symbol_mb_teacher_setup!(station,seed;word_profile=nothing)
+    configured_symbol_mb_setup!(station,true;seed,word_profile)
     get!(() -> D("actor"=>station["actor"]),station,"symbol_teacher_map")
     get!(() -> 0,station,"symbol_teacher_sequence")
     nothing
@@ -242,7 +248,8 @@ function configured_symbol_mb_snapshot(state)
         known[word]=get(payload,"appearance",strongest.ref)
     end
     alphabet=state["alphabet_language"]
-    snapshot=D("enabled"=>alphabet["enabled"],"evidence"=>evidence,"known_words"=>known,
+    snapshot=D("enabled"=>alphabet["enabled"],"word_profile"=>get(memory,"word_profile","hiragana"),
+        "evidence"=>evidence,"known_words"=>known,
         "known_words_semantics"=>"best owner-local hypothesis, not confirmed shared meaning",
         "seen_count"=>length(memory["observations"]),"counters"=>copy(alphabet["counters"]),
         "records"=>deepcopy(alphabet["records"]),

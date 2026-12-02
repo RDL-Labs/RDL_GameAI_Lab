@@ -619,12 +619,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(symbol_consensus_enabled isa Bool && (!symbol_consensus_enabled || symbol_meeting_enabled),
         "symbol_consensus_requires_symbol_meeting")
     symbol_peer_meeting_enabled=symbol_meeting_enabled && !symbol_consensus_enabled
+    configured_alphabet_population_setup!(incidental_items,processing_teacher,IDS,choice_seed;
+        enabled=alphabet_trade_language,symbol_mb=symbol_mb_language,
+        word_profile=get(spec,:symbol_word_profile,nothing))
     if incidental_items!==nothing
-        foreach(a->configured_alphabet_setup!(incidental_items[a],alphabet_trade_language;
-            symbol_mb=symbol_mb_language,seed=choice_seed),IDS)
         foreach(a->configured_symbol_meeting_setup!(incidental_items[a],symbol_peer_meeting_enabled),IDS)
     end
-    alphabet_trade_language && configured_alphabet_teacher_setup!(processing_teacher,choice_seed;symbol_mb=symbol_mb_language)
     symbol_consensus_enabled && configured_symbol_consensus_setup!(processing_teacher,incidental_items,true;
         day_us=clock.day_us,seed=choice_seed)
     camp_radius=maximum([1.25;[hypot(h.x-spec.home[1],h.z-spec.home[2])+h.radius for h in values(house_by_actor)]])

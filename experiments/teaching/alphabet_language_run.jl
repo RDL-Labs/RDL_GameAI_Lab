@@ -6,9 +6,11 @@ length(ARGS) in (2,3) || error("usage: alphabet_language_run.jl INPUT FRESH_OUTP
 const alphabet_verify_only=ARGS[1]=="--verify"
 const alphabet_input_path=alphabet_verify_only ? joinpath(ARGS[2],"input.json") : ARGS[1]
 const alphabet_input_spec=JSON3.read(read(alphabet_input_path,String))
+const alphabet_word_profile=something(get(alphabet_input_spec.scene,:symbol_word_profile,nothing),"hiragana")
 get(alphabet_input_spec.scene,:alphabet_trade_language,false)===true || error("alphabet_trade_language must be enabled")
 println(alphabet_verify_only ? "Language verification: word forms are checked against the completed run's frozen source." :
-    "Language conditions: new names use configured hiragana forms of 1-4 moras (yoon counts as one); legacy A-Z remains readable; meanings are owner-local.")
+    "Language conditions: new-name profile=$alphabet_word_profile; hiragana=1-4 moras, english=1-4 simple syllables; meanings are owner-local.")
+println("Word profiles are provisional spelling generators; remembered hiragana, English-style names and legacy A-Z remain usable without automatic translation.")
 println("Configured first-day observed teaching and fixed request/reply gesture roles remain enabled as specified by input.")
 println("Existing ordinary LW life, food stock, safety, body, trade choice and private warehouses are retained; no local two-object barter fixture.")
 flush(stdout)
@@ -42,6 +44,7 @@ const alphabet_previous=Dict(actor=>Dict{String,Any}() for actor in roster)
             @test haskey(state,:alphabet_language)
             language=state.alphabet_language
             @test language!==nothing && get(language,:enabled,false)===true
+            @test get(language,:word_profile,"hiragana")==alphabet_word_profile
             evidence=get(language,:evidence,nothing)
             counters=get(language,:counters,nothing)
             known_words=get(language,:known_words,nothing)
@@ -54,7 +57,8 @@ const alphabet_previous=Dict(actor=>Dict{String,Any}() for actor in roster)
             delta=alphabet_summary_counter_delta(counters,alphabet_previous[actor])
             @test all(value->value>=0,values(delta))
             alphabet_previous[actor]=Dict{String,Any}(String(key)=>value for (key,value) in pairs(counters))
-            actor_rows[actor]=Dict("observed_words"=>observed_words,"observed_word_count"=>length(observed_words),
+            actor_rows[actor]=Dict("word_profile"=>get(language,:word_profile,"hiragana"),
+                "observed_words"=>observed_words,"observed_word_count"=>length(observed_words),
                 "known_words"=>known_words,"provisional_word_count"=>length(known_words),
                 "seen_count"=>get(language,:seen_count,nothing),
                 "evidence"=>evidence,"counters"=>counters,"delta"=>delta,

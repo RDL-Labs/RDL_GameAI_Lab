@@ -1,5 +1,15 @@
 # 数値設定の配置と意味
 
+## 呼び名の語形プロファイル（2026-12-02）
+
+`scene.symbol_word_profile` で `hiragana`（初期既定）/ `english` を選ぶ。
+省略・nullは既存状態の設定を保持し、新規・旧設定なし状態はhiragana。
+`SYMBOL_WORD_ENGLISH_FORM_RULES` は1〜4音節、32種類の語頭・5母音・19種類の語尾の
+暫定組合せ。音節は書字母音1個を含むモデル単位で、日本語の拍と同一ではない。
+衝突回避16候補は既存 `SYMBOL_WORD_FORM_RULES.collision_attempts` を共用する。
+辞書・意味・判断係数は増やさず、全語形を受信し、本人MBで意味を学ぶ。
+設定は所有者・教官の保存状態とsnapshotに保持。[切替・制限・検査](LW_Symbol_Word_Profiles_20261202.md)。
+
 ## 呼び名のひらがな・最大4拍（2026-12-02）
 
 `configured_paths/symbol_word_forms.jl` の `SYMBOL_WORD_FORM_RULES` は

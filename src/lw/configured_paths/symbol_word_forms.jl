@@ -1,7 +1,8 @@
-# 暫定固定: author-defined hiragana word forms, not learned phonotactics or
+# 暫定固定: author-defined word-form profiles, not learned phonotactics or
 # meaning. Shared by the optional symbol-MB and legacy alphabet adapters; these
 # helpers alone do not enable either language path. Existing A-Z memories remain
-# readable, but newly coined forms use hiragana only. No target, world state or
+# readable. New forms default to hiragana; profile="english" selects the
+# replaceable English-style form inventory. No target, world state or
 # other owner's vocabulary is consulted here: the caller supplies only its own
 # active-word collision predicate. Existing naming records retain the result.
 # Future replacement: phonotactics and length preferences acquired from heard
@@ -13,6 +14,23 @@ using Random
 # length uniformly once, then each eligible next mora uniformly; retries keep
 # that length. Exhaustion permits polysemy rather than requiring global names.
 const SYMBOL_WORD_FORM_RULES=(min_moras=1,max_moras=4,collision_attempts=16)
+
+"""Validate a form profile and return its exact canonical String name.
+
+Only `"hiragana"` and `"english"` (or their Symbol equivalents) are supported.
+No case-folding, trimming or fallback conceals a misspelled configuration.
+The profile controls new forms only; existing word keys are never converted.
+"""
+function configured_symbol_word_profile(profile)::String
+    profile isa Union{AbstractString,Symbol} ||
+        throw(ArgumentError("symbol_word_profile must be hiragana or english"))
+    symbol_profile=String(profile)
+    symbol_profile in ("hiragana","english") ||
+        throw(ArgumentError("unsupported symbol_word_profile: $(repr(profile)); expected hiragana or english"))
+    symbol_profile
+end
+
+include("symbol_word_forms_english.jl")
 
 # The first version accepts only these precomposed characters: 44 basic kana
 # (without を/ん), 25 voiced/semi-voiced kana, and 33 standard yoon combinations.
@@ -40,8 +58,9 @@ const SYMBOL_WORD_INNER_CANDIDATES=(SYMBOL_WORD_FINAL_CANDIDATES...,"っ")
 
 """Return hiragana moras for a valid configured form, otherwise `nothing`.
 
-Legacy A-Z forms are accepted by `configured_symbol_valid_word`, but are not
-hiragana and have no mora count here. Input is neither trimmed nor normalized.
+Legacy A-Z and English-style forms are accepted by `configured_symbol_valid_word`,
+but are not hiragana and have no mora count here. Input is neither trimmed nor
+normalized.
 """
 function configured_symbol_word_moras(word)::Union{Nothing,Vector{String}}
     word isa AbstractString || return nothing
@@ -84,7 +103,8 @@ end
 configured_symbol_legacy_word(word)=
     word isa AbstractString && length(word)==1 && only(word) in 'A':'Z'
 configured_symbol_valid_word(word)=
-    configured_symbol_legacy_word(word) || configured_symbol_word_moras(word)!==nothing
+    configured_symbol_legacy_word(word) || configured_symbol_word_moras(word)!==nothing ||
+    configured_symbol_english_valid_word(word)
 
 # Only the small fixed mora inventories are sampled, never the set of complete
 # words. Selecting a following mora after っ keeps every generated form valid
@@ -107,13 +127,18 @@ function configured_symbol_word_candidate(rng,symbol_mora_length)::String
     join(symbol_moras)
 end
 
-"""Coin a hiragana form, avoiding caller-local active words for at most 16 attempts.
+"""Coin a profile's form, avoiding caller-local active words for at most 16 attempts.
 
 `unavailable_predicate(word)` is true when the caller already actively uses the
 form. After the configured attempt limit the last candidate is returned anyway;
 the same form may then acquire another meaning through the existing mechanism.
+The default `profile="hiragana"` preserves the original RNG sequence exactly;
+`profile="english"` changes only the generation inventory and length unit.
 """
-function configured_symbol_new_word(rng,unavailable_predicate)::String
+function configured_symbol_new_word(rng,unavailable_predicate;profile="hiragana")::String
+    symbol_profile=configured_symbol_word_profile(profile)
+    symbol_profile=="english" &&
+        return configured_symbol_new_english_word(rng,unavailable_predicate)
     symbol_mora_length=rand(rng,SYMBOL_WORD_FORM_RULES.min_moras:SYMBOL_WORD_FORM_RULES.max_moras)
     symbol_candidate=""
     for symbol_attempt in 1:SYMBOL_WORD_FORM_RULES.collision_attempts
