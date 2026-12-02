@@ -7,7 +7,7 @@ const symbol_run_input=JSON3.read(read(symbol_run_verify ? joinpath(ARGS[2],"inp
 get(symbol_run_input.scene,:symbol_mb_language,false)===true || error("symbol_mb_language must be enabled")
 println("MB symbols ON: privately remembered objects, observed places/actions and processing relations; no shared dictionary.")
 println("Configured six-food starter knowledge="*string(get(symbol_run_input.scene,:symbol_starter_vocabulary,false))*
-    "; initial name/object references only, no taste/recipe/stock; each owner retains separate MBs.")
+    "; initial component names and food composition relations, no taste/recipe/stock; each owner retains separate MBs.")
 println(get(symbol_run_input.scene,:symbol_unused_name_decay,true) ?
     "Unused names: sleep consolidation ON, at most once per day; actual use protects a relation, candidate preparation does not." :
     "Unused names: sleep consolidation OFF; existing name relations are retained.")
@@ -32,8 +32,11 @@ const symbol_run_daily=Any[]
             if get(symbol_run_input.scene,:symbol_starter_vocabulary,false)===true
                 starter=symbol_language.symbol_mb.starter_vocabulary
                 @test starter.enabled===true && starter.applied===true
-                @test starter.version=="food-six-v1"
+                @test starter.version in ("food-six-v1","food-composition-v2")
                 @test length(starter.records)==6
+                if starter.version=="food-composition-v2"
+                    @test length(starter.food_expressions)==6
+                end
             end
             symbol_actors[actor]=symbol_language
         end

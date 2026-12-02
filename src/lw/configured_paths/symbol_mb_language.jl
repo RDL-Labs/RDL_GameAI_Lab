@@ -124,7 +124,7 @@ function configured_symbol_mb_word!(state,map,kind;group="home")
     agreed_word=configured_symbol_agreement_word(state,ref;group)
     agreed_word===nothing || return agreed_word
     memory=channel["memory"]
-    previously_named=any(haskey(node["links"],ref) && symbol_link_active(node["links"][ref]) for node in values(memory["words"]))
+    previously_named=symbol_target_named(memory,ref)
     word=symbol_name!(memory,ref)
     # Naming during candidate construction is not an actually spoken utterance.
     previously_named || configured_alphabet_record!(state,"symbol_named",get(map,"current_us",nothing);word,ref)
@@ -146,7 +146,7 @@ function configured_symbol_mb_kind!(state,map,word;cache=nothing,use_source=noth
         cache===nothing || (cache[String(word)]=previous.kind)
         return previous.kind
     end
-    repair_decode && (!symbol_valid_word(word) || memory["pending"]!==nothing) && return nothing
+    repair_decode && (!symbol_expression_valid(word) || memory["pending"]!==nothing) && return nothing
     channel["interpretations"]+=1
     source="symbol-decode:$(state["actor"]):$(channel["interpretations"])"
     # One interpretation per packet word is cached by the packet adapter. A
@@ -250,7 +250,7 @@ function configured_symbol_mb_teacher_observe!(state,map,packet,emission,w,actor
     haskey(memory["observations"],(:observation,emission.id)) && return false
     decision=symbol_begin!(memory,emission.text,source)
     if decision===nothing
-        symbol_observe!(memory,emission.id,emission.text,local_active)
+        symbol_observe_expression!(memory,emission.id,emission.text,local_active)
     else
         # Comparable re-presentation, not successful trade or teacher truth.
         # feedback itself records this frame once; no duplicate observe call.
@@ -286,6 +286,9 @@ function configured_symbol_mb_snapshot(state)
             "interpretations"=>channel["interpretations"],"memory"=>symbol_snapshot(memory)))
     agreements=configured_symbol_agreement_snapshot(state)
     agreements===nothing || (snapshot["symbol_mb"]["name_agreements"]=agreements)
+    if any(==("modifier"),values(channel["domains"]))
+        snapshot["symbol_mb"]["targets_by_domain"]["modifier"]=sort!([ref for (ref,domain) in channel["domains"] if domain=="modifier"])
+    end
     starter=get(channel,"starter_vocabulary",nothing)
     starter===nothing || (snapshot["symbol_mb"]["starter_vocabulary"]=deepcopy(starter))
     snapshot

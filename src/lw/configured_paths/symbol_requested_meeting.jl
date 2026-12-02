@@ -50,7 +50,7 @@ function configured_symbol_requested_meeting_request(request)
     public_request=D(key=>configured_symbol_requested_meeting_field(request,key) for key in fields)
     all(configured_symbol_requested_meeting_string(public_request[key]) for key in
         ("id","speaker","addressee","word","reason","display")) || return nothing
-    symbol_valid_word(public_request["word"]) || return nothing
+    symbol_expression_valid(public_request["word"]) || return nothing
     public_request["reason"] in ("unknown_word","reference_mismatch") || return nothing
     configured_symbol_requested_meeting_time(public_request["us"]) || return nothing
     public_request["gesture"]=="request_meeting" && public_request["status"]=="performed" || return nothing
@@ -182,12 +182,12 @@ function configured_symbol_requested_meeting_present!(participant_state,meeting,
     decision=nothing
     if isempty(participation["presentations"])
         # First co-observation teaches the proposal. It cannot confirm itself.
-        symbol_observe!(memory,meaning_source,meeting["word"],Dict(own_ref=>1.))
+        symbol_observe_expression!(memory,meaning_source,meeting["word"],Dict(own_ref=>1.))
     else
         # Freeze the prediction before the fresh comparable presentation updates
         # it. One draw per event; a mistaken draw remains a question this round.
         decision=symbol_begin!(memory,meeting["word"],meaning_source)
-        decision===nothing ? symbol_observe!(memory,meaning_source,meeting["word"],Dict(own_ref=>1.)) :
+        decision===nothing ? symbol_observe_expression!(memory,meaning_source,meeting["word"],Dict(own_ref=>1.)) :
             symbol_feedback!(memory,meaning_source,Dict(own_ref=>1.))
     end
     point=decision!==nothing && decision.ref==own_ref

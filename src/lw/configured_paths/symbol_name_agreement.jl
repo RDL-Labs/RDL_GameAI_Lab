@@ -52,11 +52,7 @@ end
 
 function configured_symbol_agreement_live_link(state,word,ref)
     memory=state["symbol_mb_language"]["memory"]
-    haskey(memory["targets"],ref) || return false
-    node=get(memory["words"],word,nothing)
-    node===nothing && return false
-    link=get(node["links"],ref,nothing)
-    link!==nothing && symbol_link_active(link)
+    symbol_expression_live(memory,word,ref)
 end
 
 # Sleep can retire a word relation while retaining its evidence and target MB.
@@ -80,23 +76,27 @@ function configured_symbol_agreement_forget!(state,forgotten;now)
         push!(forgotten_pairs,(String(word),String(ref)))
     end
     isempty(forgotten_pairs) && return 0
+    # Composite agreements depend on their constituent names. Retire a now
+    # uninterpretable phrase too, so later relearning cannot revive old consent.
+    forgotten_pair(pair)=pair in forgotten_pairs ||
+        (!symbol_valid_word(pair[1]) && !configured_symbol_agreement_live_link(state,pair[1],pair[2]))
     closed_count=0
     for group_id in sort!(collect(keys(agreement_state["groups"])))
         agreement_group=agreement_state["groups"][group_id]
         affected=Dict{String,Tuple{String,String}}()
         for (proposal_id,proposal) in agreement_group["proposals"]
             pair=(proposal.word,proposal.ref)
-            pair in forgotten_pairs && (affected[proposal_id]=pair)
+            forgotten_pair(pair) && (affected[proposal_id]=pair)
         end
         # Keep confirmation evidence intact; include it independently of the
         # proposal table so an unfinished confirmation is never overlooked.
         for confirmation in values(agreement_group["confirmations"])
             pair=(confirmation.word,confirmation.ref)
-            pair in forgotten_pairs && (affected[confirmation.proposal_id]=pair)
+            forgotten_pair(pair) && (affected[confirmation.proposal_id]=pair)
         end
         for (ref,relation) in agreement_group["relations"]
             pair=(relation["word"],ref)
-            pair in forgotten_pairs || continue
+            forgotten_pair(pair) || continue
             affected[relation["proposal_id"]]=pair
             if relation["status"]=="agreed"
                 relation["status"]="forgotten";relation["last_us"]=Int(now)
@@ -134,7 +134,7 @@ function configured_symbol_agreement_confirm!(state,group,proposal_id,decision;n
     word=configured_symbol_agreement_field(decision,"word")
     ref=configured_symbol_agreement_field(decision,"ref")
     meaning_source=configured_symbol_agreement_field(decision,"source")
-    symbol_valid_word(word) && ref isa AbstractString && meaning_source isa AbstractString || return false
+    symbol_expression_valid(word) && ref isa AbstractString && meaning_source isa AbstractString || return false
     configured_symbol_agreement_field(receipt,"text")==word || return false
     display=configured_symbol_agreement_field(receipt,"display")
     confirmation_id=configured_symbol_agreement_field(receipt,"id")
@@ -175,7 +175,7 @@ function configured_symbol_agreement_announce!(state,group,proposal_id,word,conf
     agreement_group===nothing && return false
     proposal=String(proposal_id);proposal in agreement_group["closed_proposals"] && return false
     source isa AbstractString && !isempty(source) || error("symbol announcement source must be nonempty")
-    symbol_valid_word(word) || return false
+    symbol_expression_valid(word) || return false
     receipt===nothing && return false
     configured_symbol_agreement_field(receipt,"observer")==state["actor"] || error("symbol announcement owner")
     configured_symbol_agreement_field(receipt,"us")==now || error("symbol announcement time")

@@ -44,7 +44,7 @@ function configured_symbol_repair_listen!(state,event;heard=true,
         error("invalid symbol repair utterance")
     field("us") isa Integer && !(field("us") isa Bool) && field("us")==now && now>=0 ||
         error("invalid symbol repair time")
-    symbol_valid_word(field("text")) || return nothing
+    symbol_expression_valid(field("text")) || return nothing
     public_event=(id=String(field("id")),speaker=String(field("speaker")),text=String(field("text")),us=Int(now))
     repair=state["symbol_repair"];memory=state["symbol_mb_language"]["memory"]
     local_context=symbol_activations(memory,context)
@@ -78,7 +78,7 @@ function configured_symbol_repair_compare!(state,event_id,own_activations;now,co
     decision=utterance["decision"]
     has_evidence=observed!==nothing && !isempty(observed)
     if decision===nothing
-        has_evidence && symbol_observe_context!(memory,:repair_observation,event.id,event.text,observed)
+        has_evidence && symbol_observe_expression_context!(memory,:repair_observation,event.id,event.text,observed)
     else
         symbol_feedback!(memory,utterance["source"],observed)
         if has_evidence

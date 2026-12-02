@@ -219,7 +219,7 @@ function configured_symbol_meeting_finish!(states,frame,receipts,now)
         source="meeting-meaning:"*event.id
         decision=symbol_begin!(memory,event.text,source)
         if decision===nothing
-            symbol_observe!(memory,event.id,event.text,active)
+            symbol_observe_expression!(memory,event.id,event.text,active)
         else
             symbol_feedback!(memory,source,active)
         end

@@ -23,7 +23,7 @@ catch
 end
 println("Requested naming meetings ON; daily peer/teacher meetings OFF; four ordinary LW humans, no wildlife/API.")
 println("Word profile=$requested_run_word_profile; each owner names its own remembered MB; no receive-time shared truth lookup.")
-println("Configured starter vocabulary=$requested_run_starter: six initial food object/name references for humans and teacher when ON; no taste/recipe/stock injection. Ordinary learning and forgetting remain.")
+println("Configured starter vocabulary=$requested_run_starter: six component names and six food expressions for humans and teacher when ON; no taste/recipe/stock injection. Ordinary learning and forgetting remain.")
 println("Temporary scaffold: public clarification/teacher-request roles, meeting participation and exhibit/point-back/announcement opportunities.")
 println("Different names alone and trade refusals are not semantic failure; unavailable evidence is not a failed reference.")
 println("Existing first-day teacher processing/tasting, normal life/trade, private stores, renewable resources and sleep forgetting retained.")

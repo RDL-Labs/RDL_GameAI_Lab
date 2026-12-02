@@ -252,7 +252,7 @@ function configured_symbol_consensus_finish!(teacher,states,frame,receipts,now)
             payload["samples"]+=1;payload["last_us"]=Int(now)
             memory=states[actor]["symbol_mb_language"]["memory"];source="consensus-meaning:"*event.id*":"*actor
             decision=symbol_begin!(memory,event.text,source)
-            decision===nothing ? symbol_observe!(memory,source,event.text,Dict(ref=>1.)) :
+            decision===nothing ? symbol_observe_expression!(memory,source,event.text,Dict(ref=>1.)) :
                 symbol_feedback!(memory,source,Dict(ref=>1.))
             own["proposal"]=event.proposal;own["heard_cycle"]=frame.cycle;own["decision"]=decision
             configured_symbol_consensus_record!(own,"present_observed",now;word=event.text,proposal=event.proposal,ref)

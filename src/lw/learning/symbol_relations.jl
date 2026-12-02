@@ -60,6 +60,7 @@ symbol_link_active(link)=get(link,"active",true) && link["support"]>0
 # generating a name or reading a snapshot is not use. Receipt dedup survives
 # sleep/forgetting, so replay cannot rescue an obsolete alias.
 function symbol_mark_used!(memory,word,ref;source,role,now)
+    symbol_is_compound(word) && return symbol_expression_mark_used!(memory,word,ref;source,role,now)
     role_name=String(role)
     role_name in ("spoken","heard") || error("invalid symbol use role")
     node=get(memory["words"],word,nothing);node===nothing && return false
@@ -91,11 +92,13 @@ function symbol_sleep_forget!(memory,day;retention=SYMBOL_FORGETTING_RULES.reten
     previous==day && return empty_result
     decayed=0;retained=0;protected=0;forgotten=NamedTuple[]
     pending=memory["pending"]
+    pending_components=pending===nothing ? Set{Tuple{String,String}}() :
+        Set((use.word,use.ref) for use in symbol_expression_uses(memory,pending.word,pending.ref))
     for word in sort!(collect(keys(memory["words"])))
         node=memory["words"][word]
         for ref in sort!(collect(keys(node["links"])))
             link=node["links"][ref];symbol_link_active(link) || continue
-            if pending!==nothing && pending.word==word
+            if pending!==nothing && (pending.word==word || (word,ref) in pending_components)
                 protected+=1;continue
             elseif get(link,"used_since_sleep",false)
                 retained+=1
@@ -159,6 +162,7 @@ function symbol_observe_context!(memory,origin,event_id,text,activations)
 end
 
 function symbol_distribution(memory,word;context=Dict())
+    symbol_is_compound(word) && return symbol_expression_distribution(memory,word;context)
     node=get(memory["words"],word,nothing)
     node===nothing && return NamedTuple[]
     local_context=symbol_activations(memory,context)
@@ -194,6 +198,12 @@ function symbol_name!(memory,ref)
         sort!(choices;by=x->(-x.score,x.word))
         return first(choices).word
     end
+    composition=get(get(memory,"compositions",D()),String(ref),nothing)
+    if composition!==nothing
+        expression=join([symbol_name!(memory,component) for component in composition["components"]]," ")
+        symbol_expression_valid(expression) || error("composed name exceeds expression bounds")
+        return expression
+    end
     # 暫定固定の語形規則だけを設定経路へ委譲する。意味・H・実使用は本人MBに残す。
     # Collisions concern this owner's active names only; ambiguity remains legal.
     word=configured_symbol_new_word(memory["rng"],candidate ->
@@ -211,7 +221,7 @@ function symbol_begin!(memory,word,source;context=Dict())
     haskey(memory["completed"],source) && error("symbol trial source already completed")
     rows=symbol_distribution(memory,word;context)
     isempty(rows) && return nothing
-    node=memory["words"][word]
+    node=symbol_is_compound(word) ? symbol_expression_node!(memory,word) : memory["words"][word]
     candidates=[D("method"=>row.ref,"priority"=>row.priority,"question"=>"symbol_correspondence") for row in rows]
     choice=choose_method!(node["loop"],candidates,source)
     row=only(filter(r->r.ref==choice["method"],rows))
@@ -236,6 +246,7 @@ function symbol_feedback!(memory,source,observed_activations)
     end
     trial=memory["pending"]
     trial!==nothing && trial.source==source || error("symbol result not bound to pending interpretation")
+    symbol_is_compound(trial.word) && return symbol_expression_feedback!(memory,source,trial,observed)
     node=memory["words"][trial.word];link=node["links"][trial.ref]
     comparable=observed!==nothing && !isempty(observed)
     result=comparable ? get(observed,trial.ref,0.)/max(1.,sum(values(observed))) : nothing
@@ -259,11 +270,19 @@ function symbol_feedback!(memory,source,observed_activations)
 end
 
 function symbol_snapshot(memory)
-    D("owner"=>memory["owner"],"word_profile"=>get(memory,"word_profile","hiragana"),
+    snapshot=D("owner"=>memory["owner"],"word_profile"=>get(memory,"word_profile","hiragana"),
         "target_refs"=>sort!(collect(keys(memory["targets"]))),
         "words"=>D(word=>D("links"=>deepcopy(node["links"]),"loop"=>loop_snapshot(node["loop"]))
             for (word,node) in memory["words"]),
         "pending"=>memory["pending"],"observations"=>length(memory["observations"]),
         "completed"=>length(memory["completed"]),"records"=>deepcopy(memory["records"]),
         "forgetting"=>deepcopy(get(memory,"forgetting",nothing)))
+    if haskey(memory,"compositions")
+        snapshot["compositions"]=deepcopy(memory["compositions"])
+        snapshot["phrase_nodes"]=D(text=>D("loop"=>loop_snapshot(node["loop"]))
+            for (text,node) in get(memory,"phrase_nodes",D()))
+    end
+    snapshot
 end
+
+include("symbol_expressions.jl")
