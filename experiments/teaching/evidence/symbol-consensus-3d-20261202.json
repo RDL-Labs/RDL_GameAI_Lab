@@ -1,0 +1,1168 @@
+{
+  "date": "2026-12-02",
+  "source_commit": "70bf2cb",
+  "output": "C:/Users/ken_m/Documents/Codex/symbol-consensus-lw-3d-20261202",
+  "input": "experiments/teaching/symbol-consensus-20261202.json",
+  "seed": 20261007,
+  "days": 3,
+  "threads": 1,
+  "julia": "1.13.1",
+  "exit_code": 0,
+  "worker_seconds": 501.5314871,
+  "native_main_seconds": 473.9748963,
+  "native_main_bytes": 63029882167,
+  "native_main_gc_seconds": 19.3162223,
+  "integrated_measurement": {
+    "gc_seconds": 10.640018,
+    "process_peak_rss_bytes": 3380629504,
+    "compilation_included": true,
+    "call_seconds": 422.464455,
+    "allocated_bytes": 47879323726
+  },
+  "local_checks": 1473,
+  "integration_checks": 386,
+  "daily": [
+    {
+      "day": 1,
+      "teacher": {
+        "records": [],
+        "announced": [],
+        "enabled": true,
+        "word": "E",
+        "confirmed": {},
+        "display_quantity": 1,
+        "proposal": "teacher_robot:name-round:1",
+        "round": 1,
+        "counters": {},
+        "display_kind": 1,
+        "actor": "teacher_robot",
+        "phase": "present",
+        "day": 1
+      },
+      "actors": [
+        {
+          "actor": "npc_a",
+          "fruit_aliases": [
+            "Y"
+          ],
+          "meeting": {
+            "records": [],
+            "proposal": null,
+            "enabled": true,
+            "participating": false,
+            "counters": {},
+            "completed_proposal": null,
+            "phase": "inactive"
+          },
+          "agreement_relations": {},
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 45.0,
+            "fat": 377.6554273939462,
+            "amino": 12.0,
+            "tissue": 100.0,
+            "energy": 484.6554273939462
+          }
+        },
+        {
+          "actor": "npc_b",
+          "fruit_aliases": [
+            "L"
+          ],
+          "meeting": {
+            "records": [],
+            "proposal": null,
+            "enabled": true,
+            "participating": false,
+            "counters": {},
+            "completed_proposal": null,
+            "phase": "inactive"
+          },
+          "agreement_relations": {},
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 26.02982436119746,
+            "fat": 292.5710375675624,
+            "amino": 10.993359301499417,
+            "tissue": 100.0,
+            "energy": 379.59422123025934
+          }
+        },
+        {
+          "actor": "npc_c",
+          "fruit_aliases": [],
+          "meeting": {
+            "records": [],
+            "proposal": null,
+            "enabled": true,
+            "participating": false,
+            "counters": {},
+            "completed_proposal": null,
+            "phase": "inactive"
+          },
+          "agreement_relations": {},
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 26.044942849723054,
+            "fat": 291.48438487875336,
+            "amino": 11.009122427728165,
+            "tissue": 100.0,
+            "energy": 378.5384501562046
+          }
+        },
+        {
+          "actor": "npc_d",
+          "fruit_aliases": [
+            "Q"
+          ],
+          "meeting": {
+            "records": [],
+            "proposal": null,
+            "enabled": true,
+            "participating": false,
+            "counters": {},
+            "completed_proposal": null,
+            "phase": "inactive"
+          },
+          "agreement_relations": {},
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 26.04631890021481,
+            "fat": 326.5270140461911,
+            "amino": 11.064411575184835,
+            "tissue": 100.0,
+            "energy": 413.6377445215908
+          }
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "teacher": {
+        "records": [
+          {
+            "reply": "teacher_robot:name-round:1:1843:reply:npc_d",
+            "us": 18433000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_d"
+          },
+          {
+            "reply": "teacher_robot:name-round:1:1844:reply:npc_b",
+            "us": 18443000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_b"
+          },
+          {
+            "reply": "teacher_robot:name-round:1:1844:reply:npc_c",
+            "us": 18443000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_c"
+          },
+          {
+            "reply": "teacher_robot:name-round:1:1844:reply:npc_d",
+            "us": 18443000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_d"
+          },
+          {
+            "reply": "teacher_robot:name-round:1:1845:reply:npc_a",
+            "us": 18453000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_a"
+          },
+          {
+            "reply": "teacher_robot:name-round:1:1845:reply:npc_b",
+            "us": 18453000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_b"
+          },
+          {
+            "reply": "teacher_robot:name-round:1:1845:reply:npc_c",
+            "us": 18453000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_c"
+          },
+          {
+            "reply": "teacher_robot:name-round:1:1845:reply:npc_d",
+            "us": 18453000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_d"
+          }
+        ],
+        "announced": [
+          "npc_a",
+          "npc_b",
+          "npc_c",
+          "npc_d"
+        ],
+        "enabled": true,
+        "word": "E",
+        "confirmed": {
+          "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+          "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+          "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+          "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+        },
+        "display_quantity": 1,
+        "proposal": "teacher_robot:name-round:1",
+        "round": 1,
+        "counters": {
+          "public_reply_confirmed": 215
+        },
+        "display_kind": 1,
+        "actor": "teacher_robot",
+        "phase": "complete",
+        "day": 2
+      },
+      "actors": [
+        {
+          "actor": "npc_a",
+          "fruit_aliases": [
+            "Y",
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "us": 18443000000,
+                "word": "E",
+                "display": null,
+                "event": "question"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18452000000,
+                "word": "E",
+                "ref": "npc_a:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+                "event": "present_observed"
+              },
+              {
+                "us": 18453000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "us": 18454000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18455000000,
+                "word": "E",
+                "event": "agreement_observed"
+              },
+              {
+                "reason": "unavailable_or_complete",
+                "us": 18456000000,
+                "event": "released",
+                "day": 2
+              }
+            ],
+            "proposal": "teacher_robot:name-round:1",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 78,
+              "joined": 2,
+              "present_observed": 2,
+              "point_reply": 1,
+              "action_walk": 3,
+              "action_scan": 1,
+              "question": 1,
+              "released": 2,
+              "teacher_ack_observed": 1,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_a:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 23.17190677984688,
+            "fat": 379.2706343542295,
+            "amino": 8.213737401750299,
+            "tissue": 100.0,
+            "energy": 460.6562785358267
+          }
+        },
+        {
+          "actor": "npc_b",
+          "fruit_aliases": [
+            "L",
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "reply": "teacher_robot:name-round:1:1844:reply:npc_b",
+                "us": 18444000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18452000000,
+                "word": "E",
+                "ref": "npc_b:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+                "event": "present_observed"
+              },
+              {
+                "us": 18453000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "us": 18454000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18455000000,
+                "word": "E",
+                "event": "agreement_observed"
+              },
+              {
+                "reason": "unavailable_or_complete",
+                "us": 18456000000,
+                "event": "released",
+                "day": 2
+              }
+            ],
+            "proposal": "teacher_robot:name-round:1",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 1094,
+              "joined": 3,
+              "present_observed": 104,
+              "point_reply": 103,
+              "action_walk": 1,
+              "action_scan": 2,
+              "question": 1,
+              "released": 3,
+              "teacher_ack_observed": 103,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_b:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 22.757300773081226,
+            "fat": 316.65811713934,
+            "amino": 7.495196584820644,
+            "tissue": 100.0,
+            "energy": 396.91061449724185
+          }
+        },
+        {
+          "actor": "npc_c",
+          "fruit_aliases": [
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "reply": "teacher_robot:name-round:1:1844:reply:npc_c",
+                "us": 18444000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18452000000,
+                "word": "E",
+                "ref": "npc_c:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+                "event": "present_observed"
+              },
+              {
+                "us": 18453000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:1:1845:reply:npc_c",
+                "us": 18454000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18455000000,
+                "word": "E",
+                "event": "agreement_observed"
+              },
+              {
+                "reason": "unavailable_or_complete",
+                "us": 18456000000,
+                "event": "released",
+                "day": 2
+              }
+            ],
+            "proposal": "teacher_robot:name-round:1",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 103,
+              "joined": 3,
+              "present_observed": 4,
+              "point_reply": 3,
+              "action_walk": 4,
+              "action_scan": 1,
+              "question": 1,
+              "released": 3,
+              "teacher_ack_observed": 3,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_c:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 24.768753899581316,
+            "fat": 360.7526346043945,
+            "amino": 10.444289191244357,
+            "tissue": 100.0,
+            "energy": 445.96567769522017
+          }
+        },
+        {
+          "actor": "npc_d",
+          "fruit_aliases": [
+            "Q",
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "reply": "teacher_robot:name-round:1:1844:reply:npc_d",
+                "us": 18444000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18452000000,
+                "word": "E",
+                "ref": "npc_d:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+                "event": "present_observed"
+              },
+              {
+                "us": 18453000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "us": 18454000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:1",
+                "us": 18455000000,
+                "word": "E",
+                "event": "agreement_observed"
+              },
+              {
+                "reason": "unavailable_or_complete",
+                "us": 18456000000,
+                "event": "released",
+                "day": 2
+              }
+            ],
+            "proposal": "teacher_robot:name-round:1",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 1154,
+              "joined": 2,
+              "present_observed": 109,
+              "point_reply": 108,
+              "action_walk": 14,
+              "action_scan": 1,
+              "question": 1,
+              "released": 2,
+              "teacher_ack_observed": 108,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_d:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 23.60520755083537,
+            "fat": 380.17533183806546,
+            "amino": 8.800762861254254,
+            "tissue": 100.0,
+            "energy": 462.5813022501551
+          }
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "teacher": {
+        "records": [
+          {
+            "reply": "teacher_robot:name-round:2:3633:reply:npc_b",
+            "us": 36333000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_b"
+          },
+          {
+            "reply": "teacher_robot:name-round:2:3633:reply:npc_d",
+            "us": 36333000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_d"
+          },
+          {
+            "reply": "teacher_robot:name-round:2:3634:reply:npc_a",
+            "us": 36343000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_a"
+          },
+          {
+            "reply": "teacher_robot:name-round:2:3634:reply:npc_b",
+            "us": 36343000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_b"
+          },
+          {
+            "reply": "teacher_robot:name-round:2:3634:reply:npc_d",
+            "us": 36343000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_d"
+          },
+          {
+            "reply": "teacher_robot:name-round:2:3635:reply:npc_a",
+            "us": 36353000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_a"
+          },
+          {
+            "reply": "teacher_robot:name-round:2:3635:reply:npc_b",
+            "us": 36353000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_b"
+          },
+          {
+            "reply": "teacher_robot:name-round:2:3635:reply:npc_d",
+            "us": 36353000000,
+            "event": "public_reply_confirmed",
+            "actor": "npc_d"
+          }
+        ],
+        "announced": [],
+        "enabled": true,
+        "word": "E",
+        "confirmed": {
+          "npc_b": "teacher_robot:name-round:2:3635:reply:npc_b",
+          "npc_a": "teacher_robot:name-round:2:3635:reply:npc_a",
+          "npc_d": "teacher_robot:name-round:2:3635:reply:npc_d"
+        },
+        "display_quantity": 1,
+        "proposal": "teacher_robot:name-round:2",
+        "round": 2,
+        "counters": {
+          "public_reply_confirmed": 614
+        },
+        "display_kind": 1,
+        "actor": "teacher_robot",
+        "phase": "present",
+        "day": 3
+      },
+      "actors": [
+        {
+          "actor": "npc_a",
+          "fruit_aliases": [
+            "Y",
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "us": 36343000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:2:3634:reply:npc_a",
+                "us": 36344000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:2",
+                "us": 36352000000,
+                "word": "E",
+                "ref": "npc_a:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+                "event": "present_observed"
+              },
+              {
+                "us": 36353000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:2:3635:reply:npc_a",
+                "us": 36354000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "reason": "window_ended",
+                "us": 36360000000,
+                "event": "released",
+                "day": 3
+              }
+            ],
+            "proposal": "teacher_robot:name-round:2",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 1645,
+              "joined": 8,
+              "present_observed": 159,
+              "point_reply": 158,
+              "action_walk": 5,
+              "action_scan": 2,
+              "question": 1,
+              "released": 8,
+              "teacher_ack_observed": 158,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_a:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 24.600669540595483,
+            "fat": 385.7825143664547,
+            "amino": 9.971909662523373,
+            "tissue": 100.0,
+            "energy": 470.35509356957357
+          }
+        },
+        {
+          "actor": "npc_b",
+          "fruit_aliases": [
+            "L",
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "us": 36343000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:2:3634:reply:npc_b",
+                "us": 36344000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:2",
+                "us": 36352000000,
+                "word": "E",
+                "ref": "npc_b:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+                "event": "present_observed"
+              },
+              {
+                "us": 36353000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:2:3635:reply:npc_b",
+                "us": 36354000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "reason": "window_ended",
+                "us": 36360000000,
+                "event": "released",
+                "day": 3
+              }
+            ],
+            "proposal": "teacher_robot:name-round:2",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 2753,
+              "joined": 7,
+              "present_observed": 264,
+              "point_reply": 263,
+              "action_walk": 14,
+              "action_scan": 3,
+              "question": 1,
+              "released": 7,
+              "teacher_ack_observed": 263,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_b:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 24.38973914810681,
+            "fat": 384.9521968882022,
+            "amino": 9.755036044896343,
+            "tissue": 100.0,
+            "energy": 469.0969720812053
+          }
+        },
+        {
+          "actor": "npc_c",
+          "fruit_aliases": [
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "proposal": "teacher_robot:name-round:2",
+                "us": 35303000000,
+                "event": "joined",
+                "day": 3
+              },
+              {
+                "reason": "unavailable_or_complete",
+                "us": 35322000000,
+                "event": "released",
+                "day": 3
+              },
+              {
+                "proposal": "teacher_robot:name-round:2",
+                "us": 35323000000,
+                "event": "joined",
+                "day": 3
+              },
+              {
+                "reason": "unavailable_or_complete",
+                "us": 35329000000,
+                "event": "released",
+                "day": 3
+              },
+              {
+                "proposal": "teacher_robot:name-round:2",
+                "us": 36048000000,
+                "event": "joined",
+                "day": 3
+              },
+              {
+                "reason": "unavailable_or_complete",
+                "us": 36057000000,
+                "event": "released",
+                "day": 3
+              }
+            ],
+            "proposal": "teacher_robot:name-round:1",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 103,
+              "joined": 8,
+              "present_observed": 4,
+              "point_reply": 3,
+              "action_walk": 4,
+              "action_scan": 1,
+              "question": 1,
+              "released": 8,
+              "teacher_ack_observed": 3,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_c:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 22.80878500521952,
+            "fat": 348.15276761823515,
+            "amino": 7.3434215554463425,
+            "tissue": 100.0,
+            "energy": 428.30497417890103
+          }
+        },
+        {
+          "actor": "npc_d",
+          "fruit_aliases": [
+            "Q",
+            "E"
+          ],
+          "meeting": {
+            "records": [
+              {
+                "us": 36343000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:2:3634:reply:npc_d",
+                "us": 36344000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "proposal": "teacher_robot:name-round:2",
+                "us": 36352000000,
+                "word": "E",
+                "ref": "npc_d:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e",
+                "event": "present_observed"
+              },
+              {
+                "us": 36353000000,
+                "word": "E",
+                "display": "teacher_robot:consensus-display",
+                "event": "point_reply"
+              },
+              {
+                "reply": "teacher_robot:name-round:2:3635:reply:npc_d",
+                "us": 36354000000,
+                "word": "E",
+                "event": "teacher_ack_observed"
+              },
+              {
+                "reason": "window_ended",
+                "us": 36360000000,
+                "event": "released",
+                "day": 3
+              }
+            ],
+            "proposal": "teacher_robot:name-round:2",
+            "enabled": true,
+            "participating": false,
+            "counters": {
+              "action_rest": 2035,
+              "joined": 7,
+              "present_observed": 191,
+              "point_reply": 190,
+              "action_walk": 27,
+              "action_scan": 2,
+              "question": 1,
+              "released": 7,
+              "teacher_ack_observed": 189,
+              "agreement_observed": 1
+            },
+            "completed_proposal": "teacher_robot:name-round:1",
+            "phase": "inactive"
+          },
+          "agreement_relations": {
+            "npc_d:symbol-target:object:30b186d3004267bfc0d5926e9ef353ddfc4e0edf46ce70b38564503847745d9e": {
+              "proposal_id": "teacher_robot:name-round:1",
+              "announcement": "teacher_robot:name-round:1:1845:announce",
+              "word": "E",
+              "status": "agreed",
+              "confirmation_ids": {
+                "npc_b": "teacher_robot:name-round:1:1845:reply:npc_b",
+                "npc_a": "teacher_robot:name-round:1:1845:reply:npc_a",
+                "npc_d": "teacher_robot:name-round:1:1845:reply:npc_d",
+                "npc_c": "teacher_robot:name-round:1:1845:reply:npc_c"
+              },
+              "confirmed_us": 18455000000,
+              "last_us": 18455000000,
+              "confirmed_by": [
+                "npc_a",
+                "npc_b",
+                "npc_c",
+                "npc_d"
+              ]
+            }
+          },
+          "body": {
+            "alive": true,
+            "incapacitated": false,
+            "sugar": 22.41457276555273,
+            "fat": 363.87440716283396,
+            "amino": 3.982061390381323,
+            "tissue": 100.0,
+            "energy": 440.271041318768
+          }
+        }
+      ]
+    }
+  ],
+  "production_probe": {
+    "npc_b": "E",
+    "npc_a": "E",
+    "npc_d": "E",
+    "npc_c": "E"
+  },
+  "actual_ordinary_after_agreement": [
+    {
+      "actor": "npc_a",
+      "record": {
+        "call_id": "camp-intent:npc_a:18766000000",
+        "packet": {
+          "offered": [
+            {
+              "quantity": 1,
+              "word": "C"
+            }
+          ],
+          "quantity": 1,
+          "word": "C",
+          "role": "sell",
+          "processing": []
+        },
+        "us": 18766000000,
+        "word": "C",
+        "role": "sell",
+        "event": "call_spoken"
+      }
+    },
+    {
+      "actor": "npc_b",
+      "record": {
+        "call_id": "camp-intent:npc_b:18558000000",
+        "packet": {
+          "offered": [
+            {
+              "quantity": 1,
+              "word": "C"
+            }
+          ],
+          "quantity": 1,
+          "word": "C",
+          "role": "sell",
+          "processing": []
+        },
+        "us": 18558000000,
+        "word": "C",
+        "role": "sell",
+        "event": "call_spoken"
+      }
+    },
+    {
+      "actor": "npc_c",
+      "record": {
+        "call_id": "camp-intent:npc_c:18625000000",
+        "packet": {
+          "offered": [
+            {
+              "quantity": 1,
+              "word": "C"
+            }
+          ],
+          "quantity": 1,
+          "word": "C",
+          "role": "sell",
+          "processing": []
+        },
+        "us": 18625000000,
+        "word": "C",
+        "role": "sell",
+        "event": "call_spoken"
+      }
+    }
+  ],
+  "ordinary_agreed_fruit_use_count": 0,
+  "caveats": [
+    "Production probe runs on a copy and is not spontaneous speech.",
+    "Day 3 review incomplete; previous day agreement retained.",
+    "Confirmed learners repeat replies while waiting for missing members.",
+    "Single run, compilation and saves included; no performance A/B.",
+    "Save/resume equivalence tested locally, not by splitting this full run.",
+    "Evidence includes only last 8 teacher / 6 actor meeting records per day; full run artifacts retain recorded histories."
+  ],
+  "day3_review_diagnosis": {
+    "actor": "npc_c",
+    "day": 3,
+    "window_seconds": 1800,
+    "sleep": 1662,
+    "sleep_start": 1,
+    "home_walk": 128,
+    "home_scan": 8,
+    "retrieve": 1,
+    "meeting_actions": 0,
+    "joined": 5,
+    "preparation_seconds": 38,
+    "reason": "Existing capacity home/sleep selection took priority; not evidence of semantic failure or severe fatigue.",
+    "repeated_point_replies_day3": {
+      "npc_a": 157,
+      "npc_b": 160,
+      "npc_c": 0,
+      "npc_d": 82
+    }
+  }
+}
