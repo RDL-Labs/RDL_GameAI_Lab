@@ -1,0 +1,6337 @@
+{
+  "date": "2026-12-02",
+  "source_commit": "31ccb90512dce0349bb6822e721dc46902ae3ca1",
+  "run_output": "C:/Users/ken_m/Documents/Codex/symbol-consensus-decay-lw-30d-20261202",
+  "timing": {
+    "source_commit": "31ccb90512dce0349bb6822e721dc46902ae3ca1",
+    "output": "C:/Users/ken_m/Documents/Codex/symbol-consensus-decay-lw-30d-20261202",
+    "days": 30,
+    "exit_code": 0,
+    "started_utc": "2026-12-02T07:19:20.320898Z",
+    "ended_utc": "2026-12-02T08:05:27.0437114Z",
+    "worker_seconds": 2766.7228134,
+    "native_main_seconds": 2715.3283008,
+    "native_main_bytes": 504583408898,
+    "native_main_gc_seconds": 88.6152425,
+    "integrated_measurement": {
+      "gc_seconds": 75.5250502,
+      "process_peak_rss_bytes": 3496333312,
+      "compilation_included": true,
+      "call_seconds": 2639.6058354,
+      "allocated_bytes": 482233426701
+    },
+    "integration_checks": 1520,
+    "checkpoint_timing_scope": "file modification gaps, including saving and interday work; not isolated day CPU measurements",
+    "checkpoint_intervals": [
+      {
+        "day": 2,
+        "checkpoint_gap_seconds": 70.8149284,
+        "checkpoint_bytes": 10320433
+      },
+      {
+        "day": 3,
+        "checkpoint_gap_seconds": 24.9755424,
+        "checkpoint_bytes": 13246340
+      },
+      {
+        "day": 4,
+        "checkpoint_gap_seconds": 20.7671013,
+        "checkpoint_bytes": 16273670
+      },
+      {
+        "day": 5,
+        "checkpoint_gap_seconds": 46.564664,
+        "checkpoint_bytes": 20064940
+      },
+      {
+        "day": 6,
+        "checkpoint_gap_seconds": 88.411521,
+        "checkpoint_bytes": 25082212
+      },
+      {
+        "day": 7,
+        "checkpoint_gap_seconds": 123.5009592,
+        "checkpoint_bytes": 30184493
+      },
+      {
+        "day": 8,
+        "checkpoint_gap_seconds": 55.8775747,
+        "checkpoint_bytes": 34350006
+      },
+      {
+        "day": 9,
+        "checkpoint_gap_seconds": 78.4482611,
+        "checkpoint_bytes": 39033557
+      },
+      {
+        "day": 10,
+        "checkpoint_gap_seconds": 46.0797575,
+        "checkpoint_bytes": 43151318
+      },
+      {
+        "day": 11,
+        "checkpoint_gap_seconds": 51.1941427,
+        "checkpoint_bytes": 47586710
+      },
+      {
+        "day": 12,
+        "checkpoint_gap_seconds": 79.9895,
+        "checkpoint_bytes": 52065134
+      },
+      {
+        "day": 13,
+        "checkpoint_gap_seconds": 33.1876624,
+        "checkpoint_bytes": 56090495
+      },
+      {
+        "day": 14,
+        "checkpoint_gap_seconds": 114.6802531,
+        "checkpoint_bytes": 62648398
+      },
+      {
+        "day": 15,
+        "checkpoint_gap_seconds": 81.3012806,
+        "checkpoint_bytes": 66640894
+      },
+      {
+        "day": 16,
+        "checkpoint_gap_seconds": 47.0416876,
+        "checkpoint_bytes": 71406896
+      },
+      {
+        "day": 17,
+        "checkpoint_gap_seconds": 85.8726093,
+        "checkpoint_bytes": 77660597
+      },
+      {
+        "day": 18,
+        "checkpoint_gap_seconds": 73.8030226,
+        "checkpoint_bytes": 82033314
+      },
+      {
+        "day": 19,
+        "checkpoint_gap_seconds": 109.8321256,
+        "checkpoint_bytes": 87692441
+      },
+      {
+        "day": 20,
+        "checkpoint_gap_seconds": 80.8394959,
+        "checkpoint_bytes": 92985675
+      },
+      {
+        "day": 21,
+        "checkpoint_gap_seconds": 60.5069297,
+        "checkpoint_bytes": 98355898
+      },
+      {
+        "day": 22,
+        "checkpoint_gap_seconds": 124.3996268,
+        "checkpoint_bytes": 104343207
+      },
+      {
+        "day": 23,
+        "checkpoint_gap_seconds": 105.5304146,
+        "checkpoint_bytes": 109935176
+      },
+      {
+        "day": 24,
+        "checkpoint_gap_seconds": 39.2618571,
+        "checkpoint_bytes": 114792186
+      },
+      {
+        "day": 25,
+        "checkpoint_gap_seconds": 91.0880974,
+        "checkpoint_bytes": 120513866
+      },
+      {
+        "day": 26,
+        "checkpoint_gap_seconds": 123.7385264,
+        "checkpoint_bytes": 129048159
+      },
+      {
+        "day": 27,
+        "checkpoint_gap_seconds": 195.9411825,
+        "checkpoint_bytes": 134118552
+      },
+      {
+        "day": 28,
+        "checkpoint_gap_seconds": 97.2051714,
+        "checkpoint_bytes": 139857933
+      },
+      {
+        "day": 29,
+        "checkpoint_gap_seconds": 108.8320112,
+        "checkpoint_bytes": 145826576
+      },
+      {
+        "day": 30,
+        "checkpoint_gap_seconds": 87.2802044,
+        "checkpoint_bytes": 152007498
+      }
+    ],
+    "checkpoint_bytes_total": 2182656213.0
+  },
+  "language": {
+    "scope": "Read-only analysis of completed 30-day frozen run; no simulation executed; days shown 1-based, raw sleep day fields are 0-based.",
+    "source_commit": "31ccb90512dce0349bb6822e721dc46902ae3ca1",
+    "files": [
+      "symbol_consensus_verified.json",
+      "symbol_mb_language_verified.json",
+      "alphabet_language_verified.json"
+    ],
+    "days": 30,
+    "record_limit": 128,
+    "cross_validation": {
+      "actor_day_rows_checked": 120,
+      "consensus_symbol_language_exact_match": true,
+      "alphabet_records_counters_exact_match": true,
+      "all_daily_record_tallies_equal_cumulative_counters": true,
+      "all_daily_counter_deltas_match": true,
+      "full_ordinary_language_log_retained": true,
+      "final_sleep_records_equal_cumulative_reviews": true,
+      "final_forgotten_list_counts_equal_cumulative_forgotten_counters": true
+    },
+    "consensus": {
+      "word": "E",
+      "fruit_kind": 1,
+      "first_all_agreed_day": 2,
+      "all_four_live_E_agreements_on_every_day_end_2_through_30": true,
+      "fully_announced_rounds": [
+        {
+          "round": 1,
+          "day": 2
+        },
+        {
+          "round": 2,
+          "day": 4
+        },
+        {
+          "round": 3,
+          "day": 5
+        },
+        {
+          "round": 4,
+          "day": 10
+        },
+        {
+          "round": 5,
+          "day": 13
+        },
+        {
+          "round": 6,
+          "day": 14
+        },
+        {
+          "round": 7,
+          "day": 17
+        },
+        {
+          "round": 8,
+          "day": 18
+        },
+        {
+          "round": 9,
+          "day": 19
+        },
+        {
+          "round": 10,
+          "day": 20
+        },
+        {
+          "round": 11,
+          "day": 24
+        },
+        {
+          "round": 12,
+          "day": 28
+        }
+      ],
+      "final_round": 13,
+      "final_confirmed": [
+        "npc_a",
+        "npc_b",
+        "npc_c"
+      ],
+      "final_missing": [
+        "npc_d"
+      ],
+      "final_announced": [],
+      "retained_agreement_round": 12,
+      "teacher_public_reply_confirmed_total": 5409,
+      "actor_agreement_observed_total": 48
+    },
+    "actors": {
+      "npc_a": {
+        "completed_sleep_reviews": 27,
+        "review_missing_days": [
+          1,
+          14,
+          26
+        ],
+        "forgotten_link_events": 10,
+        "final_active_links": 2,
+        "final_inactive_links": 10,
+        "active_names": [
+          {
+            "word": "D",
+            "kind": "7",
+            "domain": "object",
+            "support": 0.13421772800000006
+          },
+          {
+            "word": "E",
+            "kind": "1",
+            "domain": "object",
+            "support": 650.7072000000001
+          }
+        ],
+        "fruit_links": [
+          {
+            "word": "Y",
+            "active": false,
+            "support": 0.08589934592000005,
+            "forgotten_day": 13
+          },
+          {
+            "word": "E",
+            "active": true,
+            "support": 650.7072000000001,
+            "forgotten_day": null
+          }
+        ],
+        "forgotten_then_active": [],
+        "closed_proposals": [
+          "teacher_robot:name-round:1",
+          "teacher_robot:name-round:10",
+          "teacher_robot:name-round:11",
+          "teacher_robot:name-round:2",
+          "teacher_robot:name-round:3",
+          "teacher_robot:name-round:4",
+          "teacher_robot:name-round:5",
+          "teacher_robot:name-round:6",
+          "teacher_robot:name-round:7",
+          "teacher_robot:name-round:8",
+          "teacher_robot:name-round:9"
+        ],
+        "meeting_counters": {
+          "action_rest": 15594,
+          "joined": 147,
+          "present_observed": 1506,
+          "point_reply": 1501,
+          "action_walk": 166,
+          "action_scan": 26,
+          "question": 1,
+          "released": 147,
+          "teacher_ack_observed": 1505,
+          "agreement_observed": 12
+        },
+        "ordinary_spoken_total": 13,
+        "ordinary_e_spoken_total": 3,
+        "ordinary_e_understood_total": 4,
+        "language_record_count": 79,
+        "language_counter_sum": 79,
+        "language_counters": {
+          "call_spoken": 6,
+          "reply_spoken": 3,
+          "symbol_named": 3,
+          "call_unknown": 1,
+          "sale_reply_spoken": 4,
+          "meeting_counter": 2,
+          "call_understood": 11,
+          "sleep_name_review": 27,
+          "sale_reply_understood": 1,
+          "learned_observation": 14,
+          "reply_understood": 1,
+          "trade_outcome_declined": 2,
+          "meeting_bind": 4
+        }
+      },
+      "npc_b": {
+        "completed_sleep_reviews": 30,
+        "review_missing_days": [],
+        "forgotten_link_events": 11,
+        "final_active_links": 3,
+        "final_inactive_links": 11,
+        "active_names": [
+          {
+            "word": "T",
+            "kind": "7",
+            "domain": "object",
+            "support": 0.8
+          },
+          {
+            "word": "I",
+            "kind": "3",
+            "domain": "object",
+            "support": 0.5120000000000001
+          },
+          {
+            "word": "E",
+            "kind": "1",
+            "domain": "object",
+            "support": 971.8767104000001
+          }
+        ],
+        "fruit_links": [
+          {
+            "word": "L",
+            "active": false,
+            "support": 0.08589934592000005,
+            "forgotten_day": 12
+          },
+          {
+            "word": "E",
+            "active": true,
+            "support": 971.8767104000001,
+            "forgotten_day": null
+          }
+        ],
+        "forgotten_then_active": [],
+        "closed_proposals": [
+          "teacher_robot:name-round:1",
+          "teacher_robot:name-round:10",
+          "teacher_robot:name-round:11",
+          "teacher_robot:name-round:2",
+          "teacher_robot:name-round:3",
+          "teacher_robot:name-round:4",
+          "teacher_robot:name-round:5",
+          "teacher_robot:name-round:6",
+          "teacher_robot:name-round:7",
+          "teacher_robot:name-round:8",
+          "teacher_robot:name-round:9"
+        ],
+        "meeting_counters": {
+          "action_rest": 20537,
+          "joined": 102,
+          "present_observed": 1995,
+          "point_reply": 1993,
+          "action_walk": 136,
+          "action_scan": 27,
+          "question": 1,
+          "released": 102,
+          "teacher_ack_observed": 1995,
+          "agreement_observed": 12
+        },
+        "ordinary_spoken_total": 9,
+        "ordinary_e_spoken_total": 0,
+        "ordinary_e_understood_total": 4,
+        "language_record_count": 81,
+        "language_counter_sum": 81,
+        "language_counters": {
+          "call_spoken": 5,
+          "reply_spoken": 2,
+          "symbol_named": 5,
+          "sale_reply_spoken": 2,
+          "meeting_counter": 2,
+          "call_understood": 15,
+          "sleep_name_review": 30,
+          "trade_outcome_exchanged": 1,
+          "learned_observation": 14,
+          "reply_understood": 1,
+          "trade_outcome_declined": 1,
+          "meeting_bind": 3
+        }
+      },
+      "npc_c": {
+        "completed_sleep_reviews": 29,
+        "review_missing_days": [
+          2
+        ],
+        "forgotten_link_events": 10,
+        "final_active_links": 3,
+        "final_inactive_links": 9,
+        "active_names": [
+          {
+            "word": "Y",
+            "kind": "3",
+            "domain": "object",
+            "support": 0.8687194767360001
+          },
+          {
+            "word": "K",
+            "kind": "7",
+            "domain": "object",
+            "support": 0.8
+          },
+          {
+            "word": "E",
+            "kind": "1",
+            "domain": "object",
+            "support": 681.1235840000002
+          }
+        ],
+        "fruit_links": [
+          {
+            "word": "E",
+            "active": true,
+            "support": 681.1235840000002,
+            "forgotten_day": null
+          }
+        ],
+        "forgotten_then_active": [
+          {
+            "word": "Y",
+            "forgotten_day": 28,
+            "kind": "3"
+          }
+        ],
+        "closed_proposals": [
+          "teacher_robot:name-round:1",
+          "teacher_robot:name-round:10",
+          "teacher_robot:name-round:11",
+          "teacher_robot:name-round:2",
+          "teacher_robot:name-round:3",
+          "teacher_robot:name-round:4",
+          "teacher_robot:name-round:5",
+          "teacher_robot:name-round:6",
+          "teacher_robot:name-round:7",
+          "teacher_robot:name-round:8",
+          "teacher_robot:name-round:9"
+        ],
+        "meeting_counters": {
+          "action_rest": 13669,
+          "joined": 156,
+          "present_observed": 1307,
+          "point_reply": 1301,
+          "action_walk": 102,
+          "action_scan": 25,
+          "question": 1,
+          "released": 156,
+          "teacher_ack_observed": 1307,
+          "agreement_observed": 12
+        },
+        "ordinary_spoken_total": 6,
+        "ordinary_e_spoken_total": 1,
+        "ordinary_e_understood_total": 4,
+        "language_record_count": 78,
+        "language_counter_sum": 78,
+        "language_counters": {
+          "call_spoken": 6,
+          "symbol_named": 4,
+          "call_unknown": 3,
+          "meeting_counter": 1,
+          "call_understood": 12,
+          "sleep_name_review": 29,
+          "sale_reply_understood": 3,
+          "learned_observation": 14,
+          "reply_understood": 2,
+          "trade_outcome_declined": 3,
+          "meeting_bind": 1
+        }
+      },
+      "npc_d": {
+        "completed_sleep_reviews": 28,
+        "review_missing_days": [
+          17,
+          26
+        ],
+        "forgotten_link_events": 10,
+        "final_active_links": 4,
+        "final_inactive_links": 9,
+        "active_names": [
+          {
+            "word": "X",
+            "kind": "8",
+            "domain": "object",
+            "support": 1
+          },
+          {
+            "word": "R",
+            "kind": "7",
+            "domain": "object",
+            "support": 0.10737418240000006
+          },
+          {
+            "word": "C",
+            "kind": "3",
+            "domain": "object",
+            "support": 0.8703687441776641
+          },
+          {
+            "word": "E",
+            "kind": "1",
+            "domain": "object",
+            "support": 79.54346588241924
+          }
+        ],
+        "fruit_links": [
+          {
+            "word": "Q",
+            "active": false,
+            "support": 0.08589934592000005,
+            "forgotten_day": 12
+          },
+          {
+            "word": "E",
+            "active": true,
+            "support": 79.54346588241924,
+            "forgotten_day": null
+          }
+        ],
+        "forgotten_then_active": [
+          {
+            "word": "C",
+            "forgotten_day": 16,
+            "kind": "3"
+          }
+        ],
+        "closed_proposals": [
+          "teacher_robot:name-round:1",
+          "teacher_robot:name-round:10",
+          "teacher_robot:name-round:11",
+          "teacher_robot:name-round:2",
+          "teacher_robot:name-round:3",
+          "teacher_robot:name-round:4",
+          "teacher_robot:name-round:5",
+          "teacher_robot:name-round:6",
+          "teacher_robot:name-round:7",
+          "teacher_robot:name-round:8",
+          "teacher_robot:name-round:9"
+        ],
+        "meeting_counters": {
+          "action_rest": 6678,
+          "joined": 126,
+          "present_observed": 616,
+          "point_reply": 614,
+          "action_walk": 96,
+          "action_scan": 16,
+          "question": 1,
+          "released": 126,
+          "teacher_ack_observed": 616,
+          "agreement_observed": 12
+        },
+        "ordinary_spoken_total": 13,
+        "ordinary_e_spoken_total": 4,
+        "ordinary_e_understood_total": 2,
+        "language_record_count": 75,
+        "language_counter_sum": 75,
+        "language_counters": {
+          "call_spoken": 12,
+          "reply_spoken": 1,
+          "symbol_named": 5,
+          "call_unknown": 1,
+          "meeting_counter": 2,
+          "call_understood": 7,
+          "sleep_name_review": 28,
+          "sale_reply_understood": 2,
+          "learned_observation": 14,
+          "reply_understood": 2,
+          "trade_outcome_declined": 1
+        }
+      }
+    },
+    "ordinary_language": {
+      "all_spoken_events": 41,
+      "all_spoken_by_type": {
+        "reply_spoken": 6,
+        "call_spoken": 29,
+        "sale_reply_spoken": 6
+      },
+      "fruit_E_spoken_events": 8,
+      "fruit_E_spoken_by_type": {
+        "sale_reply_spoken": 1,
+        "reply_spoken": 2,
+        "call_spoken": 5
+      },
+      "fruit_E_distinct_calls": 5,
+      "fruit_E_spoken_days": [
+        7,
+        18,
+        19
+      ],
+      "fruit_E_spoken_events_after_day19": 0,
+      "fruit_E_interpretations": 14,
+      "fruit_E_interpretations_by_type": {
+        "call_understood": 11,
+        "sale_reply_understood": 1,
+        "reply_understood": 2
+      },
+      "fruit_E_all_interpreted_kinds": [
+        1
+      ],
+      "events": [
+        {
+          "actor": "npc_a",
+          "day": 7,
+          "event": "sale_reply_spoken",
+          "us": 107933000000,
+          "call_id": "camp-intent:npc_c:107932000000",
+          "peer": "npc_c",
+          "word": "E",
+          "packet": null
+        },
+        {
+          "actor": "npc_a",
+          "day": 18,
+          "event": "reply_spoken",
+          "us": 294521000000,
+          "call_id": "camp-call:npc_d:294520000000",
+          "peer": "npc_d",
+          "word": "E",
+          "packet": {
+            "offered": [
+              {
+                "quantity": 1,
+                "word": "E"
+              }
+            ],
+            "cost": 0,
+            "output_word": "E",
+            "delivered_word": "E",
+            "mode": "direct",
+            "wanted_word": null,
+            "input_word": "E"
+          }
+        },
+        {
+          "actor": "npc_a",
+          "day": 18,
+          "event": "reply_spoken",
+          "us": 294556000000,
+          "call_id": "camp-call:npc_d:294555000000",
+          "peer": "npc_d",
+          "word": "E",
+          "packet": {
+            "offered": [
+              {
+                "quantity": 1,
+                "word": "E"
+              }
+            ],
+            "cost": 0,
+            "output_word": "E",
+            "delivered_word": "E",
+            "mode": "direct",
+            "wanted_word": null,
+            "input_word": "E"
+          }
+        },
+        {
+          "actor": "npc_c",
+          "day": 7,
+          "event": "call_spoken",
+          "us": 107932000000,
+          "call_id": "camp-intent:npc_c:107932000000",
+          "peer": null,
+          "word": "E",
+          "packet": {
+            "offered": [
+              {
+                "quantity": 1,
+                "word": "E"
+              }
+            ],
+            "quantity": 1,
+            "word": "E",
+            "role": "sell",
+            "processing": []
+          }
+        },
+        {
+          "actor": "npc_d",
+          "day": 18,
+          "event": "call_spoken",
+          "us": 294520000000,
+          "call_id": "camp-call:npc_d:294520000000",
+          "peer": null,
+          "word": "E",
+          "packet": {
+            "offered": [],
+            "word": "E",
+            "role": "buy",
+            "processing": []
+          }
+        },
+        {
+          "actor": "npc_d",
+          "day": 18,
+          "event": "call_spoken",
+          "us": 294555000000,
+          "call_id": "camp-call:npc_d:294555000000",
+          "peer": null,
+          "word": "E",
+          "packet": {
+            "offered": [],
+            "word": "E",
+            "role": "buy",
+            "processing": []
+          }
+        },
+        {
+          "actor": "npc_d",
+          "day": 18,
+          "event": "call_spoken",
+          "us": 294760000000,
+          "call_id": "camp-call:npc_d:294760000000",
+          "peer": null,
+          "word": "E",
+          "packet": {
+            "offered": [],
+            "word": "E",
+            "role": "buy",
+            "processing": []
+          }
+        },
+        {
+          "actor": "npc_d",
+          "day": 19,
+          "event": "call_spoken",
+          "us": 315248000000,
+          "call_id": "camp-call:npc_d:315248000000",
+          "peer": null,
+          "word": "E",
+          "packet": {
+            "offered": [],
+            "word": "E",
+            "role": "buy",
+            "processing": []
+          }
+        }
+      ]
+    },
+    "post_run_probe": {
+      "npc_b": "E",
+      "npc_a": "E",
+      "npc_d": "E",
+      "npc_c": "E"
+    },
+    "limits": [
+      "Teacher, symbol-memory, and agreement histories are capped at 128 and repeat across daily snapshots. Their retained rows are not full histories and were not summed. Meeting counts use final cumulative counters; rounds use teacher/day state.",
+      "Ordinary alphabet-language histories are also capped at 128, but all 120 actor/day event tallies equal cumulative counters. Final lengths A79 B81 C78 D75, so complete histories for these logged event types are retained.",
+      "Eight spoken events means call/reply packets, not eight word-token occurrences or eight completed trades. The two direct replies carry E in multiple packet fields and count once each.",
+      "Four post-run E productions are deep-copy adapter probes; excluded from simulated spontaneous speech and meeting counts.",
+      "Daily retention is established at each day-end snapshot, not by a complete continuous-time memory audit. Repeated teacher scaffolding rehearses E; these results do not show retention without meetings.",
+      "Cumulative forgotten-link events differ from current inactive links because C:Y(kind3) and D:C(kind3) were later active again. Names may map to multiple target links; count name-target links, not letters."
+    ],
+    "daily": [
+      {
+        "day": 1,
+        "teacher": {
+          "round": 1,
+          "word": "E",
+          "confirmed": [],
+          "announced": [],
+          "public_reply_confirmed_total": 0
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [],
+            "completed_reviews": 0,
+            "new_reviews": 0,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y"
+            ]
+          },
+          "npc_b": {
+            "agreement": [],
+            "completed_reviews": 1,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L"
+            ]
+          },
+          "npc_c": {
+            "agreement": [],
+            "completed_reviews": 1,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 8,
+            "inactive_links": 0,
+            "active_fruit_words": []
+          },
+          "npc_d": {
+            "agreement": [],
+            "completed_reviews": 1,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q"
+            ]
+          }
+        }
+      },
+      {
+        "day": 2,
+        "teacher": {
+          "round": 1,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 215
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 1,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 2,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 1,
+            "new_reviews": 0,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 2,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 3,
+        "teacher": {
+          "round": 2,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_d"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 614
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 2,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 3,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 2,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 1
+              }
+            ],
+            "completed_reviews": 3,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 4,
+        "teacher": {
+          "round": 2,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 673
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 2
+              }
+            ],
+            "completed_reviews": 3,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 2
+              }
+            ],
+            "completed_reviews": 4,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 2
+              }
+            ],
+            "completed_reviews": 3,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 2
+              }
+            ],
+            "completed_reviews": 4,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 5,
+        "teacher": {
+          "round": 3,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 809
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 4,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 5,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 4,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 5,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 6,
+        "teacher": {
+          "round": 4,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 1063
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 5,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 6,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 5,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 6,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 7,
+        "teacher": {
+          "round": 4,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 1431
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 6,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 7,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 6,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 7,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 8,
+        "teacher": {
+          "round": 4,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 1594
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 7,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 8,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 7,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 8,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 9,
+        "teacher": {
+          "round": 4,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 1841
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 8,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 9,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 8,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 3
+              }
+            ],
+            "completed_reviews": 9,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 10,
+        "teacher": {
+          "round": 4,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 2021
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 4
+              }
+            ],
+            "completed_reviews": 9,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 4
+              }
+            ],
+            "completed_reviews": 10,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 4
+              }
+            ],
+            "completed_reviews": 9,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 4
+              }
+            ],
+            "completed_reviews": 10,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 11,
+        "teacher": {
+          "round": 5,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 2314
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 4
+              }
+            ],
+            "completed_reviews": 10,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 11,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "L",
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 10,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 11,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Q",
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 12,
+        "teacher": {
+          "round": 5,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 2314
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 4
+              }
+            ],
+            "completed_reviews": 11,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 10,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "Y",
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 12,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 3,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 11,
+            "new_reviews": 1,
+            "forgotten_links_total": 0,
+            "new_forgotten_links": 0,
+            "active_links": 9,
+            "inactive_links": 0,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 12,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 3,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 13,
+        "teacher": {
+          "round": 5,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 2314
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 12,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 3,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 13,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 12,
+            "new_reviews": 1,
+            "forgotten_links_total": 2,
+            "new_forgotten_links": 2,
+            "active_links": 7,
+            "inactive_links": 2,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 5
+              }
+            ],
+            "completed_reviews": 13,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 14,
+        "teacher": {
+          "round": 6,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 2460
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 12,
+            "new_reviews": 0,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 14,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 13,
+            "new_reviews": 1,
+            "forgotten_links_total": 2,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 2,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 14,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 15,
+        "teacher": {
+          "round": 7,
+          "word": "E",
+          "confirmed": [
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 2711
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 13,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 15,
+            "new_reviews": 1,
+            "forgotten_links_total": 7,
+            "new_forgotten_links": 4,
+            "active_links": 3,
+            "inactive_links": 7,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 14,
+            "new_reviews": 1,
+            "forgotten_links_total": 2,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 2,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 15,
+            "new_reviews": 1,
+            "forgotten_links_total": 7,
+            "new_forgotten_links": 4,
+            "active_links": 3,
+            "inactive_links": 7,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 16,
+        "teacher": {
+          "round": 7,
+          "word": "E",
+          "confirmed": [
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 3073
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 14,
+            "new_reviews": 1,
+            "forgotten_links_total": 3,
+            "new_forgotten_links": 0,
+            "active_links": 7,
+            "inactive_links": 3,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 16,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 15,
+            "new_reviews": 1,
+            "forgotten_links_total": 6,
+            "new_forgotten_links": 4,
+            "active_links": 3,
+            "inactive_links": 6,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 6
+              }
+            ],
+            "completed_reviews": 16,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 17,
+        "teacher": {
+          "round": 7,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 3225
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 7
+              }
+            ],
+            "completed_reviews": 15,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 5,
+            "active_links": 2,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 7
+              }
+            ],
+            "completed_reviews": 17,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 7
+              }
+            ],
+            "completed_reviews": 16,
+            "new_reviews": 1,
+            "forgotten_links_total": 7,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 7,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 7
+              }
+            ],
+            "completed_reviews": 16,
+            "new_reviews": 0,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 2,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 18,
+        "teacher": {
+          "round": 8,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 3421
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 8
+              }
+            ],
+            "completed_reviews": 16,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 8
+              }
+            ],
+            "completed_reviews": 18,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 8
+              }
+            ],
+            "completed_reviews": 17,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 8
+              }
+            ],
+            "completed_reviews": 17,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 19,
+        "teacher": {
+          "round": 9,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 3713
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 9
+              }
+            ],
+            "completed_reviews": 17,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 9
+              }
+            ],
+            "completed_reviews": 19,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 9
+              }
+            ],
+            "completed_reviews": 18,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 9
+              }
+            ],
+            "completed_reviews": 18,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 20,
+        "teacher": {
+          "round": 10,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 3922
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 18,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 20,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 19,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 19,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 21,
+        "teacher": {
+          "round": 11,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 4309
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 19,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 21,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 20,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 20,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 22,
+        "teacher": {
+          "round": 11,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 4574
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 20,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 22,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 21,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 21,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 23,
+        "teacher": {
+          "round": 11,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 4576
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 21,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 23,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 10
+              }
+            ],
+            "completed_reviews": 22,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 22,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 24,
+        "teacher": {
+          "round": 11,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 4577
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 22,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 24,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 23,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 23,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 25,
+        "teacher": {
+          "round": 12,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 4896
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 23,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 25,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 24,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 24,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 26,
+        "teacher": {
+          "round": 12,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 4968
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 23,
+            "new_reviews": 0,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 26,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 25,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 24,
+            "new_reviews": 0,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 27,
+        "teacher": {
+          "round": 12,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 4968
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 11
+              }
+            ],
+            "completed_reviews": 24,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 27,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 10,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 26,
+            "new_reviews": 1,
+            "forgotten_links_total": 8,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 8,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 25,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 28,
+        "teacher": {
+          "round": 12,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "announced": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+          ],
+          "public_reply_confirmed_total": 4969
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 25,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 28,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 10,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 27,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 26,
+            "new_reviews": 1,
+            "forgotten_links_total": 9,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 29,
+        "teacher": {
+          "round": 13,
+          "word": "E",
+          "confirmed": [
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 5111
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 26,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 10,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 29,
+            "new_reviews": 1,
+            "forgotten_links_total": 11,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 11,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 28,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 27,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 1,
+            "active_links": 2,
+            "inactive_links": 10,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      },
+      {
+        "day": 30,
+        "teacher": {
+          "round": 13,
+          "word": "E",
+          "confirmed": [
+            "npc_a",
+            "npc_b",
+            "npc_c"
+          ],
+          "announced": [],
+          "public_reply_confirmed_total": 5409
+        },
+        "actors": {
+          "npc_a": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 27,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 0,
+            "active_links": 2,
+            "inactive_links": 10,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_b": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 30,
+            "new_reviews": 1,
+            "forgotten_links_total": 11,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 11,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_c": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 29,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 0,
+            "active_links": 3,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          },
+          "npc_d": {
+            "agreement": [
+              {
+                "word": "E",
+                "status": "agreed",
+                "round": 12
+              }
+            ],
+            "completed_reviews": 28,
+            "new_reviews": 1,
+            "forgotten_links_total": 10,
+            "new_forgotten_links": 0,
+            "active_links": 4,
+            "inactive_links": 9,
+            "active_fruit_words": [
+              "E"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "life": {
+    "source_commit": "31ccb90512dce0349bb6822e721dc46902ae3ca1",
+    "source_files": [
+      "run/result.json",
+      "run/summary.json",
+      "completed.json",
+      "alphabet_language_verified.json"
+    ],
+    "scope": "Read-only completed simulation analysis; body uses physical[].body three-nutrient-human-v2; daily counters converted by subtraction",
+    "days": 30,
+    "body_summary": {
+      "samples": 120,
+      "dead_daily_end_count": 0,
+      "incapacitated_daily_end_count": 0,
+      "death_or_incapacitated_status_events": 0,
+      "per_actor": {
+        "npc_a": {
+          "final_body": {
+            "rule": "three-nutrient-human-v2",
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.583894511124136,
+            "fat": 385.7890046527654,
+            "amino": 8.089829345563619
+          },
+          "total_eaten": 80,
+          "unmet_metabolism": 0,
+          "min_dayend_tissue": 99.6454021764944,
+          "min_dayend_mobility": 0.9565738591186128,
+          "zero_meal_days": []
+        },
+        "npc_b": {
+          "final_body": {
+            "rule": "three-nutrient-human-v2",
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.387784422789295,
+            "fat": 380.4864997253948,
+            "amino": 8.466225678120757
+          },
+          "total_eaten": 71,
+          "unmet_metabolism": 0,
+          "min_dayend_tissue": 98.80352561522666,
+          "min_dayend_mobility": 0.893312061979858,
+          "zero_meal_days": [
+            27
+          ]
+        },
+        "npc_c": {
+          "final_body": {
+            "rule": "three-nutrient-human-v2",
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.771984315138678,
+            "fat": 389.8785202978695,
+            "amino": 8.328176814390595
+          },
+          "total_eaten": 72,
+          "unmet_metabolism": 0,
+          "min_dayend_tissue": 100,
+          "min_dayend_mobility": 1,
+          "zero_meal_days": []
+        },
+        "npc_d": {
+          "final_body": {
+            "rule": "three-nutrient-human-v2",
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.11404912702784,
+            "mobility": 0.9822809825405568,
+            "sugar": 23.571407186764397,
+            "fat": 205.73583854868733,
+            "amino": 0.24399569556206718
+          },
+          "total_eaten": 71,
+          "unmet_metabolism": 0,
+          "min_dayend_tissue": 97.06573278311407,
+          "min_dayend_mobility": 0.8935525587643789,
+          "zero_meal_days": [
+            27,
+            28
+          ]
+        }
+      }
+    },
+    "trade": {
+      "cumulative_portable_counts": {
+        "given": 0,
+        "offered": 46,
+        "dropped": 0,
+        "picked_up": 29,
+        "retrieved": 0,
+        "declined": 34,
+        "unavailable": 1,
+        "exchanged": 8,
+        "stored": 0,
+        "expired": 4
+      },
+      "cumulative_negotiation_counts": {
+        "mismatch": 7,
+        "agreed": 8,
+        "started": 39,
+        "adjusted": 7,
+        "ended": 27,
+        "interrupted": 4
+      },
+      "completed_exchange_records": [
+        {
+          "day": 1,
+          "us": 8430000000,
+          "proposer": "npc_a",
+          "target": "npc_b",
+          "give_food": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [],
+          "want_items": []
+        },
+        {
+          "day": 4,
+          "us": 52257000000,
+          "proposer": "npc_c",
+          "target": "npc_a",
+          "give_food": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [],
+          "want_items": []
+        },
+        {
+          "day": 7,
+          "us": 105141000000,
+          "proposer": "npc_b",
+          "target": "npc_c",
+          "give_food": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [],
+          "want_items": [
+            106
+          ]
+        },
+        {
+          "day": 17,
+          "us": 277398000000,
+          "proposer": "npc_c",
+          "target": "npc_a",
+          "give_food": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [],
+          "want_items": [
+            102
+          ]
+        },
+        {
+          "day": 18,
+          "us": 294760000000,
+          "proposer": "npc_a",
+          "target": "npc_c",
+          "give_food": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [],
+          "want_items": []
+        },
+        {
+          "day": 18,
+          "us": 294761000000,
+          "proposer": "npc_d",
+          "target": "npc_c",
+          "give_food": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [],
+          "want_items": [
+            102
+          ]
+        },
+        {
+          "day": 30,
+          "us": 502977000000,
+          "proposer": "npc_b",
+          "target": "npc_a",
+          "give_food": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [],
+          "want_items": []
+        },
+        {
+          "day": 30,
+          "us": 507056000000,
+          "proposer": "npc_a",
+          "target": "npc_c",
+          "give_food": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "give_items": [
+            115,
+            119
+          ],
+          "want_items": []
+        }
+      ],
+      "note": "offered includes 7 counteroffers; 39 negotiation roots, 8 agreed/exchanged. Portable given=0 is not total aid."
+    },
+    "aid": {
+      "cumulative_social_response_counters": {
+        "npc_a": {
+          "requests": 19,
+          "withheld": 0,
+          "experienced": 15,
+          "give": 4,
+          "decisions": 15,
+          "request_decisions": 19,
+          "refuse": 11
+        },
+        "npc_b": {
+          "requests": 20,
+          "withheld": 1,
+          "experienced": 43,
+          "give": 5,
+          "decisions": 43,
+          "request_decisions": 21,
+          "refuse": 38
+        },
+        "npc_c": {
+          "requests": 16,
+          "withheld": 2,
+          "experienced": 18,
+          "give": 10,
+          "decisions": 18,
+          "request_decisions": 18,
+          "refuse": 8
+        },
+        "npc_d": {
+          "requests": 47,
+          "withheld": 0,
+          "experienced": 17,
+          "give": 2,
+          "decisions": 17,
+          "request_decisions": 47,
+          "refuse": 15
+        }
+      },
+      "all_execution_events": {
+        "refuse:expressed": 72,
+        "give:transferred": 50,
+        "retrieve:performed": 38,
+        "give:unavailable": 2
+      },
+      "transferred_events_by_method": {
+        "visual_give": 29,
+        "other_aid": 21
+      },
+      "note": "social response give counter sums to 21; events also include 29 visual_give transfers. 50 transferred execution events in all, plus 2 unavailable give attempts."
+    },
+    "food": {
+      "initial": 283,
+      "added": 269,
+      "consumed": 294,
+      "discarded": 9,
+      "expired_count": 10,
+      "final_ground": 241,
+      "final_ground_by_kind": {
+        "fruit": 75,
+        "meat": 0,
+        "raw_acorn": 108,
+        "acorn_meal": 0,
+        "raw_fish": 58,
+        "spoiled_food": 0,
+        "cooked_fish": 0,
+        "salt_grilled_fish": 0
+      },
+      "final_personal_by_kind": {
+        "npc_b": [
+          3,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "npc_a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npc_d": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npc_c": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "final_inventory": {
+        "npc_b": [],
+        "npc_a": [],
+        "npc_d": [],
+        "npc_c": []
+      },
+      "final_shared": 0,
+      "consumed_by_kind": {
+        "fruit": 61,
+        "meat": 0,
+        "raw_acorn": 58,
+        "acorn_meal": 136,
+        "raw_fish": 0,
+        "spoiled_food": 0,
+        "cooked_fish": 20,
+        "salt_grilled_fish": 19
+      },
+      "world_balance_residual": 0,
+      "min_dayend_ground": 237,
+      "max_dayend_ground": 265,
+      "note": "World stock balance includes unharvested foods (including fish requiring fishing) and spoiled food. Final personal 8 includes one spoiled food; 7 nonspoiled foods remain in stores. Availability at a world site does not establish immediate possession."
+    },
+    "daily": [
+      {
+        "day": 1,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 45,
+            "fat": 377.6554273939462,
+            "amino": 12
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.02982436119746,
+            "fat": 292.5710375675624,
+            "amino": 10.993359301499417
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.044942849723054,
+            "fat": 291.48438487875336,
+            "amino": 11.009122427728165
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.04631890021481,
+            "fat": 326.5270140461911,
+            "amino": 11.064411575184835
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 10,
+          "npc_b": 6,
+          "npc_c": 6,
+          "npc_d": 7
+        },
+        "food": {
+          "eaten_this_day": 29,
+          "ground": 262,
+          "personal": 11,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 14,
+          "dropped": 0,
+          "picked_up": 4,
+          "retrieved": 0,
+          "declined": 13,
+          "unavailable": 0,
+          "exchanged": 1,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 7,
+          "agreed": 1,
+          "started": 7,
+          "adjusted": 7,
+          "ended": 6,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 4,
+          "give:transferred": 5,
+          "retrieve:performed": 2
+        }
+      },
+      {
+        "day": 2,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.17190677984688,
+            "fat": 379.2706343542295,
+            "amino": 8.213737401750299
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.757300773081226,
+            "fat": 316.65811713934,
+            "amino": 7.495196584820644
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.768753899581316,
+            "fat": 360.7526346043945,
+            "amino": 10.444289191244357
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.60520755083537,
+            "fat": 380.17533183806546,
+            "amino": 8.800762861254254
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 2,
+          "npc_c": 4,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 11,
+          "ground": 258,
+          "personal": 10,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 2,
+          "retrieve:performed": 1,
+          "give:transferred": 1
+        }
+      },
+      {
+        "day": 3,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.600669540595483,
+            "fat": 385.7825143664547,
+            "amino": 9.971909662523373
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.38973914810681,
+            "fat": 384.9521968882022,
+            "amino": 9.755036044896343
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.80878500521952,
+            "fat": 348.15276761823515,
+            "amino": 7.3434215554463425
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.41457276555273,
+            "fat": 363.87440716283396,
+            "amino": 3.982061390381323
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 4,
+          "npc_b": 4,
+          "npc_c": 1,
+          "npc_d": 1
+        },
+        "food": {
+          "eaten_this_day": 10,
+          "ground": 265,
+          "personal": 6,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "retrieve:performed": 2,
+          "give:transferred": 2,
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 4,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.7483607098873,
+            "fat": 376.8543821790118,
+            "amino": 7.485758138159585
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.157170895883993,
+            "fat": 370.1515421131271,
+            "amino": 6.099008846923168
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.12392243215678,
+            "fat": 334.7652423040029,
+            "amino": 3.7988342124230083
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.9640972222198,
+            "mobility": 0.9992819444443961,
+            "sugar": 21.684066135933005,
+            "fat": 348.65989061237246,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 1,
+          "npc_c": 1,
+          "npc_d": 1
+        },
+        "food": {
+          "eaten_this_day": 5,
+          "ground": 264,
+          "personal": 8,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 1,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 1,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 1,
+          "started": 1,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "retrieve:performed": 2,
+          "give:transferred": 3
+        }
+      },
+      {
+        "day": 5,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.98552364417655,
+            "fat": 378.3048056678126,
+            "amino": 6.80486314360159
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.090025342559688,
+            "fat": 356.10404928715167,
+            "amino": 2.419601085405445
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.61644600531556,
+            "fat": 389.37839449917846,
+            "amino": 10.775980599780793
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.34557732013973,
+            "fat": 380.3318511934366,
+            "amino": 1.4662935952644398
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 1,
+          "npc_c": 4,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 10,
+          "ground": 262,
+          "personal": 7,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 1,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "give:transferred": 1,
+          "retrieve:performed": 1,
+          "give:unavailable": 1
+        }
+      },
+      {
+        "day": 6,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.777505706356347,
+            "fat": 377.0280340090862,
+            "amino": 7.5413001829201285
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 27.99439742550735,
+            "fat": 362.68822330381204,
+            "amino": 3.7655115901658323
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.508958529845977,
+            "fat": 381.69647982022406,
+            "amino": 8.639754636755663
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.098119050665392,
+            "fat": 390.8857082012645,
+            "amino": 7.968628513721683
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 2,
+          "npc_c": 3,
+          "npc_d": 4
+        },
+        "food": {
+          "eaten_this_day": 11,
+          "ground": 263,
+          "personal": 4,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 5,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "retrieve:performed": 3,
+          "give:transferred": 5,
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 7,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.771890733591455,
+            "fat": 382.2644310309279,
+            "amino": 9.064079609361567
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.393597442121486,
+            "fat": 348.86837325912927,
+            "amino": 0.564737761106885
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.541239389761188,
+            "fat": 381.2502946560092,
+            "amino": 8.681189413893737
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.02039786045094,
+            "mobility": 0.899003805269558,
+            "sugar": 20.59958838529939,
+            "fat": 343.0938407941953,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 3,
+          "npc_b": 1,
+          "npc_c": 3,
+          "npc_d": 1
+        },
+        "food": {
+          "eaten_this_day": 8,
+          "ground": 264,
+          "personal": 3,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 5,
+          "dropped": 0,
+          "picked_up": 2,
+          "retrieved": 0,
+          "declined": 4,
+          "unavailable": 0,
+          "exchanged": 1,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 1,
+          "started": 5,
+          "adjusted": 0,
+          "ended": 4,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 1,
+          "retrieve:performed": 1,
+          "give:transferred": 1
+        }
+      },
+      {
+        "day": 8,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.745246068842846,
+            "fat": 376.82850536087443,
+            "amino": 7.484622295494577
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.68045476675762,
+            "fat": 350.08884659090177,
+            "amino": 1.6416063222790638
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.67642449242227,
+            "fat": 362.47731519621385,
+            "amino": 3.5393294840871294
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.90871527777163,
+            "mobility": 0.9981743055554326,
+            "sugar": 21.600058969735475,
+            "fat": 359.2835923405909,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 2,
+          "npc_c": 1,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 7,
+          "ground": 264,
+          "personal": 3,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 9,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 9,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 9,
+          "adjusted": 0,
+          "ended": 9,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "retrieve:performed": 1,
+          "give:transferred": 2,
+          "refuse:expressed": 4
+        }
+      },
+      {
+        "day": 9,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.07510511555729,
+            "fat": 363.65054457142867,
+            "amino": 3.9761752849819416
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.56801392657847,
+            "fat": 389.22031272949476,
+            "amino": 10.665823034139867
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 27.29646714245982,
+            "fat": 394.1870195324522,
+            "amino": 3.257825306269065
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.302448210174333,
+            "fat": 385.8042412690668,
+            "amino": 0.8473902586199857
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 1,
+          "npc_b": 5,
+          "npc_c": 3,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 12,
+          "ground": 249,
+          "personal": 12,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 10,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.081969647661243,
+            "fat": 349.4469131446368,
+            "amino": 0.25672894694915466
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.81799151490676,
+            "fat": 382.62361829446877,
+            "amino": 8.97543370805991
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.82259788336247,
+            "fat": 377.362621418636,
+            "amino": 1.166815852853187
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.680162174070627,
+            "fat": 376.49271020348965,
+            "amino": 0.13148219660247512
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 1,
+          "npc_b": 3,
+          "npc_c": 2,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 8,
+          "ground": 254,
+          "personal": 10,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 1,
+          "dropped": 0,
+          "picked_up": 1,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 1
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 1,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 1
+        },
+        "aid_events": {
+          "retrieve:performed": 2,
+          "give:transferred": 2,
+          "refuse:expressed": 3
+        }
+      },
+      {
+        "day": 11,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.99872768043922,
+            "mobility": 0.9999745536087843,
+            "sugar": 23.403036378352905,
+            "fat": 380.6040493679313,
+            "amino": 0
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.852297672453258,
+            "fat": 377.4726092368272,
+            "amino": 7.677093786794978
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.81427360718977,
+            "fat": 377.2810010924842,
+            "amino": 1.8831206987977473
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.565159986402698,
+            "fat": 381.4936488175553,
+            "amino": 3.257719805675983
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 3,
+          "npc_b": 2,
+          "npc_c": 2,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 10,
+          "ground": 251,
+          "personal": 10,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 4,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 4,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 4,
+          "adjusted": 0,
+          "ended": 4,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "retrieve:performed": 1,
+          "give:transferred": 1
+        }
+      },
+      {
+        "day": 12,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.91917535546945,
+            "fat": 387.20982556127836,
+            "amino": 7.142249401556176
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.028528547862173,
+            "fat": 378.4775594197743,
+            "amino": 7.985901741128311
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 27.137559527121063,
+            "fat": 389.0283222425064,
+            "amino": 4.958085568396697
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.781692417613485,
+            "fat": 377.2007607414729,
+            "amino": 7.462444179943508
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 5,
+          "npc_b": 2,
+          "npc_c": 2,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 11,
+          "ground": 242,
+          "personal": 18,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 1
+        }
+      },
+      {
+        "day": 13,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.342039342187825,
+            "fat": 380.20989509892473,
+            "amino": 8.26233761059816
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.074789537506206,
+            "fat": 365.7512655820365,
+            "amino": 4.555520665710365
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.463984520437787,
+            "fat": 380.8946955982376,
+            "amino": 5.695049581999423
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.97117909613393,
+            "fat": 383.168320209977,
+            "amino": 8.499160991749621
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 1,
+          "npc_c": 2,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 7,
+          "ground": 246,
+          "personal": 17,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {}
+      },
+      {
+        "day": 14,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.96085876648365,
+            "mobility": 0.999217175329673,
+            "sugar": 17.707041876197643,
+            "fat": 386.6080342856014,
+            "amino": 8.492470312147208
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.0284353225433,
+            "fat": 352.15399217202605,
+            "amino": 0.9453166451303778
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.105661017054075,
+            "fat": 368.374880227008,
+            "amino": 2.318555643748692
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 27.0837640351082,
+            "fat": 393.6410340147685,
+            "amino": 11.263064238592587
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 4,
+          "npc_b": 1,
+          "npc_c": 1,
+          "npc_d": 4
+        },
+        "food": {
+          "eaten_this_day": 10,
+          "ground": 248,
+          "personal": 18,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 1,
+          "dropped": 0,
+          "picked_up": 2,
+          "retrieved": 0,
+          "declined": 1,
+          "unavailable": 1,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 1,
+          "adjusted": 0,
+          "ended": 1,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "give:transferred": 2,
+          "retrieve:performed": 1,
+          "refuse:expressed": 3
+        }
+      },
+      {
+        "day": 15,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.6454021764944,
+            "mobility": 0.9565738591186128,
+            "sugar": 14.114300035970759,
+            "fat": 352.033126233499,
+            "amino": 0
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.45256537019562,
+            "fat": 380.7260472496916,
+            "amino": 5.643169683637008
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.786117757925172,
+            "fat": 377.07797530459356,
+            "amino": 3.10100618700208
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.678040597138814,
+            "fat": 389.5778635249866,
+            "amino": 10.770727699396684
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 1,
+          "npc_b": 3,
+          "npc_c": 2,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 9,
+          "ground": 253,
+          "personal": 13,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 1,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 1
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 1,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 1
+        },
+        "aid_events": {
+          "retrieve:performed": 2,
+          "give:transferred": 1,
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 16,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.598385603063054,
+            "fat": 383.3014291776454,
+            "amino": 4.6059642481299345
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.778953209626923,
+            "fat": 377.03671280204065,
+            "amino": 6.542831366604413
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.909687365511754,
+            "fat": 377.8168439657169,
+            "amino": 7.778280341150577
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 20.116778511333735,
+            "fat": 367.52542970068714,
+            "amino": 0.09235563652336816
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 3,
+          "npc_b": 2,
+          "npc_c": 2,
+          "npc_d": 1
+        },
+        "food": {
+          "eaten_this_day": 8,
+          "ground": 255,
+          "personal": 11,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 1,
+          "retrieve:performed": 3,
+          "give:transferred": 2,
+          "give:unavailable": 1
+        }
+      },
+      {
+        "day": 17,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 27.195529418627956,
+            "fat": 393.9312894043603,
+            "amino": 11.385128146746828
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.057094803695986,
+            "fat": 378.7281347859019,
+            "amino": 7.956749450340043
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.908417163665266,
+            "fat": 377.79560553111435,
+            "amino": 7.779476992786267
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 13.557773972513248,
+            "fat": 398.0715260205943,
+            "amino": 10.758200459590624
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 5,
+          "npc_b": 2,
+          "npc_c": 2,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 12,
+          "ground": 251,
+          "personal": 7,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 1,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 1,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 1,
+          "started": 1,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {}
+      },
+      {
+        "day": 18,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.260106793018938,
+            "fat": 379.88373970690776,
+            "amino": 8.233050867734454
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 27.87768963026169,
+            "fat": 395.60291550533367,
+            "amino": 11.745900862888286
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.053650843935806,
+            "fat": 383.56060016583575,
+            "amino": 9.370228444990733
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.085880683335983,
+            "fat": 378.80177743662404,
+            "amino": 8.076068195571793
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 3,
+          "npc_c": 3,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 10,
+          "ground": 252,
+          "personal": 4,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 2,
+          "dropped": 0,
+          "picked_up": 1,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 2,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 2,
+          "started": 2,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "retrieve:performed": 4,
+          "give:transferred": 4,
+          "refuse:expressed": 3
+        }
+      },
+      {
+        "day": 19,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.47674800107461,
+            "fat": 381.06378319179777,
+            "amino": 7.221062758342753
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.171002031187022,
+            "fat": 373.0448032115651,
+            "amino": 6.253145280509176
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.185961982557433,
+            "fat": 369.30464451688437,
+            "amino": 5.755784801940034
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.64850310301287,
+            "mobility": 0.9276982097211222,
+            "sugar": 14.616934182793612,
+            "fat": 370.22995029223034,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 1,
+          "npc_c": 1,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 6,
+          "ground": 254,
+          "personal": 5,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 1,
+          "dropped": 0,
+          "picked_up": 1,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 1
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 1,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 1
+        },
+        "aid_events": {
+          "retrieve:performed": 1
+        }
+      },
+      {
+        "day": 20,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.85527577473248,
+            "fat": 377.5195595386213,
+            "amino": 7.661773079916156
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.041754578640568,
+            "fat": 359.6856492712994,
+            "amino": 2.6909435271543294
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.2947810573466,
+            "fat": 391.4669275910014,
+            "amino": 9.214385149424826
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.99243055555505,
+            "mobility": 0.9998486111111009,
+            "sugar": 22.504078153576387,
+            "fat": 376.49597522309716,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 1,
+          "npc_c": 3,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 8,
+          "ground": 239,
+          "personal": 18,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 1,
+          "dropped": 0,
+          "picked_up": 5,
+          "retrieved": 0,
+          "declined": 1,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 1,
+          "adjusted": 0,
+          "ended": 1,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 4,
+          "retrieve:performed": 2,
+          "give:transferred": 4
+        }
+      },
+      {
+        "day": 21,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.34794001060138,
+            "fat": 380.2463422965968,
+            "amino": 8.439713638990149
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.40857493442716,
+            "fat": 380.53768071788767,
+            "amino": 7.338053505860405
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.021743819346867,
+            "fat": 383.5155389233926,
+            "amino": 9.234873573736621
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.22230663369212,
+            "fat": 379.6537951717389,
+            "amino": 1.5197482365327588
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 3,
+          "npc_c": 2,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 9,
+          "ground": 240,
+          "personal": 18,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "retrieve:performed": 3,
+          "give:transferred": 3,
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 22,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.824812274668393,
+            "fat": 386.81225658905606,
+            "amino": 9.939521318423758
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.83396373288505,
+            "fat": 386.6663340402871,
+            "amino": 9.990405807751367
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.216038940610495,
+            "fat": 388.0875949389749,
+            "amino": 10.42471144751936
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.01498946704008,
+            "fat": 372.1120938889188,
+            "amino": 5.888020432351174
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 3,
+          "npc_b": 4,
+          "npc_c": 3,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 12,
+          "ground": 241,
+          "personal": 12,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 3,
+          "dropped": 0,
+          "picked_up": 5,
+          "retrieved": 0,
+          "declined": 2,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 1
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 3,
+          "adjusted": 0,
+          "ended": 2,
+          "interrupted": 1
+        },
+        "aid_events": {
+          "retrieve:performed": 4,
+          "give:transferred": 4,
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 23,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.154544209929828,
+            "fat": 371.68234319371294,
+            "amino": 6.178618750063092
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.41137602851848,
+            "fat": 380.5547538744873,
+            "amino": 8.546841872529939
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.18391294792022,
+            "fat": 391.1417349313934,
+            "amino": 10.98645407226965
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 17.908430841780724,
+            "fat": 383.575860059048,
+            "amino": 4.106589958568818
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 1,
+          "npc_b": 2,
+          "npc_c": 3,
+          "npc_d": 4
+        },
+        "food": {
+          "eaten_this_day": 10,
+          "ground": 245,
+          "personal": 9,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 24,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.02405687256312,
+            "fat": 358.36882509178554,
+            "amino": 2.6184194615653724
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.244666715406783,
+            "fat": 365.99052412305804,
+            "amino": 3.858247384175098
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.179169132216124,
+            "fat": 373.1445257962954,
+            "amino": 6.274703199944272
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.77401648169176,
+            "mobility": 0.9362541393883237,
+            "sugar": 13.57316753029563,
+            "fat": 364.98569655407624,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 1,
+          "npc_b": 1,
+          "npc_c": 2,
+          "npc_d": 1
+        },
+        "food": {
+          "eaten_this_day": 5,
+          "ground": 245,
+          "personal": 12,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {}
+      },
+      {
+        "day": 25,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.828354326692484,
+            "fat": 374.58726837053075,
+            "amino": 3.438866085049851
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.366599820178244,
+            "fat": 391.6758169268981,
+            "amino": 11.120112834188271
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 26.025706879888848,
+            "fat": 390.6666383815642,
+            "amino": 10.893025242069617
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.454791832936618,
+            "fat": 379.2169828809613,
+            "amino": 4.539927501204138
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 5,
+          "npc_c": 4,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 14,
+          "ground": 237,
+          "personal": 12,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "give:transferred": 2,
+          "refuse:expressed": 3
+        }
+      },
+      {
+        "day": 26,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 45,
+            "fat": 387.8821437344372,
+            "amino": 4.3902034241732615
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.742708124860663,
+            "fat": 377.03129489474014,
+            "amino": 7.143110365602026
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.36002319855414,
+            "fat": 374.4675516072023,
+            "amino": 6.645242554769485
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.95024659539855,
+            "mobility": 0.999004931907971,
+            "sugar": 8.929627432346562,
+            "fat": 380.7739125231042,
+            "amino": 0.29614814732748057
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 3,
+          "npc_b": 2,
+          "npc_c": 1,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 9,
+          "ground": 247,
+          "personal": 8,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 2,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {}
+      },
+      {
+        "day": 27,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.76978971442019,
+            "fat": 377.033310420262,
+            "amino": 5.845455177797718
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 98.80352561522666,
+            "mobility": 0.893312061979858,
+            "sugar": 0,
+            "fat": 306.07040296873316,
+            "amino": 0
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.366956724939268,
+            "fat": 384.8911658704963,
+            "amino": 8.54154190738846
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 98.55560706549345,
+            "mobility": 0.8935525587643789,
+            "sugar": 0,
+            "fat": 292.89665446575583,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 2,
+          "npc_b": 0,
+          "npc_c": 2,
+          "npc_d": 0
+        },
+        "food": {
+          "eaten_this_day": 4,
+          "ground": 249,
+          "personal": 9,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 23
+        }
+      },
+      {
+        "day": 28,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.065909826200595,
+            "fat": 364.08932544301274,
+            "amino": 2.3727276670486144
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 20.02985914649736,
+            "fat": 291.3595695729223,
+            "amino": 1.0395564667831227
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.038520358706776,
+            "fat": 361.4938393085632,
+            "amino": 2.3754855658963274
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 97.22958006844485,
+            "mobility": 0.944591601368897,
+            "sugar": 0,
+            "fat": 210.27240629015563,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 1,
+          "npc_b": 2,
+          "npc_c": 1,
+          "npc_d": 0
+        },
+        "food": {
+          "eaten_this_day": 4,
+          "ground": 252,
+          "personal": 6,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 29,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 20.900257048009106,
+            "fat": 380.0384479406154,
+            "amino": 5.212959318829163
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 28.15569230838702,
+            "fat": 362.5462989842499,
+            "amino": 9.185162917868533
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 22.943296518208538,
+            "fat": 378.0286697860679,
+            "amino": 3.0648029858206325
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 97.06573278311407,
+            "mobility": 0.9413146556622815,
+            "sugar": 7.2572044221764225,
+            "fat": 176.43993775488823,
+            "amino": 0
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 3,
+          "npc_b": 4,
+          "npc_c": 2,
+          "npc_d": 2
+        },
+        "food": {
+          "eaten_this_day": 11,
+          "ground": 240,
+          "personal": 13,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 0,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 0,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 0,
+          "started": 0,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 2
+        }
+      },
+      {
+        "day": 30,
+        "body": {
+          "npc_a": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 24.583894511124136,
+            "fat": 385.7890046527654,
+            "amino": 8.089829345563619
+          },
+          "npc_b": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 23.387784422789295,
+            "fat": 380.4864997253948,
+            "amino": 8.466225678120757
+          },
+          "npc_c": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 100,
+            "mobility": 1,
+            "sugar": 25.771984315138678,
+            "fat": 389.8785202978695,
+            "amino": 8.328176814390595
+          },
+          "npc_d": {
+            "alive": true,
+            "incapacitated": false,
+            "tissue": 99.11404912702784,
+            "mobility": 0.9822809825405568,
+            "sugar": 23.571407186764397,
+            "fat": 205.73583854868733,
+            "amino": 0.24399569556206718
+          }
+        },
+        "meals_this_day": {
+          "npc_a": 4,
+          "npc_b": 3,
+          "npc_c": 4,
+          "npc_d": 3
+        },
+        "food": {
+          "eaten_this_day": 14,
+          "ground": 241,
+          "personal": 8,
+          "shared": 0
+        },
+        "trade_delta": {
+          "given": 0,
+          "offered": 2,
+          "dropped": 0,
+          "picked_up": 0,
+          "retrieved": 0,
+          "declined": 0,
+          "unavailable": 0,
+          "exchanged": 2,
+          "stored": 0,
+          "expired": 0
+        },
+        "negotiation_delta": {
+          "mismatch": 0,
+          "agreed": 2,
+          "started": 2,
+          "adjusted": 0,
+          "ended": 0,
+          "interrupted": 0
+        },
+        "aid_events": {
+          "refuse:expressed": 2,
+          "retrieve:performed": 2,
+          "give:transferred": 5
+        }
+      }
+    ]
+  }
+}
