@@ -318,3 +318,15 @@ configured_paths/tasting_training.jl、configured_tasting_training既定false。
 名前・レシピ既知と同様の初期教示用。味値は通常の身体・摂食によって記憶される。
 3日後の全員の実食記録検査が失敗すれば停止。成功時に通常供給生活へ移る。
 記録mb_map.tasting_trainingと既存food_taste_experiences。将来は自発的な試食へ置換。
+
+## 齟齬から要請する名称会議（局所、2026-12-02）
+
+`configured_paths/symbol_repair_local.jl` / `symbol_requested_meeting.jl`。
+通常LWにはincludeせず既定OFF。局所で各stateを明示有効化する。
+暫定固定は保留/相手確認/教官要請という役割、初期見込みと費用、
+会議参加者・共同注意・教示と指し返し・告知の実行機会。
+教官は公開要請と自分の感覚情報だけを使い、参加者の私有MBは参照しない。
+意味の学習・方法選択は既存MBと共通選択を使用し、合意のためのH初期化はしない。
+記録は本人stateのsymbol_repair / symbol_requested_meeting / symbol_mb_language。
+将来は通常の交流目的と学習された教示行動へ置換。通常日次会議の条件は変更していない。
+条件と検査：[要請型名称会議](LW_Requested_Name_Meeting_Local_20261202.md)。

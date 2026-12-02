@@ -1618,3 +1618,13 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
   `8eps(Float64)`。短い浮動小数点演算の丸め同等判定であり、認知感度・選択温度ではない。
   詳細：[通常接続と10日試験](LW_Aid_Deliberation_10d_20261130.md)。
   後続の局所検証：[評価変更時の再抽選](LW_Aid_Reconsider_Softmax_Local_20261130.md)。
+
+## 名称の齟齬と要請会議（局所、2026-12-02）
+
+`configured_paths/symbol_repair_local.jl` の `SYMBOL_REPAIR_LOCAL_RULES`。
+未知語の確認需要1、相手への確認の見込み0.55/費用0.08、教官への要請の見込み0.85/費用0.15。
+本人の主観的な解決尺度の暫定初期値で、実測成功率ではない。
+優先度は需要×見込み−費用、保留0に共通の方法経験・Hを合成。
+既定OFF、局所explicit includeとsetupでのみ有効。通常の選択温度・語形・感覚距離は変更しない。
+`SYMBOL_REQUESTED_MEETING_RULES.records` は既存名称合意の記録上限を再利用。
+条件・置換予定：[要請型名称会議](LW_Requested_Name_Meeting_Local_20261202.md)。
