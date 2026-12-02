@@ -1,0 +1,47 @@
+{
+  "scope": "Read-only saved-output re-verification; no simulation rerun",
+  "day": 9,
+  "raw_full_daily_match": false,
+  "excluded_wall_clock_fields": [
+    {
+      "path": "/social_relationships/npc_c/gradient_maps/records/24/deliberation/seconds",
+      "original": 0.0000713,
+      "replay": 0.2461912
+    },
+    {
+      "path": "/social_relationships/npc_c/aid_deliberation/records/19/seconds",
+      "original": 0.0000713,
+      "replay": 0.2461912
+    },
+    {
+      "path": "/social_relationships/npc_c/aid_deliberation/seconds_total",
+      "original": 0.2735556,
+      "replay": 0.5196755
+    },
+    {
+      "path": "/social_relationships/npc_c/aid_deliberation/receipts/aid_response/selected/aid_deliberation_trace/seconds",
+      "original": 0.0000713,
+      "replay": 0.2461912
+    }
+  ],
+  "unexpected_differences": [],
+  "checks": {
+    "daily_counts": true,
+    "checkpoint_purposes": true,
+    "checkpoint_events": true,
+    "daily_home_activity": true,
+    "daily_physical": true,
+    "checkpoint_counts": true,
+    "daily_sleep": true,
+    "position_rows": true,
+    "all_events_through_day": true,
+    "checkpoint_learning": true,
+    "day_events": true,
+    "days_completed": true,
+    "daily_incidental_items": true,
+    "saved_daily_except_named_wall_times": true,
+    "saved_events": true
+  },
+  "verified": true,
+  "note": "Original raw verification.json and worker exit remain unchanged. Only explicit aid deliberation runtime fields are excluded. No full internal-state/RNG equality claim."
+}
