@@ -107,3 +107,7 @@ $env:JULIA_NUM_THREADS='1'
 
 今回の出力先は `C:/Users/ken_m/Documents/Codex/symbol-requested-lw-10d-20261202`。
 ワーカー接頭辞は `C:/Users/ken_m/Documents/Codex/symbol-requested-lw-10d-20261202-worker`。
+
+2026-12-02 21:33 JST、実装コミット `c5001d0` から一回限りのスケジュールタスクで起動。
+4体のIDを接続した凍結ソースと入力が生成され、Juliaの稼働・CPU消費を確認した。
+この追記時点では実行中で、10日完走・会議件数・処理時間の結果は未確定。
