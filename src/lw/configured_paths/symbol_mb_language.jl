@@ -111,6 +111,12 @@ function configured_symbol_mb_word!(state,map,kind;group="home")
     channel=state["symbol_mb_language"]
     ref=get(channel["kind_refs"],Int(kind),nothing)
     ref===nothing && return nothing
+    # Requested meetings retain unique proposal/group identities. Only a name
+    # actually heard and still agreed by THIS owner may serve its home context.
+    if isdefined(@__MODULE__,:configured_symbol_requested_runtime_word)
+        requested_word=configured_symbol_requested_runtime_word(state,ref;group)
+        requested_word===nothing || return requested_word
+    end
     # 暫定固定の明示合意context優先。意味の支持量/Hや以前の別名は変更しない。
     # 合意を観測していない、再検討中、別集団の場合は従来の本人命名へ戻る。
     agreed_word=configured_symbol_agreement_word(state,ref;group)
@@ -123,16 +129,31 @@ function configured_symbol_mb_word!(state,map,kind;group="home")
     word
 end
 
-function configured_symbol_mb_kind!(state,map,word;cache=nothing,use_source=nothing,use_us=nothing)
+function configured_symbol_mb_kind!(state,map,word;cache=nothing,use_source=nothing,use_us=nothing,use_peer=nothing)
     word isa AbstractString || return nothing
     cache!==nothing && haskey(cache,word) && return cache[word]
     configured_symbol_mb_sync_food!(state,map)
     channel=state["symbol_mb_language"];memory=channel["memory"]
+    repair_decode=isdefined(@__MODULE__,:configured_symbol_repair_enabled) &&
+        configured_symbol_repair_enabled(state) && use_source!==nothing && use_us!==nothing && use_peer!==nothing
+    repair_id=repair_decode ? String(use_source)*":word:"*String(word) : nothing
+    decoded=repair_decode ? get!(() -> D(),state["symbol_repair"],"packet_decodes") : nothing
+    if repair_decode && haskey(decoded,repair_id)
+        previous=decoded[repair_id]
+        previous.peer==use_peer && previous.word==word || error("conflicting repair packet identity")
+        cache===nothing || (cache[String(word)]=previous.kind)
+        return previous.kind
+    end
+    repair_decode && (!symbol_valid_word(word) || memory["pending"]!==nothing) && return nothing
     channel["interpretations"]+=1
     source="symbol-decode:$(state["actor"]):$(channel["interpretations"])"
     # One interpretation per packet word is cached by the packet adapter. A
     # refusal or a missing ingredient says nothing about semantic correctness.
-    decision=symbol_begin!(memory,String(word),source)
+    # One interpretation, also used by the repair adapter. Ordinary terms have
+    # no pointed display: neither refusal nor absent stock is meaning feedback.
+    decision=repair_decode ? configured_symbol_repair_listen!(state,
+        (id=repair_id,speaker=String(use_peer),text=String(word),us=Int(use_us))) :
+        symbol_begin!(memory,String(word),source)
     kind=nothing
     if decision!==nothing
         use_source===nothing || symbol_mark_used!(memory,decision.word,decision.ref;
@@ -141,7 +162,11 @@ function configured_symbol_mb_kind!(state,map,word;cache=nothing,use_source=noth
         # Several local runtime categories can share one appearance. Preserve
         # that ambiguity instead of arbitrarily selecting a catalogue entry.
         length(matches)==1 && (kind=only(matches))
-        symbol_feedback!(memory,source,nothing)
+        repair_decode || symbol_feedback!(memory,source,nothing)
+    end
+    if repair_decode
+        configured_symbol_repair_compare!(state,repair_id,nothing;now=Int(use_us),comparable=false)
+        decoded[repair_id]=(peer=String(use_peer),word=String(word),kind=kind)
     end
     cache===nothing || (cache[String(word)]=kind)
     kind

@@ -92,8 +92,8 @@ function configured_alphabet_word(state,map,kind)
     end
     isempty(matches) ? nothing : first(sort!(matches;by=p->(-p.share,-p.samples,p.word))).word
 end
-function configured_alphabet_kind(state,map,word;cache=nothing,use_source=nothing,use_us=nothing)
-    configured_symbol_mb_enabled(state) && return configured_symbol_mb_kind!(state,map,word;cache,use_source,use_us)
+function configured_alphabet_kind(state,map,word;cache=nothing,use_source=nothing,use_us=nothing,use_peer=nothing)
+    configured_symbol_mb_enabled(state) && return configured_symbol_mb_kind!(state,map,word;cache,use_source,use_us,use_peer)
     word isa AbstractString || return nothing
     prediction=configured_alphabet_prediction(state,word)
     prediction===nothing && return nothing

@@ -1628,3 +1628,11 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 既定OFF、局所explicit includeとsetupでのみ有効。通常の選択温度・語形・感覚距離は変更しない。
 `SYMBOL_REQUESTED_MEETING_RULES.records` は既存名称合意の記録上限を再利用。
 条件・置換予定：[要請型名称会議](LW_Requested_Name_Meeting_Local_20261202.md)。
+
+同日後続の通常接続：`scene.symbol_requested_meeting=false` 既定。
+`SYMBOL_REQUESTED_RUNTIME_RULES` は既存 `SYMBOL_MEETING_RULES` の集合半径0.55、
+到着許容0.12、注視角45度、身体要求上限と履歴上限128を再利用する。
+初日研修を除き、参加可能な昼間の拠点接触で動く暫定参加設定。
+公開提示は実手持ちの外見・呼び名・参加可能な近隣相手の組合せにつき一度。
+相手だけで修復する実行経路は未接続のため、通常接続の選択は保留/教官要請。
+通常の身体・感覚の距離や選択温度は変えない。[10日接続条件](LW_Requested_Name_Meeting_Run_20261202.md)。

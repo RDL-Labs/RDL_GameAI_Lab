@@ -330,3 +330,14 @@ configured_paths/tasting_training.jl、configured_tasting_training既定false。
 記録は本人stateのsymbol_repair / symbol_requested_meeting / symbol_mb_language。
 将来は通常の交流目的と学習された教示行動へ置換。通常日次会議の条件は変更していない。
 条件と検査：[要請型名称会議](LW_Requested_Name_Meeting_Local_20261202.md)。
+
+同日後続：`symbol_requested_runtime.jl` と `scene.symbol_requested_meeting`（既定false）で通常LWへ接続。
+固定日次の `symbol_meeting` / `symbol_consensus_meeting` と併用不可。
+実手持ちを示す機会、教官の位置への集合、参加・展示・指し返し・告知は暫定固定。
+本人の名前/外見/参加可能な近隣相手の組合せごとの提示で、日次リセットはしない。
+通常の身体要求・作業・睡眠を優先し、参加不能・教材なしでは中断して試行を閉じる。
+新しい意味を相手の私有在庫や分類値から補完せず、通常語句解釈の一回の判断を修復記録にも使う。
+告知を聞いた本人の合意だけをhome文脈の呼び名へ接続する。既存の別名とHは保持。
+通常の集計へ会議・本人修復snapshotを追加し、既存チェックポイントに保存する。
+相手だけで修復する行動、学習された参加動機、長期の記録圧縮は未接続。
+条件：[通常10日試験](LW_Requested_Name_Meeting_Run_20261202.md)。

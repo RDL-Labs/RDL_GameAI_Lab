@@ -94,6 +94,9 @@ include(joinpath(@__DIR__, "../decision/trade_necessity.jl"))
 include(joinpath(@__DIR__, "../decision/item_social.jl"))
 include(joinpath(@__DIR__, "../decision/trade_request.jl"))
 include(joinpath(@__DIR__, "../configured_paths/camp_trade_calls.jl"))
+include(joinpath(@__DIR__, "../configured_paths/symbol_repair_local.jl"))
+include(joinpath(@__DIR__, "../configured_paths/symbol_requested_meeting.jl"))
+include(joinpath(@__DIR__, "../configured_paths/symbol_requested_runtime.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_opportunity.jl"))
 include(joinpath(@__DIR__, "../configured_paths/camp_surplus_local.jl"))
 include(joinpath(@__DIR__, "../configured_paths/camp_trade_processing.jl"))
@@ -485,6 +488,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         symbol_actor_snapshot=configured_symbol_meeting_snapshot_merge!(incidental_item_snapshot(incidental_items[a]),incidental_items[a])
         symbol_consensus_snapshot=configured_symbol_consensus_actor_snapshot(incidental_items[a])
         symbol_consensus_snapshot!==nothing && (symbol_actor_snapshot["symbol_consensus"]=symbol_consensus_snapshot)
+        requested_snapshot=configured_symbol_requested_runtime_actor_snapshot(incidental_items[a])
+        if requested_snapshot!==nothing
+            symbol_actor_snapshot["symbol_requested_meeting"]=requested_snapshot
+            symbol_actor_snapshot["symbol_repair"]=configured_symbol_requested_runtime_repair_snapshot(incidental_items[a])
+        end
         symbol_actor_snapshot
     end for a in IDS)
     exchange_enabled=get(spec,:food_exchange,false)
@@ -618,7 +626,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     symbol_consensus_enabled=get(spec,:symbol_consensus_meeting,false)
     check(symbol_consensus_enabled isa Bool && (!symbol_consensus_enabled || symbol_meeting_enabled),
         "symbol_consensus_requires_symbol_meeting")
+    symbol_requested_enabled=get(spec,:symbol_requested_meeting,false)
+    check(symbol_requested_enabled isa Bool && (!symbol_requested_enabled || symbol_mb_language),
+        "symbol_requested_meeting_requires_owner_mb_language")
+    check(!(symbol_requested_enabled && (symbol_meeting_enabled || symbol_consensus_enabled)),
+        "symbol_requested_meeting_excludes_daily_meetings")
     symbol_peer_meeting_enabled=symbol_meeting_enabled && !symbol_consensus_enabled
+    symbol_meeting_enabled|=symbol_requested_enabled
     configured_alphabet_population_setup!(incidental_items,processing_teacher,IDS,choice_seed;
         enabled=alphabet_trade_language,symbol_mb=symbol_mb_language,
         word_profile=get(spec,:symbol_word_profile,nothing))
@@ -627,6 +641,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     end
     symbol_consensus_enabled && configured_symbol_consensus_setup!(processing_teacher,incidental_items,true;
         day_us=clock.day_us,seed=choice_seed)
+    incidental_items!==nothing && configured_symbol_requested_runtime_setup!(processing_teacher,incidental_items,
+        symbol_requested_enabled;seed=choice_seed)
     camp_radius=maximum([1.25;[hypot(h.x-spec.home[1],h.z-spec.home[2])+h.radius for h in values(house_by_actor)]])
     camp_inside(a)=hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=camp_radius
     focus_enabled=get(spec,:task_focus,true)
@@ -660,7 +676,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 !tasting_pending(a) && !configured_symbol_meeting_pending_busy(pending,a) && get(foods.progress,a,(0,0))[1]==0 &&
                 !configured_camp_trade_working(mb_maps[a]) &&
                 !configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now)
-        meeting_participants=symbol_consensus_enabled ? configured_symbol_consensus_prepare!(
+        meeting_participants=symbol_requested_enabled ? configured_symbol_requested_runtime_prepare!(
+            processing_teacher,incidental_items,mb_maps,w,foods,now,clock.day_us;eligible=meeting_eligible,night_start_us=bounds[3]) :
+            symbol_consensus_enabled ? configured_symbol_consensus_prepare!(
             processing_teacher,incidental_items,w,now,clock.day_us;eligible=meeting_eligible,night_start_us=bounds[3]) :
             symbol_peer_meeting_enabled ? configured_symbol_meeting_prepare!(
                 incidental_items,mb_maps,w,foods,spec.home,now,clock.day_us;eligible=meeting_eligible) : ()
@@ -1222,7 +1240,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
 
             if plan===nothing && symbol_meeting_enabled && a in meeting_participants && capacity_mode=="active" && !food_hungry && !observing
-                plan=symbol_consensus_enabled ? configured_symbol_consensus_plan!(processing_teacher,incidental_items[a],w,a,yaw[a],
+                plan=symbol_requested_enabled ? configured_symbol_requested_runtime_plan!(processing_teacher,incidental_items[a],w,foods,a,yaw[a],
+                    moves[a]["energy"]["rows"],now,clock.day_us;participating=true) :
+                    symbol_consensus_enabled ? configured_symbol_consensus_plan!(processing_teacher,incidental_items[a],w,a,yaw[a],
                     moves[a]["energy"]["rows"],now,clock.day_us;participating=true) :
                     configured_symbol_meeting_plan!(incidental_items[a],mb_maps[a],w,foods,spec.home,a,yaw[a],
                         moves[a]["energy"]["rows"],now,clock.day_us;participating=true)
@@ -1611,7 +1631,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         trade_work_wait && configured_trade_departure_guard!(plans,incidental_items,trade_workers,now,clock.day_us;relations,processing=!camp_calls)
         # Capture actual held displays before ordered actions; only actors that
         # execute their planned meeting action below may speak or learn.
-        meeting_frame=symbol_consensus_enabled ? configured_symbol_consensus_frame(processing_teacher,incidental_items,mb_maps,w,plans,yaw,now;
+        meeting_frame=symbol_requested_enabled ? configured_symbol_requested_runtime_frame(processing_teacher,incidental_items,w,foods,plans,yaw,now;
+            visual_obstacles=high,illumination=visual_illumination) :
+            symbol_consensus_enabled ? configured_symbol_consensus_frame(processing_teacher,incidental_items,mb_maps,w,plans,yaw,now;
             visual_obstacles=high,illumination=visual_illumination) :
             symbol_peer_meeting_enabled ? configured_symbol_meeting_frame(incidental_items,mb_maps,w,foods,plans,yaw,now;
                 visual_obstacles=high,illumination=visual_illumination) : nothing
@@ -1974,7 +1996,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             goal_arrival_enabled && action in ("pickup","recover","fish") && status in ("picked_up","recovered") && goal_arrival_update!(mb_maps[a]["goal_arrival"]["food"],nothing,nothing,0.,now+1_000_000;completed=true)
             configured_camp_experience && now<clock.day_us && configured_camp_place_rest!(mb_maps[a]["place_mb"],observation_states[a]["camp_landmark"],loops[a]["home"],plan,status,homes[a]!==nothing && homes[a]["distance"]<=1.25,now)
             counts[a][action]=get(counts[a],action,0)+1
-            if symbol_meeting_enabled && get(plan,"configured_rule",nothing)=="symbol_meeting"
+            if symbol_requested_enabled && get(plan,"configured_rule",nothing)=="symbol_requested_meeting"
+                configured_symbol_requested_runtime_receipt!(incidental_items[a],plan,status,now)
+                meeting_receipts[a]=(action=action,status=status,method=get(plan,"method",nothing))
+            elseif symbol_meeting_enabled && get(plan,"configured_rule",nothing)=="symbol_meeting"
                 configured_symbol_meeting_receipt!(incidental_items[a],plan,status,now)
                 meeting_receipts[a]=(action=action,status=status,method=get(plan,"method",nothing))
             elseif symbol_consensus_enabled && get(plan,"configured_rule",nothing)=="symbol_consensus_meeting"
@@ -2038,7 +2063,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 previous[a]=sig
             end
         end
-        if symbol_consensus_enabled
+        if symbol_requested_enabled
+            configured_symbol_requested_runtime_finish!(processing_teacher,incidental_items,meeting_frame,meeting_receipts,now)
+        elseif symbol_consensus_enabled
             configured_symbol_consensus_finish!(processing_teacher,incidental_items,meeting_frame,meeting_receipts,now)
         elseif symbol_peer_meeting_enabled
             configured_symbol_meeting_finish!(incidental_items,meeting_frame,meeting_receipts,now)
@@ -2078,6 +2105,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             daily[end]["home_activity"]=home_activity_snapshot(storage_stats["home_activity"])
             processing_teaching && (daily[end]["processing_teacher"]=configured_processing_teacher_snapshot(processing_teacher))
             symbol_consensus_enabled && (daily[end]["symbol_consensus"]=configured_symbol_consensus_snapshot(processing_teacher))
+            symbol_requested_enabled && (daily[end]["symbol_requested_meeting"]=configured_symbol_requested_runtime_snapshot(processing_teacher))
             guts!==nothing && (daily[end]["digestion"]=D(a=>digestion_snapshot(guts[a]) for a in IDS))
             wildlife!==nothing && (daily[end]["wildlife"]=LWGrazing.snapshot(wildlife;
                 previous=length(daily)>1 ? get(daily[end-1],"wildlife",nothing) : nothing))

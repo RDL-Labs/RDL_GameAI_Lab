@@ -68,3 +68,9 @@ need=0、retention=0、関係の重み+0.2521548122385419。敵意による拒�
 通常LWや既存の毎日会議には接続しない。新規306項目PASS。
 暫定設定・16シードの判断・保存再開・残る範囲は
 [要請型名称会議](../../docs/design/LW_Requested_Name_Meeting_Local_20261202.md) を参照。
+
+同日後続の通常接続は `requested_symbol_lw_run.jl`、入力は
+`../teaching/symbol-requested-10d-20261202.json`。
+`symbol_requested_meeting=true`、旧固定日次会議はOFF。各自の語を実手持ちで示す暫定機会から
+本人の確認需要と教官要請へつなぐ。新規の接続検査310項目PASS。
+[4体10日の条件と記録](../../docs/design/LW_Requested_Name_Meeting_Run_20261202.md) を参照。

@@ -1,9 +1,9 @@
-# 暫定固定・局所専用: explicit include + setup!(state,true), default OFF.
+# 暫定固定: local setup or scene.symbol_requested_meeting runtime, default OFF.
 # A performed, heard and seen request starts one meeting about an actually
 # pointed display. The teacher/participant roles, joint attention, first teaching
 # presentation and later point-back phases are provisional configured scaffolding.
 # There is no daily timer, fixed food/category, fixed IDS membership or normal-LW
-# hook. Callers supply real sensor/execution receipts and the opportunity times
+# hook in this protocol core (see symbol_requested_runtime.jl). Callers supply real sensor/execution receipts and the opportunity times
 # (integer simulation microseconds); this adapter never manufactures those facts.
 # Future replacement: learned teaching/participation goals and ordinary attention.
 # Meaning/aliases/H remain in each owner's existing symbol MB. Group-word priority

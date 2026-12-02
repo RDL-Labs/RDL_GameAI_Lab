@@ -1,8 +1,8 @@
-# 暫定固定・局所専用。explicit include + setup!(state,true)、既定OFF。
+# 暫定固定。局所のexplicit setup、またはscene.symbol_requested_meetingで有効化、既定OFF。
 # 聞いた語と後続の指示対象だけを本人のMBで比較する。別名・価格拒否・無観測を
 # 意味の失敗にしない。質問/保留/教官要請という役割と初期見込み・費用は暫定値。
 # 将来は通常の交流目的、共同注意、本人の経験による見込みへ置換する。
-# 記録は局所試験の全証拠を保存するため未圧縮。通常LWには接続しない。
+# 記録は全証拠を保存するため未圧縮。通常接続はsymbol_requested_runtime.jlへ隔離。
 const SYMBOL_REPAIR_LOCAL_RULES=(unknown_need=1.,
     peer_expected=.55,teacher_expected=.85,peer_cost=.08,teacher_cost=.15)
 configured_symbol_repair_field(value,key,default=nothing)=
