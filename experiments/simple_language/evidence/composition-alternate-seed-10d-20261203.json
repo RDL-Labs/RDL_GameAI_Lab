@@ -1,0 +1,805 @@
+{
+  "scope": "Saved outputs only; no rerun or behavior changes. Same runtime source, input differs only by config.seed; one trial per seed. Walk/pickup counts are action ticks, not distance or confirmed successful harvests. Returns are home boundary crossings, not successful deliveries.",
+  "source_commit": "395a660",
+  "comparison": [
+    {
+      "seed": 20261007,
+      "verified": true,
+      "timing": {
+        "worker_seconds": 1147.479,
+        "native_main_seconds": 1119.8105935,
+        "native_main_bytes": 200528792080,
+        "native_main_gc_seconds": 37.4445676,
+        "native": {
+          "gc_seconds": 27.5772017,
+          "process_peak_rss_bytes": 3314679808,
+          "compilation_included": true,
+          "call_seconds": 1063.411457,
+          "allocated_bytes": 183301037608
+        }
+      },
+      "total_counts": {
+        "request": 28,
+        "rest": 555593,
+        "pickup": 70,
+        "item_offer": 8,
+        "refuse": 19,
+        "scan": 33833,
+        "eat": 97,
+        "give": 21,
+        "retrieve": 74,
+        "fish": 12211,
+        "process_food": 4800,
+        "item_counter": 10,
+        "deposit": 49,
+        "discard_food": 4,
+        "observe_salt_sample": 4,
+        "item_decline": 7,
+        "item_pickup": 21,
+        "walk": 84350,
+        "item_accept": 1
+      },
+      "total_unloaded_units": 66,
+      "trade_counts": {
+        "given": 0,
+        "offered": 18,
+        "dropped": 0,
+        "picked_up": 21,
+        "retrieved": 0,
+        "declined": 17,
+        "unavailable": 0,
+        "exchanged": 1,
+        "stored": 0,
+        "expired": 0
+      },
+      "negotiation_counts": {
+        "mismatch": 10,
+        "agreed": 1,
+        "started": 8,
+        "adjusted": 10,
+        "ended": 7,
+        "interrupted": 0
+      },
+      "actor_walk": {
+        "npc_b": 22856,
+        "npc_a": 22619,
+        "npc_d": 6297,
+        "npc_c": 32578
+      },
+      "final_actors": {
+        "npc_a": {
+          "body": {
+            "mobility": 0.9640232675306168,
+            "strain": 0,
+            "damage": 0,
+            "fat": 334.6559479544255,
+            "amino": 0,
+            "burst": 10,
+            "body_demand": 0.43477445329713826,
+            "energy": 397.21296493371926,
+            "tissue": 99.10667026576093,
+            "sugar": 13.450346713532834,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 2,
+          "inventory": 0,
+          "position": [
+            -27.174271822472573,
+            7.4276955003166645
+          ],
+          "inside_house": false
+        },
+        "npc_b": {
+          "body": {
+            "mobility": 1,
+            "strain": 0,
+            "damage": 0,
+            "fat": 264.45675356798495,
+            "amino": 6.874163389119448,
+            "burst": 10,
+            "body_demand": 0.01836868762118402,
+            "energy": 344.28851278117156,
+            "tissue": 100,
+            "sugar": 22.95759582406712,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 0,
+          "inventory": 0,
+          "position": [
+            -1.9259646202760938,
+            2.474256009502396
+          ],
+          "inside_house": true
+        },
+        "npc_c": {
+          "body": {
+            "mobility": 1,
+            "strain": 0,
+            "damage": 0,
+            "fat": 373.4978428795447,
+            "amino": 1.735369264404553,
+            "burst": 10,
+            "body_demand": 0.2262392552147829,
+            "energy": 442.73644831064905,
+            "tissue": 100,
+            "sugar": 17.503236166699804,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 0,
+          "inventory": 0,
+          "position": [
+            0.37973515826281196,
+            2.2936004250322486
+          ],
+          "inside_house": true
+        },
+        "npc_d": {
+          "body": {
+            "mobility": 1,
+            "strain": 0,
+            "damage": 0,
+            "fat": 370.1640246205411,
+            "amino": 0.9079002056483758,
+            "burst": 10,
+            "body_demand": 0.2591203046624985,
+            "energy": 443.903395360682,
+            "tissue": 100,
+            "sugar": 22.83147053449247,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 3,
+          "inventory": 0,
+          "position": [
+            1.9386101297058012,
+            2.4760580677031547
+          ],
+          "inside_house": true
+        }
+      },
+      "daily_walk": [
+        {
+          "day": 1,
+          "walk": {
+            "npc_a": 758,
+            "npc_b": 546,
+            "npc_c": 265,
+            "npc_d": 579
+          }
+        },
+        {
+          "day": 2,
+          "walk": {
+            "npc_a": 204,
+            "npc_b": 305,
+            "npc_c": 542,
+            "npc_d": 335
+          }
+        },
+        {
+          "day": 3,
+          "walk": {
+            "npc_a": 461,
+            "npc_b": 479,
+            "npc_c": 3758,
+            "npc_d": 590
+          }
+        },
+        {
+          "day": 4,
+          "walk": {
+            "npc_a": 325,
+            "npc_b": 266,
+            "npc_c": 3527,
+            "npc_d": 75
+          }
+        },
+        {
+          "day": 5,
+          "walk": {
+            "npc_a": 1745,
+            "npc_b": 148,
+            "npc_c": 1927,
+            "npc_d": 189
+          }
+        },
+        {
+          "day": 6,
+          "walk": {
+            "npc_a": 2689,
+            "npc_b": 225,
+            "npc_c": 1715,
+            "npc_d": 1877
+          }
+        },
+        {
+          "day": 7,
+          "walk": {
+            "npc_a": 5631,
+            "npc_b": 1024,
+            "npc_c": 238,
+            "npc_d": 1332
+          }
+        },
+        {
+          "day": 8,
+          "walk": {
+            "npc_a": 1825,
+            "npc_b": 9096,
+            "npc_c": 2506,
+            "npc_d": 138
+          }
+        },
+        {
+          "day": 9,
+          "walk": {
+            "npc_a": 3037,
+            "npc_b": 9876,
+            "npc_c": 10630,
+            "npc_d": 22
+          }
+        },
+        {
+          "day": 10,
+          "walk": {
+            "npc_a": 5944,
+            "npc_b": 891,
+            "npc_c": 7470,
+            "npc_d": 1160
+          }
+        }
+      ]
+    },
+    {
+      "seed": 20261008,
+      "verified": true,
+      "timing": {
+        "worker_seconds": 1097.266,
+        "native_main_seconds": 1070.5767521,
+        "native_main_bytes": 194796251856,
+        "native_main_gc_seconds": 35.4752714,
+        "native": {
+          "gc_seconds": 25.7802172,
+          "process_peak_rss_bytes": 3425808384,
+          "compilation_included": true,
+          "call_seconds": 1015.5564424,
+          "allocated_bytes": 177517539742
+        }
+      },
+      "total_counts": {
+        "request": 18,
+        "rest": 548378,
+        "pickup": 91,
+        "item_offer": 7,
+        "refuse": 16,
+        "scan": 30976,
+        "eat": 109,
+        "give": 13,
+        "retrieve": 73,
+        "fish": 17155,
+        "process_food": 4560,
+        "discard_food": 7,
+        "deposit": 48,
+        "observe_salt_sample": 4,
+        "item_pickup": 32,
+        "walk": 89705,
+        "item_counter": 1,
+        "item_decline": 4,
+        "item_accept": 3
+      },
+      "total_unloaded_units": 86,
+      "trade_counts": {
+        "given": 0,
+        "offered": 8,
+        "dropped": 0,
+        "picked_up": 32,
+        "retrieved": 0,
+        "declined": 5,
+        "unavailable": 0,
+        "exchanged": 3,
+        "stored": 0,
+        "expired": 0
+      },
+      "negotiation_counts": {
+        "mismatch": 1,
+        "agreed": 3,
+        "started": 7,
+        "adjusted": 1,
+        "ended": 4,
+        "interrupted": 0
+      },
+      "actor_walk": {
+        "npc_b": 20095,
+        "npc_a": 38092,
+        "npc_d": 14983,
+        "npc_c": 16535
+      },
+      "final_actors": {
+        "npc_a": {
+          "body": {
+            "mobility": 0.9843137588451871,
+            "strain": 0,
+            "damage": 0,
+            "fat": 346.5634270925751,
+            "amino": 0,
+            "burst": 10,
+            "body_demand": 0.4417686482728538,
+            "energy": 408.76579463383325,
+            "tissue": 99.31304696484342,
+            "sugar": 12.889320576414702,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 0,
+          "inventory": 0,
+          "position": [
+            4.660358214011686,
+            11.261469337472276
+          ],
+          "inside_house": false
+        },
+        "npc_b": {
+          "body": {
+            "mobility": 1,
+            "strain": 0,
+            "damage": 0,
+            "fat": 377.5459572744008,
+            "amino": 6.988732783957485,
+            "burst": 10,
+            "body_demand": 0.018868432488176514,
+            "energy": 457.39712971058697,
+            "tissue": 100,
+            "sugar": 22.86243965222874,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 1,
+          "inventory": 0,
+          "position": [
+            -1.9657646512713334,
+            2.4787775484475296
+          ],
+          "inside_house": true
+        },
+        "npc_c": {
+          "body": {
+            "mobility": 0.9990138888888225,
+            "strain": 0,
+            "damage": 0,
+            "fat": 350.52472236446346,
+            "amino": 0,
+            "burst": 10,
+            "body_demand": 0.3515374243115356,
+            "energy": 423.46463613617306,
+            "tissue": 99.95069444444113,
+            "sugar": 22.98921932726845,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 22,
+          "inventory": 0,
+          "position": [
+            0.38250562087896206,
+            2.28998180976744
+          ],
+          "inside_house": true
+        },
+        "npc_d": {
+          "body": {
+            "mobility": 1,
+            "strain": 0,
+            "damage": 0,
+            "fat": 378.22332855046824,
+            "amino": 7.864382226997684,
+            "burst": 10,
+            "body_demand": 0.018281804506296517,
+            "energy": 459.06198147959225,
+            "tissue": 100,
+            "sugar": 22.97427070212632,
+            "alive": true,
+            "incapacitated": false
+          },
+          "stock": 0,
+          "inventory": 0,
+          "position": [
+            1.875854810078131,
+            2.4636679542725193
+          ],
+          "inside_house": true
+        }
+      },
+      "daily_walk": [
+        {
+          "day": 1,
+          "walk": {
+            "npc_a": 654,
+            "npc_b": 571,
+            "npc_c": 378,
+            "npc_d": 332
+          }
+        },
+        {
+          "day": 2,
+          "walk": {
+            "npc_a": 716,
+            "npc_b": 680,
+            "npc_c": 334,
+            "npc_d": 713
+          }
+        },
+        {
+          "day": 3,
+          "walk": {
+            "npc_a": 1030,
+            "npc_b": 483,
+            "npc_c": 558,
+            "npc_d": 3660
+          }
+        },
+        {
+          "day": 4,
+          "walk": {
+            "npc_a": 946,
+            "npc_b": 438,
+            "npc_c": 6887,
+            "npc_d": 1141
+          }
+        },
+        {
+          "day": 5,
+          "walk": {
+            "npc_a": 4355,
+            "npc_b": 1108,
+            "npc_c": 311,
+            "npc_d": 466
+          }
+        },
+        {
+          "day": 6,
+          "walk": {
+            "npc_a": 5120,
+            "npc_b": 7371,
+            "npc_c": 3834,
+            "npc_d": 1504
+          }
+        },
+        {
+          "day": 7,
+          "walk": {
+            "npc_a": 3674,
+            "npc_b": 479,
+            "npc_c": 1143,
+            "npc_d": 4199
+          }
+        },
+        {
+          "day": 8,
+          "walk": {
+            "npc_a": 5601,
+            "npc_b": 8265,
+            "npc_c": 114,
+            "npc_d": 363
+          }
+        },
+        {
+          "day": 9,
+          "walk": {
+            "npc_a": 4723,
+            "npc_b": 262,
+            "npc_c": 1363,
+            "npc_d": 2137
+          }
+        },
+        {
+          "day": 10,
+          "walk": {
+            "npc_a": 11273,
+            "npc_b": 438,
+            "npc_c": 1613,
+            "npc_d": 468
+          }
+        }
+      ]
+    }
+  ],
+  "walk_change_percent": 6.348547717842323,
+  "validation": {
+    "runs": 2,
+    "actor_days": 80,
+    "all_action_event_intervals_match_daily_deltas": true,
+    "all_actor_days_have_17280_ticks": true,
+    "all_home_events_match_daily_counters": true
+  },
+  "selected_actor_days": [
+    {
+      "day": 8,
+      "actor": "npc_b",
+      "counts": {
+        "request": 1,
+        "rest": 6949,
+        "pickup": 0,
+        "item_offer": 0,
+        "refuse": 0,
+        "scan": 1158,
+        "eat": 2,
+        "give": 0,
+        "retrieve": 1,
+        "fish": 663,
+        "process_food": 240,
+        "item_counter": 0,
+        "deposit": 0,
+        "discard_food": 1,
+        "observe_salt_sample": 0,
+        "item_decline": 0,
+        "item_pickup": 0,
+        "walk": 8265
+      },
+      "actionStatus": {
+        "walk/performed": 8249,
+        "scan/performed": 1158,
+        "discard_food/discarded": 1,
+        "retrieve/performed": 1,
+        "process_food/processing": 238,
+        "process_food/processed": 2,
+        "eat/ate": 2,
+        "rest/performed": 6949,
+        "walk/blocked": 16,
+        "request/expressed": 1,
+        "fish/fishing": 660,
+        "fish/no_catch": 2,
+        "fish/picked_up": 1
+      },
+      "walkPurpose": {
+        "food": 8020,
+        "home": 245
+      },
+      "walkStatus": {
+        "performed": 8249,
+        "blocked": 16
+      },
+      "distinctWalkMethods": 255,
+      "topWalkMethods": [
+        [
+          "opening:0",
+          297
+        ],
+        [
+          "cue:sky:ochre:4",
+          218
+        ],
+        [
+          "cue:sky:green:0",
+          183
+        ],
+        [
+          "cue:sky:ochre:-2",
+          181
+        ],
+        [
+          "cue:sky:brown:-1",
+          180
+        ]
+      ],
+      "longestSameMethodPurposeWalk": {
+        "action": "walk",
+        "method": "cue:shape:green:-4",
+        "purpose": "food",
+        "ticks": 90,
+        "start": 123925000000,
+        "end": 124015000000
+      },
+      "home": {
+        "departures": 9,
+        "returns": 10,
+        "unload_count": 0,
+        "unloaded_units": 0
+      },
+      "emptyReturns": 9,
+      "loadedReturns": 1,
+      "position": [
+        0.05743074603000782,
+        6.869008817942379
+      ],
+      "house_inside": false,
+      "body_energy": 433.9671482685674,
+      "body_alive": true,
+      "incapacitated": false,
+      "inventory": 0,
+      "personal_stock": 0,
+      "event_action_counts_exact": true
+    },
+    {
+      "day": 10,
+      "actor": "npc_a",
+      "counts": {
+        "request": 0,
+        "rest": 4303,
+        "pickup": 1,
+        "item_offer": 0,
+        "refuse": 1,
+        "scan": 1701,
+        "eat": 1,
+        "give": 0,
+        "retrieve": 0,
+        "fish": 0,
+        "process_food": 0,
+        "discard_food": 0,
+        "deposit": 0,
+        "observe_salt_sample": 0,
+        "item_pickup": 0,
+        "walk": 11273
+      },
+      "actionStatus": {
+        "walk/performed": 11243,
+        "scan/performed": 1701,
+        "rest/performed": 4303,
+        "walk/blocked": 30,
+        "refuse/expressed": 1,
+        "pickup/picked_up": 1,
+        "eat/ate": 1
+      },
+      "walkPurpose": {
+        "food": 10839,
+        "home": 434
+      },
+      "walkStatus": {
+        "performed": 11243,
+        "blocked": 30
+      },
+      "distinctWalkMethods": 269,
+      "topWalkMethods": [
+        [
+          "opening:0",
+          495
+        ],
+        [
+          "opening:2",
+          310
+        ],
+        [
+          "opening:-2",
+          282
+        ],
+        [
+          "cue:sky:ochre:-2",
+          281
+        ],
+        [
+          "cue:sky:brown:2",
+          253
+        ]
+      ],
+      "longestSameMethodPurposeWalk": {
+        "action": "walk",
+        "method": "cue:sky:green:-1",
+        "purpose": "food",
+        "ticks": 72,
+        "start": 164577000000,
+        "end": 164649000000
+      },
+      "home": {
+        "departures": 12,
+        "returns": 12,
+        "unload_count": 0,
+        "unloaded_units": 0
+      },
+      "emptyReturns": 12,
+      "loadedReturns": 0,
+      "position": [
+        4.660358214011686,
+        11.261469337472276
+      ],
+      "house_inside": false,
+      "body_energy": 408.76579463383325,
+      "body_alive": true,
+      "incapacitated": false,
+      "inventory": 0,
+      "personal_stock": 0,
+      "event_action_counts_exact": true
+    },
+    {
+      "day": 10,
+      "actor": "npc_c",
+      "counts": {
+        "request": 2,
+        "rest": 14870,
+        "item_accept": 0,
+        "pickup": 24,
+        "item_offer": 0,
+        "refuse": 0,
+        "scan": 764,
+        "eat": 2,
+        "give": 0,
+        "retrieve": 0,
+        "fish": 0,
+        "process_food": 0,
+        "discard_food": 3,
+        "deposit": 2,
+        "observe_salt_sample": 0,
+        "item_pickup": 0,
+        "item_decline": 0,
+        "walk": 1613
+      },
+      "actionStatus": {
+        "rest/performed": 14870,
+        "walk/performed": 1610,
+        "scan/performed": 764,
+        "discard_food/discarded": 3,
+        "deposit/performed": 2,
+        "request/expressed": 2,
+        "walk/blocked": 3,
+        "pickup/picked_up": 24,
+        "eat/ate": 2
+      },
+      "walkPurpose": {
+        "home": 711,
+        "food": 902
+      },
+      "walkStatus": {
+        "performed": 1610,
+        "blocked": 3
+      },
+      "distinctWalkMethods": 157,
+      "topWalkMethods": [
+        [
+          "step_0",
+          69
+        ],
+        [
+          "cue:sky:ochre:0",
+          62
+        ],
+        [
+          "opening:0",
+          55
+        ],
+        [
+          "reposition_0",
+          55
+        ],
+        [
+          "cue:sky:ochre:1",
+          51
+        ]
+      ],
+      "longestSameMethodPurposeWalk": {
+        "action": "walk",
+        "method": "cue:sky:green:-1",
+        "purpose": "home",
+        "ticks": 43,
+        "start": 155673000000,
+        "end": 155716000000
+      },
+      "home": {
+        "departures": 4,
+        "returns": 4,
+        "unload_count": 2,
+        "unloaded_units": 24
+      },
+      "emptyReturns": 2,
+      "loadedReturns": 2,
+      "position": [
+        0.38250562087896206,
+        2.28998180976744
+      ],
+      "house_inside": true,
+      "body_energy": 423.46463613617306,
+      "body_alive": true,
+      "incapacitated": false,
+      "inventory": 0,
+      "personal_stock": 22,
+      "event_action_counts_exact": true
+    }
+  ],
+  "limitations": [
+    "Ordinary events have no continuous position series. Excess walking alone cannot prove local circling.",
+    "Same map, different stochastic life trajectories; no controlled attribution to one subsystem.",
+    "Only two seeds; general incidence or cause not established."
+  ],
+  "tests_passed": 1028,
+  "ended_jst": "2026-12-03T00:59:37+09:00",
+  "task_unregistered_after_verification": true
+}
