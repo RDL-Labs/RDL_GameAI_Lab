@@ -1,5 +1,13 @@
 # 数値設定の配置と意味
 
+## 毎日の記号会議（2026-12-02）
+
+`scene.symbol_meeting=false` が既定、ONには `symbol_mb_language=true` が必要。
+会議の時間・順序・注視は `configured_paths/symbol_meeting.jl` の暫定設定として隔離する。
+視覚は既存のsocial_sight、食品詳細距離と照度、音は既存ALPHABET_LANGUAGE_RULESを再利用。
+支持・H・命名は既存SYMBOL_RELATION_RULESを使い、会議専用の受諾・語彙統一係数は加えない。
+[設定値・接続範囲・検証](LW_Daily_Symbol_Meeting_20261202.md)。
+
 ## 本人MB記号の通常LW接続（2026-12-02）
 
 `scene.symbol_mb_language=false` が既定。ONには `alphabet_trade_language=true` が必要。

@@ -23,6 +23,7 @@ include("../../ecology/lw_grazing/LWGrazing.jl")
 include(joinpath(@__DIR__, "../configured_paths/daily_delivery.jl"))
 include(joinpath(@__DIR__, "../configured_paths/post_return_idle.jl"))
 include(joinpath(@__DIR__, "../configured_paths/personal_house_idle.jl"))
+include(joinpath(@__DIR__, "../configured_paths/symbol_meeting.jl"))
 include(joinpath(@__DIR__, "../configured_paths/fire_rest.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_idle.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_work_wait.jl"))
@@ -479,7 +480,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(incidental_enabled isa Bool,"incidental_items_flag")
     check(!incidental_enabled || (items!==nothing && basic_loop),"incidental_items_require_world_and_loop")
     incidental_items=incidental_enabled ? D(a=>incidental_item_state(a,choice_seed) for a in IDS) : nothing
-    incidental_snapshot()=D(a=>incidental_item_snapshot(incidental_items[a]) for a in IDS)
+    incidental_snapshot()=D(a=>configured_symbol_meeting_snapshot_merge!(incidental_item_snapshot(incidental_items[a]),incidental_items[a]) for a in IDS)
     exchange_enabled=get(spec,:food_exchange,false)
     open_stores=get(spec,:open_stores,false)
     check(open_stores isa Bool,"open_stores_flag")
@@ -601,9 +602,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     symbol_mb_language=get(spec,:symbol_mb_language,false)
     check(symbol_mb_language isa Bool && (!symbol_mb_language || alphabet_trade_language),
         "symbol_mb_language_requires_alphabet_trade_language")
+    symbol_meeting_enabled=get(spec,:symbol_meeting,false)
+    check(symbol_meeting_enabled isa Bool && (!symbol_meeting_enabled || symbol_mb_language),
+        "symbol_meeting_requires_owner_mb_language")
     if incidental_items!==nothing
         foreach(a->configured_alphabet_setup!(incidental_items[a],alphabet_trade_language;
             symbol_mb=symbol_mb_language,seed=choice_seed),IDS)
+        foreach(a->configured_symbol_meeting_setup!(incidental_items[a],symbol_meeting_enabled),IDS)
     end
     alphabet_trade_language && configured_alphabet_teacher_setup!(processing_teacher,choice_seed;symbol_mb=symbol_mb_language)
     camp_radius=maximum([1.25;[hypot(h.x-spec.home[1],h.z-spec.home[2])+h.radius for h in values(house_by_actor)]])
@@ -633,6 +638,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 a->tasting_pending(a) || ((haskey(pending,a) || configured_camp_trade_working(mb_maps[a])) && get(foods.progress,a,(0,0))[1]==0) || configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;include_camp=false);
                 kitchen_for=food_kitchen,processing_requests=camp_processing,items,open_terms=camp_open_terms,future_products=get(spec,:camp_future_products,false))
         end
+        # 暫定固定会議は昼間の自宅待機だけを起こす。睡眠・未決作業・身体要求は優先。
+        meeting_participants=symbol_meeting_enabled ? configured_symbol_meeting_prepare!(
+            incidental_items,mb_maps,w,foods,spec.home,now,clock.day_us;
+            eligible=a->camp_inside(a) && !(a in paused_ids) && !(a in collapsed_ids) &&
+                !(a in capacity_sleep_ids) && !configured_sleep_gate_active(learning[a],now,clock.day_us) &&
+                !tasting_pending(a) && !haskey(pending,a) && get(foods.progress,a,(0,0))[1]==0 &&
+                !configured_camp_trade_working(mb_maps[a]) &&
+                !configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now)) : ()
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()
         if house_idle_enabled
             for a in IDS
@@ -644,6 +657,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     include_camp=!configured_sleep_gate_active(learning[a],now,clock.day_us))
                 house_busy|=processing_teaching && configured_processing_teaching_house_busy(mb_maps[a],now,clock.day_us,bounds[3];
                     sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))
+                house_busy|=a in meeting_participants
                 # 暫定固定の近接危険センサー。通行人だけでは起こさない。
                 house_sources=hazard_mode ? (dynamic_hazard_mode=="off" ? spec.hazards : dynamic_hazard_sources(hazard_world,sec+div(world_offset,1_000_000);patrol=dynamic_hazard_mode=="mixed")) : ()
                 house_t=sec+div(world_offset,1_000_000)
@@ -688,7 +702,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 shield=get(spec,:task_interrupt_shield,true),
                 need=notice===nothing ? 0. : food_anxiety(get(mb_maps[a],"food_security",nothing)),
                 progress=notice===nothing ? 0. : configured_task_progress(foods,a,fs["plan"]["action"]),
-                enabled=focus_enabled && !tasting_pending(a) && !(camp_calls && configured_camp_trade_busy(incidental_items[a])) && !(a in paused_ids) && !(a in house_paused_ids) && !(a in house_woken_ids) && !(a in sleeping_ids) && !(a in collapsed_ids)) && push!(focused_ids,a)
+                enabled=focus_enabled && !(a in meeting_participants) && !tasting_pending(a) && !(camp_calls && configured_camp_trade_busy(incidental_items[a])) && !(a in paused_ids) && !(a in house_paused_ids) && !(a in house_woken_ids) && !(a in sleeping_ids) && !(a in collapsed_ids)) && push!(focused_ids,a)
         end
         focus_positions=copy(w.positions)
         wildlife!==nothing && (wildlife_previous_positions=collect(zip(wildlife.animals.x,wildlife.animals.z)))
@@ -1189,6 +1203,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 end
             end
 
+            if plan===nothing && symbol_meeting_enabled && a in meeting_participants && capacity_mode=="active" && !food_hungry && !observing
+                plan=configured_symbol_meeting_plan!(incidental_items[a],mb_maps[a],w,foods,spec.home,a,yaw[a],
+                    moves[a]["energy"]["rows"],now,clock.day_us;participating=true)
+            end
             if plan===nothing && relations!==nothing && !observing && !(phase in ("night","orientation"))
                 kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]
                 plan=visual_aid_plan!(relations[a],social_views[a],w.bodies[a],guts===nothing ? nothing : guts[a],
@@ -1512,7 +1530,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             if orientation && !get(plan,"configured_observation",false) && plan["action"]=="scan" && !get(plan,"goal_arrival",false) && !get(plan,"safety",false) && !get(plan,"home_distance_confirm",false) && !haskey(plan,"mb_place") && !(general_landmarks && haskey(plan,"cue_kind")) && !haskey(plan,"mb_edge")
                 plan["scan_angle"]=orientation_scan!(sky[a],clock)
             end
-            plan["purpose_family"]=returning ? "home" : "food"
+            plan["purpose_family"]=get(plan,"symbol_meeting",false) ? nothing : returning ? "home" : "food"
             if mb_simulation && haskey(pending,a) && !get(plan,"configured_observation",false)
                 parent_family=pending[a].family
                 parent_target=parent_family=="home" ? home : isempty(food_targets) ? nothing : first(food_targets)
@@ -1571,6 +1589,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         # Ordered action resolution: receipts are stamped at the end of this second.
         trade_work_wait && configured_trade_departure_guard!(plans,incidental_items,trade_workers,now,clock.day_us;relations,processing=!camp_calls)
+        # Capture actual held displays before ordered actions; only actors that
+        # execute their planned meeting action below may speak or learn.
+        meeting_frame=symbol_meeting_enabled ? configured_symbol_meeting_frame(incidental_items,mb_maps,w,foods,plans,yaw,now;
+            visual_obstacles=high,illumination=visual_illumination) : nothing
+        meeting_receipts=symbol_meeting_enabled ? Dict{String,Any}() : nothing
         w.seconds=sec+1
         processing_teaching_receipts=processing_teaching ? Dict{String,Any}() : nothing
         for a in IDS
@@ -1929,6 +1952,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             goal_arrival_enabled && action in ("pickup","recover","fish") && status in ("picked_up","recovered") && goal_arrival_update!(mb_maps[a]["goal_arrival"]["food"],nothing,nothing,0.,now+1_000_000;completed=true)
             configured_camp_experience && now<clock.day_us && configured_camp_place_rest!(mb_maps[a]["place_mb"],observation_states[a]["camp_landmark"],loops[a]["home"],plan,status,homes[a]!==nothing && homes[a]["distance"]<=1.25,now)
             counts[a][action]=get(counts[a],action,0)+1
+            if symbol_meeting_enabled && get(plan,"configured_rule",nothing)=="symbol_meeting"
+                configured_symbol_meeting_receipt!(incidental_items[a],plan,status,now)
+                meeting_receipts[a]=(action=action,status=status,method=get(plan,"method",nothing))
+            end
             # Contact sensing happens immediately after this actor's action, before
             # the next actor can change stock. Never read distant/occluded stock.
             if mb_simulation && action in ("pickup","recover")
@@ -1986,6 +2013,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 previous[a]=sig
             end
         end
+        symbol_meeting_enabled && configured_symbol_meeting_finish!(incidental_items,meeting_frame,meeting_receipts,now)
         wildlife!==nothing && LWGrazing.advance!(wildlife,sec)
         advance_physiology!(w,metabolism,guts,food_body;plans,sleeping_ids)
         if processing_teaching

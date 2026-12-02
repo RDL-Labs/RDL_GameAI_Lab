@@ -1,5 +1,13 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-02: `configured_paths/symbol_meeting.jl` は毎朝の記号共有会議を設定する。
+`scene.symbol_meeting=false` が既定、ONには本人MB記号接続が必要。2日目からの時間枠、
+集合、発言順、実物を示す/見る役割は暫定固定。参加・語義の一致・取引を学習成果として強制しない。
+通常の歩行/持出し/提示tickを使い、睡眠・危険・身体要求・未決作業を優先する。
+実物の視認と聴取から聞き手自身のMBへ結び付け、倉庫や他者辞書を公開しない。
+状態はincidental_items内に保存、日次symbol_meetingへ診断出力。将来は目的と関係、
+確認したい不一致からの会話機会へ置換する。[条件と検証](LW_Daily_Symbol_Meeting_20261202.md)。
+
 2026-12-02: `configured_paths/symbol_mb_language.jl` を通常LWの任意接続へ追加。
 `scene.symbol_mb_language=false` が既定、ONには既存一文字版/拠点呼びかけ/教官実演が必要。
 物・見えた施設外見・加工動作・本人が観測できた加工関係を記号へ結び付ける。
