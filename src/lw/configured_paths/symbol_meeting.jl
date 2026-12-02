@@ -180,7 +180,9 @@ function configured_symbol_meeting_frame(states,maps,w,foods,plans,yaw,now;
         heard=w.hearing[listener] && strength>=acoustic.word_strength
         observations[listener]=(heard=heard,appearance=visible ? RDLBody.FOOD_APPEARANCE[kind] : nothing)
     end
-    (event=event,observations=observations)
+    # Private execution bookkeeping; never included in the public event packet.
+    speaker_ref=get(state["symbol_mb_language"]["kind_refs"],kind,nothing)
+    (event=event,observations=observations,speaker_ref=speaker_ref)
 end
 
 function configured_symbol_meeting_finish!(states,frame,receipts,now)
@@ -192,6 +194,8 @@ function configured_symbol_meeting_finish!(states,frame,receipts,now)
         receipt.method=="symbol_meeting:show" || return false
     (meeting["last_event"]==event.id || meeting["last_event_us"]>now) && return false
     meeting["last_event"]=event.id;meeting["last_event_us"]=Int(now)
+    frame.speaker_ref===nothing || symbol_mark_used!(state["symbol_mb_language"]["memory"],event.text,frame.speaker_ref;
+        source=event.id,role="spoken",now)
     configured_symbol_meeting_record!(state,"spoken",now;id=event.id,text=event.text)
     for listener in IDS
         haskey(frame.observations,listener) || continue

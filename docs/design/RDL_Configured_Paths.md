@@ -1,5 +1,11 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-02: 本人MBの呼び名を睡眠完了時に整理する。`symbol_unused_name_decay=true`
+（本人MB記号ON時）が既定。実使用と候補計算を分離し、未使用関係だけを弱める。
+整理周期・係数は暫定。教官会議では忘れた本人の公開再確認要求を観測してから
+新提案へ進む役割を追加。教官からprivate記憶は参照しない。
+[設定・保存・検査](LW_Unused_Name_Consolidation_20261202.md)。
+
 2026-12-02: `symbol_consensus_meeting.jl` / `symbol_name_agreement.jl` は教官進行の名称合意。
 `scene.symbol_consensus_meeting=false` が既定。2日目以降の開催、果実教材、集合、
 確認役割、全員名簿、合意語のhome文脈優先は暫定固定。実物の視認/聴取と本人の

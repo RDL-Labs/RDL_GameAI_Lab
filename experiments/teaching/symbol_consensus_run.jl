@@ -6,7 +6,7 @@ const consensus_run_input=JSON3.read(read(consensus_verify_only ? joinpath(ARGS[
 get(consensus_run_input.scene,:symbol_consensus_meeting,false)===true || error("symbol_consensus_meeting must be enabled")
 println("Teacher-led naming meeting ON: fruit only; day 2 onward, first 1800 simulation seconds while daytime.")
 println("Temporary scaffold: teacher agenda/attention/public point-back/confirmation/announcement; ordinary walk/scan/rest ticks.")
-println("All roster confirmations required; only actual observers adopt; old aliases retained; unfinished round continues next day.")
+println("All roster confirmations required; only actual observers adopt; old aliases follow sleep consolidation; unfinished round continues next day.")
 println("Food, sleep, danger, work and pending social obligations retain priority; separate non-edible display fruit, quantity 1.")
 flush(stdout)
 include("symbol_mb_language_run.jl")

@@ -110,14 +110,14 @@ function configured_symbol_mb_word!(state,map,kind;group="home")
     agreed_word=configured_symbol_agreement_word(state,ref;group)
     agreed_word===nothing || return agreed_word
     memory=channel["memory"]
-    previously_named=any(haskey(node["links"],ref) for node in values(memory["words"]))
+    previously_named=any(haskey(node["links"],ref) && symbol_link_active(node["links"][ref]) for node in values(memory["words"]))
     word=symbol_name!(memory,ref)
     # Naming during candidate construction is not an actually spoken utterance.
     previously_named || configured_alphabet_record!(state,"symbol_named",get(map,"current_us",nothing);word,ref)
     word
 end
 
-function configured_symbol_mb_kind!(state,map,word;cache=nothing)
+function configured_symbol_mb_kind!(state,map,word;cache=nothing,use_source=nothing,use_us=nothing)
     word isa AbstractString || return nothing
     cache!==nothing && haskey(cache,word) && return cache[word]
     configured_symbol_mb_sync_food!(state,map)
@@ -129,6 +129,8 @@ function configured_symbol_mb_kind!(state,map,word;cache=nothing)
     decision=symbol_begin!(memory,String(word),source)
     kind=nothing
     if decision!==nothing
+        use_source===nothing || symbol_mark_used!(memory,decision.word,decision.ref;
+            source=use_source,role="heard",now=use_us)
         matches=sort!([candidate for (candidate,ref) in channel["kind_refs"] if ref==decision.ref])
         # Several local runtime categories can share one appearance. Preserve
         # that ambiguity instead of arbitrarily selecting a catalogue entry.
@@ -137,6 +139,21 @@ function configured_symbol_mb_kind!(state,map,word;cache=nothing)
     end
     cache===nothing || (cache[String(word)]=kind)
     kind
+end
+
+# 暫定整理設定: scene.symbol_unused_name_decay=true（本人MB記号ON時）。
+# 実際の睡眠完了時だけ、1日最大1回、使わない呼び名を弱める。
+# 対象MB/意味履歴を消さず想起から外す。将来は個体別保持・睡眠配分へ置換。
+function configured_symbol_mb_sleep!(state,day,now;enabled=true)
+    enabled isa Bool || error("invalid symbol name decay flag")
+    enabled && state!==nothing && configured_symbol_mb_enabled(state) || return nothing
+    result=symbol_sleep_forget!(state["symbol_mb_language"]["memory"],day)
+    result.applied || return result
+    configured_symbol_agreement_forget!(state,result.forgotten;now)
+    configured_alphabet_record!(state,"sleep_name_review",now;day=Int(day),
+        decayed=result.decayed,retained=result.retained,pending=result.pending,
+        forgotten=collect(result.forgotten))
+    result
 end
 
 function configured_symbol_mb_teacher_setup!(station,seed)

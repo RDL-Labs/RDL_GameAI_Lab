@@ -569,7 +569,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 if relations!==nothing && cycle["status"]=="pending" && cycle["rest_us"]==0 && action=="rest"
                     social_mb_sleep_freeze!(relations[a],day,now)
                 end
-                callback=(harvest_sleep || general_sleep || relations!==nothing) ? ((c,t)->begin
+                callback=(harvest_sleep || general_sleep || relations!==nothing ||
+                    (incidental_items!==nothing && configured_symbol_mb_enabled(incidental_items[a]))) ? ((c,t)->begin
                     harvest_sleep && consolidate_harvest!(harvest[a],c,t)
                     general_sleep && review_general!(general[a],a,day,t)
                     mb_simulation && mb_compress_exploration!(mb_maps[a],day,t)
@@ -581,6 +582,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     sleep_maintenance && enroll_sleep_usage!(action_models[a],t)
                     relations!==nothing && social_mb_sleep_review!(relations[a],day,t;completed=true)
                     relations!==nothing && trade_investment_sleep!(relations[a],day)
+                    incidental_items!==nothing && configured_symbol_mb_sleep!(incidental_items[a],day,t;
+                        enabled=get(spec,:symbol_unused_name_decay,true))
                 end) : nothing
                 receipt!(learning[a],now;phase="night",kind=action=="rest" ? "wait" : action,status=action=="rest" ? "waited" : status,on_complete=callback)
     end
@@ -606,6 +609,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(alphabet_trade_language isa Bool && (!alphabet_trade_language || (camp_calls && processing_teaching)),
         "alphabet_trade_language_requires_calls_and_processing_teacher")
     symbol_mb_language=get(spec,:symbol_mb_language,false)
+    check(get(spec,:symbol_unused_name_decay,true) isa Bool,"symbol_unused_name_decay_flag")
     check(symbol_mb_language isa Bool && (!symbol_mb_language || alphabet_trade_language),
         "symbol_mb_language_requires_alphabet_trade_language")
     symbol_meeting_enabled=get(spec,:symbol_meeting,false)

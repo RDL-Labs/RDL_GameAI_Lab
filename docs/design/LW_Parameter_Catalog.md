@@ -1,5 +1,14 @@
 # 数値設定の配置と意味
 
+## 未使用の呼び名の睡眠整理（2026-12-02）
+
+`SYMBOL_FORGETTING_RULES`（learning/symbol_relations.jl）: 未使用の関係支持を
+睡眠完了の整理で0.8倍、0.1未満で想起から除外。1日最大1回、使用済み/未決試行は保持。
+時間経過だけでHは増やさない。意味MBと監査履歴は保持する。
+`scene.symbol_unused_name_decay=true` が既定、本人MB記号ON時のみ。
+係数は暫定の認知モデル設定。候補評価は使用扱いしない。
+[接続範囲・忘却と合意・検証](LW_Unused_Name_Consolidation_20261202.md)。
+
 ## 教官進行の名称合意（2026-12-02）
 
 `scene.symbol_consensus_meeting=false` が既定、ONには既存 `symbol_meeting` が必要。

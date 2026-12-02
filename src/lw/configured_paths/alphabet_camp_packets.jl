@@ -8,18 +8,39 @@ include("alphabet_language.jl")
 configured_alphabet_expressible(state,map,kind)=!configured_alphabet_enabled(state) ||
     configured_alphabet_word(state,map,kind)!==nothing
 
-function configured_alphabet_count_packet(state,map,counts)
+# Candidate naming is not use. Retain each exact owner-side production ref in
+# private scratch data; mark it only once the complete utterance is emitted.
+# No ref is added to the public packet or reconstructed by another draw.
+function configured_alphabet_spoken_ref!(uses,state,word,kind)
+    (uses===nothing || !configured_symbol_mb_enabled(state) || word===nothing || kind===nothing) && return nothing
+    ref=get(state["symbol_mb_language"]["kind_refs"],Int(kind),nothing)
+    ref===nothing || push!(uses,(word=String(word),ref=String(ref)))
+    nothing
+end
+function configured_alphabet_mark_spoken!(state,uses,source,now)
+    configured_symbol_mb_enabled(state) || return nothing
+    memory=state["symbol_mb_language"]["memory"]
+    for use in unique(uses)
+        symbol_mark_used!(memory,use.word,use.ref;source,role="spoken",now)
+    end
+    nothing
+end
+
+function configured_alphabet_count_packet(state,map,counts;uses=nothing)
     packet=Any[]
     for kind in sort!(collect(keys(counts)))
         word=configured_alphabet_word(state,map,kind)
-        word===nothing || push!(packet,D("word"=>word,"quantity"=>counts[kind]))
+        if word!==nothing
+            push!(packet,D("word"=>word,"quantity"=>counts[kind]))
+            configured_alphabet_spoken_ref!(uses,state,word,kind)
+        end
     end
     packet
 end
-function configured_alphabet_read_counts(state,map,packet;complete=false,cache=nothing)
+function configured_alphabet_read_counts(state,map,packet;complete=false,cache=nothing,use_source=nothing,use_us=nothing)
     decoded=Dict{Int,Int}()
     for row in packet
-        kind=configured_alphabet_kind(state,map,row["word"];cache)
+        kind=configured_alphabet_kind(state,map,row["word"];cache,use_source,use_us)
         kind===nothing && complete && return nothing
         kind===nothing || (decoded[kind]=get(decoded,kind,0)+Int(row["quantity"]))
     end
@@ -29,18 +50,24 @@ function configured_alphabet_encode_call!(state,map,event,now)
     configured_alphabet_enabled(state) || return true
     word=configured_alphabet_word(state,map,event["kind"])
     word===nothing && return false
+    uses=NamedTuple{(:word,:ref),Tuple{String,String}}[]
+    configured_alphabet_spoken_ref!(uses,state,word,event["kind"])
     processing=Any[]
     for (input,claim) in get(event,"processing_inputs",Dict{Int,Any}())
         input_word=configured_alphabet_word(state,map,input)
         output_word=configured_alphabet_word(state,map,claim["output"])
-        input_word!==nothing && output_word!==nothing &&
+        if input_word!==nothing && output_word!==nothing
             push!(processing,D("input_word"=>input_word,"output_word"=>output_word))
+            configured_alphabet_spoken_ref!(uses,state,input_word,input)
+            configured_alphabet_spoken_ref!(uses,state,output_word,claim["output"])
+        end
     end
     packet=D("role"=>get(event,"direction","buy"),"word"=>word,
-        "offered"=>configured_alphabet_count_packet(state,map,event["offered"]),
+        "offered"=>configured_alphabet_count_packet(state,map,event["offered"];uses),
         "processing"=>processing)
     haskey(event,"row") && (packet["quantity"]=event["row"]["quantity"])
     event["alphabet_packet"]=packet
+    configured_alphabet_mark_spoken!(state,uses,"alphabet-call:$(event["id"]):$(state["actor"])",now)
     configured_alphabet_record!(state,"call_spoken",now;call_id=event["id"],word,role=packet["role"],packet=deepcopy(packet))
     true
 end
@@ -53,7 +80,8 @@ function configured_alphabet_decode_call(state,map,event,now)
     end
     configured_alphabet_enabled(state) || return nothing
     meaning_cache=Dict{String,Any}()
-    kind=configured_alphabet_kind(state,map,packet["word"];cache=meaning_cache)
+    use_source="alphabet-call-heard:$(event["id"]):$(state["actor"])"
+    kind=configured_alphabet_kind(state,map,packet["word"];cache=meaning_cache,use_source,use_us=now)
     if kind===nothing
         configured_alphabet_record!(state,"call_unknown",now;call_id=event["id"],word=packet["word"])
         return nothing
@@ -62,11 +90,11 @@ function configured_alphabet_decode_call(state,map,event,now)
     # kind/offered/processing_inputs/row even if the obvious kind were overwritten.
     observed=D(key=>event[key] for key in ("id","caller","created_us","expires_us","addressee"))
     observed["direction"]=packet["role"];observed["kind"]=kind
-    observed["offered"]=configured_alphabet_read_counts(state,map,packet["offered"];cache=meaning_cache)
+    observed["offered"]=configured_alphabet_read_counts(state,map,packet["offered"];cache=meaning_cache,use_source,use_us=now)
     processing=Dict{Int,Any}()
     for row in packet["processing"]
-        input=configured_alphabet_kind(state,map,row["input_word"];cache=meaning_cache)
-        output=configured_alphabet_kind(state,map,row["output_word"];cache=meaning_cache)
+        input=configured_alphabet_kind(state,map,row["input_word"];cache=meaning_cache,use_source,use_us=now)
+        output=configured_alphabet_kind(state,map,row["output_word"];cache=meaning_cache,use_source,use_us=now)
         input!==nothing && output!==nothing && (processing[input]=D("input"=>input,"output"=>output))
     end
     observed["processing_inputs"]=processing
@@ -89,19 +117,26 @@ function configured_alphabet_reply_projection!(speaker,speaker_map,listener,list
         configured_alphabet_record!(speaker,"expression_unavailable",now;call_id=call["id"],stage="reply")
         return nothing
     end
+    uses=NamedTuple{(:word,:ref),Tuple{String,String}}[]
+    for (word,kind) in ((wanted_word,wanted),(input_word,supply["input"]),
+            (output_word,supply["output"]),(delivered_word,reply["delivered"]))
+        configured_alphabet_spoken_ref!(uses,speaker,word,kind)
+    end
     packet=D("wanted_word"=>wanted_word,"input_word"=>input_word,"output_word"=>output_word,
         "delivered_word"=>delivered_word,"mode"=>supply["mode"],
-        "offered"=>configured_alphabet_count_packet(speaker,speaker_map,reply["offered"]))
+        "offered"=>configured_alphabet_count_packet(speaker,speaker_map,reply["offered"];uses))
     # Numeric duration/cost/quality are explicit claimed terms, not the owner's
     # ingredient IDs, salt reference, recipe or stock.
     for key in ("cost","ticks","quality");haskey(supply,key) && (packet[key]=supply[key]);end
+    configured_alphabet_mark_spoken!(speaker,uses,"alphabet-reply:$(call["id"]):$(speaker["actor"])",now)
     configured_alphabet_record!(speaker,"reply_spoken",now;call_id=call["id"],peer=listener["actor"],packet=deepcopy(packet))
     meaning_cache=Dict{String,Any}()
-    wanted_kind=wanted_word===nothing ? nothing : configured_alphabet_kind(listener,listener_map,wanted_word;cache=meaning_cache)
-    input=configured_alphabet_kind(listener,listener_map,input_word;cache=meaning_cache)
-    output=configured_alphabet_kind(listener,listener_map,output_word;cache=meaning_cache)
-    delivered=configured_alphabet_kind(listener,listener_map,delivered_word;cache=meaning_cache)
-    offered=configured_alphabet_read_counts(listener,listener_map,packet["offered"];complete=true,cache=meaning_cache)
+    use_source="alphabet-reply-heard:$(call["id"]):$(speaker["actor"]):$(listener["actor"])"
+    wanted_kind=wanted_word===nothing ? nothing : configured_alphabet_kind(listener,listener_map,wanted_word;cache=meaning_cache,use_source,use_us=now)
+    input=configured_alphabet_kind(listener,listener_map,input_word;cache=meaning_cache,use_source,use_us=now)
+    output=configured_alphabet_kind(listener,listener_map,output_word;cache=meaning_cache,use_source,use_us=now)
+    delivered=configured_alphabet_kind(listener,listener_map,delivered_word;cache=meaning_cache,use_source,use_us=now)
+    offered=configured_alphabet_read_counts(listener,listener_map,packet["offered"];complete=true,cache=meaning_cache,use_source,use_us=now)
     if (wanted_word!==nothing && wanted_kind===nothing) || any(isnothing,(input,output,delivered,offered))
         configured_alphabet_record!(listener,"reply_unknown",now;call_id=call["id"],peer=speaker["actor"],packet=deepcopy(packet))
         return nothing
@@ -136,8 +171,12 @@ function configured_alphabet_sell_reply!(seller,buyer,event,observed,states,maps
     gradient["total"]>0 || return nothing
     word=configured_alphabet_word(states[buyer],maps[buyer],kind)
     word===nothing && return nothing
+    uses=NamedTuple{(:word,:ref),Tuple{String,String}}[]
+    configured_alphabet_spoken_ref!(uses,states[buyer],word,kind)
+    configured_alphabet_mark_spoken!(states[buyer],uses,"alphabet-sale-reply:$(event["id"]):$buyer",now)
     configured_alphabet_record!(states[buyer],"sale_reply_spoken",now;call_id=event["id"],peer=seller,word)
-    understood=configured_alphabet_kind(states[seller],maps[seller],word)
+    understood=configured_alphabet_kind(states[seller],maps[seller],word;
+        use_source="alphabet-sale-reply-heard:$(event["id"]):$buyer:$seller",use_us=now)
     if understood===nothing
         configured_alphabet_record!(states[seller],"reply_unknown",now;call_id=event["id"],peer=buyer,word)
         return nothing

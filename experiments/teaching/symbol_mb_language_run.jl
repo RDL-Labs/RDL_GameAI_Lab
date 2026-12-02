@@ -6,6 +6,9 @@ const symbol_run_verify=ARGS[1]=="--verify"
 const symbol_run_input=JSON3.read(read(symbol_run_verify ? joinpath(ARGS[2],"input.json") : ARGS[1],String))
 get(symbol_run_input.scene,:symbol_mb_language,false)===true || error("symbol_mb_language must be enabled")
 println("MB symbols ON: privately remembered objects, observed places/actions and processing relations; no shared dictionary.")
+println(get(symbol_run_input.scene,:symbol_unused_name_decay,true) ?
+    "Unused names: sleep consolidation ON, at most once per day; actual use protects a relation, candidate preparation does not." :
+    "Unused names: sleep consolidation OFF; existing name relations are retained.")
 println(get(symbol_run_input.scene,:symbol_consensus_meeting,false) ?
     "Temporary scaffold: first-day teaching, then teacher-led naming confirmation; private MBs and old aliases remain." :
     get(symbol_run_input.scene,:symbol_meeting,false) ?

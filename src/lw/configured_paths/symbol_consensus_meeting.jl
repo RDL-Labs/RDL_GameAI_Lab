@@ -78,6 +78,26 @@ configured_symbol_consensus_enabled(teacher)=teacher!==nothing && get(get(teache
 configured_symbol_consensus_window(now,day_us;night_start_us=day_us)=div(now,day_us)>=1 &&
     mod(now,day_us)<min(SYMBOL_CONSENSUS_RULES.window_us,night_start_us)
 
+function configured_symbol_consensus_next_round!(control)
+    control["round"]+=1;control["proposal"]=control["actor"]*":name-round:$(control["round"])"
+    empty!(control["confirmed"]);empty!(control["announced"]);empty!(control["acknowledgements"])
+    control["phase"]="present"
+    nothing
+end
+
+# Owner-side recognition of an obsolete confirmation. This changes only that
+# participant's willingness to attend/reply; it never resets the teacher by
+# inspecting private memories. The fixed request role below is provisional
+# classroom scaffolding, to be replaced by learned clarification dialogue.
+function configured_symbol_consensus_requests_restart(state)
+    own=get(state,"symbol_consensus",nothing)
+    own===nothing && return false
+    proposal=get(own,"proposal",nothing)
+    proposal===nothing && return false
+    group=configured_symbol_agreement_group(state,"home")
+    group!==nothing && proposal in group["closed_proposals"]
+end
+
 function configured_symbol_consensus_prepare!(teacher,states,w,now,day_us;eligible=a->true,night_start_us=day_us)
     participants=Set{String}();configured_symbol_consensus_enabled(teacher) || return participants
     control=teacher["symbol_consensus"];day=div(now,day_us)+1
@@ -88,16 +108,14 @@ function configured_symbol_consensus_prepare!(teacher,states,w,now,day_us;eligib
         # Completed rounds are rehearsed on the next day; incomplete public
         # confirmations persist. Existing private agreements are never erased.
         if control["day"]>=2 && all(actor->actor in control["announced"],IDS)
-            control["round"]+=1;control["proposal"]=control["actor"]*":name-round:$(control["round"])"
-            empty!(control["confirmed"]);empty!(control["announced"]);empty!(control["acknowledgements"])
-            control["phase"]="present"
+            configured_symbol_consensus_next_round!(control)
         end
         control["day"]=day
     end
     in_window=configured_symbol_consensus_window(now,day_us;night_start_us)
     for actor in IDS
         own=states[actor]["symbol_consensus"]
-        active=in_window && !(actor in control["announced"]) && eligible(actor) &&
+        active=in_window && (!(actor in control["announced"]) || configured_symbol_consensus_requests_restart(states[actor])) && eligible(actor) &&
             body_alive(w.bodies[actor]) && body_demand(w.bodies[actor])<=SYMBOL_CONSENSUS_RULES.max_demand
         if active && !own["participating"]
             configured_symbol_consensus_record!(own,"joined",now;day,proposal=control["proposal"])
@@ -190,13 +208,15 @@ function configured_symbol_consensus_frame(teacher,states,maps,w,plans,yaw,now;
         own=states[actor]["symbol_consensus"]
         own["proposal"]==event.proposal && own["heard_cycle"]==cycle || continue
         decision=own["decision"];point=nothing
-        if decision!==nothing && packet!==nothing
+        restart_requested=configured_symbol_consensus_requests_restart(states[actor])
+        if !restart_requested && decision!==nothing && packet!==nothing
             memory=states[actor]["symbol_mb_language"]["memory"]
             payload=get(memory["targets"],decision.ref,nothing)
             payload!==nothing && get(payload,"appearance",nothing)==packet["appearance"] && (point=event.display)
         end
-        replies[actor]=(id=event.id*":"*actor,actor=actor,text=event.text,
+        reply=(id=event.id*":"*actor,actor=actor,text=event.text,
             gesture=point===nothing ? "question" : "point",display=point,us=Int(now))
+        replies[actor]=restart_requested ? merge(reply,(request="restart_confirmation",)) : reply
         position=w.positions[actor];origin=control["position"];distance=hypot(position[1]-origin[1],position[2]-origin[2])
         detail=PEER_WORK_STAGE_SIGHT.near*AmbientVision.range_factor(:human,illumination)
         acoustic=ALPHABET_LANGUAGE_RULES
@@ -210,10 +230,12 @@ end
 function configured_symbol_consensus_finish!(teacher,states,frame,receipts,now)
     frame===nothing && return false
     control=teacher["symbol_consensus"];event=frame.event
-    event.us==now && event.proposal==control["proposal"] || error("consensus frame mismatch")
+    event.us==now || error("consensus frame mismatch")
     event.id in control["seen"] && return false
+    event.proposal==control["proposal"] || error("consensus frame mismatch")
     push!(control["seen"],event.id)
     required="symbol_consensus:"*(event.stage=="present" ? "listen" : event.stage)
+    restart_speakers=String[]
     for actor in IDS
         haskey(frame.observations,actor) || continue
         receipt=get(receipts,actor,nothing)
@@ -237,7 +259,19 @@ function configured_symbol_consensus_finish!(teacher,states,frame,receipts,now)
         elseif event.stage=="reply" && haskey(frame.replies,actor)
             reply=frame.replies[actor];own["reply"]=reply
             configured_symbol_consensus_record!(own,reply.gesture=="point" ? "point_reply" : "question",now;word=reply.text,display=reply.display)
-            if reply.gesture=="point"
+            if reply.gesture=="question" && get(reply,:request,nothing)=="restart_confirmation"
+                configured_symbol_consensus_record!(own,"restart_requested",now;proposal=event.proposal,reply=reply.id)
+                # Only the actually executed public request, heard and seen by
+                # the teacher's sensor, can cause a new round. The controller
+                # does not consult the learner's closed proposals or word links.
+                if actor in frame.teacher_received
+                    push!(restart_speakers,actor)
+                    configured_symbol_consensus_record!(control,"public_restart_received",now;
+                        actor,reply=reply.id,proposal=event.proposal)
+                end
+            elseif reply.gesture=="point"
+                symbol_mark_used!(states[actor]["symbol_mb_language"]["memory"],own["decision"].word,own["decision"].ref;
+                    source=reply.id,role="spoken",now)
                 public_receipt=merge(reply,(status="performed",))
                 configured_symbol_agreement_confirm!(states[actor],"home",event.proposal,own["decision"];now,receipt=public_receipt)
                 if actor in frame.teacher_received && reply.text==control["word"] && reply.display==control["display"]
@@ -253,13 +287,24 @@ function configured_symbol_consensus_finish!(teacher,states,frame,receipts,now)
             accepted=configured_symbol_agreement_announce!(states[actor],"home",event.proposal,event.text,event.confirmation_ids;
                 source=event.id,now,receipt=announcement)
             if accepted
+                agreement_group=configured_symbol_agreement_group(states[actor],"home")
+                agreement_ref=agreement_group["confirmations"][event.confirmation_ids[actor]].ref
+                symbol_mark_used!(states[actor]["symbol_mb_language"]["memory"],event.text,agreement_ref;
+                    source=event.id,role="heard",now)
                 own["completed_proposal"]=event.proposal;push!(control["announced"],actor)
                 configured_symbol_consensus_record!(own,"agreement_observed",now;word=event.text,proposal=event.proposal)
             end
         end
     end
-    control["phase"]=all(actor->actor in control["announced"],IDS) ? "complete" :
-        all(actor->haskey(control["confirmed"],actor),IDS) ? "announce" : "present"
+    if !isempty(restart_speakers)
+        previous_proposal=control["proposal"]
+        configured_symbol_consensus_next_round!(control)
+        configured_symbol_consensus_record!(control,"round_restarted",now;
+            previous_proposal,proposal=control["proposal"],speakers=copy(restart_speakers))
+    else
+        control["phase"]=all(actor->actor in control["announced"],IDS) ? "complete" :
+            all(actor->haskey(control["confirmed"],actor),IDS) ? "announce" : "present"
+    end
     true
 end
 

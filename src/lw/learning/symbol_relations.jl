@@ -8,6 +8,10 @@ using Random
 # contextual salience. A one-sample prior keeps uncertain correspondence from
 # becoming an assured outcome. H/threshold and softmax reuse BasicLoop unchanged.
 const SYMBOL_RELATION_RULES=(prior_samples=1.,context_gain=1.,records=128)
+# Provisional sleep consolidation units, not elapsed-wall-time freshness.
+# Unused name relations retain 80% of support per completed sleep-review day;
+# below 0.1 association units they leave retrieval, while their audit/H remains.
+const SYMBOL_FORGETTING_RULES=(retention=.8,minimum_support=.1)
 
 function symbol_memory(owner;seed=1)
     naming=BasicLoop(String(owner)*":symbol-naming";probabilistic=true,seed)
@@ -44,7 +48,71 @@ function symbol_node!(memory,word)
 end
 
 function symbol_link!(node,ref)
-    get!(() -> D("support"=>0.,"outcome_sum"=>0.,"outcome_samples"=>0),node["links"],ref)
+    get!(() -> D("support"=>0.,"outcome_sum"=>0.,"outcome_samples"=>0,
+        "active"=>true,"used_since_sleep"=>false),node["links"],ref)
+end
+
+symbol_link_active(link)=get(link,"active",true) && link["support"]>0
+
+# Call only for an actually spoken/interpreted relation. Preparing a candidate,
+# generating a name or reading a snapshot is not use. Receipt dedup survives
+# sleep/forgetting, so replay cannot rescue an obsolete alias.
+function symbol_mark_used!(memory,word,ref;source,role,now)
+    role_name=String(role)
+    role_name in ("spoken","heard") || error("invalid symbol use role")
+    node=get(memory["words"],word,nothing);node===nothing && return false
+    link=get(node["links"],ref,nothing)
+    link!==nothing && symbol_link_active(link) || return false
+    haskey(memory["targets"],ref) || return false
+    key=(:use,repr((String(source),role_name,String(word),String(ref))))
+    haskey(memory["observations"],key) && return false
+    memory["observations"][key]=(text=String(word),active=Dict(String(ref)=>1.))
+    link["used_since_sleep"]=true
+    symbol_record!(memory,"name_used";source=String(source),role=role_name,
+        word=String(word),ref=String(ref),us=now)
+    true
+end
+
+# Completed sleep only; at most once per simulation day. This deliberately
+# preserves target MBs, predictive outcomes and H. A forgotten relation cannot
+# be selected, but a fresh real observation may relearn it. Pending semantic
+# trials protect their entire word until their original result is resolved.
+function symbol_sleep_forget!(memory,day;retention=SYMBOL_FORGETTING_RULES.retention,
+        minimum_support=SYMBOL_FORGETTING_RULES.minimum_support)
+    day isa Integer && !(day isa Bool) && day>=0 || error("invalid symbol sleep day")
+    0<retention<1 && isfinite(retention) || error("invalid symbol retention")
+    minimum_support>0 && isfinite(minimum_support) || error("invalid symbol support floor")
+    sleep_state=get!(() -> D("last_day"=>nothing,"reviews"=>0,"forgotten_links"=>0),memory,"forgetting")
+    previous=sleep_state["last_day"]
+    previous===nothing || day>=previous || error("symbol sleep day rewind")
+    empty_result=(applied=false,decayed=0,retained=0,pending=0,forgotten=NamedTuple[])
+    previous==day && return empty_result
+    decayed=0;retained=0;protected=0;forgotten=NamedTuple[]
+    pending=memory["pending"]
+    for word in sort!(collect(keys(memory["words"])))
+        node=memory["words"][word]
+        for ref in sort!(collect(keys(node["links"])))
+            link=node["links"][ref];symbol_link_active(link) || continue
+            if pending!==nothing && pending.word==word
+                protected+=1;continue
+            elseif get(link,"used_since_sleep",false)
+                retained+=1
+            else
+                link["support"]*=retention;decayed+=1
+                if link["support"]<minimum_support
+                    link["active"]=false
+                    push!(forgotten,(word=String(word),ref=String(ref)))
+                end
+            end
+            link["used_since_sleep"]=false
+        end
+    end
+    sleep_state["last_day"]=Int(day);sleep_state["reviews"]+=1
+    sleep_state["forgotten_links"]+=length(forgotten)
+    result=(applied=true,decayed=decayed,retained=retained,pending=protected,forgotten=forgotten)
+    symbol_record!(memory,"sleep_name_review";day=Int(day),decayed,retained,
+        pending=protected,forgotten=copy(forgotten))
+    result
 end
 
 function symbol_activations(memory,activations)
@@ -80,6 +148,8 @@ function symbol_observe_context!(memory,origin,event_id,text,activations)
         for ref in sort!(collect(keys(local_active)))
             link=symbol_link!(node,ref)
             link["support"]+=local_active[ref]/divisor
+            link["active"]=true
+            link["used_since_sleep"]=true
         end
     end
     symbol_record!(memory,"association_observed";origin=String(origin),source=String(event_id),words,active=copy(local_active))
@@ -90,7 +160,7 @@ function symbol_distribution(memory,word;context=Dict())
     node=get(memory["words"],word,nothing)
     node===nothing && return NamedTuple[]
     local_context=symbol_activations(memory,context)
-    refs=sort!([ref for ref in keys(node["links"]) if haskey(memory["targets"],ref)])
+    refs=sort!([ref for ref in keys(node["links"]) if haskey(memory["targets"],ref) && symbol_link_active(node["links"][ref])])
     isempty(refs) && return NamedTuple[]
     total_support=sum(node["links"][ref]["support"] for ref in refs)
     candidates=[D("method"=>ref,"question"=>"symbol_correspondence",
@@ -122,10 +192,12 @@ function symbol_name!(memory,ref)
         sort!(choices;by=x->(-x.score,x.word))
         return first(choices).word
     end
-    unused=[string(letter) for letter in 'A':'Z' if !haskey(memory["words"],string(letter))]
+    unused=[string(letter) for letter in 'A':'Z' if !haskey(memory["words"],string(letter)) ||
+        !any(symbol_link_active,values(memory["words"][string(letter)]["links"]))]
     # There is no 26-MB cap: reusing a form creates ambiguity, not an ID collision.
     word=rand(memory["rng"],isempty(unused) ? string.(collect('A':'Z')) : unused)
-    symbol_link!(symbol_node!(memory,word),String(ref))["support"]+=1.
+    named_link=symbol_link!(symbol_node!(memory,word),String(ref))
+    named_link["support"]+=1.;named_link["active"]=true
     symbol_record!(memory,"self_named";word,ref=String(ref))
     word
 end
@@ -187,5 +259,6 @@ function symbol_snapshot(memory)
         "words"=>D(word=>D("links"=>deepcopy(node["links"]),"loop"=>loop_snapshot(node["loop"]))
             for (word,node) in memory["words"]),
         "pending"=>memory["pending"],"observations"=>length(memory["observations"]),
-        "completed"=>length(memory["completed"]),"records"=>deepcopy(memory["records"]))
+        "completed"=>length(memory["completed"]),"records"=>deepcopy(memory["records"]),
+        "forgetting"=>deepcopy(get(memory,"forgetting",nothing)))
 end

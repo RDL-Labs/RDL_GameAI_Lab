@@ -56,7 +56,64 @@ function configured_symbol_agreement_live_link(state,word,ref)
     node=get(memory["words"],word,nothing)
     node===nothing && return false
     link=get(node["links"],ref,nothing)
-    link!==nothing && get(link,"support",0.)>0
+    link!==nothing && symbol_link_active(link)
+end
+
+# Sleep can retire a word relation while retaining its evidence and target MB.
+# Close every proposal tied to that owner-local relation, including a point-back
+# confirmation whose group announcement has not yet arrived. Otherwise relearning
+# the same letter would silently reactivate an old agreement or allow a delayed
+# announcement to adopt it. Disabled agreement contexts must also be invalidated
+# so that toggling the protocol back on cannot resurrect their stale proposals.
+# Returns the number of newly closed proposal IDs; repeated retirement is inert.
+function configured_symbol_agreement_forget!(state,forgotten;now)
+    channel=get(state,"symbol_mb_language",nothing)
+    channel===nothing && return 0
+    agreement_state=get(channel,"name_agreements",nothing)
+    agreement_state===nothing && return 0
+    forgotten_pairs=Set{Tuple{String,String}}()
+    for entry in forgotten
+        word=configured_symbol_agreement_field(entry,"word")
+        ref=configured_symbol_agreement_field(entry,"ref")
+        symbol_valid_word(word) && ref isa AbstractString && haskey(channel["memory"]["targets"],ref) ||
+            error("symbol forgotten relation must belong to owner memory")
+        push!(forgotten_pairs,(String(word),String(ref)))
+    end
+    isempty(forgotten_pairs) && return 0
+    closed_count=0
+    for group_id in sort!(collect(keys(agreement_state["groups"])))
+        agreement_group=agreement_state["groups"][group_id]
+        affected=Dict{String,Tuple{String,String}}()
+        for (proposal_id,proposal) in agreement_group["proposals"]
+            pair=(proposal.word,proposal.ref)
+            pair in forgotten_pairs && (affected[proposal_id]=pair)
+        end
+        # Keep confirmation evidence intact; include it independently of the
+        # proposal table so an unfinished confirmation is never overlooked.
+        for confirmation in values(agreement_group["confirmations"])
+            pair=(confirmation.word,confirmation.ref)
+            pair in forgotten_pairs && (affected[confirmation.proposal_id]=pair)
+        end
+        for (ref,relation) in agreement_group["relations"]
+            pair=(relation["word"],ref)
+            pair in forgotten_pairs || continue
+            affected[relation["proposal_id"]]=pair
+            if relation["status"]=="agreed"
+                relation["status"]="forgotten";relation["last_us"]=Int(now)
+                relation["reason"]="unused_word_link"
+                relation["closed_source"]="symbol-sleep:$now"
+            end
+        end
+        for proposal_id in sort!(collect(keys(affected)))
+            proposal_id in agreement_group["closed_proposals"] && continue
+            push!(agreement_group["closed_proposals"],proposal_id)
+            closed_count+=1
+            word,ref=affected[proposal_id]
+            configured_symbol_agreement_record!(state,"forgotten",now;group=group_id,
+                proposal_id,word,ref,source="symbol-sleep:$now",reason="unused_word_link")
+        end
+    end
+    closed_count
 end
 
 # The caller supplies a receipt only after the owner's point+spoken reply was
