@@ -82,7 +82,8 @@ end
     packet=alpha_view(station,world,0)
     emission=LW.configured_alphabet_teacher_emit!(station,0)
     @test Set(keys(emission))==Set((:id,:speaker,:text,:us,:position))
-    @test length(emission.text)==1 && only(emission.text) in 'A':'Z'
+    @test LW.configured_symbol_mora_count(emission.text) in 1:4
+    @test !LW.configured_symbol_legacy_word(emission.text)
     @test packet!==nothing
     @test LW.configured_alphabet_teacher_emit!(station,500_000)===nothing
     backward=LW.configured_processing_teacher_view(station,world,actor,180.,0;illumination=1.)

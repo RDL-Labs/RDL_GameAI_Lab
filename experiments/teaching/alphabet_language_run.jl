@@ -7,7 +7,9 @@ const alphabet_verify_only=ARGS[1]=="--verify"
 const alphabet_input_path=alphabet_verify_only ? joinpath(ARGS[2],"input.json") : ARGS[1]
 const alphabet_input_spec=JSON3.read(read(alphabet_input_path,String))
 get(alphabet_input_spec.scene,:alphabet_trade_language,false)===true || error("alphabet_trade_language must be enabled")
-println("Language conditions: owner-local learned A-Z symbols; configured first-day observed teaching; fixed request/reply gesture roles.")
+println(alphabet_verify_only ? "Language verification: word forms are checked against the completed run's frozen source." :
+    "Language conditions: new names use configured hiragana forms of 1-4 moras (yoon counts as one); legacy A-Z remains readable; meanings are owner-local.")
+println("Configured first-day observed teaching and fixed request/reply gesture roles remain enabled as specified by input.")
 println("Existing ordinary LW life, food stock, safety, body, trade choice and private warehouses are retained; no local two-object barter fixture.")
 flush(stdout)
 include("processing_teaching_run.jl")
@@ -47,7 +49,7 @@ const alphabet_previous=Dict(actor=>Dict{String,Any}() for actor in roster)
             # An observed word is not automatically a resolved meaning.
             # Preserve the evidence instead of inventing a second recognition rule.
             observed_words=sort!(String.(collect(keys(evidence))))
-            @test all(word->length(word)==1 && only(word) in 'A':'Z',observed_words)
+            @test all(symbol_valid_word,observed_words)
             @test all(value->value isa Real && isfinite(value) && value>=0,values(counters))
             delta=alphabet_summary_counter_delta(counters,alphabet_previous[actor])
             @test all(value->value>=0,values(delta))

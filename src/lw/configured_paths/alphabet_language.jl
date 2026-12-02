@@ -1,5 +1,6 @@
 # 暫定固定: scene.alphabet_trade_language=false (既定)。研修中の教官が
-# 実際に提示中の食品を一文字で呼ぶ。役割・注視・提示機会は既存研修設定。
+# 実際に提示中の食品を最大4拍のひらがなで呼ぶ（旧A-Zも読み込む）。
+# 語形はsymbol_word_forms.jlの暫定固定。役割・注視・提示機会は既存研修設定。
 # 学習者へ辞書を配らず、可視appearanceと聞こえた文字の共起だけを保持。
 # 将来は自由な命名、提示/質問、通常の共同注意・意味修復へ置換する。
 using Random
@@ -46,7 +47,7 @@ end
 function configured_alphabet_learn!(state,id,word,appearance,now)
     configured_alphabet_enabled(state) || return false
     configured_symbol_mb_enabled(state) && error("symbol MB mode requires owner-local observation activations")
-    length(word)==1 && only(word) in 'A':'Z' || return false
+    symbol_valid_word(word) || return false
     memory=state["alphabet_language"]
     id in memory["seen"] && return false
     push!(memory["seen"],String(id))
@@ -104,9 +105,7 @@ function configured_alphabet_teacher_emit!(station,now)
     kind=station["foods"].inventory[station["internal_actor"]][station["lesson_index"]]
     appearance=RDLBody.FOOD_APPEARANCE[kind] # speaker's own currently held object
     word=get!(memory["production"],appearance) do
-        unused=[string(c) for c in 'A':'Z' if !(string(c) in values(memory["production"]))]
-        isempty(unused) && (unused=string.(collect('A':'Z')))
-        rand(memory["rng"],unused)
+        configured_symbol_new_word(memory["rng"],candidate -> candidate in values(memory["production"]))
     end
     memory["emitted"]+=1
     # No kind/appearance/recipe hidden in the acoustic packet.

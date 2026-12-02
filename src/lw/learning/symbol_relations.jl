@@ -3,6 +3,7 @@
 # never entries in a global meaning table. This layer does not perceive the world.
 # Its input activations must already have been formed in the receiver's memory.
 using Random
+isdefined(@__MODULE__,:configured_symbol_valid_word) || include("../configured_paths/symbol_word_forms.jl")
 
 # Provisional association units: log(1+co-observation support) and current
 # contextual salience. A one-sample prior keeps uncertain correspondence from
@@ -38,7 +39,7 @@ function symbol_record!(memory,event;kwargs...)
     nothing
 end
 
-symbol_valid_word(word)=word isa AbstractString && length(word)==1 && only(word) in 'A':'Z'
+symbol_valid_word(word)=configured_symbol_valid_word(word)
 
 function symbol_node!(memory,word)
     get!(memory["words"],String(word)) do
@@ -192,10 +193,11 @@ function symbol_name!(memory,ref)
         sort!(choices;by=x->(-x.score,x.word))
         return first(choices).word
     end
-    unused=[string(letter) for letter in 'A':'Z' if !haskey(memory["words"],string(letter)) ||
-        !any(symbol_link_active,values(memory["words"][string(letter)]["links"]))]
-    # There is no 26-MB cap: reusing a form creates ambiguity, not an ID collision.
-    word=rand(memory["rng"],isempty(unused) ? string.(collect('A':'Z')) : unused)
+    # 暫定固定の語形規則だけを設定経路へ委譲する。意味・H・実使用は本人MBに残す。
+    # Collisions concern this owner's active names only; ambiguity remains legal.
+    word=configured_symbol_new_word(memory["rng"],candidate ->
+        haskey(memory["words"],candidate) &&
+        any(symbol_link_active,values(memory["words"][candidate]["links"])))
     named_link=symbol_link!(symbol_node!(memory,word),String(ref))
     named_link["support"]+=1.;named_link["active"]=true
     symbol_record!(memory,"self_named";word,ref=String(ref))

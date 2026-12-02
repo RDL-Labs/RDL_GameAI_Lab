@@ -1,5 +1,16 @@
 # 数値設定の配置と意味
 
+## 呼び名のひらがな・最大4拍（2026-12-02）
+
+`configured_paths/symbol_word_forms.jl` の `SYMBOL_WORD_FORM_RULES` は
+`min_moras=1, max_moras=4, collision_attempts=16`。拍数は1〜4から一様抽選し、
+同じ本人が使用中の呼び名と重なる場合は同じ拍数で最大16候補まで試す。
+なお重なる場合は多義を許し、全員共通の名前台帳・意味表は作らない。
+通常かな69種類＋拗音33種類を発音単位とし、`ん`・`っ`も各1拍。
+長さ・音の並びは作者の暫定表現規則であり、学習済みの音韻規則ではない。
+既存の任意言語接続が有効なときの新規命名へ適用し、旧A〜Zは読取互換を保つ。
+[規則・接続・局所検査](LW_Hiragana_Word_Forms_20261202.md)。
+
 ## 未使用の呼び名の睡眠整理（2026-12-02）
 
 `SYMBOL_FORGETTING_RULES`（learning/symbol_relations.jl）: 未使用の関係支持を

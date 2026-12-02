@@ -44,7 +44,8 @@ end
     @test LW.symbol_distribution(m,"Q")==distribution
     @test LW.symbol_name!(m,place)=="Q"
     word=LW.symbol_name!(m,action)
-    @test length(word)==1 && only(word) in 'A':'Z'
+    @test LW.configured_symbol_mora_count(word) in 1:4
+    @test !LW.configured_symbol_legacy_word(word)
     @test any(row->row.ref==action,LW.symbol_distribution(m,word))
     @test symbol_check_bytes(f.payloads)==before
     # Same character can activate entirely different local memory in another owner.
@@ -269,7 +270,7 @@ function symbol_mb_seed_measurement(seed)
         distribution=LW.symbol_distribution(ambiguous,"Z")))
 end
 
-@testset "alphabet size does not cap the number of MB targets" begin
+@testset "hiragana forms extend beyond the legacy alphabet without a target cap" begin
     memory=LW.symbol_memory("many";seed=25)
     words=String[]
     for index in 1:30
@@ -278,9 +279,9 @@ end
         push!(words,LW.symbol_name!(memory,ref))
         @test any(row->row.ref==ref,LW.symbol_distribution(memory,last(words)))
     end
-    @test length(unique(words))<=26
-    @test length(unique(words))<length(words)
-    @test all(word->length(word)==1 && only(word) in 'A':'Z',words)
+    @test length(unique(words))>26
+    @test all(word->LW.configured_symbol_mora_count(word) in 1:4,words)
+    @test all(word->!LW.configured_symbol_legacy_word(word),words)
 end
 
 seed_results=[symbol_mb_seed_measurement(seed) for seed in 1:SYMBOL_MB_CHECK_RULES.seeds]
