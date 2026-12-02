@@ -4,6 +4,10 @@
 
 `scene.symbol_meeting=false` が既定、ONには `symbol_mb_language=true` が必要。
 会議の時間・順序・注視は `configured_paths/symbol_meeting.jl` の暫定設定として隔離する。
+`SYMBOL_MEETING_RULES`は時間をμsで保持：会議120秒、集合20秒、発言枠8秒、
+冒頭の注視準備2秒、片付け8秒。集合半径0.55・到着許容幅0.12は世界単位、
+話者方向との角度差が45度を超えたら通常scanで注視、直近記録128件。
+身体要求の上限はHOUSE_IDLE_RULES.max_demand（0.35以下）を共用し、空腹/睡眠/作業の優先も別途維持。
 視覚は既存のsocial_sight、食品詳細距離と照度、音は既存ALPHABET_LANGUAGE_RULESを再利用。
 支持・H・命名は既存SYMBOL_RELATION_RULESを使い、会議専用の受諾・語彙統一係数は加えない。
 [設定値・接続範囲・検証](LW_Daily_Symbol_Meeting_20261202.md)。
