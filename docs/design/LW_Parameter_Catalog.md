@@ -1,5 +1,15 @@
 # 数値設定の配置と意味
 
+## 基本六語の初期知識（2026-12-02）
+
+`scene.symbol_starter_vocabulary=true`を明示した場合のみ、人と教官へ初期語彙を追加。
+新規状態はOFF、省略/nullは既存設定を保持。`symbol_mb_language=true`が必要。
+`SYMBOL_STARTER_VOCABULARY_RULES`のversionは`food-six-v1`、supportは2関係支持単位。
+これは作者指定の初期知識量で、観測・実食回数ではない。
+語形は初回適用時のプロファイルから選ぶ。再設定・復元・忘却後も再注入しない。
+六語・外見・食品参照の対応は`SYMBOL_STARTER_VOCABULARY`へ隔離した。
+[範囲・設定例・検査](LW_Starter_Vocabulary_20261202.md)。
+
 ## 呼び名の語形プロファイル（2026-12-02）
 
 `scene.symbol_word_profile` で `hiragana`（初期既定）/ `english` を選ぶ。

@@ -3,7 +3,8 @@
 # 対象は本人の観測記憶と実際に成立したprocessing_mb。話題/注視roleは固定の
 # ジェスチャー相当であり、自由な話題形成・動詞理解を実装済みとはしない。
 # 将来は目的・共同注意・教示経験からの話題選択へ置換する。
-# 食品表は教師自身の現在の所持品を知覚へ射影する境界でのみ使う。
+# 通常観測の食品表利用は教師自身の所持品を知覚へ射影する境界。
+# 別途symbol_starter_vocabularyを明示ONにすると六食品の初期知識を設定する。
 # 聞き手の意味は本人MBから選び、world kindへの逆引きはしない。
 isdefined(@__MODULE__,:symbol_memory) || include("../learning/symbol_relations.jl")
 const SYMBOL_MB_LANGUAGE_RULES=(teacher_samples=2,records=ALPHABET_LANGUAGE_RULES.records)
@@ -86,8 +87,9 @@ function configured_symbol_mb_observation!(state,map,packet,now)
 end
 
 # Requested kind is only a runtime handle from the caller's own plan. It is
-# linked through actual personal taste records; unseen catalogue entries cannot
-# be named, decoded or learned by this bridge. No all-MB scan occurs per tick.
+# linked through actual personal taste records. Optional declared starter
+# knowledge can already contain six initial kind refs; this bridge adds no
+# unseen catalogue entries. No all-MB scan occurs per tick.
 function configured_symbol_mb_sync_food!(state,map;kind=nothing)
     configured_symbol_mb_enabled(state) || return nothing
     get(map,"actor",state["actor"])==state["actor"] || error("symbol taste memory owner")
@@ -284,7 +286,10 @@ function configured_symbol_mb_snapshot(state)
             "interpretations"=>channel["interpretations"],"memory"=>symbol_snapshot(memory)))
     agreements=configured_symbol_agreement_snapshot(state)
     agreements===nothing || (snapshot["symbol_mb"]["name_agreements"]=agreements)
+    starter=get(channel,"starter_vocabulary",nothing)
+    starter===nothing || (snapshot["symbol_mb"]["starter_vocabulary"]=deepcopy(starter))
     snapshot
 end
 
 isdefined(@__MODULE__,:configured_symbol_agreement_setup!) || include("symbol_name_agreement.jl")
+include("symbol_starter_vocabulary.jl")

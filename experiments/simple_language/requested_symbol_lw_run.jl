@@ -8,6 +8,7 @@ requested_run_verify && length(ARGS)!=2 && error("verify uses the saved day coun
 const requested_run_input_path=requested_run_verify ? joinpath(ARGS[2],"input.json") : ARGS[1]
 const requested_run_input=JSON3.read(read(requested_run_input_path,String))
 const requested_run_word_profile=get(requested_run_input.scene,:symbol_word_profile,"hiragana")
+const requested_run_starter=get(requested_run_input.scene,:symbol_starter_vocabulary,false)
 get(requested_run_input.scene,:symbol_requested_meeting,false)===true || error("symbol_requested_meeting must be enabled")
 get(requested_run_input.scene,:symbol_consensus_meeting,false)===false || error("daily teacher consensus must be disabled")
 get(requested_run_input.scene,:symbol_meeting,false)===false || error("daily peer meeting must be disabled")
@@ -21,7 +22,8 @@ catch
     nothing
 end
 println("Requested naming meetings ON; daily peer/teacher meetings OFF; four ordinary LW humans, no wildlife/API.")
-println("Word profile=$requested_run_word_profile; each owner names its own remembered MB; no shared truth dictionary.")
+println("Word profile=$requested_run_word_profile; each owner names its own remembered MB; no receive-time shared truth lookup.")
+println("Configured starter vocabulary=$requested_run_starter: six initial food object/name references for humans and teacher when ON; no taste/recipe/stock injection. Ordinary learning and forgetting remain.")
 println("Temporary scaffold: public clarification/teacher-request roles, meeting participation and exhibit/point-back/announcement opportunities.")
 println("Different names alone and trade refusals are not semantic failure; unavailable evidence is not a failed reference.")
 println("Existing first-day teacher processing/tasting, normal life/trade, private stores, renewable resources and sleep forgetting retained.")

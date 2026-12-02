@@ -2,7 +2,8 @@
 # 実際に提示中の食品をscene.symbol_word_profile（既定hiragana）の語形で呼ぶ。
 # hiragana=最大4拍、english=最大4音節の英語風造語。既存語は切替後も保持。
 # 語形はsymbol_word_forms.jlの暫定固定。役割・注視・提示機会は既存研修設定。
-# 学習者へ辞書を配らず、可視appearanceと聞こえた文字の共起だけを保持。
+# 通常の学習は可視appearanceと聞こえた文字の共起を保持。別途明示ONの
+# symbol_starter_vocabularyは六語の初期知識だけを与える設定経路。
 # 将来は自由な命名、提示/質問、通常の共同注意・意味修復へ置換する。
 using Random
 isdefined(@__MODULE__,:received_sound_strength) || include("../../perception/sound_level.jl")
@@ -36,18 +37,24 @@ end
 
 # 暫定固定: scene.symbol_word_profile selects only the author-defined naming form.
 # Omitted selection preserves restored settings (old states default to hiragana).
-# Apply to normal human owners and the teacher without copying vocabulary or RNG.
+# Apply the profile without copying vocabulary or RNG; the separately declared
+# starter option adds initial priors once to each owner's independent memory.
 # Future phonotactic preferences may be learned locally instead of scene-specified.
-function configured_alphabet_population_setup!(states,teacher,ids,seed;enabled,symbol_mb,word_profile=nothing)
+function configured_alphabet_population_setup!(states,teacher,ids,seed;enabled,symbol_mb,word_profile=nothing,
+        starter_vocabulary=nothing)
     enabled isa Bool || error("alphabet language flag must be Bool")
     symbol_mb isa Bool && (!symbol_mb || enabled) || error("symbol MB language requires alphabet language")
+    (starter_vocabulary===nothing || starter_vocabulary isa Bool) || error("invalid symbol starter vocabulary flag")
+    starter_vocabulary===true && !symbol_mb && error("symbol starter vocabulary requires owner MB language")
     symbol_profile=word_profile===nothing ? nothing : configured_symbol_word_profile(word_profile)
     if states!==nothing
         for actor in ids
             configured_alphabet_setup!(states[actor],enabled;symbol_mb,seed,word_profile=symbol_profile)
+            configured_symbol_starter_setup!(states[actor],starter_vocabulary)
         end
     end
     enabled && configured_alphabet_teacher_setup!(teacher,seed;symbol_mb,word_profile=symbol_profile)
+    teacher===nothing || configured_symbol_starter_setup!(teacher,starter_vocabulary)
     nothing
 end
 function configured_alphabet_record!(state,event,now;kwargs...)

@@ -1,5 +1,13 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-02: `scene.symbol_starter_vocabulary=true`で、人と教官へ六食品の
+呼び名・外見MB・食品参照を一度だけ与える。新規状態の既定OFF、本人MB言語が必要。
+`configured_paths/symbol_starter_vocabulary.jl`に初期知識の近道として隔離。
+実食・味・レシピ・需要・在庫は追加せず、通常の受信は本人MBで解釈する。
+支持量2は暫定初期値で、観測2回ではない。日次再注入・固定語優先はなく、
+通常学習・H・睡眠整理へ渡す。将来は初期教示での獲得へ置換する。
+[語彙表・復元・検証](LW_Starter_Vocabulary_20261202.md)。
+
 2026-12-02: `scene.symbol_word_profile` で新規命名の語形を差替え可能にした。
 新規状態の既定はhiragana（1〜4拍）、englishは小文字英字の英語風造語（1〜4音節）。
 語頭・母音・語尾の組合せは `symbol_word_forms_english.jl` に隔離した暫定固定で、

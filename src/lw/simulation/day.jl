@@ -620,6 +620,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(get(spec,:symbol_unused_name_decay,true) isa Bool,"symbol_unused_name_decay_flag")
     check(symbol_mb_language isa Bool && (!symbol_mb_language || alphabet_trade_language),
         "symbol_mb_language_requires_alphabet_trade_language")
+    symbol_starter_vocabulary=get(spec,:symbol_starter_vocabulary,nothing)
+    check((symbol_starter_vocabulary===nothing || symbol_starter_vocabulary isa Bool) &&
+        (symbol_starter_vocabulary!==true || symbol_mb_language),"symbol_starter_vocabulary_requires_owner_mb_language")
     symbol_meeting_enabled=get(spec,:symbol_meeting,false)
     check(symbol_meeting_enabled isa Bool && (!symbol_meeting_enabled || symbol_mb_language),
         "symbol_meeting_requires_owner_mb_language")
@@ -635,7 +638,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     symbol_meeting_enabled|=symbol_requested_enabled
     configured_alphabet_population_setup!(incidental_items,processing_teacher,IDS,choice_seed;
         enabled=alphabet_trade_language,symbol_mb=symbol_mb_language,
-        word_profile=get(spec,:symbol_word_profile,nothing))
+        word_profile=get(spec,:symbol_word_profile,nothing),starter_vocabulary=symbol_starter_vocabulary)
     if incidental_items!==nothing
         foreach(a->configured_symbol_meeting_setup!(incidental_items[a],symbol_peer_meeting_enabled),IDS)
     end
