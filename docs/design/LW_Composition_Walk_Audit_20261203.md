@@ -247,3 +247,6 @@ Cの10日目は採取成功24・荷下ろし24で、個人備蓄22が残った�
 集計は新出力の`analyze-comparison.cjs`と`analysis_comparison.json`、
 `analysis-movement/seed_movement_comparison.cjs`と同名json。
 主要数値・範囲は[保存集計](../../experiments/simple_language/evidence/composition-alternate-seed-10d-20261203.json)にも収録。
+
+後続の[記号処理の費用調査](LW_Symbol_Performance_Audit_20261203.md)では、同じ9日末保存から
+10日目をウォームアップ後に再現計測。行動を維持した範囲で、記号の直接費用と探索・観測を分けた。

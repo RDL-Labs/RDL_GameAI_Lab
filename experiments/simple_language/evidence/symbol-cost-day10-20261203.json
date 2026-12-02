@@ -1,0 +1,784 @@
+{
+  "scope": "Diagnostic only; same restored day, warmup followed by one measured replay. No behavior changes or language-OFF test.",
+  "metrics": {
+    "day": 10,
+    "checkpoint_day": 9,
+    "julia": "1.13.1",
+    "threads": 1,
+    "call_seconds": 120.6021975,
+    "allocated_bytes": 20370887879,
+    "gc_seconds": 3.8533484,
+    "compile_seconds": 0.170082,
+    "times": {
+      "daily_snapshot_seconds": 0.0457275,
+      "tick_loop_through_daily_snapshot_seconds": 118.2616224
+    },
+    "ticks": 17280,
+    "gate_actor_ticks": {
+      "thinking:npc_a": 13091,
+      "thinking:npc_d": 632,
+      "house_paused:npc_b": 9172,
+      "focused:npc_a": 594,
+      "sleeping:npc_b": 5759,
+      "focused:npc_d": 2526,
+      "sleeping:npc_a": 3595,
+      "focused:npc_c": 4,
+      "house_paused:npc_c": 8060,
+      "sleeping:npc_d": 5759,
+      "focused:npc_b": 1611,
+      "sleeping:npc_c": 6610,
+      "house_paused:npc_d": 8363,
+      "thinking:npc_c": 2606,
+      "thinking:npc_b": 738
+    },
+    "symbol_union_seconds": 1.7013515,
+    "symbol_union_by_phase": {
+      "ticks": 1.6951549,
+      "daily_snapshot": 0.0032709,
+      "terminal_summary": 0.0027613,
+      "setup_and_restore": 0.0001644
+    },
+    "symbol_inclusive": [
+      {
+        "name": "configured_symbol_requested_runtime_prepare!",
+        "calls": 17280,
+        "seconds": 1.5468971
+      },
+      {
+        "name": "configured_symbol_requested_runtime_frame",
+        "calls": 17280,
+        "seconds": 0.0326195
+      },
+      {
+        "name": "configured_symbol_requested_runtime_finish!",
+        "calls": 17280,
+        "seconds": 0.0027068
+      },
+      {
+        "name": "configured_symbol_requested_runtime_plan!",
+        "calls": 1,
+        "seconds": 0.0000115
+      },
+      {
+        "name": "configured_symbol_mb_sync_food!",
+        "calls": 30304,
+        "seconds": 0.889509
+      },
+      {
+        "name": "configured_symbol_mb_word!",
+        "calls": 339,
+        "seconds": 0.1127462
+      },
+      {
+        "name": "configured_symbol_mb_kind!",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_symbol_mb_observation!",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_symbol_mb_sleep!",
+        "calls": 3,
+        "seconds": 0.0003382
+      },
+      {
+        "name": "configured_symbol_mb_snapshot",
+        "calls": 8,
+        "seconds": 0.0052858
+      },
+      {
+        "name": "configured_symbol_requested_runtime_snapshot",
+        "calls": 1,
+        "seconds": 0.0000132
+      },
+      {
+        "name": "configured_symbol_requested_runtime_actor_snapshot",
+        "calls": 8,
+        "seconds": 0.0006398
+      },
+      {
+        "name": "configured_symbol_requested_runtime_repair_snapshot",
+        "calls": 8,
+        "seconds": 0.0000824
+      },
+      {
+        "name": "symbol_name!",
+        "calls": 965,
+        "seconds": 0.1335323
+      },
+      {
+        "name": "symbol_distribution",
+        "calls": 9730,
+        "seconds": 0.0776705
+      },
+      {
+        "name": "symbol_expression_distribution",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "symbol_snapshot",
+        "calls": 8,
+        "seconds": 0.0025555
+      },
+      {
+        "name": "configured_alphabet_encode_call!",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_alphabet_decode_call",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_alphabet_reply_projection!",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_alphabet_sell_reply!",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_alphabet_teacher_emit!",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_alphabet_teacher_observe!",
+        "calls": 0,
+        "seconds": 0
+      },
+      {
+        "name": "configured_alphabet_snapshot",
+        "calls": 8,
+        "seconds": 0.0052968
+      }
+    ],
+    "sample_interval_seconds": 0.005,
+    "warmup": "full same day, then reload same checkpoint",
+    "storage": "checkpoint and result JSON writes excluded; restoration and final summary included",
+    "limitations": "Instrumented union includes helper overhead and nested child work; inclusive labels overlap. This is direct cost attribution, not a language-OFF counterfactual. Per-function allocations not measured."
+  },
+  "verification": {
+    "checks": {
+      "daily_incidental_items": true,
+      "ticks": true,
+      "all_events_through_day": true,
+      "full_daily_excluding_declared_host_timings": true,
+      "daily_sleep": true,
+      "daily_physical": true,
+      "days_completed": true,
+      "daily_home_activity": true,
+      "timer_depth_zero": true,
+      "daily_counts": true
+    },
+    "verified": true,
+    "raw_full_daily_matches": false,
+    "differences": [
+      {
+        "path": "/social_relationships/npc_b/gradient_maps/records/12/deliberation/seconds",
+        "expected": 0.0000692,
+        "actual": 0.0000842,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/gradient_maps/records/14/deliberation/seconds",
+        "expected": 0.0002194,
+        "actual": 0.000316,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/gradient_maps/records/15/deliberation/seconds",
+        "expected": 0.0000732,
+        "actual": 0.0001497,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/aid_deliberation/records/8/seconds",
+        "expected": 0.0000692,
+        "actual": 0.0000842,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/aid_deliberation/records/9/seconds",
+        "expected": 0.0002194,
+        "actual": 0.000316,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/aid_deliberation/records/10/seconds",
+        "expected": 0.0000732,
+        "actual": 0.0001497,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/aid_deliberation/seconds_total",
+        "expected": 0.0010916,
+        "actual": 0.0012797,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/aid_deliberation/receipts/aid_response/selected/aid_deliberation_trace/seconds",
+        "expected": 0.0000732,
+        "actual": 0.0001497,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_b/aid_deliberation/receipts/visual_aid/selected/aid_deliberation_trace/seconds",
+        "expected": 0.0002194,
+        "actual": 0.000316,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_a/gradient_maps/records/22/deliberation/seconds",
+        "expected": 0.0000722,
+        "actual": 0.0001181,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_a/aid_deliberation/records/17/seconds",
+        "expected": 0.0000722,
+        "actual": 0.0001181,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_a/aid_deliberation/seconds_total",
+        "expected": 0.0022355,
+        "actual": 0.0022814,
+        "excluded": true
+      },
+      {
+        "path": "/social_relationships/npc_a/aid_deliberation/receipts/aid_response/selected/aid_deliberation_trace/seconds",
+        "expected": 0.0000722,
+        "actual": 0.0001181,
+        "excluded": true
+      }
+    ],
+    "excluded_path_patterns": [
+      "r\"^/social_relationships/[^/]+/gradient_maps/records/\\d+/deliberation/seconds$\"",
+      "r\"^/social_relationships/[^/]+/aid_deliberation/records/\\d+/seconds$\"",
+      "r\"^/social_relationships/[^/]+/aid_deliberation/seconds_total$\"",
+      "r\"^/social_relationships/[^/]+/aid_deliberation/receipts/[^/]+/selected/aid_deliberation_trace/seconds$\""
+    ],
+    "scope": "All daily JSON keys and complete event history; declared host aid timings excluded. No full internal-state/RNG comparison."
+  },
+  "warmup": {
+    "seconds": 279.0490623,
+    "bytes": 27046341433,
+    "gc_seconds": 6.2643633,
+    "compile_seconds": 166.3552228,
+    "ticks": 17280
+  },
+  "provenance": {
+    "source_head_at_investigation": "b07ad4c",
+    "simulation_source": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203/source",
+    "checkpoint": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203/checkpoints/day-009.jls",
+    "checkpoint_sha256": "6638963cac35477a57a2dfef0022910803a23befc9fe40fe20ed88676dba5928",
+    "input_sha256": "6e71d95958b2e4534cdd55be17603f0427c5dfe1ae633a1acb83364391784584",
+    "runner_sha256": "84e46a1ead61c1d33fb7842e85813e7b5e60548e81d8b1d6c9d9d3b3c20ce0ed",
+    "in_memory_day_overlay_sha256": "4184b5a04da79a55330f7cc2cc249e60e863f3e03a32ccef68ff5e7e896d0324",
+    "behavior_changes": false,
+    "threads": 1,
+    "day": 10,
+    "note": "Profiling only. Original runtime sources and checkpoint unchanged. Function AST wrappers reconstructed by saved runner. Source hashes originally validated against prior frozen runtime, see original launch_provenance.json."
+  },
+  "samples": {
+    "count": 20058,
+    "note": "Inclusive samples, deduplicated per stack; overlapping groups/functions cannot be added. No call-count or exact-time inference. Compiler work and profiled measurement range must be assessed separately.",
+    "groups": [
+      {
+        "name": "memory_search",
+        "samples": 3486,
+        "percent": 17.379599162428956
+      },
+      {
+        "name": "navigation_observation",
+        "samples": 2355,
+        "percent": 11.74095124139994
+      },
+      {
+        "name": "return_outlook",
+        "samples": 824,
+        "percent": 4.1080865490078775
+      },
+      {
+        "name": "compiler",
+        "samples": 680,
+        "percent": 3.3901685113171802
+      },
+      {
+        "name": "json3",
+        "samples": 674,
+        "percent": 3.3602552597467343
+      },
+      {
+        "name": "candidate_projection",
+        "samples": 518,
+        "percent": 2.582510718915146
+      },
+      {
+        "name": "serialization",
+        "samples": 344,
+        "percent": 1.7150264233722206
+      },
+      {
+        "name": "symbol_language_union",
+        "samples": 309,
+        "percent": 1.5405324558779538
+      },
+      {
+        "name": "naming_meeting_prepare",
+        "samples": 276,
+        "percent": 1.3760095722405026
+      },
+      {
+        "name": "food_symbol_sync",
+        "samples": 154,
+        "percent": 0.7677734569747732
+      },
+      {
+        "name": "trade_and_aid",
+        "samples": 121,
+        "percent": 0.6032505733373218
+      },
+      {
+        "name": "name_generation",
+        "samples": 18,
+        "percent": 0.08973975471133712
+      },
+      {
+        "name": "name_distribution",
+        "samples": 14,
+        "percent": 0.06979758699770665
+      }
+    ],
+    "top_functions": [
+      {
+        "name": "#run_integrated#2827",
+        "samples": 20009,
+        "percent": 99.75570844550802
+      },
+      {
+        "name": "run_integrated",
+        "samples": 20009,
+        "percent": 99.75570844550802
+      },
+      {
+        "name": "lw_day",
+        "samples": 20008,
+        "percent": 99.75072290357961
+      },
+      {
+        "name": "#lw_day#2935",
+        "samples": 20007,
+        "percent": 99.74573736165121
+      },
+      {
+        "name": "#mb_search#2040",
+        "samples": 2478,
+        "percent": 12.354172898594078
+      },
+      {
+        "name": "mb_search",
+        "samples": 2478,
+        "percent": 12.354172898594078
+      },
+      {
+        "name": "#mb_simulate!#2059",
+        "samples": 2443,
+        "percent": 12.17967893109981
+      },
+      {
+        "name": "mb_simulate!",
+        "samples": 2443,
+        "percent": 12.17967893109981
+      },
+      {
+        "name": "#2054",
+        "samples": 2127,
+        "percent": 10.604247681723002
+      },
+      {
+        "name": "mb_edge_cost",
+        "samples": 1551,
+        "percent": 7.732575530960215
+      },
+      {
+        "name": "mb_observe!",
+        "samples": 786,
+        "percent": 3.9186359557283876
+      },
+      {
+        "name": "#mb_observe!#2036",
+        "samples": 785,
+        "percent": 3.91365041379998
+      },
+      {
+        "name": "mb_correspondences",
+        "samples": 718,
+        "percent": 3.5796191045966697
+      },
+      {
+        "name": "#mb_correspondences#2001",
+        "samples": 714,
+        "percent": 3.559676936883039
+      },
+      {
+        "name": "landmark_patches",
+        "samples": 646,
+        "percent": 3.2206600857513212
+      },
+      {
+        "name": "#movement_observation#709",
+        "samples": 593,
+        "percent": 2.9564263635457175
+      },
+      {
+        "name": "mb_project_return!",
+        "samples": 593,
+        "percent": 2.9564263635457175
+      },
+      {
+        "name": "movement_observation",
+        "samples": 593,
+        "percent": 2.9564263635457175
+      },
+      {
+        "name": "#rho_observed_map!#354",
+        "samples": 588,
+        "percent": 2.931498653903679
+      },
+      {
+        "name": "rho_observed_map!",
+        "samples": 588,
+        "percent": 2.931498653903679
+      },
+      {
+        "name": "#rho_map#340",
+        "samples": 579,
+        "percent": 2.8866287765480108
+      },
+      {
+        "name": "rho_map",
+        "samples": 579,
+        "percent": 2.8866287765480108
+      },
+      {
+        "name": "process_sleep!",
+        "samples": 561,
+        "percent": 2.7968890218366735
+      },
+      {
+        "name": "mb_return_outlook!",
+        "samples": 549,
+        "percent": 2.737062518695782
+      },
+      {
+        "name": "#local_structures#307",
+        "samples": 534,
+        "percent": 2.662279389769668
+      },
+      {
+        "name": "local_structures",
+        "samples": 534,
+        "percent": 2.662279389769668
+      },
+      {
+        "name": "update_structures!",
+        "samples": 531,
+        "percent": 2.647322763984445
+      },
+      {
+        "name": "lateral_obstacles",
+        "samples": 460,
+        "percent": 2.293349287067504
+      },
+      {
+        "name": "#mb_scene#2033",
+        "samples": 458,
+        "percent": 2.283378203210689
+      },
+      {
+        "name": "mb_scene",
+        "samples": 458,
+        "percent": 2.283378203210689
+      },
+      {
+        "name": "ground_patterns",
+        "samples": 453,
+        "percent": 2.258450493568651
+      },
+      {
+        "name": "receipt!",
+        "samples": 443,
+        "percent": 2.208595074284575
+      },
+      {
+        "name": "#receipt!#657",
+        "samples": 442,
+        "percent": 2.2036095323561673
+      },
+      {
+        "name": "cue_candidates!",
+        "samples": 439,
+        "percent": 2.1886529065709444
+      },
+      {
+        "name": "#3250",
+        "samples": 433,
+        "percent": 2.1587396550004985
+      },
+      {
+        "name": "#skyline_fan#256",
+        "samples": 422,
+        "percent": 2.1038986937880146
+      },
+      {
+        "name": "skyline_fan",
+        "samples": 422,
+        "percent": 2.1038986937880146
+      },
+      {
+        "name": "mb_sleep_candidates!",
+        "samples": 412,
+        "percent": 2.0540432745039388
+      },
+      {
+        "name": "relation_scene",
+        "samples": 402,
+        "percent": 2.0041878552198624
+      },
+      {
+        "name": "#observed_cues#1952",
+        "samples": 371,
+        "percent": 1.8496360554392262
+      }
+    ]
+  },
+  "activity_comparison": {
+    "scope": "Read-only action-event duration aggregation; all action totals checked against saved counters. Configured-rule/method durations describe executed state, not measured CPU time. Rest is not uniformly cognitive inactivity. Independent trajectories cannot establish subsystem causality.",
+    "runs": [
+      {
+        "root": "C:/Users/ken_m/Documents/Codex/symbol-requested-lw-10d-20261202",
+        "seed": 20261007,
+        "starter_vocabulary": false,
+        "native_main_seconds": 582.8587148,
+        "actor_ticks": 691200,
+        "actions": {
+          "scan": 13754,
+          "eat": 98,
+          "process_food": 6398,
+          "rest": 638743,
+          "retrieve": 74,
+          "observe_salt_sample": 4,
+          "walk": 24790,
+          "fish": 7150,
+          "deposit": 48,
+          "item_counter": 7,
+          "item_decline": 6,
+          "give": 6,
+          "request": 12,
+          "item_offer": 9,
+          "pickup": 69,
+          "item_pickup": 16,
+          "item_accept": 2,
+          "refuse": 10,
+          "discard_food": 4
+        },
+        "rules": {
+          "processing_teaching": 2196,
+          "processing_teaching_taste": 8,
+          "one_day_tasting": 11953,
+          "fishing_training_visual": 4,
+          "none": 58237,
+          "fishing_training_trial": 720,
+          "home_service": 6642,
+          "fire_rest": 46335,
+          "personal_house_idle": 332477,
+          "camp_trade_calls": 76,
+          "meeting_call_local": 145,
+          "identity_answer_turn": 145,
+          "aid_deliberation_one_review": 22,
+          "pending_social_reply": 15,
+          "near_food_work": 69,
+          "activity_capacity": 5760,
+          "symbol_requested_meeting": 1884,
+          "sleep_external_gate": 224512
+        },
+        "modes": {
+          "none": 100660,
+          "probabilistic_H": 32292,
+          "configured": 558237,
+          "reconsidered": 11
+        },
+        "rest_methods": {
+          "processing_teaching:finished": 3,
+          "one_day_tasting:3": 5537,
+          "one_day_tasting:8": 6392,
+          "rest": 111,
+          "none": 6609,
+          "fire_rest": 46155,
+          "personal_house_rest": 90,
+          "personal_house_idle": 331841,
+          "capacity_sleep_start": 8,
+          "capacity_sleep": 5752,
+          "symbol_requested:show": 462,
+          "sleep_external_gate": 224512,
+          "symbol_requested:observe": 1422,
+          "provision_stay": 9520,
+          "defer_processing": 329
+        }
+      },
+      {
+        "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-lw-10d-20261202",
+        "seed": 20261007,
+        "starter_vocabulary": true,
+        "native_main_seconds": 1119.8105935,
+        "actor_ticks": 691200,
+        "actions": {
+          "scan": 33833,
+          "eat": 97,
+          "process_food": 4800,
+          "rest": 555593,
+          "retrieve": 74,
+          "observe_salt_sample": 4,
+          "walk": 84350,
+          "fish": 12211,
+          "deposit": 49,
+          "give": 21,
+          "refuse": 19,
+          "item_counter": 10,
+          "item_decline": 7,
+          "request": 28,
+          "item_offer": 8,
+          "pickup": 70,
+          "item_pickup": 21,
+          "discard_food": 4,
+          "item_accept": 1
+        },
+        "rules": {
+          "processing_teaching": 2069,
+          "processing_teaching_taste": 8,
+          "one_day_tasting": 11953,
+          "fishing_training_visual": 4,
+          "none": 141559,
+          "fishing_training_trial": 720,
+          "home_service": 7050,
+          "fire_rest": 38544,
+          "personal_house_idle": 253341,
+          "camp_trade_calls": 289,
+          "meeting_call_local": 219,
+          "identity_answer_turn": 219,
+          "aid_deliberation_one_review": 54,
+          "pending_social_reply": 44,
+          "sleep_external_gate": 203216,
+          "near_food_work": 70,
+          "symbol_requested_meeting": 918,
+          "activity_capacity": 27979,
+          "quiet_night": 2944
+        },
+        "modes": {
+          "none": 125756,
+          "probabilistic_H": 108467,
+          "configured": 456951,
+          "reconsidered": 26
+        },
+        "rest_methods": {
+          "processing_teaching:finished": 3,
+          "one_day_tasting:3": 5537,
+          "one_day_tasting:8": 6392,
+          "rest": 467,
+          "none": 9989,
+          "fire_rest": 38387,
+          "personal_house_rest": 72,
+          "personal_house_idle": 252817,
+          "sleep_external_gate": 203216,
+          "symbol_requested:show": 264,
+          "symbol_requested:observe": 654,
+          "capacity_sleep_start": 39,
+          "capacity_sleep": 27940,
+          "provision_stay": 9614,
+          "defer_processing": 202
+        }
+      },
+      {
+        "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+        "seed": 20261008,
+        "starter_vocabulary": true,
+        "native_main_seconds": 1070.5767521,
+        "actor_ticks": 691200,
+        "actions": {
+          "scan": 30976,
+          "eat": 109,
+          "process_food": 4560,
+          "rest": 548378,
+          "retrieve": 73,
+          "observe_salt_sample": 4,
+          "walk": 89705,
+          "fish": 17155,
+          "request": 18,
+          "refuse": 16,
+          "give": 13,
+          "deposit": 48,
+          "pickup": 91,
+          "item_offer": 7,
+          "item_pickup": 32,
+          "discard_food": 7,
+          "item_counter": 1,
+          "item_decline": 4,
+          "item_accept": 3
+        },
+        "rules": {
+          "processing_teaching": 1988,
+          "processing_teaching_taste": 8,
+          "one_day_tasting": 11832,
+          "fishing_training_visual": 4,
+          "none": 154824,
+          "fishing_training_trial": 720,
+          "pending_social_reply": 20,
+          "meeting_call_local": 120,
+          "camp_trade_calls": 104,
+          "identity_answer_turn": 119,
+          "aid_deliberation_one_review": 38,
+          "home_service": 8564,
+          "near_food_work": 91,
+          "personal_house_idle": 239080,
+          "sleep_external_gate": 198533,
+          "fire_rest": 41564,
+          "symbol_requested_meeting": 1913,
+          "activity_capacity": 25918,
+          "quiet_night": 5760
+        },
+        "modes": {
+          "none": 139378,
+          "probabilistic_H": 112935,
+          "reconsidered": 19,
+          "configured": 438868
+        },
+        "rest_methods": {
+          "processing_teaching:finished": 4,
+          "one_day_tasting:3": 5416,
+          "one_day_tasting:8": 6392,
+          "rest": 439,
+          "provision_stay": 15557,
+          "none": 14296,
+          "personal_house_rest": 80,
+          "personal_house_idle": 238422,
+          "sleep_external_gate": 198533,
+          "fire_rest": 41408,
+          "symbol_requested:observe": 1204,
+          "symbol_requested:show": 709,
+          "capacity_sleep": 25884,
+          "capacity_sleep_start": 34
+        }
+      }
+    ]
+  },
+  "task_unregistered_after_verification": true
+}
