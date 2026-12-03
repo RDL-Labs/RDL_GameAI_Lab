@@ -80,3 +80,6 @@ julia --project=. --startup-file=no --threads=1 experiments/simple_language/symb
 
 全出力は`C:/Users/ken_m/Documents/Codex/teacher-minutes-local-20261203`。
 公開要求、応答、検査結果、ソース指紋は[証拠フォルダー](../../experiments/simple_language/evidence/teacher-minutes-local-20261203/)に保存。
+
+同日追記: [通常LWの任意接続](LW_Diary_Combinations_Minutes_Runtime_20261203.md)を追加。
+上記は局所版時点の検証結果であり、30日試験の結果ではない。

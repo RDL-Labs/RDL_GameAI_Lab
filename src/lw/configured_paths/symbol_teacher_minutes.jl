@@ -1,6 +1,7 @@
-# 暫定固定・局所専用: enabled=false（既定OFF）。会議終了後の公開記録だけを
+# 暫定固定: enabled=false（既定OFF）。会議終了後の公開記録だけを
 # 普通の日本語の観察者用議事録へ整える。個体MB/H・世界状態を参照せず、
-# 意味確認・採用・合意を決めない。戻り値を学習へ流さない。通常LWは未接続。
+# 意味確認・採用・合意を決めない。戻り値を学習へ流さない。
+# 通常LWではscene.symbol_diary_teacher_minutes=trueの診断出力だけへ接続。
 # output_dir/teacher-minutes/<hash>/へ公開要求・応答・検証結果・議事録を保存。
 # 将来は本人の表現能力に基づく会議記録へ置換し、観察者文と本人語彙を分ける。
 isdefined(@__MODULE__, :configured_symbol_teacher_propose) || include("symbol_teacher_api.jl")

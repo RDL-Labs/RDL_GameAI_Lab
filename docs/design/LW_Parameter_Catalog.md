@@ -1,8 +1,17 @@
 # 数値設定の配置と意味
 
-## 教官の観察者用議事録・局所限定（2026-12-03）
+## 組み合わせと議事録の通常LW接続（2026-12-03）
 
-`configured_symbol_teacher_minutes(...; enabled=false)`が既定。通常LWには未接続。
+`scene.symbol_diary_combinations=false` / `scene.symbol_diary_teacher_minutes=false` が既定。
+本人語彙日記と教官API会議が必要。組み合わせONでは四つの行為・段階語と概念を
+`owner-action-stage-initial-v1` として一度だけ与え、初期支持は既存値2を共用する。
+本人の保持経験を分類へ接続する近道であり、自然な意味獲得ではない。
+周期・議題数・API上限は下記既存設定を共用し、新しい判断係数は追加しない。
+[条件・記録・検査](LW_Diary_Combinations_Minutes_Runtime_20261203.md)。
+
+## 教官の観察者用議事録（2026-12-03）
+
+`configured_symbol_teacher_minutes(...; enabled=false)`が既定。通常LWは上記フラグで接続。
 `CONFIGURED_SYMBOL_TEACHER_MINUTES_RULES`は既存教官の最大8議題・3要求・出力1600tokenを参照。
 会議後の公開確認・採用結果を普通の日本語へ要約し、本人MBには戻さない。
 新しい判断係数はない。要求versionは`public-meeting-observer-minutes-v1`。
@@ -11,7 +20,7 @@
 ## 未使用の組み合わせの提案・局所限定（2026-12-03）
 
 教官APIの `allow_new_combinations=false` が既定。明示ONだけで、公開された構成の
-各部品の既知語から新しい語列を許可。通常LWは指定せず、従来v5のまま。
+各部品の既知語から新しい語列を許可。通常LWも組み合わせON時だけ指定し、OFFは従来v5。
 `symbol_combination_local.jl` の各局所入口も `enabled=false`、通常LWはincludeしない。
 語数・語形・構成支持・解釈・H更新は既存symbol系の定義を共用し、係数は増やさない。
 行為/段階の概念と初期語彙、比較提示の固定教材は局所fixtureで明示する。

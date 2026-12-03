@@ -179,6 +179,11 @@ function configured_symbol_diary_finish!(state,map,general,day,day_us;can_write=
             "experience_learning_applied"=>false,"readout_rule"=>"owner-retained-diary-runtime-v1")
     else
         material=configured_symbol_diary_materials(state,map,general,start_us,end_us;bind_missing=naming_enabled)
+        # 暫定固定: scene.symbol_diary_combinations=false by default. Only ON
+        # supplies declared action/stage composition for this owner's retained
+        # references; this is initial teaching, not acquired general grammar.
+        configured_symbol_diary_combinations_sync!(state,
+            String[ref for experience in material.experiences for ref in experience.refs])
         # All source filters already chose their correct interval. Execution
         # receipts at the day's endpoint are valid without importing old uses.
         diary=SymbolDiary.diary_compose!(state,material.experiences;start_us,end_us,

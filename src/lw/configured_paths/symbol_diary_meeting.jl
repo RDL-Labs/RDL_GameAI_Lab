@@ -10,8 +10,9 @@ const SYMBOL_DIARY_MEETING_RULES=(period_days=3,max_topics_per_actor=2)
 
 function configured_symbol_diary_meeting_setup!(teacher,states,enabled;
         period_days=SYMBOL_DIARY_MEETING_RULES.period_days,
-        max_topics_per_actor=SYMBOL_DIARY_MEETING_RULES.max_topics_per_actor)
-    enabled isa Bool || error("invalid diary meeting flag")
+        max_topics_per_actor=SYMBOL_DIARY_MEETING_RULES.max_topics_per_actor,
+        allow_new_combinations=false)
+    enabled isa Bool && allow_new_combinations isa Bool || error("invalid diary meeting flag")
     if !enabled
         teacher!==nothing && haskey(teacher,"symbol_diary_meeting") &&
             (teacher["symbol_diary_meeting"]["enabled"]=false)
@@ -33,6 +34,9 @@ function configured_symbol_diary_meeting_setup!(teacher,states,enabled;
     (control["period_days"],control["max_topics_per_actor"])==(period_days,max_topics_per_actor) ||
         error("diary meeting settings changed across restoration")
     control["enabled"]=true
+    # Do not add a key to an OFF/legacy control: old saved outputs stay identical.
+    (allow_new_combinations || haskey(control,"allow_new_combinations")) &&
+        (control["allow_new_combinations"]=allow_new_combinations)
     for actor in IDS
         get!(() -> D("topics"=>D(),"episode_refs"=>D()),states[actor]["symbol_mb_language"],"diary_topics")
     end
@@ -56,7 +60,9 @@ end
 function configured_symbol_diary_descriptor_key(descriptor)
     content=descriptor["type"]=="action_outcome" ?
         ("action_outcome",descriptor["action"],descriptor["outcome"]) : descriptor["type"]=="modifier" ?
-        ("modifier",descriptor["modifier"]) : ("appearance",descriptor["appearance"])
+        ("modifier",descriptor["modifier"]) : descriptor["type"]=="action" ?
+        ("action",descriptor["action"]) : descriptor["type"]=="stage" ?
+        ("stage",descriptor["stage"]) : ("appearance",descriptor["appearance"])
     "diary-topic:"*bytes2hex(sha256(repr(content)))
 end
 
@@ -66,6 +72,14 @@ function configured_symbol_diary_topic_ref(state,ref)
     descriptor=configured_symbol_diary_descriptor(state,ref);descriptor===nothing && return ref
     topic=get(own["topics"],configured_symbol_diary_descriptor_key(descriptor),nothing)
     topic===nothing && return ref
+    # 暫定固定: the opt-in owner category already describes these retained
+    # episodes. Use its one composition before agreement without duplicating it
+    # on every episode; this is configured classification, not a learned grammar.
+    if configured_symbol_diary_combinations_enabled(state)
+        relation=get(get(channel["memory"],"compositions",D()),topic["ref"],nothing)
+        relation!==nothing && relation["support"]>0 &&
+            symbol_target_named(channel["memory"],topic["ref"]) && return topic["ref"]
+    end
     configured_symbol_agreement_word(state,topic["ref"];group="home")===nothing ? ref : topic["ref"]
 end
 
@@ -73,6 +87,8 @@ end
 # A known recipe/food registry is not consulted to fill an absent component.
 function configured_symbol_diary_component_descriptor(state,ref)
     descriptor=configured_symbol_diary_descriptor(state,ref)
+    descriptor!==nothing && return descriptor
+    descriptor=configured_symbol_diary_combinations_component_descriptor(state,ref)
     descriptor!==nothing && return descriptor
     channel=state["symbol_mb_language"];payload=get(channel["memory"]["targets"],ref,nothing)
     get(channel["domains"],ref,nothing)=="modifier" && payload isa AbstractDict &&
@@ -127,6 +143,13 @@ function configured_symbol_diary_meeting_materials(state,daily,day,period_days)
             if known_expression!==nothing
                 topic["known_expressions"][configured_symbol_teacher_canonical(known_expression)]=known_expression
             end
+            if configured_symbol_diary_combinations_enabled(state)
+                allowed=get!(() -> D(),topic,"allowed_compositions")
+                meaning_ref=configured_symbol_diary_topic_ref(state,ref)
+                for composition in configured_symbol_diary_combinations_public(state,meaning_ref)
+                    allowed[configured_symbol_teacher_canonical(composition)]=composition
+                end
+            end
         end
     end
     own_topics=get(get(state["symbol_mb_language"],"diary_topics",D()),"topics",D())
@@ -134,6 +157,8 @@ function configured_symbol_diary_meeting_materials(state,daily,day,period_days)
         own=get(own_topics,key,nothing)
         topic["agreed"]=own!==nothing && configured_symbol_agreement_word(state,own["ref"];group="home")!==nothing
         topic["known_expressions"]=[topic["known_expressions"][expression_key] for expression_key in sort!(collect(keys(topic["known_expressions"])))]
+        haskey(topic,"allowed_compositions") && (topic["allowed_compositions"]=
+            [topic["allowed_compositions"][composition_key] for composition_key in sort!(collect(keys(topic["allowed_compositions"])))])
     end
     sort!(collect(values(grouped));by=topic->(topic["agreed"],-length(topic["occurrence_days"]),-topic["occurrences"],topic["topic_id"]))
 end
@@ -180,6 +205,7 @@ function configured_symbol_diary_meeting_projection!(state,descriptor,evidence_r
         channel["memory"]["targets"][topic["ref"]]["evidence_refs"]=copy(topic["evidence_refs"])
     end
     for ref in evidence_refs;own["episode_refs"][ref]=topic["ref"];end
+    configured_symbol_diary_combinations_project!(state,topic)
     topic["ref"]
 end
 
@@ -228,6 +254,7 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
     haskey(control["meetings"],day_key) && return deepcopy(control["meetings"][day_key])
     !isempty(control["meetings"]) && day<maximum(parse.(Int,collect(keys(control["meetings"])))) && error("diary meeting rewind")
     now=Int(day*day_us);eligible_ids=String[a for a in IDS if eligible(a)]
+    allow_new_combinations=get(control,"allow_new_combinations",false)
     profiles=unique(String(get(states[a]["symbol_mb_language"]["memory"],"word_profile","hiragana")) for a in IDS)
     length(profiles)==1 || error("diary meeting mixed word profiles require explicit translation")
     grouped=D()
@@ -240,6 +267,12 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
             union!(combined["old_words"],topic["old_words"]);union!(combined["occurrence_days"],topic["occurrence_days"])
             for expression in topic["known_expressions"]
                 combined["known_expressions"][configured_symbol_teacher_canonical(expression)]=deepcopy(expression)
+            end
+            if allow_new_combinations
+                allowed=get!(() -> D(),combined,"allowed_compositions")
+                for composition in get(topic,"allowed_compositions",Any[])
+                    allowed[configured_symbol_teacher_canonical(composition)]=deepcopy(composition)
+                end
             end
             combined["speakers"][actor]=D("actor"=>actor,"old_words"=>sort!(collect(topic["old_words"])),
                 "occurrence_days"=>sort!(collect(topic["occurrence_days"])))
@@ -257,6 +290,8 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
             "old_words"=>sort!(collect(topic["old_words"])),"occurrence_days"=>sort!(collect(topic["occurrence_days"])),
             "known_expressions"=>[topic["known_expressions"][expression_key] for expression_key in sort!(collect(keys(topic["known_expressions"])))],
             "speakers"=>[topic["speakers"][actor] for actor in sort!(collect(keys(topic["speakers"])))]))
+        allow_new_combinations && (presentations[end]["allowed_compositions"]=
+            [topic["allowed_compositions"][composition_key] for composition_key in sort!(collect(keys(topic["allowed_compositions"])))])
     end
     row=D("day"=>Int(day),"us"=>now,"members"=>collect(IDS),"eligible"=>eligible_ids,
         "presentations"=>presentations,"topics"=>Any[],"status"=>"no_topics","api"=>nothing,

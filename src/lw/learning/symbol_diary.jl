@@ -6,7 +6,7 @@ module SymbolDiary
 # Native saved runs define the owner API under Main; library fixtures use LW.
 const LW = parentmodule(@__MODULE__)
 
-"Resolve an owner's declared episode/category bridge only for a live home agreement."
+"Resolve an owner's declared category bridge through agreement or opt-in composition."
 function diary_meaning_ref(state, ref, group="home")
     group == "home" && isdefined(LW, :configured_symbol_diary_topic_ref) || return String(ref)
     resolved = LW.configured_symbol_diary_topic_ref(state, ref)
@@ -73,7 +73,8 @@ function diary_origin(state, word, ref)
     channel = state["symbol_mb_language"]
     origins = get(get(channel, "diary_naming", LW.D()), "origins", nothing)
     origins !== nothing && haskey(origins, (String(word), String(ref))) && return "self_named"
-    for record in get(get(channel, "starter_vocabulary", LW.D()), "records", Any[])
+    for initial_source in ("starter_vocabulary", "diary_combinations"),
+            record in get(get(channel, initial_source, LW.D()), "records", Any[])
         record["word"] == word && record["ref"] == ref && return "configured_initial_knowledge"
     end
     for record in channel["memory"]["records"]
@@ -105,7 +106,12 @@ function diary_name_note(state, expression, ref, group)
     end
     note = (expression=expression, ref=String(ref), scope=scope, terms=terms,
         agreement=scope == "camp_shared" ? agreement : nothing)
-    meaning_ref == ref ? note : merge(note, (meaning_ref=meaning_ref,))
+    meaning_ref == ref && return note
+    note = merge(note, (meaning_ref=meaning_ref,))
+    category_projection = get(get(get(state["symbol_mb_language"], "diary_combinations", LW.D()),
+        "projections", LW.D()), meaning_ref, nothing)
+    category_projection === nothing ? note :
+        merge(note, (meaning_origin=String(category_projection["origin"]),))
 end
 
 """

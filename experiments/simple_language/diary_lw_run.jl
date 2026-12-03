@@ -6,12 +6,14 @@ const DIARY_RUN_USAGE = """
 diary_lw_run.jl BASE_INPUT FRESH_OUTPUT [DAYS=10]
 diary_lw_run.jl --prepare BASE_INPUT FRESH_OUTPUT [DAYS=10]
 diary_lw_run.jl --prepare-meeting BASE_INPUT FRESH_OUTPUT [DAYS=10]
+diary_lw_run.jl --prepare-composed-meeting BASE_INPUT FRESH_OUTPUT [DAYS=30]
 diary_lw_run.jl --run-prepared OUTPUT
 diary_lw_run.jl --resume OUTPUT CHECKPOINT
 diary_lw_run.jl --verify OUTPUT [REFERENCE_RUN]
 
 Only config.days, scene.symbol_diary and scene.symbol_diary_naming change.
---prepare-meeting additionally enables the API teacher on days 3,6,9 (2 topics/owner).
+--prepare-meeting additionally enables the API teacher every 3 days (2 topics/owner).
+--prepare-composed-meeting also enables configured action/stage vocabulary and observer API minutes.
 --prepare freezes code, input and analysis without running the simulation.
 --run-prepared and --resume verify those frozen bytes before execution.
 """
@@ -19,11 +21,12 @@ Only config.days, scene.symbol_diary and scene.symbol_diary_naming change.
 diary_run_read(path) = JSON3.read(read(path,String),Dict{String,Any})
 diary_run_sha(path) = bytes2hex(sha256(read(path)))
 
-function diary_run_prepare(input_path, output, days;teacher_api=false)
+function diary_run_prepare(input_path, output, days;teacher_api=false,combinations=false,minutes=false)
     ispath(output) && error("fresh output required: $output")
     0 < days <= 180 || error("supported day range is 1..180")
     repo=normpath(joinpath(@__DIR__,"../.."))
     original=diary_run_read(input_path)
+    (combinations || minutes) && !teacher_api && error("composition/minutes require explicit teacher API mode")
     input=deepcopy(original); scene=input["scene"]
     actors=String.(scene["experimental_actor_ids"])
     length(unique(actors))==length(actors)==4 || error("four unique actors required")
@@ -47,6 +50,13 @@ function diary_run_prepare(input_path, output, days;teacher_api=false)
         scene["symbol_diary_teacher_model"]="gpt-4.1-2025-04-14"
     elseif get(scene,"symbol_diary_teacher_api",false)
         error("use --prepare-meeting to explicitly authorize teacher API")
+    end
+    for (flag,enabled) in (("symbol_diary_combinations",combinations),("symbol_diary_teacher_minutes",minutes))
+        if enabled
+            scene[flag]=true
+        elseif get(scene,flag,false)
+            error("use --prepare-composed-meeting for composition/minutes input")
+        end
     end
     source=joinpath(output,"source")
     mkpath(joinpath(source,"integrations"))
@@ -79,6 +89,7 @@ function diary_run_prepare(input_path, output, days;teacher_api=false)
              "symbol_meeting","symbol_consensus_meeting","sleep_external_gate","collapse_cognition_gate",
              "personal_houses","food_security_provision","post_return_idle")),
         "teacher_api"=>teacher_api,
+        "teacher_combinations"=>combinations,"teacher_minutes"=>minutes,
         "scope"=>teacher_api ? "fresh four-human LW; API teacher naming proposals; fixed virtual day-end classroom every 3 days, 2 topics/owner; no API-controlled actors" : "fresh four-human normal LW; retained owner memories; no LLM/API; baseline life, teaching, food, language and sleep settings retained",
         "diary_rule"=>"temporary configured day-end readout and opt-in names for unnamed remembered owner MBs; no invented experiences or automatic group agreement",
         "timing"=>"native call includes compilation and daily checkpoints, excludes final result JSON; wrapper includes final writes; daily timings use checkpoints/performance.jsonl")
@@ -88,6 +99,16 @@ function diary_run_prepare(input_path, output, days;teacher_api=false)
             conditions["fixed_settings"][key]=scene[key]
         end
     end
+    for flag in ("symbol_diary_combinations","symbol_diary_teacher_minutes")
+        if get(scene,flag,false)
+            conditions["scene_changes"][flag]=Dict("before"=>get(original["scene"],flag,nothing),"after"=>scene[flag])
+            conditions["fixed_settings"][flag]=scene[flag]
+        end
+    end
+    if combinations
+        conditions["composition_rule"]="configured initial action/stage concepts and words; owner-retained episode evidence only; one composed owner category per action/outcome; no meaning invention by API"
+    end
+    minutes && (conditions["minutes_rule"]="observer-only API summary after actual meeting; public proposals and confirmations only; no feedback into owner MBs, H or RNG")
     write(joinpath(output,"conditions.json"),JSON3.write(conditions))
     println(JSON3.write(conditions));flush(stdout)
     output
@@ -143,6 +164,16 @@ function diary_run_verify(output;reference=nothing)
         @testset "teacher meeting schedule and original diaries" begin
             @test [meeting["day"] for meeting in meetings]==collect(3:3:days)
             @test all(haskey(diary,"text") && haskey(diary,"entries") for day in result["daily"] for diary in values(day["symbol_diary"]))
+            if get(conditions,"teacher_minutes",false)
+                for meeting in meetings
+                    @test haskey(meeting,"teacher_minutes")
+                    minutes=meeting["teacher_minutes"]
+                    @test minutes["status"] in ("validated","unavailable","no_topics")
+                    if minutes["status"]=="validated"
+                        @test isfile(joinpath(minutes["output_dir"],"minutes.md"))
+                    end
+                end
+            end
         end
     end
     write(joinpath(output,"verified.json"),JSON3.write((verified=true,days=days,
@@ -186,10 +217,12 @@ function diary_run_main(arguments)
     isempty(arguments) && error(DIARY_RUN_USAGE)
     arguments[1] in ("--help","-h") && (println(DIARY_RUN_USAGE);return)
     mode=startswith(arguments[1],"--") ? popfirst!(arguments) : "--fresh"
-    if mode in ("--prepare","--prepare-meeting","--fresh")
+    if mode in ("--prepare","--prepare-meeting","--prepare-composed-meeting","--fresh")
         length(arguments) in (2,3) || error(DIARY_RUN_USAGE)
         output=abspath(arguments[2])
-        diary_run_prepare(abspath(arguments[1]),output,length(arguments)==3 ? parse(Int,arguments[3]) : 10;teacher_api=mode=="--prepare-meeting")
+        composed=mode=="--prepare-composed-meeting"
+        diary_run_prepare(abspath(arguments[1]),output,length(arguments)==3 ? parse(Int,arguments[3]) : composed ? 30 : 10;
+            teacher_api=mode in ("--prepare-meeting","--prepare-composed-meeting"),combinations=composed,minutes=composed)
         mode=="--fresh" && diary_run_execute(output)
     elseif mode=="--run-prepared"
         length(arguments)==1 || error(DIARY_RUN_USAGE)

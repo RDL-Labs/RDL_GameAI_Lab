@@ -1,12 +1,18 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
-2026-12-03: `symbol_teacher_minutes.jl` は会議後の観察者用議事録。enabled=falseが既定、
-局所runner・保存記録の後処理だけで呼ぶ。固定教室の公開結果を要約する設定経路で、
-本人の知識・H・合意へ書き戻さない。通常LWの実行時には未接続。
+2026-12-03追記: 通常LWでも `scene.symbol_diary_combinations=false` と
+`scene.symbol_diary_teacher_minutes=false` を明示ONにして接続可能。
+行為・段階の四語と概念は一度だけ与える暫定初期知識で、本人の保持経験がある分類MBだけへ
+構成を付ける。分類への射影も設定経路。初期支持は既存値を共用し、忘却後の再注入はしない。
+[条件・記録先・撤去方針](LW_Diary_Combinations_Minutes_Runtime_20261203.md)。
+
+2026-12-03: `symbol_teacher_minutes.jl` は会議後の観察者用議事録。enabled=falseが既定。
+局所runner・保存記録の後処理に加え、上記フラグで通常日末にも接続する。
+固定教室の公開結果を要約する設定経路で、本人の知識・H・合意へ書き戻さない。
 将来の本人による記録・読解は別の認知経路とする。[記録・検査](LW_Teacher_Minutes_Local_20261203.md)。
 
 2026-12-03: `symbol_combination_local.jl` は明示includeのみの局所教室（各入口enabled=false）。
-教官APIも `allow_new_combinations=false` が既定で、通常会議は未変更。
+教官APIも `allow_new_combinations=false` が既定。上記フラグOFFの通常会議は未変更。
 初期の行為・段階MBと語彙・構成、公開教材と本人比較・指し返し機会は暫定固定。
 教官はその既知構成から初めての語列を提案できるが、本人の解釈・比較・合意を強制しない。
 未知語/構成は保留、解釈できた誤りは共通feedbackへ渡す。通常の意味獲得と共同注意へ

@@ -4,7 +4,8 @@
 using Test, Serialization, JSON3
 include("../../src/lw/LW.jl")
 Base.include(LW,joinpath(@__DIR__,"../../src/lw/configured_paths/symbol_combination_local.jl"))
-Base.include(LW,joinpath(@__DIR__,"../../src/lw/configured_paths/symbol_minutes_records.jl"))
+isdefined(LW,:configured_symbol_minutes_local_record) ||
+    Base.include(LW,joinpath(@__DIR__,"../../src/lw/configured_paths/symbol_minutes_records.jl"))
 const D=Dict{String,Any}
 cn_bytes(value)=begin io=IOBuffer();serialize(io,value);take!(io) end
 cn_clone(value)=begin io=IOBuffer();serialize(io,value);seekstart(io);deserialize(io) end

@@ -102,7 +102,9 @@ include(joinpath(@__DIR__, "../learning/symbol_diary.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_diary_runtime.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_teacher_api.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_diary_meeting.jl"))
+include(joinpath(@__DIR__, "../configured_paths/symbol_diary_combinations.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_diary_revision.jl"))
+include(joinpath(@__DIR__, "../configured_paths/symbol_minutes_records.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_opportunity.jl"))
 include(joinpath(@__DIR__, "../configured_paths/camp_surplus_local.jl"))
 include(joinpath(@__DIR__, "../configured_paths/camp_trade_processing.jl"))
@@ -646,6 +648,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     symbol_diary_teacher_api=get(spec,:symbol_diary_teacher_api,false)
     check(symbol_diary_teacher_api isa Bool && (!symbol_diary_teacher_api ||
         (symbol_diary_enabled && processing_teacher!==nothing)),"symbol_diary_teacher_requires_diary_and_teacher")
+    symbol_diary_combinations=get(spec,:symbol_diary_combinations,false)
+    check(symbol_diary_combinations isa Bool && (!symbol_diary_combinations ||
+        (symbol_diary_enabled && symbol_diary_teacher_api)),"symbol_diary_combinations_requires_diary_and_teacher")
+    symbol_diary_teacher_minutes=get(spec,:symbol_diary_teacher_minutes,false)
+    check(symbol_diary_teacher_minutes isa Bool && (!symbol_diary_teacher_minutes ||
+        (symbol_diary_enabled && symbol_diary_teacher_api)),"symbol_diary_teacher_minutes_requires_diary_and_teacher")
     symbol_starter_vocabulary=get(spec,:symbol_starter_vocabulary,nothing)
     check((symbol_starter_vocabulary===nothing || symbol_starter_vocabulary isa Bool) &&
         (symbol_starter_vocabulary!==true || symbol_mb_language),"symbol_starter_vocabulary_requires_owner_mb_language")
@@ -667,9 +675,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         word_profile=get(spec,:symbol_word_profile,nothing),starter_vocabulary=symbol_starter_vocabulary)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_setup!(incidental_items[a],
         symbol_diary_enabled;name_missing=symbol_diary_naming),IDS)
+    incidental_items!==nothing && foreach(a->configured_symbol_diary_combinations_setup!(
+        incidental_items[a],symbol_diary_combinations),IDS)
     symbol_diary_teacher_api && configured_symbol_diary_meeting_setup!(processing_teacher,incidental_items,true;
         period_days=get(spec,:symbol_diary_meeting_period_days,SYMBOL_DIARY_MEETING_RULES.period_days),
-        max_topics_per_actor=get(spec,:symbol_diary_meeting_topics_per_actor,SYMBOL_DIARY_MEETING_RULES.max_topics_per_actor))
+        max_topics_per_actor=get(spec,:symbol_diary_meeting_topics_per_actor,SYMBOL_DIARY_MEETING_RULES.max_topics_per_actor),
+        allow_new_combinations=symbol_diary_combinations)
     if incidental_items!==nothing
         foreach(a->configured_symbol_meeting_setup!(incidental_items[a],symbol_peer_meeting_enabled),IDS)
     end
@@ -2160,11 +2171,20 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 symbol_diary_meeting_row=configured_symbol_diary_meeting_finish!(processing_teacher,
                     incidental_items,daily,length(daily),clock.day_us;eligible=symbol_diary_meeting_eligible,
                     propose=(presentations,published_names;profile)->configured_symbol_teacher_propose(
-                        presentations,published_names;profile,
+                        presentations,published_names;profile,allow_new_combinations=symbol_diary_combinations,
                         output_dir=ENV["RDL_SYMBOL_TEACHER_API_OUTPUT"],
                         model=get(spec,:symbol_diary_teacher_model,CONFIGURED_SYMBOL_TEACHER_MODEL)))
                 if symbol_diary_meeting_row!==nothing
                     daily[end]["symbol_diary_meeting"]=symbol_diary_meeting_row
+                    # 暫定固定: scene.symbol_diary_teacher_minutes=false by default.
+                    # Only the completed public meeting is sent after finish! has
+                    # saved the teacher/owner updates. Observer prose stays in
+                    # this diagnostic row, never in MBs, agreement or RNG state.
+                    # Future owner-readable minutes need a separate learning path.
+                    symbol_diary_teacher_minutes && configured_symbol_minutes_diary_attach!(
+                        symbol_diary_meeting_row;enabled=true,
+                        output_dir=ENV["RDL_SYMBOL_TEACHER_API_OUTPUT"],
+                        model=get(spec,:symbol_diary_teacher_model,CONFIGURED_SYMBOL_TEACHER_MODEL))
                 end
                 configured_symbol_diary_revise!(daily,incidental_items,length(daily);eligible=symbol_diary_meeting_eligible)
             end

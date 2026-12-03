@@ -102,7 +102,8 @@ function comparable_inputs(current,reference)
         pop!(input["config"],"days",nothing)
         pop!(input["scene"],"symbol_diary",nothing)
         pop!(input["scene"],"symbol_diary_naming",nothing)
-        for key in ("symbol_diary_teacher_api","symbol_diary_meeting_period_days","symbol_diary_meeting_topics_per_actor","symbol_diary_teacher_model")
+        for key in ("symbol_diary_teacher_api","symbol_diary_meeting_period_days","symbol_diary_meeting_topics_per_actor","symbol_diary_teacher_model",
+                "symbol_diary_combinations","symbol_diary_teacher_minutes")
             pop!(input["scene"],key,nothing)
         end
     end
@@ -131,6 +132,8 @@ function analyze_run(directory;reference=nothing)
             "comparison"=>"single fresh run; naming can change later behavior; time difference is not isolated diary overhead"))
     meetings=current.meetings
     report["meetings"]=meetings
+    report["minutes"]=[Dict("day"=>meeting["day"],"report"=>meeting["teacher_minutes"])
+        for meeting in meetings if haskey(meeting,"teacher_minutes")]
     report["revised_diary_count"]=count(row->row["revised_text"]!=row["text"],current.diaries)
     analysis=joinpath(output,"analysis");mkpath(analysis)
     write(joinpath(analysis,"report.json"),JSON3.write(report))
@@ -143,11 +146,35 @@ function analyze_run(directory;reference=nothing)
                 println(io,"## ",meeting["day"],"日目\n\n状態：",meeting["status"],"。\n")
                 api=meeting["api"]
                 api===nothing || println(io,"API試行：",api["attempts"],"、キャッシュ：",api["cache_hit"],"、usage：`",JSON3.write(api["usage"]),"`。\n")
+                if haskey(meeting,"teacher_minutes")
+                    minutes=meeting["teacher_minutes"]
+                    println(io,"観察者用議事録：",minutes["status"],"、API試行：",minutes["attempts"],"、usage：`",JSON3.write(minutes["usage"]),"`。\n")
+                end
                 for topic in meeting["topics"]
                     println(io,"- 公開特徴 `",JSON3.write(topic["descriptor"]),"` → **",get(topic,"word",nothing),"**（",topic["status"],"）")
                     println(io,"  参加者判断：`",JSON3.write(topic["participants"]),"`。採用：",join(topic["adopted_by"],", "),"。\n")
                 end
                 meeting["status"]=="unavailable" && println(io,"提案取得を保留：`",JSON3.write(api),"`。\n")
+            end
+        end
+    end
+    if !isempty(report["minutes"])
+        open(joinpath(analysis,"minutes.md"),"w") do io
+            println(io,"# 教官会議の議事録一覧\n\n各会議後の観察者用要約。本人の発言や学習入力ではありません。\n")
+            for entry in report["minutes"]
+                minutes=entry["report"]
+                println(io,"## ",entry["day"],"日目\n\n作成状態：",minutes["status"],"。\n")
+                if minutes["status"]=="validated"
+                    relative=replace(relpath(joinpath(minutes["output_dir"],"minutes.md"),analysis),'\\'=>'/')
+                    println(io,"[事実表と議事録の原本](<",relative,">)\n")
+                    println(io,minutes["minutes"]["summary"],"\n")
+                    for topic in minutes["minutes"]["topics"]
+                        println(io,"- ",something(topic["word"],"提案なし"),"（",topic["status"],"）：",topic["note"])
+                    end
+                    println(io)
+                else
+                    println(io,"記録：`",get(minutes,"reason",nothing),"`。生活・会議の結果を変更しません。\n")
+                end
             end
         end
     end
