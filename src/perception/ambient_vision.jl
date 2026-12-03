@@ -2,7 +2,9 @@
 # coefficients, not measured species physiology. No learning/action override.
 module AmbientVision
 const RULE=(day_seconds=17280.,night_fraction=2/3,
-    human_dark_range=.25,predator_dark_range=.65,rabbit_dark_range=.50)
+    # Provisional dark-human setting: ordinary visual range is 5% of daylight.
+    # Emitted-light detection is a separate beacon channel; this is not a sleep rule.
+    human_dark_range=.05,predator_dark_range=.65,rabbit_dark_range=.50)
 function illumination(seconds;day_seconds=RULE.day_seconds,night_start=RULE.night_fraction*day_seconds)
     # Zero-length day/night phases are valid in short simulation clocks:
     # night_start=0 is all dark, night_start=day_seconds is all daylight.

@@ -7,6 +7,9 @@ include("animals_only.jl")
         @test v.range_factor(species,0.)<v.range_factor(species,.5)<1
     end
     @test v.range_factor(:human,0.)<v.range_factor(:rabbit,0.)<v.range_factor(:predator,0.)
+    @test v.range_factor(:human,0.)==.05
+    @test v.range_factor(:predator,0.)==.65
+    @test v.range_factor(:rabbit,0.)==.50
     @test v.illumination(11519)==1 && v.illumination(11520)==0
     @test v.illumination(17280)==1
     for seconds in (0.,127.,128.,256.)
@@ -34,6 +37,23 @@ include("animals_only.jl")
     @test length(LW.perceive_movement(w,actor,yaw,food,[1];illumination=1.).visible)==1
     @test isempty(LW.perceive_movement(w,actor,yaw,food,[1];illumination=0.).visible)
     @test LW.home_observation(w,actor,yaw,(0.,8.);range=12,illumination=0.)===nothing
+    # Strong darkness must not turn a remembered but unseen food site into an
+    # empty-site observation. Near stock and near absence remain observable.
+    local_food=[(x=0.,z=.4,stock=1),(x=0.,z=.8,stock=1)]
+    daytime=LW.perceive_movement(w,actor,yaw,local_food,[1,1];illumination=1.)
+    nighttime=LW.perceive_movement(w,actor,yaw,local_food,[1,1];illumination=0.)
+    @test [row["ref"] for row in daytime.visible]==[0,1]
+    @test [row["ref"] for row in nighttime.visible]==[0]
+    @test LW.perceive_movement(w,actor,yaw,local_food,[0,0];known_food_sites=(0,1),illumination=1.).empty_sites==[0,1]
+    @test LW.perceive_movement(w,actor,yaw,local_food,[0,0];known_food_sites=(0,1),illumination=0.).empty_sites==[0]
+    @test daytime.surface==nighttime.surface && daytime.walks==nighttime.walks
+    # Normal shapes disappear at night while their emitted light can remain.
+    near_shape=[(x=0.,z=4.,radius=.25,height=2.,color="red",light_source=1.)]
+    @test !isempty(LW.landmark_fan(near_shape,(0.,0.),0.,"day";all_colors=true)["features"])
+    dark_shape=LW.landmark_fan(near_shape,(0.,0.),0.,"night";night=true,all_colors=true)
+    @test isempty(dark_shape["features"]) && !isempty(dark_shape["lights"])
+    @test LW.home_observation(w,actor,yaw,(0.,.4);range=6,illumination=0.)===nothing
+    @test LW.home_observation(w,actor,yaw,(0.,.2);range=6,illumination=0.)!==nothing
     # Actual predator visual adapter: same target/geometry, only ambient light differs.
     s,ps=animal_trial_world();empty!(s.world.obstacles);s.world.grass.=0
     s.alive.=false;s.alive[1]=true
