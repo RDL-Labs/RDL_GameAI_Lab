@@ -20,6 +20,7 @@ function st_response(proposals;status="completed",tokens=10,reply=nothing)
         "output"=>[D("type"=>"message","content"=>[D("type"=>"output_text","text"=>text)])])))
 end
 st_bytes(value)=begin io=IOBuffer();serialize(io,value);take!(io) end
+st_input(payload)=JSON3.read(split(payload.input,'\n';limit=2)[2],Dict{String,Any})
 function st_run_case(label,send;topics=[st_topic()],names=Any[],profile="hiragana",pause=x->error("unexpected pause"))
     ST.configured_symbol_teacher_propose(topics,names;profile,output_dir=joinpath(TEACHER_CHECK_OUTPUT,label),send,pause)
 end
@@ -67,6 +68,10 @@ teacher_test_summary=@testset "teacher proposals use shared forms without decidi
     before=st_bytes(topics);calls=Ref(0);payloads=Any[]
     send=payload->begin
         calls[]+=1;push!(payloads,payload)
+        # Emulate the real JSON-mode protocol gate independently of instructions.
+        if !occursin("json",lowercase(payload.input))
+            return (status=400,headers=[],body="{\"error\":{\"code\":\"invalid_request_error\",\"param\":\"input\"}}")
+        end
         st_response([st_row("food",calls[]==1 ? "食べる" : "たべる")])
     end
     rng_before=copy(Random.default_rng())
@@ -81,9 +86,11 @@ teacher_test_summary=@testset "teacher proposals use shared forms without decidi
     @test payloads[1].store===false
     @test payloads[1].model==ST.CONFIGURED_SYMBOL_TEACHER_MODEL
     @test payloads[1].max_output_tokens==ST.CONFIGURED_SYMBOL_TEACHER_RULES.max_output_tokens
+    @test all(payload->occursin("json",lowercase(payload.input)),payloads)
+    @test startswith(payloads[1].input,"Return JSON matching the required proposals schema.\n")
     @test !occursin("NOT_PUBLIC",payloads[1].input)
-    @test JSON3.read(payloads[1].input,Dict{String,Any})["word_form_rules"]==hiragana
-    @test !isempty(JSON3.read(payloads[2].input,Dict{String,Any})["validation_errors"])
+    @test st_input(payloads[1])["word_form_rules"]==hiragana
+    @test !isempty(st_input(payloads[2])["validation_errors"])
     cached=st_run_case("correction",payload->error("cache must avoid transport");topics)
     @test cached["cache_hit"]===true
     @test cached["attempts"]==0
@@ -100,7 +107,7 @@ teacher_test_summary=@testset "teacher proposals use shared forms without decidi
     end;profile="english")
     @test english_result["status"]=="validated"
     @test english_result["proposals"]==[st_row("food","fish")]
-    @test JSON3.read(only(english_payloads).input,Dict{String,Any})["word_form_rules"]==english
+    @test st_input(only(english_payloads))["word_form_rules"]==english
 
     cache_path=joinpath(TEACHER_CHECK_OUTPUT,"correction/teacher-api",corrected["request_hash"],"validated.json")
     corrupted=deepcopy(corrected);corrupted["proposals"][1]["word"]="INVALID"

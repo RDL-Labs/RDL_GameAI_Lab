@@ -10,7 +10,7 @@ isdefined(@__MODULE__,:configured_api_request) || include("api_transport.jl")
 
 const CONFIGURED_SYMBOL_TEACHER_MODEL="gpt-4.1-2025-04-14"
 const CONFIGURED_SYMBOL_TEACHER_RULES=(max_topics=8,max_attempts=3,max_output_tokens=1600,
-    version="public-topic-spellings-v1") # One batch/meeting, two form corrections at most.
+    version="public-topic-spellings-v2") # One batch/meeting, two form corrections at most.
 
 function configured_symbol_teacher_rules(profile)
     teacher_profile=configured_symbol_word_profile(profile)
@@ -168,7 +168,10 @@ function configured_symbol_teacher_propose(presentations,published_names;profile
         teacher_input=D("word_form_rules"=>teacher_rules,"presentations"=>teacher_public.topics,
             "published_names"=>teacher_public.names,"validation_errors"=>teacher_errors,"rejected_proposals"=>teacher_rejected)
         payload=(model=String(model),store=false,max_output_tokens=CONFIGURED_SYMBOL_TEACHER_RULES.max_output_tokens,
-            text=(format=(type="json_object",),),instructions=teacher_instructions,input=JSON3.write(teacher_input))
+            text=(format=(type="json_object",),),instructions=teacher_instructions,
+            # Responses JSON mode requires JSON in the input message itself;
+            # mentioning it only in instructions does not satisfy that contract.
+            input="Return JSON matching the required proposals schema.\n"*JSON3.write(teacher_input))
         write(joinpath(teacher_directory,"request-$attempt.json"),JSON3.write(payload))
         started=time_ns()
         raw=try
