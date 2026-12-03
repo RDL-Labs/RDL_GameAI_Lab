@@ -1,0 +1,48 @@
+{
+  "base_commit": "9ffe0d787d293db34060c92dbcb18e89bba288fb",
+  "julia": "1.13.1",
+  "threads": 1,
+  "actors": 3,
+  "seeds": [
+    61,
+    62,
+    63
+  ],
+  "normal_lw_connected": false,
+  "allow_new_combinations": true,
+  "api_model": "gpt-4.1-2025-04-14",
+  "api_successful_responses": 1,
+  "api_input_tokens": 2934,
+  "api_output_tokens": 265,
+  "source_hashes": [
+    {
+      "path": "src/lw/configured_paths/symbol_teacher_api.jl",
+      "sha256": "21e9c7c5c48a93926967c804c128f0a2884f357ba1e3201de0a97523c14447e7"
+    },
+    {
+      "path": "src/lw/configured_paths/symbol_teacher_context.jl",
+      "sha256": "394d0cf8df230eebe3c757bbc38a8f8575a4289c317a0939bc80f20df6446bc2"
+    },
+    {
+      "path": "src/lw/configured_paths/symbol_combination_local.jl",
+      "sha256": "cddb85870b3724676faba681eb4c8327a4be64c295f15c0190d5f2b81bc277c5"
+    },
+    {
+      "path": "experiments/simple_language/teacher_new_combination_local.jl",
+      "sha256": "c297035a579bbdba5a74e4408da36e16302a6aa61e4e558149cc404fa267feb8"
+    },
+    {
+      "path": "experiments/simple_language/symbol_teacher_novel_checks.jl",
+      "sha256": "f4fb88c2ee004ea2eb115dea81e4a1dd9d0024c95ffed8d6ec659171c7ff1588"
+    }
+  ],
+  "validation": {
+    "owner_checks": 102,
+    "teacher_opt_in": 82,
+    "legacy_api_total": 139,
+    "legacy_api_direct": 102,
+    "legacy_api_nested": 37,
+    "context": 43
+  },
+  "local_run": "C:/Users/ken_m/Documents/Codex/teacher-new-combination-local-20261203"
+}

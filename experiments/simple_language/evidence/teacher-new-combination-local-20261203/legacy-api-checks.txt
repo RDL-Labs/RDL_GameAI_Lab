@@ -1,0 +1,6 @@
+Test Summary:                                               | Pass  Total  Time
+teacher proposals use shared forms without deciding meaning |  139    139  7.2s
+Teacher API checks saved: C:\Users\ken_m\OneDrive\Documents\ChatGPT\GAME AI\RDL_GameAI_Lab\outputs\symbol_teacher_novel\checks-legacy
+API_TEST_COUNT_FIELDS Test.TestCounts(true, 102, 0, 0, 0, 37, 0, 0, 0, "7.2s")
+API_NESTED_TEST_COUNTS public Japanese explanations and known combinations Test.TestCounts(true, 26, 0, 0, 0, 0, 0, 0, 0, "0.3s")
+API_NESTED_TEST_COUNTS repair only invalid names and keep prior valid words Test.TestCounts(true, 11, 0, 0, 0, 0, 0, 0, 0, "0.4s")

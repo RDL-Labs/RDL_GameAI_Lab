@@ -11,13 +11,15 @@ Unknown descriptor types become an explicit unknown descriptor. Extra keys are
 discarded rather than serialized into an API request. Unknown codes inside a
 recognized type remain data; the explanation function does not invent meanings.
 """
-function configured_symbol_teacher_public_descriptor(descriptor)
+function configured_symbol_teacher_public_descriptor(descriptor;allow_new_combinations=false)
     descriptor isa AbstractDict || error("public descriptor must be an object")
     teacher_type=get(descriptor,"type",nothing)
     teacher_type isa AbstractString || return D("type"=>"unknown")
     teacher_fields=teacher_type=="action_outcome" ? ("action","outcome") :
         teacher_type=="appearance" ? ("appearance",) :
-        teacher_type=="modifier" ? ("modifier",) : ()
+        teacher_type=="modifier" ? ("modifier",) :
+        allow_new_combinations && teacher_type=="action" ? ("action",) :
+        allow_new_combinations && teacher_type=="stage" ? ("stage",) : ()
     isempty(teacher_fields) && return D("type"=>"unknown")
     teacher_descriptor=D("type"=>String(teacher_type))
     for teacher_field in teacher_fields
@@ -56,13 +58,24 @@ const CONFIGURED_SYMBOL_TEACHER_MODIFIER_EXPLANATIONS=Dict(
     "roasted"=>"対象が焼かれたものだという、公開された修飾情報。",
     "salted"=>"対象に塩が加わっているという、公開された修飾情報。")
 
+# 暫定固定・局所専用: allow_new_combinations=false（既定）。明示ONのfixtureが
+# 提案前から持つ行為/段階の部品だけを説明する。processed等の結果から汎用の
+# 完了概念を自動学習する機能ではなく、構成関係もこの表から補わない。
+# 将来は本人の経験による部品の獲得と、公開説明の学習へ置換する。
+const CONFIGURED_SYMBOL_TEACHER_COMPONENT_ACTION_EXPLANATIONS=Dict(
+    "process_food"=>"食品を加工する行為についての公開された部品。",
+    "fish"=>"釣りをする行為についての公開された部品。")
+const CONFIGURED_SYMBOL_TEACHER_STAGE_EXPLANATIONS=Dict(
+    "ongoing"=>"行為が途中にあるという、公開された段階の部品。",
+    "completed"=>"行為が完了したという、公開された段階の部品。")
+
 """Explain a public topic, preserving distinctions and uncertainty.
 
 The fresh output contains no proposed spelling and no private identifiers. It
 only helps an API teacher read a report; it cannot decide the owner's meaning.
 """
-function configured_symbol_teacher_topic_explanation(descriptor)
-    teacher_descriptor=configured_symbol_teacher_public_descriptor(descriptor)
+function configured_symbol_teacher_topic_explanation(descriptor;allow_new_combinations=false)
+    teacher_descriptor=configured_symbol_teacher_public_descriptor(descriptor;allow_new_combinations)
     teacher_type=teacher_descriptor["type"]
     teacher_kind="unknown";teacher_status="unknown"
     teacher_description="公開された特徴の意味を説明できない。既存の発表内容以上の意味を補わない。"
@@ -92,6 +105,22 @@ function configured_symbol_teacher_topic_explanation(descriptor)
         if teacher_explanation!==nothing
             teacher_status="known";teacher_description=teacher_explanation
             teacher_limits=["この修飾を付ける対象や構成関係は、公開済みの別の証拠が必要。"]
+        end
+    elseif teacher_type=="action"
+        teacher_kind="action_component";teacher_fields=["action"]
+        teacher_explanation=get(CONFIGURED_SYMBOL_TEACHER_COMPONENT_ACTION_EXPLANATIONS,
+            teacher_descriptor["action"],nothing)
+        if teacher_explanation!==nothing
+            teacher_status="known";teacher_description=teacher_explanation
+            teacher_limits=["行為の途中か完了か、成果が得られたかはこの部品だけでは分からない。段階との構成には公開済みの別の関係が必要。"]
+        end
+    elseif teacher_type=="stage"
+        teacher_kind="stage_component";teacher_fields=["stage"]
+        teacher_explanation=get(CONFIGURED_SYMBOL_TEACHER_STAGE_EXPLANATIONS,
+            teacher_descriptor["stage"],nothing)
+        if teacher_explanation!==nothing
+            teacher_status="known";teacher_description=teacher_explanation
+            teacher_limits=["行為の種類、成功、収量、品質、親目的の達成はこの段階だけでは分からない。行為との構成には公開済みの別の関係が必要。"]
         end
     end
     D("kind"=>teacher_kind,"description_ja"=>teacher_description,

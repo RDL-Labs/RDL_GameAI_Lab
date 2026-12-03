@@ -1,5 +1,15 @@
 # 数値設定の配置と意味
 
+## 未使用の組み合わせの提案・局所限定（2026-12-03）
+
+教官APIの `allow_new_combinations=false` が既定。明示ONだけで、公開された構成の
+各部品の既知語から新しい語列を許可。通常LWは指定せず、従来v5のまま。
+`symbol_combination_local.jl` の各局所入口も `enabled=false`、通常LWはincludeしない。
+語数・語形・構成支持・解釈・H更新は既存symbol系の定義を共用し、係数は増やさない。
+行為/段階の概念と初期語彙、比較提示の固定教材は局所fixtureで明示する。
+要求versionは `public-topic-japanese-novel-composition-v1`。
+[条件・検査・実API結果](LW_New_Combination_Local_20261203.md)を参照。
+
 ## 日記の発表合意会・教官API（2026-12-03）
 
 `scene.symbol_diary_teacher_api=false` が既定。既存教官と本人語彙日記が必要。
