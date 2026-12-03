@@ -69,6 +69,40 @@ function configured_symbol_diary_topic_ref(state,ref)
     configured_symbol_agreement_word(state,topic["ref"];group="home")===nothing ? ref : topic["ref"]
 end
 
+# Public component descriptions come only from this owner's retained targets.
+# A known recipe/food registry is not consulted to fill an absent component.
+function configured_symbol_diary_component_descriptor(state,ref)
+    descriptor=configured_symbol_diary_descriptor(state,ref)
+    descriptor!==nothing && return descriptor
+    channel=state["symbol_mb_language"];payload=get(channel["memory"]["targets"],ref,nothing)
+    get(channel["domains"],ref,nothing)=="modifier" && payload isa AbstractDict &&
+        get(payload,"modifier",nothing) isa AbstractString || return nothing
+    D("type"=>"modifier","modifier"=>String(payload["modifier"]))
+end
+
+# 暫定固定の公開発表: report the ordered expression actually written in the
+# owner's diary, only if its component annotations still match a live known
+# composition. This reads memory without naming, teaching or adding grammar.
+function configured_symbol_diary_known_expression(state,annotation)
+    expression=get(annotation,"expression",nothing)
+    terms=symbol_expression_terms(expression)
+    terms!==nothing && 2<=length(terms)<=SYMBOL_EXPRESSION_RULES.max_terms || return nothing
+    ref=String(get(annotation,"meaning_ref",annotation["ref"]))
+    memory=state["symbol_mb_language"]["memory"]
+    haskey(get(memory,"compositions",D()),ref) || return nothing
+    uses=symbol_expression_uses(memory,expression,ref)
+    recorded_terms=get(annotation,"terms",Any[])
+    length(uses)==length(terms)==length(recorded_terms) || return nothing
+    components=Any[]
+    for (term,use,recorded) in zip(terms,uses,recorded_terms)
+        term==use.word==get(recorded,"word",nothing) && use.ref==get(recorded,"ref",nothing) || return nothing
+        descriptor=configured_symbol_diary_component_descriptor(state,use.ref)
+        descriptor===nothing && return nothing
+        push!(components,D("word"=>String(term),"descriptor"=>descriptor))
+    end
+    D("word"=>String(expression),"components"=>components)
+end
+
 function configured_symbol_diary_meeting_materials(state,daily,day,period_days)
     actor=state["actor"];grouped=D()
     for diary_day in max(1,day-period_days+1):day
@@ -86,15 +120,20 @@ function configured_symbol_diary_meeting_materials(state,daily,day,period_days)
             descriptor===nothing && continue
             key=configured_symbol_diary_descriptor_key(descriptor)
             topic=get!(() -> D("topic_id"=>key,"descriptor"=>descriptor,"old_words"=>Set{String}(),
-                "occurrence_days"=>Set{Int}(),"occurrences"=>0),grouped,key)
+                "occurrence_days"=>Set{Int}(),"occurrences"=>0,"known_expressions"=>D()),grouped,key)
             push!(topic["old_words"],String(annotation["expression"]))
             push!(topic["occurrence_days"],diary_day);topic["occurrences"]+=1
+            known_expression=configured_symbol_diary_known_expression(state,annotation)
+            if known_expression!==nothing
+                topic["known_expressions"][configured_symbol_teacher_canonical(known_expression)]=known_expression
+            end
         end
     end
     own_topics=get(get(state["symbol_mb_language"],"diary_topics",D()),"topics",D())
     for (key,topic) in grouped
         own=get(own_topics,key,nothing)
         topic["agreed"]=own!==nothing && configured_symbol_agreement_word(state,own["ref"];group="home")!==nothing
+        topic["known_expressions"]=[topic["known_expressions"][expression_key] for expression_key in sort!(collect(keys(topic["known_expressions"])))]
     end
     sort!(collect(values(grouped));by=topic->(topic["agreed"],-length(topic["occurrence_days"]),-topic["occurrences"],topic["topic_id"]))
 end
@@ -165,16 +204,11 @@ configured_symbol_diary_meeting_no_proposal(presentations,published_names;profil
 function configured_symbol_diary_meeting_glossary(states,daily,day,period_days,eligible_ids)
     published=D()
     for actor in eligible_ids,diary_day in max(1,day-period_days+1):day
-        state=states[actor];channel=state["symbol_mb_language"]
+        state=states[actor]
         diary=get(get(daily[diary_day],"symbol_diary",D()),actor,nothing)
         diary===nothing && continue
         for entry in diary["entries"],annotation in entry["annotations"],term in get(annotation,"terms",Any[])
-            ref=String(term["ref"]);descriptor=configured_symbol_diary_descriptor(state,ref)
-            payload=get(channel["memory"]["targets"],ref,nothing)
-            if descriptor===nothing && get(channel["domains"],ref,nothing)=="modifier" &&
-                    payload isa AbstractDict && get(payload,"modifier",nothing) isa AbstractString
-                descriptor=D("type"=>"modifier","modifier"=>String(payload["modifier"]))
-            end
+            ref=String(term["ref"]);descriptor=configured_symbol_diary_component_descriptor(state,ref)
             descriptor===nothing && continue
             word=String(term["word"]);key=repr((word,configured_symbol_diary_descriptor_key(descriptor)))
             published[key]=D("descriptor"=>descriptor,"word"=>word,"source"=>"published_diary_term")
@@ -202,8 +236,11 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
         for topic in Iterators.take(candidates,control["max_topics_per_actor"])
             key=topic["topic_id"]
             combined=get!(() -> D("topic_id"=>key,"descriptor"=>deepcopy(topic["descriptor"]),
-                "old_words"=>Set{String}(),"occurrence_days"=>Set{Int}(),"speakers"=>D()),grouped,key)
+                "old_words"=>Set{String}(),"occurrence_days"=>Set{Int}(),"speakers"=>D(),"known_expressions"=>D()),grouped,key)
             union!(combined["old_words"],topic["old_words"]);union!(combined["occurrence_days"],topic["occurrence_days"])
+            for expression in topic["known_expressions"]
+                combined["known_expressions"][configured_symbol_teacher_canonical(expression)]=deepcopy(expression)
+            end
             combined["speakers"][actor]=D("actor"=>actor,"old_words"=>sort!(collect(topic["old_words"])),
                 "occurrence_days"=>sort!(collect(topic["occurrence_days"])))
         end
@@ -218,6 +255,7 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
         all(word->word!==nothing,existing_words) && length(unique(existing_words))==1 && continue
         push!(presentations,D("topic_id"=>key,"descriptor"=>topic["descriptor"],
             "old_words"=>sort!(collect(topic["old_words"])),"occurrence_days"=>sort!(collect(topic["occurrence_days"])),
+            "known_expressions"=>[topic["known_expressions"][expression_key] for expression_key in sort!(collect(keys(topic["known_expressions"])))],
             "speakers"=>[topic["speakers"][actor] for actor in sort!(collect(keys(topic["speakers"])))]))
     end
     row=D("day"=>Int(day),"us"=>now,"members"=>collect(IDS),"eligible"=>eligible_ids,
@@ -237,7 +275,7 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
             haskey(proposal_words,key) && error("duplicate diary teacher proposal")
             any(packet->packet["topic_id"]==key,presentations) || error("teacher proposed unpublished diary topic")
             word=proposal["word"]
-            valid=only(profiles)=="hiragana" ? configured_symbol_word_moras(word)!==nothing : configured_symbol_english_valid_word(word)
+            valid=configured_symbol_teacher_expression_valid(word,only(profiles))
             valid || error("teacher proposal violates shared word profile")
             proposal_words[key]=String(word)
         end
@@ -305,7 +343,7 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
                     if Set(topic_row["adopted_by"])==Set(IDS)
                         topic_row["status"]="agreed"
                         push!(control["published_names"],D("topic_id"=>key,"descriptor"=>deepcopy(presentation["descriptor"]),
-                            "word"=>word,"day"=>Int(day),"members"=>collect(IDS)))
+                            "word"=>word,"day"=>Int(day),"members"=>collect(IDS),"source"=>"group_agreement"))
                     end
                 end
             end

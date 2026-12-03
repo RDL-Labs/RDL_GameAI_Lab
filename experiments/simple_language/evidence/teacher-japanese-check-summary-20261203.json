@@ -1,0 +1,12 @@
+{
+  "diary_revision": 127,
+  "errors": 0,
+  "public_context": 43,
+  "api_adapter": 139,
+  "external_api_calls": 0,
+  "scope": "Focused local checks, not full-life equivalence or actual API actor adoption",
+  "existing_meeting": 113,
+  "failed": 0,
+  "compound_adoption": 81,
+  "total_passed": 503
+}

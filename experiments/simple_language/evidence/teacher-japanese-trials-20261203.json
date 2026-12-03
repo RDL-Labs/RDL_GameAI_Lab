@@ -1,0 +1,337 @@
+{
+  "total_tokens": 63165,
+  "trials": [
+    {
+      "path": "C:\\Users\\ken_m\\Documents\\Codex\\teacher-japanese-public-local-20261203",
+      "cases": [
+        {
+          "file": "day-3-result.json",
+          "sha256": "5f04117c77e3a9afe1db19d54dc2fff862f56b093df8f89eeb48a0b1be654648",
+          "result": {
+            "usage": {
+              "input_tokens": 5165,
+              "total_tokens": 5483,
+              "output_tokens": 318
+            },
+            "cache_hit": false,
+            "request_hash": "3aa873f270a41755b37c61c4614e4213b9f73fb36dfa17f1b7d5e3a36d5d2346",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:025a131b39bbd807ae0ee81865b569cf7c23280fcf121cf4d867e17fff39d40f",
+                "word": "きげぎぶ"
+              },
+              {
+                "topic_id": "diary-topic:58ca33e7b1232ff304a2e4ac03e2dfe5617d8a9c1b75307c5cf6f5acd3b81d5b",
+                "word": "くだもの"
+              },
+              {
+                "topic_id": "diary-topic:a0641a3f36b97140cfe5b552bf8870581ac114a96b4cb5c2b4afb8ec9e9493d0",
+                "word": "ちちゅぽ"
+              },
+              {
+                "topic_id": "diary-topic:a9beb4e5725a77684b34cc27af786aef93bb7fe8cd101b886ad1124f146d227d",
+                "word": "あぼ"
+              },
+              {
+                "topic_id": "diary-topic:ab26d3005dda68bb2fa24919f5e3a1452f4c4e9dbff40c94ed411603dd8014ea",
+                "word": "あぜ"
+              }
+            ],
+            "attempts": 1
+          }
+        },
+        {
+          "file": "day-6-result.json",
+          "sha256": "f4cd8fc99d5e4a82e4f0628128a5ce7ee14847fd05edf6699d2f3d8223691d5e",
+          "result": {
+            "usage": {
+              "input_tokens": 11840,
+              "total_tokens": 12710,
+              "output_tokens": 870
+            },
+            "cache_hit": false,
+            "request_hash": "1df3636eb5649d53c31286d861ef7b6a4725bb2569bfe0ed8c9e0bd5e9011ca6",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:28f46b94c68daf33f506d336e0df04278a19aa8f10f3aac9bf5169c312593564",
+                "word": "いび"
+              },
+              {
+                "topic_id": "diary-topic:321c53f8c8db7f00963723f298b16d21fdfdd7aa13b5aba5a0e76ded35a80ee4",
+                "word": "ぢそ"
+              },
+              {
+                "topic_id": "diary-topic:5515fe3c564ad7b204b86e3a86e57d8fa1477465cf1ea8ca90ae55d7e45eb00b",
+                "word": "ちゅち"
+              },
+              {
+                "topic_id": "diary-topic:e58b61d7b47e1a75fa65f698c3f800cf1489f33b68d8ab57c3281d49a6c5d66f",
+                "word": "しゅぱみぼ"
+              },
+              {
+                "topic_id": "diary-topic:f4d2676c816283f9044b2b8e7ca969e78773eafc48bc06e91e5c5036c15c2035",
+                "word": "ぎ"
+              }
+            ],
+            "attempts": 3
+          }
+        },
+        {
+          "file": "day-9-result.json",
+          "sha256": "e72ca96a200d017d8ece3d65b6c3213e6413ae856b5da1590f7de604403490c0",
+          "result": {
+            "usage": {
+              "input_tokens": 2876,
+              "total_tokens": 3075,
+              "output_tokens": 199
+            },
+            "cache_hit": false,
+            "request_hash": "e176ea4d43688e7b62200efe185fae317bd58f32ccdd7c30c00ebee109fec18d",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:90bbefc388100e169bb7e98f0f24541ec6420ca093bf6bd897fa572169d9af37",
+                "word": "かこう どんぐり"
+              },
+              {
+                "topic_id": "diary-topic:b188c73fbbceec91993ed6c61c6545dabf700cc81292a62fbe4ef6d3bea76593",
+                "word": "あぷ"
+              },
+              {
+                "topic_id": "diary-topic:d5f1178fd50e041e5ca148116405315bbb2d94e0be952adbbe1fe15daa666828",
+                "word": "どんぐり"
+              },
+              {
+                "topic_id": "diary-topic:f82742676f0cbbeda0dced55d19b5d9312c7514d08d849932d1c0aca62918d38",
+                "word": "きょ"
+              }
+            ],
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\ken_m\\Documents\\Codex\\teacher-japanese-public-local-20261203-r2",
+      "cases": [
+        {
+          "file": "day-3-result.json",
+          "sha256": "40e87de98f7434e205a081f4df4cb41f8d37816c958b0e585dd9f9080bf75c37",
+          "result": {
+            "usage": {
+              "input_tokens": 4862,
+              "total_tokens": 5125,
+              "output_tokens": 263
+            },
+            "cache_hit": false,
+            "request_hash": "1b2fc66937ec4af688f10358736564e54b62de38ece973f8eb6e5b775c897bf8",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:025a131b39bbd807ae0ee81865b569cf7c23280fcf121cf4d867e17fff39d40f",
+                "word": "しまい"
+              },
+              {
+                "topic_id": "diary-topic:58ca33e7b1232ff304a2e4ac03e2dfe5617d8a9c1b75307c5cf6f5acd3b81d5b",
+                "word": "くだもの"
+              },
+              {
+                "topic_id": "diary-topic:a0641a3f36b97140cfe5b552bf8870581ac114a96b4cb5c2b4afb8ec9e9493d0",
+                "word": "とりだし"
+              },
+              {
+                "topic_id": "diary-topic:a9beb4e5725a77684b34cc27af786aef93bb7fe8cd101b886ad1124f146d227d",
+                "word": "たべ"
+              },
+              {
+                "topic_id": "diary-topic:ab26d3005dda68bb2fa24919f5e3a1452f4c4e9dbff40c94ed411603dd8014ea",
+                "word": "やすみ"
+              }
+            ],
+            "attempts": 1
+          }
+        },
+        {
+          "file": "day-6-result.json",
+          "sha256": "54c830579809a8837c66f1b604341fe59dbb48ee01107dec4040945a1d5d04f1",
+          "result": {
+            "usage": {
+              "input_tokens": 7009,
+              "total_tokens": 7557,
+              "output_tokens": 548
+            },
+            "cache_hit": false,
+            "request_hash": "ec723a4f04b53df7b6d87f852b87a84d169eeaa72b01f3e42f43932a973677f8",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:28f46b94c68daf33f506d336e0df04278a19aa8f10f3aac9bf5169c312593564",
+                "word": "うおとり"
+              },
+              {
+                "topic_id": "diary-topic:321c53f8c8db7f00963723f298b16d21fdfdd7aa13b5aba5a0e76ded35a80ee4",
+                "word": "さえぎ"
+              },
+              {
+                "topic_id": "diary-topic:5515fe3c564ad7b204b86e3a86e57d8fa1477465cf1ea8ca90ae55d7e45eb00b",
+                "word": "しょくか"
+              },
+              {
+                "topic_id": "diary-topic:e58b61d7b47e1a75fa65f698c3f800cf1489f33b68d8ab57c3281d49a6c5d66f",
+                "word": "とりあげ"
+              },
+              {
+                "topic_id": "diary-topic:f4d2676c816283f9044b2b8e7ca969e78773eafc48bc06e91e5c5036c15c2035",
+                "word": "みわた"
+              }
+            ],
+            "attempts": 2
+          }
+        },
+        {
+          "file": "day-9-result.json",
+          "sha256": "56ef9088a6a1091c7e66f5d774593d9d4fd2377279325cefe5e115f5e39eeb6b",
+          "result": {
+            "usage": {
+              "input_tokens": 8790,
+              "total_tokens": 9432,
+              "output_tokens": 642
+            },
+            "cache_hit": false,
+            "request_hash": "bd19373b03e74537c3a175523239f12734c7638a0d0aacb0960ba6d45b0214a7",
+            "reason": "proposal_validation_exhausted",
+            "status": "unavailable",
+            "proposals": [],
+            "attempts": 3
+          }
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\ken_m\\Documents\\Codex\\teacher-japanese-public-local-20261203-r3",
+      "cases": [
+        {
+          "file": "day-3-result.json",
+          "sha256": "c7954a94acec8b24ccc8e8d0434fb023263e59479b0c1f50c26c8c331464fcf7",
+          "result": {
+            "usage": {
+              "input_tokens": 4956,
+              "total_tokens": 5220,
+              "output_tokens": 264
+            },
+            "cache_hit": false,
+            "request_hash": "9ca466f124341e14f7b4f83a50e878ca442da5e5cc33db55ce7e17f8b9e7ecd9",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:025a131b39bbd807ae0ee81865b569cf7c23280fcf121cf4d867e17fff39d40f",
+                "word": "おく"
+              },
+              {
+                "topic_id": "diary-topic:58ca33e7b1232ff304a2e4ac03e2dfe5617d8a9c1b75307c5cf6f5acd3b81d5b",
+                "word": "くだもの"
+              },
+              {
+                "topic_id": "diary-topic:a0641a3f36b97140cfe5b552bf8870581ac114a96b4cb5c2b4afb8ec9e9493d0",
+                "word": "とりだす"
+              },
+              {
+                "topic_id": "diary-topic:a9beb4e5725a77684b34cc27af786aef93bb7fe8cd101b886ad1124f146d227d",
+                "word": "たべる"
+              },
+              {
+                "topic_id": "diary-topic:ab26d3005dda68bb2fa24919f5e3a1452f4c4e9dbff40c94ed411603dd8014ea",
+                "word": "やすむ"
+              }
+            ],
+            "attempts": 1
+          }
+        },
+        {
+          "file": "day-6-result.json",
+          "sha256": "7f6db1b3e6142f015484342834e96a6a5bfa29b5b7138a0af98bb91b8181053b",
+          "result": {
+            "usage": {
+              "input_tokens": 7439,
+              "total_tokens": 7985,
+              "output_tokens": 546
+            },
+            "cache_hit": false,
+            "request_hash": "ef04fecfdb12c581e2adca5cf8ff55a32992b70f7a1ae1e69aa5d73f41380d02",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:28f46b94c68daf33f506d336e0df04278a19aa8f10f3aac9bf5169c312593564",
+                "word": "つり"
+              },
+              {
+                "topic_id": "diary-topic:321c53f8c8db7f00963723f298b16d21fdfdd7aa13b5aba5a0e76ded35a80ee4",
+                "word": "とおせん"
+              },
+              {
+                "topic_id": "diary-topic:5515fe3c564ad7b204b86e3a86e57d8fa1477465cf1ea8ca90ae55d7e45eb00b",
+                "word": "しょり"
+              },
+              {
+                "topic_id": "diary-topic:e58b61d7b47e1a75fa65f698c3f800cf1489f33b68d8ab57c3281d49a6c5d66f",
+                "word": "ひろい"
+              },
+              {
+                "topic_id": "diary-topic:f4d2676c816283f9044b2b8e7ca969e78773eafc48bc06e91e5c5036c15c2035",
+                "word": "みわたし"
+              }
+            ],
+            "attempts": 2
+          }
+        },
+        {
+          "file": "day-9-result.json",
+          "sha256": "b273d44f3382edb88b25b15192a28e0daf1fefc546ed348258406c8994e79e14",
+          "result": {
+            "usage": {
+              "input_tokens": 6135,
+              "total_tokens": 6578,
+              "output_tokens": 443
+            },
+            "cache_hit": false,
+            "request_hash": "7d0e5fc61417dbaa3d64bf56b7a9430ec6217d6bdf08273948a5c455aea0647e",
+            "reason": null,
+            "status": "validated",
+            "proposals": [
+              {
+                "topic_id": "diary-topic:90bbefc388100e169bb7e98f0f24541ec6420ca093bf6bd897fa572169d9af37",
+                "word": "かこう どんぐり"
+              },
+              {
+                "topic_id": "diary-topic:b188c73fbbceec91993ed6c61c6545dabf700cc81292a62fbe4ef6d3bea76593",
+                "word": "しょり"
+              },
+              {
+                "topic_id": "diary-topic:d5f1178fd50e041e5ca148116405315bbb2d94e0be952adbbe1fe15daa666828",
+                "word": "どんぐり"
+              },
+              {
+                "topic_id": "diary-topic:f82742676f0cbbeda0dced55d19b5d9312c7514d08d849932d1c0aca62918d38",
+                "word": "あるく"
+              }
+            ],
+            "attempts": 2
+          }
+        }
+      ]
+    }
+  ],
+  "input_tokens": 59072,
+  "output_tokens": 4093,
+  "scope": "Independent saved public packet replays; not actor adoption or a sequential life run",
+  "real_requests": 16
+}

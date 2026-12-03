@@ -2,7 +2,7 @@
 # food IDs, recipes, world state, or another owner's vocabulary. Ordered syntax
 # and the four-term bound are provisional; configured adapters supply teaching.
 # Support is an association prior, not an observed event count.
-const SYMBOL_EXPRESSION_RULES=(max_terms=4,initial_support=2.)
+isdefined(@__MODULE__,:SYMBOL_EXPRESSION_RULES) || include("symbol_expression_rules.jl")
 
 function symbol_expression_terms(text)
     text isa AbstractString || return nothing

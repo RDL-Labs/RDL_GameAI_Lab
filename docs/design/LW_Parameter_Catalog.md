@@ -10,6 +10,13 @@
 APIは既存モデル `gpt-4.1-2025-04-14` を使い、`symbol_diary_teacher_model` で指定できる。
 `CONFIGURED_SYMBOL_TEACHER_RULES` は最大8議題/一括要求、最大3回（初回+語形修正2回）、
 最大出力1600token。語形は既存のひらがな/英語プロファイル定義と検査を共用する。
+教官要求規約は `public-topic-japanese-composition-v5`。公開特徴の日本語説明は
+`configured_paths/symbol_teacher_context.jl` に暫定固定として隔離し、未知コードは不明のままにする。
+一語の1〜4拍は変更せず、公開済みの複合表現を最大4語で許可する。
+語数上限は既存 `SYMBOL_EXPRESSION_RULES.max_terms` を教官と本人で共用し、定義だけを
+`learning/symbol_expression_rules.jl` へ分離した（initial_support=2も変更なし）。
+普通の日本語・既知構成を優先する指示と、語形/衝突/公開構成の検査を分ける。
+語形修正時は検査済み提案を保持し、その語を別議題の新しい固定候補へ重複登録しない。
 詳細は[日記の発表合意会](LW_Diary_Teacher_Meeting_20261203.md)。
 
 ## 日記での暫定命名（2026-12-03）

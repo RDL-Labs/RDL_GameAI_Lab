@@ -9,7 +9,7 @@ const D=Dict{String,Any}
 const TEACHER_CHECK_ROOT=isempty(ARGS) ? mktempdir() : abspath(ARGS[1])
 mkpath(TEACHER_CHECK_ROOT)
 const TEACHER_CHECK_OUTPUT=mktempdir(TEACHER_CHECK_ROOT;prefix="cases-")
-st_topic(id="food";descriptor=D("observed_action"=>"eat","observed_outcome"=>"performed"))=
+st_topic(id="food";descriptor=D("type"=>"action_outcome","action"=>"eat","outcome"=>"ate"))=
     D("topic_id"=>id,"descriptor"=>descriptor,"speakers"=>[
         D("actor"=>"npc_a","old_words"=>["ぴゅ"],"occurrence_days"=>[1,2,3])])
 st_row(id,word)=D("topic_id"=>id,"word"=>word)
@@ -56,7 +56,7 @@ teacher_test_summary=@testset "teacher proposals use shared forms without decidi
             [st_row("food",12)])
         @test !isempty(ST.configured_symbol_teacher_validate(malformed,[st_topic()],Any[],"hiragana").errors)
     end
-    other=st_topic("move";descriptor=D("observed_action"=>"walk"))
+    other=st_topic("move";descriptor=D("type"=>"action_outcome","action"=>"walk","outcome"=>"performed"))
     @test !isempty(ST.configured_symbol_teacher_validate([st_row("food","たべる"),st_row("move","たべる")],
         [st_topic(),other],Any[],"hiragana").errors)
     published=[D("descriptor"=>st_topic()["descriptor"],"word"=>"たべる")]
@@ -89,14 +89,14 @@ teacher_test_summary=@testset "teacher proposals use shared forms without decidi
     @test all(payload->occursin("json",lowercase(payload.input)),payloads)
     @test startswith(payloads[1].input,"Return JSON matching the required proposals schema.\n")
     @test !occursin("NOT_PUBLIC",payloads[1].input)
-    @test st_input(payloads[1])["word_form_rules"]==hiragana
+    @test all(st_input(payloads[1])["word_form_rules"][key]==value for (key,value) in hiragana)
     @test !isempty(st_input(payloads[2])["validation_errors"])
     cached=st_run_case("correction",payload->error("cache must avoid transport");topics)
     @test cached["cache_hit"]===true
     @test cached["attempts"]==0
     @test cached["proposals"]==corrected["proposals"]
     @test cached["usage"]==corrected["usage"]
-    reordered=[D("speakers"=>topics[1]["speakers"],"descriptor"=>D("observed_outcome"=>"performed","observed_action"=>"eat"),"topic_id"=>"food")]
+    reordered=[D("speakers"=>topics[1]["speakers"],"descriptor"=>D("outcome"=>"ate","action"=>"eat","type"=>"action_outcome"),"topic_id"=>"food")]
     cached_reordered=st_run_case("correction",payload->error("canonical cache missed");topics=reordered)
     @test cached_reordered["cache_hit"]===true
     @test cached_reordered["request_hash"]==corrected["request_hash"]
@@ -107,7 +107,7 @@ teacher_test_summary=@testset "teacher proposals use shared forms without decidi
     end;profile="english")
     @test english_result["status"]=="validated"
     @test english_result["proposals"]==[st_row("food","fish")]
-    @test st_input(only(english_payloads))["word_form_rules"]==english
+    @test all(st_input(only(english_payloads))["word_form_rules"][key]==value for (key,value) in english)
 
     cache_path=joinpath(TEACHER_CHECK_OUTPUT,"correction/teacher-api",corrected["request_hash"],"validated.json")
     corrupted=deepcopy(corrected);corrupted["proposals"][1]["word"]="INVALID"
@@ -166,6 +166,86 @@ teacher_test_summary=@testset "teacher proposals use shared forms without decidi
     @test empty_result["status"]=="validated" && empty_result["attempts"]==0
     @test_throws ErrorException st_run_case("duplicate-input",payload->error("no transport");topics=[st_topic(),st_topic()])
     @test_throws ErrorException st_run_case("too-many",payload->error("no transport");topics=[st_topic(string(i)) for i in 1:9])
+    @testset "public Japanese explanations and known combinations" begin
+        compound=st_topic("meal";descriptor=D("type"=>"appearance","appearance"=>"brown_meal","private"=>"NOT_PUBLIC"))
+        compound["known_expressions"]=[D("word"=>"かこう どんぐり","private_ref"=>"NOT_PUBLIC",
+            "components"=>[D("word"=>"かこう","descriptor"=>D("type"=>"modifier","modifier"=>"processed")),
+                D("word"=>"どんぐり","descriptor"=>D("type"=>"appearance","appearance"=>"brown_capped_ovoid"))])]
+        public=ST.configured_symbol_teacher_public([compound],Any[])
+        @test !occursin("NOT_PUBLIC",JSON3.write(public))
+        @test public.topics[1]["explanation"]["kind"]=="object_appearance"
+        @test !occursin("どんぐり",public.topics[1]["explanation"]["description_ja"])
+        @test isempty(ST.configured_symbol_teacher_validate([st_row("meal","かこう どんぐり")],public.topics,Any[],"hiragana").errors)
+        @test ST.configured_symbol_teacher_expression_valid("かこう どんぐり","hiragana")
+        @test !ST.configured_symbol_teacher_expression_valid("かこう  どんぐり","hiragana")
+        @test !ST.configured_symbol_teacher_expression_valid("かこう\tどんぐり","hiragana")
+        @test !ST.configured_symbol_teacher_expression_valid("かこうどんぐり","hiragana")
+        @test !ST.configured_symbol_teacher_expression_valid("あ あ あ あ あ","hiragana")
+        @test !ST.configured_symbol_teacher_expression_valid("あいうえお どんぐり","hiragana")
+        @test !isempty(ST.configured_symbol_teacher_validate([st_row("meal","やき どんぐり")],public.topics,Any[],"hiragana").errors)
+        without=deepcopy(compound);delete!(without,"known_expressions")
+        @test !isempty(ST.configured_symbol_teacher_validate([st_row("meal","かこう どんぐり")],[without],Any[],"hiragana").errors)
+        malformed=deepcopy(compound);reverse!(malformed["known_expressions"][1]["components"])
+        @test_throws ErrorException ST.configured_symbol_teacher_public([malformed],Any[])
+        frames=Any[]
+        response=st_run_case("compound",payload->begin
+            push!(frames,payload);st_response([st_row("meal","かこう どんぐり")])
+        end;topics=[compound])
+        @test response["status"]=="validated"
+        @test response["proposals"]==[st_row("meal","かこう どんぐり")]
+        @test occursin("ordinary, recognizable Japanese",only(frames).instructions)
+        @test occursin("do not replace a known composition",only(frames).instructions)
+        @test st_input(only(frames))["word_form_rules"]["max_expression_terms"]==ST.SYMBOL_EXPRESSION_RULES.max_terms
+        @test ST.configured_symbol_teacher_expression_valid("prep fish","english")
+        @test !ST.configured_symbol_teacher_expression_valid("かこう どんぐり","english")
+        action_public=ST.configured_symbol_teacher_public([st_topic()],Any[])
+        context=ST.configured_symbol_teacher_prompt_context(action_public)
+        @test !haskey(context["presentations"][1]["speakers"][1],"old_words")
+        @test haskey(action_public.topics[1]["speakers"][1],"old_words")
+        @test context["presentations"][1]["explanation"]["description_ja"]==action_public.topics[1]["explanation"]["description_ja"]
+        unknown=st_topic("unknown";descriptor=D("type"=>"action_outcome","action"=>"unknown","outcome"=>"unknown"))
+        @test haskey(ST.configured_symbol_teacher_prompt_context(ST.configured_symbol_teacher_public([unknown],Any[]))["presentations"][1]["speakers"][1],"old_words")
+        agreed_name=D("descriptor"=>st_topic()["descriptor"],"word"=>"たべる","source"=>"group_agreement")
+        reused=ST.configured_symbol_teacher_prompt_context(ST.configured_symbol_teacher_public([st_topic()],[agreed_name]))
+        @test only(reused["published_reusable_names"])["word"]=="たべる"
+        @test !("たべる" in only(reused["presentations"])["names_reserved_for_other_topics"])
+    end
+    @testset "repair only invalid names and keep prior valid words" begin
+        move=st_topic("move";descriptor=D("type"=>"action_outcome","action"=>"walk","outcome"=>"performed"))
+        packets=Any[]
+        repaired=st_run_case("keep-valid",payload->begin
+            push!(packets,payload)
+            if length(packets)==1
+                st_response([st_row("food","たべる"),st_row("move","あるきまわる")])
+            elseif length(packets)==2
+                st_response([st_row("food","くう"),st_row("move","あるく")])
+            else
+                st_response([st_row("food","たべる"),st_row("move","あるく")])
+            end
+        end;topics=[st_topic(),move])
+        @test repaired["status"]=="validated"
+        @test repaired["attempts"]==3
+        @test st_input(packets[2])["validated_proposals_to_keep"]==[st_row("food","たべる")]
+        @test any(error->occursin("must remain unchanged",error),st_input(packets[3])["validation_errors"])
+        @test occursin("あるきまわる",only(st_input(packets[2])["validation_errors"]))
+        @test isempty(ST.configured_symbol_teacher_valid_previous([st_row("food","たべる"),st_row("move","たべる")],[st_topic(),move],Any[],"hiragana"))
+        collision_packets=Any[]
+        collision_repaired=st_run_case("keep-fixed-reservation",payload->begin
+            push!(collision_packets,payload)
+            if length(collision_packets)==1
+                st_response([st_row("food","たべる"),st_row("move","あるきまわる")])
+            elseif length(collision_packets)==2
+                st_response([st_row("food","くう"),st_row("move","たべる")])
+            else
+                st_response([st_row("food","たべる"),st_row("move","あるく")])
+            end
+        end;topics=[st_topic(),move])
+        @test collision_repaired["status"]=="validated"
+        @test collision_repaired["attempts"]==3
+        @test st_input(collision_packets[3])["validated_proposals_to_keep"]==[st_row("food","たべる")]
+        @test any(error->occursin("remains reserved",error),st_input(collision_packets[3])["validation_errors"])
+        @test collision_repaired["proposals"]==[st_row("food","たべる"),st_row("move","あるく")]
+    end
 end
 counts=Test.get_test_counts(teacher_test_summary)
 write(joinpath(TEACHER_CHECK_ROOT,"teacher_api_checks.json"),JSON3.write((passed=counts.passes,failed=counts.fails,errors=counts.errors,
