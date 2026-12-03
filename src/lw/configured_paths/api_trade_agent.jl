@@ -4,7 +4,7 @@
 # Replace daily cap/candidate gate with autonomous attention/production later.
 using Downloads
 include(joinpath(@__DIR__,"../../body/load.jl"))
-include("api_transport.jl")
+isdefined(@__MODULE__,:configured_api_request) || include("api_transport.jl")
 using Serialization
 # 暫定固定: user-requested experiment termination, not biological death.
 # Check after actions and physiology; preserve forensic state, no forced recovery.

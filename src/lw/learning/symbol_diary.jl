@@ -6,8 +6,19 @@ module SymbolDiary
 # Native saved runs define the owner API under Main; library fixtures use LW.
 const LW = parentmodule(@__MODULE__)
 
+"Resolve an owner's declared episode/category bridge only for a live home agreement."
+function diary_meaning_ref(state, ref, group="home")
+    group == "home" && isdefined(LW, :configured_symbol_diary_topic_ref) || return String(ref)
+    resolved = LW.configured_symbol_diary_topic_ref(state, ref)
+    resolved isa AbstractString || error("diary topic reference must be a string")
+    memory = state["symbol_mb_language"]["memory"]
+    haskey(memory["targets"], ref) && haskey(memory["targets"], resolved) || return String(ref)
+    String(resolved)
+end
+
 "Owner-local, still-live agreement; never infer knowledge from a teacher roster."
 function diary_agreement(state, ref, group)
+    ref = diary_meaning_ref(state, ref, group)
     agreement_group = String(group)
     word = LW.configured_symbol_agreement_word(state, ref; group=agreement_group)
     if word === nothing && group == "home"
@@ -28,6 +39,8 @@ end
 function diary_known_expression(state, ref; group="home", ancestors=Set{String}())
     memory = state["symbol_mb_language"]["memory"]
     haskey(memory["targets"], ref) && !(ref in ancestors) || return nothing
+    ref = diary_meaning_ref(state, ref, group)
+    ref in ancestors && return nothing
     agreement = diary_agreement(state, ref, group)
     agreement !== nothing && return agreement.word
     candidates = NamedTuple[]
@@ -72,9 +85,10 @@ end
 
 function diary_name_note(state, expression, ref, group)
     memory = state["symbol_mb_language"]["memory"]
+    meaning_ref = diary_meaning_ref(state, ref, group)
     agreement = diary_agreement(state, ref, group)
     scope = agreement !== nothing && agreement.word == expression ? "camp_shared" : "owner_local_unagreed"
-    uses = LW.symbol_expression_uses(memory, expression, ref)
+    uses = LW.symbol_expression_uses(memory, expression, meaning_ref)
     terms = map(uses) do use
         origin = diary_origin(state, use.word, use.ref)
         term_agreement = diary_agreement(state, use.ref, group)
@@ -89,8 +103,9 @@ function diary_name_note(state, expression, ref, group)
     if scope != "camp_shared" && length(terms) == 1 && terms[1].scope == "personal_provisional"
         scope = "personal_provisional"
     end
-    (expression=expression, ref=String(ref), scope=scope, terms=terms,
+    note = (expression=expression, ref=String(ref), scope=scope, terms=terms,
         agreement=scope == "camp_shared" ? agreement : nothing)
+    meaning_ref == ref ? note : merge(note, (meaning_ref=meaning_ref,))
 end
 
 """

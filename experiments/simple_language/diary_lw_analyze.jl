@@ -63,6 +63,10 @@ function collect_run(output;require_diaries=false)
                 # Full text for every owner/day; bulky per-word distributions remain
                 # in run/result.json. Naming provenance and omissions stay available.
                 push!(diary_rows,Dict("day"=>day_number,"actor"=>actor,"text"=>diary["text"],
+                    "revised_text"=>get(diary,"revised_text",diary["text"]),
+                    "revised_entries"=>get(diary,"revised_entries",nothing),
+                    "revision_history"=>get(diary,"revision_history",Any[]),
+                    "revision_as_of_day"=>get(diary,"revision_as_of_day",nothing),
                     "start_us"=>diary["start_us"],"end_us"=>diary["end_us"],
                     "readout_rule"=>get(diary,"readout_rule",nothing),"summary"=>diary_summary,
                     "created_names"=>created_names,"available_vocabulary"=>diary["available_vocabulary"],
@@ -88,7 +92,8 @@ function collect_run(output;require_diaries=false)
                 haskey(row["diary"]["metrics"],"seconds"),rows) ? sum(row["diary"]["metrics"]["seconds"] for row in rows) : nothing,
             "actors"=>actor_rows))
     end
-    (input=input,actors=actors,daily=daily_rows,diaries=diary_rows)
+    (input=input,actors=actors,daily=daily_rows,diaries=diary_rows,
+        meetings=[day["symbol_diary_meeting"] for day in result["daily"] if haskey(day,"symbol_diary_meeting")])
 end
 
 function comparable_inputs(current,reference)
@@ -97,6 +102,9 @@ function comparable_inputs(current,reference)
         pop!(input["config"],"days",nothing)
         pop!(input["scene"],"symbol_diary",nothing)
         pop!(input["scene"],"symbol_diary_naming",nothing)
+        for key in ("symbol_diary_teacher_api","symbol_diary_meeting_period_days","symbol_diary_meeting_topics_per_actor","symbol_diary_teacher_model")
+            pop!(input["scene"],key,nothing)
+        end
     end
     normalized==baseline
 end
@@ -112,6 +120,7 @@ function analyze_run(directory;reference=nothing)
     report=Dict("days"=>length(current.daily),"actors"=>current.actors,"diary_count"=>length(current.diaries),
         "reference_run"=>reference===nothing ? nothing : abspath(reference),
         "same_input_except_days_and_diary_flags"=>input_matches,"daily"=>current.daily,
+        "same_input_except_experiment_flags"=>input_matches,
         "reference_daily"=>baseline===nothing ? nothing : baseline.daily,
         "definitions"=>Dict("new_name_relations"=>"created_names receipts; a word/ref pair, not group agreement",
             "new_word_forms"=>"distinct spellings among that owner's daily naming receipts",
@@ -120,19 +129,41 @@ function analyze_run(directory;reference=nothing)
             "runtime"=>"checkpoint performance.jsonl takes precedence over daily snapshot; includes save only in total_seconds",
             "diaries"=>"full diary texts and compact provenance in diaries.json; full semantic annotations in run/result.json",
             "comparison"=>"single fresh run; naming can change later behavior; time difference is not isolated diary overhead"))
+    meetings=current.meetings
+    report["meetings"]=meetings
+    report["revised_diary_count"]=count(row->row["revised_text"]!=row["text"],current.diaries)
     analysis=joinpath(output,"analysis");mkpath(analysis)
     write(joinpath(analysis,"report.json"),JSON3.write(report))
     write(joinpath(analysis,"diaries.json"),JSON3.write(Dict("run"=>output,"diary_count"=>length(current.diaries),"rows"=>current.diaries)))
+    if !isempty(meetings)
+        write(joinpath(analysis,"meetings.json"),JSON3.write(meetings))
+        open(joinpath(analysis,"meetings.md"),"w") do io
+            println(io,"# 日記の発表合意会\n\n教官APIは公開特徴への呼び名を提案。本人の確認が揃った議題だけ採用する。\n")
+            for meeting in meetings
+                println(io,"## ",meeting["day"],"日目\n\n状態：",meeting["status"],"。\n")
+                api=meeting["api"]
+                api===nothing || println(io,"API試行：",api["attempts"],"、キャッシュ：",api["cache_hit"],"、usage：`",JSON3.write(api["usage"]),"`。\n")
+                for topic in meeting["topics"]
+                    println(io,"- 公開特徴 `",JSON3.write(topic["descriptor"]),"` → **",get(topic,"word",nothing),"**（",topic["status"],"）")
+                    println(io,"  参加者判断：`",JSON3.write(topic["participants"]),"`。採用：",join(topic["adopted_by"],", "),"。\n")
+                end
+                meeting["status"]=="unavailable" && println(io,"提案取得を保留：`",JSON3.write(api),"`。\n")
+            end
+        end
+    end
     open(joinpath(analysis,"diaries.md"),"w") do io
         println(io,"# 通常LW：日記全文（",length(current.diaries),"件）\n")
         println(io,"本文は本人の記憶から取り出した記号の断片。未命名の記憶には暫定の本人語を付ける。文法・出来事・他者の意味を補わず、合意を自動成立させない。\n")
         println(io,"日末に保持している記号使用・最終実食・行動結果の代表記憶の抜粋であり、一日の全経験ではない。空欄は出来事がなかったことを意味しない。日付・ID・件数・由来は観察者注記。\n")
+        isempty(meetings) || println(io,"合意を本人が採用した表現は、共通名（当時の呼び名）で表示。原文も各欄に保持し、経験の内容は書き換えない。\n")
         for diary in current.diaries
             summary=diary["summary"]
             println(io,"## ",diary["day"],"日目 / ",diary["actor"],"\n")
             println(io,"状態：",summary["status"],"。断片 ",summary["entry_count"],"、新規の語と参照の関係 ",summary["new_name_relations"],
                 "、新語形 ",summary["new_word_forms"],"、有効語彙 ",summary["active_word_count"],"、未表現 ",summary["unexpressed_count"],"。\n")
-            isempty(diary["text"]) ? println(io,"本文：空欄。\n") : println(io,"```text\n",diary["text"],"\n```\n")
+            diary_display=diary["revised_text"]
+            isempty(diary_display) ? println(io,"本文：空欄。\n") : println(io,"```text\n",diary_display,"\n```\n")
+            diary_display==diary["text"] || println(io,"<details><summary>当時の原文</summary>\n\n```text\n",diary["text"],"\n```\n\n</details>\n")
             if !isempty(diary["created_names"])
                 println(io,"今回付けた呼び名：",join(unique(String(row["word"]) for row in diary["created_names"]),"、"),"。本人の暫定名であり共有合意ではない。\n")
             end
@@ -141,7 +172,7 @@ function analyze_run(directory;reference=nothing)
     open(joinpath(analysis,"report.md"),"w") do io
         println(io,"# 日記を有効にした通常LW：",length(current.daily),"日集計\n")
         println(io,"日記 ",length(current.diaries),"件を diaries.md / diaries.json に保存。本文の省略なし。詳しい意味候補と合意根拠は run/result.json。\n")
-        baseline===nothing || println(io,"比較元：`",abspath(reference),"`。日数と日記2フラグを除く入力一致：",input_matches,"。\n")
+        baseline===nothing || println(io,"比較元：`",abspath(reference),"`。日数と日記・会議の実験フラグを除く入力一致：",input_matches,"。\n")
         println(io,"日別時間は日末処理・保存を含む。日記処理秒はその内数。新しい語が後の行動を変え得るため、比較元との差を日記だけの費用としない。\n")
         println(io,"| 日 | 合計秒 | 比較元秒 | 日記秒 | 食事 / 比較元 | 発話 / 比較元 | 理解 / 比較元 | 新規命名関係 |")
         println(io,"| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")

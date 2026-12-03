@@ -5,11 +5,13 @@ using JSON3, SHA, Dates, Test
 const DIARY_RUN_USAGE = """
 diary_lw_run.jl BASE_INPUT FRESH_OUTPUT [DAYS=10]
 diary_lw_run.jl --prepare BASE_INPUT FRESH_OUTPUT [DAYS=10]
+diary_lw_run.jl --prepare-meeting BASE_INPUT FRESH_OUTPUT [DAYS=10]
 diary_lw_run.jl --run-prepared OUTPUT
 diary_lw_run.jl --resume OUTPUT CHECKPOINT
 diary_lw_run.jl --verify OUTPUT [REFERENCE_RUN]
 
 Only config.days, scene.symbol_diary and scene.symbol_diary_naming change.
+--prepare-meeting additionally enables the API teacher on days 3,6,9 (2 topics/owner).
 --prepare freezes code, input and analysis without running the simulation.
 --run-prepared and --resume verify those frozen bytes before execution.
 """
@@ -17,7 +19,7 @@ Only config.days, scene.symbol_diary and scene.symbol_diary_naming change.
 diary_run_read(path) = JSON3.read(read(path,String),Dict{String,Any})
 diary_run_sha(path) = bytes2hex(sha256(read(path)))
 
-function diary_run_prepare(input_path, output, days)
+function diary_run_prepare(input_path, output, days;teacher_api=false)
     ispath(output) && error("fresh output required: $output")
     0 < days <= 180 || error("supported day range is 1..180")
     repo=normpath(joinpath(@__DIR__,"../.."))
@@ -37,6 +39,15 @@ function diary_run_prepare(input_path, output, days)
     input["config"]["days"]=days
     scene["symbol_diary"]=true
     scene["symbol_diary_naming"]=true
+    if teacher_api
+        get(scene,"configured_processing_teaching",false)===true || error("meeting requires existing teacher")
+        scene["symbol_diary_teacher_api"]=true
+        scene["symbol_diary_meeting_period_days"]=3
+        scene["symbol_diary_meeting_topics_per_actor"]=2
+        scene["symbol_diary_teacher_model"]="gpt-4.1-2025-04-14"
+    elseif get(scene,"symbol_diary_teacher_api",false)
+        error("use --prepare-meeting to explicitly authorize teacher API")
+    end
     source=joinpath(output,"source")
     mkpath(joinpath(source,"integrations"))
     cp(joinpath(repo,"src"),joinpath(source,"src"))
@@ -61,15 +72,22 @@ function diary_run_prepare(input_path, output, days)
         "input_sha256"=>diary_run_sha(joinpath(output,"input.json")),
         "reference_run"=>dirname(abspath(input_path)),"config"=>input["config"],
         "config_changes"=>Dict("days"=>Dict("before"=>original["config"]["days"],"after"=>days)),
-        "scene_changes"=>Dict(key=>Dict("before"=>get(original["scene"],key,nothing),"after"=>true)
+        "scene_changes"=>Dict{String,Any}(key=>Dict{String,Any}("before"=>get(original["scene"],key,nothing),"after"=>true)
             for key in ("symbol_diary","symbol_diary_naming")),
-        "fixed_settings"=>Dict(key=>value for (key,value) in scene if startswith(key,"configured_") || key in
+        "fixed_settings"=>Dict{String,Any}(key=>value for (key,value) in scene if startswith(key,"configured_") || key in
             ("symbol_diary","symbol_diary_naming","symbol_starter_vocabulary","symbol_requested_meeting",
              "symbol_meeting","symbol_consensus_meeting","sleep_external_gate","collapse_cognition_gate",
              "personal_houses","food_security_provision","post_return_idle")),
-        "scope"=>"fresh four-human normal LW; retained owner memories; no LLM/API; baseline life, teaching, food, language and sleep settings retained",
+        "teacher_api"=>teacher_api,
+        "scope"=>teacher_api ? "fresh four-human LW; API teacher naming proposals; fixed virtual day-end classroom every 3 days, 2 topics/owner; no API-controlled actors" : "fresh four-human normal LW; retained owner memories; no LLM/API; baseline life, teaching, food, language and sleep settings retained",
         "diary_rule"=>"temporary configured day-end readout and opt-in names for unnamed remembered owner MBs; no invented experiences or automatic group agreement",
         "timing"=>"native call includes compilation and daily checkpoints, excludes final result JSON; wrapper includes final writes; daily timings use checkpoints/performance.jsonl")
+    if teacher_api
+        for key in ("symbol_diary_teacher_api","symbol_diary_meeting_period_days","symbol_diary_meeting_topics_per_actor","symbol_diary_teacher_model")
+            conditions["scene_changes"][key]=Dict("before"=>get(original["scene"],key,nothing),"after"=>scene[key])
+            conditions["fixed_settings"][key]=scene[key]
+        end
+    end
     write(joinpath(output,"conditions.json"),JSON3.write(conditions))
     println(JSON3.write(conditions));flush(stdout)
     output
@@ -118,7 +136,15 @@ function diary_run_verify(output;reference=nothing)
         include(joinpath(output,"analyze.jl"))
     end
     baseline=reference===nothing ? conditions["reference_run"] : abspath(reference)
-    report=Base.invokelatest(DiaryLWAnalysis.analyze_run,output;reference=baseline)
+    analysis_module=Base.invokelatest(getglobal,@__MODULE__,:DiaryLWAnalysis)
+    report=Base.invokelatest(Base.invokelatest(getglobal,analysis_module,:analyze_run),output;reference=baseline)
+    if get(conditions,"teacher_api",false)
+        meetings=[day["symbol_diary_meeting"] for day in result["daily"] if haskey(day,"symbol_diary_meeting")]
+        @testset "teacher meeting schedule and original diaries" begin
+            @test [meeting["day"] for meeting in meetings]==collect(3:3:days)
+            @test all(haskey(diary,"text") && haskey(diary,"entries") for day in result["daily"] for diary in values(day["symbol_diary"]))
+        end
+    end
     write(joinpath(output,"verified.json"),JSON3.write((verified=true,days=days,
         diary_count=report["diary_count"],verified_utc=string(Dates.now(Dates.UTC)))))
     report
@@ -128,15 +154,24 @@ function diary_run_execute(output;checkpoint=nothing)
     conditions=diary_run_validate_freeze(output)
     isfile(joinpath(output,"completed.json")) && error("run already completed")
     checkpoint===nothing && isdir(joinpath(output,"checkpoints")) && error("use --resume for an existing checkpoint run")
+    if get(conditions,"teacher_api",false)
+        if isempty(get(ENV,"OPENAI_API_KEY",""))
+            # Capture directly into the child process; never serialize or print credentials.
+            ENV["OPENAI_API_KEY"]=strip(read(`powershell -NoProfile -Command "[Environment]::GetEnvironmentVariable('OPENAI_API_KEY','User')"`,String))
+        end
+        isempty(get(ENV,"OPENAI_API_KEY","")) && error("teacher API credential unavailable")
+        ENV["RDL_SYMBOL_TEACHER_API_OUTPUT"]=joinpath(output,"teacher_api")
+        mkpath(ENV["RDL_SYMBOL_TEACHER_API_OUTPUT"])
+    end
     started=string(Dates.now(Dates.UTC))
     write(joinpath(output,checkpoint===nothing ? "started.json" : "resumed.json"),JSON3.write((
         started_utc=started,threads=Threads.nthreads(),checkpoint=checkpoint)))
     include(joinpath(output,"source/integrations/lightweight_julia/native.jl"))
-    Tuple(String.(conditions["actors"]))==IDS || error("frozen roster is not connected")
+    Tuple(String.(conditions["actors"]))==Base.invokelatest(getglobal,@__MODULE__,:IDS) || error("frozen roster is not connected")
     arguments=[joinpath(output,"run"),"--spec",joinpath(output,"input.json"),
         "--checkpoint-dir",joinpath(output,"checkpoints")]
     checkpoint===nothing || append!(arguments,["--resume-from",abspath(checkpoint)])
-    timing=@timed Base.invokelatest(native_main,arguments)
+    timing=@timed Base.invokelatest(Base.invokelatest(getglobal,@__MODULE__,:native_main),arguments)
     report=diary_run_verify(output)
     summary=diary_run_read(joinpath(output,"run/summary.json"))
     write(joinpath(output,"completed.json"),JSON3.write((completed=true,
@@ -151,10 +186,10 @@ function diary_run_main(arguments)
     isempty(arguments) && error(DIARY_RUN_USAGE)
     arguments[1] in ("--help","-h") && (println(DIARY_RUN_USAGE);return)
     mode=startswith(arguments[1],"--") ? popfirst!(arguments) : "--fresh"
-    if mode in ("--prepare","--fresh")
+    if mode in ("--prepare","--prepare-meeting","--fresh")
         length(arguments) in (2,3) || error(DIARY_RUN_USAGE)
         output=abspath(arguments[2])
-        diary_run_prepare(abspath(arguments[1]),output,length(arguments)==3 ? parse(Int,arguments[3]) : 10)
+        diary_run_prepare(abspath(arguments[1]),output,length(arguments)==3 ? parse(Int,arguments[3]) : 10;teacher_api=mode=="--prepare-meeting")
         mode=="--fresh" && diary_run_execute(output)
     elseif mode=="--run-prepared"
         length(arguments)==1 || error(DIARY_RUN_USAGE)

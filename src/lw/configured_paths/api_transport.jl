@@ -23,14 +23,15 @@ function configured_api_http(payload)
     (status=response.status,headers=response.headers,body=String(take!(buffer)))
 end
 const CONFIGURED_API_SEND_OVERRIDE=Ref{Any}(nothing)
-function configured_api_request(payload,label;send=p->CONFIGURED_API_SEND_OVERRIDE[]===nothing ? configured_api_http(p) : CONFIGURED_API_SEND_OVERRIDE[](p,label),pause=sleep)
+function configured_api_request(payload,label;send=p->CONFIGURED_API_SEND_OVERRIDE[]===nothing ? configured_api_http(p) : CONFIGURED_API_SEND_OVERRIDE[](p,label),pause=sleep,output_dir=nothing)
     for attempt in 1:CONFIGURED_API_RETRY_LIMIT
         response=send(payload)
         response.status==200 && return response.body
-        write(joinpath(OUTPUT,"$label-error-$attempt.json"),response.body)
+        retry_output=output_dir===nothing ? OUTPUT : output_dir
+        write(joinpath(retry_output,"$label-error-$attempt.json"),response.body)
         delay=configured_api_retry_delay(response.status,response.body,response.headers,attempt)
         (delay===nothing || attempt==CONFIGURED_API_RETRY_LIMIT) && error("API HTTP $(response.status); retry unavailable/exhausted ($label)")
-        open(joinpath(OUTPUT,"api-retries.jsonl"),"a") do io
+        open(joinpath(retry_output,"api-retries.jsonl"),"a") do io
             println(io,JSON3.write((request=label,attempt=attempt,wait_seconds=delay,status=response.status)))
         end
         while delay>0

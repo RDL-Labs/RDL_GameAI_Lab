@@ -1,5 +1,17 @@
 # 数値設定の配置と意味
 
+## 日記の発表合意会・教官API（2026-12-03）
+
+`scene.symbol_diary_teacher_api=false` が既定。既存教官と本人語彙日記が必要。
+`SYMBOL_DIARY_MEETING_RULES` は period_days=3、max_topics_per_actor=2。
+日末の仮想教室で、直近期間の発表候補を各自最大2件選ぶ暫定設定。
+`symbol_diary_meeting_period_days` / `symbol_diary_meeting_topics_per_actor` で指定可能。
+移動・時間・身体消費は未モデル化。日記の行動・結果を公開特徴へ射影する規則も暫定固定。
+APIは既存モデル `gpt-4.1-2025-04-14` を使い、`symbol_diary_teacher_model` で指定できる。
+`CONFIGURED_SYMBOL_TEACHER_RULES` は最大8議題/一括要求、最大3回（初回+語形修正2回）、
+最大出力1600token。語形は既存のひらがな/英語プロファイル定義と検査を共用する。
+詳細は[日記の発表合意会](LW_Diary_Teacher_Meeting_20261203.md)。
+
 ## 日記での暫定命名（2026-12-03）
 
 `SymbolDiary.diary_compose!(...; name_missing=false)` は既定OFF。
