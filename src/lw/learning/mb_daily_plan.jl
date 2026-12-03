@@ -259,6 +259,8 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
     budget_penalty(t,e)=2log1p(max(0.,t/remaining-1))+2log1p(max(0.,(e+t*rate)/max(.01,reserve)-1))
     # Reserving the whole return is part of evaluating further acquisition.
     t=food["seconds"]+back["seconds"];e=food["energy"]+back["energy"]
+    predictability_forecast=haskey(s,"predictability") ? predictability_daily_adjust!(s,food,back,at_home,now,day_us) : nothing
+    predictability_forecast!==nothing && (t=max(t,predictability_forecast["remaining_seconds"]))
     if a["forecast"]===nothing
         a["forecast"]=mb_daily_estimate(state,"plan:"*a["strategy"],a["strategy"]=="explore" ? food["seconds"] : t)
         if a["strategy"]=="explore"
@@ -271,6 +273,10 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
     continue_score,return_score=configured_daily_plan_scores(evidence["confidence"],inventory,reserve,
         replenishing,budget_penalty(t,e),budget_penalty(back["seconds"],back["energy"]),return_hint;
         body_demand=hunger!==nothing && get(hunger,"demand_source",nothing)=="macronutrients" ? hunger["intensity"] : nothing)
+    if predictability_forecast!==nothing
+        continue_score-=predictability_forecast["continue_loss"]
+        return_score-=predictability_forecast["return_loss"]
+    end
     if hunger!==nothing
         continue_score+=hunger_relief_score(hunger,reserve,food["seconds"],food["energy"]+rate*food["seconds"],evidence["confidence"])
         return_score+=hunger_relief_score(hunger,reserve,back["seconds"],back["energy"]+rate*back["seconds"],max(inventory,get(hunger,"home_stock",0))>0 ? 1. : 0.)
@@ -283,6 +289,7 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
     candidates=[D("method"=>"continue_food","priority"=>continue_score),D("method"=>"return_home","priority"=>return_score)]
     probabilities=method_distribution(loop,candidates)
     choice=rand(loop.rng)<probabilities[1] ? "food" : "home"
+    predictability_forecast!==nothing && predictability_selected!(s,predictability_forecast,choice=="food",now;scope="daily_plan")
     if hunger!==nothing
         chosen=choice=="home" ? back : food
         hunger_expect!(hunger,choice,now,reserve,chosen["seconds"],chosen["energy"]+rate*chosen["seconds"])

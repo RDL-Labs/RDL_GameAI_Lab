@@ -174,9 +174,12 @@ function food_provision_stay!(map,security,at_home,now,day_us)
     if reconsider
         loop=BasicLoop("provision-start";probabilistic=true);loop.rng=daily["rng"]
         # Anxiety is already the valuation residual, not a second temperature multiplier.
-        candidates=food_provision_candidates(security);probabilities=method_distribution(loop,candidates)
+        candidates=food_provision_candidates(security)
+        predictability_forecast=haskey(map,"predictability") ? predictability_start_adjust!(map,security,candidates,now,day_us) : nothing
+        probabilities=method_distribution(loop,candidates)
         index=rand(loop.rng)<probabilities[1] ? 1 : 2
         choice=candidates[index]["method"]
+        haskey(map,"predictability") && predictability_selected!(map,predictability_forecast,choice=="provision_outing",now)
         state["day"]=day;state["choice"]=choice;state["H"]=pressure;state["next_us"]=now+FOOD_SECURITY_RULES.forecast_interval_us
         state[choice=="provision_stay" ? "stay_choices" : "outing_choices"]+=1
         mb_daily_log!(state["records"],D("us"=>now,"day"=>day,"choice"=>choice,"H"=>pressure,

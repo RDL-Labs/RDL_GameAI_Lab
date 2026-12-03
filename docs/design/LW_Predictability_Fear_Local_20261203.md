@@ -96,3 +96,7 @@ julia --startup-file=no --project=. experiments/local_relational_observer/predic
 通常接続には、本人の観測・MBから材料を取り出し出発前に凍結して、完了／中断イベントを
 一度だけ返すアダプタが必要。夜の途中の照明変化や経路間の一般化も未実装。
 今回は対応付けを試験側が供給する。生活、夜間歩行量、帰還率、生存への効果は未確認。
+
+同日後続：共通型を `src/lw/learning/predictability_model.jl` へ移し、通常LWの粗い往復へ
+[接続](LW_Predictability_Integration_20261203.md)。上記は局所段階の結果であり、通常版の
+作用・測定範囲は接続記録を参照する。

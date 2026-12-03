@@ -13,6 +13,7 @@ include("../configured_paths/body_appraisal_local.jl")
 include("../configured_paths/activity_capacity_lw.jl")
 include("checkpoint.jl")
 include("../observation/home_activity.jl")
+include("../observation/predictability_activity.jl")
 include("physiology.jl")
 include("../configured_paths/sleep_gate.jl")
 include("../configured_paths/collapse_gate.jl")
@@ -131,6 +132,7 @@ include(joinpath(@__DIR__, "../learning/mb_parent.jl"))
 include(joinpath(@__DIR__, "../learning/mb_return_outlook.jl"))
 include(joinpath(@__DIR__, "../learning/mb_chunks.jl"))
 include(joinpath(@__DIR__, "../learning/mb_daily_plan.jl"))
+include(joinpath(@__DIR__, "../decision/predictability.jl"))
 include(joinpath(@__DIR__, "../learning/mb_search_resistance.jl"))
 include(joinpath(@__DIR__, "../learning/mb_goal_cues.jl"))
 include(joinpath(@__DIR__, "../learning/mb_exploration_relations.jl"))
@@ -333,6 +335,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             post_return_idle && (mb_maps[a]["configured_post_return_idle"]=configured_post_return_idle_state())
         end
     end
+    predictability_enabled=get(spec,:predictability_forecast,false)
+    check(predictability_enabled isa Bool && (!predictability_enabled || (mb_simulation && daily_delivery_enabled && provision_enabled)),"predictability_requires_daily_provision_mb")
+    predictability_enabled && foreach(m->predictability_state!(m),values(mb_maps))
+    predictability_diagnostics=get(spec,:predictability_diagnostics,false)
+    check(predictability_diagnostics isa Bool,"predictability_diagnostics_bool")
     configured_body_states=Dict(a=>configured_body_state(a) for a in IDS)
     hunger=Dict(a=>hunger_state(a) for a in IDS)
     check(digestion_mode in ("off","ordinary","meat"),"digestion_mode")
@@ -653,6 +660,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         symbol_requested_enabled;seed=choice_seed)
     camp_radius=maximum([1.25;[hypot(h.x-spec.home[1],h.z-spec.home[2])+h.radius for h in values(house_by_actor)]])
     camp_inside(a)=hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=camp_radius
+    predictability_diagnostics && predictability_activity_attach!(storage_stats,w.positions,spec.home,camp_radius)
+    predictability_day_started=time_ns();predictability_day_gc=Base.gc_num()
     focus_enabled=get(spec,:task_focus,true)
     focus_positions=copy(w.positions)
     wildlife_previous_positions=wildlife===nothing ? Tuple{Float64,Float64}[] : collect(zip(wildlife.animals.x,wildlife.animals.z))
@@ -1019,6 +1028,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             food_hungry=food_body ? hunger_select(hunger[a]) : body_demand(w.bodies[a])>0
             mb_simulation && mb_plan_context!(mb_maps[a],now,clock.day_us,body_energy(w.bodies[a]),metabolism[a])
+            predictability_enabled && predictability_perceive!(mb_maps[a],home,at_home,phase,now,clock.day_us,clock.phase_boundaries_us[3])
             edible_on_hand=foods===nothing ? w.inventory[a]>0 : food_has_edible(foods,a)
             configured_action=food_desire ? nothing : foods===nothing ? configured_body_action(replenishing,w.inventory[a],guts===nothing || can_ingest(guts[a]),
                 at_home,at_home ? (shared_stores ? shared : stores[a]) : 0) :
@@ -1642,6 +1652,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         processing_teaching_receipts=processing_teaching ? Dict{String,Any}() : nothing
         for a in IDS
             if a in collapsed_ids
+                predictability_enabled && predictability_result!(mb_maps[a],0.,now;collapsed=true)
                 processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"collapsed";close=true)
                 acquisition_finish!(mb_maps[a],"interrupted","collapsed")
                 fishing_enabled && fishing_cancel!(foods,a,now,"collapsed")
@@ -2045,6 +2056,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             daily_delivery_enabled && mb_daily_result!(mb_maps[a],plan,status,now,
                 body_energy(repetition_before)-body_energy(w.bodies[a]),daily_cargo_before;
                 acquired_source=isempty(cargo[a]) ? nothing : last(cargo[a]),delivered_sources=delivered)
+            predictability_enabled && predictability_result!(mb_maps[a],body_energy(repetition_before)-body_energy(w.bodies[a]),now)
             post_return_meal && configured_return_meal_record!(mb_maps[a],action,status,hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=1.25,now+1_000_000,clock.day_us)
             trade_idle && status=="ate" && haskey(mb_maps[a],"configured_trade_idle") && (mb_maps[a]["configured_trade_idle"]["ready"]=false)
             food_desire && food_desire_result!(mb_maps[a],plan,status,eaten_kind,meal_liking,now+1_000_000)
@@ -2086,6 +2098,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         for observer_actor in IDS
             home_activity_position!(storage_stats["home_activity"],observer_actor,w.positions[observer_actor],spec.home,w.inventory[observer_actor],now+1_000_000,clock.day_us)
         end
+        predictability_diagnostics && predictability_activity_tick!(storage_stats["predictability_activity"],w.positions,spec.home,camp_radius,
+            w.inventory,plans,phase,now,clock.day_us;collapsed=collapsed_ids,sleeping=sleeping_ids,paused=paused_ids,house_paused=house_paused_ids,focused=focused_ids)
         if mod(now+1_000_000,clock.day_us)==0
             if processing_teaching && now+1_000_000==clock.day_us
                 configured_processing_teacher_close!(processing_teacher,now+1_000_000)
@@ -2103,6 +2117,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             push!(daily,D("physical"=>physical(),"sleep"=>deepcopy(learning),"counts"=>deepcopy(counts),
                 "shared_stock"=>shared,"ground"=>sum(stock),"consumed"=>w.consumed,"discarded_food"=>food_waste_total(foods),"replenished_food"=>replenished))
             daily[end]["home_activity"]=home_activity_snapshot(storage_stats["home_activity"])
+            if predictability_diagnostics
+                activity=storage_stats["predictability_activity"]
+                daily[end]["night_activity"]=deepcopy(activity["night"])
+                daily[end]["camp_activity"]=D("radius"=>camp_radius,"actors"=>deepcopy(activity["actors"]),"events"=>deepcopy(activity["events"]))
+            end
+            predictability_enabled && (daily[end]["predictability"]=D(a=>predictability_snapshot(mb_maps[a]) for a in IDS))
             processing_teaching && (daily[end]["processing_teacher"]=configured_processing_teacher_snapshot(processing_teacher))
             symbol_consensus_enabled && (daily[end]["symbol_consensus"]=configured_symbol_consensus_snapshot(processing_teacher))
             symbol_requested_enabled && (daily[end]["symbol_requested_meeting"]=configured_symbol_requested_runtime_snapshot(processing_teacher))
@@ -2113,7 +2133,18 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             items!==nothing && (daily[end]["portable_items"]=item_snapshot(items))
             incidental_items!==nothing && (daily[end]["incidental_items"]=incidental_snapshot())
             relations!==nothing && (daily[end]["social_relationships"]=relation_snapshot())
+            predictability_checkpoint_started=time_ns()
             checkpoint_dir!==nothing && checkpoint_save(checkpoint_dir,length(daily),@lw_capture(),checkpoint_identity,checkpoint_code)
+            if predictability_diagnostics
+                checkpoint_seconds=checkpoint_dir===nothing ? 0. : (time_ns()-predictability_checkpoint_started)/1e9
+                daily[end]["performance"]=predictability_performance(predictability_day_started,predictability_day_gc,checkpoint_seconds)
+                if checkpoint_dir!==nothing
+                    open(joinpath(checkpoint_dir,"performance.jsonl"),"a") do io
+                        JSON3.write(io,(day=length(daily),performance=daily[end]["performance"]));write(io,'\n')
+                    end
+                end
+            end
+            predictability_day_started=time_ns();predictability_day_gc=Base.gc_num()
         end
     end
     ground_wear && advance_wear!(wear,wear_offset+Int(days*clock.day_us))

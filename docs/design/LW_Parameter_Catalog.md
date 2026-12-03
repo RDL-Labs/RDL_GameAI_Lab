@@ -1698,9 +1698,9 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 相手だけで修復する実行経路は未接続のため、通常接続の選択は保留/教官要請。
 通常の身体・感覚の距離や選択温度は変えない。[10日接続条件](LW_Requested_Name_Meeting_Run_20261202.md)。
 
-## 予測可能性・恐怖の局所学習（2026-12-03）
+## 予測可能性・恐怖の学習（2026-12-03）
 
-`experiments/local_relational_observer/predictability_model.jl` の `PREDICTABILITY_RULES`。
+`src/lw/learning/predictability_model.jl` の `PREDICTABILITY_RULES`（局所試験も同じ本体）。
 学習率0.2、恐怖による学習率増幅係数2、上限0.8、時間誤差移動平均率0.2、
 損失正規化尺度1、時間費用0.002効用/秒、期限超過費用0.005効用/秒。
 恐怖・対処可能性は0〜1。全て局所設計比較用の暫定主観値で、生理測定値ではない。
@@ -1709,3 +1709,16 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 各区間600秒、時間倍率1、誤差比0.5、夜の損失0.8等は比較fixtureの明示入力。
 条件・測定結果・未接続範囲は[局所実験](LW_Predictability_Fear_Local_20261203.md)を参照。
 旧 `night_fear` は[撤去済み](LW_Night_Fear_Retirement_20261203.md)。新方式とは別である。
+
+通常接続は `decision/predictability.jl` の `PREDICTABILITY_RUNTIME_RULES`。
+未知の調達・帰還の事前値は各128シミュレーション秒（既存日次計画の初期尺度）、
+時間の誤差比0.5、未知の活動消費率0.001エネルギー/秒は暫定値。
+拠点接触は既存中心距離1.25以下。自己移動推定の場合は距離下限が1.25より大きい時だけ
+退出の証拠にする。非視認だけで退出としない。
+対処可能性の上限0.9は予測の確実化を抑える暫定認知値。
+判断・試行の表示履歴は各128件、終了した共通試行は64件まで保持。
+古い結果の再適用防止は時刻上限と現在の一試行でも維持する。
+`scene.predictability_forecast=false`、観察専用の `predictability_diagnostics=false` が既定。
+学習する活動負担は食事エネルギー単位で、全代謝量や実測の恐怖ではない。
+選択時から帰還までの時間・活動負担を対応させ、退出確認までの遅れを別に記録する。
+[通常接続・10日条件](LW_Predictability_Integration_20261203.md)を参照。
