@@ -57,7 +57,6 @@ include(joinpath(@__DIR__, "../learning/social_relations.jl"))
 include(joinpath(@__DIR__, "../decision/social_response.jl"))
 include(joinpath(@__DIR__, "../decision/food_body.jl"))
 include(joinpath(@__DIR__, "../decision/embedded_rest.jl"))
-include(joinpath(@__DIR__, "../decision/night_fear.jl"))
 include(joinpath(@__DIR__, "../configured_paths/include.jl"))
 include(joinpath(@__DIR__, "../learning/experience_bundles.jl"))
 include(joinpath(@__DIR__, "../learning/selection_trail.jl"))
@@ -170,6 +169,8 @@ function replenish_food!(stock,food;capacity=0)
 end
 
 function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest_sleep=false,model_field=false,model_review=false,model_relearn=false,renewable_food=false,hazard_mode=false,ground_mode="flat",running=false,climbing=false,low_obstacles=false,dropping=false,social_response=false,general_sleep=false,sleep_actions=false,sleep_retention=false,sleep_maintenance=false,ground_wear=false,ground_perception=false,ground_continuity=false,food_body=false,dynamic_hazard_mode="off",continuous_safety=false,orientation=false,relation_field=false,body_field=false,movement_inertia=false,exploration_horizon=false,experience_bundles=false,bundle_credit=false,selection_trails=false,reposition=false,skyline_mode="off",shared_stores=false,regrowth_days=1,regrowth_capacity=0,goal_switch_threshold=2,lateral_side="off",parent_breadth=false,repetition_pressure=false,adaptive_approach=false,continuous_descent=false,rho_profile="off",rho_opening_candidates_enabled=true,digestion_mode="off",choice_seed=0,general_landmarks=false,body_purpose=false,mb_simulation=false,mb_chunks=false,mb_sleep=false,configured_observation_enabled=false,configured_home_rest_enabled=false,embedded_rest_enabled=false,night_fear_enabled=false,daily_delivery_enabled=false,camp_safe_zone=false,mb_sensitivities=D(),mb_similarity_learning=true,checkpoint_dir=nothing,resume_from=nothing,checkpoint_identity="")
+    # Compatibility only: the former night-fear intervention has been removed.
+    night_fear_enabled === false || throw(ArgumentError("night_fear_enabled is retired; only false is supported. Use frozen source to reproduce historical night-fear runs."))
     check(goal_switch_threshold isa Integer && !(goal_switch_threshold isa Bool) && 1<=goal_switch_threshold<=30,"goal_switch_threshold")
     check(days isa Int && 1<=days<=180,"lw_days")
     check(get(spec,:collapse_cognition_gate,true) isa Bool,"collapse_cognition_gate_bool")
@@ -187,7 +188,6 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     retired_action_paths=D("home_rest_reward"=>D("requested"=>configured_home_rest_enabled,"effective"=>false),
         "movement_inertia"=>D("requested"=>movement_inertia,"effective"=>false))
     check(!embedded_rest_enabled || (mb_simulation && basic_loop),"embedded_rest_requires_mb_loop")
-    check(!night_fear_enabled || (mb_simulation && basic_loop),"night_fear_requires_mb_loop")
     mb_maps=Dict(a=>mb_map_state(a;chunks=mb_chunks,sensitivity=get(mb_sensitivities,a,D())) for a in IDS)
     navigation_mode=get(spec,:mb_navigation_mode,"explicit_join")
     check(navigation_mode in ("explicit_join","goal_cues"),"mb_navigation_mode")
@@ -208,7 +208,6 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         for a in keys(inherited_mb["maps"]);mb_transfer!(mb_maps[a],inherited_mb["maps"][a],inherited_mb["ended_us"]);end
     end
     embedded_rest_enabled && foreach(m->m["embedded_rest"]=embedded_rest_state(),values(mb_maps))
-    night_fear_enabled && foreach(m->m["night_fear"]=night_fear_state(),values(mb_maps))
     for m in values(mb_maps);m["recognition"]["metric"]["enabled"]=mb_similarity_learning;end
     rho_profile=="home-distance" && foreach(m->m["home_distance"]=home_distance_state(),values(mb_maps))
     check(rho_profile!="home-distance" || mb_simulation,"home_distance_requires_mb")
@@ -886,7 +885,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     shared_stores ? foods.shared : foods.personal[a],foods.inventory[a],metabolism[a],now,clock.day_us;target=isempty(visible) ? nothing : first(visible))
             end
         end
-        expressions=relations===nothing ? nothing : Dict(a=>configured_expression(w.bodies[a];anxiety=food_anxiety(food_security(relations[a])),fear=night_fear_enabled ? mb_maps[a]["night_fear"]["H"]/8 : 0.) for a in IDS)
+        expressions=relations===nothing ? nothing : Dict(a=>configured_expression(w.bodies[a];anxiety=food_anxiety(food_security(relations[a]))) for a in IDS)
         social_views=relations===nothing ? nothing : Dict(a=>social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions,rho=get(rho_baselines,a,"coarse"),attention=social_attention(relations[a],now),activities=observed_work_wait ? previous : nothing,food_work=observed_work_wait ? foods : nothing,sleeping=sleeping_ids,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids)
         if incidental_items!==nothing
             for a in thinking_ids
@@ -942,7 +941,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         climbs=climbing ? Dict(a=>[climb_sample(w,a,yaw[a],i,low,high,base_resistance_at) for i in 0:4] for a in thinking_ids) : nothing
         # Safety and learning share the same current, actor-local observation.
-        hazard_views=(hazard_mode || general_sleep || selection_trails || night_fear_enabled) ? Dict(a=>hazard_observation(w,a,yaw,hazard_mode ? hazard_sources : Any[],sec+div(world_offset,1_000_000);visual_obstacles=high,safe_home=camp_safe_zone ? spec.home : nothing,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids) : nothing
+        hazard_views=(hazard_mode || general_sleep || selection_trails) ? Dict(a=>hazard_observation(w,a,yaw,hazard_mode ? hazard_sources : Any[],sec+div(world_offset,1_000_000);visual_obstacles=high,safe_home=camp_safe_zone ? spec.home : nothing,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids) : nothing
         contexts=general_sleep ? Dict(a=>sleep_context(moves[a],hazard_views[a];climbs=climbs===nothing ? nothing : climbs[a]) for a in thinking_ids) : nothing
         bundle_contexts=(experience_bundles || selection_trails) ? Dict(a=>bundle_context(w.inventory[a],w.bodies[a],moves[a],hazard_views[a]) for a in thinking_ids) : nothing
         # Every actor plans from observations acquired before any actor acts.
@@ -999,12 +998,6 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 f=isempty(matching) ? nothing : first(matching)
                 goal_arrival_update!(fs,f,f===nothing ? fs["target"] : f["ref"],f===nothing ? 0. : 1.,now)
             end
-            if night_fear_enabled
-                fear=mb_maps[a]["night_fear"]
-                protected_home=at_home || get(hazard_views[a],"safe_zone",false)
-                estimate=night_return_estimate!(mb_maps[a],fear,home,protected_home,now,clock.day_us)
-                night_fear_update!(fear,estimate,protected_home,hazard_views[a],now,clock.day_us,clock.phase_boundaries_us[3])
-            end
             returning=observing ? false : configured_returning!(purposes[a],phase,w.inventory[a],at_home,now)
             replenishing=false;food_worried=relations!==nothing && food_anxiety(food_security(relations[a]))>0
             if get(spec,:hunger_forecast,true)
@@ -1033,7 +1026,6 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     at_home,at_home ? (shared_stores ? shared : stores[a]) : 0;
                     processing_feasible=food_processing_enabled && step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked",
                     processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]))
-            night_fear_enabled && !observing && (returning=night_fear_request!(mb_maps[a]["night_fear"],returning,replenishing,now,loops[a]["home"].rng))
             provision_stay=false
             if daily_delivery_enabled && !observing && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
                 if provision_enabled && phase=="night" && at_home
@@ -1370,7 +1362,6 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     family=returning ? "home" : "food"
                     if incidental_items!==nothing
                         urgency=food_body ? hunger[a]["intensity"] : clamp((80-body_energy(w.bodies[a]))/80,0.,1.)
-                        night_fear_enabled && (urgency=max(urgency,clamp(mb_maps[a]["night_fear"]["H"]/32,0.,1.)))
                         item_view=item_attention_enabled ? item_attention_view!(incidental_items[a],items,w,spec.home,a,yaw[a],now;
                             purpose=:pickup,H=loops[a][family].H,pressure=urgency,visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) : o["items"]
                         plan=incidental_item_plan!(incidental_items[a],item_view,w.bodies[a],loops[a][family],now;
@@ -1389,7 +1380,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                             plan=routine
                         else
                             s=loops[a][family];source="op:$now:$a"
-                            navigation_H=night_fear_enabled && family=="home" ? max(s.H,mb_maps[a]["night_fear"]["H"]) : s.H
+                            navigation_H=s.H
                             candidates=search_candidates(moves[a],target,s)
                             if relations!==nothing && family=="food" && (food_hungry || food_worried)
                                 kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]

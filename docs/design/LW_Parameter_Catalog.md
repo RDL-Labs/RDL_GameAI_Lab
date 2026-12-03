@@ -1697,3 +1697,15 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 公開提示は実手持ちの外見・呼び名・参加可能な近隣相手の組合せにつき一度。
 相手だけで修復する実行経路は未接続のため、通常接続の選択は保留/教官要請。
 通常の身体・感覚の距離や選択温度は変えない。[10日接続条件](LW_Requested_Name_Meeting_Run_20261202.md)。
+
+## 予測可能性・恐怖の局所学習（2026-12-03）
+
+`experiments/local_relational_observer/predictability_model.jl` の `PREDICTABILITY_RULES`。
+学習率0.2、恐怖による学習率増幅係数2、上限0.8、時間誤差移動平均率0.2、
+損失正規化尺度1、時間費用0.002効用/秒、期限超過費用0.005効用/秒。
+恐怖・対処可能性は0〜1。全て局所設計比較用の暫定主観値で、生理測定値ではない。
+時間はシミュレーション秒。開始済み予測は凍結し、係数・恐怖も途中変更しない。
+経験数は実観測1件ずつで、学習率増幅で水増ししない。通常LW既定値は変えない。
+各区間600秒、時間倍率1、誤差比0.5、夜の損失0.8等は比較fixtureの明示入力。
+条件・測定結果・未接続範囲は[局所実験](LW_Predictability_Fear_Local_20261203.md)を参照。
+旧 `night_fear` は[撤去済み](LW_Night_Fear_Retirement_20261203.md)。新方式とは別である。

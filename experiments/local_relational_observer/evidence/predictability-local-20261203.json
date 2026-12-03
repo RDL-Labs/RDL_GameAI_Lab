@@ -1,0 +1,833 @@
+{
+    "scope": "local prescribed observations; shared LW accounting/selection; not runtime-connected",
+    "rules": {
+        "learning_rate": 0.2,
+        "fear_learning_gain": 2,
+        "max_learning_rate": 0.8,
+        "spread_rate": 0.2,
+        "loss_scale": 1,
+        "time_cost": 0.002,
+        "deadline_cost": 0.005
+    },
+    "conditions": {
+        "nominal_leg_seconds": 600,
+        "legs": 3,
+        "day_practice_episodes": 12,
+        "horizon_seconds": 2100,
+        "food_gain": 4,
+        "normal_hold_loss": 0.2,
+        "urgent_hold_loss": 8,
+        "bad_return_seconds": 1200,
+        "bad_loss": 2,
+        "safe_return_seconds": 600,
+        "safe_loss": 0.05,
+        "safe_episodes": 6
+    },
+    "comparisons": [
+        {
+            "label": "familiar_daylight",
+            "seconds": 1800,
+            "cautious_seconds": 1861.8475290624,
+            "night_seconds": 0,
+            "fear": 0.003663003663003664,
+            "H": 0,
+            "expected_loss": 0.15000000000000005,
+            "depart_probability": 0.610639233949222,
+            "stay_probability": 0.3893607660507781
+        },
+        {
+            "label": "unknown_dark_return",
+            "seconds": 1800,
+            "cautious_seconds": 2141.2316860416,
+            "night_seconds": 600,
+            "fear": 0.4444444444444445,
+            "H": 0,
+            "expected_loss": 1.1061584302079996,
+            "depart_probability": 0.37609451003964905,
+            "stay_probability": 0.623905489960351
+        },
+        {
+            "label": "unknown_lit_return_before_experience",
+            "seconds": 1800,
+            "cautious_seconds": 2141.2316860416,
+            "night_seconds": 600,
+            "fear": 0.4444444444444445,
+            "H": 0,
+            "expected_loss": 1.1061584302079996,
+            "depart_probability": 0.37609451003964905,
+            "stay_probability": 0.623905489960351
+        },
+        {
+            "label": "late_departure",
+            "seconds": 1800,
+            "cautious_seconds": 2560.3079215104,
+            "night_seconds": 1500,
+            "fear": 0.4444444444444445,
+            "H": 0,
+            "expected_loss": 4.326539607552,
+            "depart_probability": 0.02350997794965564,
+            "stay_probability": 0.9764900220503443
+        },
+        {
+            "label": "dark_return_after_delay",
+            "seconds": 2026.6666666666665,
+            "cautious_seconds": 2427.8983527082664,
+            "night_seconds": 826.6666666666666,
+            "fear": 0.33372781065088764,
+            "H": 0,
+            "expected_loss": 2.9928250968746655,
+            "depart_probability": 0.054880232885159023,
+            "stay_probability": 0.945119767114841
+        },
+        {
+            "label": "same_route_with_food_urgency",
+            "seconds": 2026.6666666666665,
+            "cautious_seconds": 2427.8983527082664,
+            "night_seconds": 826.6666666666666,
+            "fear": 0.33372781065088764,
+            "H": 0,
+            "expected_loss": 2.9928250968746655,
+            "depart_probability": 0.9929931920668288,
+            "stay_probability": 0.007006807933171206
+        },
+        {
+            "label": "lit_return_after_safe_experience",
+            "seconds": 1800,
+            "cautious_seconds": 1919.8748860416001,
+            "night_seconds": 600,
+            "fear": 0.021256626259184393,
+            "H": 0,
+            "expected_loss": 0.274807039097244,
+            "depart_probability": 0.5805892925664352,
+            "stay_probability": 0.4194107074335649
+        }
+    ],
+    "matched_learning": [
+        {
+            "label": "fear_gain",
+            "before": {
+                "owner": "A",
+                "key": "back_dark",
+                "origin": "food",
+                "destination": "home",
+                "condition": "dark",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.5,
+                "loss": 0.8,
+                "uncertainty": 1,
+                "completed": 0,
+                "loss_observations": 0,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0,
+                "fear": 0.4444444444444445,
+                "learning_rate": 0.37777777777777777,
+                "rules": {
+                    "learning_rate": 0.2,
+                    "fear_learning_gain": 2,
+                    "max_learning_rate": 0.8,
+                    "spread_rate": 0.2,
+                    "loss_scale": 1,
+                    "time_cost": 0.002,
+                    "deadline_cost": 0.005
+                }
+            },
+            "after": {
+                "owner": "A",
+                "key": "back_dark",
+                "origin": "food",
+                "destination": "home",
+                "condition": "dark",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 826.6666666666666,
+                "time_ratio": 1.3777777777777778,
+                "spread_ratio": 0.6000000000000001,
+                "loss": 1.2533333333333334,
+                "uncertainty": 0.6000000000000001,
+                "completed": 1,
+                "loss_observations": 1,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 2.4
+            }
+        },
+        {
+            "label": "baseline_gain",
+            "before": {
+                "owner": "A",
+                "key": "back_dark",
+                "origin": "food",
+                "destination": "home",
+                "condition": "dark",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.5,
+                "loss": 0.8,
+                "uncertainty": 1,
+                "completed": 0,
+                "loss_observations": 0,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0,
+                "fear": 0.4444444444444445,
+                "learning_rate": 0.2,
+                "rules": {
+                    "learning_rate": 0.2,
+                    "fear_learning_gain": 0,
+                    "max_learning_rate": 0.8,
+                    "spread_rate": 0.2,
+                    "loss_scale": 1,
+                    "time_cost": 0.002,
+                    "deadline_cost": 0.005
+                }
+            },
+            "after": {
+                "owner": "A",
+                "key": "back_dark",
+                "origin": "food",
+                "destination": "home",
+                "condition": "dark",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 720.0000000000001,
+                "time_ratio": 1.2000000000000002,
+                "spread_ratio": 0.6000000000000001,
+                "loss": 1.04,
+                "uncertainty": 0.6000000000000001,
+                "completed": 1,
+                "loss_observations": 1,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 2.4
+            }
+        }
+    ],
+    "safe_learning": [
+        {
+            "episode": 1,
+            "frozen_fear": 0.4444444444444445,
+            "learning_rate": 0.37777777777777777,
+            "after": {
+                "owner": "A",
+                "key": "back_lit",
+                "origin": "food",
+                "destination": "home",
+                "condition": "lit",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.4,
+                "loss": 0.5166666666666667,
+                "uncertainty": 0.5,
+                "completed": 1,
+                "loss_observations": 1,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0
+            }
+        },
+        {
+            "episode": 2,
+            "frozen_fear": 0.17032967032967036,
+            "learning_rate": 0.2681318681318682,
+            "after": {
+                "owner": "A",
+                "key": "back_lit",
+                "origin": "food",
+                "destination": "home",
+                "condition": "lit",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.32000000000000006,
+                "loss": 0.39153846153846156,
+                "uncertainty": 0.3333333333333333,
+                "completed": 2,
+                "loss_observations": 2,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0
+            }
+        },
+        {
+            "episode": 3,
+            "frozen_fear": 0.09379030772065597,
+            "learning_rate": 0.23751612308826242,
+            "after": {
+                "owner": "A",
+                "key": "back_lit",
+                "origin": "food",
+                "destination": "home",
+                "condition": "lit",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.25600000000000006,
+                "loss": 0.31041757026831657,
+                "uncertainty": 0.25600000000000006,
+                "completed": 3,
+                "loss_observations": 3,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0
+            }
+        },
+        {
+            "episode": 4,
+            "frozen_fear": 0.06064242405756029,
+            "learning_rate": 0.2242569696230241,
+            "after": {
+                "owner": "A",
+                "key": "back_lit",
+                "origin": "food",
+                "destination": "home",
+                "condition": "lit",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.20480000000000007,
+                "loss": 0.25201711512335295,
+                "uncertainty": 0.20480000000000007,
+                "completed": 4,
+                "loss_observations": 4,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0
+            }
+        },
+        {
+            "episode": 5,
+            "frozen_fear": 0.041223961361085394,
+            "learning_rate": 0.21648958454443418,
+            "after": {
+                "owner": "A",
+                "key": "back_lit",
+                "origin": "food",
+                "destination": "home",
+                "condition": "lit",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.16384000000000007,
+                "loss": 0.20828251379943316,
+                "uncertainty": 0.16666666666666666,
+                "completed": 5,
+                "loss_observations": 5,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0
+            }
+        },
+        {
+            "episode": 6,
+            "frozen_fear": 0.028729830899189672,
+            "learning_rate": 0.2114919323596759,
+            "after": {
+                "owner": "A",
+                "key": "back_lit",
+                "origin": "food",
+                "destination": "home",
+                "condition": "lit",
+                "source": "declared_prior",
+                "nominal_seconds": 600,
+                "seconds": 600,
+                "time_ratio": 1,
+                "spread_ratio": 0.13107200000000005,
+                "loss": 0.174807039097244,
+                "uncertainty": 0.14285714285714285,
+                "completed": 6,
+                "loss_observations": 6,
+                "censored": 0,
+                "lower_bound_seconds": 0,
+                "H": 0
+            }
+        }
+    ],
+    "forecasts": {
+        "before": {
+            "owner": "A",
+            "seconds": 1800,
+            "cautious_seconds": 2141.2316860416,
+            "margin_seconds": 341.2316860416,
+            "night_seconds": 600,
+            "fear": 0.4444444444444445,
+            "H": 0,
+            "depart_probability": 0.37609451003964905,
+            "stay_probability": 0.623905489960351,
+            "comparison": {
+                "action": {
+                    "gain": 4,
+                    "loss": 1.1061584302079996,
+                    "cost": 3.6,
+                    "net": -0.7061584302079997
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.2,
+                    "cost": 0,
+                    "net": -0.2
+                },
+                "gain_difference": 4,
+                "avoided_loss": -0.9061584302079997,
+                "additional_cost": 3.6,
+                "advantage": -0.5061584302079998
+            },
+            "action": {
+                "owner": "A",
+                "observed_us": 1000000,
+                "horizon_seconds": 2100,
+                "unit": "subjective_utility",
+                "costs": {
+                    "elapsed": 3.6
+                },
+                "expected": {
+                    "gain": 4,
+                    "loss": 1.1061584302079996,
+                    "cost": 3.6,
+                    "net": -0.7061584302079997
+                },
+                "branches": [
+                    {
+                        "label": "planned_outcome",
+                        "probability": 1,
+                        "gains": {
+                            "food": 4
+                        },
+                        "losses": {
+                            "route": 0.9000000000000001,
+                            "deadline": 0.20615843020799957
+                        }
+                    }
+                ]
+            },
+            "hold": {
+                "owner": "A",
+                "observed_us": 1000000,
+                "horizon_seconds": 2100,
+                "unit": "subjective_utility",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.2,
+                    "cost": 0,
+                    "net": -0.2
+                },
+                "branches": [
+                    {
+                        "label": "stay",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "shortage": 0.2
+                        }
+                    }
+                ]
+            },
+            "legs": [
+                {
+                    "owner": "A",
+                    "key": "out_day",
+                    "origin": "home",
+                    "destination": "food",
+                    "condition": "day",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.03435973836800002,
+                    "loss": 0.05000000000000002,
+                    "uncertainty": 0.07692307692307693,
+                    "completed": 12,
+                    "loss_observations": 12,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 20.61584302080001,
+                    "fear": 0.003663003663003664,
+                    "learning_rate": 0.20146520146520147
+                },
+                {
+                    "owner": "A",
+                    "key": "work_day",
+                    "origin": "food",
+                    "destination": "food",
+                    "condition": "day",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.03435973836800002,
+                    "loss": 0.05000000000000002,
+                    "uncertainty": 0.07692307692307693,
+                    "completed": 12,
+                    "loss_observations": 12,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 20.61584302080001,
+                    "fear": 0.003663003663003664,
+                    "learning_rate": 0.20146520146520147
+                },
+                {
+                    "owner": "A",
+                    "key": "back_dark",
+                    "origin": "food",
+                    "destination": "home",
+                    "condition": "dark",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.5,
+                    "loss": 0.8,
+                    "uncertainty": 1,
+                    "completed": 0,
+                    "loss_observations": 0,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 300,
+                    "fear": 0.4444444444444445,
+                    "learning_rate": 0.37777777777777777
+                }
+            ]
+        },
+        "after_dark": {
+            "owner": "A",
+            "seconds": 2026.6666666666665,
+            "cautious_seconds": 2427.8983527082664,
+            "margin_seconds": 401.2316860416001,
+            "night_seconds": 826.6666666666666,
+            "fear": 0.33372781065088764,
+            "H": 0,
+            "depart_probability": 0.054880232885159023,
+            "stay_probability": 0.945119767114841,
+            "comparison": {
+                "action": {
+                    "gain": 4,
+                    "loss": 2.9928250968746655,
+                    "cost": 4.053333333333333,
+                    "net": -3.0461584302079983
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.2,
+                    "cost": 0,
+                    "net": -0.2
+                },
+                "gain_difference": 4,
+                "avoided_loss": -2.7928250968746653,
+                "additional_cost": 4.053333333333333,
+                "advantage": -2.846158430207998
+            },
+            "action": {
+                "owner": "A",
+                "observed_us": 1000000,
+                "horizon_seconds": 2100,
+                "unit": "subjective_utility",
+                "costs": {
+                    "elapsed": 4.053333333333333
+                },
+                "expected": {
+                    "gain": 4,
+                    "loss": 2.9928250968746655,
+                    "cost": 4.053333333333333,
+                    "net": -3.0461584302079983
+                },
+                "branches": [
+                    {
+                        "label": "planned_outcome",
+                        "probability": 1,
+                        "gains": {
+                            "food": 4
+                        },
+                        "losses": {
+                            "route": 1.3533333333333335,
+                            "deadline": 1.6394917635413322
+                        }
+                    }
+                ]
+            },
+            "hold": {
+                "owner": "A",
+                "observed_us": 1000000,
+                "horizon_seconds": 2100,
+                "unit": "subjective_utility",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.2,
+                    "cost": 0,
+                    "net": -0.2
+                },
+                "branches": [
+                    {
+                        "label": "stay",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "shortage": 0.2
+                        }
+                    }
+                ]
+            },
+            "legs": [
+                {
+                    "owner": "A",
+                    "key": "out_day",
+                    "origin": "home",
+                    "destination": "food",
+                    "condition": "day",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.03435973836800002,
+                    "loss": 0.05000000000000002,
+                    "uncertainty": 0.07692307692307693,
+                    "completed": 12,
+                    "loss_observations": 12,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 20.61584302080001,
+                    "fear": 0.003663003663003664,
+                    "learning_rate": 0.20146520146520147
+                },
+                {
+                    "owner": "A",
+                    "key": "work_day",
+                    "origin": "food",
+                    "destination": "food",
+                    "condition": "day",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.03435973836800002,
+                    "loss": 0.05000000000000002,
+                    "uncertainty": 0.07692307692307693,
+                    "completed": 12,
+                    "loss_observations": 12,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 20.61584302080001,
+                    "fear": 0.003663003663003664,
+                    "learning_rate": 0.20146520146520147
+                },
+                {
+                    "owner": "A",
+                    "key": "back_dark",
+                    "origin": "food",
+                    "destination": "home",
+                    "condition": "dark",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 826.6666666666666,
+                    "time_ratio": 1.3777777777777778,
+                    "spread_ratio": 0.6000000000000001,
+                    "loss": 1.2533333333333334,
+                    "uncertainty": 0.6000000000000001,
+                    "completed": 1,
+                    "loss_observations": 1,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 2.4,
+                    "fraction": 1,
+                    "segment_seconds": 826.6666666666666,
+                    "margin_seconds": 360.00000000000006,
+                    "fear": 0.33372781065088764,
+                    "learning_rate": 0.3334911242603551
+                }
+            ]
+        },
+        "after_lit": {
+            "owner": "A",
+            "seconds": 1800,
+            "cautious_seconds": 1919.8748860416001,
+            "margin_seconds": 119.87488604160006,
+            "night_seconds": 600,
+            "fear": 0.021256626259184393,
+            "H": 0,
+            "depart_probability": 0.5805892925664352,
+            "stay_probability": 0.4194107074335649,
+            "comparison": {
+                "action": {
+                    "gain": 4,
+                    "loss": 0.274807039097244,
+                    "cost": 3.6,
+                    "net": 0.12519296090275578
+                },
+                "hold": {
+                    "gain": 0,
+                    "loss": 0.2,
+                    "cost": 0,
+                    "net": -0.2
+                },
+                "gain_difference": 4,
+                "avoided_loss": -0.07480703909724401,
+                "additional_cost": 3.6,
+                "advantage": 0.3251929609027558
+            },
+            "action": {
+                "owner": "A",
+                "observed_us": 1000000,
+                "horizon_seconds": 2100,
+                "unit": "subjective_utility",
+                "costs": {
+                    "elapsed": 3.6
+                },
+                "expected": {
+                    "gain": 4,
+                    "loss": 0.274807039097244,
+                    "cost": 3.6,
+                    "net": 0.12519296090275578
+                },
+                "branches": [
+                    {
+                        "label": "planned_outcome",
+                        "probability": 1,
+                        "gains": {
+                            "food": 4
+                        },
+                        "losses": {
+                            "route": 0.274807039097244,
+                            "deadline": 0
+                        }
+                    }
+                ]
+            },
+            "hold": {
+                "owner": "A",
+                "observed_us": 1000000,
+                "horizon_seconds": 2100,
+                "unit": "subjective_utility",
+                "costs": {
+                },
+                "expected": {
+                    "gain": 0,
+                    "loss": 0.2,
+                    "cost": 0,
+                    "net": -0.2
+                },
+                "branches": [
+                    {
+                        "label": "stay",
+                        "probability": 1,
+                        "gains": {
+                        },
+                        "losses": {
+                            "shortage": 0.2
+                        }
+                    }
+                ]
+            },
+            "legs": [
+                {
+                    "owner": "A",
+                    "key": "out_day",
+                    "origin": "home",
+                    "destination": "food",
+                    "condition": "day",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.03435973836800002,
+                    "loss": 0.05000000000000002,
+                    "uncertainty": 0.07692307692307693,
+                    "completed": 12,
+                    "loss_observations": 12,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 20.61584302080001,
+                    "fear": 0.003663003663003664,
+                    "learning_rate": 0.20146520146520147
+                },
+                {
+                    "owner": "A",
+                    "key": "work_day",
+                    "origin": "food",
+                    "destination": "food",
+                    "condition": "day",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.03435973836800002,
+                    "loss": 0.05000000000000002,
+                    "uncertainty": 0.07692307692307693,
+                    "completed": 12,
+                    "loss_observations": 12,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 20.61584302080001,
+                    "fear": 0.003663003663003664,
+                    "learning_rate": 0.20146520146520147
+                },
+                {
+                    "owner": "A",
+                    "key": "back_lit",
+                    "origin": "food",
+                    "destination": "home",
+                    "condition": "lit",
+                    "source": "declared_prior",
+                    "nominal_seconds": 600,
+                    "seconds": 600,
+                    "time_ratio": 1,
+                    "spread_ratio": 0.13107200000000005,
+                    "loss": 0.174807039097244,
+                    "uncertainty": 0.14285714285714285,
+                    "completed": 6,
+                    "loss_observations": 6,
+                    "censored": 0,
+                    "lower_bound_seconds": 0,
+                    "H": 0,
+                    "fraction": 1,
+                    "segment_seconds": 600,
+                    "margin_seconds": 78.64320000000004,
+                    "fear": 0.021256626259184393,
+                    "learning_rate": 0.20850265050367375
+                }
+            ]
+        }
+    },
+    "measurement": {
+        "calls": 1000,
+        "seconds": 0.0183964,
+        "allocated_bytes": 16608000,
+        "gc_seconds": 0
+    }
+}

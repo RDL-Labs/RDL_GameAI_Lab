@@ -1,5 +1,10 @@
 using JSON3, Test, SHA
 const root=normpath(joinpath(@__DIR__,"../.."))
+const night_fear_arg=findfirst(==("--night-fear"),ARGS)
+if night_fear_arg!==nothing
+    night_fear_arg<length(ARGS) || throw(ArgumentError("--night-fear requires a value"))
+    ARGS[night_fear_arg+1]=="off" || throw(ArgumentError("--night-fear is retired; only off is supported. Use frozen source for historical runs."))
+end
 const out=abspath(ARGS[1]);ispath(out) && error("fresh output required");mkpath(out)
 const stop_exhausted="--stop-exhausted" in ARGS
 const prepare_only="--prepare-only" in ARGS
@@ -163,10 +168,8 @@ if embedded_rest_arg!==nothing
     @assert ARGS[embedded_rest_arg+1] in ("on","off")
     base["config"]["embedded_rest"]=ARGS[embedded_rest_arg+1]
 end
-night_fear_arg=findfirst(==("--night-fear"),ARGS)
 if night_fear_arg!==nothing
-    @assert ARGS[night_fear_arg+1] in ("on","off")
-    base["config"]["night_fear"]=ARGS[night_fear_arg+1]
+    base["config"]["night_fear"]="off"
 end
 daily_delivery_arg=findfirst(==("--daily-delivery"),ARGS)
 if daily_delivery_arg!==nothing

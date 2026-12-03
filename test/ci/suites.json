@@ -260,7 +260,11 @@
     },
     {
       "args": [],
-      "path": "experiments/julia_migration/lw_integrated/night_fear_checks.jl"
+      "path": "experiments/rock_gate/retired_night_fear_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/local_relational_observer/predictability_checks.jl"
     },
     {
       "args": [],
