@@ -1,5 +1,12 @@
 # 数値設定の配置と意味
 
+## 日記執筆による語彙関係の保持（2026-12-04）
+
+既存の日記ON経路で `written` 使用を記録し、発話・聴取と同じ睡眠保持を使う。
+`SYMBOL_FORGETTING_RULES` の未使用保持率0.8・除外下限0.1は変更せず、
+日記用の支持加算・報酬・H係数を追加しない。使用した語と意味の組だけを次の整理で保持する。
+読み出し・再保存・改訂は作用なし。[記録と二重適用防止](LW_Diary_Lexical_Use_20261204.md)。
+
 ## 組み合わせと議事録の通常LW接続（2026-12-03）
 
 `scene.symbol_diary_combinations=false` / `scene.symbol_diary_teacher_minutes=false` が既定。

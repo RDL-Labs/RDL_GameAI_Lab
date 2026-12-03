@@ -174,7 +174,7 @@ function symbol_observe_expression_context!(memory,origin,event_id,text,activati
 end
 
 function symbol_expression_mark_used!(memory,text,ref;source,role,now)
-    role_name=String(role);role_name in ("spoken","heard") || error("invalid symbol use role")
+    role_name=String(role);role_name in ("spoken","heard","written") || error("invalid symbol use role")
     uses=symbol_expression_uses(memory,text,ref);isempty(uses) && return false
     key=(:use,repr((String(source),role_name,String(text),String(ref))))
     haskey(memory["observations"],key) && return false

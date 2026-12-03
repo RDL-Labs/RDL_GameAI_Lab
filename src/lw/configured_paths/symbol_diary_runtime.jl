@@ -4,7 +4,8 @@
 # 自律的な想起・執筆・一般動詞の獲得ではない。外界/他者の私的状態は読まない。
 # 命名ON時だけ、既存の特定経験payloadへ記号参照を置き、既存symbol_name!を使う。
 # この参照は元のgeneral記憶窓から消えた後もpayloadを保持する。保持範囲は拡がるが、
-# 内容・報酬・H・試行・spoken/heard使用印は更新しない。日記を次の経験へ再投入しない。
+# 内容・報酬・H・試行は更新しない。実際に書いた表現はwritten使用として睡眠保持へ接続。
+# 日末一回の執筆は引き続き暫定固定。日記の使用記録を次の日記の経験へ再投入しない。
 # can_write=falseは認知停止を表し、記憶収集/登録/命名を全て省く。
 # 将来は本人の想起要求・保持容量・表現選択へ置換。通常の睡眠完了処理とは別の境界。
 
@@ -49,6 +50,9 @@ function configured_symbol_diary_materials(state,map,general,start_us,end_us;bin
     # Capture these receipts before naming can append to the bounded symbol ring.
     for receipt in memory["records"]
         get(receipt,"event",nothing) in ("name_used","expression_used") || continue
+        # Writing retains words, but is not another outside event to narrate.
+        # In particular yesterday's end_us lies in today's language-use window.
+        get(receipt,"role",nothing)=="written" && continue
         us=get(receipt,"us",nothing)
         configured_symbol_diary_time_in(us,start_us,end_us) || continue
         source=String(receipt["source"]);isempty(source) && error("symbol diary use source missing")
@@ -176,6 +180,7 @@ function configured_symbol_diary_finish!(state,map,general,day,day_us;can_write=
         D("owner"=>owner,"start_us"=>start_us,"end_us"=>end_us,"text"=>"",
             "entries"=>Any[],"available_vocabulary"=>String[],"created_names"=>Any[],
             "naming_enabled"=>naming_enabled,"naming_applied"=>false,"learning_applied"=>false,
+            "vocabulary_use_applied"=>false,"vocabulary_use_counts"=>D("expressions"=>0,"word_links"=>0),
             "experience_learning_applied"=>false,"readout_rule"=>"owner-retained-diary-runtime-v1")
     else
         material=configured_symbol_diary_materials(state,map,general,start_us,end_us;bind_missing=naming_enabled)
@@ -186,7 +191,7 @@ function configured_symbol_diary_finish!(state,map,general,day,day_us;can_write=
             String[ref for experience in material.experiences for ref in experience.refs])
         # All source filters already chose their correct interval. Execution
         # receipts at the day's endpoint are valid without importing old uses.
-        diary=SymbolDiary.diary_compose!(state,material.experiences;start_us,end_us,
+        diary=SymbolDiary.diary_write!(state,material.experiences;start_us,end_us,
             name_missing=naming_enabled,end_inclusive=true)
         for key in ("source_counts","duplicate_sources","duplicate_refs","representative_omissions",
             "registered_episode_targets","material_entries")

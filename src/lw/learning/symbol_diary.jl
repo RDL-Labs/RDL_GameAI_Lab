@@ -1,7 +1,8 @@
 # Owner-vocabulary diary. diary_readout is read-only;
 # diary_compose! optionally names already remembered, otherwise unnamed MBs.
-# Diary order and group-name preference are observer readout conventions, not
-# an autonomous writing action, reward, rehearsal, or new learned grammar.
+# diary_write! additionally records the owner's actual lexical use, including
+# compound components. Diary order and group-name preference remain configured;
+# writing is not a new outcome sample, external evidence, reward or grammar.
 module SymbolDiary
 # Native saved runs define the owner API under Main; library fixtures use LW.
 const LW = parentmodule(@__MODULE__)
@@ -176,5 +177,66 @@ function diary_compose!(state, experiences; start_us, end_us, group="home", name
         created_names=created_names, learning_applied=!isempty(created_names),
         experience_learning_applied=false,
         readout_rule=name_missing ? "owner-known-and-provisional-symbol-fragments-v1" : diary.readout_rule))
+end
+
+diary_writing_key(owner, start_us, end_us) =
+    (:diary_write, "diary-writing:" * repr((String(owner), start_us, end_us)))
+
+"""Record one completed owner writing event, not an observer readout or revision.
+
+Only the selected expression's actual meaning ref is used. The shared use API
+marks its atomic links (including compound components) for sleep retention;
+support, target MBs, H, outcome samples, pending trials and RNG are untouched.
+An owner/interval receipt survives sleep and serialization. Replaying the same
+writing interval cannot mark a new alias or revive a forgotten relation.
+"""
+function diary_record_written!(state, diary)
+    LW.configured_symbol_mb_enabled(state) || error("diary writing requires owner symbol MB")
+    memory = state["symbol_mb_language"]["memory"]
+    diary.owner == state["actor"] == memory["owner"] || error("diary writing owner mismatch")
+    0 <= diary.start_us < diary.end_us || error("invalid diary writing interval")
+    writing_key = diary_writing_key(diary.owner, diary.start_us, diary.end_us)
+    writing_source = writing_key[2]
+    empty_use = (applied=false, expressions=0, word_links=0)
+    haskey(memory["observations"], writing_key) && return empty_use
+
+    # Validate the complete selection before writing any receipts. Use the
+    # original meaning reference captured when the expression was selected,
+    # not a later renamed/revised diary or every possible meaning of a word.
+    selections = Set{Tuple{String,String}}()
+    word_links = Set{Tuple{String,String}}()
+    for entry in diary.entries, note in entry.annotations
+        expression = String(note.expression)
+        meaning_ref = String(get(note, :meaning_ref, note.ref))
+        uses = LW.symbol_expression_uses(memory, expression, meaning_ref)
+        isempty(uses) && error("diary writing requires an active owner expression")
+        push!(selections, (expression, meaning_ref))
+        for use in uses
+            push!(word_links, (use.word, use.ref))
+        end
+    end
+    isempty(selections) && return empty_use
+    for (expression, meaning_ref) in sort!(collect(selections))
+        LW.symbol_mark_used!(memory, expression, meaning_ref;
+            source=writing_source, role="written", now=diary.end_us)
+    end
+    receipt = (expressions=length(selections), word_links=length(word_links), us=diary.end_us)
+    memory["observations"][writing_key] = receipt
+    (applied=true, expressions=receipt.expressions, word_links=receipt.word_links)
+end
+
+"Compose an owner's diary and record its lexical use once; pure readout remains separate."
+function diary_write!(state, experiences; start_us, end_us, group="home", name_missing=false, end_inclusive=false)
+    name_missing isa Bool || error("name_missing must be Bool")
+    LW.configured_symbol_mb_enabled(state) || error("diary writing requires owner symbol MB")
+    memory = state["symbol_mb_language"]["memory"]
+    already_written = haskey(memory["observations"], diary_writing_key(state["actor"], start_us, end_us))
+    # A replay after forgetting may render omissions, but cannot coin replacement
+    # names or consume naming RNG for this already completed writing event.
+    diary = diary_compose!(state, experiences; start_us, end_us, group,
+        name_missing=name_missing && !already_written, end_inclusive)
+    written_use = diary_record_written!(state, diary)
+    merge(diary, (naming_enabled=name_missing, vocabulary_use_applied=written_use.applied,
+        vocabulary_use_counts=(expressions=written_use.expressions, word_links=written_use.word_links)))
 end
 end

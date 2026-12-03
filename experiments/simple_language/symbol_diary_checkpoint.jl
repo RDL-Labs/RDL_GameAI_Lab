@@ -18,6 +18,7 @@ function diary_retained_uses(state, start_us, end_us)
     grouped = Dict{Tuple{Int,String,String},Vector{Any}}()
     for record in state["symbol_mb_language"]["memory"]["records"]
         get(record,"event",nothing) in ("name_used","expression_used") || continue
+        get(record,"role",nothing)=="written" && continue # Do not narrate a previous export/writing again.
         us = get(record,"us",nothing)
         us isa Integer && start_us <= us < end_us || continue
         key = (Int(us),String(record["source"]),String(record["role"]))

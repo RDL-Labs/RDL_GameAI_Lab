@@ -56,13 +56,13 @@ end
 
 symbol_link_active(link)=get(link,"active",true) && link["support"]>0
 
-# Call only for an actually spoken/interpreted relation. Preparing a candidate,
-# generating a name or reading a snapshot is not use. Receipt dedup survives
+# Call only for an actually spoken/interpreted/written relation. Preparing a
+# candidate, generating a name or reading a snapshot is not use. Receipt dedup survives
 # sleep/forgetting, so replay cannot rescue an obsolete alias.
 function symbol_mark_used!(memory,word,ref;source,role,now)
     symbol_is_compound(word) && return symbol_expression_mark_used!(memory,word,ref;source,role,now)
     role_name=String(role)
-    role_name in ("spoken","heard") || error("invalid symbol use role")
+    role_name in ("spoken","heard","written") || error("invalid symbol use role")
     node=get(memory["words"],word,nothing);node===nothing && return false
     link=get(node["links"],ref,nothing)
     link!==nothing && symbol_link_active(link) || return false

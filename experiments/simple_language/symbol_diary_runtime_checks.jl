@@ -11,6 +11,11 @@ sdr_roundtrip(value) = begin
     stream=IOBuffer(); serialize(stream,value); seekstart(stream); deserialize(stream)
 end
 sdr_memory(fixture)=fixture.state["symbol_mb_language"]["memory"]
+# Writing may append deduplicated usage receipts; it cannot relearn meanings.
+sdr_content_bytes(memory)=sdr_bytes(LW.D(key=>memory[key] for key in
+    ("targets","words","rng","completed","pending")))
+sdr_written_records(memory)=filter(record->get(record,"role",nothing)=="written" &&
+    get(record,"event",nothing) in ("name_used","expression_used"),memory["records"])
 function sdr_fixture(actor;seed=241)
     state=LW.incidental_item_state(actor,seed)
     LW.configured_alphabet_setup!(state,true;symbol_mb=true,seed)
@@ -71,18 +76,21 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
             @test LW.symbol_mark_used!(memory,"A",ref;source="use:$us",role="heard",now=us)
         end
         LW.configured_symbol_diary_setup!(fixture.state,true)
-        memory_before=sdr_bytes(memory);map_before=sdr_bytes(fixture.map)
+        memory_before=sdr_content_bytes(memory);map_before=sdr_bytes(fixture.map)
         first_day=sdr_finish!(fixture)
         @test sdr_sources(first_day)==Set(["use:0:heard","use:99:heard"])
         @test [entry["us"] for entry in first_day["entries"]]==[0,99]
         @test first_day["text"]=="A\nA"
         @test !first_day["naming_enabled"] && !first_day["learning_applied"]
         @test !first_day["experience_learning_applied"]
+        @test first_day["vocabulary_use_applied"]
+        @test length(sdr_written_records(memory))==2
         second_day=sdr_finish!(fixture,2)
         @test sdr_sources(second_day)==Set(["use:100:heard","use:101:heard","use:199:heard"])
         @test [entry["us"] for entry in second_day["entries"]]==[100,101,199]
         @test isempty(intersect(sdr_sources(first_day),sdr_sources(second_day)))
-        @test sdr_bytes(memory)==memory_before && sdr_bytes(fixture.map)==map_before
+        @test sdr_content_bytes(memory)==memory_before && sdr_bytes(fixture.map)==map_before
+        @test length(sdr_written_records(memory))==5
         @test all(word->word in second_day["available_vocabulary"],split(second_day["text"]))
         sdr_evidence["language_boundaries"]=LW.D("day1"=>sdr_without_metrics(first_day),
             "day2"=>sdr_without_metrics(second_day))
@@ -154,7 +162,7 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
             us==99 && LW.symbol_mark_used!(memory,"T",ref;source="earlier-mention",role="heard",now=50)
         end
         LW.configured_symbol_diary_setup!(fixture.state,true)
-        memory_before=sdr_bytes(memory);map_before=sdr_bytes(fixture.map)
+        memory_before=sdr_content_bytes(memory);map_before=sdr_bytes(fixture.map)
         diary=sdr_finish!(fixture)
         @test sdr_sources(diary)==Set(["own-taste:taste:0","own-taste:taste:99"])
         @test [entry["us"] for entry in diary["entries"]]==[0,99]
@@ -162,10 +170,12 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
         @test diary["metrics"]["source_counts"]["language_use"]==1
         @test diary["metrics"]["duplicate_refs"]==1
         @test diary["metrics"]["material_entries"]==3
-        @test sdr_bytes(memory)==memory_before && sdr_bytes(fixture.map)==map_before
+        @test sdr_content_bytes(memory)==memory_before && sdr_bytes(fixture.map)==map_before
+        @test diary["vocabulary_use_applied"] && length(sdr_written_records(memory))==2
         second_day=sdr_finish!(fixture,2)
         @test sdr_sources(second_day)==Set(["own-taste:taste:100"])
-        @test sdr_bytes(memory)==memory_before && sdr_bytes(fixture.map)==map_before
+        @test sdr_content_bytes(memory)==memory_before && sdr_bytes(fixture.map)==map_before
+        @test length(sdr_written_records(memory))==3
         sdr_evidence["taste_boundaries"]=LW.D("day1"=>sdr_without_metrics(diary),
             "day2"=>sdr_without_metrics(second_day),"duplicate_mentions"=>1)
     end
@@ -183,10 +193,11 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
         pending=LW.symbol_begin!(memory,"K","pending-independent-evidence")
         @test pending!==nothing
         LW.configured_symbol_diary_setup!(fixture.state,true)
-        plain_before=sdr_bytes(memory)
+        plain_before=sdr_content_bytes(memory)
         plain=sdr_finish!(fixture)
         @test isempty(plain["created_names"]) && !plain["naming_applied"]
-        @test sdr_bytes(memory)==plain_before
+        @test sdr_content_bytes(memory)==plain_before
+        @test plain["vocabulary_use_applied"] && length(sdr_written_records(memory))==1
         @test !haskey(memory["targets"],"foreign:absent")
 
         naming=sdr_fixture("naming-preserved-owner")
@@ -201,7 +212,8 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
         original_payloads=copy(naming_memory["targets"])
         payload_bytes=Dict(ref=>sdr_bytes(payload) for (ref,payload) in original_payloads)
         known_bytes=sdr_bytes(naming_memory["words"]["K"])
-        preserved=Dict(key=>sdr_bytes(naming_memory[key]) for key in ("observations","completed","pending"))
+        preserved=Dict(key=>sdr_bytes(naming_memory[key]) for key in ("completed","pending"))
+        observations_before=deepcopy(naming_memory["observations"])
         records_before=length(naming_memory["records"])
         general_before=sdr_bytes(naming.general);map_before=sdr_bytes(naming.map)
         named=sdr_finish!(naming)
@@ -211,24 +223,29 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
         @test naming_memory["pending"]==naming_pending
         @test sdr_bytes(naming_memory["words"]["K"])==known_bytes
         @test all(sdr_bytes(naming_memory[key])==serialized for (key,serialized) in preserved)
+        @test all(naming_memory["observations"][key]==receipt for (key,receipt) in observations_before)
+        @test named["vocabulary_use_applied"] && length(sdr_written_records(naming_memory))==2
         @test Set(keys(naming_memory["targets"]))==Set(keys(original_payloads))
         for (ref,payload) in original_payloads
             @test naming_memory["targets"][ref]===payload
             @test sdr_bytes(payload)==payload_bytes[ref]
         end
         @test sdr_bytes(naming.map)==map_before && sdr_bytes(naming.general)==general_before
-        @test all(record["event"]=="self_named" for record in naming_memory["records"][records_before+1:end])
+        @test all(record["event"]=="self_named" ||
+            (record["event"]=="name_used" && record["role"]=="written")
+            for record in naming_memory["records"][records_before+1:end])
         for origin in named["created_names"]
             link=naming_memory["words"][origin["word"]]["links"][origin["ref"]]
             @test link["support"]==1. && link["outcome_samples"]==0 && link["outcome_sum"]==0.
-            @test !link["used_since_sleep"]
+            @test link["used_since_sleep"]
             @test isempty(naming_memory["words"][origin["word"]]["loop"].methods)
         end
-        named_before=sdr_bytes(naming_memory)
+        named_before=sdr_content_bytes(naming_memory)
         next_named=sdr_finish!(naming,2)
         @test !next_named["naming_applied"] && isempty(next_named["created_names"])
         @test next_named["text"]==only(named["created_names"])["word"]
-        @test sdr_bytes(naming_memory)==named_before
+        @test sdr_content_bytes(naming_memory)==named_before
+        @test next_named["vocabulary_use_applied"] && length(sdr_written_records(naming_memory))==3
         sdr_evidence["optional_naming"]=sdr_without_metrics(named)
     end
 
@@ -248,6 +265,7 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
         symbol_before=sdr_bytes(sdr_memory(restored))
         next_day=sdr_finish!(restored,2)
         @test isempty(next_day["entries"]) && isempty(next_day["created_names"])
+        @test !next_day["vocabulary_use_applied"]
         @test sdr_bytes(sdr_memory(restored))==symbol_before
         completed_before=sdr_bytes(restored)
         @test_throws ErrorException sdr_finish!(restored,1)
@@ -267,6 +285,7 @@ diary_runtime_testset=@testset "normal symbol diary runtime" begin
         @test isempty(diary["text"]) && isempty(diary["entries"]) && isempty(diary["created_names"])
         @test diary["naming_enabled"] && !diary["naming_applied"]
         @test !diary["experience_learning_applied"] && !diary["learning_applied"]
+        @test !diary["vocabulary_use_applied"] && isempty(sdr_written_records(sdr_memory(fixture)))
         @test sdr_bytes(sdr_memory(fixture))==memory_before
         @test sdr_bytes(fixture.general)==general_before && sdr_bytes(fixture.map)==map_before
         after=sdr_bytes(fixture)

@@ -1,0 +1,867 @@
+{
+    "optional_naming": {
+        "owner": "naming-preserved-owner",
+        "naming_enabled": true,
+        "available_vocabulary": [
+            "K",
+            "しぴゅ"
+        ],
+        "start_us": 0,
+        "created_names": [
+            {
+                "source": "own-unknown:heard",
+                "experience_us": 20,
+                "recalled_ref": "naming-preserved-owner:symbol-target:object:b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+                "word": "しぴゅ",
+                "ref": "naming-preserved-owner:symbol-target:object:b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+                "named_us": 100,
+                "origin": "diary_self_named"
+            }
+        ],
+        "vocabulary_use_applied": true,
+        "scope": "retained_owner_language_uses_latest_tastes_and_action_outcome_examples",
+        "selection_rule": "latest_per_action_outcome_then_latest_per_target",
+        "entries": [
+            {
+                "source": "own-unknown:heard",
+                "us": 20,
+                "annotations": [
+                    {
+                        "agreement": null,
+                        "scope": "personal_provisional",
+                        "ref": "naming-preserved-owner:symbol-target:object:b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+                        "expression": "しぴゅ",
+                        "terms": [
+                            {
+                                "agreement": null,
+                                "scope": "personal_provisional",
+                                "possible_meanings": [
+                                    {
+                                        "H": 0,
+                                        "probability": 1,
+                                        "ref": "naming-preserved-owner:symbol-target:object:b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc"
+                                    }
+                                ],
+                                "word": "しぴゅ",
+                                "ref": "naming-preserved-owner:symbol-target:object:b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc",
+                                "origin": "self_named"
+                            }
+                        ]
+                    }
+                ],
+                "text": "しぴゅ",
+                "unexpressed": [
+                ]
+            },
+            {
+                "source": "own-known:spoken",
+                "us": 30,
+                "annotations": [
+                    {
+                        "agreement": null,
+                        "scope": "owner_local_unagreed",
+                        "ref": "naming-preserved-owner:symbol-target:object:7117fff2d0fd294462b3c802b7cb8753579f23f3946b99cf55f38e873f013f10",
+                        "expression": "K",
+                        "terms": [
+                            {
+                                "agreement": null,
+                                "scope": "owner_local_unagreed",
+                                "possible_meanings": [
+                                    {
+                                        "H": 0,
+                                        "probability": 1,
+                                        "ref": "naming-preserved-owner:symbol-target:object:7117fff2d0fd294462b3c802b7cb8753579f23f3946b99cf55f38e873f013f10"
+                                    }
+                                ],
+                                "word": "K",
+                                "ref": "naming-preserved-owner:symbol-target:object:7117fff2d0fd294462b3c802b7cb8753579f23f3946b99cf55f38e873f013f10",
+                                "origin": "origin_not_retained"
+                            }
+                        ]
+                    }
+                ],
+                "text": "K",
+                "unexpressed": [
+                ]
+            }
+        ],
+        "end_us": 100,
+        "readout_rule": "owner-known-and-provisional-symbol-fragments-v1",
+        "learning_applied": true,
+        "text": "しぴゅ\nK",
+        "experience_learning_applied": false,
+        "naming_applied": true,
+        "status": "written",
+        "vocabulary_use_counts": {
+            "expressions": 2,
+            "word_links": 2
+        },
+        "day": 1
+    },
+    "conditions": {
+        "local_memory_fixture": true,
+        "full_lw_run": false,
+        "symbol_interval": "start <= us < end",
+        "normal_day_end_adapter": true,
+        "day_us": 100,
+        "general_interval": "start < executed_us <= end"
+    },
+    "language_boundaries": {
+        "day2": {
+            "owner": "clock-owner",
+            "naming_enabled": false,
+            "available_vocabulary": [
+                "A"
+            ],
+            "start_us": 100,
+            "created_names": [
+            ],
+            "vocabulary_use_applied": true,
+            "scope": "retained_owner_language_uses_latest_tastes_and_action_outcome_examples",
+            "selection_rule": "latest_per_action_outcome_then_latest_per_target",
+            "entries": [
+                {
+                    "source": "use:100:heard",
+                    "us": 100,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "clock-owner:symbol-target:object:9d889e1b59e1d332e095581a6ea335cf9186c12c117ae8a090d5f05e62b13f49",
+                            "expression": "A",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:2b0049ac3d7e1a6b602e009888b51280cc763f686ed20bb83d57d0af8e7ba7b3"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:3bad382134498f55b0db95025fea8914e241e1a732e0422cfe13bc8a644e05e7"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:772f5fe10bf63b916965d348623904311436bbb21e050a79a9ea5ae745188107"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:8c120a2b45ebe136546b3c0d600e1d35de101332fb8c5421d4d1afbce2fff104"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:9d889e1b59e1d332e095581a6ea335cf9186c12c117ae8a090d5f05e62b13f49"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:eee40aff422267c108e1bf3de265234cd2e593cd5af4449ed73832f072aa61a8"
+                                        }
+                                    ],
+                                    "word": "A",
+                                    "ref": "clock-owner:symbol-target:object:9d889e1b59e1d332e095581a6ea335cf9186c12c117ae8a090d5f05e62b13f49",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "A",
+                    "unexpressed": [
+                    ]
+                },
+                {
+                    "source": "use:101:heard",
+                    "us": 101,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "clock-owner:symbol-target:object:8c120a2b45ebe136546b3c0d600e1d35de101332fb8c5421d4d1afbce2fff104",
+                            "expression": "A",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:2b0049ac3d7e1a6b602e009888b51280cc763f686ed20bb83d57d0af8e7ba7b3"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:3bad382134498f55b0db95025fea8914e241e1a732e0422cfe13bc8a644e05e7"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:772f5fe10bf63b916965d348623904311436bbb21e050a79a9ea5ae745188107"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:8c120a2b45ebe136546b3c0d600e1d35de101332fb8c5421d4d1afbce2fff104"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:9d889e1b59e1d332e095581a6ea335cf9186c12c117ae8a090d5f05e62b13f49"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:eee40aff422267c108e1bf3de265234cd2e593cd5af4449ed73832f072aa61a8"
+                                        }
+                                    ],
+                                    "word": "A",
+                                    "ref": "clock-owner:symbol-target:object:8c120a2b45ebe136546b3c0d600e1d35de101332fb8c5421d4d1afbce2fff104",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "A",
+                    "unexpressed": [
+                    ]
+                },
+                {
+                    "source": "use:199:heard",
+                    "us": 199,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "clock-owner:symbol-target:object:3bad382134498f55b0db95025fea8914e241e1a732e0422cfe13bc8a644e05e7",
+                            "expression": "A",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:2b0049ac3d7e1a6b602e009888b51280cc763f686ed20bb83d57d0af8e7ba7b3"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:3bad382134498f55b0db95025fea8914e241e1a732e0422cfe13bc8a644e05e7"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:772f5fe10bf63b916965d348623904311436bbb21e050a79a9ea5ae745188107"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:8c120a2b45ebe136546b3c0d600e1d35de101332fb8c5421d4d1afbce2fff104"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:9d889e1b59e1d332e095581a6ea335cf9186c12c117ae8a090d5f05e62b13f49"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:eee40aff422267c108e1bf3de265234cd2e593cd5af4449ed73832f072aa61a8"
+                                        }
+                                    ],
+                                    "word": "A",
+                                    "ref": "clock-owner:symbol-target:object:3bad382134498f55b0db95025fea8914e241e1a732e0422cfe13bc8a644e05e7",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "A",
+                    "unexpressed": [
+                    ]
+                }
+            ],
+            "end_us": 200,
+            "readout_rule": "owner-known-symbol-fragments-v1",
+            "learning_applied": false,
+            "text": "A\nA\nA",
+            "experience_learning_applied": false,
+            "naming_applied": false,
+            "status": "written",
+            "vocabulary_use_counts": {
+                "expressions": 3,
+                "word_links": 3
+            },
+            "day": 2
+        },
+        "day1": {
+            "owner": "clock-owner",
+            "naming_enabled": false,
+            "available_vocabulary": [
+                "A"
+            ],
+            "start_us": 0,
+            "created_names": [
+            ],
+            "vocabulary_use_applied": true,
+            "scope": "retained_owner_language_uses_latest_tastes_and_action_outcome_examples",
+            "selection_rule": "latest_per_action_outcome_then_latest_per_target",
+            "entries": [
+                {
+                    "source": "use:0:heard",
+                    "us": 0,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "clock-owner:symbol-target:object:eee40aff422267c108e1bf3de265234cd2e593cd5af4449ed73832f072aa61a8",
+                            "expression": "A",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:2b0049ac3d7e1a6b602e009888b51280cc763f686ed20bb83d57d0af8e7ba7b3"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:3bad382134498f55b0db95025fea8914e241e1a732e0422cfe13bc8a644e05e7"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:772f5fe10bf63b916965d348623904311436bbb21e050a79a9ea5ae745188107"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:8c120a2b45ebe136546b3c0d600e1d35de101332fb8c5421d4d1afbce2fff104"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:9d889e1b59e1d332e095581a6ea335cf9186c12c117ae8a090d5f05e62b13f49"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:eee40aff422267c108e1bf3de265234cd2e593cd5af4449ed73832f072aa61a8"
+                                        }
+                                    ],
+                                    "word": "A",
+                                    "ref": "clock-owner:symbol-target:object:eee40aff422267c108e1bf3de265234cd2e593cd5af4449ed73832f072aa61a8",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "A",
+                    "unexpressed": [
+                    ]
+                },
+                {
+                    "source": "use:99:heard",
+                    "us": 99,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "clock-owner:symbol-target:object:2b0049ac3d7e1a6b602e009888b51280cc763f686ed20bb83d57d0af8e7ba7b3",
+                            "expression": "A",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:2b0049ac3d7e1a6b602e009888b51280cc763f686ed20bb83d57d0af8e7ba7b3"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:3bad382134498f55b0db95025fea8914e241e1a732e0422cfe13bc8a644e05e7"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:772f5fe10bf63b916965d348623904311436bbb21e050a79a9ea5ae745188107"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:8c120a2b45ebe136546b3c0d600e1d35de101332fb8c5421d4d1afbce2fff104"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:9d889e1b59e1d332e095581a6ea335cf9186c12c117ae8a090d5f05e62b13f49"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.16666666666666666,
+                                            "ref": "clock-owner:symbol-target:object:eee40aff422267c108e1bf3de265234cd2e593cd5af4449ed73832f072aa61a8"
+                                        }
+                                    ],
+                                    "word": "A",
+                                    "ref": "clock-owner:symbol-target:object:2b0049ac3d7e1a6b602e009888b51280cc763f686ed20bb83d57d0af8e7ba7b3",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "A",
+                    "unexpressed": [
+                    ]
+                }
+            ],
+            "end_us": 100,
+            "readout_rule": "owner-known-symbol-fragments-v1",
+            "learning_applied": false,
+            "text": "A\nA",
+            "experience_learning_applied": false,
+            "naming_applied": false,
+            "status": "written",
+            "vocabulary_use_counts": {
+                "expressions": 2,
+                "word_links": 2
+            },
+            "day": 1
+        }
+    },
+    "general_representatives": {
+        "owner": "episode-owner",
+        "naming_enabled": true,
+        "available_vocabulary": [
+            "ちょひゅりにゅ",
+            "にゃ",
+            "み",
+            "ゆほは"
+        ],
+        "start_us": 0,
+        "created_names": [
+            {
+                "source": "failed-walk",
+                "experience_us": 60,
+                "recalled_ref": "episode-owner:symbol-target:episode:50e0a5c284beccee37d48e43e57f41e394a1c788002316f35abad9761e5c07b7",
+                "word": "ゆほは",
+                "ref": "episode-owner:symbol-target:episode:50e0a5c284beccee37d48e43e57f41e394a1c788002316f35abad9761e5c07b7",
+                "named_us": 100,
+                "origin": "diary_self_named"
+            },
+            {
+                "source": "sleeping-memory",
+                "experience_us": 70,
+                "recalled_ref": "episode-owner:symbol-target:episode:0686ef2e9a4a86206b264a8a9e97967c720bea386920dd2bb8cb45f22f2c8544",
+                "word": "ちょひゅりにゅ",
+                "ref": "episode-owner:symbol-target:episode:0686ef2e9a4a86206b264a8a9e97967c720bea386920dd2bb8cb45f22f2c8544",
+                "named_us": 100,
+                "origin": "diary_self_named"
+            },
+            {
+                "source": "latest-walk",
+                "experience_us": 90,
+                "recalled_ref": "episode-owner:symbol-target:episode:3a4123cff0a291992546763bc08131fdd818294bef96cc6fdb053e3be05760d9",
+                "word": "み",
+                "ref": "episode-owner:symbol-target:episode:3a4123cff0a291992546763bc08131fdd818294bef96cc6fdb053e3be05760d9",
+                "named_us": 100,
+                "origin": "diary_self_named"
+            },
+            {
+                "source": "at-end",
+                "experience_us": 100,
+                "recalled_ref": "episode-owner:symbol-target:episode:916873c7643652d4b2eca1a12f84f2d01a0a64b621c49dfbfea3200a36e42edd",
+                "word": "にゃ",
+                "ref": "episode-owner:symbol-target:episode:916873c7643652d4b2eca1a12f84f2d01a0a64b621c49dfbfea3200a36e42edd",
+                "named_us": 100,
+                "origin": "diary_self_named"
+            }
+        ],
+        "vocabulary_use_applied": true,
+        "scope": "retained_owner_language_uses_latest_tastes_and_action_outcome_examples",
+        "selection_rule": "latest_per_action_outcome_then_latest_per_target",
+        "entries": [
+            {
+                "source": "failed-walk",
+                "us": 60,
+                "annotations": [
+                    {
+                        "agreement": null,
+                        "scope": "personal_provisional",
+                        "ref": "episode-owner:symbol-target:episode:50e0a5c284beccee37d48e43e57f41e394a1c788002316f35abad9761e5c07b7",
+                        "expression": "ゆほは",
+                        "terms": [
+                            {
+                                "agreement": null,
+                                "scope": "personal_provisional",
+                                "possible_meanings": [
+                                    {
+                                        "H": 0,
+                                        "probability": 1,
+                                        "ref": "episode-owner:symbol-target:episode:50e0a5c284beccee37d48e43e57f41e394a1c788002316f35abad9761e5c07b7"
+                                    }
+                                ],
+                                "word": "ゆほは",
+                                "ref": "episode-owner:symbol-target:episode:50e0a5c284beccee37d48e43e57f41e394a1c788002316f35abad9761e5c07b7",
+                                "origin": "self_named"
+                            }
+                        ]
+                    }
+                ],
+                "text": "ゆほは",
+                "unexpressed": [
+                ]
+            },
+            {
+                "source": "sleeping-memory",
+                "us": 70,
+                "annotations": [
+                    {
+                        "agreement": null,
+                        "scope": "personal_provisional",
+                        "ref": "episode-owner:symbol-target:episode:0686ef2e9a4a86206b264a8a9e97967c720bea386920dd2bb8cb45f22f2c8544",
+                        "expression": "ちょひゅりにゅ",
+                        "terms": [
+                            {
+                                "agreement": null,
+                                "scope": "personal_provisional",
+                                "possible_meanings": [
+                                    {
+                                        "H": 0,
+                                        "probability": 1,
+                                        "ref": "episode-owner:symbol-target:episode:0686ef2e9a4a86206b264a8a9e97967c720bea386920dd2bb8cb45f22f2c8544"
+                                    }
+                                ],
+                                "word": "ちょひゅりにゅ",
+                                "ref": "episode-owner:symbol-target:episode:0686ef2e9a4a86206b264a8a9e97967c720bea386920dd2bb8cb45f22f2c8544",
+                                "origin": "self_named"
+                            }
+                        ]
+                    }
+                ],
+                "text": "ちょひゅりにゅ",
+                "unexpressed": [
+                ]
+            },
+            {
+                "source": "latest-walk",
+                "us": 90,
+                "annotations": [
+                    {
+                        "agreement": null,
+                        "scope": "personal_provisional",
+                        "ref": "episode-owner:symbol-target:episode:3a4123cff0a291992546763bc08131fdd818294bef96cc6fdb053e3be05760d9",
+                        "expression": "み",
+                        "terms": [
+                            {
+                                "agreement": null,
+                                "scope": "personal_provisional",
+                                "possible_meanings": [
+                                    {
+                                        "H": 0,
+                                        "probability": 1,
+                                        "ref": "episode-owner:symbol-target:episode:3a4123cff0a291992546763bc08131fdd818294bef96cc6fdb053e3be05760d9"
+                                    }
+                                ],
+                                "word": "み",
+                                "ref": "episode-owner:symbol-target:episode:3a4123cff0a291992546763bc08131fdd818294bef96cc6fdb053e3be05760d9",
+                                "origin": "self_named"
+                            }
+                        ]
+                    }
+                ],
+                "text": "み",
+                "unexpressed": [
+                ]
+            },
+            {
+                "source": "at-end",
+                "us": 100,
+                "annotations": [
+                    {
+                        "agreement": null,
+                        "scope": "personal_provisional",
+                        "ref": "episode-owner:symbol-target:episode:916873c7643652d4b2eca1a12f84f2d01a0a64b621c49dfbfea3200a36e42edd",
+                        "expression": "にゃ",
+                        "terms": [
+                            {
+                                "agreement": null,
+                                "scope": "personal_provisional",
+                                "possible_meanings": [
+                                    {
+                                        "H": 0,
+                                        "probability": 1,
+                                        "ref": "episode-owner:symbol-target:episode:916873c7643652d4b2eca1a12f84f2d01a0a64b621c49dfbfea3200a36e42edd"
+                                    }
+                                ],
+                                "word": "にゃ",
+                                "ref": "episode-owner:symbol-target:episode:916873c7643652d4b2eca1a12f84f2d01a0a64b621c49dfbfea3200a36e42edd",
+                                "origin": "self_named"
+                            }
+                        ]
+                    }
+                ],
+                "text": "にゃ",
+                "unexpressed": [
+                ]
+            }
+        ],
+        "end_us": 100,
+        "readout_rule": "owner-known-and-provisional-symbol-fragments-v1",
+        "learning_applied": true,
+        "text": "ゆほは\nちょひゅりにゅ\nみ\nにゃ",
+        "experience_learning_applied": false,
+        "naming_applied": true,
+        "status": "written",
+        "vocabulary_use_counts": {
+            "expressions": 4,
+            "word_links": 4
+        },
+        "day": 1
+    },
+    "idempotence": {
+        "rewind_rejected": true,
+        "serialized_replay_equal": true,
+        "same_day_equal": true,
+        "empty_next_day_no_naming": true
+    },
+    "incapacitated": {
+        "owner": "incapacitated-owner",
+        "naming_enabled": true,
+        "available_vocabulary": [
+        ],
+        "start_us": 0,
+        "created_names": [
+        ],
+        "vocabulary_use_applied": false,
+        "scope": "retained_owner_language_uses_latest_tastes_and_action_outcome_examples",
+        "selection_rule": "latest_per_action_outcome_then_latest_per_target",
+        "entries": [
+        ],
+        "end_us": 100,
+        "learning_applied": false,
+        "readout_rule": "owner-retained-diary-runtime-v1",
+        "text": "",
+        "experience_learning_applied": false,
+        "naming_applied": false,
+        "status": "incapacitated",
+        "vocabulary_use_counts": {
+            "expressions": 0,
+            "word_links": 0
+        },
+        "day": 1
+    },
+    "checks": {
+        "failed": 0,
+        "errors": 0,
+        "passed": 119
+    },
+    "taste_boundaries": {
+        "day2": {
+            "owner": "taste-owner",
+            "naming_enabled": false,
+            "available_vocabulary": [
+                "T"
+            ],
+            "start_us": 100,
+            "created_names": [
+            ],
+            "vocabulary_use_applied": true,
+            "scope": "retained_owner_language_uses_latest_tastes_and_action_outcome_examples",
+            "selection_rule": "latest_per_action_outcome_then_latest_per_target",
+            "entries": [
+                {
+                    "source": "own-taste:taste:100",
+                    "us": 100,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "taste-owner:symbol-target:object:eec2dfaf01e4d70a02d9bff1bf4a8813370d976d7b14dbfe6702ffe696f6e62f",
+                            "expression": "T",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:50227e3e2d3aae47cf6f40d90ca0e7a1cd2dcb50d9f76032bbfae40a3b80081e"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:cedd2a73b6d3ba7c76124e0fbf5328f890e1e0debac81fc3f6fb5f64f544619c"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:eec2dfaf01e4d70a02d9bff1bf4a8813370d976d7b14dbfe6702ffe696f6e62f"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:f81c5b7717eb28a91b644998227e582cd3f0b6e48e67af61c9a80bcbf4a6bed1"
+                                        }
+                                    ],
+                                    "word": "T",
+                                    "ref": "taste-owner:symbol-target:object:eec2dfaf01e4d70a02d9bff1bf4a8813370d976d7b14dbfe6702ffe696f6e62f",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "T",
+                    "unexpressed": [
+                    ]
+                }
+            ],
+            "end_us": 200,
+            "readout_rule": "owner-known-symbol-fragments-v1",
+            "learning_applied": false,
+            "text": "T",
+            "experience_learning_applied": false,
+            "naming_applied": false,
+            "status": "written",
+            "vocabulary_use_counts": {
+                "expressions": 1,
+                "word_links": 1
+            },
+            "day": 2
+        },
+        "day1": {
+            "owner": "taste-owner",
+            "naming_enabled": false,
+            "available_vocabulary": [
+                "T"
+            ],
+            "start_us": 0,
+            "created_names": [
+            ],
+            "vocabulary_use_applied": true,
+            "scope": "retained_owner_language_uses_latest_tastes_and_action_outcome_examples",
+            "selection_rule": "latest_per_action_outcome_then_latest_per_target",
+            "entries": [
+                {
+                    "source": "own-taste:taste:0",
+                    "us": 0,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "taste-owner:symbol-target:object:cedd2a73b6d3ba7c76124e0fbf5328f890e1e0debac81fc3f6fb5f64f544619c",
+                            "expression": "T",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:50227e3e2d3aae47cf6f40d90ca0e7a1cd2dcb50d9f76032bbfae40a3b80081e"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:cedd2a73b6d3ba7c76124e0fbf5328f890e1e0debac81fc3f6fb5f64f544619c"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:eec2dfaf01e4d70a02d9bff1bf4a8813370d976d7b14dbfe6702ffe696f6e62f"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:f81c5b7717eb28a91b644998227e582cd3f0b6e48e67af61c9a80bcbf4a6bed1"
+                                        }
+                                    ],
+                                    "word": "T",
+                                    "ref": "taste-owner:symbol-target:object:cedd2a73b6d3ba7c76124e0fbf5328f890e1e0debac81fc3f6fb5f64f544619c",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "T",
+                    "unexpressed": [
+                    ]
+                },
+                {
+                    "source": "own-taste:taste:99",
+                    "us": 99,
+                    "annotations": [
+                        {
+                            "agreement": null,
+                            "scope": "owner_local_unagreed",
+                            "ref": "taste-owner:symbol-target:object:f81c5b7717eb28a91b644998227e582cd3f0b6e48e67af61c9a80bcbf4a6bed1",
+                            "expression": "T",
+                            "terms": [
+                                {
+                                    "agreement": null,
+                                    "scope": "owner_local_unagreed",
+                                    "possible_meanings": [
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:50227e3e2d3aae47cf6f40d90ca0e7a1cd2dcb50d9f76032bbfae40a3b80081e"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:cedd2a73b6d3ba7c76124e0fbf5328f890e1e0debac81fc3f6fb5f64f544619c"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:eec2dfaf01e4d70a02d9bff1bf4a8813370d976d7b14dbfe6702ffe696f6e62f"
+                                        },
+                                        {
+                                            "H": 0,
+                                            "probability": 0.25,
+                                            "ref": "taste-owner:symbol-target:object:f81c5b7717eb28a91b644998227e582cd3f0b6e48e67af61c9a80bcbf4a6bed1"
+                                        }
+                                    ],
+                                    "word": "T",
+                                    "ref": "taste-owner:symbol-target:object:f81c5b7717eb28a91b644998227e582cd3f0b6e48e67af61c9a80bcbf4a6bed1",
+                                    "origin": "origin_not_retained"
+                                }
+                            ]
+                        }
+                    ],
+                    "text": "T",
+                    "unexpressed": [
+                    ]
+                }
+            ],
+            "end_us": 100,
+            "readout_rule": "owner-known-symbol-fragments-v1",
+            "learning_applied": false,
+            "text": "T\nT",
+            "experience_learning_applied": false,
+            "naming_applied": false,
+            "status": "written",
+            "vocabulary_use_counts": {
+                "expressions": 2,
+                "word_links": 2
+            },
+            "day": 1
+        },
+        "duplicate_mentions": 1
+    }
+}
