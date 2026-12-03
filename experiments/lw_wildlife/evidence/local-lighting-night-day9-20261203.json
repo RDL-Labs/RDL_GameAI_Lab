@@ -1,0 +1,1502 @@
+{
+  "schema": "local-lighting-night-analysis-v1",
+  "root": "C:\\Users\\ken_m\\Documents\\Codex\\local-lighting-night-day9-20261203-r2",
+  "conditions": {
+    "base": "C:\\Users\\ken_m\\Documents\\Codex\\symbol-composition-lw-10d-20261202",
+    "day": 9,
+    "source_head": "f809abf7a4e695929badfcf424ba1bc4dfc5142d",
+    "checkpoint_sha256": "4288041373db6671c04b2874c10bd1530a8ed76fbc6fc487d533e5d2482fd5ab",
+    "old_code_hash": "227026aa5b25939cf7297fc53a5a80581971f0a0ea1741269412f2d2790657fd",
+    "current_code_hash": "a4d550e785a9e8bf473bf5a7711c5e04b1d940f4a57e2e67640cf94235ea7392",
+    "instrumented_code_hash": "1a0d841e239f4b759b7ad121595b640f0d8cb72786624fe108d9a313706a643e",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "changed_scene_keys": [
+      "camp_torches=true (both)",
+      "local_lighting=off/on"
+    ],
+    "timing": "OFF then ON, same process; one run each; observation IO included; night timer excludes start diagnostics and day-end consolidation/save",
+    "checkpoint_migration": "Verify original input/code metadata, retain serialized state; only copy metadata is rebound to current source and explicit input changes"
+  },
+  "reporting": {
+    "camp_entry_radius": 1.25,
+    "time_unit": "seconds",
+    "distance_unit": "world units",
+    "gate_duration": "tick-end gate row labels the preceding interval; initial row contributes no gate duration",
+    "house_duration": "left position sample held until next position sample; no extrapolation after final row",
+    "arrival_precision": "first logged position sample, including t=0; no interpolation",
+    "blocked_definition": "executed action status contains blocked",
+    "sleep_definition": "sleeping plus capacity_sleep gates; house_idle remains separate",
+    "brightness": "schematic approximate unshadowed light extent; not observer visibility or a shadow render"
+  },
+  "start_comparison": {
+    "available_field_equality": {
+      "us": true,
+      "positions": true,
+      "yaw": true,
+      "body": true,
+      "counts": true,
+      "rng_probes": true,
+      "daylight_positions_sha256": true,
+      "houses": true,
+      "torches": true
+    },
+    "all_available_fields_equal": true,
+    "missing_fields": [],
+    "root_completed_comparison": {
+      "finished": true,
+      "start_checks": {
+        "houses": true,
+        "torches": true,
+        "positions": true,
+        "rng_probes": true,
+        "us": true,
+        "daylight_positions_sha256": true,
+        "yaw": true,
+        "body": true,
+        "counts": true
+      },
+      "same_night_start": true,
+      "scope": "Compared listed night-start fields and all reachable RNG probes, not all internal cognitive-state keys"
+    },
+    "isolated_change_comparison_supported": true,
+    "full_internal_state_or_rng_equivalence_proven": false
+  },
+  "modes": {
+    "off": {
+      "night_start_us": 149760000000,
+      "metrics": {
+        "finished": true,
+        "mode": "off",
+        "day": 9,
+        "night_start_us": 149760000000,
+        "night_end_us": 155520000000,
+        "night_seconds": 9.2375054,
+        "call_seconds": 338.101733,
+        "call_allocated_bytes": 39553254866,
+        "call_gc_seconds": 11.6981209,
+        "note": "OFF then ON, same process; one run each; observation IO included; night timer excludes start diagnostics and day-end consolidation/save"
+      },
+      "geometry_provenance": {
+        "camp": "night_start.json",
+        "houses": "night_start.json",
+        "torches": "night_start.json",
+        "radius_scale": 20,
+        "maximum_radius": 12,
+        "other_emitters": "input.scene visual_landmarks/obstacles"
+      },
+      "actors": {
+        "npc_a": {
+          "night_counts": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "executed_action_counts": {
+            "rest": 1
+          },
+          "executed_action_total": 1,
+          "status_counts": {
+            "performed": 1
+          },
+          "configured_rule_counts": {
+            "personal_house_idle": 1
+          },
+          "walk_distance": 0,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 0,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": null,
+          "first_house_entry_seconds": 0,
+          "inside_own_house_seconds": 5760,
+          "gate_seconds": {
+            "normal": 1,
+            "sleeping": 5759,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 1,
+            "sleeping": 5759
+          },
+          "sleep_gate_seconds": 5759,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            -3.6664088318950943,
+            2.3451332098804816
+          ],
+          "final_position": [
+            -3.6664088318950943,
+            2.3451332098804816
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 1,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "shape_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "lights": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "skyline_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "food_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "sampled_range": {
+              "samples": 1,
+              "mean": 0.6000000000000001,
+              "minimum": 0.6000000000000001,
+              "maximum": 0.6000000000000001
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        "npc_b": {
+          "night_counts": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 1,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 120,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5516,
+            "retrieve": 1,
+            "scan": 54,
+            "walk": 68
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 1,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 120,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5516,
+            "retrieve": 1,
+            "scan": 54,
+            "walk": 68
+          },
+          "executed_action_counts": {
+            "scan": 54,
+            "walk": 68,
+            "rest": 2,
+            "retrieve": 1,
+            "process_food": 120,
+            "eat": 1
+          },
+          "executed_action_total": 246,
+          "status_counts": {
+            "performed": 125,
+            "processing": 119,
+            "processed": 1,
+            "ate": 1
+          },
+          "configured_rule_counts": {
+            "personal_house_idle": 11
+          },
+          "walk_distance": 31.901471519568613,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 31.901471519568613,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": 71,
+          "first_house_entry_seconds": 245,
+          "inside_own_house_seconds": 5515,
+          "gate_seconds": {
+            "normal": 246,
+            "sleeping": 5514,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 246,
+            "sleeping": 5514
+          },
+          "sleep_gate_seconds": 5514,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            0.08213725996258334,
+            7.51777912442023
+          ],
+          "final_position": [
+            -1.7180156091825114,
+            2.3884389312817267
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 128,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 128,
+              "positive_fraction": 0.0390625,
+              "mean": 0.0390625
+            },
+            "shape_features": {
+              "samples": 128,
+              "positive_fraction": 0.953125,
+              "mean": 6.4296875
+            },
+            "lights": {
+              "samples": 128,
+              "positive_fraction": 0.7890625,
+              "mean": 2.3515625
+            },
+            "skyline_features": {
+              "samples": 128,
+              "positive_fraction": 0.984375,
+              "mean": 21.0234375
+            },
+            "food_visible": {
+              "samples": 128,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 128,
+              "positive_fraction": 0.046875,
+              "mean": 0.0703125
+            },
+            "sampled_range": {
+              "samples": 128,
+              "mean": 0.5999999999999999,
+              "minimum": 0.6000000000000001,
+              "maximum": 0.6000000000000001
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        "npc_c": {
+          "night_counts": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "executed_action_counts": {
+            "rest": 1
+          },
+          "executed_action_total": 1,
+          "status_counts": {
+            "performed": 1
+          },
+          "configured_rule_counts": {
+            "personal_house_idle": 1
+          },
+          "walk_distance": 0,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 0,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": null,
+          "first_house_entry_seconds": 0,
+          "inside_own_house_seconds": 5760,
+          "gate_seconds": {
+            "normal": 1,
+            "sleeping": 5759,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 1,
+            "sleeping": 5759
+          },
+          "sleep_gate_seconds": 5759,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            0.2220674528334804,
+            2.425542061836489
+          ],
+          "final_position": [
+            0.2220674528334804,
+            2.425542061836489
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 1,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "shape_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "lights": {
+              "samples": 1,
+              "positive_fraction": 1,
+              "mean": 2
+            },
+            "skyline_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "food_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "sampled_range": {
+              "samples": 1,
+              "mean": 0.6000000000000001,
+              "minimum": 0.6000000000000001,
+              "maximum": 0.6000000000000001
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        "npc_d": {
+          "night_counts": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_accept": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_accept": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "executed_action_counts": {
+            "rest": 1
+          },
+          "executed_action_total": 1,
+          "status_counts": {
+            "performed": 1
+          },
+          "configured_rule_counts": {
+            "personal_house_idle": 1
+          },
+          "walk_distance": 0,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 0,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": null,
+          "first_house_entry_seconds": 0,
+          "inside_own_house_seconds": 5760,
+          "gate_seconds": {
+            "normal": 1,
+            "sleeping": 5759,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 1,
+            "sleeping": 5759
+          },
+          "sleep_gate_seconds": 5759,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            1.869178388112723,
+            2.4618286542249352
+          ],
+          "final_position": [
+            1.869178388112723,
+            2.4618286542249352
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 1,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "shape_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "lights": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "skyline_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "food_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "sampled_range": {
+              "samples": 1,
+              "mean": 0.6000000000000001,
+              "minimum": 0.6000000000000001,
+              "maximum": 0.6000000000000001
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        }
+      }
+    },
+    "on": {
+      "night_start_us": 149760000000,
+      "metrics": {
+        "finished": true,
+        "mode": "on",
+        "day": 9,
+        "night_start_us": 149760000000,
+        "night_end_us": 155520000000,
+        "night_seconds": 6.1062014,
+        "call_seconds": 133.4640077,
+        "call_allocated_bytes": 24526925592,
+        "call_gc_seconds": 5.1568908,
+        "note": "OFF then ON, same process; one run each; observation IO included; night timer excludes start diagnostics and day-end consolidation/save"
+      },
+      "geometry_provenance": {
+        "camp": "night_start.json",
+        "houses": "night_start.json",
+        "torches": "night_start.json",
+        "radius_scale": 20,
+        "maximum_radius": 12,
+        "other_emitters": "input.scene visual_landmarks/obstacles"
+      },
+      "actors": {
+        "npc_a": {
+          "night_counts": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "executed_action_counts": {
+            "rest": 1
+          },
+          "executed_action_total": 1,
+          "status_counts": {
+            "performed": 1
+          },
+          "configured_rule_counts": {
+            "personal_house_idle": 1
+          },
+          "walk_distance": 0,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 0,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": null,
+          "first_house_entry_seconds": 0,
+          "inside_own_house_seconds": 5760,
+          "gate_seconds": {
+            "normal": 1,
+            "sleeping": 5759,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 1,
+            "sleeping": 5759
+          },
+          "sleep_gate_seconds": 5759,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            -3.6664088318950943,
+            2.3451332098804816
+          ],
+          "final_position": [
+            -3.6664088318950943,
+            2.3451332098804816
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 1,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "shape_features": {
+              "samples": 1,
+              "positive_fraction": 1,
+              "mean": 2
+            },
+            "lights": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "skyline_features": {
+              "samples": 1,
+              "positive_fraction": 1,
+              "mean": 6
+            },
+            "food_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "sampled_range": {
+              "samples": 1,
+              "mean": 5.1,
+              "minimum": 5.1,
+              "maximum": 5.1
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        "npc_b": {
+          "night_counts": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 1,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 120,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5603,
+            "retrieve": 1,
+            "scan": 2,
+            "walk": 33
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 1,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 120,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5603,
+            "retrieve": 1,
+            "scan": 2,
+            "walk": 33
+          },
+          "executed_action_counts": {
+            "walk": 33,
+            "scan": 2,
+            "rest": 65,
+            "retrieve": 1,
+            "process_food": 120,
+            "eat": 1
+          },
+          "executed_action_total": 222,
+          "status_counts": {
+            "performed": 101,
+            "processing": 119,
+            "processed": 1,
+            "ate": 1
+          },
+          "configured_rule_counts": {
+            "home_service": 64,
+            "personal_house_idle": 13
+          },
+          "walk_distance": 15.168290445725917,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 15.168290445725917,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": 23,
+          "first_house_entry_seconds": 220,
+          "inside_own_house_seconds": 5540,
+          "gate_seconds": {
+            "normal": 222,
+            "sleeping": 5538,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 222,
+            "sleeping": 5538
+          },
+          "sleep_gate_seconds": 5538,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            0.08213725996258334,
+            7.51777912442023
+          ],
+          "final_position": [
+            -1.86081553507969,
+            2.459377496972639
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 41,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 41,
+              "positive_fraction": 0.4878048780487805,
+              "mean": 0.4878048780487805
+            },
+            "shape_features": {
+              "samples": 41,
+              "positive_fraction": 1,
+              "mean": 7.585365853658536
+            },
+            "lights": {
+              "samples": 41,
+              "positive_fraction": 0.926829268292683,
+              "mean": 2.731707317073171
+            },
+            "skyline_features": {
+              "samples": 41,
+              "positive_fraction": 1,
+              "mean": 25.951219512195124
+            },
+            "food_visible": {
+              "samples": 41,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 41,
+              "positive_fraction": 0.8048780487804879,
+              "mean": 1.4390243902439024
+            },
+            "sampled_range": {
+              "samples": 41,
+              "mean": 7.490243902439025,
+              "minimum": 5.6,
+              "maximum": 9.6
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        "npc_c": {
+          "night_counts": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_counter": 0,
+            "item_decline": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "executed_action_counts": {
+            "rest": 1
+          },
+          "executed_action_total": 1,
+          "status_counts": {
+            "performed": 1
+          },
+          "configured_rule_counts": {
+            "personal_house_idle": 1
+          },
+          "walk_distance": 0,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 0,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": null,
+          "first_house_entry_seconds": 0,
+          "inside_own_house_seconds": 5760,
+          "gate_seconds": {
+            "normal": 1,
+            "sleeping": 5759,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 1,
+            "sleeping": 5759
+          },
+          "sleep_gate_seconds": 5759,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            0.2220674528334804,
+            2.425542061836489
+          ],
+          "final_position": [
+            0.2220674528334804,
+            2.425542061836489
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 1,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "shape_features": {
+              "samples": 1,
+              "positive_fraction": 1,
+              "mean": 1
+            },
+            "lights": {
+              "samples": 1,
+              "positive_fraction": 1,
+              "mean": 2
+            },
+            "skyline_features": {
+              "samples": 1,
+              "positive_fraction": 1,
+              "mean": 4
+            },
+            "food_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "sampled_range": {
+              "samples": 1,
+              "mean": 6.6,
+              "minimum": 6.6,
+              "maximum": 6.6
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        },
+        "npc_d": {
+          "night_counts": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_accept": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "night_counts_source": "end cumulative counts minus night_start.counts",
+          "cumulative_count_delta": {
+            "deposit": 0,
+            "discard_food": 0,
+            "eat": 0,
+            "fish": 0,
+            "give": 0,
+            "item_accept": 0,
+            "item_counter": 0,
+            "item_offer": 0,
+            "item_pickup": 0,
+            "observe_salt_sample": 0,
+            "pickup": 0,
+            "process_food": 0,
+            "refuse": 0,
+            "request": 0,
+            "rest": 5760,
+            "retrieve": 0,
+            "scan": 0,
+            "walk": 0
+          },
+          "executed_action_counts": {
+            "rest": 1
+          },
+          "executed_action_total": 1,
+          "status_counts": {
+            "performed": 1
+          },
+          "configured_rule_counts": {
+            "personal_house_idle": 1
+          },
+          "walk_distance": 0,
+          "walk_distance_missing_rows": 0,
+          "sampled_path_distance": 0,
+          "blocked_actions": 0,
+          "zero_displacement_walks": 0,
+          "first_camp_entry_seconds": null,
+          "first_house_entry_seconds": 0,
+          "inside_own_house_seconds": 5760,
+          "gate_seconds": {
+            "normal": 1,
+            "sleeping": 5759,
+            "house_idle": 0,
+            "paused": 0,
+            "collapsed": 0,
+            "capacity_sleep": 0
+          },
+          "gate_sample_counts": {
+            "initial": 1,
+            "normal": 1,
+            "sleeping": 5759
+          },
+          "sleep_gate_seconds": 5759,
+          "sampled_interval_seconds": 5760,
+          "position_samples": 5761,
+          "maximum_sample_gap_seconds": 1,
+          "start_position": [
+            1.869178388112723,
+            2.4618286542249352
+          ],
+          "final_position": [
+            1.869178388112723,
+            2.4618286542249352
+          ],
+          "final_us": 155520000000,
+          "final_gate": "sleeping",
+          "final_house_inside": true,
+          "visibility": {
+            "thinking_samples": 1,
+            "denominator": "logged thinking ticks only; gated actors have no observation sample",
+            "home_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "shape_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "lights": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "skyline_features": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "food_visible": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "obstacle_hits": {
+              "samples": 1,
+              "positive_fraction": 0,
+              "mean": 0
+            },
+            "sampled_range": {
+              "samples": 1,
+              "mean": 6.1,
+              "minimum": 6.1,
+              "maximum": 6.1
+            },
+            "rho": {
+              "samples": 0,
+              "mean": null,
+              "minimum": null,
+              "maximum": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "first_divergence": {
+    "positions": {
+      "seconds_from_night_start": 1,
+      "actor": "npc_b",
+      "differing_fields": [
+        "position",
+        "yaw"
+      ],
+      "off": {
+        "position": [
+          0.08213725996258334,
+          7.51777912442023
+        ],
+        "yaw": 27.970234558212525,
+        "gate": "normal",
+        "house_inside": false
+      },
+      "on": {
+        "position": [
+          0.045835415701697906,
+          7.989309708488493
+        ],
+        "yaw": -4.402360712354351,
+        "gate": "normal",
+        "house_inside": false
+      }
+    },
+    "actions": {
+      "seconds_from_night_start": 0,
+      "actor": "npc_b",
+      "differing_fields": [
+        "action",
+        "after",
+        "method"
+      ],
+      "off": {
+        "action": "scan",
+        "status": "performed",
+        "before": [
+          0.08213725996258334,
+          7.51777912442023
+        ],
+        "after": [
+          0.08213725996258334,
+          7.51777912442023
+        ],
+        "purpose": "home",
+        "method": "cue:light:bright:2",
+        "configured_rule": null,
+        "target": null
+      },
+      "on": {
+        "action": "walk",
+        "status": "performed",
+        "before": [
+          0.08213725996258334,
+          7.51777912442023
+        ],
+        "after": [
+          0.045835415701697906,
+          7.989309708488493
+        ],
+        "purpose": "home",
+        "method": "skyline_home",
+        "configured_rule": null,
+        "target": null
+      }
+    },
+    "observations": {
+      "seconds_from_night_start": 0,
+      "actor": "npc_a",
+      "differing_fields": [
+        "shape_features",
+        "skyline_features",
+        "sampled_range"
+      ],
+      "off": {
+        "home_visible": false,
+        "shape_features": 0,
+        "lights": 0,
+        "skyline_features": 0,
+        "food_visible": 0,
+        "obstacle_hits": 0,
+        "sampled_range": 0.6000000000000001,
+        "rho": "coarse"
+      },
+      "on": {
+        "home_visible": false,
+        "shape_features": 2,
+        "lights": 0,
+        "skyline_features": 6,
+        "food_visible": 0,
+        "obstacle_hits": 0,
+        "sampled_range": 5.1,
+        "rho": "coarse"
+      }
+    }
+  },
+  "actor_first_divergence": {
+    "npc_a": {
+      "positions": null,
+      "actions": null,
+      "observations": {
+        "seconds_from_night_start": 0,
+        "actor": "npc_a",
+        "differing_fields": [
+          "shape_features",
+          "skyline_features",
+          "sampled_range"
+        ],
+        "off": {
+          "home_visible": false,
+          "shape_features": 0,
+          "lights": 0,
+          "skyline_features": 0,
+          "food_visible": 0,
+          "obstacle_hits": 0,
+          "sampled_range": 0.6000000000000001,
+          "rho": "coarse"
+        },
+        "on": {
+          "home_visible": false,
+          "shape_features": 2,
+          "lights": 0,
+          "skyline_features": 6,
+          "food_visible": 0,
+          "obstacle_hits": 0,
+          "sampled_range": 5.1,
+          "rho": "coarse"
+        }
+      }
+    },
+    "npc_b": {
+      "positions": {
+        "seconds_from_night_start": 1,
+        "actor": "npc_b",
+        "differing_fields": [
+          "position",
+          "yaw"
+        ],
+        "off": {
+          "position": [
+            0.08213725996258334,
+            7.51777912442023
+          ],
+          "yaw": 27.970234558212525,
+          "gate": "normal",
+          "house_inside": false
+        },
+        "on": {
+          "position": [
+            0.045835415701697906,
+            7.989309708488493
+          ],
+          "yaw": -4.402360712354351,
+          "gate": "normal",
+          "house_inside": false
+        }
+      },
+      "actions": {
+        "seconds_from_night_start": 0,
+        "actor": "npc_b",
+        "differing_fields": [
+          "action",
+          "after",
+          "method"
+        ],
+        "off": {
+          "action": "scan",
+          "status": "performed",
+          "before": [
+            0.08213725996258334,
+            7.51777912442023
+          ],
+          "after": [
+            0.08213725996258334,
+            7.51777912442023
+          ],
+          "purpose": "home",
+          "method": "cue:light:bright:2",
+          "configured_rule": null,
+          "target": null
+        },
+        "on": {
+          "action": "walk",
+          "status": "performed",
+          "before": [
+            0.08213725996258334,
+            7.51777912442023
+          ],
+          "after": [
+            0.045835415701697906,
+            7.989309708488493
+          ],
+          "purpose": "home",
+          "method": "skyline_home",
+          "configured_rule": null,
+          "target": null
+        }
+      },
+      "observations": {
+        "seconds_from_night_start": 0,
+        "actor": "npc_b",
+        "differing_fields": [
+          "shape_features",
+          "skyline_features",
+          "obstacle_hits",
+          "sampled_range"
+        ],
+        "off": {
+          "home_visible": false,
+          "shape_features": 1,
+          "lights": 5,
+          "skyline_features": 10,
+          "food_visible": 0,
+          "obstacle_hits": 0,
+          "sampled_range": 0.6000000000000001,
+          "rho": "coarse"
+        },
+        "on": {
+          "home_visible": false,
+          "shape_features": 5,
+          "lights": 5,
+          "skyline_features": 26,
+          "food_visible": 0,
+          "obstacle_hits": 2,
+          "sampled_range": 8.6,
+          "rho": "coarse"
+        }
+      }
+    },
+    "npc_c": {
+      "positions": null,
+      "actions": null,
+      "observations": {
+        "seconds_from_night_start": 0,
+        "actor": "npc_c",
+        "differing_fields": [
+          "shape_features",
+          "skyline_features",
+          "sampled_range"
+        ],
+        "off": {
+          "home_visible": false,
+          "shape_features": 0,
+          "lights": 2,
+          "skyline_features": 0,
+          "food_visible": 0,
+          "obstacle_hits": 0,
+          "sampled_range": 0.6000000000000001,
+          "rho": "coarse"
+        },
+        "on": {
+          "home_visible": false,
+          "shape_features": 1,
+          "lights": 2,
+          "skyline_features": 4,
+          "food_visible": 0,
+          "obstacle_hits": 0,
+          "sampled_range": 6.6,
+          "rho": "coarse"
+        }
+      }
+    },
+    "npc_d": {
+      "positions": null,
+      "actions": null,
+      "observations": {
+        "seconds_from_night_start": 0,
+        "actor": "npc_d",
+        "differing_fields": [
+          "sampled_range"
+        ],
+        "off": {
+          "home_visible": false,
+          "shape_features": 0,
+          "lights": 0,
+          "skyline_features": 0,
+          "food_visible": 0,
+          "obstacle_hits": 0,
+          "sampled_range": 0.6000000000000001,
+          "rho": "coarse"
+        },
+        "on": {
+          "home_visible": false,
+          "shape_features": 0,
+          "lights": 0,
+          "skyline_features": 0,
+          "food_visible": 0,
+          "obstacle_hits": 0,
+          "sampled_range": 6.1,
+          "rho": "coarse"
+        }
+      }
+    }
+  }
+}
