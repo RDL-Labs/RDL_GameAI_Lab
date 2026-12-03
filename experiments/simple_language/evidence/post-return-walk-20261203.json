@@ -1,0 +1,6505 @@
+{
+  "scope": "Saved-output reconstruction only; simulator and source unchanged.",
+  "definitions": {
+    "walk": "Executed walk ticks (one simulation second each), including blocked attempts; not distance or measured CPU time.",
+    "return": "Crossing into radius 1.25 around shared home. Neither unloading nor personal-house arrival.",
+    "after_return": "First observed boundary return that day until day end. Includes subsequent departures and new activities.",
+    "after_unload": "First/last positive unloading that day until day end. No unload that day means null, not zero-duration successful return.",
+    "inside_walk": "Action-start occupancy reconstructed from observed crossings at tick completion; the entering step belongs outside and exiting step inside.",
+    "house": "Personal-house idle transition and personal_house_return executed method, distinct from shared-home crossings.",
+    "limits": "No continuous positions, causal source comparison or new wall-time measurement. First-day training is separated. Within-day windows do not cover next-day walking."
+  },
+  "validation": {
+    "actor_days": 120,
+    "all_action_counts_exact": true,
+    "all_home_counts_exact": true,
+    "crossing_order_and_positions_consistent": true,
+    "all_house_arrival_records_match_counter_deltas": true
+  },
+  "source_head": "f93077e",
+  "runs": [
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-requested-lw-10d-20261202",
+      "seed": 20261007,
+      "all_days": {
+        "actor_days": 40,
+        "walk": 24790,
+        "house_wake_episode_walk": {
+          "pending_work": 1449,
+          "communication": 27,
+          "body": 564
+        },
+        "inside_common_home_walk": 535,
+        "outside_common_home_walk": 24255,
+        "after_first_return_walk": 19618,
+        "after_first_unload_walk": 6516,
+        "after_last_unload_walk": 5559,
+        "no_unload_actor_days": 4,
+        "no_unload_days_walk": 447,
+        "house_return_walk": 546,
+        "after_first_house_idle_walk": 2040,
+        "first_unload_to_house_walk": 4658,
+        "returns": 218,
+        "empty_returns": 167,
+        "unloads": 48,
+        "unloaded_units": 68
+      },
+      "ordinary_days_2_to_10": {
+        "actor_days": 36,
+        "walk": 21835,
+        "house_wake_episode_walk": {
+          "communication": 27,
+          "pending_work": 16,
+          "body": 564
+        },
+        "inside_common_home_walk": 418,
+        "outside_common_home_walk": 21417,
+        "after_first_return_walk": 17506,
+        "after_first_unload_walk": 4439,
+        "after_last_unload_walk": 4058,
+        "no_unload_actor_days": 4,
+        "no_unload_days_walk": 447,
+        "house_return_walk": 475,
+        "after_first_house_idle_walk": 607,
+        "first_unload_to_house_walk": 4014,
+        "returns": 187,
+        "empty_returns": 149,
+        "unloads": 39,
+        "unloaded_units": 54
+      },
+      "actor_days": [
+        {
+          "day": 1,
+          "actor": "npc_a",
+          "walk": 1882,
+          "home_counts": {
+            "departures": 11,
+            "returns": 10,
+            "unload_count": 3,
+            "unloaded_units": 4
+          },
+          "first_return_tick": 4091,
+          "first_unload_tick": 4092,
+          "last_unload_tick": 8564,
+          "after_first_return_walk": 1614,
+          "after_first_unload_walk": 1614,
+          "after_last_unload_walk": 1391,
+          "house_walk": 24,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": 1401,
+          "house_wake_episodes": [
+            {
+              "at_tick": 8367,
+              "until_tick": 8773,
+              "reason": "pending_work",
+              "walk": 22,
+              "walk_purposes": {
+                "home": 22
+              },
+              "walk_rules": {
+                "camp_trade_calls": 12,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 22,
+                "scan": 370,
+                "retrieve": 2,
+                "eat": 1,
+                "item_counter": 2,
+                "item_decline": 2,
+                "give": 1,
+                "request": 1,
+                "rest": 2,
+                "deposit": 1,
+                "item_offer": 2
+              }
+            },
+            {
+              "at_tick": 9375,
+              "until_tick": 17280,
+              "reason": "pending_work",
+              "walk": 1379,
+              "walk_purposes": {
+                "home": 1322,
+                "food": 57
+              },
+              "walk_rules": {
+                "camp_trade_calls": 12,
+                "fire_rest": 5,
+                "none": 1362
+              },
+              "pickup_success": 5,
+              "fish_success": 0,
+              "actions": {
+                "walk": 1379,
+                "scan": 1068,
+                "rest": 5444,
+                "item_offer": 1,
+                "pickup": 5,
+                "eat": 4,
+                "item_pickup": 4
+              }
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "actor": "npc_b",
+          "walk": 296,
+          "home_counts": {
+            "departures": 6,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 4055,
+          "first_unload_tick": 8581,
+          "last_unload_tick": 8581,
+          "after_first_return_walk": 79,
+          "after_first_unload_walk": 44,
+          "after_last_unload_walk": 44,
+          "house_walk": 28,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 32,
+          "house_wake_episodes": [
+            {
+              "at_tick": 8698,
+              "until_tick": 8770,
+              "reason": "pending_work",
+              "walk": 16,
+              "walk_purposes": {
+                "home": 16
+              },
+              "walk_rules": {
+                "camp_trade_calls": 8,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 16,
+                "scan": 55,
+                "item_decline": 1
+              }
+            },
+            {
+              "at_tick": 9389,
+              "until_tick": 9514,
+              "reason": "pending_work",
+              "walk": 16,
+              "walk_purposes": {
+                "home": 16
+              },
+              "walk_rules": {
+                "camp_trade_calls": 8,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 16,
+                "scan": 43,
+                "item_counter": 2,
+                "rest": 64
+              }
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "actor": "npc_c",
+          "walk": 202,
+          "home_counts": {
+            "departures": 5,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 4013,
+          "first_unload_tick": 9373,
+          "last_unload_tick": 9373,
+          "after_first_return_walk": 20,
+          "after_first_unload_walk": 20,
+          "after_last_unload_walk": 20,
+          "house_walk": 7,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 1,
+          "actor": "npc_d",
+          "walk": 575,
+          "home_counts": {
+            "departures": 13,
+            "returns": 12,
+            "unload_count": 4,
+            "unloaded_units": 7
+          },
+          "first_return_tick": 4020,
+          "first_unload_tick": 4021,
+          "last_unload_tick": 8859,
+          "after_first_return_walk": 399,
+          "after_first_unload_walk": 399,
+          "after_last_unload_walk": 46,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_a",
+          "walk": 289,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 2,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 437,
+          "first_unload_tick": 1222,
+          "last_unload_tick": 1490,
+          "after_first_return_walk": 274,
+          "after_first_unload_walk": 274,
+          "after_last_unload_walk": 145,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_b",
+          "walk": 148,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 13,
+          "first_unload_tick": 435,
+          "last_unload_tick": 435,
+          "after_first_return_walk": 138,
+          "after_first_unload_walk": 101,
+          "after_last_unload_walk": 101,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_c",
+          "walk": 295,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 56,
+          "first_unload_tick": 1600,
+          "last_unload_tick": 1600,
+          "after_first_return_walk": 262,
+          "after_first_unload_walk": 108,
+          "after_last_unload_walk": 108,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_d",
+          "walk": 304,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 79,
+          "first_unload_tick": 81,
+          "last_unload_tick": 81,
+          "after_first_return_walk": 240,
+          "after_first_unload_walk": 240,
+          "after_last_unload_walk": 240,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 3,
+          "actor": "npc_a",
+          "walk": 674,
+          "home_counts": {
+            "departures": 13,
+            "returns": 13,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 25,
+          "first_unload_tick": 2401,
+          "last_unload_tick": 2401,
+          "after_first_return_walk": 655,
+          "after_first_unload_walk": 317,
+          "after_last_unload_walk": 317,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 3,
+          "actor": "npc_b",
+          "walk": 181,
+          "home_counts": {
+            "departures": 7,
+            "returns": 7,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 8,
+          "first_unload_tick": 58,
+          "last_unload_tick": 58,
+          "after_first_return_walk": 174,
+          "after_first_unload_walk": 135,
+          "after_last_unload_walk": 135,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 3,
+          "actor": "npc_c",
+          "walk": 1447,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 183,
+          "first_unload_tick": 184,
+          "last_unload_tick": 184,
+          "after_first_return_walk": 1282,
+          "after_first_unload_walk": 1282,
+          "after_last_unload_walk": 1282,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 3,
+          "actor": "npc_d",
+          "walk": 180,
+          "home_counts": {
+            "departures": 2,
+            "returns": 2,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 118,
+          "first_unload_tick": 120,
+          "last_unload_tick": 120,
+          "after_first_return_walk": 79,
+          "after_first_unload_walk": 79,
+          "after_last_unload_walk": 79,
+          "house_walk": 9,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_a",
+          "walk": 1952,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 27,
+          "first_unload_tick": 2664,
+          "last_unload_tick": 2916,
+          "after_first_return_walk": 1936,
+          "after_first_unload_walk": 40,
+          "after_last_unload_walk": 40,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_b",
+          "walk": 130,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 43,
+          "first_unload_tick": 99,
+          "last_unload_tick": 99,
+          "after_first_return_walk": 91,
+          "after_first_unload_walk": 39,
+          "after_last_unload_walk": 39,
+          "house_walk": 20,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 27,
+          "house_wake_episodes": [
+            {
+              "at_tick": 321,
+              "until_tick": 361,
+              "reason": "communication",
+              "walk": 27,
+              "walk_purposes": {
+                "home": 27
+              },
+              "walk_rules": {
+                "none": 19,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "refuse": 1,
+                "walk": 27,
+                "rest": 12
+              }
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "actor": "npc_c",
+          "walk": 1446,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 622,
+          "first_unload_tick": 2202,
+          "last_unload_tick": 2202,
+          "after_first_return_walk": 1122,
+          "after_first_unload_walk": 25,
+          "after_last_unload_walk": 25,
+          "house_walk": 17,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 16,
+          "house_wake_episodes": [
+            {
+              "at_tick": 2651,
+              "until_tick": 2923,
+              "reason": "pending_work",
+              "walk": 16,
+              "walk_purposes": {
+                "home": 16
+              },
+              "walk_rules": {
+                "none": 8,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "rest": 256,
+                "walk": 16
+              }
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "actor": "npc_d",
+          "walk": 176,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 180,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 11,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_a",
+          "walk": 617,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 619,
+          "first_unload_tick": 958,
+          "last_unload_tick": 958,
+          "after_first_return_walk": 61,
+          "after_first_unload_walk": 39,
+          "after_last_unload_walk": 39,
+          "house_walk": 14,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_b",
+          "walk": 109,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 13,
+          "first_unload_tick": 38,
+          "last_unload_tick": 38,
+          "after_first_return_walk": 98,
+          "after_first_unload_walk": 75,
+          "after_last_unload_walk": 75,
+          "house_walk": 21,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 64,
+          "house_wake_episodes": [
+            {
+              "at_tick": 3502,
+              "until_tick": 3689,
+              "reason": "body",
+              "walk": 64,
+              "walk_purposes": {
+                "home": 64
+              },
+              "walk_rules": {
+                "none": 54,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 64,
+                "scan": 1,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "actor": "npc_c",
+          "walk": 249,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 1124,
+          "first_unload_tick": 1514,
+          "last_unload_tick": 1514,
+          "after_first_return_walk": 205,
+          "after_first_unload_walk": 48,
+          "after_last_unload_walk": 48,
+          "house_walk": 13,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_d",
+          "walk": 489,
+          "home_counts": {
+            "departures": 10,
+            "returns": 10,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 367,
+          "first_unload_tick": 368,
+          "last_unload_tick": 1435,
+          "after_first_return_walk": 166,
+          "after_first_unload_walk": 166,
+          "after_last_unload_walk": 74,
+          "house_walk": 21,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 65,
+          "house_wake_episodes": [
+            {
+              "at_tick": 3095,
+              "until_tick": 6354,
+              "reason": "body",
+              "walk": 65,
+              "walk_purposes": {
+                "home": 65
+              },
+              "walk_rules": {
+                "none": 45,
+                "fire_rest": 8,
+                "personal_house_idle": 12
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 65,
+                "scan": 13,
+                "retrieve": 2,
+                "eat": 2,
+                "rest": 3057,
+                "process_food": 120
+              }
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "actor": "npc_a",
+          "walk": 114,
+          "home_counts": {
+            "departures": 2,
+            "returns": 2,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 9,
+          "first_unload_tick": 209,
+          "last_unload_tick": 209,
+          "after_first_return_walk": 105,
+          "after_first_unload_walk": 14,
+          "after_last_unload_walk": 14,
+          "house_walk": 14,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 6,
+          "actor": "npc_b",
+          "walk": 198,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 8,
+          "first_unload_tick": 10434,
+          "last_unload_tick": 10434,
+          "after_first_return_walk": 190,
+          "after_first_unload_walk": 52,
+          "after_last_unload_walk": 52,
+          "house_walk": 15,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 182,
+          "house_wake_episodes": [
+            {
+              "at_tick": 9921,
+              "until_tick": 10874,
+              "reason": "body",
+              "walk": 182,
+              "walk_purposes": {
+                "food": 73,
+                "home": 109
+              },
+              "walk_rules": {
+                "none": 171,
+                "fire_rest": 4,
+                "personal_house_idle": 7
+              },
+              "pickup_success": 1,
+              "fish_success": 0,
+              "actions": {
+                "scan": 7,
+                "walk": 182,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1,
+                "rest": 640,
+                "pickup": 1,
+                "deposit": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "actor": "npc_c",
+          "walk": 2109,
+          "home_counts": {
+            "departures": 10,
+            "returns": 10,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 645,
+          "first_unload_tick": 4185,
+          "last_unload_tick": 4185,
+          "after_first_return_walk": 1665,
+          "after_first_unload_walk": 216,
+          "after_last_unload_walk": 216,
+          "house_walk": 13,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 6,
+          "actor": "npc_d",
+          "walk": 226,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 242,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 8,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_a",
+          "walk": 23,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 14,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 11,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_b",
+          "walk": 389,
+          "home_counts": {
+            "departures": 14,
+            "returns": 14,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 30,
+          "first_unload_tick": 573,
+          "last_unload_tick": 573,
+          "after_first_return_walk": 362,
+          "after_first_unload_walk": 226,
+          "after_last_unload_walk": 226,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_c",
+          "walk": 1873,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 2,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 774,
+          "first_unload_tick": 2719,
+          "last_unload_tick": 4294,
+          "after_first_return_walk": 1756,
+          "after_first_unload_walk": 141,
+          "after_last_unload_walk": 12,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_d",
+          "walk": 132,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 10,
+          "first_unload_tick": 224,
+          "last_unload_tick": 483,
+          "after_first_return_walk": 124,
+          "after_first_unload_walk": 37,
+          "after_last_unload_walk": 37,
+          "house_walk": 15,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 30,
+          "house_wake_episodes": [
+            {
+              "at_tick": 9711,
+              "until_tick": 10323,
+              "reason": "body",
+              "walk": 30,
+              "walk_purposes": {
+                "home": 28,
+                "food": 2
+              },
+              "walk_rules": {
+                "none": 20,
+                "fire_rest": 2,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 30,
+                "scan": 12,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1,
+                "rest": 448
+              }
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "actor": "npc_a",
+          "walk": 155,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 10,
+          "first_unload_tick": 305,
+          "last_unload_tick": 305,
+          "after_first_return_walk": 146,
+          "after_first_unload_walk": 111,
+          "after_last_unload_walk": 111,
+          "house_walk": 28,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 97,
+          "house_wake_episodes": [
+            {
+              "at_tick": 9854,
+              "until_tick": 10522,
+              "reason": "body",
+              "walk": 97,
+              "walk_purposes": {
+                "food": 54,
+                "home": 43
+              },
+              "walk_rules": {
+                "none": 82,
+                "fire_rest": 1,
+                "personal_house_idle": 14
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 97,
+                "scan": 1,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1,
+                "rest": 448
+              }
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "actor": "npc_b",
+          "walk": 321,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 25,
+          "first_unload_tick": 407,
+          "last_unload_tick": 407,
+          "after_first_return_walk": 300,
+          "after_first_unload_walk": 27,
+          "after_last_unload_walk": 27,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_c",
+          "walk": 1230,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 400,
+          "first_unload_tick": 1595,
+          "last_unload_tick": 1595,
+          "after_first_return_walk": 891,
+          "after_first_unload_walk": 36,
+          "after_last_unload_walk": 36,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_d",
+          "walk": 109,
+          "home_counts": {
+            "departures": 2,
+            "returns": 2,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 27,
+          "first_unload_tick": 28,
+          "last_unload_tick": 28,
+          "after_first_return_walk": 83,
+          "after_first_unload_walk": 83,
+          "after_last_unload_walk": 83,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_a",
+          "walk": 22,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 11,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 11,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_b",
+          "walk": 331,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 12,
+          "first_unload_tick": 824,
+          "last_unload_tick": 824,
+          "after_first_return_walk": 320,
+          "after_first_unload_walk": 28,
+          "after_last_unload_walk": 28,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_c",
+          "walk": 1671,
+          "home_counts": {
+            "departures": 10,
+            "returns": 10,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 18,
+          "first_unload_tick": 2345,
+          "last_unload_tick": 2345,
+          "after_first_return_walk": 1661,
+          "after_first_unload_walk": 61,
+          "after_last_unload_walk": 61,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_d",
+          "walk": 142,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 32,
+          "first_unload_tick": 33,
+          "last_unload_tick": 33,
+          "after_first_return_walk": 112,
+          "after_first_unload_walk": 112,
+          "after_last_unload_walk": 112,
+          "house_walk": 20,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 102,
+          "house_wake_episodes": [
+            {
+              "at_tick": 10327,
+              "until_tick": 10885,
+              "reason": "body",
+              "walk": 102,
+              "walk_purposes": {
+                "food": 51,
+                "home": 51
+              },
+              "walk_rules": {
+                "none": 88,
+                "fire_rest": 4,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 1,
+              "fish_success": 0,
+              "actions": {
+                "walk": 102,
+                "rest": 449,
+                "scan": 5,
+                "pickup": 1,
+                "eat": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "actor": "npc_a",
+          "walk": 142,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 10,
+          "first_unload_tick": 36,
+          "last_unload_tick": 62,
+          "after_first_return_walk": 133,
+          "after_first_unload_walk": 109,
+          "after_last_unload_walk": 109,
+          "house_walk": 24,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 24,
+          "house_wake_episodes": [
+            {
+              "at_tick": 9725,
+              "until_tick": 10321,
+              "reason": "body",
+              "walk": 24,
+              "walk_purposes": {
+                "home": 24
+              },
+              "walk_rules": {
+                "none": 13,
+                "fire_rest": 1,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 24,
+                "scan": 2,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1,
+                "rest": 448
+              }
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "actor": "npc_b",
+          "walk": 167,
+          "home_counts": {
+            "departures": 7,
+            "returns": 7,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 10,
+          "first_unload_tick": 184,
+          "last_unload_tick": 184,
+          "after_first_return_walk": 157,
+          "after_first_unload_walk": 26,
+          "after_last_unload_walk": 26,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_c",
+          "walk": 3685,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 1207,
+          "first_unload_tick": 4080,
+          "last_unload_tick": 4080,
+          "after_first_return_walk": 2573,
+          "after_first_unload_walk": 113,
+          "after_last_unload_walk": 113,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_d",
+          "walk": 110,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 7,
+          "first_unload_tick": 478,
+          "last_unload_tick": 966,
+          "after_first_return_walk": 104,
+          "after_first_unload_walk": 79,
+          "after_last_unload_walk": 48,
+          "house_walk": 9,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-lw-10d-20261202",
+      "seed": 20261007,
+      "all_days": {
+        "actor_days": 40,
+        "walk": 84350,
+        "house_wake_episode_walk": {
+          "pending_work": 277,
+          "body": 324,
+          "communication": 134
+        },
+        "inside_common_home_walk": 1026,
+        "outside_common_home_walk": 83324,
+        "after_first_return_walk": 73407,
+        "after_first_unload_walk": 14444,
+        "after_last_unload_walk": 11078,
+        "no_unload_actor_days": 10,
+        "no_unload_days_walk": 44210,
+        "house_return_walk": 452,
+        "after_first_house_idle_walk": 735,
+        "first_unload_to_house_walk": 13843,
+        "returns": 331,
+        "empty_returns": 183,
+        "unloads": 49,
+        "unloaded_units": 66
+      },
+      "ordinary_days_2_to_10": {
+        "actor_days": 36,
+        "walk": 82202,
+        "house_wake_episode_walk": {
+          "body": 324,
+          "communication": 134
+        },
+        "inside_common_home_walk": 595,
+        "outside_common_home_walk": 81607,
+        "after_first_return_walk": 72102,
+        "after_first_unload_walk": 13461,
+        "after_last_unload_walk": 10717,
+        "no_unload_actor_days": 10,
+        "no_unload_days_walk": 44210,
+        "house_return_walk": 384,
+        "after_first_house_idle_walk": 458,
+        "first_unload_to_house_walk": 13137,
+        "returns": 198,
+        "empty_returns": 167,
+        "unloads": 33,
+        "unloaded_units": 47
+      },
+      "actor_days": [
+        {
+          "day": 1,
+          "actor": "npc_a",
+          "walk": 758,
+          "home_counts": {
+            "departures": 15,
+            "returns": 14,
+            "unload_count": 5,
+            "unloaded_units": 6
+          },
+          "first_return_tick": 4091,
+          "first_unload_tick": 4092,
+          "last_unload_tick": 9727,
+          "after_first_return_walk": 490,
+          "after_first_unload_walk": 490,
+          "after_last_unload_walk": 204,
+          "house_walk": 39,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 277,
+          "house_wake_episodes": [
+            {
+              "at_tick": 8684,
+              "until_tick": 9625,
+              "reason": "pending_work",
+              "walk": 46,
+              "walk_purposes": {
+                "home": 46
+              },
+              "walk_rules": {
+                "camp_trade_calls": 32,
+                "personal_house_idle": 14
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 46,
+                "scan": 873,
+                "retrieve": 6,
+                "eat": 1,
+                "give": 5,
+                "refuse": 1,
+                "deposit": 2,
+                "item_counter": 2,
+                "item_decline": 2,
+                "request": 1,
+                "rest": 1,
+                "item_offer": 1
+              }
+            },
+            {
+              "at_tick": 9658,
+              "until_tick": 11599,
+              "reason": "pending_work",
+              "walk": 231,
+              "walk_purposes": {
+                "home": 231
+              },
+              "walk_rules": {
+                "camp_trade_calls": 14,
+                "fire_rest": 13,
+                "none": 193,
+                "personal_house_idle": 11
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 231,
+                "scan": 103,
+                "item_offer": 2,
+                "rest": 1478,
+                "deposit": 1,
+                "retrieve": 2,
+                "give": 1,
+                "item_counter": 1,
+                "item_decline": 1,
+                "process_food": 120,
+                "eat": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "actor": "npc_b",
+          "walk": 546,
+          "home_counts": {
+            "departures": 57,
+            "returns": 56,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 4055,
+          "first_unload_tick": 9132,
+          "last_unload_tick": 9327,
+          "after_first_return_walk": 329,
+          "after_first_unload_walk": 55,
+          "after_last_unload_walk": 13,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 1,
+          "actor": "npc_c",
+          "walk": 265,
+          "home_counts": {
+            "departures": 18,
+            "returns": 17,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 4013,
+          "first_unload_tick": 9588,
+          "last_unload_tick": 9653,
+          "after_first_return_walk": 83,
+          "after_first_unload_walk": 35,
+          "after_last_unload_walk": 15,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 1,
+          "actor": "npc_d",
+          "walk": 579,
+          "home_counts": {
+            "departures": 47,
+            "returns": 46,
+            "unload_count": 7,
+            "unloaded_units": 9
+          },
+          "first_return_tick": 4020,
+          "first_unload_tick": 4021,
+          "last_unload_tick": 10412,
+          "after_first_return_walk": 403,
+          "after_first_unload_walk": 403,
+          "after_last_unload_walk": 129,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_a",
+          "walk": 204,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 3,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 218,
+          "first_unload_tick": 241,
+          "last_unload_tick": 811,
+          "after_first_return_walk": 28,
+          "after_first_unload_walk": 28,
+          "after_last_unload_walk": 21,
+          "house_walk": 14,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_b",
+          "walk": 305,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 3,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 240,
+          "first_unload_tick": 242,
+          "last_unload_tick": 1927,
+          "after_first_return_walk": 109,
+          "after_first_unload_walk": 109,
+          "after_last_unload_walk": 12,
+          "house_walk": 14,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_c",
+          "walk": 542,
+          "home_counts": {
+            "departures": 7,
+            "returns": 7,
+            "unload_count": 2,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 171,
+          "first_unload_tick": 623,
+          "last_unload_tick": 905,
+          "after_first_return_walk": 474,
+          "after_first_unload_walk": 371,
+          "after_last_unload_walk": 350,
+          "house_walk": 9,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_d",
+          "walk": 335,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 373,
+          "first_unload_tick": 375,
+          "last_unload_tick": 375,
+          "after_first_return_walk": 7,
+          "after_first_unload_walk": 7,
+          "after_last_unload_walk": 7,
+          "house_walk": 7,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 3,
+          "actor": "npc_a",
+          "walk": 461,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 508,
+          "first_unload_tick": 509,
+          "last_unload_tick": 509,
+          "after_first_return_walk": 19,
+          "after_first_unload_walk": 19,
+          "after_last_unload_walk": 19,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 3,
+          "actor": "npc_b",
+          "walk": 479,
+          "home_counts": {
+            "departures": 12,
+            "returns": 12,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 8,
+          "first_unload_tick": 254,
+          "last_unload_tick": 254,
+          "after_first_return_walk": 471,
+          "after_first_unload_walk": 263,
+          "after_last_unload_walk": 263,
+          "house_walk": 21,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 249,
+          "house_wake_episodes": [
+            {
+              "at_tick": 4020,
+              "until_tick": 7965,
+              "reason": "body",
+              "walk": 249,
+              "walk_purposes": {
+                "home": 229,
+                "food": 20
+              },
+              "walk_rules": {
+                "none": 227,
+                "fire_rest": 11,
+                "personal_house_idle": 11
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "scan": 85,
+                "walk": 249,
+                "retrieve": 3,
+                "process_food": 120,
+                "eat": 3,
+                "rest": 3485
+              }
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "actor": "npc_c",
+          "walk": 3758,
+          "home_counts": {
+            "departures": 2,
+            "returns": 2,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 28,
+          "first_unload_tick": 29,
+          "last_unload_tick": 29,
+          "after_first_return_walk": 3731,
+          "after_first_unload_walk": 3731,
+          "after_last_unload_walk": 3731,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 3,
+          "actor": "npc_d",
+          "walk": 590,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 82,
+          "first_unload_tick": 671,
+          "last_unload_tick": 671,
+          "after_first_return_walk": 516,
+          "after_first_unload_walk": 131,
+          "after_last_unload_walk": 131,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_a",
+          "walk": 325,
+          "home_counts": {
+            "departures": 10,
+            "returns": 10,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 9,
+          "first_unload_tick": 53,
+          "last_unload_tick": 53,
+          "after_first_return_walk": 317,
+          "after_first_unload_walk": 285,
+          "after_last_unload_walk": 285,
+          "house_walk": 13,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_b",
+          "walk": 266,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 340,
+          "first_unload_tick": 341,
+          "last_unload_tick": 341,
+          "after_first_return_walk": 12,
+          "after_first_unload_walk": 12,
+          "after_last_unload_walk": 12,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_c",
+          "walk": 3527,
+          "home_counts": {
+            "departures": 7,
+            "returns": 7,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 146,
+          "first_unload_tick": 1553,
+          "last_unload_tick": 5078,
+          "after_first_return_walk": 3416,
+          "after_first_unload_walk": 2554,
+          "after_last_unload_walk": 12,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_d",
+          "walk": 75,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 85,
+          "first_unload_tick": 86,
+          "last_unload_tick": 86,
+          "after_first_return_walk": 8,
+          "after_first_unload_walk": 8,
+          "after_last_unload_walk": 8,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_a",
+          "walk": 1745,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 388,
+          "first_unload_tick": 1616,
+          "last_unload_tick": 1616,
+          "after_first_return_walk": 1458,
+          "after_first_unload_walk": 421,
+          "after_last_unload_walk": 421,
+          "house_walk": 14,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_b",
+          "walk": 148,
+          "home_counts": {
+            "departures": 2,
+            "returns": 2,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 88,
+          "first_unload_tick": 148,
+          "last_unload_tick": 148,
+          "after_first_return_walk": 68,
+          "after_first_unload_walk": 11,
+          "after_last_unload_walk": 11,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_c",
+          "walk": 1927,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 1162,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 876,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_d",
+          "walk": 189,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 273,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 9,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 9,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 6,
+          "actor": "npc_a",
+          "walk": 2689,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 1126,
+          "first_unload_tick": 2989,
+          "last_unload_tick": 2989,
+          "after_first_return_walk": 1770,
+          "after_first_unload_walk": 206,
+          "after_last_unload_walk": 206,
+          "house_walk": 15,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 6,
+          "actor": "npc_b",
+          "walk": 225,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 9,
+          "first_unload_tick": 3523,
+          "last_unload_tick": 3523,
+          "after_first_return_walk": 217,
+          "after_first_unload_walk": 85,
+          "after_last_unload_walk": 85,
+          "house_walk": 29,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 209,
+          "house_wake_episodes": [
+            {
+              "at_tick": 3274,
+              "until_tick": 3540,
+              "reason": "communication",
+              "walk": 134,
+              "walk_purposes": {
+                "food": 42,
+                "home": 92
+              },
+              "walk_rules": {
+                "none": 124,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 2,
+              "fish_success": 0,
+              "actions": {
+                "refuse": 1,
+                "scan": 121,
+                "walk": 134,
+                "pickup": 2,
+                "deposit": 1,
+                "rest": 7
+              }
+            },
+            {
+              "at_tick": 11330,
+              "until_tick": 11529,
+              "reason": "body",
+              "walk": 75,
+              "walk_purposes": {
+                "home": 75
+              },
+              "walk_rules": {
+                "none": 64,
+                "personal_house_idle": 11
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 75,
+                "scan": 2,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "actor": "npc_c",
+          "walk": 1715,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 1623,
+          "first_unload_tick": 5392,
+          "last_unload_tick": 5392,
+          "after_first_return_walk": 1660,
+          "after_first_unload_walk": 135,
+          "after_last_unload_walk": 135,
+          "house_walk": 13,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 6,
+          "actor": "npc_d",
+          "walk": 1877,
+          "home_counts": {
+            "departures": 10,
+            "returns": 10,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 395,
+          "first_unload_tick": 3496,
+          "last_unload_tick": 3496,
+          "after_first_return_walk": 1709,
+          "after_first_unload_walk": 160,
+          "after_last_unload_walk": 160,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_a",
+          "walk": 5631,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 2,
+            "unloaded_units": 4
+          },
+          "first_return_tick": 22,
+          "first_unload_tick": 9088,
+          "last_unload_tick": 9335,
+          "after_first_return_walk": 5615,
+          "after_first_unload_walk": 315,
+          "after_last_unload_walk": 238,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_b",
+          "walk": 1024,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 131,
+          "first_unload_tick": 1856,
+          "last_unload_tick": 1856,
+          "after_first_return_walk": 947,
+          "after_first_unload_walk": 16,
+          "after_last_unload_walk": 16,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_c",
+          "walk": 238,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 11,
+          "first_unload_tick": 92,
+          "last_unload_tick": 92,
+          "after_first_return_walk": 228,
+          "after_first_unload_walk": 179,
+          "after_last_unload_walk": 179,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_d",
+          "walk": 1332,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 69,
+          "first_unload_tick": 1424,
+          "last_unload_tick": 1424,
+          "after_first_return_walk": 1267,
+          "after_first_unload_walk": 527,
+          "after_last_unload_walk": 527,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_a",
+          "walk": 1825,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 2006,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 14,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 14,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_b",
+          "walk": 9096,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 9,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 9087,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_c",
+          "walk": 2506,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 465,
+          "first_unload_tick": 2986,
+          "last_unload_tick": 2986,
+          "after_first_return_walk": 2084,
+          "after_first_unload_walk": 43,
+          "after_last_unload_walk": 43,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_d",
+          "walk": 138,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 144,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 8,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_a",
+          "walk": 3037,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 263,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 2893,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_b",
+          "walk": 9876,
+          "home_counts": {
+            "departures": 10,
+            "returns": 11,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 65,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 9826,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_c",
+          "walk": 10630,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 1577,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 9171,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_d",
+          "walk": 22,
+          "home_counts": {
+            "departures": 1,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 15,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 7,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 7,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_a",
+          "walk": 5944,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 8133,
+          "first_unload_tick": 10902,
+          "last_unload_tick": 10902,
+          "after_first_return_walk": 5205,
+          "after_first_unload_walk": 3312,
+          "after_last_unload_walk": 3312,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_b",
+          "walk": 891,
+          "home_counts": {
+            "departures": 15,
+            "returns": 14,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 84,
+          "first_unload_tick": 3219,
+          "last_unload_tick": 3219,
+          "after_first_return_walk": 815,
+          "after_first_unload_walk": 410,
+          "after_last_unload_walk": 410,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_c",
+          "walk": 7470,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 1775,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 7306,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_d",
+          "walk": 1160,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 439,
+          "first_unload_tick": 1306,
+          "last_unload_tick": 1306,
+          "after_first_return_walk": 754,
+          "after_first_unload_walk": 123,
+          "after_last_unload_walk": 123,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+      "seed": 20261008,
+      "all_days": {
+        "actor_days": 40,
+        "walk": 89705,
+        "house_wake_episode_walk": {
+          "pending_work": 2131,
+          "body": 8335,
+          "communication": 82
+        },
+        "inside_common_home_walk": 825,
+        "outside_common_home_walk": 88880,
+        "after_first_return_walk": 77578,
+        "after_first_unload_walk": 9816,
+        "after_last_unload_walk": 6582,
+        "no_unload_actor_days": 6,
+        "no_unload_days_walk": 34210,
+        "house_return_walk": 578,
+        "after_first_house_idle_walk": 10548,
+        "first_unload_to_house_walk": 8432,
+        "returns": 265,
+        "empty_returns": 216,
+        "unloads": 48,
+        "unloaded_units": 86
+      },
+      "ordinary_days_2_to_10": {
+        "actor_days": 36,
+        "walk": 87770,
+        "house_wake_episode_walk": {
+          "pending_work": 1725,
+          "body": 8335,
+          "communication": 82
+        },
+        "inside_common_home_walk": 745,
+        "outside_common_home_walk": 87025,
+        "after_first_return_walk": 76409,
+        "after_first_unload_walk": 8672,
+        "after_last_unload_walk": 6461,
+        "no_unload_actor_days": 6,
+        "no_unload_days_walk": 34210,
+        "house_return_walk": 511,
+        "after_first_house_idle_walk": 10142,
+        "first_unload_to_house_walk": 7694,
+        "returns": 243,
+        "empty_returns": 204,
+        "unloads": 38,
+        "unloaded_units": 70
+      },
+      "actor_days": [
+        {
+          "day": 1,
+          "actor": "npc_a",
+          "walk": 654,
+          "home_counts": {
+            "departures": 6,
+            "returns": 5,
+            "unload_count": 2,
+            "unloaded_units": 4
+          },
+          "first_return_tick": 4019,
+          "first_unload_tick": 9758,
+          "last_unload_tick": 10345,
+          "after_first_return_walk": 462,
+          "after_first_unload_walk": 453,
+          "after_last_unload_walk": 39,
+          "house_walk": 26,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 20,
+          "house_wake_episodes": [
+            {
+              "at_tick": 11318,
+              "until_tick": 11532,
+              "reason": "pending_work",
+              "walk": 20,
+              "walk_purposes": {
+                "home": 20
+              },
+              "walk_rules": {
+                "camp_trade_calls": 10,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 20,
+                "scan": 126,
+                "rest": 66,
+                "retrieve": 1,
+                "eat": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "actor": "npc_b",
+          "walk": 571,
+          "home_counts": {
+            "departures": 9,
+            "returns": 8,
+            "unload_count": 4,
+            "unloaded_units": 7
+          },
+          "first_return_tick": 4016,
+          "first_unload_tick": 4017,
+          "last_unload_tick": 9881,
+          "after_first_return_walk": 398,
+          "after_first_unload_walk": 398,
+          "after_last_unload_walk": 22,
+          "house_walk": 21,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 386,
+          "house_wake_episodes": [
+            {
+              "at_tick": 8398,
+              "until_tick": 11544,
+              "reason": "pending_work",
+              "walk": 386,
+              "walk_purposes": {
+                "home": 69,
+                "food": 317
+              },
+              "walk_rules": {
+                "camp_trade_calls": 17,
+                "fire_rest": 6,
+                "none": 354,
+                "personal_house_idle": 9
+              },
+              "pickup_success": 2,
+              "fish_success": 0,
+              "actions": {
+                "walk": 386,
+                "scan": 600,
+                "retrieve": 3,
+                "eat": 2,
+                "item_counter": 1,
+                "rest": 2024,
+                "refuse": 2,
+                "pickup": 2,
+                "deposit": 3,
+                "give": 1,
+                "request": 1,
+                "item_offer": 1,
+                "process_food": 120
+              }
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "actor": "npc_c",
+          "walk": 378,
+          "home_counts": {
+            "departures": 5,
+            "returns": 4,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 4031,
+          "first_unload_tick": 9758,
+          "last_unload_tick": 10358,
+          "after_first_return_walk": 154,
+          "after_first_unload_walk": 138,
+          "after_last_unload_walk": 12,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 1,
+          "actor": "npc_d",
+          "walk": 332,
+          "home_counts": {
+            "departures": 6,
+            "returns": 5,
+            "unload_count": 2,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 4004,
+          "first_unload_tick": 9519,
+          "last_unload_tick": 9889,
+          "after_first_return_walk": 155,
+          "after_first_unload_walk": 155,
+          "after_last_unload_walk": 48,
+          "house_walk": 10,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_a",
+          "walk": 716,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 62,
+          "first_unload_tick": 2918,
+          "last_unload_tick": 2918,
+          "after_first_return_walk": 690,
+          "after_first_unload_walk": 34,
+          "after_last_unload_walk": 34,
+          "house_walk": 24,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 677,
+          "house_wake_episodes": [
+            {
+              "at_tick": 1348,
+              "until_tick": 4147,
+              "reason": "pending_work",
+              "walk": 677,
+              "walk_purposes": {
+                "food": 554,
+                "home": 123
+              },
+              "walk_rules": {
+                "camp_trade_calls": 10,
+                "none": 649,
+                "fire_rest": 5,
+                "personal_house_idle": 13
+              },
+              "pickup_success": 2,
+              "fish_success": 1,
+              "actions": {
+                "walk": 677,
+                "scan": 197,
+                "rest": 1256,
+                "item_pickup": 1,
+                "fish": 540,
+                "process_food": 120,
+                "eat": 1,
+                "request": 1,
+                "pickup": 2,
+                "give": 2,
+                "deposit": 1,
+                "retrieve": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "actor": "npc_b",
+          "walk": 680,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 267,
+          "first_unload_tick": 5010,
+          "last_unload_tick": 5010,
+          "after_first_return_walk": 586,
+          "after_first_unload_walk": 18,
+          "after_last_unload_walk": 18,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 2,
+          "actor": "npc_c",
+          "walk": 334,
+          "home_counts": {
+            "departures": 12,
+            "returns": 12,
+            "unload_count": 3,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 192,
+          "first_unload_tick": 193,
+          "last_unload_tick": 3808,
+          "after_first_return_walk": 192,
+          "after_first_unload_walk": 192,
+          "after_last_unload_walk": 13,
+          "house_walk": 24,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 99,
+          "house_wake_episodes": [
+            {
+              "at_tick": 584,
+              "until_tick": 4593,
+              "reason": "pending_work",
+              "walk": 99,
+              "walk_purposes": {
+                "home": 80,
+                "food": 19
+              },
+              "walk_rules": {
+                "camp_trade_calls": 16,
+                "fire_rest": 12,
+                "personal_house_idle": 12,
+                "none": 59
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 99,
+                "scan": 796,
+                "rest": 3107,
+                "refuse": 2,
+                "retrieve": 2,
+                "eat": 2,
+                "deposit": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "actor": "npc_d",
+          "walk": 713,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 250,
+          "first_unload_tick": 251,
+          "last_unload_tick": 251,
+          "after_first_return_walk": 486,
+          "after_first_unload_walk": 486,
+          "after_last_unload_walk": 486,
+          "house_walk": 22,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 459,
+          "house_wake_episodes": [
+            {
+              "at_tick": 4880,
+              "until_tick": 8548,
+              "reason": "pending_work",
+              "walk": 459,
+              "walk_purposes": {
+                "food": 338,
+                "home": 121
+              },
+              "walk_rules": {
+                "none": 444,
+                "fire_rest": 4,
+                "personal_house_idle": 11
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 459,
+                "scan": 67,
+                "retrieve": 1,
+                "eat": 1,
+                "rest": 3140
+              }
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "actor": "npc_a",
+          "walk": 1030,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 686,
+          "first_unload_tick": 1169,
+          "last_unload_tick": 5807,
+          "after_first_return_walk": 433,
+          "after_first_unload_walk": 265,
+          "after_last_unload_walk": 10,
+          "house_walk": 24,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 20,
+          "house_wake_episodes": [
+            {
+              "at_tick": 5785,
+              "until_tick": 6193,
+              "reason": "pending_work",
+              "walk": 20,
+              "walk_purposes": {
+                "home": 20
+              },
+              "walk_rules": {
+                "camp_trade_calls": 10,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 20,
+                "scan": 310,
+                "rest": 74,
+                "deposit": 1,
+                "retrieve": 1,
+                "give": 1,
+                "item_offer": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "actor": "npc_b",
+          "walk": 483,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 504,
+          "first_unload_tick": 505,
+          "last_unload_tick": 505,
+          "after_first_return_walk": 30,
+          "after_first_unload_walk": 30,
+          "after_last_unload_walk": 30,
+          "house_walk": 16,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 17,
+          "house_wake_episodes": [
+            {
+              "at_tick": 5776,
+              "until_tick": 5795,
+              "reason": "pending_work",
+              "walk": 17,
+              "walk_purposes": {
+                "home": 17
+              },
+              "walk_rules": {
+                "none": 9,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 17,
+                "retrieve": 1,
+                "eat": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "actor": "npc_c",
+          "walk": 558,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 467,
+          "first_unload_tick": 914,
+          "last_unload_tick": 1477,
+          "after_first_return_walk": 310,
+          "after_first_unload_walk": 40,
+          "after_last_unload_walk": 17,
+          "house_walk": 28,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 302,
+          "house_wake_episodes": [
+            {
+              "at_tick": 496,
+              "until_tick": 1054,
+              "reason": "pending_work",
+              "walk": 274,
+              "walk_purposes": {
+                "food": 214,
+                "home": 60
+              },
+              "walk_rules": {
+                "none": 262,
+                "personal_house_idle": 12
+              },
+              "pickup_success": 1,
+              "fish_success": 0,
+              "actions": {
+                "rest": 71,
+                "walk": 274,
+                "scan": 211,
+                "pickup": 1,
+                "deposit": 1
+              }
+            },
+            {
+              "at_tick": 1110,
+              "until_tick": 2081,
+              "reason": "pending_work",
+              "walk": 28,
+              "walk_purposes": {
+                "home": 28
+              },
+              "walk_rules": {
+                "none": 12,
+                "fire_rest": 8,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "rest": 917,
+                "walk": 28,
+                "scan": 25,
+                "deposit": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "actor": "npc_d",
+          "walk": 3660,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 2,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 431,
+          "first_unload_tick": 5784,
+          "last_unload_tick": 6108,
+          "after_first_return_walk": 3263,
+          "after_first_unload_walk": 22,
+          "after_last_unload_walk": 16,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_a",
+          "walk": 946,
+          "home_counts": {
+            "departures": 2,
+            "returns": 2,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 1015,
+          "first_unload_tick": 1016,
+          "last_unload_tick": 1016,
+          "after_first_return_walk": 31,
+          "after_first_unload_walk": 31,
+          "after_last_unload_walk": 31,
+          "house_walk": 22,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 19,
+          "house_wake_episodes": [
+            {
+              "at_tick": 9512,
+              "until_tick": 9533,
+              "reason": "pending_work",
+              "walk": 19,
+              "walk_purposes": {
+                "home": 19
+              },
+              "walk_rules": {
+                "none": 9,
+                "personal_house_idle": 10
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 19,
+                "rest": 2
+              }
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "actor": "npc_b",
+          "walk": 438,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 2,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 110,
+          "first_unload_tick": 367,
+          "last_unload_tick": 628,
+          "after_first_return_walk": 342,
+          "after_first_unload_walk": 112,
+          "after_last_unload_walk": 25,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_c",
+          "walk": 6887,
+          "home_counts": {
+            "departures": 8,
+            "returns": 8,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 46,
+          "first_unload_tick": 9524,
+          "last_unload_tick": 9524,
+          "after_first_return_walk": 6856,
+          "after_first_unload_walk": 2463,
+          "after_last_unload_walk": 2463,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 4,
+          "actor": "npc_d",
+          "walk": 1141,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 291,
+          "first_unload_tick": 522,
+          "last_unload_tick": 522,
+          "after_first_return_walk": 899,
+          "after_first_unload_walk": 713,
+          "after_last_unload_walk": 713,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_a",
+          "walk": 4355,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 11,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 4345,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 13,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_b",
+          "walk": 1108,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 375,
+          "first_unload_tick": 376,
+          "last_unload_tick": 376,
+          "after_first_return_walk": 758,
+          "after_first_unload_walk": 758,
+          "after_last_unload_walk": 758,
+          "house_walk": 8,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_c",
+          "walk": 311,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 797,
+          "first_unload_tick": 798,
+          "last_unload_tick": 798,
+          "after_first_return_walk": 19,
+          "after_first_unload_walk": 19,
+          "after_last_unload_walk": 19,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 5,
+          "actor": "npc_d",
+          "walk": 466,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 12,
+          "first_unload_tick": 481,
+          "last_unload_tick": 481,
+          "after_first_return_walk": 454,
+          "after_first_unload_walk": 84,
+          "after_last_unload_walk": 84,
+          "house_walk": 17,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 75,
+          "house_wake_episodes": [
+            {
+              "at_tick": 660,
+              "until_tick": 1062,
+              "reason": "pending_work",
+              "walk": 75,
+              "walk_purposes": {
+                "home": 75
+              },
+              "walk_rules": {
+                "none": 65,
+                "fire_rest": 2,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "rest": 324,
+                "walk": 75,
+                "scan": 1,
+                "item_accept": 1,
+                "request": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "actor": "npc_a",
+          "walk": 5120,
+          "home_counts": {
+            "departures": 13,
+            "returns": 13,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 358,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 4807,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 22,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 4553,
+          "house_wake_episodes": [
+            {
+              "at_tick": 7207,
+              "until_tick": 13296,
+              "reason": "body",
+              "walk": 4553,
+              "walk_purposes": {
+                "food": 4229,
+                "home": 324
+              },
+              "walk_rules": {
+                "none": 4541,
+                "personal_house_idle": 12
+              },
+              "pickup_success": 2,
+              "fish_success": 0,
+              "actions": {
+                "walk": 4553,
+                "scan": 722,
+                "rest": 809,
+                "pickup": 2,
+                "eat": 2,
+                "refuse": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "actor": "npc_b",
+          "walk": 7371,
+          "home_counts": {
+            "departures": 11,
+            "returns": 11,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 285,
+          "first_unload_tick": 11136,
+          "last_unload_tick": 11136,
+          "after_first_return_walk": 7126,
+          "after_first_unload_walk": 24,
+          "after_last_unload_walk": 24,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 6,
+          "actor": "npc_c",
+          "walk": 3834,
+          "home_counts": {
+            "departures": 2,
+            "returns": 3,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 1642,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 2367,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 11,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": 2355,
+          "house_wake_episodes": [
+            {
+              "at_tick": 9952,
+              "until_tick": 17280,
+              "reason": "body",
+              "walk": 2355,
+              "walk_purposes": {
+                "food": 2222,
+                "home": 133
+              },
+              "walk_rules": {
+                "none": 2355
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "scan": 384,
+                "walk": 2355,
+                "rest": 4589
+              }
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "actor": "npc_d",
+          "walk": 1504,
+          "home_counts": {
+            "departures": 7,
+            "returns": 7,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 222,
+          "first_unload_tick": 8976,
+          "last_unload_tick": 8976,
+          "after_first_return_walk": 1336,
+          "after_first_unload_walk": 884,
+          "after_last_unload_walk": 884,
+          "house_walk": 22,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 1305,
+          "house_wake_episodes": [
+            {
+              "at_tick": 8533,
+              "until_tick": 11604,
+              "reason": "body",
+              "walk": 1305,
+              "walk_purposes": {
+                "food": 322,
+                "home": 983
+              },
+              "walk_rules": {
+                "none": 1287,
+                "fire_rest": 7,
+                "personal_house_idle": 11
+              },
+              "pickup_success": 1,
+              "fish_success": 0,
+              "actions": {
+                "walk": 1305,
+                "scan": 434,
+                "rest": 1086,
+                "pickup": 1,
+                "deposit": 1,
+                "retrieve": 2,
+                "process_food": 240,
+                "eat": 2
+              }
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "actor": "npc_a",
+          "walk": 3674,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 9,
+          "first_unload_tick": 4513,
+          "last_unload_tick": 4513,
+          "after_first_return_walk": 3665,
+          "after_first_unload_walk": 160,
+          "after_last_unload_walk": 160,
+          "house_walk": 15,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_b",
+          "walk": 479,
+          "home_counts": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 386,
+          "first_unload_tick": 2094,
+          "last_unload_tick": 2094,
+          "after_first_return_walk": 121,
+          "after_first_unload_walk": 38,
+          "after_last_unload_walk": 38,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_c",
+          "walk": 1143,
+          "home_counts": {
+            "departures": 3,
+            "returns": 2,
+            "unload_count": 1,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 1805,
+          "first_unload_tick": 5116,
+          "last_unload_tick": 5116,
+          "after_first_return_walk": 139,
+          "after_first_unload_walk": 9,
+          "after_last_unload_walk": 9,
+          "house_walk": 9,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 7,
+          "actor": "npc_d",
+          "walk": 4199,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 154,
+          "first_unload_tick": 5006,
+          "last_unload_tick": 5006,
+          "after_first_return_walk": 4064,
+          "after_first_unload_walk": 49,
+          "after_last_unload_walk": 49,
+          "house_walk": 13,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_a",
+          "walk": 5601,
+          "home_counts": {
+            "departures": 17,
+            "returns": 17,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 341,
+          "first_unload_tick": 9614,
+          "last_unload_tick": 9614,
+          "after_first_return_walk": 5287,
+          "after_first_unload_walk": 179,
+          "after_last_unload_walk": 179,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_b",
+          "walk": 8265,
+          "home_counts": {
+            "departures": 9,
+            "returns": 10,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 67,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 8211,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 8,
+          "actor": "npc_c",
+          "walk": 114,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 110,
+          "first_unload_tick": 111,
+          "last_unload_tick": 111,
+          "after_first_return_walk": 45,
+          "after_first_unload_walk": 45,
+          "after_last_unload_walk": 45,
+          "house_walk": 21,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 22,
+          "house_wake_episodes": [
+            {
+              "at_tick": 9579,
+              "until_tick": 9904,
+              "reason": "pending_work",
+              "walk": 22,
+              "walk_purposes": {
+                "home": 22
+              },
+              "walk_rules": {
+                "none": 11,
+                "fire_rest": 2,
+                "personal_house_idle": 9
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 22,
+                "scan": 5,
+                "retrieve": 2,
+                "process_food": 120,
+                "eat": 1,
+                "request": 1,
+                "rest": 173,
+                "give": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "actor": "npc_d",
+          "walk": 363,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 2,
+            "unloaded_units": 3
+          },
+          "first_return_tick": 20,
+          "first_unload_tick": 251,
+          "last_unload_tick": 9721,
+          "after_first_return_walk": 345,
+          "after_first_unload_walk": 148,
+          "after_last_unload_walk": 18,
+          "house_walk": 28,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 117,
+          "house_wake_episodes": [
+            {
+              "at_tick": 7902,
+              "until_tick": 8327,
+              "reason": "communication",
+              "walk": 82,
+              "walk_purposes": {
+                "food": 64,
+                "home": 18
+              },
+              "walk_rules": {
+                "none": 74,
+                "fire_rest": 1,
+                "personal_house_idle": 7
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "refuse": 1,
+                "scan": 20,
+                "walk": 82,
+                "retrieve": 1,
+                "eat": 1,
+                "rest": 320
+              }
+            },
+            {
+              "at_tick": 9579,
+              "until_tick": 11144,
+              "reason": "pending_work",
+              "walk": 35,
+              "walk_purposes": {
+                "home": 35
+              },
+              "walk_rules": {
+                "none": 23,
+                "personal_house_idle": 10,
+                "fire_rest": 2
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 35,
+                "scan": 3,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1,
+                "refuse": 1,
+                "deposit": 1,
+                "rest": 1403
+              }
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "actor": "npc_a",
+          "walk": 4723,
+          "home_counts": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 422,
+          "first_unload_tick": 6981,
+          "last_unload_tick": 6981,
+          "after_first_return_walk": 4341,
+          "after_first_unload_walk": 24,
+          "after_last_unload_walk": 24,
+          "house_walk": 14,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_b",
+          "walk": 262,
+          "home_counts": {
+            "departures": 4,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 298,
+          "first_unload_tick": 299,
+          "last_unload_tick": 299,
+          "after_first_return_walk": 150,
+          "after_first_unload_walk": 150,
+          "after_last_unload_walk": 150,
+          "house_walk": 20,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 122,
+          "house_wake_episodes": [
+            {
+              "at_tick": 11497,
+              "until_tick": 12506,
+              "reason": "body",
+              "walk": 122,
+              "walk_purposes": {
+                "home": 79,
+                "food": 43
+              },
+              "walk_rules": {
+                "none": 114,
+                "personal_house_idle": 8
+              },
+              "pickup_success": 0,
+              "fish_success": 0,
+              "actions": {
+                "walk": 122,
+                "scan": 44,
+                "rest": 721,
+                "retrieve": 1,
+                "process_food": 120,
+                "eat": 1
+              }
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "actor": "npc_c",
+          "walk": 1363,
+          "home_counts": {
+            "departures": 0,
+            "returns": 0,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": null,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": null,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 9,
+          "actor": "npc_d",
+          "walk": 2137,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 955,
+          "first_unload_tick": 3088,
+          "last_unload_tick": 3088,
+          "after_first_return_walk": 1262,
+          "after_first_unload_walk": 90,
+          "after_last_unload_walk": 90,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_a",
+          "walk": 11273,
+          "home_counts": {
+            "departures": 12,
+            "returns": 12,
+            "unload_count": 0,
+            "unloaded_units": 0
+          },
+          "first_return_tick": 145,
+          "first_unload_tick": null,
+          "last_unload_tick": null,
+          "after_first_return_walk": 11151,
+          "after_first_unload_walk": null,
+          "after_last_unload_walk": null,
+          "house_walk": 0,
+          "house_inside_at_end": false,
+          "after_first_house_idle_walk": null,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_b",
+          "walk": 438,
+          "home_counts": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 2
+          },
+          "first_return_tick": 158,
+          "first_unload_tick": 503,
+          "last_unload_tick": 503,
+          "after_first_return_walk": 343,
+          "after_first_unload_walk": 29,
+          "after_last_unload_walk": 29,
+          "house_walk": 11,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_c",
+          "walk": 1613,
+          "home_counts": {
+            "departures": 4,
+            "returns": 4,
+            "unload_count": 2,
+            "unloaded_units": 24
+          },
+          "first_return_tick": 202,
+          "first_unload_tick": 924,
+          "last_unload_tick": 3441,
+          "after_first_return_walk": 1544,
+          "after_first_unload_walk": 1544,
+          "after_last_unload_walk": 13,
+          "house_walk": 13,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        },
+        {
+          "day": 10,
+          "actor": "npc_d",
+          "walk": 468,
+          "home_counts": {
+            "departures": 5,
+            "returns": 5,
+            "unload_count": 1,
+            "unloaded_units": 1
+          },
+          "first_return_tick": 1678,
+          "first_unload_tick": 2408,
+          "last_unload_tick": 2408,
+          "after_first_return_walk": 411,
+          "after_first_unload_walk": 32,
+          "after_last_unload_walk": 32,
+          "house_walk": 12,
+          "house_inside_at_end": true,
+          "after_first_house_idle_walk": 0,
+          "house_wake_episodes": []
+        }
+      ]
+    }
+  ],
+  "selected": [
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-lw-10d-20261202",
+      "day": 3,
+      "actor": "npc_c",
+      "walk": 3758,
+      "walk_purposes": {
+        "food": 286,
+        "home": 3472
+      },
+      "walk_rules": {
+        "none": 3746,
+        "fire_rest": 1,
+        "personal_house_idle": 11
+      },
+      "home_counts": {
+        "departures": 2,
+        "returns": 2,
+        "unload_count": 1,
+        "unloaded_units": 1
+      },
+      "empty_returns": 1,
+      "inside_common_home_walk": 5,
+      "outside_common_home_walk": 3753,
+      "first_return_tick": 28,
+      "first_unload_tick": 29,
+      "last_unload_tick": 29,
+      "after_first_return": {
+        "elapsed_ticks": 17252,
+        "actions": {
+          "deposit": 1,
+          "rest": 11172,
+          "walk": 3731,
+          "scan": 2342,
+          "pickup": 2,
+          "eat": 2,
+          "item_pickup": 2
+        },
+        "walk_purposes": {
+          "home": 3463,
+          "food": 268
+        },
+        "walk_rules": {
+          "fire_rest": 1,
+          "none": 3719,
+          "personal_house_idle": 11
+        },
+        "walk": 3731,
+        "pickup_success": 2,
+        "fish_success": 0
+      },
+      "after_first_unload": {
+        "elapsed_ticks": 17251,
+        "actions": {
+          "rest": 11172,
+          "walk": 3731,
+          "scan": 2342,
+          "pickup": 2,
+          "eat": 2,
+          "item_pickup": 2
+        },
+        "walk_purposes": {
+          "home": 3463,
+          "food": 268
+        },
+        "walk_rules": {
+          "fire_rest": 1,
+          "none": 3719,
+          "personal_house_idle": 11
+        },
+        "walk": 3731,
+        "pickup_success": 2,
+        "fish_success": 0
+      },
+      "after_last_unload": {
+        "elapsed_ticks": 17251,
+        "actions": {
+          "rest": 11172,
+          "walk": 3731,
+          "scan": 2342,
+          "pickup": 2,
+          "eat": 2,
+          "item_pickup": 2
+        },
+        "walk_purposes": {
+          "home": 3463,
+          "food": 268
+        },
+        "walk_rules": {
+          "fire_rest": 1,
+          "none": 3719,
+          "personal_house_idle": 11
+        },
+        "walk": 3731,
+        "pickup_success": 2,
+        "fish_success": 0
+      },
+      "first_unload_to_house": {
+        "elapsed_ticks": 6324,
+        "actions": {
+          "rest": 245,
+          "walk": 3731,
+          "scan": 2342,
+          "pickup": 2,
+          "eat": 2,
+          "item_pickup": 2
+        },
+        "walk_purposes": {
+          "home": 3463,
+          "food": 268
+        },
+        "walk_rules": {
+          "fire_rest": 1,
+          "none": 3719,
+          "personal_house_idle": 11
+        },
+        "walk": 3731,
+        "pickup_success": 2,
+        "fish_success": 0
+      },
+      "reached_house_after_unload": true,
+      "after_first_house_idle": {
+        "elapsed_ticks": 10927,
+        "actions": {
+          "rest": 10927
+        },
+        "walk_purposes": {},
+        "walk_rules": {},
+        "walk": 0,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "house_walk": 11,
+      "house_travel_ticks": 11,
+      "house_inside_at_end": true,
+      "house_wake_episodes": [],
+      "house_transitions": [
+        {
+          "from": "idle",
+          "reason": "new_day",
+          "us": 34560000000,
+          "to": "active",
+          "local_tick": 0
+        },
+        {
+          "from": "active",
+          "reason": "chores_finished",
+          "us": 40902000000,
+          "to": "travelling",
+          "local_tick": 6342
+        },
+        {
+          "from": "travelling",
+          "reason": "arrived",
+          "us": 40913000000,
+          "to": "idle",
+          "local_tick": 6353
+        }
+      ],
+      "visits": [
+        {
+          "at_tick": 28,
+          "load": 1,
+          "until_departure_ticks": 33,
+          "left_same_day": true,
+          "unloads": 1,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "deposit",
+            "status": "performed",
+            "purpose": "home",
+            "method": "work",
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 6278,
+          "load": 0,
+          "until_departure_ticks": 68,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": null,
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "personal_house_return",
+            "rule": "personal_house_idle"
+          },
+          "walk_before_departure": 4
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-lw-10d-20261202",
+      "day": 10,
+      "actor": "npc_a",
+      "walk": 5944,
+      "walk_purposes": {
+        "home": 3523,
+        "food": 2421
+      },
+      "walk_rules": {
+        "none": 5944
+      },
+      "home_counts": {
+        "departures": 6,
+        "returns": 6,
+        "unload_count": 1,
+        "unloaded_units": 2
+      },
+      "empty_returns": 4,
+      "inside_common_home_walk": 25,
+      "outside_common_home_walk": 5919,
+      "first_return_tick": 8133,
+      "first_unload_tick": 10902,
+      "last_unload_tick": 10902,
+      "after_first_return": {
+        "elapsed_ticks": 9147,
+        "actions": {
+          "rest": 1548,
+          "discard_food": 1,
+          "walk": 5205,
+          "scan": 2388,
+          "pickup": 3,
+          "eat": 1,
+          "deposit": 1
+        },
+        "walk_purposes": {
+          "food": 2421,
+          "home": 2784
+        },
+        "walk_rules": {
+          "none": 5205
+        },
+        "walk": 5205,
+        "pickup_success": 3,
+        "fish_success": 0
+      },
+      "after_first_unload": {
+        "elapsed_ticks": 6378,
+        "actions": {
+          "rest": 826,
+          "walk": 3312,
+          "scan": 2240
+        },
+        "walk_purposes": {
+          "food": 683,
+          "home": 2629
+        },
+        "walk_rules": {
+          "none": 3312
+        },
+        "walk": 3312,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "after_last_unload": {
+        "elapsed_ticks": 6378,
+        "actions": {
+          "rest": 826,
+          "walk": 3312,
+          "scan": 2240
+        },
+        "walk_purposes": {
+          "food": 683,
+          "home": 2629
+        },
+        "walk_rules": {
+          "none": 3312
+        },
+        "walk": 3312,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "first_unload_to_house": {
+        "elapsed_ticks": 6378,
+        "actions": {
+          "rest": 826,
+          "walk": 3312,
+          "scan": 2240
+        },
+        "walk_purposes": {
+          "food": 683,
+          "home": 2629
+        },
+        "walk_rules": {
+          "none": 3312
+        },
+        "walk": 3312,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "reached_house_after_unload": false,
+      "after_first_house_idle": null,
+      "house_walk": 0,
+      "house_travel_ticks": 0,
+      "house_inside_at_end": false,
+      "house_wake_episodes": [],
+      "house_transitions": [],
+      "visits": [
+        {
+          "at_tick": 8133,
+          "load": 1,
+          "until_departure_ticks": 730,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": "capacity_sleep_start",
+            "rule": "activity_capacity"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "social_approach:aid:npc_c",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 9544,
+          "load": 0,
+          "until_departure_ticks": 1,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:2",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:-4",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:-4",
+            "rule": null
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 10090,
+          "load": 0,
+          "until_departure_ticks": 25,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_-45",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:4",
+            "rule": null
+          },
+          "walk_before_departure": 12
+        },
+        {
+          "at_tick": 10812,
+          "load": 0,
+          "until_departure_ticks": 4,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "goal_arrival:food",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_-45",
+            "rule": null
+          },
+          "walk_before_departure": 4
+        },
+        {
+          "at_tick": 10901,
+          "load": 2,
+          "until_departure_ticks": 130,
+          "left_same_day": true,
+          "unloads": 1,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "deposit",
+            "status": "performed",
+            "purpose": "home",
+            "method": "work",
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_90",
+            "rule": null
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 11173,
+          "load": 0,
+          "until_departure_ticks": 52,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": null,
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "walk_before_departure": 2
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+      "day": 4,
+      "actor": "npc_c",
+      "walk": 6887,
+      "walk_purposes": {
+        "food": 5072,
+        "home": 1815
+      },
+      "walk_rules": {
+        "none": 6883,
+        "fire_rest": 4
+      },
+      "home_counts": {
+        "departures": 8,
+        "returns": 8,
+        "unload_count": 1,
+        "unloaded_units": 1
+      },
+      "empty_returns": 7,
+      "inside_common_home_walk": 25,
+      "outside_common_home_walk": 6862,
+      "first_return_tick": 46,
+      "first_unload_tick": 9524,
+      "last_unload_tick": 9524,
+      "after_first_return": {
+        "elapsed_ticks": 17234,
+        "actions": {
+          "retrieve": 2,
+          "eat": 4,
+          "scan": 4272,
+          "walk": 6856,
+          "rest": 4331,
+          "item_pickup": 26,
+          "fish": 1620,
+          "process_food": 120,
+          "pickup": 2,
+          "deposit": 1
+        },
+        "walk_purposes": {
+          "food": 5041,
+          "home": 1815
+        },
+        "walk_rules": {
+          "none": 6852,
+          "fire_rest": 4
+        },
+        "walk": 6856,
+        "pickup_success": 2,
+        "fish_success": 1
+      },
+      "after_first_unload": {
+        "elapsed_ticks": 7756,
+        "actions": {
+          "rest": 1880,
+          "walk": 2463,
+          "scan": 3413
+        },
+        "walk_purposes": {
+          "home": 1690,
+          "food": 773
+        },
+        "walk_rules": {
+          "fire_rest": 2,
+          "none": 2461
+        },
+        "walk": 2463,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "after_last_unload": {
+        "elapsed_ticks": 7756,
+        "actions": {
+          "rest": 1880,
+          "walk": 2463,
+          "scan": 3413
+        },
+        "walk_purposes": {
+          "home": 1690,
+          "food": 773
+        },
+        "walk_rules": {
+          "fire_rest": 2,
+          "none": 2461
+        },
+        "walk": 2463,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "first_unload_to_house": {
+        "elapsed_ticks": 7756,
+        "actions": {
+          "rest": 1880,
+          "walk": 2463,
+          "scan": 3413
+        },
+        "walk_purposes": {
+          "home": 1690,
+          "food": 773
+        },
+        "walk_rules": {
+          "fire_rest": 2,
+          "none": 2461
+        },
+        "walk": 2463,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "reached_house_after_unload": false,
+      "after_first_house_idle": null,
+      "house_walk": 0,
+      "house_travel_ticks": 0,
+      "house_inside_at_end": false,
+      "house_wake_episodes": [],
+      "house_transitions": [
+        {
+          "from": "idle",
+          "reason": "new_day",
+          "us": 51840000000,
+          "to": "active",
+          "local_tick": 0
+        }
+      ],
+      "visits": [
+        {
+          "at_tick": 46,
+          "load": 0,
+          "until_departure_ticks": 17,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:4",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "retrieve",
+            "status": "performed",
+            "purpose": "food",
+            "method": "meal:3:false",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:food:brown_capped_ovoid:1",
+            "rule": null
+          },
+          "walk_before_departure": 6
+        },
+        {
+          "at_tick": 389,
+          "load": 0,
+          "until_departure_ticks": 4,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-1",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:2",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_90",
+            "rule": null
+          },
+          "walk_before_departure": 4
+        },
+        {
+          "at_tick": 2712,
+          "load": 0,
+          "until_departure_ticks": 3,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "retrieve",
+            "status": "performed",
+            "purpose": "food",
+            "method": "meal:3:false",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 5683,
+          "load": 0,
+          "until_departure_ticks": 6,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:2",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "social_approach:aid:npc_a",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_0",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 7146,
+          "load": 0,
+          "until_departure_ticks": 721,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "food",
+            "method": "capacity_sleep_start",
+            "rule": "activity_capacity"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 8047,
+          "load": 0,
+          "until_departure_ticks": 7,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:5",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:orange:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_0",
+            "rule": null
+          },
+          "walk_before_departure": 4
+        },
+        {
+          "at_tick": 9306,
+          "load": 0,
+          "until_departure_ticks": 6,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:-2",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_-90",
+            "rule": null
+          },
+          "walk_before_departure": 3
+        },
+        {
+          "at_tick": 9523,
+          "load": 1,
+          "until_departure_ticks": 66,
+          "left_same_day": true,
+          "unloads": 1,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "deposit",
+            "status": "performed",
+            "purpose": "home",
+            "method": "work",
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+      "day": 6,
+      "actor": "npc_a",
+      "walk": 5120,
+      "walk_purposes": {
+        "food": 4758,
+        "home": 362
+      },
+      "walk_rules": {
+        "none": 5098,
+        "personal_house_idle": 22
+      },
+      "home_counts": {
+        "departures": 13,
+        "returns": 13,
+        "unload_count": 0,
+        "unloaded_units": 0
+      },
+      "empty_returns": 13,
+      "inside_common_home_walk": 71,
+      "outside_common_home_walk": 5049,
+      "first_return_tick": 358,
+      "first_unload_tick": null,
+      "last_unload_tick": null,
+      "after_first_return": {
+        "elapsed_ticks": 16922,
+        "actions": {
+          "walk": 4807,
+          "scan": 752,
+          "rest": 11358,
+          "pickup": 2,
+          "eat": 2,
+          "refuse": 1
+        },
+        "walk_purposes": {
+          "food": 4483,
+          "home": 324
+        },
+        "walk_rules": {
+          "none": 4785,
+          "personal_house_idle": 22
+        },
+        "walk": 4807,
+        "pickup_success": 2,
+        "fish_success": 0
+      },
+      "after_first_unload": null,
+      "after_last_unload": null,
+      "first_unload_to_house": null,
+      "reached_house_after_unload": false,
+      "after_first_house_idle": {
+        "elapsed_ticks": 16638,
+        "actions": {
+          "rest": 11358,
+          "walk": 4553,
+          "scan": 722,
+          "pickup": 2,
+          "eat": 2,
+          "refuse": 1
+        },
+        "walk_purposes": {
+          "food": 4229,
+          "home": 324
+        },
+        "walk_rules": {
+          "none": 4541,
+          "personal_house_idle": 12
+        },
+        "walk": 4553,
+        "pickup_success": 2,
+        "fish_success": 0
+      },
+      "house_walk": 22,
+      "house_travel_ticks": 22,
+      "house_inside_at_end": true,
+      "house_wake_episodes": [
+        {
+          "at_tick": 7207,
+          "until_tick": 13296,
+          "reason": "body",
+          "walk": 4553,
+          "walk_purposes": {
+            "food": 4229,
+            "home": 324
+          },
+          "walk_rules": {
+            "none": 4541,
+            "personal_house_idle": 12
+          },
+          "pickup_success": 2,
+          "fish_success": 0,
+          "actions": {
+            "walk": 4553,
+            "scan": 722,
+            "rest": 809,
+            "pickup": 2,
+            "eat": 2,
+            "refuse": 1
+          }
+        }
+      ],
+      "house_transitions": [
+        {
+          "from": "idle",
+          "reason": "new_day",
+          "us": 86400000000,
+          "to": "active",
+          "local_tick": 0
+        },
+        {
+          "from": "active",
+          "reason": "chores_finished",
+          "us": 87032000000,
+          "to": "travelling",
+          "local_tick": 632
+        },
+        {
+          "from": "travelling",
+          "reason": "arrived",
+          "us": 87042000000,
+          "to": "idle",
+          "local_tick": 642
+        },
+        {
+          "from": "idle",
+          "reason": "body",
+          "us": 93607000000,
+          "to": "active",
+          "local_tick": 7207
+        },
+        {
+          "from": "active",
+          "reason": "chores_finished",
+          "us": 99684000000,
+          "to": "travelling",
+          "local_tick": 13284
+        },
+        {
+          "from": "travelling",
+          "reason": "arrived",
+          "us": 99696000000,
+          "to": "idle",
+          "local_tick": 13296
+        }
+      ],
+      "visits": [
+        {
+          "at_tick": 358,
+          "load": 0,
+          "until_departure_ticks": 4,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "social_approach:aid:npc_d",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:ochre:6",
+            "rule": null
+          },
+          "walk_before_departure": 3
+        },
+        {
+          "at_tick": 366,
+          "load": 0,
+          "until_departure_ticks": 6,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:green:6",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:orange:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:0",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 631,
+          "load": 0,
+          "until_departure_ticks": 2,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-6",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "inspect_store",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "personal_house_return",
+            "rule": "personal_house_idle"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 7280,
+          "load": 0,
+          "until_departure_ticks": 10,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:5",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_45",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_-45",
+            "rule": null
+          },
+          "walk_before_departure": 6
+        },
+        {
+          "at_tick": 7295,
+          "load": 0,
+          "until_departure_ticks": 5,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:3",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:light:bright:3",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:food:river_water:2",
+            "rule": null
+          },
+          "walk_before_departure": 4
+        },
+        {
+          "at_tick": 7301,
+          "load": 0,
+          "until_departure_ticks": 9,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:5",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:orange:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:4",
+            "rule": null
+          },
+          "walk_before_departure": 6
+        },
+        {
+          "at_tick": 8091,
+          "load": 0,
+          "until_departure_ticks": 6,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-4",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 8491,
+          "load": 0,
+          "until_departure_ticks": 16,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:-2",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:ochre:-2",
+            "rule": null
+          },
+          "walk_before_departure": 8
+        },
+        {
+          "at_tick": 9907,
+          "load": 0,
+          "until_departure_ticks": 23,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-2",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_45",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "walk_before_departure": 10
+        },
+        {
+          "at_tick": 10244,
+          "load": 0,
+          "until_departure_ticks": 5,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:5",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "social_approach:aid:npc_b",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "walk_before_departure": 4
+        },
+        {
+          "at_tick": 10645,
+          "load": 0,
+          "until_departure_ticks": 3,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "skyline_home",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_90",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_0",
+            "rule": null
+          },
+          "walk_before_departure": 3
+        },
+        {
+          "at_tick": 10704,
+          "load": 0,
+          "until_departure_ticks": 25,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:light:bright:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:ochre:0",
+            "rule": null
+          },
+          "walk_before_departure": 14
+        },
+        {
+          "at_tick": 12564,
+          "load": 0,
+          "until_departure_ticks": 722,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": "capacity_sleep_start",
+            "rule": "activity_capacity"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "personal_house_return",
+            "rule": "personal_house_idle"
+          },
+          "walk_before_departure": 2
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+      "day": 6,
+      "actor": "npc_c",
+      "walk": 3834,
+      "walk_purposes": {
+        "food": 3660,
+        "home": 174
+      },
+      "walk_rules": {
+        "none": 3823,
+        "personal_house_idle": 11
+      },
+      "home_counts": {
+        "departures": 2,
+        "returns": 3,
+        "unload_count": 0,
+        "unloaded_units": 0
+      },
+      "empty_returns": 3,
+      "inside_common_home_walk": 6,
+      "outside_common_home_walk": 3828,
+      "first_return_tick": 1642,
+      "first_unload_tick": null,
+      "last_unload_tick": null,
+      "after_first_return": {
+        "elapsed_ticks": 15638,
+        "actions": {
+          "discard_food": 1,
+          "walk": 2367,
+          "retrieve": 1,
+          "eat": 1,
+          "rest": 12884,
+          "scan": 384
+        },
+        "walk_purposes": {
+          "food": 2234,
+          "home": 133
+        },
+        "walk_rules": {
+          "none": 2356,
+          "personal_house_idle": 11
+        },
+        "walk": 2367,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "after_first_unload": null,
+      "after_last_unload": null,
+      "first_unload_to_house": null,
+      "reached_house_after_unload": false,
+      "after_first_house_idle": {
+        "elapsed_ticks": 15623,
+        "actions": {
+          "rest": 12884,
+          "scan": 384,
+          "walk": 2355
+        },
+        "walk_purposes": {
+          "food": 2222,
+          "home": 133
+        },
+        "walk_rules": {
+          "none": 2355
+        },
+        "walk": 2355,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "house_walk": 11,
+      "house_travel_ticks": 11,
+      "house_inside_at_end": false,
+      "house_wake_episodes": [
+        {
+          "at_tick": 9952,
+          "until_tick": 17280,
+          "reason": "body",
+          "walk": 2355,
+          "walk_purposes": {
+            "food": 2222,
+            "home": 133
+          },
+          "walk_rules": {
+            "none": 2355
+          },
+          "pickup_success": 0,
+          "fish_success": 0,
+          "actions": {
+            "scan": 384,
+            "walk": 2355,
+            "rest": 4589
+          }
+        }
+      ],
+      "house_transitions": [
+        {
+          "from": "idle",
+          "reason": "new_day",
+          "us": 86400000000,
+          "to": "active",
+          "local_tick": 0
+        },
+        {
+          "from": "active",
+          "reason": "chores_finished",
+          "us": 88046000000,
+          "to": "travelling",
+          "local_tick": 1646
+        },
+        {
+          "from": "travelling",
+          "reason": "arrived",
+          "us": 88057000000,
+          "to": "idle",
+          "local_tick": 1657
+        },
+        {
+          "from": "idle",
+          "reason": "body",
+          "us": 96352000000,
+          "to": "active",
+          "local_tick": 9952
+        }
+      ],
+      "visits": [
+        {
+          "at_tick": 1642,
+          "load": 0,
+          "until_departure_ticks": 8,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "discard_food",
+            "status": "discarded",
+            "purpose": "food",
+            "method": "discard:6:q2",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "personal_house_return",
+            "rule": "personal_house_idle"
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 11344,
+          "load": 0,
+          "until_departure_ticks": 9,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_90",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:surface:worn_ground:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_45",
+            "rule": null
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 12709,
+          "load": 0,
+          "until_departure_ticks": 4571,
+          "left_same_day": false,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "skyline_home",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": null,
+            "rule": "home_service"
+          },
+          "departure_action": null,
+          "walk_before_departure": 0
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+      "day": 6,
+      "actor": "npc_d",
+      "walk": 1504,
+      "walk_purposes": {
+        "food": 473,
+        "home": 1031
+      },
+      "walk_rules": {
+        "none": 1474,
+        "fire_rest": 8,
+        "personal_house_idle": 22
+      },
+      "home_counts": {
+        "departures": 7,
+        "returns": 7,
+        "unload_count": 1,
+        "unloaded_units": 1
+      },
+      "empty_returns": 6,
+      "inside_common_home_walk": 14,
+      "outside_common_home_walk": 1490,
+      "first_return_tick": 222,
+      "first_unload_tick": 8976,
+      "last_unload_tick": 8976,
+      "after_first_return": {
+        "elapsed_ticks": 17058,
+        "actions": {
+          "retrieve": 3,
+          "eat": 3,
+          "scan": 437,
+          "walk": 1336,
+          "rest": 15037,
+          "pickup": 1,
+          "deposit": 1,
+          "process_food": 240
+        },
+        "walk_purposes": {
+          "food": 334,
+          "home": 1002
+        },
+        "walk_rules": {
+          "fire_rest": 8,
+          "none": 1306,
+          "personal_house_idle": 22
+        },
+        "walk": 1336,
+        "pickup_success": 1,
+        "fish_success": 0
+      },
+      "after_first_unload": {
+        "elapsed_ticks": 8304,
+        "actions": {
+          "rest": 6760,
+          "retrieve": 2,
+          "process_food": 240,
+          "eat": 2,
+          "walk": 884,
+          "scan": 416
+        },
+        "walk_purposes": {
+          "home": 884
+        },
+        "walk_rules": {
+          "fire_rest": 7,
+          "none": 866,
+          "personal_house_idle": 11
+        },
+        "walk": 884,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "after_last_unload": {
+        "elapsed_ticks": 8304,
+        "actions": {
+          "rest": 6760,
+          "retrieve": 2,
+          "process_food": 240,
+          "eat": 2,
+          "walk": 884,
+          "scan": 416
+        },
+        "walk_purposes": {
+          "home": 884
+        },
+        "walk_rules": {
+          "fire_rest": 7,
+          "none": 866,
+          "personal_house_idle": 11
+        },
+        "walk": 884,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "first_unload_to_house": {
+        "elapsed_ticks": 2628,
+        "actions": {
+          "rest": 1084,
+          "retrieve": 2,
+          "process_food": 240,
+          "eat": 2,
+          "walk": 884,
+          "scan": 416
+        },
+        "walk_purposes": {
+          "home": 884
+        },
+        "walk_rules": {
+          "fire_rest": 7,
+          "none": 866,
+          "personal_house_idle": 11
+        },
+        "walk": 884,
+        "pickup_success": 0,
+        "fish_success": 0
+      },
+      "reached_house_after_unload": true,
+      "after_first_house_idle": {
+        "elapsed_ticks": 16311,
+        "actions": {
+          "rest": 14326,
+          "walk": 1305,
+          "scan": 434,
+          "pickup": 1,
+          "deposit": 1,
+          "retrieve": 2,
+          "process_food": 240,
+          "eat": 2
+        },
+        "walk_purposes": {
+          "food": 322,
+          "home": 983
+        },
+        "walk_rules": {
+          "none": 1287,
+          "fire_rest": 7,
+          "personal_house_idle": 11
+        },
+        "walk": 1305,
+        "pickup_success": 1,
+        "fish_success": 0
+      },
+      "house_walk": 22,
+      "house_travel_ticks": 22,
+      "house_inside_at_end": true,
+      "house_wake_episodes": [
+        {
+          "at_tick": 8533,
+          "until_tick": 11604,
+          "reason": "body",
+          "walk": 1305,
+          "walk_purposes": {
+            "food": 322,
+            "home": 983
+          },
+          "walk_rules": {
+            "none": 1287,
+            "fire_rest": 7,
+            "personal_house_idle": 11
+          },
+          "pickup_success": 1,
+          "fish_success": 0,
+          "actions": {
+            "walk": 1305,
+            "scan": 434,
+            "rest": 1086,
+            "pickup": 1,
+            "deposit": 1,
+            "retrieve": 2,
+            "process_food": 240,
+            "eat": 2
+          }
+        }
+      ],
+      "house_transitions": [
+        {
+          "from": "idle",
+          "reason": "new_day",
+          "us": 86400000000,
+          "to": "active",
+          "local_tick": 0
+        },
+        {
+          "from": "active",
+          "reason": "chores_finished",
+          "us": 87358000000,
+          "to": "travelling",
+          "local_tick": 958
+        },
+        {
+          "from": "travelling",
+          "reason": "arrived",
+          "us": 87369000000,
+          "to": "idle",
+          "local_tick": 969
+        },
+        {
+          "from": "idle",
+          "reason": "body",
+          "us": 94933000000,
+          "to": "active",
+          "local_tick": 8533
+        },
+        {
+          "from": "active",
+          "reason": "chores_finished",
+          "us": 97993000000,
+          "to": "travelling",
+          "local_tick": 11593
+        },
+        {
+          "from": "travelling",
+          "reason": "arrived",
+          "us": 98004000000,
+          "to": "idle",
+          "local_tick": 11604
+        }
+      ],
+      "visits": [
+        {
+          "at_tick": 222,
+          "load": 0,
+          "until_departure_ticks": 4,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "retrieve",
+            "status": "performed",
+            "purpose": "food",
+            "method": "meal:1:false",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 957,
+          "load": 0,
+          "until_departure_ticks": 6,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "inspect_store",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "personal_house_return",
+            "rule": "personal_house_idle"
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 8975,
+          "load": 1,
+          "until_departure_ticks": 151,
+          "left_same_day": true,
+          "unloads": 1,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "deposit",
+            "status": "performed",
+            "purpose": "home",
+            "method": "work",
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 10657,
+          "load": 0,
+          "until_departure_ticks": 47,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": null,
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 10847,
+          "load": 0,
+          "until_departure_ticks": 47,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": null,
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 11342,
+          "load": 0,
+          "until_departure_ticks": 123,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-90",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "retrieve",
+            "status": "performed",
+            "purpose": "home",
+            "method": "meal:3:true",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 11529,
+          "load": 0,
+          "until_departure_ticks": 68,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "goal_arrival:home",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": null,
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "personal_house_return",
+            "rule": "personal_house_idle"
+          },
+          "walk_before_departure": 4
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+      "day": 10,
+      "actor": "npc_a",
+      "walk": 11273,
+      "walk_purposes": {
+        "food": 10839,
+        "home": 434
+      },
+      "walk_rules": {
+        "none": 11271,
+        "fire_rest": 2
+      },
+      "home_counts": {
+        "departures": 12,
+        "returns": 12,
+        "unload_count": 0,
+        "unloaded_units": 0
+      },
+      "empty_returns": 12,
+      "inside_common_home_walk": 44,
+      "outside_common_home_walk": 11229,
+      "first_return_tick": 145,
+      "first_unload_tick": null,
+      "last_unload_tick": null,
+      "after_first_return": {
+        "elapsed_ticks": 17135,
+        "actions": {
+          "scan": 1679,
+          "walk": 11151,
+          "rest": 4302,
+          "refuse": 1,
+          "pickup": 1,
+          "eat": 1
+        },
+        "walk_purposes": {
+          "food": 10717,
+          "home": 434
+        },
+        "walk_rules": {
+          "none": 11149,
+          "fire_rest": 2
+        },
+        "walk": 11151,
+        "pickup_success": 1,
+        "fish_success": 0
+      },
+      "after_first_unload": null,
+      "after_last_unload": null,
+      "first_unload_to_house": null,
+      "reached_house_after_unload": false,
+      "after_first_house_idle": null,
+      "house_walk": 0,
+      "house_travel_ticks": 0,
+      "house_inside_at_end": false,
+      "house_wake_episodes": [],
+      "house_transitions": [
+        {
+          "from": "idle",
+          "reason": "new_day",
+          "us": 155520000000,
+          "to": "active",
+          "local_tick": 0
+        }
+      ],
+      "visits": [
+        {
+          "at_tick": 145,
+          "load": 0,
+          "until_departure_ticks": 6,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:arrangement:sky-orange/light-bright/1:-1",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "social_approach:aid:npc_d",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 167,
+          "load": 0,
+          "until_departure_ticks": 3,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-5",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:light:bright:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:ochre:0",
+            "rule": null
+          },
+          "walk_before_departure": 2
+        },
+        {
+          "at_tick": 276,
+          "load": 0,
+          "until_departure_ticks": 7,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:0",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 1826,
+          "load": 0,
+          "until_departure_ticks": 65,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_0",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "home",
+            "method": null,
+            "rule": "home_service"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "fire_rest_approach",
+            "rule": "fire_rest"
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 2979,
+          "load": 0,
+          "until_departure_ticks": 5,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-2",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_45",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:0",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 4000,
+          "load": 0,
+          "until_departure_ticks": 6,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-4",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:-2",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "walk_before_departure": 6
+        },
+        {
+          "at_tick": 5260,
+          "load": 0,
+          "until_departure_ticks": 3,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:brown:2",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "survey",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "walk_before_departure": 1
+        },
+        {
+          "at_tick": 5359,
+          "load": 0,
+          "until_departure_ticks": 7,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:2",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:surface:obstacle:-6",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "horizon_0",
+            "rule": null
+          },
+          "walk_before_departure": 5
+        },
+        {
+          "at_tick": 7708,
+          "load": 0,
+          "until_departure_ticks": 730,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "rest",
+            "status": "performed",
+            "purpose": "food",
+            "method": "capacity_sleep_start",
+            "rule": "activity_capacity"
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "horizon_0",
+            "rule": null
+          },
+          "walk_before_departure": 7
+        },
+        {
+          "at_tick": 9290,
+          "load": 0,
+          "until_departure_ticks": 9,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:sky:orange:-4",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:shape:orange:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "opening:0",
+            "rule": null
+          },
+          "walk_before_departure": 4
+        },
+        {
+          "at_tick": 10841,
+          "load": 0,
+          "until_departure_ticks": 2,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "goal_arrival:food",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "goal_arrival:food",
+            "rule": null
+          },
+          "walk_before_departure": 2
+        },
+        {
+          "at_tick": 10871,
+          "load": 0,
+          "until_departure_ticks": 5,
+          "left_same_day": true,
+          "unloads": 0,
+          "entry_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "home",
+            "method": "step_-45",
+            "rule": null
+          },
+          "after_entry": {
+            "action": "scan",
+            "status": "performed",
+            "purpose": "food",
+            "method": "cue:light:bright:0",
+            "rule": null
+          },
+          "departure_action": {
+            "action": "walk",
+            "status": "performed",
+            "purpose": "food",
+            "method": "step_90",
+            "rule": null
+          },
+          "walk_before_departure": 1
+        }
+      ]
+    }
+  ],
+  "event_excerpts": [
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-lw-10d-20261202",
+      "day": 3,
+      "actor": "npc_c",
+      "events": [
+        {
+          "local_tick": 28,
+          "action": "deposit",
+          "status": "performed",
+          "method": "work",
+          "rule": "home_service",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 29,
+          "action": "rest",
+          "status": "performed",
+          "method": null,
+          "rule": "home_service",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 60,
+          "action": "walk",
+          "status": "performed",
+          "method": "fire_rest_approach",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 61,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 195,
+          "action": "scan",
+          "status": "performed",
+          "method": "cue:light:bright:-2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 196,
+          "action": "scan",
+          "status": "performed",
+          "method": "cue:surface:obstacle:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 197,
+          "action": "scan",
+          "status": "performed",
+          "method": "cue:surface:obstacle:0",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 198,
+          "action": "walk",
+          "status": "performed",
+          "method": "step_-90",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 199,
+          "action": "walk",
+          "status": "performed",
+          "method": "opening:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 200,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:shape:orange:-1",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 201,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 202,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 206,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 207,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 211,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 212,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 218,
+          "action": "walk",
+          "status": "performed",
+          "method": "horizon_45",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 219,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:1",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 225,
+          "action": "walk",
+          "status": "performed",
+          "method": "opening:-4",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 226,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:-2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 227,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:ochre:-2",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 230,
+          "action": "walk",
+          "status": "performed",
+          "method": "opening:0",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 232,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:5",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 233,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:5",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 235,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:5",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 236,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:5",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 240,
+          "action": "walk",
+          "status": "performed",
+          "method": "step_0",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 254,
+          "action": "pickup",
+          "status": "picked_up",
+          "method": "work",
+          "rule": "near_food_work",
+          "purpose": "food"
+        },
+        {
+          "local_tick": 255,
+          "action": "eat",
+          "status": "ate",
+          "method": "meal:1:false",
+          "rule": null,
+          "purpose": "food"
+        },
+        {
+          "local_tick": 256,
+          "action": "walk",
+          "status": "performed",
+          "method": "step_45",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 257,
+          "action": "walk",
+          "status": "performed",
+          "method": "relation:home:green,gray,orange/0b2a2e7dde4022f8:-45",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 258,
+          "action": "rest",
+          "status": "performed",
+          "method": "rest",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 259,
+          "action": "walk",
+          "status": "performed",
+          "method": "mb_chunk:home:5a6aa91d43969592",
+          "rule": null,
+          "purpose": "home"
+        }
+      ]
+    },
+    {
+      "root": "C:/Users/ken_m/Documents/Codex/symbol-composition-seed20261008-10d-20261203",
+      "day": 4,
+      "actor": "npc_c",
+      "events": [
+        {
+          "local_tick": 9523,
+          "action": "deposit",
+          "status": "performed",
+          "method": "work",
+          "rule": "home_service",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 9524,
+          "action": "rest",
+          "status": "performed",
+          "method": null,
+          "rule": "home_service",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 9588,
+          "action": "walk",
+          "status": "performed",
+          "method": "fire_rest_approach",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 9589,
+          "action": "walk",
+          "status": "performed",
+          "method": "fire_rest_approach",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 9590,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 10102,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "food"
+        },
+        {
+          "local_tick": 10294,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 10486,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "food"
+        },
+        {
+          "local_tick": 10550,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11254,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "food"
+        },
+        {
+          "local_tick": 11318,
+          "action": "rest",
+          "status": "performed",
+          "method": "fire_rest",
+          "rule": "fire_rest",
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11382,
+          "action": "scan",
+          "status": "performed",
+          "method": "cue:surface:worn_ground:0",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11383,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:-6",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11384,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:-6",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11387,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:-6",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11388,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:-6",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11409,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:-6",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11410,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:-6",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11412,
+          "action": "walk",
+          "status": "performed",
+          "method": "cue:sky:gray:-6",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11413,
+          "action": "scan",
+          "status": "performed",
+          "method": "mb_chunk:home:26aeaf5bf8a33c86",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11414,
+          "action": "scan",
+          "status": "performed",
+          "method": "mb_recheck:home:26aeaf5bf8a33c86",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11417,
+          "action": "walk",
+          "status": "performed",
+          "method": "opening:0",
+          "rule": null,
+          "purpose": "home"
+        },
+        {
+          "local_tick": 11418,
+          "action": "scan",
+          "status": "performed",
+          "method": "mb_recheck:home:26aeaf5bf8a33c86",
+          "rule": null,
+          "purpose": "home"
+        }
+      ]
+    }
+  ]
+}
