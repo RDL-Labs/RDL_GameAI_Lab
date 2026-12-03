@@ -1,0 +1,175 @@
+# Normal LW diary run. Reuse native_main and its daily checkpoint contract.
+# Long Windows runs must use scripts/run_julia_scheduled.ps1.
+using JSON3, SHA, Dates, Test
+
+const DIARY_RUN_USAGE = """
+diary_lw_run.jl BASE_INPUT FRESH_OUTPUT [DAYS=10]
+diary_lw_run.jl --prepare BASE_INPUT FRESH_OUTPUT [DAYS=10]
+diary_lw_run.jl --run-prepared OUTPUT
+diary_lw_run.jl --resume OUTPUT CHECKPOINT
+diary_lw_run.jl --verify OUTPUT [REFERENCE_RUN]
+
+Only config.days, scene.symbol_diary and scene.symbol_diary_naming change.
+--prepare freezes code, input and analysis without running the simulation.
+--run-prepared and --resume verify those frozen bytes before execution.
+"""
+
+diary_run_read(path) = JSON3.read(read(path,String),Dict{String,Any})
+diary_run_sha(path) = bytes2hex(sha256(read(path)))
+
+function diary_run_prepare(input_path, output, days)
+    ispath(output) && error("fresh output required: $output")
+    0 < days <= 180 || error("supported day range is 1..180")
+    repo=normpath(joinpath(@__DIR__,"../.."))
+    original=diary_run_read(input_path)
+    input=deepcopy(original); scene=input["scene"]
+    actors=String.(scene["experimental_actor_ids"])
+    length(unique(actors))==length(actors)==4 || error("four unique actors required")
+    for key in ("positions","reserve","initial_inventory","initial_inventory_kinds","initial_personal_stock")
+        length(scene[key])==4 || error("actor input mismatch: $key")
+    end
+    get(get(scene,"wildlife",Dict()),"enabled",false) && error("human-only input required")
+    get(scene,"symbol_mb_language",false) === true || error("owner symbol MB required")
+    get(scene,"macronutrient_body",false) === true || error("current body model required")
+    # An API-bearing scene requires a different harness; this one never enables it.
+    any(startswith(String(key),"api_") && !(value in (nothing,false,"off"))
+        for (key,value) in scene) && error("API-free input required")
+    input["config"]["days"]=days
+    scene["symbol_diary"]=true
+    scene["symbol_diary_naming"]=true
+    source=joinpath(output,"source")
+    mkpath(joinpath(source,"integrations"))
+    cp(joinpath(repo,"src"),joinpath(source,"src"))
+    cp(joinpath(repo,"integrations/lightweight_julia"),joinpath(source,"integrations/lightweight_julia"))
+    write(joinpath(source,"src/data/lw_actor_ids.jl"),
+        "# Frozen experimental roster.\nconst IDS="*repr(Tuple(actors))*"\n")
+    for file in ("Project.toml","Manifest.toml")
+        isfile(joinpath(repo,file)) && cp(joinpath(repo,file),joinpath(source,file))
+    end
+    cp(@__FILE__,joinpath(output,"runner.jl"))
+    cp(joinpath(@__DIR__,"diary_lw_analyze.jl"),joinpath(output,"analyze.jl"))
+    write(joinpath(output,"input.json"),JSON3.write(input))
+    cp(input_path,joinpath(output,"original_input.json"))
+    frozen_files=sort!([joinpath(directory,file) for (directory,_,files) in walkdir(source) for file in files])
+    append!(frozen_files,[joinpath(output,"runner.jl"),joinpath(output,"analyze.jl")])
+    hashes=Dict(replace(relpath(file,output),'\\'=>'/')=>diary_run_sha(file) for file in frozen_files)
+    write(joinpath(output,"source_sha256.json"),JSON3.write(hashes))
+    source_head=try readchomp(`git -C $repo rev-parse HEAD`) catch; nothing end
+    conditions=Dict("source_head"=>source_head,"prepared_utc"=>string(Dates.now(Dates.UTC)),
+        "julia"=>string(VERSION),"requested_days"=>days,"actors"=>actors,
+        "base_input"=>abspath(input_path),"base_input_sha256"=>diary_run_sha(input_path),
+        "input_sha256"=>diary_run_sha(joinpath(output,"input.json")),
+        "reference_run"=>dirname(abspath(input_path)),"config"=>input["config"],
+        "config_changes"=>Dict("days"=>Dict("before"=>original["config"]["days"],"after"=>days)),
+        "scene_changes"=>Dict(key=>Dict("before"=>get(original["scene"],key,nothing),"after"=>true)
+            for key in ("symbol_diary","symbol_diary_naming")),
+        "fixed_settings"=>Dict(key=>value for (key,value) in scene if startswith(key,"configured_") || key in
+            ("symbol_diary","symbol_diary_naming","symbol_starter_vocabulary","symbol_requested_meeting",
+             "symbol_meeting","symbol_consensus_meeting","sleep_external_gate","collapse_cognition_gate",
+             "personal_houses","food_security_provision","post_return_idle")),
+        "scope"=>"fresh four-human normal LW; retained owner memories; no LLM/API; baseline life, teaching, food, language and sleep settings retained",
+        "diary_rule"=>"temporary configured day-end readout and opt-in names for unnamed remembered owner MBs; no invented experiences or automatic group agreement",
+        "timing"=>"native call includes compilation and daily checkpoints, excludes final result JSON; wrapper includes final writes; daily timings use checkpoints/performance.jsonl")
+    write(joinpath(output,"conditions.json"),JSON3.write(conditions))
+    println(JSON3.write(conditions));flush(stdout)
+    output
+end
+
+function diary_run_validate_freeze(output)
+    conditions=diary_run_read(joinpath(output,"conditions.json"))
+    conditions["julia"]==string(VERSION) || error("frozen Julia version mismatch")
+    diary_run_sha(joinpath(output,"input.json"))==conditions["input_sha256"] || error("frozen input changed")
+    diary_run_sha(joinpath(output,"original_input.json"))==conditions["base_input_sha256"] || error("original input changed")
+    for (file,expected) in diary_run_read(joinpath(output,"source_sha256.json"))
+        diary_run_sha(joinpath(output,file))==expected || error("frozen source changed: $file")
+    end
+    conditions
+end
+
+function diary_run_verify(output;reference=nothing)
+    conditions=diary_run_validate_freeze(output)
+    input=diary_run_read(joinpath(output,"input.json"))
+    result=diary_run_read(joinpath(output,"run/result.json"))
+    days=conditions["requested_days"];actors=String.(conditions["actors"])
+    @testset "normal LW diary run completion and owner records" begin
+        @test length(result["daily"])==days
+        @test result["ended_us"]==days*input["clock"]["day_us"]
+        @test Set(keys(result["final_agents"]))==Set(actors)
+        for actor in actors
+            digestion=result["digestion"][actor]
+            @test abs(digestion["energy_residual"]) < 1e-6
+            @test isfinite(digestion["macronutrients"]["energy"])
+        end
+        for (day_number,day) in enumerate(result["daily"])
+            @test Set(keys(day["symbol_diary"]))==Set(actors)
+            @test isfile(joinpath(output,"checkpoints/day-"*lpad(day_number,3,'0')*".jls"))
+            for actor in actors
+                diary=day["symbol_diary"][actor]
+                @test diary["owner"]==actor
+                @test diary["start_us"]==(day_number-1)*input["clock"]["day_us"]
+                @test diary["end_us"]==day_number*input["clock"]["day_us"]
+                @test diary["naming_enabled"]===true
+                @test diary["experience_learning_applied"]===false
+                @test all(word in diary["available_vocabulary"] for word in split(diary["text"]))
+            end
+        end
+    end
+    if !isdefined(@__MODULE__,:DiaryLWAnalysis)
+        include(joinpath(output,"analyze.jl"))
+    end
+    baseline=reference===nothing ? conditions["reference_run"] : abspath(reference)
+    report=Base.invokelatest(DiaryLWAnalysis.analyze_run,output;reference=baseline)
+    write(joinpath(output,"verified.json"),JSON3.write((verified=true,days=days,
+        diary_count=report["diary_count"],verified_utc=string(Dates.now(Dates.UTC)))))
+    report
+end
+
+function diary_run_execute(output;checkpoint=nothing)
+    conditions=diary_run_validate_freeze(output)
+    isfile(joinpath(output,"completed.json")) && error("run already completed")
+    checkpoint===nothing && isdir(joinpath(output,"checkpoints")) && error("use --resume for an existing checkpoint run")
+    started=string(Dates.now(Dates.UTC))
+    write(joinpath(output,checkpoint===nothing ? "started.json" : "resumed.json"),JSON3.write((
+        started_utc=started,threads=Threads.nthreads(),checkpoint=checkpoint)))
+    include(joinpath(output,"source/integrations/lightweight_julia/native.jl"))
+    Tuple(String.(conditions["actors"]))==IDS || error("frozen roster is not connected")
+    arguments=[joinpath(output,"run"),"--spec",joinpath(output,"input.json"),
+        "--checkpoint-dir",joinpath(output,"checkpoints")]
+    checkpoint===nothing || append!(arguments,["--resume-from",abspath(checkpoint)])
+    timing=@timed Base.invokelatest(native_main,arguments)
+    report=diary_run_verify(output)
+    summary=diary_run_read(joinpath(output,"run/summary.json"))
+    write(joinpath(output,"completed.json"),JSON3.write((completed=true,
+        requested_days=conditions["requested_days"],completed_days=report["days"],diary_count=report["diary_count"],
+        started_utc=started,ended_utc=string(Dates.now(Dates.UTC)),resumed_from=checkpoint,
+        wrapper_seconds=timing.time,wrapper_allocated_bytes=timing.bytes,wrapper_gc_seconds=timing.gctime,
+        measurement=get(summary,"measurement",nothing))))
+    println("Completed normal LW diary run: ",output);flush(stdout)
+end
+
+function diary_run_main(arguments)
+    isempty(arguments) && error(DIARY_RUN_USAGE)
+    arguments[1] in ("--help","-h") && (println(DIARY_RUN_USAGE);return)
+    mode=startswith(arguments[1],"--") ? popfirst!(arguments) : "--fresh"
+    if mode in ("--prepare","--fresh")
+        length(arguments) in (2,3) || error(DIARY_RUN_USAGE)
+        output=abspath(arguments[2])
+        diary_run_prepare(abspath(arguments[1]),output,length(arguments)==3 ? parse(Int,arguments[3]) : 10)
+        mode=="--fresh" && diary_run_execute(output)
+    elseif mode=="--run-prepared"
+        length(arguments)==1 || error(DIARY_RUN_USAGE)
+        diary_run_execute(abspath(arguments[1]))
+    elseif mode=="--resume"
+        length(arguments)==2 || error(DIARY_RUN_USAGE)
+        diary_run_execute(abspath(arguments[1]);checkpoint=abspath(arguments[2]))
+    elseif mode=="--verify"
+        length(arguments) in (1,2) || error(DIARY_RUN_USAGE)
+        diary_run_verify(abspath(arguments[1]);reference=length(arguments)==2 ? arguments[2] : nothing)
+    else
+        error(DIARY_RUN_USAGE)
+    end
+end
+
+if abspath(PROGRAM_FILE)==@__FILE__
+    diary_run_main(copy(ARGS))
+end

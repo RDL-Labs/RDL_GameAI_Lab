@@ -98,6 +98,8 @@ include(joinpath(@__DIR__, "../configured_paths/camp_trade_calls.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_repair_local.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_requested_meeting.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_requested_runtime.jl"))
+include(joinpath(@__DIR__, "../learning/symbol_diary.jl"))
+include(joinpath(@__DIR__, "../configured_paths/symbol_diary_runtime.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_opportunity.jl"))
 include(joinpath(@__DIR__, "../configured_paths/camp_surplus_local.jl"))
 include(joinpath(@__DIR__, "../configured_paths/camp_trade_processing.jl"))
@@ -632,6 +634,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(get(spec,:symbol_unused_name_decay,true) isa Bool,"symbol_unused_name_decay_flag")
     check(symbol_mb_language isa Bool && (!symbol_mb_language || alphabet_trade_language),
         "symbol_mb_language_requires_alphabet_trade_language")
+    symbol_diary_enabled=get(spec,:symbol_diary,false)
+    symbol_diary_naming=get(spec,:symbol_diary_naming,false)
+    check(symbol_diary_enabled isa Bool && (!symbol_diary_enabled || symbol_mb_language),
+        "symbol_diary_requires_owner_mb_language")
+    check(symbol_diary_naming isa Bool && (!symbol_diary_naming || symbol_diary_enabled),
+        "symbol_diary_naming_requires_diary")
     symbol_starter_vocabulary=get(spec,:symbol_starter_vocabulary,nothing)
     check((symbol_starter_vocabulary===nothing || symbol_starter_vocabulary isa Bool) &&
         (symbol_starter_vocabulary!==true || symbol_mb_language),"symbol_starter_vocabulary_requires_owner_mb_language")
@@ -651,6 +659,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     configured_alphabet_population_setup!(incidental_items,processing_teacher,IDS,choice_seed;
         enabled=alphabet_trade_language,symbol_mb=symbol_mb_language,
         word_profile=get(spec,:symbol_word_profile,nothing),starter_vocabulary=symbol_starter_vocabulary)
+    incidental_items!==nothing && foreach(a->configured_symbol_diary_setup!(incidental_items[a],
+        symbol_diary_enabled;name_missing=symbol_diary_naming),IDS)
     if incidental_items!==nothing
         foreach(a->configured_symbol_meeting_setup!(incidental_items[a],symbol_peer_meeting_enabled),IDS)
     end
@@ -2121,9 +2131,17 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 cycle=learning[a]["sleep"]["cycle"]
                 relations===nothing && (states[a]=consolidate_social(states[a],merge(copy(cycle),D("formation_us"=>now+1_000_000)),a))
             end
+            # 暫定固定: once per day, read retained owner memories without new
+            # perception. Collapsed actors cannot write/name. No simulated work
+            # duration or reward is assigned; configured adapter owns selection.
+            symbol_diary_daily=symbol_diary_enabled ? D(a=>configured_symbol_diary_finish!(
+                incidental_items[a],mb_maps[a],general[a],length(daily)+1,clock.day_us;
+                can_write=!(a in collapsed_ids || configured_collapse_active(w.bodies[a];
+                    enabled=get(spec,:collapse_cognition_gate,true)))) for a in IDS) : nothing
             push!(daily,D("physical"=>physical(),"sleep"=>deepcopy(learning),"counts"=>deepcopy(counts),
                 "shared_stock"=>shared,"ground"=>sum(stock),"consumed"=>w.consumed,"discarded_food"=>food_waste_total(foods),"replenished_food"=>replenished))
             daily[end]["home_activity"]=home_activity_snapshot(storage_stats["home_activity"])
+            symbol_diary_daily!==nothing && (daily[end]["symbol_diary"]=symbol_diary_daily)
             if predictability_diagnostics
                 activity=storage_stats["predictability_activity"]
                 daily[end]["night_activity"]=deepcopy(activity["night"])
