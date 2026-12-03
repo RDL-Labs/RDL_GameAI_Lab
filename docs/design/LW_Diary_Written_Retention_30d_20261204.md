@@ -70,3 +70,17 @@ julia --project=. --startup-file=no experiments/simple_language/diary_lexical_re
 
 前回worker全体は2,503.31秒（約42分）。今回は語彙・行動・API待機で変わるため参考値。
 開始前の条件・指紋は [証拠フォルダー](../../experiments/simple_language/evidence/diary-written-retention-lw-30d-20261204/)。
+
+## 2日目までの接続確認
+
+同日の起動確認で `day-002.jls` を別プロセスから読み、保存ファイルのハッシュが
+読み取り前後で変わらないことを検査した。実験本体は継続中。
+
+全4体が2日とも執筆使用を記録。語・構成語の使用印は延べ127件を照合し、不一致0件。
+初日から次の睡眠整理後の2日目末まで追えた91件（A25/B24/C21/D21）はすべて有効で、
+支持量の低下0件。2日目に書いた36件は、この2日分の確認では次の睡眠を未観測。
+各個体で複合表現6種が使われた。30日完走・長期保持の確認とは分ける。
+
+[2日目までの保持集計](../../experiments/simple_language/evidence/diary-written-retention-lw-30d-20261204/early_lexical_retention.md)。
+初日のsimulation 223.47秒、保存3.38秒。初期読込・初回コンパイル等はこの日別値の範囲外にもある。
+初回の別プロセス解析を実行中に併走したため、厳密な速度比較試験ではない。
