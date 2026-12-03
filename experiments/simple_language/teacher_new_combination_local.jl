@@ -4,6 +4,7 @@
 using Test, Serialization, JSON3
 include("../../src/lw/LW.jl")
 Base.include(LW,joinpath(@__DIR__,"../../src/lw/configured_paths/symbol_combination_local.jl"))
+Base.include(LW,joinpath(@__DIR__,"../../src/lw/configured_paths/symbol_minutes_records.jl"))
 const D=Dict{String,Any}
 cn_bytes(value)=begin io=IOBuffer();serialize(io,value);take!(io) end
 cn_clone(value)=begin io=IOBuffer();serialize(io,value);seekstart(io);deserialize(io) end
@@ -178,7 +179,7 @@ function cn_checks(output)
     evidence
 end
 
-function cn_api(output)
+function cn_api(output;write_minutes=false)
     fixture=cn_fixture();public=cn_public(fixture)
     if isempty(get(ENV,"OPENAI_API_KEY",""))
         ENV["OPENAI_API_KEY"]=strip(read(`powershell -NoProfile -Command "[Environment]::GetEnvironmentVariable('OPENAI_API_KEY','User')"`,String))
@@ -192,11 +193,19 @@ function cn_api(output)
         "configured_initial_materials"=>"Owned action/stage concepts, words and semantic compositions; no whole expression has been spoken or agreed.",
         "api_does_not_create_meanings"=>all(cn_bytes(fixture.states[actor]["symbol_mb_language"]["memory"]["targets"])==fixture.originals[actor] for actor in CN_ACTORS))
     write(joinpath(output,"api-adoption.json"),JSON3.write(report))
+    if write_minutes
+        # Observer-only post-meeting report; never supplied to participant MBs.
+        record=LW.configured_symbol_minutes_local_record(report,public.topics,CN_ACTORS;
+            meeting_id="local-combinations:"*response["request_hash"])
+        minutes=LW.configured_symbol_teacher_minutes(record;enabled=true,output_dir=output)
+        write(joinpath(output,"minutes-result.json"),JSON3.write(minutes))
+        report["observer_minutes"]=minutes
+    end
     println(JSON3.write(report))
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    length(ARGS)==2 && ARGS[1] in ("--checks","--api") || error("--checks OUTPUT | --api OUTPUT")
+    length(ARGS)==2 && ARGS[1] in ("--checks","--api","--api-with-minutes") || error("--checks OUTPUT | --api OUTPUT | --api-with-minutes OUTPUT")
     output=abspath(ARGS[2]);mkpath(output)
-    ARGS[1]=="--api" ? cn_api(output) : cn_checks(output)
+    ARGS[1]=="--checks" ? cn_checks(output) : cn_api(output;write_minutes=ARGS[1]=="--api-with-minutes")
 end

@@ -1,5 +1,13 @@
 # 数値設定の配置と意味
 
+## 教官の観察者用議事録・局所限定（2026-12-03）
+
+`configured_symbol_teacher_minutes(...; enabled=false)`が既定。通常LWには未接続。
+`CONFIGURED_SYMBOL_TEACHER_MINUTES_RULES`は既存教官の最大8議題・3要求・出力1600tokenを参照。
+会議後の公開確認・採用結果を普通の日本語へ要約し、本人MBには戻さない。
+新しい判断係数はない。要求versionは`public-meeting-observer-minutes-v1`。
+[入出力・検査・保存](LW_Teacher_Minutes_Local_20261203.md)を参照。
+
 ## 未使用の組み合わせの提案・局所限定（2026-12-03）
 
 教官APIの `allow_new_combinations=false` が既定。明示ONだけで、公開された構成の

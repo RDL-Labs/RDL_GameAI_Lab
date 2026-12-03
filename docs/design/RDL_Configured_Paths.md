@@ -1,5 +1,10 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-03: `symbol_teacher_minutes.jl` は会議後の観察者用議事録。enabled=falseが既定、
+局所runner・保存記録の後処理だけで呼ぶ。固定教室の公開結果を要約する設定経路で、
+本人の知識・H・合意へ書き戻さない。通常LWの実行時には未接続。
+将来の本人による記録・読解は別の認知経路とする。[記録・検査](LW_Teacher_Minutes_Local_20261203.md)。
+
 2026-12-03: `symbol_combination_local.jl` は明示includeのみの局所教室（各入口enabled=false）。
 教官APIも `allow_new_combinations=false` が既定で、通常会議は未変更。
 初期の行為・段階MBと語彙・構成、公開教材と本人比較・指し返し機会は暫定固定。

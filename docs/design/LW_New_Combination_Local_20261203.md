@@ -93,3 +93,7 @@ Julia 1.13.1、1スレッド。全出力は
 [証拠フォルダー](../../experiments/simple_language/evidence/teacher-new-combination-local-20261203/)へ保存した。
 通常LWへ接続する際は、日記の行為・結果参照と本人の構成MBを同じ対象へ接続する必要がある。
 段階概念を持たない個体へ、APIの説明だけから意味を補ってはならない。
+
+この会議の保存結果から、[観察者用議事録](LW_Teacher_Minutes_Local_20261203.md)も生成した。
+次回は`--api-with-minutes`で会議終了後の議事録を明示的に追加できる。
+従来の`--api`は命名のみを維持し、議事録を本人MBへ戻さない。

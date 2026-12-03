@@ -1,0 +1,53 @@
+{
+  "base_commit": "d35e1f87aca122fa4d19a4231e9a1e7c8bfb2098",
+  "julia": "1.13.1",
+  "threads": 1,
+  "normal_lw_connected": false,
+  "observer_only": true,
+  "replayed_naming": false,
+  "source_hashes": [
+    {
+      "path": "src/lw/configured_paths/symbol_teacher_minutes.jl",
+      "sha256": "d124ec3502c2799898d3fdd2f03f0ea087c7da8e62529e778fc74a00e26be826"
+    },
+    {
+      "path": "src/lw/configured_paths/symbol_minutes_records.jl",
+      "sha256": "9b368866626274ef8ee026426a649b14caec7492c44b9017faed1329d6c31604"
+    },
+    {
+      "path": "experiments/simple_language/symbol_teacher_minutes_checks.jl",
+      "sha256": "10317031c7e6b3f18296a7012ab33416c5d3fc71ab77bc0324f7d48fa3149c8d"
+    },
+    {
+      "path": "experiments/simple_language/teacher_minutes_local.jl",
+      "sha256": "775c7e5705ce0f2082c262e2f9069a1ac9ecc1c3bf0ce8b69e8e663cea76a82d"
+    },
+    {
+      "path": "experiments/simple_language/teacher_new_combination_local.jl",
+      "sha256": "10cfefce34977f09ee76067a73320237af89dd7e27e3a0703f6868f18c756b67"
+    }
+  ],
+  "checks": {
+    "adapter": 162,
+    "integration": 18,
+    "combination": {
+      "api_calls": 0,
+      "failed": 0,
+      "errors": 0,
+      "passed": 102
+    }
+  },
+  "external_api_requests": 2,
+  "initial_api_usage": {
+    "input_tokens": 1265,
+    "total_tokens": 1912,
+    "output_tokens": 647
+  },
+  "final_api_usage": {
+    "input_tokens": 1387,
+    "total_tokens": 2030,
+    "output_tokens": 643
+  },
+  "first_draft_issue": "Attributed observer explanations to participant agreement; prompt refined and generated again",
+  "local_run": "C:/Users/ken_m/Documents/Codex/teacher-minutes-local-20261203"
+}
