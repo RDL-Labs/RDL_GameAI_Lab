@@ -93,7 +93,7 @@ end
     @test rand(rng_before,UInt64,8)==rand(deepcopy(map["daily_plan"]["rng"]),UInt64,8)
     LW.predictability_selected!(map,selected,true,0)
     @test state["pending"]!==selected
-    LW.predictability_result!(map,2.,1_000_000)
+    LW.predictability_result!(map,2.,1_000_000;plan=PD("purpose_family"=>"food","action"=>"walk"),status="performed")
     LW.predictability_result!(map,999.,1_000_000) # Same result cannot be counted twice.
     LW.predictability_result!(map,-3.,2_000_000) # Nutrition gain is not negative expenditure.
     LW.predictability_perceive!(map,nothing,false,"day",3_000_000,1_000_000_000,800_000_000)
@@ -135,6 +135,7 @@ end
     second=LW.predictability_forecast!(map,security,30_000_000,1_000_000_000)
     before_loss=model.expected_loss;before_ratio=model.time_ratio
     LW.predictability_selected!(map,second,true,30_000_000)
+    LW.predictability_result!(map,0.,30_000_000;plan=PD("purpose_family"=>"food","action"=>"walk"),status="performed")
     map["home_distance"]=PD("known"=>true,"forward"=>3.,"right"=>0.,"uncertainty"=>.5)
     LW.predictability_perceive!(map,nothing,false,"day",31_000_000,1_000_000_000,800_000_000)
     @test state["active"]["departure_evidence"]=="home_odometry_lower_bound"
@@ -191,10 +192,112 @@ end
     expanded_forecast=LW.predictability_forecast!(expanded,expanded["food_security"],1_000_000,1_000_000_000)
     @test expanded_forecast["seconds"]==528. && expanded_forecast["model_seconds"]==168.
     LW.predictability_selected!(expanded,expanded_forecast,true,1_000_000)
+    LW.predictability_result!(expanded,0.,1_000_000;plan=PD("purpose_family"=>"food","action"=>"walk"),status="performed")
     LW.predictability_perceive!(expanded,PD("distance"=>2.),false,"day",4_000_000,1_000_000_000,800_000_000)
     expanded_trial=expanded_state["mind"].trials[expanded_state["active"]["id"]]
     @test expanded_trial.frozen.seconds==528. # Current demand overrides the shorter model when freezing.
     @test expanded_trial.lifecycle["forecast"]==528.
+end
+
+function predictability_pending_fixture(actor)
+    map=predictability_runtime_fixture(actor)
+    LW.predictability_state!(map)
+    LW.predictability_perceive!(map,PD("distance"=>0.),true,"day",0,1_000_000_000,800_000_000)
+    forecast=LW.predictability_forecast!(map,map["food_security"],0,1_000_000_000)
+    LW.predictability_selected!(map,forecast,true,0)
+    map
+end
+function predictability_active_fixture(actor)
+    map=predictability_pending_fixture(actor)
+    LW.predictability_result!(map,1.,1_000_000;plan=PD("purpose_family"=>"food","action"=>"walk"),status="performed")
+    LW.predictability_perceive!(map,PD("distance"=>3.),false,"day",2_000_000,1_000_000_000,800_000_000)
+    @test map["predictability"]["active"]!==nothing
+    map
+end
+
+@testset "selected food forecast does not turn local home activity into an outing" begin
+    map=predictability_pending_fixture("selection-only")
+    LW.predictability_perceive!(map,PD("distance"=>3.),false,"night",1_000_000,1_000_000_000,800_000_000)
+    @test map["predictability"]["active"]===nothing
+    @test map["predictability"]["departures"]==0
+    map["home_distance"]=PD("known"=>true,"forward"=>3.,"right"=>0.,"uncertainty"=>.5)
+    LW.predictability_perceive!(map,nothing,false,"night",2_000_000,1_000_000_000,800_000_000)
+    @test map["predictability"]["active"]===nothing
+    for (case,plan) in enumerate((
+            PD("purpose_family"=>"home","action"=>"walk"),
+            PD("purpose_family"=>"home","action"=>"rest"),
+            PD("purpose_family"=>"social","action"=>"walk"),
+            PD("purpose_family"=>"food","action"=>"walk","house_target"=>PD("x"=>3.,"z"=>0.)),
+            PD("purpose_family"=>"food","action"=>"walk","camp_trade_target"=>PD("x"=>3.,"z"=>0.)),
+            PD("purpose_family"=>"food","action"=>"walk","configured_observation"=>true),
+            PD("purpose_family"=>"food","action"=>"walk","safety"=>true),
+            PD("purpose_family"=>"food","action"=>"walk","symbol_meeting"=>true),
+            PD("purpose_family"=>"food","action"=>"walk","incidental_item"=>true)))
+        map=predictability_pending_fixture("home-local-$case")
+        LW.predictability_result!(map,2.,1_000_000;plan,status="performed")
+        LW.predictability_perceive!(map,PD("distance"=>3.),false,"night",2_000_000,1_000_000_000,800_000_000)
+        @test map["predictability"]["active"]===nothing
+        @test map["predictability"]["departures"]==0
+        @test map["predictability"]["learning_updates"]==0
+    end
+    map=predictability_pending_fixture("pending-home-sleep")
+    LW.predictability_result!(map,1.,1_000_000;plan=PD("purpose_family"=>"food","action"=>"walk"),status="performed")
+    LW.predictability_pause!(map,2_000_000;home_evidence="known_home_sleep",reason="sleep")
+    @test map["predictability"]["pending"]===nothing
+    LW.predictability_perceive!(map,PD("distance"=>3.),false,"day",900_000_000,1_000_000_000,800_000_000)
+    @test map["predictability"]["active"]===nothing
+    @test map["predictability"]["departures"]==map["predictability"]["learning_updates"]==0
+end
+
+@testset "owned arrival receipts close the trip before cognitive pause and sleep" begin
+    for (case,terminal) in enumerate((
+            PD("purpose_family"=>"home","action"=>"deposit"),
+            PD("purpose_family"=>"home","action"=>"rest","method"=>"personal_house_rest")))
+        map=predictability_active_fixture("arrival-receipt-$case")
+        state=map["predictability"];rng=deepcopy(map["daily_plan"]["rng"])
+        LW.predictability_result!(map,2.,3_000_000;plan=terminal,status="performed")
+        @test state["active"]===nothing && state["pending"]===nothing
+        @test state["returns"]==state["learning_updates"]==1
+        @test only(state["trips"])["elapsed_seconds"]==4.
+        @test only(state["trips"])["observed_effort"]==.3
+        LW.predictability_result!(map,2.,3_000_000;plan=terminal,status="performed")
+        LW.predictability_pause!(map,4_000_000;home_evidence="known_home_sleep",reason="sleep")
+        LW.predictability_pause!(map,900_000_000;home_evidence="known_home_sleep",reason="sleep")
+        @test state["returns"]==state["learning_updates"]==1
+        @test only(state["trips"])["elapsed_seconds"]==4.
+        @test rand(rng,UInt64,8)==rand(deepcopy(map["daily_plan"]["rng"]),UInt64,8)
+    end
+    for (case,evidence) in enumerate(("known_home_sleep","known_house_arrival","performed_home_deposit"))
+        map=predictability_active_fixture("arrival-pause-$case");state=map["predictability"]
+        LW.predictability_pause!(map,3_000_000;home_evidence=evidence,reason="cognition_paused")
+        @test state["active"]===nothing
+        @test state["returns"]==state["learning_updates"]==1
+        @test only(state["trips"])["elapsed_seconds"]==3.
+    end
+    map=predictability_active_fixture("outside-sleep");state=map["predictability"]
+    LW.predictability_pause!(map,3_000_000;reason="outside_sleep")
+    @test state["active"]!==nothing && state["returns"]==0
+    @test state["learning_updates"]==0
+    LW.predictability_perceive!(map,nothing,false,"night",500_000_000,1_000_000_000,800_000_000)
+    @test state["returns"]==0 && state["learning_updates"]==0
+    LW.predictability_perceive!(map,PD("distance"=>0.),true,"day",900_000_000,1_000_000_000,800_000_000)
+    @test state["returns"]==1
+    @test only(state["trips"])["elapsed_seconds"]==900. # This time really was outside the home.
+end
+
+@testset "execution evidence and arrival learning survive checkpoint serialization" begin
+    original=predictability_pending_fixture("resume-arrival")
+    LW.predictability_result!(original,1.,1_000_000;plan=PD("purpose_family"=>"food","action"=>"walk"),status="performed")
+    resumed=deserialize(IOBuffer(predictability_runtime_bytes(original)))
+    for map in (original,resumed)
+        LW.predictability_perceive!(map,PD("distance"=>3.),false,"day",2_000_000,1_000_000_000,800_000_000)
+        LW.predictability_result!(map,2.,3_000_000;plan=PD("purpose_family"=>"home","action"=>"deposit"),status="performed")
+        LW.predictability_pause!(map,4_000_000;home_evidence="known_home_sleep",reason="sleep")
+    end
+    @test predictability_runtime_normalize(original)==predictability_runtime_normalize(resumed)
+    @test rand(deepcopy(original["daily_plan"]["rng"]),UInt64,8)==rand(deepcopy(resumed["daily_plan"]["rng"]),UInt64,8)
+    @test original["predictability"]["returns"]==original["predictability"]["learning_updates"]==1
+    @test only(original["predictability"]["trips"])["elapsed_seconds"]==4.
 end
 
 const PREDICTABILITY_RUNTIME_CLOCK=merge(LW.native_clock(),(day_us=48_000_000,

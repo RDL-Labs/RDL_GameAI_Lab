@@ -1660,6 +1660,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 continue
             end
             if a in sleeping_ids
+                predictability_enabled && predictability_pause!(mb_maps[a],now;
+                    home_evidence=configured_sleep_gate_active(learning[a],now,clock.day_us) ? "known_home_sleep" : nothing,
+                    reason="sleep_started")
                 processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"sleep";close=true)
                 if a in capacity_sleep_ids
                     acquisition_finish!(mb_maps[a],"interrupted","sleep")
@@ -1677,6 +1680,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 continue
             end
             if a in paused_ids
+                predictability_enabled && predictability_pause!(mb_maps[a],now;reason="post_return_cognition_pause")
                 processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"cognition_pause";close=true)
                 acquisition_finish!(mb_maps[a],"interrupted","cognition_pause")
                 fishing_enabled && fishing_cancel!(foods,a,now,"cognition_pause")
@@ -1684,6 +1688,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 continue
             end
             if a in house_paused_ids
+                predictability_enabled && predictability_pause!(mb_maps[a],now;home_evidence="known_house_arrival",reason="house_idle")
                 processing_teaching && configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now,"house_idle";close=true)
                 acquisition_finish!(mb_maps[a],"interrupted","house_idle")
                 configured_house_idle_tick!(configured_house_state!(mb_maps[a]),w,a,counts,events,previous,phase,now)
@@ -2056,7 +2061,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             daily_delivery_enabled && mb_daily_result!(mb_maps[a],plan,status,now,
                 body_energy(repetition_before)-body_energy(w.bodies[a]),daily_cargo_before;
                 acquired_source=isempty(cargo[a]) ? nothing : last(cargo[a]),delivered_sources=delivered)
-            predictability_enabled && predictability_result!(mb_maps[a],body_energy(repetition_before)-body_energy(w.bodies[a]),now)
+            predictability_enabled && predictability_result!(mb_maps[a],body_energy(repetition_before)-body_energy(w.bodies[a]),now;
+                plan,status,home_evidence=action=="rest" && status=="performed" &&
+                    configured_sleep_gate_active(learning[a],now,clock.day_us) ? "known_home_sleep" : nothing)
             post_return_meal && configured_return_meal_record!(mb_maps[a],action,status,hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=1.25,now+1_000_000,clock.day_us)
             trade_idle && status=="ate" && haskey(mb_maps[a],"configured_trade_idle") && (mb_maps[a]["configured_trade_idle"]["ready"]=false)
             food_desire && food_desire_result!(mb_maps[a],plan,status,eaten_kind,meal_liking,now+1_000_000)

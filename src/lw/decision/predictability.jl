@@ -78,9 +78,12 @@ function predictability_perceive!(map,home,at_home,phase,now,day_us,night_start_
     active=state["active"]
     if active!==nothing && at_home
         predictability_close!(map,now,true,"observed_home_contact")
-    elseif active===nothing && !at_home && (observed_outside || odometry_outside) && state["pending"]!==nothing
+    elseif active===nothing && !at_home && (observed_outside || odometry_outside) && state["pending"]!==nothing &&
+            get(state["pending"],"execution",nothing)!==nothing
         # A lost home image is unknown, not evidence of departure. Start only
-        # after an explicit observed distance puts the actor outside home.
+        # after an actual provisioning operation AND an owned outside observation.
+        # A provision candidate can lose to a house/social/rest action later in
+        # the same tick; selecting it alone does not establish an outing.
         pending=state["pending"]
         if now>state["last_closed_us"]
             id=string(map["actor"],":provision:",now)
@@ -93,6 +96,7 @@ function predictability_perceive!(map,home,at_home,phase,now,day_us,night_start_
                 "departed_us"=>now,"departure_evidence"=>observed_outside ? "observed_home_distance" : "home_odometry_lower_bound",
                 "selected_us"=>pending["us"],"confirmation_delay_seconds"=>(now-pending["us"])/1e6,
                 "energy"=>get(pending,"energy",0.),"meal_energy"=>pending["meal_energy"],"forecast"=>deepcopy(pending),
+                "departure_execution"=>deepcopy(pending["execution"]),
                 "fear"=>trial.frozen.fear,"learning_rate"=>trial.frozen.learning_rate)
             state["departures"]+=1;state["pending"]=nothing
         end
@@ -100,16 +104,56 @@ function predictability_perceive!(map,home,at_home,phase,now,day_us,night_start_
     state["at_home"]=at_home
     nothing
 end
-function predictability_result!(map,energy,now;collapsed=false)
+function predictability_provision_execution(plan)
+    plan!==nothing && get(plan,"purpose_family",nothing)=="food" &&
+        get(plan,"action",nothing) in ("walk","run","scan","pickup","recover","fish") &&
+        !get(plan,"configured_observation",false) && !get(plan,"safety",false) &&
+        !get(plan,"incidental_item",false) && !get(plan,"symbol_meeting",false) &&
+        !haskey(plan,"house_target") && !haskey(plan,"camp_trade_target")
+end
+function predictability_cancel_pending!(state,now,reason;execution=nothing)
+    pending=state["pending"];pending===nothing && return
+    predictability_log!(state["decisions"],D("scope"=>"pending_cancelled","us"=>now,
+        "context"=>pending["context"],"selected_us"=>pending["us"],"reason"=>reason,"execution"=>execution))
+    state["pending"]=nothing
+end
+function predictability_pause!(map,now;home_evidence=nothing,reason="cognition_paused")
+    state=get(map,"predictability",nothing);state===nothing && return
+    predictability_cancel_pending!(state,now,reason)
+    # Sleep/rest outside is not a successful return. The frozen round trip stays
+    # open until an owned home result or a genuinely terminal interruption.
+    home_evidence!==nothing && predictability_close!(map,now,true,home_evidence)
+    nothing
+end
+function predictability_result!(map,energy,now;collapsed=false,plan=nothing,status=nothing,home_evidence=nothing)
     state=get(map,"predictability",nothing);state===nothing && return
     previous=state["last_result_us"]
     previous!==nothing && now<=previous && return
     state["last_result_us"]=now
     active=state["active"]
     active!==nothing && (active["energy"]+=max(0.,Float64(energy)))
-    active===nothing && state["pending"]!==nothing &&
-        (state["pending"]["energy"]=get(state["pending"],"energy",0.)+max(0.,Float64(energy)))
-    collapsed && predictability_close!(map,now,false,"body_incapacitated")
+    if active===nothing && state["pending"]!==nothing && plan!==nothing
+        execution=D("us"=>now,"action"=>get(plan,"action",nothing),"method"=>get(plan,"method",nothing),
+            "purpose_family"=>get(plan,"purpose_family",nothing),"configured_rule"=>get(plan,"configured_rule",nothing),"status"=>status)
+        if predictability_provision_execution(plan)
+            state["pending"]["execution"]=execution
+            state["pending"]["energy"]=get(state["pending"],"energy",0.)+max(0.,Float64(energy))
+        else
+            predictability_cancel_pending!(state,now,"executed_other_purpose";execution)
+        end
+    end
+    if collapsed
+        predictability_cancel_pending!(state,now,"body_incapacitated")
+        predictability_close!(map,now,false,"body_incapacitated")
+    else
+        if home_evidence===nothing && plan!==nothing && status=="performed"
+            home_evidence=get(plan,"action",nothing)=="deposit" ? "performed_home_deposit" :
+                get(plan,"method",nothing)=="personal_house_rest" ? "known_house_arrival" : nothing
+        end
+        # Consume the operation cost before closing. A second pause/observation
+        # receipt sees no active trial and cannot learn or charge it twice.
+        home_evidence!==nothing && predictability_pause!(map,now+1_000_000;home_evidence,reason="home_operation_completed")
+    end
     nothing
 end
 
@@ -188,7 +232,12 @@ end
 function predictability_selected!(map,forecast,outing,now;scope="provision_start")
     state=get(map,"predictability",nothing);state===nothing && return
     if state["active"]===nothing
-        state["pending"]=outing && forecast!==nothing ? merge(deepcopy(forecast),D("energy"=>0.)) : nothing
+        pending=state["pending"]
+        if !outing || forecast===nothing
+            predictability_cancel_pending!(state,now,"selected_other_purpose")
+        elseif pending===nothing || pending["context"]!=forecast["context"] || get(pending,"execution",nothing)===nothing
+            state["pending"]=merge(deepcopy(forecast),D("energy"=>0.,"execution"=>nothing))
+        end
     end
     forecast===nothing && return
     predictability_log!(state["decisions"],merge(copy(forecast),D("scope"=>scope,"outing"=>outing,"selected_us"=>now)))
