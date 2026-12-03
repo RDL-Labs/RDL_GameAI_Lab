@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-03",
+  "start_commit": "396a61a",
+  "scope": "local observer readout only; normal LW not connected",
+  "tests_passed": 119,
+  "local_conditions": {
+    "local_fixture": true,
+    "normal_lw_connected": false,
+    "fixed_inputs": [
+      "owner remembered targets",
+      "experience order",
+      "prior observations",
+      "pointing and hearing receipts",
+      "group agreement priority"
+    ],
+    "body": "Known symbol fragments only; annotations are observer text."
+  },
+  "local_before": [
+    {
+      "owner": "camp-A",
+      "text": "ぼるひぴ",
+      "scope": "personal_provisional"
+    },
+    {
+      "owner": "camp-B",
+      "text": "ろ",
+      "scope": "personal_provisional"
+    },
+    {
+      "owner": "camp-C",
+      "text": "れびゃ",
+      "scope": "personal_provisional"
+    },
+    {
+      "owner": "outside-D",
+      "text": "ざが",
+      "scope": "personal_provisional"
+    }
+  ],
+  "local_after": [
+    {
+      "owner": "camp-A",
+      "text": "Q",
+      "scope": "camp_shared"
+    },
+    {
+      "owner": "camp-B",
+      "text": "Q",
+      "scope": "camp_shared"
+    },
+    {
+      "owner": "camp-C",
+      "text": "Q",
+      "scope": "camp_shared"
+    },
+    {
+      "owner": "outside-D",
+      "text": "ざが",
+      "scope": "personal_provisional"
+    }
+  ],
+  "checkpoint_run": "predictability-lw-10d-20261203-r2",
+  "checkpoint_examples": [
+    {
+      "day": 1,
+      "owner": "npc_a",
+      "checkpoint_sha256": "2e66c8aa21e6d5e5db4e149b7fd3caccc876ae210d7077e3d993e6f6ac305745",
+      "entries": 63,
+      "tokens": 72,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 1,
+      "owner": "npc_b",
+      "checkpoint_sha256": "2e66c8aa21e6d5e5db4e149b7fd3caccc876ae210d7077e3d993e6f6ac305745",
+      "entries": 66,
+      "tokens": 71,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 1,
+      "owner": "npc_c",
+      "checkpoint_sha256": "2e66c8aa21e6d5e5db4e149b7fd3caccc876ae210d7077e3d993e6f6ac305745",
+      "entries": 23,
+      "tokens": 42,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 1,
+      "owner": "npc_d",
+      "checkpoint_sha256": "2e66c8aa21e6d5e5db4e149b7fd3caccc876ae210d7077e3d993e6f6ac305745",
+      "entries": 24,
+      "tokens": 42,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 2,
+      "owner": "npc_a",
+      "checkpoint_sha256": "eeb02731444269b4a0f997c36be170f079c157738b01a74928cb08085844d829",
+      "entries": 3,
+      "tokens": 3,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 2,
+      "owner": "npc_b",
+      "checkpoint_sha256": "eeb02731444269b4a0f997c36be170f079c157738b01a74928cb08085844d829",
+      "entries": 1,
+      "tokens": 1,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 2,
+      "owner": "npc_c",
+      "checkpoint_sha256": "eeb02731444269b4a0f997c36be170f079c157738b01a74928cb08085844d829",
+      "entries": 3,
+      "tokens": 4,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 2,
+      "owner": "npc_d",
+      "checkpoint_sha256": "eeb02731444269b4a0f997c36be170f079c157738b01a74928cb08085844d829",
+      "entries": 0,
+      "tokens": 0,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": null,
+      "scopes": []
+    },
+    {
+      "day": 10,
+      "owner": "npc_a",
+      "checkpoint_sha256": "3713e0638afe1dca5754272bc390b5284eb346819a5b36c767f569279e274e57",
+      "entries": 1,
+      "tokens": 2,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": "かこう どんぐり",
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 10,
+      "owner": "npc_b",
+      "checkpoint_sha256": "3713e0638afe1dca5754272bc390b5284eb346819a5b36c767f569279e274e57",
+      "entries": 1,
+      "tokens": 2,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": "かこう どんぐり",
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 10,
+      "owner": "npc_c",
+      "checkpoint_sha256": "3713e0638afe1dca5754272bc390b5284eb346819a5b36c767f569279e274e57",
+      "entries": 1,
+      "tokens": 1,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": "くだもの",
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    },
+    {
+      "day": 10,
+      "owner": "npc_d",
+      "checkpoint_sha256": "3713e0638afe1dca5754272bc390b5284eb346819a5b36c767f569279e274e57",
+      "entries": 2,
+      "tokens": 3,
+      "state_unchanged": true,
+      "known_words_only": true,
+      "day10_text": "くだもの\nかこう どんぐり",
+      "scopes": [
+        "owner_local_unagreed"
+      ]
+    }
+  ],
+  "limitations": [
+    "Language-use histories are capped at 128; these samples are not complete daily recall.",
+    "Taste samples use the latest remembered timestamp per item, not the aggregate mean as a daily feeling.",
+    "No group agreements in sampled real checkpoints.",
+    "Origin receipts can be lost; unknown provenance is not self naming.",
+    "No API/LLM, new words, additional learning, or normal runtime connection."
+  ]
+}
