@@ -1,0 +1,672 @@
+{
+    "scope": "Local sensory/candidate audit of current code; no simulation-day rerun",
+    "ambient_vision": {
+        "day_seconds": 17280,
+        "night_fraction": 0.6666666666666666,
+        "human_dark_range": 0.05,
+        "predator_dark_range": 0.65,
+        "rabbit_dark_range": 0.5
+    },
+    "rows": [
+        {
+            "scene": "single_rock_at_8",
+            "illumination": 1,
+            "shape_features": 1,
+            "skyline_features": 1,
+            "lights": 0,
+            "ground_sampled": 15,
+            "obstacle_hits": [
+                {
+                    "right": 0,
+                    "ref": "ob:11520000000:npc_a:ray:3",
+                    "forward": 7.5
+                }
+            ],
+            "obstacle_samples": [
+                {
+                    "angle": -90,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": -60,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": -30,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 0,
+                    "distance": 7.5,
+                    "status": "hit"
+                },
+                {
+                    "angle": 30,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 60,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 90,
+                    "distance": 12,
+                    "status": "clear"
+                }
+            ],
+            "obstacle_coverage": "complete",
+            "obstacle_sampled_range": 12,
+            "obstacle_outside_observation": "unknown",
+            "structure_kinds": [
+                "grass",
+                "obstacle"
+            ],
+            "cues": [
+                {
+                    "angle": 0,
+                    "distance": 7.5,
+                    "kind": "shape",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 0,
+                    "approach": true,
+                    "key": "cue:shape:red:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": 4,
+                    "kind": "sky",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 0,
+                    "approach": true,
+                    "key": "cue:sky:red:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": 1.1266329957741112,
+                    "kind": "surface",
+                    "label": "grass",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": false,
+                    "key": "cue:surface:grass:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": 7.5,
+                    "kind": "surface",
+                    "label": "obstacle",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": false,
+                    "key": "cue:surface:obstacle:0"
+                }
+            ],
+            "candidate_actions": [
+                {
+                    "method": "cue:shape:red:0",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:sky:red:0",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:surface:grass:0",
+                    "action": "scan"
+                },
+                {
+                    "method": "cue:surface:obstacle:0",
+                    "action": "scan"
+                }
+            ],
+            "openings": [
+            ]
+        },
+        {
+            "scene": "single_rock_at_8",
+            "illumination": 0,
+            "shape_features": 0,
+            "skyline_features": 0,
+            "lights": 0,
+            "ground_sampled": 0,
+            "obstacle_hits": [
+            ],
+            "obstacle_samples": [
+                {
+                    "angle": -90,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": -60,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": -30,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 0,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 30,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 60,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 90,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                }
+            ],
+            "obstacle_coverage": "complete",
+            "obstacle_sampled_range": 0.6000000000000001,
+            "obstacle_outside_observation": "unknown",
+            "structure_kinds": [
+            ],
+            "cues": [
+            ],
+            "candidate_actions": [
+            ],
+            "openings": [
+            ]
+        },
+        {
+            "scene": "gap_between_rocks_at_8",
+            "illumination": 1,
+            "shape_features": 2,
+            "skyline_features": 2,
+            "lights": 0,
+            "ground_sampled": 15,
+            "obstacle_hits": [
+                {
+                    "right": -3.7499999999999964,
+                    "ref": "ob:11520000000:npc_a:ray:2",
+                    "forward": 6.495190528383283
+                },
+                {
+                    "right": 3.7499999999999964,
+                    "ref": "ob:11520000000:npc_a:ray:4",
+                    "forward": 6.495190528383283
+                }
+            ],
+            "obstacle_samples": [
+                {
+                    "angle": -90,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": -60,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": -30,
+                    "distance": 7.499999999999993,
+                    "status": "hit"
+                },
+                {
+                    "angle": 0,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 30,
+                    "distance": 7.499999999999993,
+                    "status": "hit"
+                },
+                {
+                    "angle": 60,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 90,
+                    "distance": 12,
+                    "status": "clear"
+                }
+            ],
+            "obstacle_coverage": "complete",
+            "obstacle_sampled_range": 12,
+            "obstacle_outside_observation": "unknown",
+            "structure_kinds": [
+                "grass",
+                "obstacle",
+                "obstacle"
+            ],
+            "cues": [
+                {
+                    "angle": -30,
+                    "distance": 7.499999999999993,
+                    "kind": "shape",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": true,
+                    "key": "cue:shape:red:-2"
+                },
+                {
+                    "angle": 30,
+                    "distance": 7.499999999999993,
+                    "kind": "shape",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": true,
+                    "key": "cue:shape:red:2"
+                },
+                {
+                    "angle": -30,
+                    "distance": 4,
+                    "kind": "sky",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": true,
+                    "key": "cue:sky:red:-2"
+                },
+                {
+                    "angle": 30,
+                    "distance": 4,
+                    "kind": "sky",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": true,
+                    "key": "cue:sky:red:2"
+                },
+                {
+                    "angle": 0,
+                    "distance": 1.1266329957741112,
+                    "kind": "surface",
+                    "label": "grass",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": false,
+                    "key": "cue:surface:grass:0"
+                },
+                {
+                    "angle": -30.000000000000004,
+                    "distance": 7.499999999999992,
+                    "kind": "surface",
+                    "label": "obstacle",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": false,
+                    "key": "cue:surface:obstacle:-2"
+                },
+                {
+                    "angle": 30.000000000000004,
+                    "distance": 7.499999999999992,
+                    "kind": "surface",
+                    "label": "obstacle",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": false,
+                    "key": "cue:surface:obstacle:2"
+                },
+                {
+                    "angle": 0,
+                    "distance": null,
+                    "kind": "arrangement",
+                    "label": "shape-red/shape-red/4",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 2,
+                    "approach": false,
+                    "key": "cue:arrangement:shape-red/shape-red/4:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": null,
+                    "kind": "arrangement",
+                    "label": "shape-red/sky-red/4",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 2,
+                    "approach": false,
+                    "key": "cue:arrangement:shape-red/sky-red/4:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": null,
+                    "kind": "arrangement",
+                    "label": "sky-red/sky-red/4",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 2,
+                    "approach": false,
+                    "key": "cue:arrangement:sky-red/sky-red/4:0"
+                }
+            ],
+            "candidate_actions": [
+                {
+                    "method": "cue:shape:red:-2",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:shape:red:2",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:sky:red:-2",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:sky:red:2",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:surface:grass:0",
+                    "action": "scan"
+                },
+                {
+                    "method": "cue:surface:obstacle:-2",
+                    "action": "scan"
+                },
+                {
+                    "method": "cue:surface:obstacle:2",
+                    "action": "scan"
+                },
+                {
+                    "method": "cue:arrangement:shape-red/shape-red/4:0",
+                    "action": "scan"
+                },
+                {
+                    "method": "cue:arrangement:shape-red/sky-red/4:0",
+                    "action": "scan"
+                },
+                {
+                    "method": "cue:arrangement:sky-red/sky-red/4:0",
+                    "action": "scan"
+                }
+            ],
+            "openings": [
+                {
+                    "method": "opening:0",
+                    "opening_samples": [
+                        18,
+                        19,
+                        20
+                    ],
+                    "opening_source": "ob:11520000000:npc_a",
+                    "steering_angle": 0,
+                    "direction": 2,
+                    "priority": 3,
+                    "question": "target_observed",
+                    "action": "walk"
+                }
+            ]
+        },
+        {
+            "scene": "gap_between_rocks_at_8",
+            "illumination": 0,
+            "shape_features": 0,
+            "skyline_features": 0,
+            "lights": 0,
+            "ground_sampled": 0,
+            "obstacle_hits": [
+            ],
+            "obstacle_samples": [
+                {
+                    "angle": -90,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": -60,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": -30,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 0,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 30,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 60,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 90,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                }
+            ],
+            "obstacle_coverage": "complete",
+            "obstacle_sampled_range": 0.6000000000000001,
+            "obstacle_outside_observation": "unknown",
+            "structure_kinds": [
+            ],
+            "cues": [
+            ],
+            "candidate_actions": [
+            ],
+            "openings": [
+            ]
+        },
+        {
+            "scene": "emitter_at_20",
+            "illumination": 1,
+            "shape_features": 1,
+            "skyline_features": 1,
+            "lights": 1,
+            "ground_sampled": 15,
+            "obstacle_hits": [
+            ],
+            "obstacle_samples": [
+                {
+                    "angle": -90,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": -60,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": -30,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 0,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 30,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 60,
+                    "distance": 12,
+                    "status": "clear"
+                },
+                {
+                    "angle": 90,
+                    "distance": 12,
+                    "status": "clear"
+                }
+            ],
+            "obstacle_coverage": "complete",
+            "obstacle_sampled_range": 12,
+            "obstacle_outside_observation": "unknown",
+            "structure_kinds": [
+                "grass"
+            ],
+            "cues": [
+                {
+                    "angle": 0,
+                    "distance": 19.5,
+                    "kind": "shape",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 0,
+                    "approach": true,
+                    "key": "cue:shape:red:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": 16,
+                    "kind": "sky",
+                    "label": "red",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 0,
+                    "approach": true,
+                    "key": "cue:sky:red:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": null,
+                    "kind": "light",
+                    "label": "dim",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 0,
+                    "approach": true,
+                    "key": "cue:light:dim:0"
+                },
+                {
+                    "angle": 0,
+                    "distance": 1.1266329957741112,
+                    "kind": "surface",
+                    "label": "grass",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 1,
+                    "approach": false,
+                    "key": "cue:surface:grass:0"
+                }
+            ],
+            "candidate_actions": [
+                {
+                    "method": "cue:shape:red:0",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:sky:red:0",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:light:dim:0",
+                    "action": "walk"
+                },
+                {
+                    "method": "cue:surface:grass:0",
+                    "action": "scan"
+                }
+            ],
+            "openings": [
+            ]
+        },
+        {
+            "scene": "emitter_at_20",
+            "illumination": 0,
+            "shape_features": 0,
+            "skyline_features": 0,
+            "lights": 1,
+            "ground_sampled": 0,
+            "obstacle_hits": [
+            ],
+            "obstacle_samples": [
+                {
+                    "angle": -90,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": -60,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": -30,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 0,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 30,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 60,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                },
+                {
+                    "angle": 90,
+                    "distance": 0.6000000000000001,
+                    "status": "clear"
+                }
+            ],
+            "obstacle_coverage": "complete",
+            "obstacle_sampled_range": 0.6000000000000001,
+            "obstacle_outside_observation": "unknown",
+            "structure_kinds": [
+            ],
+            "cues": [
+                {
+                    "angle": 0,
+                    "distance": null,
+                    "kind": "light",
+                    "label": "dim",
+                    "source": "ob:11520000000:npc_a",
+                    "tier": 0,
+                    "approach": true,
+                    "key": "cue:light:dim:0"
+                }
+            ],
+            "candidate_actions": [
+                {
+                    "method": "cue:light:dim:0",
+                    "action": "walk"
+                }
+            ],
+            "openings": [
+            ]
+        }
+    ],
+    "night_orientation": {
+        "source": "ob:11520000000:npc_a",
+        "environment": "ideal-sky-no-occlusion",
+        "cue": "stars_equivalent",
+        "reference": "world-fixed-bearing-zero",
+        "status": "available",
+        "capture_us": 11520000000,
+        "half_width": 15,
+        "actor": "npc_a",
+        "relative_center": 0
+    }
+}

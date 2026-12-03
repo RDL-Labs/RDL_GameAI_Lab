@@ -81,6 +81,62 @@ include("animals_only.jl")
     @test rabbit_seen(1.)==1
     @test rabbit_seen(0.)==0
 end
+@testset "night obstacle structure is bounded by visible range" begin
+    world=LW.world(true);empty!(world.obstacles)
+    actor=first(LW.IDS);world.positions[actor]=(0.,0.)
+    headings=Dict(id=>0. for id in LW.IDS)
+    wear=LW.GroundWear(17_280_000_000)
+    now=11_520_000_000;source="ob:$now:$actor"
+    rocks=[(x=-4.,z=8cosd(30),radius=.5,height=2.,color="red"),
+        (x=4.,z=8cosd(30),radius=.5,height=2.,color="red")]
+    daylight=LW.lateral_obstacles(rocks,(0.,0.),0.,source;illumination=1.)
+    darkness=LW.lateral_obstacles(rocks,(0.,0.),0.,source;illumination=0.)
+    @test LW.lateral_obstacles(rocks,(0.,0.),0.,source)==daylight
+    @test length(daylight["items"])==2
+    @test isempty(darkness["items"])
+    @test daylight["sampled_range"]==12.
+    @test darkness["sampled_range"]≈.6
+    @test darkness["outside_observation"]=="unknown"
+    @test length(darkness["samples"])==7
+    @test all(row->row["status"]=="clear" && row["distance"]≈.6,darkness["samples"])
+    # Near visible surfaces still exist; a farther surface must not become a
+    # current obstacle just because its ray was sampled.
+    near_rock=[(x=0.,z=.6,radius=.1,height=2.)]
+    far_rock=[(x=0.,z=.8,radius=.1,height=2.)]
+    near_view=LW.lateral_obstacles(near_rock,(0.,0.),0.,source;illumination=0.)
+    @test length(near_view["items"])==1
+    @test only(near_view["items"])["forward"]≈.5
+    @test isempty(LW.lateral_obstacles(far_rock,(0.,0.),0.,source;illumination=0.)["items"])
+    @test_throws ArgumentError LW.lateral_obstacles(rocks,(0.,0.),0.,source;illumination=-1.)
+    day_ground=LW.ground_appearance(world,actor,headings,wear,now;illumination=1.)
+    dark_ground=LW.ground_appearance(world,actor,headings,wear,now;illumination=0.)
+    movement=LW.movement_observation(world,actor,headings,NamedTuple[],Int[];illumination=0.)
+    dark_shapes=LW.landmark_fan(rocks,(0.,0.),0.,source;illumination=0.,night=true)
+    dark_skyline=LW.skyline_fan(rocks,(0.,0.),0.,source;illumination=0.)
+    for profile in ("coarse","fine")
+        day_map=LW.rho_map(day_ground,daylight,profile;boxes=true)
+        dark_map=LW.rho_map(dark_ground,darkness,profile;boxes=true)
+        @test length(LW.rho_opening_candidates(day_map,movement))==1
+        @test isempty(LW.rho_opening_candidates(dark_map,movement))
+        @test !any(group->group["kind"]=="obstacle",dark_map["groups"])
+        dark_pool=LW.observed_cues(dark_shapes,dark_skyline,dark_map,movement,nothing,source;level=2)
+        @test isempty(LW.cue_candidates!(LW.cue_stats(),dark_pool,movement,2.,1.))
+        @test LW.rho_potential(dark_map,(0.,.5),0.).repulsion==0.
+        # Next tick becomes dark: retained structure memory must no longer be
+        # presented as currently observed geometry.
+        structure_state=LW.structure_memory(actor)
+        LW.update_structures!(structure_state,day_map,nothing)
+        next_source="ob:$(now+1_000_000):$actor"
+        next_ground=deepcopy(dark_ground)
+        next_ground["source"]["capture_us"]+=1_000_000
+        next_ground["source"]["observation"]=next_source
+        next_obstacles=LW.lateral_obstacles(rocks,(0.,0.),0.,next_source;illumination=0.)
+        receipt=LW.D("actor"=>actor,"source"=>source,"before_us"=>now,"after_us"=>now+1_000_000,
+            "forward"=>0.,"right"=>0.,"yaw"=>0.)
+        LW.update_structures!(structure_state,LW.rho_map(next_ground,next_obstacles,profile;boxes=true),receipt)
+        @test all(model->model["status"]!="observed" && model["current"]===nothing,structure_state["models"])
+    end
+end
 @testset "light transition invalidates distant visual prediction" begin
     state=LW.skyline_state()
     sample_day()=LW.D("coverage"=>"complete","source"=>"day","features"=>Any[LW.D("color"=>"red","azimuth"=>[-5.,5.],"range_band"=>"far","elevation"=>15)])

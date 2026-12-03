@@ -75,6 +75,7 @@ include(joinpath(@__DIR__, "../world/river_fishing.jl"))
 include(joinpath(@__DIR__, "../world/food_expiry.jl"))
 include(joinpath(@__DIR__, "../world/food_facilities.jl"))
 include(joinpath(@__DIR__, "../world/personal_houses.jl"))
+include(joinpath(@__DIR__, "../world/camp_torches.jl"))
 include(joinpath(@__DIR__, "../world/seasonal_food.jl"))
 include(joinpath(@__DIR__, "../world/food_exchange.jl"))
 include(joinpath(@__DIR__, "../world/portable_items.jl"))
@@ -223,7 +224,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     visual_objects=hasproperty(spec,:visual_landmarks) ? vcat(collect(spec.obstacles),collect(spec.visual_landmarks)) : spec.obstacles
     facilities=food_facilities(spec)
     houses=personal_houses(spec,IDS)
-    visual_objects=vcat(collect(visual_objects),food_facility_visuals(facilities),personal_house_visuals(houses))
+    camp_torch_objects=camp_torches(spec,houses)
+    visual_objects=vcat(collect(visual_objects),food_facility_visuals(facilities),personal_house_visuals(houses),camp_torch_objects)
     landmark_objects=landmark_routes ? prepare_landmark_objects(visual_objects) : nothing
     skyline_objects=skyline_mode=="off" ? nothing : prepare_skyline_objects(visual_objects)
     history=get(spec,:world_history,nothing)
@@ -768,7 +770,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         # frozen perception after human actions, before the common day boundary.
         wildlife!==nothing && LWGrazing.prepare!(wildlife,[w.positions[a] for a in IDS],sec;illumination=visual_illumination)
         (ground_wear || ground_perception) && advance_wear!(wear,wear_offset+now)
-        lateral_views=lateral_side!="off" || continuous_descent || ground_continuity || house_idle_enabled ? Dict(a=>lateral_obstacles(spec.obstacles,w.positions[a],yaw[a],"ob:$now:$a") for a in thinking_ids) : nothing
+        lateral_views=lateral_side!="off" || continuous_descent || ground_continuity || house_idle_enabled ? Dict(a=>lateral_obstacles(spec.obstacles,w.positions[a],yaw[a],"ob:$now:$a";illumination=visual_illumination) for a in thinking_ids) : nothing
         rho_baselines=D()
         if ground_perception
             for a in thinking_ids
@@ -2138,7 +2140,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         "hazards"=>dynamic_hazard_mode!="off" ? deepcopy(hazard_world) : nothing,
         "wildlife"=>wildlife===nothing ? nothing :
             (!isempty(daily) && haskey(daily[end],"wildlife") ? daily[end]["wildlife"] : LWGrazing.snapshot(wildlife)),
-        "food_resources"=>foods===nothing ? nothing : food_snapshot(foods),"food_facilities"=>facilities,"personal_houses"=>houses,
+        "food_resources"=>foods===nothing ? nothing : food_snapshot(foods),"food_facilities"=>facilities,"personal_houses"=>houses,"camp_torches"=>camp_torch_objects,
         "food_exchange"=>nothing,
         "portable_items"=>items===nothing ? nothing : item_snapshot(items),
         "cargo"=>[D("index"=>i,"source"=>dropped["origins"][i]) for i in sort(collect(keys(dropped["origins"])))])

@@ -18,8 +18,8 @@ function night_navigation_visibility_audit()
         landmarks=LW.landmark_fan(objects,(0.,0.),0.,source;all_colors=true,night=illumination==0.,illumination)
         skyline=LW.skyline_fan(objects,(0.,0.),0.,source;subrays=true,illumination)
         ground=LW.ground_appearance(world,actor,headings,wear,now;illumination)
-        # Match the actual day.jl call: this channel has no illumination input.
-        obstacles=LW.lateral_obstacles(objects,(0.,0.),0.,source)
+        # Match the actual day.jl call, including the shared ambient light.
+        obstacles=LW.lateral_obstacles(objects,(0.,0.),0.,source;illumination)
         structures=LW.rho_map(ground,obstacles,"coarse";boxes=true)
         movement=LW.movement_observation(world,actor,headings,NamedTuple[],Int[];illumination)
         pool=LW.observed_cues(landmarks,skyline,structures,movement,nothing,source;level=2)
@@ -29,12 +29,13 @@ function night_navigation_visibility_audit()
             shape_features=length(landmarks["features"]),skyline_features=length(skyline["features"]),
             lights=length(landmarks["lights"]),ground_sampled=count(c->c["status"]=="sampled",ground["cells"]),
             obstacle_hits=obstacles["items"],obstacle_samples=obstacles["samples"],
-            obstacle_coverage=obstacles["coverage"],structure_kinds=[g["kind"] for g in structures["groups"]],
+            obstacle_coverage=obstacles["coverage"],obstacle_sampled_range=obstacles["sampled_range"],
+            obstacle_outside_observation=obstacles["outside_observation"],structure_kinds=[g["kind"] for g in structures["groups"]],
             cues=pool.items,candidate_actions=[(method=c["method"],action=c["action"]) for c in candidates],
             openings=openings))
     end
     clock=(day_us=17_280_000_000,phase_boundaries_us=(60_000_000,8_640_000_000,11_520_000_000,17_280_000_000))
-    (scope="Local sensory/candidate audit of current code; no simulation rerun or behavioral fix",
+    (scope="Local sensory/candidate audit of current code; no simulation-day rerun",
      ambient_vision=LW.AmbientVision.RULE,rows=rows,
      night_orientation=LW.sky_sample(actor,source,now,0.,clock))
 end

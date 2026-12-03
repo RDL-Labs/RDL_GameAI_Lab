@@ -24,6 +24,7 @@ end
 haskey(r,"digestion") && (summary["digestion"]=r["digestion"])
 summary["home_activity"]=r["home_activity"]
 summary["personal_houses"]=get(r["world_checkpoint"],"personal_houses",Any[])
+summary["camp_torches"]=get(r["world_checkpoint"],"camp_torches",Any[])
 summary["retired_action_paths"]=r["retired_action_paths"]
 haskey(r,"food_exchange") && (summary["food_exchange"]=r["food_exchange"])
 haskey(r,"portable_items") && (summary["portable_items"]=r["portable_items"])

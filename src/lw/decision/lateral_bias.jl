@@ -32,26 +32,33 @@ function composed_lateral_bias(terrain,side)
     out
 end
 
-# Seven finite rays, matching LW World.packet's obstacle-point observation.
-function lateral_obstacles(objects,position,yaw,source)
+# Seven finite rays. Existing daylight range/height in world units; provisional
+# human sensory limits, not a walking rule or a map of physical passability.
+const LATERAL_OBSERVATION_RULE=(daylight_range=12.,minimum_height=1.)
+function lateral_obstacles(objects,position,yaw,source;illumination=1.)
+    obstacle_visual_range=LATERAL_OBSERVATION_RULE.daylight_range*AmbientVision.range_factor(:human,illumination)
     items=Any[];samples=Any[]
     # Prepare concrete geometry once per observation, shared by the seven rays.
     circles=RDLMigrationProbe.Circle[]
     for o in objects
-        o.height>=1 || continue
+        o.height>=LATERAL_OBSERVATION_RULE.minimum_height || continue
         push!(circles,RDLMigrationProbe.Circle(o.x,o.z,o.radius))
     end
     for (i,angle) in enumerate(-90:30:90)
         sn,cs=sincos(deg2rad(yaw+angle));best=Inf
         for circle in circles
             d=RDLMigrationProbe.ray_hit(position,(sn,cs),circle)
-            d!==nothing && d<=12 && (best=min(best,d))
+            d!==nothing && d<=obstacle_visual_range && (best=min(best,d))
         end
         isfinite(best) && push!(items,Dict("ref"=>"$source:ray:$(i-1)",
             "forward"=>max(0.,best*cosd(angle)),"right"=>best*sind(angle)))
-        push!(samples,D("angle"=>angle,"distance"=>isfinite(best) ? best : 12.,"status"=>isfinite(best) ? "hit" : "clear"))
+        # A clear ray certifies only this visible prefix. Darkness must never
+        # become a clear ray extending to the daylight range.
+        push!(samples,D("angle"=>angle,"distance"=>isfinite(best) ? best : obstacle_visual_range,"status"=>isfinite(best) ? "hit" : "clear"))
     end
-    Dict("source"=>source,"coverage"=>"complete","output_limited"=>false,"items"=>items,"samples"=>samples)
+    # Complete means all seven angular samples, not knowledge beyond their ends.
+    Dict("source"=>source,"coverage"=>"complete","output_limited"=>false,"items"=>items,"samples"=>samples,
+        "sampled_range"=>obstacle_visual_range,"outside_observation"=>"unknown")
 end
 
 function lateral_terrain(move,obstacles;model_cost=Dict{Int,Float64}())

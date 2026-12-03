@@ -1,0 +1,95 @@
+{
+    "existing_lights": 5,
+    "added": 7,
+    "torches": [
+        {
+            "id": "camp_torch:common:1",
+            "x": 2.5,
+            "z": 6,
+            "radius": 0.08,
+            "height": 1.4,
+            "color": "orange",
+            "solid": false,
+            "light_source": 0.04
+        },
+        {
+            "id": "camp_torch:common:2",
+            "x": 0,
+            "z": 8.5,
+            "radius": 0.08,
+            "height": 1.4,
+            "color": "orange",
+            "solid": false,
+            "light_source": 0.04
+        },
+        {
+            "id": "camp_torch:common:3",
+            "x": -2.5,
+            "z": 6,
+            "radius": 0.08,
+            "height": 1.4,
+            "color": "orange",
+            "solid": false,
+            "light_source": 0.04
+        },
+        {
+            "id": "camp_torch:npc_a",
+            "x": -3.5757359312880714,
+            "z": 2.9192388155425117,
+            "radius": 0.08,
+            "height": 1.4,
+            "color": "orange",
+            "solid": false,
+            "light_source": 0.04
+        },
+        {
+            "id": "camp_torch:npc_b",
+            "x": -1.8881966011250106,
+            "z": 3.006230589874905,
+            "radius": 0.08,
+            "height": 1.4,
+            "color": "orange",
+            "solid": false,
+            "light_source": 0.04
+        },
+        {
+            "id": "camp_torch:npc_c",
+            "x": -0.35,
+            "z": 2.95,
+            "radius": 0.08,
+            "height": 1.4,
+            "color": "orange",
+            "solid": false,
+            "light_source": 0.04
+        },
+        {
+            "id": "camp_torch:npc_d",
+            "x": 1.2620975674250696,
+            "z": 2.6931810730249346,
+            "radius": 0.08,
+            "height": 1.4,
+            "color": "orange",
+            "solid": false,
+            "light_source": 0.04
+        }
+    ],
+    "house_night_visible_lights": [
+        {
+            "owner": "npc_a",
+            "max_visible_lights": 9
+        },
+        {
+            "owner": "npc_b",
+            "max_visible_lights": 6
+        },
+        {
+            "owner": "npc_c",
+            "max_visible_lights": 6
+        },
+        {
+            "owner": "npc_d",
+            "max_visible_lights": 7
+        }
+    ],
+    "scope": "World placement and night point-light detection; no full day behaviour test"
+}
