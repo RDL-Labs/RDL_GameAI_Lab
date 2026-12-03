@@ -147,7 +147,8 @@ checks=@testset "diary presentation and owner consensus" begin
         callback=(presentations,published_names;profile)->LW.configured_symbol_teacher_propose(
             presentations,published_names;profile,output_dir=temporary,send=payload->begin
                 push!(sent,payload)
-                request=JSON3.read(payload.input,Dict{String,Any})
+                @test startswith(payload.input,"Return JSON matching the required proposals schema.\n")
+                request=JSON3.read(split(payload.input,'\n';limit=2)[2],Dict{String,Any})
                 @test request["word_form_rules"]["max_units"]==4
                 @test all(speaker->haskey(speaker,"actor"),first(request["presentations"])["speakers"])
                 @test !occursin("private_story",payload.input)
