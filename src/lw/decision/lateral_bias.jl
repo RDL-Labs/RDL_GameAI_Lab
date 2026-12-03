@@ -34,8 +34,24 @@ end
 
 # Seven finite rays. Existing daylight range/height in world units; provisional
 # human sensory limits, not a walking rule or a map of physical passability.
-const LATERAL_OBSERVATION_RULE=(daylight_range=12.,minimum_height=1.)
-function lateral_obstacles(objects,position,yaw,source;illumination=1.)
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
+# lit_clear_step is a finite sampling approximation in world units. Stop at
+# the first unconfirmed probe; intervals between probes remain unverified.
+const LATERAL_OBSERVATION_RULE=(daylight_range=12.,minimum_height=1.,lit_clear_step=.5)
+function lateral_clear_prefix(lighting,position,direction,illumination,ambient_range,limit)
+    if lighting===nothing || illumination==1.
+        return min(ambient_range,limit)
+    end
+    clear_distance=min(ambient_range,limit)
+    while clear_distance<limit
+        probe_distance=min(limit,clear_distance+LATERAL_OBSERVATION_RULE.lit_clear_step)
+        point=(position[1]+direction[1]*probe_distance,position[2]+direction[2]*probe_distance)
+        probe_distance<=local_visual_range(lighting,point,illumination,LATERAL_OBSERVATION_RULE.daylight_range) || break
+        clear_distance=probe_distance
+    end
+    clear_distance
+end
+function lateral_obstacles(objects,position,yaw,source;illumination=1.,lighting=nothing)
     obstacle_visual_range=LATERAL_OBSERVATION_RULE.daylight_range*AmbientVision.range_factor(:human,illumination)
     items=Any[];samples=Any[]
     # Prepare concrete geometry once per observation, shared by the seven rays.
@@ -48,17 +64,21 @@ function lateral_obstacles(objects,position,yaw,source;illumination=1.)
         sn,cs=sincos(deg2rad(yaw+angle));best=Inf
         for circle in circles
             d=RDLMigrationProbe.ray_hit(position,(sn,cs),circle)
-            d!==nothing && d<=obstacle_visual_range && (best=min(best,d))
+            d!==nothing && d<=LATERAL_OBSERVATION_RULE.daylight_range && (best=min(best,d))
         end
-        isfinite(best) && push!(items,Dict("ref"=>"$source:ray:$(i-1)",
+        hit_visible=isfinite(best) && best<=local_visual_range(lighting,
+            (position[1]+sn*best,position[2]+cs*best),illumination,LATERAL_OBSERVATION_RULE.daylight_range)
+        hit_visible && push!(items,Dict("ref"=>"$source:ray:$(i-1)",
             "forward"=>max(0.,best*cosd(angle)),"right"=>best*sind(angle)))
         # A clear ray certifies only this visible prefix. Darkness must never
         # become a clear ray extending to the daylight range.
-        push!(samples,D("angle"=>angle,"distance"=>isfinite(best) ? best : obstacle_visual_range,"status"=>isfinite(best) ? "hit" : "clear"))
+        sampled_distance=hit_visible ? best : lateral_clear_prefix(lighting,position,(sn,cs),illumination,
+            obstacle_visual_range,min(best,LATERAL_OBSERVATION_RULE.daylight_range))
+        push!(samples,D("angle"=>angle,"distance"=>sampled_distance,"status"=>hit_visible ? "hit" : "clear"))
     end
     # Complete means all seven angular samples, not knowledge beyond their ends.
     Dict("source"=>source,"coverage"=>"complete","output_limited"=>false,"items"=>items,"samples"=>samples,
-        "sampled_range"=>obstacle_visual_range,"outside_observation"=>"unknown")
+        "sampled_range"=>lighting===nothing ? obstacle_visual_range : maximum(row["distance"] for row in samples),"outside_observation"=>"unknown")
 end
 
 function lateral_terrain(move,obstacles;model_cost=Dict{Int,Float64}())

@@ -4,6 +4,7 @@
 # 支給は実在の手持ち・期限・収支へ反映し、
 # 観察者へは視認できた教材の外見と作業/場所の粗い特徴だけを渡す。
 # 将来は教官への要求、教材の通常受渡し、注視対象の選択へ置換する。
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 const PROCESSING_DEMONSTRATION_RULES=(quality=2,sample_quantity=1)
 
 function configured_processing_sample!(foods,w,cargo,ledger,actor,kind,now;lesson="processing_demo")
@@ -29,16 +30,16 @@ function configured_processing_sample!(foods,w,cargo,ledger,actor,kind,now;lesso
 end
 
 function configured_processing_demonstration_view(w,foods,observer,teacher,yaw,now,facilities;
-        activities,display_index=1,visual_obstacles=w.obstacles,illumination=1.,peer_ids=IDS)
+        activities,display_index=1,visual_obstacles=w.obstacles,illumination=1.,lighting=nothing,peer_ids=IDS)
     foods===nothing && return nothing
     observer==teacher && return nothing
     display_index isa Integer && !(display_index isa Bool) || error("processing display index")
     # The caller explicitly presents one actual held material/product. This is
     # not a view into the teacher's other possessions or personal warehouse.
     haskey(foods.inventory,teacher) && 1<=display_index<=length(foods.inventory[teacher]) || return nothing
-    sight=social_sight(w,observer,yaw,now;visual_obstacles,activities,illumination,peer_ids)
+    sight=social_sight(w,observer,yaw,now;visual_obstacles,activities,illumination,lighting,peer_ids)
     sight["capture_us"]==now || return nothing
-    detail_range=PEER_WORK_STAGE_SIGHT.near*AmbientVision.range_factor(:human,illumination)
+    detail_range=local_visual_range(lighting,w.positions[teacher],illumination,PEER_WORK_STAGE_SIGHT.near)
     hypot(w.positions[teacher][1]-w.positions[observer][1],w.positions[teacher][2]-w.positions[observer][2])<=detail_range || return nothing
     peer_index=findfirst(peer->peer["ref"]==teacher && get(peer,"contact",false) &&
         get(peer,"activity",nothing)!==nothing,sight["peers"])
@@ -58,7 +59,8 @@ function configured_processing_demonstration_view(w,foods,observer,teacher,yaw,n
         teacher_distance<=PEER_WORK_STAGE_SIGHT.near || continue
         dx,dz=facility_position[1]-observer_position[1],facility_position[2]-observer_position[2]
         observer_distance=hypot(dx,dz)
-        observer_distance<=min(detail_range,sight["range_limit"]) || continue
+        facility_visual_range=local_visual_range(lighting,facility_position,illumination,PEER_WORK_STAGE_SIGHT.near)
+        observer_distance<=min(facility_visual_range,sight["range_limit"]) || continue
         forward=dx*heading_sin+dz*heading_cos;right=dx*heading_cos-dz*heading_sin
         angle=observer_distance==0 ? 0. : atand(right,forward)
         abs(angle)<=sight["half_fov"] || continue

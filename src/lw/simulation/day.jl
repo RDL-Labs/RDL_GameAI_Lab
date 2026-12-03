@@ -150,11 +150,11 @@ include(joinpath(@__DIR__, "../learning/harvest_review.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_relearn.jl"))
 
 # B0 lifecycle scaffold. Current observed relative beacon only; no stored home coordinate in policy.
-function home_observation(w,a,yaw,home;visual_obstacles=w.obstacles,range=60,illumination=AmbientVision.illumination(w.seconds))
+function home_observation(w,a,yaw,home;visual_obstacles=w.obstacles,range=60,illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
     p=w.positions[a];dx,dz=home[1]-p[1],home[2]-p[2]
     s,c=sincos(deg2rad(yaw[a]));f,r=dx*s+dz*c,dx*c-dz*s
     d=hypot(dx,dz)
-    if d<=range*AmbientVision.range_factor(:human,illumination) && (f>=0 || d<=1.25) && !any(o->segment_hit(p,(Float64(home[1]),Float64(home[2])),o,0.),visual_obstacles)
+    if d<=local_visual_range(lighting,home,illumination,range) && (f>=0 || d<=1.25) && !any(o->segment_hit(p,(Float64(home[1]),Float64(home[2])),o,0.),visual_obstacles)
         return D("forward"=>f,"right"=>r,"distance"=>d)
     end
     nothing
@@ -226,6 +226,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     houses=personal_houses(spec,IDS)
     camp_torch_objects=camp_torches(spec,houses)
     visual_objects=vcat(collect(visual_objects),food_facility_visuals(facilities),personal_house_visuals(houses),camp_torch_objects)
+    # Static world light is prepared once, never passed into actor memory.
+    # Moving carried lights remain beacons; their area lighting is not modelled.
+    local_lighting=prepare_local_lighting(visual_objects;enabled=get(spec,:local_lighting,true),
+        settings=get(spec,:local_lighting_settings,(;)))
     landmark_objects=landmark_routes ? prepare_landmark_objects(visual_objects) : nothing
     skyline_objects=skyline_mode=="off" ? nothing : prepare_skyline_objects(visual_objects)
     history=get(spec,:world_history,nothing)
@@ -736,7 +740,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             identity_call_notice=(get(spec,:configured_identity_calls,false) || get(spec,:meeting_name_calls,false)) && relations!==nothing ? configured_identity_call_notice!(relations[a],now) : nothing
             item_pending=incidental_items===nothing ? nothing : get(get(incidental_items[a],"social",D()),"pending",nothing)
             trade_notice=item_exchange_enabled ? task_trade_notice!(fs,items,w,a,now;pending_offer=item_pending===nothing ? nothing : item_pending["offer_id"]) : nothing
-            notice=get(fs,"active",false) && focus_enabled ? task_motion_notice(w.positions[a],yaw[a],(o for o in motion_objects if o.actor!=a);occluders=w.obstacles,illumination=visual_illumination) : nothing
+            notice=get(fs,"active",false) && focus_enabled ? task_motion_notice(w.positions[a],yaw[a],(o for o in motion_objects if o.actor!=a);occluders=w.obstacles,illumination=visual_illumination,lighting=local_lighting) : nothing
             task_focus_continue!(fs,w.bodies[a],w.positions[a],yaw[a],focus_phase,now,notice;
                 pending_result=haskey(pending,a),
                 wait_notice=trade_notice!==nothing ? trade_notice : identity_call_notice===nothing ? task_wait_notice(fs,w.inbox[a],now) : identity_call_notice,
@@ -770,11 +774,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         # frozen perception after human actions, before the common day boundary.
         wildlife!==nothing && LWGrazing.prepare!(wildlife,[w.positions[a] for a in IDS],sec;illumination=visual_illumination)
         (ground_wear || ground_perception) && advance_wear!(wear,wear_offset+now)
-        lateral_views=lateral_side!="off" || continuous_descent || ground_continuity || house_idle_enabled ? Dict(a=>lateral_obstacles(spec.obstacles,w.positions[a],yaw[a],"ob:$now:$a";illumination=visual_illumination) for a in thinking_ids) : nothing
+        lateral_views=lateral_side!="off" || continuous_descent || ground_continuity || house_idle_enabled ? Dict(a=>lateral_obstacles(spec.obstacles,w.positions[a],yaw[a],"ob:$now:$a";illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids) : nothing
         rho_baselines=D()
         if ground_perception
             for a in thinking_ids
-                view=ground_appearance(w,a,yaw,wear,now;dry=dry,illumination=visual_illumination)
+                view=ground_appearance(w,a,yaw,wear,now;dry=dry,illumination=visual_illumination,lighting=local_lighting)
                 patterns=ground_patterns(view)
                 record_ground_patterns!(ground_views[a],view,patterns)
                 ground_continuity && update_ground!(ground_models[a],view,get(ground_receipts,a,nothing),patterns)
@@ -816,7 +820,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             teaching_speech=alphabet_trade_language ? configured_alphabet_teacher_emit!(processing_teacher,now) : nothing
             for a in IDS
                 if configured_processing_teaching_active(mb_maps[a]) && a in thinking_ids
-                    teaching_packet=configured_processing_teacher_view(processing_teacher,w,a,yaw,now;visual_obstacles=high,illumination=visual_illumination)
+                    teaching_packet=configured_processing_teacher_view(processing_teacher,w,a,yaw,now;visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
                     teaching_views[a]=teaching_packet
                     alphabet_trade_language && !symbol_mb_language && configured_alphabet_teacher_observe!(incidental_items[a],teaching_packet,
                         teaching_speech,w,a,now)
@@ -854,7 +858,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         obs=Dict(a=>observe(w,a) for a in thinking_ids)
         if wildlife!==nothing
             for a in thinking_ids
-                wildlife_observed_features=wildlife_view(w.positions[a],yaw[a],wildlife_motion_samples;occluders=w.obstacles,illumination=visual_illumination)
+                wildlife_observed_features=wildlife_view(w.positions[a],yaw[a],wildlife_motion_samples;occluders=w.obstacles,illumination=visual_illumination,lighting=local_lighting)
                 obs[a]["wildlife"]=wildlife_observed_features
                 wildlife_focus_state=mb_maps[a]["task_focus"]
                 wildlife_focus_state["wildlife_visible_ticks"]=get(wildlife_focus_state,"wildlife_visible_ticks",0)+!isempty(wildlife_observed_features)
@@ -866,13 +870,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             item_expire!(items,now)
             for a in thinking_ids
                 obs[a]["items"]=item_attention_enabled ? D("notices"=>items["notices"][a]) :
-                    item_visible(items,w,spec.home,a,yaw[a],now;visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination)
+                    item_visible(items,w,spec.home,a,yaw[a],now;visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination,lighting=local_lighting)
                 item_exchange_enabled && incidental_items!==nothing && item_social_observe!(incidental_items[a],obs[a]["items"];
                     relation=relations===nothing ? nothing : relations[a])
             end
         end
         moves=Dict(a=>movement_observation(w,a,yaw,food,stock;resistance_at=resistance_at,run_resistance_at=base_resistance_at,running=running,visual_obstacles=high,
-            illumination=visual_illumination,known_food_sites=daily_delivery_enabled ? mb_maps[a]["daily_plan"]["known_sites"] : ()) for a in thinking_ids)
+            illumination=visual_illumination,lighting=local_lighting,known_food_sites=daily_delivery_enabled ? mb_maps[a]["daily_plan"]["known_sites"] : ()) for a in thinking_ids)
         fishing_enabled && foreach(a->fishing_observation!(foods,a,moves[a]["visible"]),thinking_ids)
         if foods!==nothing && ((relations!==nothing && !shared_stores) || provision_enabled)
             for a in thinking_ids
@@ -883,7 +887,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
         end
         expressions=relations===nothing ? nothing : Dict(a=>configured_expression(w.bodies[a];anxiety=food_anxiety(food_security(relations[a])),fear=night_fear_enabled ? mb_maps[a]["night_fear"]["H"]/8 : 0.) for a in IDS)
-        social_views=relations===nothing ? nothing : Dict(a=>social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions,rho=get(rho_baselines,a,"coarse"),attention=social_attention(relations[a],now),activities=observed_work_wait ? previous : nothing,food_work=observed_work_wait ? foods : nothing,sleeping=sleeping_ids,illumination=visual_illumination) for a in thinking_ids)
+        social_views=relations===nothing ? nothing : Dict(a=>social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions,rho=get(rho_baselines,a,"coarse"),attention=social_attention(relations[a],now),activities=observed_work_wait ? previous : nothing,food_work=observed_work_wait ? foods : nothing,sleeping=sleeping_ids,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids)
         if incidental_items!==nothing
             for a in thinking_ids
                 trade_observed_sleep!(incidental_items[a],social_views===nothing ? nothing : get(social_views,a,nothing))
@@ -903,7 +907,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         # Trade observation is owned by the mixed item/food channel.
 
-        homes=Dict{String,Any}(a=>home_observation(w,a,yaw,spec.home;visual_obstacles=high,range=skyline_mode=="off" ? 60 : 6,illumination=visual_illumination) for a in thinking_ids)
+        homes=Dict{String,Any}(a=>home_observation(w,a,yaw,spec.home;visual_obstacles=high,range=skyline_mode=="off" ? 60 : 6,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids)
         sections=harvest_sleep ? Dict(a=>harvest_section(moves[a],"ob:$now:$a",now) for a in thinking_ids) : nothing
         if harvest_sleep
             for a in thinking_ids
@@ -931,14 +935,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         # Carried emitters follow the observed body; stored objects are hidden.
         current_landmarks=landmark_routes && items!==nothing ? vcat(landmark_objects,item_light_objects(items,w)) : landmark_objects
-        landmarks=landmark_routes ? Dict(a=>landmark_fan(current_landmarks,w.positions[a],yaw[a],"ob:$now:$a";night=phase=="night",all_colors=general_landmarks,illumination=visual_illumination) for a in thinking_ids) : nothing
-        skyline_views=skyline_mode=="off" ? nothing : Dict(a=>(!get(spec,:predictive_skyline,false) ? skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination) : interval_skyline!(() -> skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination),skyline_states[a],get(ground_receipts,a,nothing),now,"ob:$now:$a";skyline_schedule_inputs(mb_maps[a],landmarks===nothing ? nothing : landmarks[a],moves[a],homes[a])...,fine=get(rho_baselines,a,"fine")=="fine",enabled=true,illumination=visual_illumination)) for a in thinking_ids)
+        landmarks=landmark_routes ? Dict(a=>landmark_fan(current_landmarks,w.positions[a],yaw[a],"ob:$now:$a";night=phase=="night",all_colors=general_landmarks,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids) : nothing
+        skyline_views=skyline_mode=="off" ? nothing : Dict(a=>(!get(spec,:predictive_skyline,false) ? skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting) : interval_skyline!(() -> skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting),skyline_states[a],get(ground_receipts,a,nothing),now,"ob:$now:$a";skyline_schedule_inputs(mb_maps[a],landmarks===nothing ? nothing : landmarks[a],moves[a],homes[a])...,fine=get(rho_baselines,a,"fine")=="fine",enabled=true,illumination=visual_illumination,lighting=local_lighting)) for a in thinking_ids)
         if skyline_views!==nothing
             for a in thinking_ids;record_skyline!(skyline_states[a],skyline_views[a]);end
         end
         climbs=climbing ? Dict(a=>[climb_sample(w,a,yaw[a],i,low,high,base_resistance_at) for i in 0:4] for a in thinking_ids) : nothing
         # Safety and learning share the same current, actor-local observation.
-        hazard_views=(hazard_mode || general_sleep || selection_trails || night_fear_enabled) ? Dict(a=>hazard_observation(w,a,yaw,hazard_mode ? hazard_sources : Any[],sec+div(world_offset,1_000_000);visual_obstacles=high,safe_home=camp_safe_zone ? spec.home : nothing,illumination=visual_illumination) for a in thinking_ids) : nothing
+        hazard_views=(hazard_mode || general_sleep || selection_trails || night_fear_enabled) ? Dict(a=>hazard_observation(w,a,yaw,hazard_mode ? hazard_sources : Any[],sec+div(world_offset,1_000_000);visual_obstacles=high,safe_home=camp_safe_zone ? spec.home : nothing,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids) : nothing
         contexts=general_sleep ? Dict(a=>sleep_context(moves[a],hazard_views[a];climbs=climbs===nothing ? nothing : climbs[a]) for a in thinking_ids) : nothing
         bundle_contexts=(experience_bundles || selection_trails) ? Dict(a=>bundle_context(w.inventory[a],w.bodies[a],moves[a],hazard_views[a]) for a in thinking_ids) : nothing
         # Every actor plans from observations acquired before any actor acts.
@@ -975,7 +979,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,
                     body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],own_stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],held=foods===nothing ? () : foods.inventory[a])
             end
-            camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];night=phase=="night") : nothing
+            camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];night=phase=="night",lighting=local_lighting) : nothing
             configured_camp_landmark && configured_camp_landmark_observe!(observation_states[a]["camp_landmark"],camp_view,home,observing,now)
             if configured_camp_experience
                 observing && mb_place_collect!(mb_maps[a]["place_mb"],mb_maps[a],now)
@@ -1138,7 +1142,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             elseif one_day_tasting && (!processing_teaching || !configured_processing_teaching_engaged(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
                 plan=taste_lesson
             elseif camp_calls && item_exchange_enabled && !observing && at_home && !(a in sleeping_ids) && (processing_reply=configured_processing_reply(incidental_items[a],items,w,foods,spec.home,a,yaw[a],now;
-                    map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,open_stores,illumination=visual_illumination))!==nothing
+                    map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,open_stores,illumination=visual_illumination,lighting=local_lighting))!==nothing
                 plan=processing_reply
             elseif get(spec,:configured_tasting_training,false) && (taste_lesson=configured_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,day))!==nothing
                 plan=taste_lesson
@@ -1272,8 +1276,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan===nothing && item_exchange_enabled && incidental_items!==nothing && !observing && !(phase in ("night","orientation")) && at_home && w.inventory[a]==0
                 waiting=trade_work_wait && get(get(incidental_items[a],"configured_work_wait",D()),"target",nothing)!==nothing
-                item_view=(waiting || (camp_calls && configured_camp_trade_busy(incidental_items[a]))) && item_attention_enabled ? item_visible(items,w,spec.home,a,yaw[a],now;visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination) : item_attention_enabled ? item_attention_view!(incidental_items[a],items,w,spec.home,a,yaw[a],now;
-                    purpose=:trade,allow_start=trade_start_available(states[a],now,clock.day_us),visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination) : get(o,"items",nothing)
+                item_view=(waiting || (camp_calls && configured_camp_trade_busy(incidental_items[a]))) && item_attention_enabled ? item_visible(items,w,spec.home,a,yaw[a],now;visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination,lighting=local_lighting) : item_attention_enabled ? item_attention_view!(incidental_items[a],items,w,spec.home,a,yaw[a],now;
+                    purpose=:trade,allow_start=trade_start_available(states[a],now,clock.day_us),visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination,lighting=local_lighting) : get(o,"items",nothing)
                 if trade_work_wait
                     plan=configured_trade_wait_poll!(incidental_items[a],trade_workers,
                         item_view===nothing ? String[] : item_view["trade_partners"],now,clock.day_us;
@@ -1368,7 +1372,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                         urgency=food_body ? hunger[a]["intensity"] : clamp((80-body_energy(w.bodies[a]))/80,0.,1.)
                         night_fear_enabled && (urgency=max(urgency,clamp(mb_maps[a]["night_fear"]["H"]/32,0.,1.)))
                         item_view=item_attention_enabled ? item_attention_view!(incidental_items[a],items,w,spec.home,a,yaw[a],now;
-                            purpose=:pickup,H=loops[a][family].H,pressure=urgency,visual_obstacles=high) : o["items"]
+                            purpose=:pickup,H=loops[a][family].H,pressure=urgency,visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) : o["items"]
                         plan=incidental_item_plan!(incidental_items[a],item_view,w.bodies[a],loops[a][family],now;
                             family=family,pressure=urgency,stock=shared_stores || foods===nothing ? nothing : foods.personal[a],
                             gut=guts===nothing ? nothing : guts[a],map=mb_simulation ? mb_maps[a] : nothing,kitchen=food_kitchen(a))
@@ -1637,11 +1641,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         # Capture actual held displays before ordered actions; only actors that
         # execute their planned meeting action below may speak or learn.
         meeting_frame=symbol_requested_enabled ? configured_symbol_requested_runtime_frame(processing_teacher,incidental_items,w,foods,plans,yaw,now;
-            visual_obstacles=high,illumination=visual_illumination) :
+            visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) :
             symbol_consensus_enabled ? configured_symbol_consensus_frame(processing_teacher,incidental_items,mb_maps,w,plans,yaw,now;
-            visual_obstacles=high,illumination=visual_illumination) :
+            visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) :
             symbol_peer_meeting_enabled ? configured_symbol_meeting_frame(incidental_items,mb_maps,w,foods,plans,yaw,now;
-                visual_obstacles=high,illumination=visual_illumination) : nothing
+                visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) : nothing
         meeting_receipts=symbol_meeting_enabled ? Dict{String,Any}() : nothing
         w.seconds=sec+1
         processing_teaching_receipts=processing_teaching ? Dict{String,Any}() : nothing
@@ -2141,6 +2145,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         "wildlife"=>wildlife===nothing ? nothing :
             (!isempty(daily) && haskey(daily[end],"wildlife") ? daily[end]["wildlife"] : LWGrazing.snapshot(wildlife)),
         "food_resources"=>foods===nothing ? nothing : food_snapshot(foods),"food_facilities"=>facilities,"personal_houses"=>houses,"camp_torches"=>camp_torch_objects,
+        "local_lighting"=>D("enabled"=>get(spec,:local_lighting,true),"active"=>local_lighting!==nothing,
+            "rules"=>merge(LOCAL_LIGHTING_RULE,(;pairs(get(spec,:local_lighting_settings,(;)))...)),"scope"=>"static world lights; human visual adapters"),
         "food_exchange"=>nothing,
         "portable_items"=>items===nothing ? nothing : item_snapshot(items),
         "cargo"=>[D("index"=>i,"source"=>dropped["origins"][i]) for i in sort(collect(keys(dropped["origins"])))])

@@ -1,9 +1,10 @@
 # World placement, not a fixed action or a learned home relation. These small
-# visual-only flames neither collide nor illuminate neighbouring surfaces.
+# non-colliding flames are beacons and static sources for local_lighting.jl.
 # scene.camp_torches defaults to scene.personal_houses (otherwise false).
 # Dimensions are world units; light_source uses the existing point-light scale.
 # Provisional layout: four shared-area markers and one beside each house entrance.
-# The modest 0.04 intensity gives a 28.8-unit night detection range before LOS.
+# The modest 0.04 intensity gives a 28.8-unit beacon detection range before LOS;
+# the separate local-light field falls to zero at 4 units with default settings.
 # Future authored lighting can replace this layout without changing the policy.
 const CAMP_TORCH_DEFAULTS = (radius=0.08, height=1.4, light_source=0.04,
     common_radius=2.5, entrance_forward=0.35, entrance_side=0.35, clearance=0.15)

@@ -1,4 +1,5 @@
 include("../../perception/load.jl")
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 # Static World geometry prepared once; observations retain the existing bounded output.
 prepare_landmark_objects(objects) = [(x=Float64(o.x),z=Float64(o.z),
     radius=Float64(o.radius),height=Float64(o.height),
@@ -34,15 +35,25 @@ end
 
 # Port of the finite LW horizontal fan / directional color route roles.
 # World geometry is consumed only here; policy receives color/angle/band/source.
-function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.)
+function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.,lighting=nothing)
     features=Any[]
+    shape_ambient_range=48*AmbientVision.range_factor(:human,illumination)
+    shape_local_lighting=lighting!==nothing && illumination<1.
+    shape_cast_range=shape_local_lighting ? 48. : shape_ambient_range
     for angle in -90:15:90
         s,c=sincos(deg2rad(yaw+angle));best=Inf;hit=nothing
         for o in objects
             d=RDLMigrationProbe.ray_hit(position,(s,c),RDLMigrationProbe.Circle(o.x,o.z,o.radius))
-            if d!==nothing && d<=48*AmbientVision.range_factor(:human,illumination) && o.height>=1 && d<best
+            if d!==nothing && d<=shape_cast_range && o.height>=1 && d<best
                 best=d;hit=o
             end
+        end
+        # Occlusion precedes illumination: an unseen foreground surface must
+        # not expose a lit object behind it. Illumination belongs to the sampled
+        # surface, not to the observer's position.
+        if hit!==nothing && shape_local_lighting
+            shape_point=(position[1]+s*best,position[2]+c*best)
+            best<=local_visual_range(lighting,shape_point,illumination,48.) || (hit=nothing)
         end
         color=hit===nothing ? nothing : hasproperty(hit,:color) ? String(hit.color) : "ochre"
         if color!==nothing && (all_colors || color!="ochre")

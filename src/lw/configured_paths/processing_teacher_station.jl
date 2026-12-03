@@ -7,6 +7,7 @@
 # scene.food_aroma=trueの場合だけ、通常食品と共通の匂い発生/保持/残香を使う。
 # 匂いの特徴は知覚であり、加工の理解・味経験・可食性を直接教えない。
 # 将来は教官への要求、教材の通常受渡し、教える側の目的・身体へ置換する。
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 const PROCESSING_TEACHER_STATION_RULES=(
     kinds=(RDLBody.RAW_ACORN,RDLBody.FISH_FOOD),
     display_ticks=2, # 前後の材料/製品を最低2回の1秒frameで提示する暫定値。
@@ -203,7 +204,7 @@ function configured_processing_teacher_aroma(station,now)
 end
 
 function configured_processing_teacher_view(station,w,observer,yaw,now;
-        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds))
+        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
     station["status"] in ("before","working","after","complete") || return nothing
     station["last_tick_us"]==now || return nothing
     public_actor=station["actor"];internal_actor=station["internal_actor"]
@@ -220,7 +221,7 @@ function configured_processing_teacher_view(station,w,observer,yaw,now;
         (nothing,nothing,"rest",nothing,"performed")
     configured_processing_demonstration_view(projected_world,projected_foods,observer,public_actor,
         yaw,now,station["facilities"];activities=Dict(public_actor=>activity),
-        visual_obstacles,illumination,peer_ids=(public_actor,))
+        visual_obstacles,illumination,lighting,peer_ids=(public_actor,))
 end
 
 function configured_processing_teacher_audit!(station)

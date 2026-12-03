@@ -4,6 +4,7 @@
 # 将来は誘い/参加/話題/終了を本人MBの見込みへ置換する。辞書は配布しない。
 # 食品の提示は実手持ちだけ。倉庫からは通常retrieve、片付けは通常deposit。
 # 作業・身体要求等で片付けられない場合は通常生活へ戻し、保持を強制しない。
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 const SYMBOL_MEETING_RULES=(duration_us=120_000_000,gather_us=20_000_000,
     slot_us=8_000_000,presentation_delay_us=2_000_000,cleanup_us=8_000_000,arrival_radius=.55,
     arrival_tolerance=.12,view_turn_degrees=45.,records=128,
@@ -149,7 +150,7 @@ end
 # A food is intentionally shown, not inferred from all private stock. Geometry
 # remains at the sensor boundary and only its appearance reaches the observer.
 function configured_symbol_meeting_frame(states,maps,w,foods,plans,yaw,now;
-        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds))
+        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
     speakers=[actor for actor in IDS if haskey(plans,actor) &&
         get(plans[actor],"method",nothing)=="symbol_meeting:show"]
     isempty(speakers) && return nothing
@@ -169,10 +170,10 @@ function configured_symbol_meeting_frame(states,maps,w,foods,plans,yaw,now;
         listener_plan=get(plans,listener,D())
         get(listener_plan,"method",nothing)=="symbol_meeting:listen" &&
             get(listener_plan,"symbol_speaker",nothing)==speaker || continue
-        sight=social_sight(w,listener,yaw[listener],now;visual_obstacles,illumination)
+        sight=social_sight(w,listener,yaw[listener],now;visual_obstacles,illumination,lighting)
         position=w.positions[listener];origin=w.positions[speaker]
         distance=hypot(position[1]-origin[1],position[2]-origin[2])
-        detail_range=PEER_WORK_STAGE_SIGHT.near*AmbientVision.range_factor(:human,illumination)
+        detail_range=local_visual_range(lighting,origin,illumination,PEER_WORK_STAGE_SIGHT.near)
         visible=distance<=detail_range && any(row->row["ref"]==speaker && row["contact"],sight["peers"])
         acoustic=ALPHABET_LANGUAGE_RULES
         strength=received_sound_strength(acoustic.volume,distance;

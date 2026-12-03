@@ -4,6 +4,7 @@
 # 他者の辞書やprivate MB参照は配らず、本人の実観測と公開返答だけを使う。
 # 独立教材は食用に移動できず、期限なしの展示物として別台帳で保持する。
 # 将来は教官の目的、参加動機、話題交渉、教材の通常受渡しへ置換する。
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 const SYMBOL_CONSENSUS_RULES=(window_us=1_800_000_000,cycle_us=10_000_000,
     prepare_seconds=2,present_second=2,reply_second=3,ack_second=4,announce_second=5,
     arrival_radius=.6,arrival_tolerance=.12,view_turn_degrees=30.,records=128,
@@ -182,7 +183,7 @@ end
 # turn to each public reply (fixed attention), with common near/occlusion/light
 # limits. It never inspects a learner's private dictionary to confirm a reply.
 function configured_symbol_consensus_frame(teacher,states,maps,w,plans,yaw,now;
-        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds))
+        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
     configured_symbol_consensus_enabled(teacher) || return nothing
     control=teacher["symbol_consensus"]
     control["last_tick_us"]==now || return nothing
@@ -201,7 +202,7 @@ function configured_symbol_consensus_frame(teacher,states,maps,w,plans,yaw,now;
     required="symbol_consensus:"*(stage=="present" ? "listen" : stage)
     for actor in IDS
         get(get(plans,actor,D()),"method",nothing)==required || continue
-        packet=configured_processing_teacher_view(control,w,actor,yaw,now;visual_obstacles,illumination)
+        packet=configured_processing_teacher_view(control,w,actor,yaw,now;visual_obstacles,illumination,lighting)
         heard=configured_symbol_consensus_heard(w,actor,control["position"])
         observations[actor]=(packet=packet,heard=heard)
         stage=="reply" || continue
@@ -218,7 +219,7 @@ function configured_symbol_consensus_frame(teacher,states,maps,w,plans,yaw,now;
             gesture=point===nothing ? "question" : "point",display=point,us=Int(now))
         replies[actor]=restart_requested ? merge(reply,(request="restart_confirmation",)) : reply
         position=w.positions[actor];origin=control["position"];distance=hypot(position[1]-origin[1],position[2]-origin[2])
-        detail=PEER_WORK_STAGE_SIGHT.near*AmbientVision.range_factor(:human,illumination)
+        detail=local_visual_range(lighting,position,illumination,PEER_WORK_STAGE_SIGHT.near)
         acoustic=ALPHABET_LANGUAGE_RULES
         teacher_heard=received_sound_strength(acoustic.volume,distance;reference_distance=acoustic.reference_distance)>=acoustic.word_strength
         teacher_heard && distance<=detail && !any(o->segment_hit(position,origin,o,0.),visual_obstacles) && push!(teacher_received,actor)

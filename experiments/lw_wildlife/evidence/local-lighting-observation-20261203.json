@@ -1,0 +1,332 @@
+{
+    "scope": "Fixed home-position observation batch; not full LW runtime or behaviour comparison",
+    "julia_version": "1.13.1",
+    "threads": 1,
+    "input": "C:\\Users\\ken_m\\Documents\\Codex\\symbol-composition-seed20261008-10d-20261203\\input.json",
+    "input_sha256": "587e9a84e506bf3cbfff1e7d32dc6fbfb5a216d8cdd2d6e8fa516403a8bcdf9b",
+    "repetitions": 20,
+    "warmup_repetitions": 2,
+    "rounds": 3,
+    "gc_before_each_sample": true,
+    "includes": [
+        "lateral_obstacles",
+        "ground_appearance",
+        "landmark_fan",
+        "skyline_fan(subrays=true)"
+    ],
+    "excludes": [
+        "input/field preparation",
+        "candidate selection",
+        "memory/learning",
+        "body/world updates",
+        "serialization"
+    ],
+    "ground_state": "Fresh wear with authored roads; no checkpoint wear history",
+    "world_objects": 181,
+    "light_sources": 12,
+    "light_occluders": 168,
+    "houses": 4,
+    "added_torches": 7,
+    "frames": [
+        {
+            "owner": "npc_a",
+            "position": [
+                -4,
+                2
+            ],
+            "yaw": 0
+        },
+        {
+            "owner": "npc_a",
+            "position": [
+                -4,
+                2
+            ],
+            "yaw": 90
+        },
+        {
+            "owner": "npc_b",
+            "position": [
+                -2,
+                2
+            ],
+            "yaw": 0
+        },
+        {
+            "owner": "npc_b",
+            "position": [
+                -2,
+                2
+            ],
+            "yaw": 90
+        },
+        {
+            "owner": "npc_c",
+            "position": [
+                0,
+                2
+            ],
+            "yaw": 0
+        },
+        {
+            "owner": "npc_c",
+            "position": [
+                0,
+                2
+            ],
+            "yaw": 90
+        },
+        {
+            "owner": "npc_d",
+            "position": [
+                2,
+                2
+            ],
+            "yaw": 0
+        },
+        {
+            "owner": "npc_d",
+            "position": [
+                2,
+                2
+            ],
+            "yaw": 90
+        }
+    ],
+    "measurements": [
+        {
+            "round": 1,
+            "phase": "day",
+            "mode": "off",
+            "seconds": 0.0274276,
+            "allocated_bytes": 23997984,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 240,
+                "ground_cells": 2260,
+                "shape_features": 1900,
+                "sky_features": 3660,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 1,
+            "phase": "day",
+            "mode": "on",
+            "seconds": 0.0275798,
+            "allocated_bytes": 24084992,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 240,
+                "ground_cells": 2260,
+                "shape_features": 1900,
+                "sky_features": 3660,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 1,
+            "phase": "night",
+            "mode": "off",
+            "seconds": 0.0209027,
+            "allocated_bytes": 19084624,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 0,
+                "ground_cells": 0,
+                "shape_features": 180,
+                "sky_features": 640,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 1,
+            "phase": "night",
+            "mode": "on",
+            "seconds": 0.0820581,
+            "allocated_bytes": 21896912,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 120,
+                "ground_cells": 1480,
+                "shape_features": 900,
+                "sky_features": 2400,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 2,
+            "phase": "night",
+            "mode": "on",
+            "seconds": 0.0829652,
+            "allocated_bytes": 21896912,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 120,
+                "ground_cells": 1480,
+                "shape_features": 900,
+                "sky_features": 2400,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 2,
+            "phase": "night",
+            "mode": "off",
+            "seconds": 0.0195678,
+            "allocated_bytes": 19084592,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 0,
+                "ground_cells": 0,
+                "shape_features": 180,
+                "sky_features": 640,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 2,
+            "phase": "day",
+            "mode": "on",
+            "seconds": 0.0283125,
+            "allocated_bytes": 24085008,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 240,
+                "ground_cells": 2260,
+                "shape_features": 1900,
+                "sky_features": 3660,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 2,
+            "phase": "day",
+            "mode": "off",
+            "seconds": 0.0273362,
+            "allocated_bytes": 23997984,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 240,
+                "ground_cells": 2260,
+                "shape_features": 1900,
+                "sky_features": 3660,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 3,
+            "phase": "day",
+            "mode": "off",
+            "seconds": 0.0277477,
+            "allocated_bytes": 23997952,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 240,
+                "ground_cells": 2260,
+                "shape_features": 1900,
+                "sky_features": 3660,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 3,
+            "phase": "day",
+            "mode": "on",
+            "seconds": 0.0279036,
+            "allocated_bytes": 24084992,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 240,
+                "ground_cells": 2260,
+                "shape_features": 1900,
+                "sky_features": 3660,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 3,
+            "phase": "night",
+            "mode": "off",
+            "seconds": 0.0199514,
+            "allocated_bytes": 19084608,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 0,
+                "ground_cells": 0,
+                "shape_features": 180,
+                "sky_features": 640,
+                "beacons": 880
+            }
+        },
+        {
+            "round": 3,
+            "phase": "night",
+            "mode": "on",
+            "seconds": 0.0831682,
+            "allocated_bytes": 21896928,
+            "gc_seconds": 0,
+            "frame_count": 160,
+            "checksum": {
+                "obstacle_hits": 120,
+                "ground_cells": 1480,
+                "shape_features": 900,
+                "sky_features": 2400,
+                "beacons": 880
+            }
+        }
+    ],
+    "summaries": [
+        {
+            "phase": "day",
+            "mode": "off",
+            "median_seconds": 0.0274276,
+            "min_seconds": 0.0273362,
+            "max_seconds": 0.0277477,
+            "median_allocated_bytes": 23997984,
+            "frame_count": 160,
+            "milliseconds_per_frame": 0.17142249999999998
+        },
+        {
+            "phase": "day",
+            "mode": "on",
+            "median_seconds": 0.0279036,
+            "min_seconds": 0.0275798,
+            "max_seconds": 0.0283125,
+            "median_allocated_bytes": 24084992,
+            "frame_count": 160,
+            "milliseconds_per_frame": 0.1743975
+        },
+        {
+            "phase": "night",
+            "mode": "off",
+            "median_seconds": 0.0199514,
+            "min_seconds": 0.0195678,
+            "max_seconds": 0.0209027,
+            "median_allocated_bytes": 19084608,
+            "frame_count": 160,
+            "milliseconds_per_frame": 0.12469625
+        },
+        {
+            "phase": "night",
+            "mode": "on",
+            "median_seconds": 0.0829652,
+            "min_seconds": 0.0820581,
+            "max_seconds": 0.0831682,
+            "median_allocated_bytes": 21896912,
+            "frame_count": 160,
+            "milliseconds_per_frame": 0.5185325
+        }
+    ]
+}

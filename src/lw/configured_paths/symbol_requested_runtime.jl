@@ -5,6 +5,7 @@
 # 教材は要請者の実手持ちで、倉庫から出す場合も通常retrieveを実行する。
 # 将来は発話/参加/教示の目的と費用を通常MBへ移す。教官の固定注視は公開の
 # 発話者と展示だけを向き、他人の辞書や私有在庫は教官へ渡さない。
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 const SYMBOL_REQUESTED_RUNTIME_RULES=(arrival_radius=SYMBOL_MEETING_RULES.arrival_radius,
     arrival_tolerance=SYMBOL_MEETING_RULES.arrival_tolerance,
     view_turn_degrees=SYMBOL_MEETING_RULES.view_turn_degrees,
@@ -213,24 +214,24 @@ end
 
 # World -> sensory boundary. The exact kind stays here, never in semantic input.
 function configured_symbol_requested_runtime_observation(teacher,w,foods,observer,event,holder,kind,yaw,now;
-        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds))
+        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
     is_teacher=observer==teacher["actor"];position=is_teacher ? teacher["position"] : w.positions[observer]
     actor=get(event,"speaker",get(event,"actor",nothing));origin=actor==teacher["actor"] ? teacher["position"] : w.positions[actor]
     acoustic=ALPHABET_LANGUAGE_RULES
     heard=(is_teacher || w.hearing[observer]) && received_sound_strength(acoustic.volume,hypot((position.-origin)...);
         reference_distance=acoustic.reference_distance)>=acoustic.word_strength
     display_position=w.positions[holder];distance=hypot((position.-display_position)...)
-    detail=PEER_WORK_STAGE_SIGHT.near*AmbientVision.range_factor(:human,illumination)
+    detail=local_visual_range(lighting,display_position,illumination,PEER_WORK_STAGE_SIGHT.near)
     visible=kind in foods.inventory[holder] && distance<=detail &&
         !any(o->segment_hit(position,display_position,o,0.),visual_obstacles)
     if visible && !is_teacher && observer!=holder
-        sight=social_sight(w,observer,yaw[observer],now;visual_obstacles,illumination)
+        sight=social_sight(w,observer,yaw[observer],now;visual_obstacles,illumination,lighting)
         visible=any(row->row["ref"]==holder && row["contact"],sight["peers"])
     end
     # Teacher's configured camera turns toward the actual public reply, while
     # normal participants use their current yaw. No hidden recognition lookup.
     actor_visible=actor==observer ||
-        (hypot((position.-origin)...)<=detail && !any(o->segment_hit(position,origin,o,0.),visual_obstacles))
+        (hypot((position.-origin)...)<=local_visual_range(lighting,origin,illumination,PEER_WORK_STAGE_SIGHT.near) && !any(o->segment_hit(position,origin,o,0.),visual_obstacles))
     visible &= actor_visible
     text=get(event,"word",get(event,"text",""))
     (observer=observer,source=event["id"],actor=actor,us=Int(now),heard=heard,
@@ -240,7 +241,7 @@ function configured_symbol_requested_runtime_observation(teacher,w,foods,observe
 end
 
 function configured_symbol_requested_runtime_frame(teacher,states,w,foods,plans,yaw,now;
-        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds))
+        visual_obstacles=w.obstacles,illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
     configured_symbol_requested_runtime_enabled(teacher) || return nothing
     control=teacher["symbol_requested_runtime"];stage=control["stage"]
     stage=="idle" && return nothing
@@ -252,7 +253,7 @@ function configured_symbol_requested_runtime_frame(teacher,states,w,foods,plans,
             "display"=>"held:$holder:$now","gesture"=>"show","us"=>Int(now))
         for actor in show.peers
             get(get(plans,actor,D()),"method",nothing)=="symbol_requested:observe" || continue
-            observations[actor]=configured_symbol_requested_runtime_observation(teacher,w,foods,actor,event,holder,kind,yaw,now;visual_obstacles,illumination)
+            observations[actor]=configured_symbol_requested_runtime_observation(teacher,w,foods,actor,event,holder,kind,yaw,now;visual_obstacles,illumination,lighting)
         end
         return (stage=stage,event=event,observations=observations,holder=holder,kind=kind,show=show,events=events,members=members)
     end
@@ -263,7 +264,7 @@ function configured_symbol_requested_runtime_frame(teacher,states,w,foods,plans,
         selection=own["selection"]
         event=D("id"=>selection["id"],"speaker"=>holder,"text"=>selection["word"],
             "display"=>"held-request:"*selection["id"],"gesture"=>"request_meeting","us"=>Int(now))
-        observations[teacher["actor"]]=configured_symbol_requested_runtime_observation(teacher,w,foods,teacher["actor"],event,holder,kind,yaw,now;visual_obstacles,illumination)
+        observations[teacher["actor"]]=configured_symbol_requested_runtime_observation(teacher,w,foods,teacher["actor"],event,holder,kind,yaw,now;visual_obstacles,illumination,lighting)
         # Public attendance opportunity: currently present, awake, safe candidates
         # are supplied by prepare via their own participation status below.
         return (stage=stage,event=event,observations=observations,holder=holder,kind=kind,show=nothing,events=events,members=members)
@@ -285,9 +286,9 @@ function configured_symbol_requested_runtime_frame(teacher,states,w,foods,plans,
         if stage=="reply"
             reply=get(states[actor]["symbol_requested_runtime"],"reply_plan",nothing);reply===nothing && continue
             events[actor]=merge(deepcopy(reply),D("us"=>Int(now),"status"=>"performed"))
-            observations[actor]=configured_symbol_requested_runtime_observation(teacher,w,foods,teacher["actor"],events[actor],holder,kind,yaw,now;visual_obstacles,illumination)
+            observations[actor]=configured_symbol_requested_runtime_observation(teacher,w,foods,teacher["actor"],events[actor],holder,kind,yaw,now;visual_obstacles,illumination,lighting)
         else
-            observations[actor]=configured_symbol_requested_runtime_observation(teacher,w,foods,actor,event,holder,kind,yaw,now;visual_obstacles,illumination)
+            observations[actor]=configured_symbol_requested_runtime_observation(teacher,w,foods,actor,event,holder,kind,yaw,now;visual_obstacles,illumination,lighting)
         end
     end
     (stage=stage,event=event,observations=observations,holder=holder,kind=kind,show=nothing,events=events,members=members)

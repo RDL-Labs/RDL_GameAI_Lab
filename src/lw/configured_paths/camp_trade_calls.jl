@@ -1,3 +1,4 @@
+isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 # 暫定固定: scene.camp_trade_calls=false. Whole-camp semantic announcements,
 # known voice/identity and a common meeting area are shortcuts. The legacy
 # one-call/day rule applies only when trade_opportunity is disabled.
@@ -485,11 +486,11 @@ end
 
 # 暫定実行順: camp_trade_calls有効時、加工中も提示を評価する。
 # 返答の1tickだけ加工を休止し進捗保持。将来は並行発話へ置換。
-function configured_processing_reply(state,items,w,foods,home,actor,yaw,now;map,gut,kitchen,relation,visual_obstacles,open_stores,illumination)
+function configured_processing_reply(state,items,w,foods,home,actor,yaw,now;map,gut,kitchen,relation,visual_obstacles,open_stores,illumination,lighting=nothing)
     recipe,done=get(foods.progress,actor,(0,0))
     recipe==0 && return nothing
     any(o->o["target"]==actor && now<o["expires_us"],values(items["offers"])) || return nothing
-    view=item_visible(items,w,home,actor,yaw,now;visual_obstacles,open_stores,foods,illumination)
+    view=item_visible(items,w,home,actor,yaw,now;visual_obstacles,open_stores,foods,illumination,lighting)
     isempty(view["incoming"]) && return nothing
     configured_camp_trade_plan!(state,view,w.bodies[actor],gut,foods.personal[actor],now;map,kitchen,relation,allow_start=false)
 end

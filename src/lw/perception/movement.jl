@@ -1,11 +1,14 @@
 include("../../perception/load.jl")
-function perceive_movement(w,actor,yaw,food,stock;resistance_at=p->1.5,run_resistance_at=resistance_at,running=false,visual_obstacles=w.obstacles,known_food_sites=(),illumination=AmbientVision.illumination(w.seconds))
+isdefined(@__MODULE__, :LocalLightingField) || include("local_lighting.jl")
+function perceive_movement(w,actor,yaw,food,stock;resistance_at=p->1.5,run_resistance_at=resistance_at,running=false,visual_obstacles=w.obstacles,known_food_sites=(),illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
     origin=w.positions[actor];s,c=sincos(deg2rad(yaw[actor]));visible=Any[];empty_sites=Int[]
-    food_visual_range=12*AmbientVision.range_factor(:human,illumination)
+    ambient_food_range=12*AmbientVision.range_factor(:human,illumination)
     for (j,f) in enumerate(food)
         fishing=get(f,:acquisition,"pickup")=="fishing"
         dx,dz=f.x-origin[1],f.z-origin[2];forward,right=dx*s+dz*c,dx*c-dz*s
         distance=hypot(forward,right)
+        food_visual_range=lighting===nothing || distance<=ambient_food_range ? ambient_food_range :
+            local_visual_range(lighting,(f.x,f.z),illumination,12.)
         # Confirm absence only within both the close inspection radius and the
         # current visual range. An unseen known site is unknown, not empty.
         if !fishing && stock[j]==0 && j-1 in known_food_sites && distance<=min(1.25,food_visual_range) && forward>=0 && !any(o->segment_hit(origin,(Float64(f.x),Float64(f.z)),o,0.),visual_obstacles)

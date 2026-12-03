@@ -33,7 +33,7 @@ end
 @testset "LW camp torches rebuild once on checkpoint restore" begin
     # Short observation fixture: keep cognition awake to exercise both day and
     # night adapters; this override is not a production sleep rule.
-    scene=merge(LW.native_scene(9),(sleep_external_gate=false,))
+    scene=merge(LW.native_scene(9),(sleep_external_gate=false,local_lighting=false,))
     clock=merge(LW.native_clock(),(day_us=16_000_000,
         phase_boundaries_us=[0,4_000_000,8_000_000,16_000_000],quiet_night_us=16_000_000,
         sleep_rest_us=8_000_000))
