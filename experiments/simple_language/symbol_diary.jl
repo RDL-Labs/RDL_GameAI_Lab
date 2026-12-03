@@ -1,4 +1,5 @@
-# Local, read-only diary experiment. Not included by normal LW.
+# Local diary experiment. Not included by normal LW. diary_readout is read-only;
+# diary_compose! optionally names already remembered, otherwise unnamed MBs.
 # Diary order and group-name preference are observer readout conventions, not
 # an autonomous writing action, reward, rehearsal, or new learned grammar.
 module SymbolDiary
@@ -57,6 +58,8 @@ end
 # self_named receipt is NOT evidence that the owner did not coin the word.
 function diary_origin(state, word, ref)
     channel = state["symbol_mb_language"]
+    origins = get(get(channel, "diary_naming", LW.D()), "origins", nothing)
+    origins !== nothing && haskey(origins, (String(word), String(ref))) && return "self_named"
     for record in get(get(channel, "starter_vocabulary", LW.D()), "records", Any[])
         record["word"] == word && record["ref"] == ref && return "configured_initial_knowledge"
     end
@@ -130,5 +133,26 @@ function diary_readout(state, experiences; start_us, end_us, group="home")
     (owner=owner, start_us=start_us, end_us=end_us, text=text, entries=entries,
         available_vocabulary=vocabulary,
         readout_rule="owner-known-symbol-fragments-v1", learning_applied=false)
+end
+
+include("../../src/lw/configured_paths/symbol_diary_naming_local.jl")
+
+"""Local opt-in naming, followed by known-vocabulary readout.
+
+`name_missing=false` leaves the state untouched. Enabling it adds provisional
+word relations for recalled owner MBs only; no world/target/experience learning.
+"""
+function diary_compose!(state, experiences; start_us, end_us, group="home", name_missing=false)
+    name_missing isa Bool || error("name_missing must be Bool")
+    # Validate every owner's input before the first write. Reading first also
+    # identifies which in-window memories are not yet expressible.
+    diary_experiences = collect(experiences)
+    initial_diary = diary_readout(state, diary_experiences; start_us, end_us, group)
+    created_names = name_missing ? configured_diary_name_missing!(state, initial_diary; group) : Any[]
+    diary = isempty(created_names) ? initial_diary : diary_readout(state, diary_experiences; start_us, end_us, group)
+    merge(diary, (naming_enabled=name_missing, naming_applied=!isempty(created_names),
+        created_names=created_names, learning_applied=!isempty(created_names),
+        experience_learning_applied=false,
+        readout_rule=name_missing ? "owner-known-and-provisional-symbol-fragments-v1" : diary.readout_rule))
 end
 end

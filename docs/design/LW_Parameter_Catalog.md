@@ -1,5 +1,13 @@
 # 数値設定の配置と意味
 
+## 日記での暫定命名（2026-12-03、局所のみ）
+
+`SymbolDiary.diary_compose!(...; name_missing=false)` は既定OFF。
+明示ONで、日記へ出そうとした本人の未命名MBだけを既存 `symbol_name!` へ渡す。
+語形は下記の既存プロファイル・最大4拍・衝突試行数、初期支持は既存命名の1関係単位を再利用。
+新しい判断係数・固定報酬・Hの更新値は追加しない。通常LWのscene設定には未接続。
+[目的・由来記録・検証・撤去方針](LW_Diary_Provisional_Naming_Local_20261203.md)を参照。
+
 ## 基本六語の初期知識（2026-12-02）
 
 `scene.symbol_starter_vocabulary=true`を明示した場合のみ、人と教官へ初期語彙を追加。

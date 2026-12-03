@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-03",
+  "start_commit": "68b6e63",
+  "normal_lw_connected": false,
+  "naming_tests_passed": 211,
+  "readonly_tests_passed": 119,
+  "fixed_demo": {
+    "conditions": {
+      "local_fixture": true,
+      "normal_lw_connected": false,
+      "name_missing": true,
+      "fixed_inputs": [
+        "owner remembered action and unresolved relation",
+        "daily recollection order",
+        "prior agreement pointing and hearing receipts"
+      ],
+      "learning": "New lexical links only; no diary experience bonus, reward, H change or inferred cause."
+    },
+    "observer_meanings": [
+      {
+        "ref": "camp-A:remembered:shared-visible-object",
+        "meaning": "本人が合意済みの呼称Qを覚えている対象",
+        "scope": "camp_shared"
+      },
+      {
+        "ref": "camp-A:remembered:handed-over-food",
+        "meaning": "本人が経験した、食べ物を渡した行為",
+        "scope": "personal_provisional"
+      },
+      {
+        "ref": "camp-A:remembered:peer-turned-away",
+        "meaning": "相手が顔をそむけた関係の記憶。理由は未解明",
+        "scope": "personal_provisional"
+      }
+    ],
+    "days": [
+      {
+        "day": 1,
+        "diary": {
+          "owner": "camp-A",
+          "start_us": 0,
+          "end_us": 86400000000,
+          "text": "Q にょ\nみぴしょりょ",
+          "entries": [
+            {
+              "text": "Q にょ",
+              "source": "owner-memory:day-1:action",
+              "us": 10,
+              "annotations": [
+                {
+                  "expression": "Q",
+                  "ref": "camp-A:remembered:shared-visible-object",
+                  "scope": "camp_shared",
+                  "terms": [
+                    {
+                      "word": "Q",
+                      "ref": "camp-A:remembered:shared-visible-object",
+                      "origin": "origin_not_retained",
+                      "scope": "camp_shared",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:shared-visible-object",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": {
+                        "word": "Q",
+                        "context": "home",
+                        "agreement_group": "home",
+                        "proposal_id": "demo-agreement",
+                        "announcement": "demo-agreement:announcement",
+                        "confirmed_us": 30,
+                        "historical_confirmed_by": [
+                          "camp-A",
+                          "camp-B"
+                        ]
+                      }
+                    }
+                  ],
+                  "agreement": {
+                    "word": "Q",
+                    "context": "home",
+                    "agreement_group": "home",
+                    "proposal_id": "demo-agreement",
+                    "announcement": "demo-agreement:announcement",
+                    "confirmed_us": 30,
+                    "historical_confirmed_by": [
+                      "camp-A",
+                      "camp-B"
+                    ]
+                  }
+                },
+                {
+                  "expression": "にょ",
+                  "ref": "camp-A:remembered:handed-over-food",
+                  "scope": "personal_provisional",
+                  "terms": [
+                    {
+                      "word": "にょ",
+                      "ref": "camp-A:remembered:handed-over-food",
+                      "origin": "self_named",
+                      "scope": "personal_provisional",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:handed-over-food",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": null
+                    }
+                  ],
+                  "agreement": null
+                }
+              ],
+              "unexpressed": []
+            },
+            {
+              "text": "みぴしょりょ",
+              "source": "owner-memory:day-1:unresolved-relation",
+              "us": 20,
+              "annotations": [
+                {
+                  "expression": "みぴしょりょ",
+                  "ref": "camp-A:remembered:peer-turned-away",
+                  "scope": "personal_provisional",
+                  "terms": [
+                    {
+                      "word": "みぴしょりょ",
+                      "ref": "camp-A:remembered:peer-turned-away",
+                      "origin": "self_named",
+                      "scope": "personal_provisional",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:peer-turned-away",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": null
+                    }
+                  ],
+                  "agreement": null
+                }
+              ],
+              "unexpressed": []
+            }
+          ],
+          "available_vocabulary": [
+            "Q",
+            "にょ",
+            "みぴしょりょ"
+          ],
+          "readout_rule": "owner-known-and-provisional-symbol-fragments-v1",
+          "learning_applied": true,
+          "naming_enabled": true,
+          "naming_applied": true,
+          "created_names": [
+            {
+              "word": "にょ",
+              "ref": "camp-A:remembered:handed-over-food",
+              "origin": "diary_self_named",
+              "source": "owner-memory:day-1:action",
+              "recalled_ref": "camp-A:remembered:handed-over-food",
+              "experience_us": 10,
+              "named_us": 86400000000
+            },
+            {
+              "word": "みぴしょりょ",
+              "ref": "camp-A:remembered:peer-turned-away",
+              "origin": "diary_self_named",
+              "source": "owner-memory:day-1:unresolved-relation",
+              "recalled_ref": "camp-A:remembered:peer-turned-away",
+              "experience_us": 20,
+              "named_us": 86400000000
+            }
+          ],
+          "experience_learning_applied": false
+        },
+        "state_changed": true,
+        "naming_rng_changed": true
+      },
+      {
+        "day": 2,
+        "diary": {
+          "owner": "camp-A",
+          "start_us": 86400000000,
+          "end_us": 172800000000,
+          "text": "Q にょ\nみぴしょりょ",
+          "entries": [
+            {
+              "text": "Q にょ",
+              "source": "owner-memory:day-2:action",
+              "us": 86400000010,
+              "annotations": [
+                {
+                  "expression": "Q",
+                  "ref": "camp-A:remembered:shared-visible-object",
+                  "scope": "camp_shared",
+                  "terms": [
+                    {
+                      "word": "Q",
+                      "ref": "camp-A:remembered:shared-visible-object",
+                      "origin": "origin_not_retained",
+                      "scope": "camp_shared",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:shared-visible-object",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": {
+                        "word": "Q",
+                        "context": "home",
+                        "agreement_group": "home",
+                        "proposal_id": "demo-agreement",
+                        "announcement": "demo-agreement:announcement",
+                        "confirmed_us": 30,
+                        "historical_confirmed_by": [
+                          "camp-A",
+                          "camp-B"
+                        ]
+                      }
+                    }
+                  ],
+                  "agreement": {
+                    "word": "Q",
+                    "context": "home",
+                    "agreement_group": "home",
+                    "proposal_id": "demo-agreement",
+                    "announcement": "demo-agreement:announcement",
+                    "confirmed_us": 30,
+                    "historical_confirmed_by": [
+                      "camp-A",
+                      "camp-B"
+                    ]
+                  }
+                },
+                {
+                  "expression": "にょ",
+                  "ref": "camp-A:remembered:handed-over-food",
+                  "scope": "personal_provisional",
+                  "terms": [
+                    {
+                      "word": "にょ",
+                      "ref": "camp-A:remembered:handed-over-food",
+                      "origin": "self_named",
+                      "scope": "personal_provisional",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:handed-over-food",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": null
+                    }
+                  ],
+                  "agreement": null
+                }
+              ],
+              "unexpressed": []
+            },
+            {
+              "text": "みぴしょりょ",
+              "source": "owner-memory:day-2:unresolved-relation",
+              "us": 86400000020,
+              "annotations": [
+                {
+                  "expression": "みぴしょりょ",
+                  "ref": "camp-A:remembered:peer-turned-away",
+                  "scope": "personal_provisional",
+                  "terms": [
+                    {
+                      "word": "みぴしょりょ",
+                      "ref": "camp-A:remembered:peer-turned-away",
+                      "origin": "self_named",
+                      "scope": "personal_provisional",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:peer-turned-away",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": null
+                    }
+                  ],
+                  "agreement": null
+                }
+              ],
+              "unexpressed": []
+            }
+          ],
+          "available_vocabulary": [
+            "Q",
+            "にょ",
+            "みぴしょりょ"
+          ],
+          "readout_rule": "owner-known-and-provisional-symbol-fragments-v1",
+          "learning_applied": false,
+          "naming_enabled": true,
+          "naming_applied": false,
+          "created_names": [],
+          "experience_learning_applied": false
+        },
+        "state_changed": false,
+        "naming_rng_changed": false
+      },
+      {
+        "day": 3,
+        "diary": {
+          "owner": "camp-A",
+          "start_us": 172800000000,
+          "end_us": 259200000000,
+          "text": "Q にょ\nみぴしょりょ",
+          "entries": [
+            {
+              "text": "Q にょ",
+              "source": "owner-memory:day-3:action",
+              "us": 172800000010,
+              "annotations": [
+                {
+                  "expression": "Q",
+                  "ref": "camp-A:remembered:shared-visible-object",
+                  "scope": "camp_shared",
+                  "terms": [
+                    {
+                      "word": "Q",
+                      "ref": "camp-A:remembered:shared-visible-object",
+                      "origin": "origin_not_retained",
+                      "scope": "camp_shared",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:shared-visible-object",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": {
+                        "word": "Q",
+                        "context": "home",
+                        "agreement_group": "home",
+                        "proposal_id": "demo-agreement",
+                        "announcement": "demo-agreement:announcement",
+                        "confirmed_us": 30,
+                        "historical_confirmed_by": [
+                          "camp-A",
+                          "camp-B"
+                        ]
+                      }
+                    }
+                  ],
+                  "agreement": {
+                    "word": "Q",
+                    "context": "home",
+                    "agreement_group": "home",
+                    "proposal_id": "demo-agreement",
+                    "announcement": "demo-agreement:announcement",
+                    "confirmed_us": 30,
+                    "historical_confirmed_by": [
+                      "camp-A",
+                      "camp-B"
+                    ]
+                  }
+                },
+                {
+                  "expression": "にょ",
+                  "ref": "camp-A:remembered:handed-over-food",
+                  "scope": "personal_provisional",
+                  "terms": [
+                    {
+                      "word": "にょ",
+                      "ref": "camp-A:remembered:handed-over-food",
+                      "origin": "self_named",
+                      "scope": "personal_provisional",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:handed-over-food",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": null
+                    }
+                  ],
+                  "agreement": null
+                }
+              ],
+              "unexpressed": []
+            },
+            {
+              "text": "みぴしょりょ",
+              "source": "owner-memory:day-3:unresolved-relation",
+              "us": 172800000020,
+              "annotations": [
+                {
+                  "expression": "みぴしょりょ",
+                  "ref": "camp-A:remembered:peer-turned-away",
+                  "scope": "personal_provisional",
+                  "terms": [
+                    {
+                      "word": "みぴしょりょ",
+                      "ref": "camp-A:remembered:peer-turned-away",
+                      "origin": "self_named",
+                      "scope": "personal_provisional",
+                      "possible_meanings": [
+                        {
+                          "ref": "camp-A:remembered:peer-turned-away",
+                          "probability": 1,
+                          "H": 0
+                        }
+                      ],
+                      "agreement": null
+                    }
+                  ],
+                  "agreement": null
+                }
+              ],
+              "unexpressed": []
+            }
+          ],
+          "available_vocabulary": [
+            "Q",
+            "にょ",
+            "みぴしょりょ"
+          ],
+          "readout_rule": "owner-known-and-provisional-symbol-fragments-v1",
+          "learning_applied": false,
+          "naming_enabled": true,
+          "naming_applied": false,
+          "created_names": [],
+          "experience_learning_applied": false
+        },
+        "state_changed": false,
+        "naming_rng_changed": false
+      }
+    ]
+  },
+  "actual_checkpoint": {
+    "run": "predictability-lw-10d-20261203-r2",
+    "day": 10,
+    "actor": "npc_a",
+    "sha256": "3713e0638afe1dca5754272bc390b5284eb346819a5b36c767f569279e274e57",
+    "scope": "two retained actual episodes; local fixed selection/binding; no simulation steps",
+    "sources": [
+      {
+        "ref": "npc_a:symbol-target:episode:9b2a14c17b6e0a32464e1739e8554094f55d048d6a28b7a0ce5ff9107fde68a9",
+        "source": "op:157222000000:npc_a",
+        "us": 157223000000,
+        "action_for_observer": "walk",
+        "outcome_for_observer": "performed"
+      },
+      {
+        "ref": "npc_a:symbol-target:episode:95a50646aba3f1edddae7e8d0e5235d23cb54de54fff13b464c88d775d5fba33",
+        "source": "op:167040000000:npc_a",
+        "us": 167041000000,
+        "action_for_observer": "rest",
+        "outcome_for_observer": "performed"
+      }
+    ],
+    "before": "",
+    "after": "ぶたぺじょ\nちしゅえふ",
+    "created": [
+      {
+        "word": "ぶたぺじょ",
+        "ref": "npc_a:symbol-target:episode:9b2a14c17b6e0a32464e1739e8554094f55d048d6a28b7a0ce5ff9107fde68a9",
+        "origin": "diary_self_named",
+        "source": "op:157222000000:npc_a",
+        "recalled_ref": "npc_a:symbol-target:episode:9b2a14c17b6e0a32464e1739e8554094f55d048d6a28b7a0ce5ff9107fde68a9",
+        "experience_us": 157223000000,
+        "named_us": 172800000000
+      },
+      {
+        "word": "ちしゅえふ",
+        "ref": "npc_a:symbol-target:episode:95a50646aba3f1edddae7e8d0e5235d23cb54de54fff13b464c88d775d5fba33",
+        "origin": "diary_self_named",
+        "source": "op:167040000000:npc_a",
+        "recalled_ref": "npc_a:symbol-target:episode:95a50646aba3f1edddae7e8d0e5235d23cb54de54fff13b464c88d775d5fba33",
+        "experience_us": 167041000000,
+        "named_us": 172800000000
+      }
+    ],
+    "reused_text": "ぶたぺじょ\nちしゅえふ",
+    "reused_new_names": 0,
+    "target_payloads_unchanged": true,
+    "existing_symbol_loops_unchanged": true,
+    "general_history_unchanged": true,
+    "pending_completed_observations_unchanged": true,
+    "reuse_state_unchanged": true
+  }
+}
