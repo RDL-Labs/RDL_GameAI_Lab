@@ -1,4 +1,20 @@
 include("camp_trade_processing_checks.jl")
+# Historical fixed-category prototype, isolated from the normal LW API.
+# Retained only to reproduce the November 29 local experiment.
+function legacy_local_work_report!(state,peer,category,revision,now)
+    memory=LW.peer_work_state!(state);trial=memory["trial"]
+    trial===nothing && return false
+    trial["peer"]==peer || return false
+    key=(peer,category,revision)
+    key in get!(()->Any[],trial,"reports") && return false
+    push!(trial["reports"],key)
+    category in ("soon","more") || return false
+    trial["reported_H_base"]=trial["H"]
+    trial["phase_start_us"]=now
+    trial["phase_seconds"]=trial["expected_seconds"]*LW.PEER_WORK_STAGE_REMAINING[category=="soon" ? "late" : "middle"]
+    trial["next_us"]=now
+    true
+end
 # Local protocol prototype only: mutually agreed terms are a fixture, not a
 # claim that two MBs have negotiated a future-goods contract in normal LW.
 function agreed_processing_case(seed;stalled=false,wait_benefit=1.,ask=false)
@@ -26,7 +42,7 @@ function agreed_processing_case(seed;stalled=false,wait_benefit=1.,ask=false)
             # Scripted shared vocabulary; no language learning in this experiment.
             category=stalled ? "stalled" : tick>=83 ? "soon" : "more"
             previous_H=f.states[a]["peer_work"]["trial"]["H"]
-            changed=LW.peer_work_report!(f.states[a],b,category,category,now)
+            changed=legacy_local_work_report!(f.states[a],b,category,category,now)
             @test f.states[a]["peer_work"]["trial"]["H"]==previous_H
             push!(reports,D("us"=>now,"category"=>category,"updated"=>changed,"H"=>previous_H))
         end

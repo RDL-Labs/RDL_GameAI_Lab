@@ -11,8 +11,8 @@ include("agreed_processing_local.jl")
     a,b=LW.IDS[1:2];s=LW.incidental_item_state(a,2)
     m=LW.peer_work_state!(s)
     m["trial"]=D("peer"=>b,"H"=>.6,"expected_seconds"=>120.)
-    @test LW.peer_work_report!(s,b,"soon",1,100_000_000)
-    @test !LW.peer_work_report!(s,b,"soon",1,110_000_000)
+    @test legacy_local_work_report!(s,b,"soon",1,100_000_000)
+    @test !legacy_local_work_report!(s,b,"soon",1,110_000_000)
     @test m["trial"]["phase_start_us"]==100_000_000
     @test m["trial"]["H"]==.6
     write(ARGS[1],JSON3.write(cases))

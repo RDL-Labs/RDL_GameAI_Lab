@@ -9,63 +9,17 @@ const LW = parentmodule(@__MODULE__)
 
 "Resolve an owner's declared category bridge through agreement or opt-in composition."
 function diary_meaning_ref(state, ref, group="home")
-    group == "home" && isdefined(LW, :configured_symbol_diary_topic_ref) || return String(ref)
-    resolved = LW.configured_symbol_diary_topic_ref(state, ref)
-    resolved isa AbstractString || error("diary topic reference must be a string")
-    memory = state["symbol_mb_language"]["memory"]
-    haskey(memory["targets"], ref) && haskey(memory["targets"], resolved) || return String(ref)
-    String(resolved)
+    LW.configured_symbol_mb_meaning_ref(state, ref, group)
 end
 
 "Owner-local, still-live agreement; never infer knowledge from a teacher roster."
 function diary_agreement(state, ref, group)
-    ref = diary_meaning_ref(state, ref, group)
-    agreement_group = String(group)
-    word = LW.configured_symbol_agreement_word(state, ref; group=agreement_group)
-    if word === nothing && group == "home"
-        word = LW.configured_symbol_requested_runtime_word(state, ref; group)
-        if word !== nothing
-            agreement_group = state["symbol_requested_runtime"]["groups"][ref]
-        end
-    end
-    word === nothing && return nothing
-    relation = LW.configured_symbol_agreement_group(state, agreement_group)["relations"][ref]
-    (word=String(word), context=String(group), agreement_group=agreement_group,
-        proposal_id=relation["proposal_id"], announcement=relation["announcement"],
-        confirmed_us=relation["confirmed_us"],
-        historical_confirmed_by=copy(relation["confirmed_by"]))
+    LW.configured_symbol_mb_agreement(state, ref, group)
 end
 
 "Read an existing name. Unlike symbol_name!, never invent or strengthen a word."
 function diary_known_expression(state, ref; group="home", ancestors=Set{String}())
-    memory = state["symbol_mb_language"]["memory"]
-    haskey(memory["targets"], ref) && !(ref in ancestors) || return nothing
-    ref = diary_meaning_ref(state, ref, group)
-    ref in ancestors && return nothing
-    agreement = diary_agreement(state, ref, group)
-    agreement !== nothing && return agreement.word
-    candidates = NamedTuple[]
-    for word in sort!(collect(keys(memory["words"])))
-        LW.symbol_valid_word(word) || continue
-        for row in LW.symbol_distribution(memory, word)
-            row.ref == ref && push!(candidates, (word=word, score=row.score))
-        end
-    end
-    if !isempty(candidates)
-        sort!(candidates; by=row -> (-row.score, row.word))
-        return String(first(candidates).word)
-    end
-    composition = get(get(memory, "compositions", LW.D()), ref, nothing)
-    composition === nothing && return nothing
-    terms = String[]
-    for component in composition["components"]
-        term = diary_known_expression(state, component; group,
-            ancestors=union(ancestors, Set([String(ref)])))
-        term === nothing && return nothing # no partly fabricated expression
-        push!(terms, term)
-    end
-    expression = join(terms, " ")
-    LW.symbol_expression_valid(expression) && LW.symbol_expression_live(memory, expression, ref) ? expression : nothing
+    LW.configured_symbol_mb_known_expression(state, ref; group, ancestors)
 end
 
 # No persistent origin field exists on old links. A missing bounded-history

@@ -39,6 +39,70 @@ function configured_symbol_mb_bind!(state,domain,key,payload)
     channel["domains"][ref]=String(domain)
     ref
 end
+
+# Shared readout of an already declared owner category. The category projection
+# remains configured; reading a name does not classify, teach or register an MB.
+function configured_symbol_mb_meaning_ref(state,ref,group="home")
+    group=="home" && isdefined(@__MODULE__,:configured_symbol_diary_topic_ref) || return String(ref)
+    resolved=configured_symbol_diary_topic_ref(state,ref)
+    resolved isa AbstractString || error("symbol topic reference must be a string")
+    memory=state["symbol_mb_language"]["memory"]
+    haskey(memory["targets"],ref) && haskey(memory["targets"],resolved) || return String(ref)
+    String(resolved)
+end
+
+# Owner-local, still-live agreement; a teacher roster is not evidence that the
+# owner heard an agreement. Preserve the existing diary/group preference.
+function configured_symbol_mb_agreement(state,ref,group)
+    ref=configured_symbol_mb_meaning_ref(state,ref,group)
+    agreement_group=String(group)
+    word=configured_symbol_agreement_word(state,ref;group=agreement_group)
+    if word===nothing && group=="home"
+        word=configured_symbol_requested_runtime_word(state,ref;group)
+        if word!==nothing
+            agreement_group=state["symbol_requested_runtime"]["groups"][ref]
+        end
+    end
+    word===nothing && return nothing
+    relation=configured_symbol_agreement_group(state,agreement_group)["relations"][ref]
+    (word=String(word),context=String(group),agreement_group=agreement_group,
+        proposal_id=relation["proposal_id"],announcement=relation["announcement"],
+        confirmed_us=relation["confirmed_us"],
+        historical_confirmed_by=copy(relation["confirmed_by"]))
+end
+
+"Read an existing expression for an owner MB, without naming, teaching or recording use."
+function configured_symbol_mb_known_expression(state,ref;group="home",ancestors=Set{String}())
+    memory=state["symbol_mb_language"]["memory"]
+    haskey(memory["targets"],ref) && !(ref in ancestors) || return nothing
+    ref=configured_symbol_mb_meaning_ref(state,ref,group)
+    ref in ancestors && return nothing
+    agreement=configured_symbol_mb_agreement(state,ref,group)
+    agreement!==nothing && return agreement.word
+    candidates=NamedTuple[]
+    for word in sort!(collect(keys(memory["words"])))
+        symbol_valid_word(word) || continue
+        for row in symbol_distribution(memory,word)
+            row.ref==ref && push!(candidates,(word=word,score=row.score))
+        end
+    end
+    if !isempty(candidates)
+        sort!(candidates;by=row->(-row.score,row.word))
+        return String(first(candidates).word)
+    end
+    composition=get(get(memory,"compositions",D()),ref,nothing)
+    composition===nothing && return nothing
+    terms=String[]
+    for component in composition["components"]
+        term=configured_symbol_mb_known_expression(state,component;group,
+            ancestors=union(ancestors,Set([String(ref)])))
+        term===nothing && return nothing # Unknown components are not fabricated.
+        push!(terms,term)
+    end
+    expression=join(terms," ")
+    symbol_expression_valid(expression) && symbol_expression_live(memory,expression,ref) ? expression : nothing
+end
+
 function configured_symbol_mb_object!(state,appearance)
     channel=state["symbol_mb_language"]
     record=get!(() -> D("appearance"=>String(appearance),"samples"=>0,

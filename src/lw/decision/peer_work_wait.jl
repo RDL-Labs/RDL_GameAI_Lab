@@ -61,8 +61,12 @@ function peer_work_wait_plan!(state,meeting,body,now)
     phase_seconds=get(trial,"phase_seconds",trial["expected_seconds"])
     phase_elapsed=(now-get(trial,"phase_start_us",trial["start_us"]))/1e6
     trial["H"]=max(trial["H"],0.,get(trial,"reported_H_base",0.)+max(0.,phase_elapsed/phase_seconds-1))
-    remaining=max(0.,phase_seconds-phase_elapsed)
-    confidence=1/(1+max(0.,(now-seen["us"])/1e6)/trial["expected_seconds"])
+    # A reported completion is a subjective readiness expectation, not delivery
+    # success. The original deadline and its unresolved H keep running.
+    report_is_latest=get(trial,"report_us",-1)>=seen["us"]
+    remaining=get(trial,"reported_complete",false) && report_is_latest ? 0. : max(0.,phase_seconds-phase_elapsed)
+    evidence_us=max(seen["us"],get(trial,"report_us",seen["us"]))
+    confidence=1/(1+max(0.,(now-evidence_us)/1e6)/trial["expected_seconds"])
     wait_score=trial["benefit"]*confidence/(1+remaining/PEER_WORK_RULE.prior_seconds)-body_demand(body)-trial["H"]
     # An agreed action continues within its own forecast, without another draw.
     # Positive discrepancy reopens ordinary H-penalized selection. No success
@@ -81,7 +85,7 @@ function peer_work_wait_plan!(state,meeting,body,now)
         resolve_method!(loop,source,nothing,nothing;creditable=false,goal_H_increment=0.)
         choice
     end
-    push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"stage"=>stage,"remaining_seconds"=>remaining,"phase_seconds"=>phase_seconds,"evidence"=>seen["us"]==now ? "observation" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"],"selection"=>within_agreement ? "agreed_within_forecast" : "reconsider"))
+    push!(memory["records"],D("us"=>now,"peer"=>peer,"cue"=>seen["cue"],"stage"=>stage,"remaining_seconds"=>remaining,"phase_seconds"=>phase_seconds,"evidence"=>seen["us"]==now ? "observation" : get(trial,"report_us",nothing)==now ? "report" : "memory","confidence"=>confidence,"expected_seconds"=>trial["expected_seconds"],"elapsed"=>elapsed,"H"=>trial["H"],"wait_score"=>wait_score,"choice"=>choice["method"],"selection"=>within_agreement ? "agreed_within_forecast" : "reconsider"))
     length(memory["records"])>PEER_WORK_RULE.history_limit && popfirst!(memory["records"])
     trial["next_us"]=now+PEER_WORK_RULE.review_us
     if choice["method"]=="ask"
@@ -95,19 +99,22 @@ function peer_work_wait_plan!(state,meeting,body,now)
     D("action"=>"continue","method"=>"leave_peer_work")
 end
 
-# Local experiment opt-in only. Reports are subjective categories, not world timers.
-# Seconds are provisional interpretations using existing coarse stage forecasts.
-function peer_work_report!(state,peer,category,revision,now)
+# An already interpreted owner meaning, never a sender's private category.
+# Repeated words/synonyms for the same stage cannot extend the waiting deadline.
+function peer_work_interpreted_report!(state,peer,outcome,now)
+    outcome in ("processing","processed") || return false
     memory=peer_work_state!(state);trial=memory["trial"]
-    trial===nothing && return false
-    trial["peer"]==peer || return false
-    key=(peer,category,revision)
-    key in get!(()->Any[],trial,"reports") && return false
-    push!(trial["reports"],key)
-    category in ("soon","more") || return false
-    trial["reported_H_base"]=trial["H"]
-    trial["phase_start_us"]=now
-    trial["phase_seconds"]=trial["expected_seconds"]*PEER_WORK_STAGE_REMAINING[category=="soon" ? "late" : "middle"]
-    trial["next_us"]=now # reply informs a fresh decision; does not erase H
+    trial!==nothing && trial["peer"]==peer || return false
+    seen=get(memory["peers"],peer,nothing);seen===nothing && return false
+    get(trial,"reported_outcome",nothing)==outcome && return false
+    phase_seconds=get(trial,"phase_seconds",trial["expected_seconds"])
+    phase_start=get(trial,"phase_start_us",trial["start_us"])
+    trial["H"]=max(trial["H"],get(trial,"reported_H_base",0.)+
+        max(0.,(now-phase_start)/1e6/phase_seconds-1))
+    # Keep heard and seen evidence separate. In particular, a misunderstood
+    # 'complete' must not fabricate a visual onset for duration learning.
+    trial["report_us"]=now;trial["reported_outcome"]=String(outcome)
+    trial["reported_complete"]=outcome=="processed"
+    trial["next_us"]=now
     true
 end

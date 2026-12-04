@@ -22,7 +22,7 @@ end
 function processing_tick(f,now)
     LW.configured_camp_trade_tick!(f.states,f.maps,f.w,f.foods,nothing,nothing,now,a->true,a->false,a->false;kitchen_for=f.kitchen,processing_requests=true,items=f.items)
 end
-function prepare_supplier!(f,actor,now)
+function prepare_supplier!(f,actor,now;report_work=false)
     ticks=0
     while true
         plan=LW.configured_camp_processing_plan(f.states[actor],f.maps[actor],f.w.bodies[actor],nothing,f.kitchen(actor),now;items=f.items,at_home=true)
@@ -36,7 +36,9 @@ function prepare_supplier!(f,actor,now)
             LW.food_facility_for(f.kitchen(actor).facilities,f.w.positions[actor],plan["food_kind"])!==nothing || error("missing facility")
             f.w.bodies[actor],status,_,_=LW.step(f.w.bodies[actor],action,f.w.inventory[actor])
             status=="worked" || error("body could not process")
-            LW.food_process!(f.foods,actor;kind=plan["food_kind"],salt_id=plan["salt_id"],items=f.items,now)
+            processing_status=LW.food_process!(f.foods,actor;kind=plan["food_kind"],salt_id=plan["salt_id"],items=f.items,now)
+            report_work && LW.configured_work_symbol_result!(f.states[actor],action,
+                processing_status,"fixture-work:$actor:$now",now+1_000_000;input=plan["food_kind"])
         elseif action=="deposit"
             f.stores[actor]+=f.w.inventory[actor];f.w.inventory[actor]=0
             LW.food_deposit!(f.foods,actor,false)

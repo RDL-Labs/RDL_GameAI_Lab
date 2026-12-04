@@ -1835,6 +1835,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             elseif action=="process_food"
                 raw_index=foods===nothing ? nothing : findfirst(k->RDLBody.FOOD_PROCESS_OUTPUT[k]!=0 && (get(plan,"food_kind",0)==0 || k==plan["food_kind"]),foods.inventory[a])
                 facility=raw_index===nothing ? nothing : food_facility_for(facilities,p,foods.inventory[a][raw_index])
+                processing_input_kind=raw_index===nothing ? get(plan,"food_kind",nothing) : Int(foods.inventory[a][raw_index])
                 legal=food_processing_enabled && facility!==nothing
                 if legal
                     plan["food_facility_id"]=facility.id
@@ -1848,6 +1849,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 else
                     status="preparation_unavailable"
                 end
+                future_products && configured_work_symbol_result!(incidental_items[a],action,status,op,
+                    now+1_000_000;input=processing_input_kind,output=legal ? Int(aroma_kind) : nothing)
             elseif action in ("eat","request","give","refuse","warn","withdraw","wait")
                 premeal=w.bodies[a]
                 meal_index=foods===nothing || action!="eat" ? 1 : food_meal_index(foods,a,guts===nothing ? nothing : guts[a],body_energy(premeal),get(plan,"food_kind",0);quality=get(plan,"food_quality",0))

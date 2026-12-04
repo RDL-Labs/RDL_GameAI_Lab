@@ -1,5 +1,7 @@
-# 暫定接続: scene.camp_future_products=false。既知レシピ・共通の進捗語彙。
-# 将来は語彙/履行MBへ置換。合意は両者の主観評価、実移転は既存実行器。
+# 暫定接続: scene.camp_future_products=false。既知レシピ・質問機会・履行手順。
+# 進捗返答は本人の語彙MBのみ。語彙OFF/未知時に正解区分は伝達しない。
+# 将来は質問/履行MBへ置換。合意は両者の主観評価、実移転は既存実行器。
+include("work_symbol_reports.jl")
 function configured_future_begin!(states,maps,world,foods,guts,relations,caller,peer,reply,now;kitchen_for)
     payment=reply["wanted"];payment===nothing && return false
     output=reply["supply"]["output"];stock=foods.personal[caller]
@@ -30,7 +32,7 @@ function configured_future_begin!(states,maps,world,foods,guts,relations,caller,
         # the buyer keeps the terms decoded from the audible reply.
         agreed_output=actor==peer ? owner_reply["supply"]["output"] : output
         agreed_payment=actor==peer ? owner_reply["wanted"] : payment
-        meeting["future"]=D("id"=>id,"buyer"=>caller,"supplier"=>peer,"output"=>agreed_output,"payment"=>agreed_payment,"benefit"=>max(0.,buyer),"start_us"=>now,"seconds"=>reply["supply"]["ticks"],"work_start"=>foods.work_ticks[peer])
+        meeting["future"]=D("id"=>id,"buyer"=>caller,"supplier"=>peer,"output"=>agreed_output,"payment"=>agreed_payment,"benefit"=>max(0.,buyer),"start_us"=>now,"seconds"=>reply["supply"]["ticks"])
         meeting["agreement_id"]=id;meeting["allow_work_question"]=true
         configured_camp_trade_record!(states[actor],"future_agreed",now;id,output=agreed_output,payment=agreed_payment)
     end
@@ -49,12 +51,15 @@ function configured_future_questions!(states,world,foods,now,in_camp,sleeping)
         future["buyer"]==caller && haskey(future,"question_us") || continue
         peer=future["supplier"]
         in_camp(caller) && in_camp(peer) && world.hearing[peer] && world.hearing[caller] && !sleeping(peer) && !sleeping(caller) || continue
-        # Supplier's own completed work and planned duration; coarse report only.
-        worked=foods.work_ticks[peer]-future["work_start"]
-        category=worked<=get(future,"last_report_work",0) ? "stalled" : worked>=future["seconds"]*PEER_WORK_STAGE_SIGHT.late_start ? "soon" : "more"
-        changed=peer_work_report!(states[caller],peer,category,category,now)
-        future["last_report_work"]=worked;delete!(future,"question_us")
-        configured_camp_trade_record!(states[caller],"work_reply",now;peer,category,updated=changed)
+        question_id="work-question:$(future["id"]):$(future["question_us"])"
+        packet=configured_work_symbol_emit!(states[peer],future["id"],question_id,now)
+        interpretation=packet===nothing ? (status="unexpressed",ref=nothing,outcome=nothing,updated=false) :
+            configured_work_symbol_hear!(states[caller],peer,packet,now)
+        delete!(future,"question_us")
+        configured_camp_trade_record!(states[caller],"work_reply",now;peer,
+            text=packet===nothing ? nothing : packet.text,status=interpretation.status,
+            interpreted_ref=interpretation.ref,interpreted_outcome=interpretation.outcome,
+            updated=interpretation.updated,source=question_id)
     end
 end
 function configured_future_plan!(state,meeting,view,body,now)
