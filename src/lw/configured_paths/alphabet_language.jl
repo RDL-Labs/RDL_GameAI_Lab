@@ -15,6 +15,7 @@ isdefined(@__MODULE__,:received_sound_strength) || include("../../perception/sou
 const ALPHABET_LANGUAGE_RULES=(minimum_samples=2.,minimum_share=.7,records=128,
     teacher_samples_per_appearance=2,volume=1.,reference_distance=4.,word_strength=.15)
 include("symbol_mb_language.jl")
+include("social_vocabulary_training.jl")
 
 configured_alphabet_enabled(state)=get(get(state,"alphabet_language",D()),"enabled",false)
 function configured_alphabet_setup!(state,enabled;symbol_mb=false,seed=1,word_profile=nothing)

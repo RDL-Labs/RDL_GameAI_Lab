@@ -1,6 +1,7 @@
 using JSON3, Serialization
 include(joinpath(@__DIR__,"../../src/lw/LW.jl"))
-Base.include(LW,joinpath(@__DIR__,"../../src/lw/configured_paths/social_vocabulary_training.jl"))
+isdefined(LW,:configured_social_training_setup!) ||
+    Base.include(LW,joinpath(@__DIR__,"../../src/lw/configured_paths/social_vocabulary_training.jl"))
 include("social_vocabulary_training_fixture.jl")
 include("social_vocabulary_trade_probe.jl")
 

@@ -1,4 +1,4 @@
-# 暫定固定・局所専用。通常LWにはincludeしない。setup!(..., false)が既定。
+# 暫定固定。通常LWのsocial_vocabulary_runtimeからも使用。setup!(..., false)が既定。
 # 教官の5日教材・共同注視・ジェスチャーの意味分類は作者設定。見えた動作を
 # 本人の通信経験MBへ射影し、聞いた語との関係だけを共通symbol学習へ渡す。
 # 言語から正解roleを逆引きしない。拠点名は本人のplace_mbに結びつける。
@@ -125,7 +125,8 @@ function configured_social_training_evidence!(state,map,event,demo)
     ref
 end
 
-function configured_social_training_observe!(state,map,w,yaw,event,demo;attending=true,illumination=1.,peer_ids=IDS)
+function configured_social_training_observe!(state,map,w,yaw,event,demo;attending=true,illumination=1.,peer_ids=IDS,
+        visual_obstacles=w.obstacles,lighting=nothing)
     result(status;ref=nothing,learned=false)=(status=status,ref=ref,learned=learned)
     configured_social_training_enabled(state) || return result("disabled")
     training=state["social_vocabulary_training"]
@@ -138,7 +139,7 @@ function configured_social_training_observe!(state,map,w,yaw,event,demo;attendin
         return result("duplicate")
     end
     actor=state["actor"]
-    peers=social_sight(w,actor,yaw,event.us;illumination,peer_ids)["peers"]
+    peers=social_sight(w,actor,yaw,event.us;illumination,peer_ids,visual_obstacles,lighting)["peers"]
     any(row->row["ref"]==event.speaker,peers) || return result("unobserved")
     configured_social_training_audible(state,w,event;attending) || return result("unheard")
     ref=configured_social_training_evidence!(state,map,event,demo)
@@ -165,6 +166,15 @@ function configured_social_training_hear!(state,w,event;attending=true)
     result(status;ref=nothing,concept=nothing)=(status=status,ref=ref,concept=concept)
     configured_social_training_enabled(state) || return result("disabled")
     event!==nothing && configured_social_training_audible(state,w,event;attending) || return result("unheard")
+    configured_social_training_interpret!(state,event)
+end
+
+# Camp callers already apply audibility. Meaning still comes only from the
+# listener's word-to-MB relations, never from the sender's private role.
+function configured_social_training_interpret!(state,event)
+    result(status;ref=nothing,concept=nothing)=(status=status,ref=ref,concept=concept)
+    configured_social_training_enabled(state) || return result("disabled")
+    event===nothing && return result("unheard")
     memory=state["symbol_mb_language"]["memory"]
     memory["pending"]===nothing || return result("busy")
     source="social-vocabulary:"*String(state["actor"])*":"*String(event.id)

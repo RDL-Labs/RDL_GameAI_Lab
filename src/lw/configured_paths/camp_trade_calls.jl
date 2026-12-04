@@ -253,7 +253,7 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
             if observed_event===nothing
                 listener["ignored"]+=1;continue
             end
-            if get(event,"direction","buy")=="sell"
+            if get(observed_event,"direction","buy")=="sell"
                 if sleeping(caller) || busy(caller) || !body_alive(world.bodies[caller])
                     listener["ignored"]+=1;continue
                 end

@@ -4,6 +4,9 @@
 拠点名と取引語彙を教える延長研修の入口を作る。まず局所教室で検査し、
 通常LWの研修日程・生活行動・既存の実行中試験は変更しない。
 
+同日後続で[通常LWへの短時間研修接続](LW_Social_Vocabulary_Runtime_20261204.md)を追加。
+以下はその前段の局所教室の条件・結果であり、通常生活の30日試験とは区別する。
+
 ## 教える内容と機会
 
 | 教育日 | 教材 | 仮の語 |
@@ -40,7 +43,7 @@
 - 日付を進める局所教室であり、5日分の身体消費・探索・加工・食事を回した試験ではない。
 
 これらは`src/lw/configured_paths/social_vocabulary_training.jl`へ隔離した。
-通常LWでは読み込まれず、明示include後もsetupの既定OFF。
+この局所段階では通常LWから読み込まず、明示include後もsetupの既定OFFとした。
 将来は通常の実演・共同注意・本人の目的と経験に基づく意味の抽象化へ置き換える。
 教材を通常LWへ接続する際は加工/試食との配分、研修中の食料・時間、夜間睡眠も別途確認する。
 
@@ -88,4 +91,4 @@ julia --project=. --startup-file=no --threads=1 experiments/simple_language/soci
 [解釈・勾配・所有変化の保存値](../../experiments/simple_language/social_vocabulary_training_results.json)。
 
 採用範囲はこの局所研修アダプターと検査まで。通常LWへの接続と、既存加工/試食研修も
-含めた5日間の生活試験は次の段階とする。
+含めた生活試験は次の段階とした。後続接続の範囲は[通常版](LW_Social_Vocabulary_Runtime_20261204.md)を参照。

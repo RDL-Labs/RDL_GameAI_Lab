@@ -2,7 +2,7 @@
 
 ## 拠点名・取引語彙の5日研修（局所、2026-12-04）
 
-`configured_paths/social_vocabulary_training.jl` は通常LWにincludeしない。
+局所版は`configured_paths/social_vocabulary_training.jl`を明示includeして検査した。
 `configured_social_training_setup!(state, false)` が既定、本人MB言語が必要。
 `SOCIAL_VOCABULARY_TRAINING_RULES` は days=5、day_us=86,400,000,000μs、
 各教材rounds=2、教材間隔1,000,000μs。期間末は含まない。1〜4日目は段階教示、
@@ -16,6 +16,17 @@
 返答待機の比較費用0.002、既存の受諾許容帯−0.01を共用する。
 `SOCIAL_VOCABULARY_TRADE_PROBE_RULES`に隔離し、通常取引の係数は変更しない。
 [条件・検査・通常接続との境界](LW_Social_Vocabulary_Training_Local_20261204.md)。
+
+同日後続の通常LW接続：`social_vocabulary_runtime.jl`、
+`scene.social_vocabulary_training=false`、`social_vocabulary_training_days=5`、
+`social_vocabulary_camp_name="ひだまり"`。日長は通常LWの`clock.day_us`を使う。
+公開枠120秒・教材slot8秒・注視角45度・身体要求上限0.35は既存`SYMBOL_MEETING_RULES`、
+各人各教材1日2frame上限は既存研修の`rounds`を再利用する。
+`SOCIAL_VOCABULARY_RUNTIME_RULES.max_distance=12`は既存`social_sight`の視距離上限と
+同じ世界長単位、`frame_us=1_000_000`は通常LWと同じ1秒の公開frame。
+有限の教示機会であり、5日間の生活停止・習得保証・語の再注入ではない。
+語彙支持/H/睡眠保持の係数は変更しない。
+[観測境界・記録・未接続範囲](LW_Social_Vocabulary_Runtime_20261204.md)。
 
 ## 日記執筆による語彙関係の保持（2026-12-04）
 

@@ -1,6 +1,8 @@
 # 暫定接続: alphabet_language=falseでは既存の意味付きcamp経路を維持。
-# ON時の役割（買う/売る/返答）と数量・加工約束の文型は固定。字形と食品外見は
-# 各自の観測語彙で解釈する。将来は役割/文型/会話開始自体も経験へ置換する。
+# ON時の数量・加工約束・返答の文型は暫定固定。social_vocabulary_training=true
+# （既定OFF）なら買う/売るの役割も本人が習ったrequest/offerの語で送り、聞き手の
+# MBから解釈する。語を知らなければ役割metadataで補完しない。意図をrequest/offerへ
+# 射影する対応は仮設定で、将来は本人の経験からの発話構成へ置換する。
 # Dispatcher retains owner-local plans separately; only word packets cross the
 # interpretation boundary. Private kind IDs are never an unknown-word fallback.
 include("alphabet_language.jl")
@@ -62,13 +64,26 @@ function configured_alphabet_encode_call!(state,map,event,now)
             configured_alphabet_spoken_ref!(uses,state,output_word,claim["output"])
         end
     end
-    packet=D("role"=>get(event,"direction","buy"),"word"=>word,
+    direction=get(event,"direction","buy")
+    packet=D("role"=>direction,"word"=>word,
         "offered"=>configured_alphabet_count_packet(state,map,event["offered"];uses),
         "processing"=>processing)
     haskey(event,"row") && (packet["quantity"]=event["row"]["quantity"])
+    if configured_social_training_enabled(state)
+        delete!(packet,"role")
+        concept=direction=="buy" ? "request" : direction=="sell" ? "offer" : nothing
+        role_packet=concept===nothing ? nothing : configured_social_training_emit!(state,concept,
+            "alphabet-call-role:$(event["id"])",now)
+        if role_packet===nothing
+            configured_alphabet_record!(state,"expression_unavailable",now;call_id=event["id"],stage="call_role")
+            return false
+        end
+        packet["role_word"]=role_packet.text
+        packet["id"]=role_packet.id;packet["speaker"]=role_packet.speaker;packet["us"]=role_packet.us
+    end
     event["alphabet_packet"]=packet
     configured_alphabet_mark_spoken!(state,uses,"alphabet-call:$(event["id"]):$(state["actor"])",now)
-    configured_alphabet_record!(state,"call_spoken",now;call_id=event["id"],word,role=packet["role"],packet=deepcopy(packet))
+    configured_alphabet_record!(state,"call_spoken",now;call_id=event["id"],word,role=direction,packet=deepcopy(packet))
     true
 end
 function configured_alphabet_decode_call(state,map,event,now)
@@ -79,6 +94,32 @@ function configured_alphabet_decode_call(state,map,event,now)
         return nothing
     end
     configured_alphabet_enabled(state) || return nothing
+    direction=if configured_social_training_enabled(state)
+        if !all(key->haskey(packet,key),("role_word","id","speaker","us"))
+            configured_alphabet_record!(state,"call_unknown",now;call_id=event["id"],reason="unencoded_role")
+            return nothing
+        end
+        # The camp dispatcher already checked hearing/reach. Interpret only the
+        # audible word; never import the speaker's role or private concept/ref.
+        role_packet=(id=packet["id"],speaker=packet["speaker"],text=packet["role_word"],us=packet["us"])
+        interpretation=configured_social_training_interpret!(state,role_packet)
+        role_direction=interpretation.concept=="request" ? "buy" : interpretation.concept=="offer" ? "sell" : nothing
+        if role_direction===nothing
+            configured_alphabet_record!(state,"call_unknown",now;call_id=event["id"],
+                reason="unknown_role",role_word=packet["role_word"],status=interpretation.status)
+            return nothing
+        end
+        role_direction
+    else
+        # A learner-disabled receiver cannot infer a new word packet's role.
+        # An ordinary old packet continues through exactly the old path.
+        haskey(packet,"role") || return nothing
+        packet["role"]
+    end
+    if direction=="sell" && !haskey(packet,"quantity")
+        configured_alphabet_record!(state,"call_unknown",now;call_id=event["id"],reason="missing_sale_quantity")
+        return nothing
+    end
     meaning_cache=Dict{String,Any}()
     use_source="alphabet-call-heard:$(event["id"]):$(state["actor"])"
     kind=configured_alphabet_kind(state,map,packet["word"];cache=meaning_cache,use_source,use_us=now,use_peer=event["caller"])
@@ -89,7 +130,7 @@ function configured_alphabet_decode_call(state,map,event,now)
     # Whitelist routing metadata. Copying the original event would retain hidden
     # kind/offered/processing_inputs/row even if the obvious kind were overwritten.
     observed=D(key=>event[key] for key in ("id","caller","created_us","expires_us","addressee"))
-    observed["direction"]=packet["role"];observed["kind"]=kind
+    observed["direction"]=direction;observed["kind"]=kind
     observed["offered"]=configured_alphabet_read_counts(state,map,packet["offered"];cache=meaning_cache,use_source,use_us=now,use_peer=event["caller"])
     processing=Dict{Int,Any}()
     for row in packet["processing"]
@@ -98,8 +139,8 @@ function configured_alphabet_decode_call(state,map,event,now)
         input!==nothing && output!==nothing && (processing[input]=D("input"=>input,"output"=>output))
     end
     observed["processing_inputs"]=processing
-    packet["role"]=="sell" && (observed["row"]=D("kind"=>kind,"quantity"=>packet["quantity"]))
-    configured_alphabet_record!(state,"call_understood",now;call_id=event["id"],word=packet["word"],interpreted_kind=kind,role=packet["role"])
+    direction=="sell" && (observed["row"]=D("kind"=>kind,"quantity"=>packet["quantity"]))
+    configured_alphabet_record!(state,"call_understood",now;call_id=event["id"],word=packet["word"],interpreted_kind=kind,role=direction)
     observed
 end
 

@@ -1,12 +1,23 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
 2026-12-04: 拠点名と取引語彙の5日研修を局所追加。
-`social_vocabulary_training.jl` は通常includeなし、setupの既定OFF。
+局所版の`social_vocabulary_training.jl`は明示include、setupの既定OFFで検査した。
 日程・共同注意・公開ジェスチャーから通信の意味分類への射影は暫定固定。
 聞き手へ教官の語彙表や対象refを渡さず、各自の拠点経験/動作観測と語の共起を残す。
 本人に拠点経験がない場合は教示保留。理解と受諾判断/所有権実行は別々に検査する。
 本人の教示記録とsymbol memoryへ記録し、日程・意味射影を将来の目的/共同注意・
 経験の抽象化へ置換する。[局所の条件・範囲](LW_Social_Vocabulary_Training_Local_20261204.md)。
+
+同日後続：`social_vocabulary_runtime.jl`で通常LWへ接続。
+`scene.social_vocabulary_training=false`（既定）、教育日数5、仮の拠点名「ひだまり」。
+初5日の昼冒頭120秒に教材を8秒ずつ公開し、各人各教材1日2frameまで観測学習する。
+近くで聞ける覚醒個体の注視scan/restは暫定固定。安全・身体・未決用事を優先し、
+遠方への集合や全5日の認知停止は行わない。視認/聴取失敗なら語を注入しない。
+通常呼びかけのbuy/sellを本人のrequest/offer語へ接続する対応も暫定固定で、
+未知時に送り手の意味情報をfallbackしない。他5概念の全交渉段階への接続は未実施。
+日別`social_vocabulary_training[actor]`、本人stateの教示/研修記録へ保存する。
+教材・参加・発話機会は将来の本人の関心/共同注意/目的へ置換する。
+[通常接続の条件と境界](LW_Social_Vocabulary_Runtime_20261204.md)。
 
 2026-12-04: 通常の加工進捗の固定区分伝達を撤去した。
 `camp_future_products` と `symbol_mb_language`（両方既定OFF）の接続時は、本人の
