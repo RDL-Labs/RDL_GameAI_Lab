@@ -1,0 +1,4079 @@
+{
+    "scope": "local lesson calendar and authored exchange encounters; not a full LW life simulation",
+    "starting_commit": "e9d8e04",
+    "julia": "1.13.1",
+    "threads": 1,
+    "api_used": false,
+    "teacher": "social_training_teacher",
+    "learners": [
+        "npc_a",
+        "npc_b",
+        "npc_c"
+    ],
+    "camp_name": "ひだまり",
+    "fixed": "timetable,gestures and semantic projection,joint attention; trade stock/taste/contact/dispatch",
+    "short_daily": [
+        {
+            "day": 1,
+            "frames": 2,
+            "learned": {
+                "npc_b": 2,
+                "npc_a": 2,
+                "npc_c": 2
+            },
+            "words": {
+                "npc_b": [
+                    "ひだまり"
+                ],
+                "npc_a": [
+                    "ひだまり"
+                ],
+                "npc_c": [
+                    "ひだまり"
+                ]
+            }
+        },
+        {
+            "day": 2,
+            "frames": 4,
+            "learned": {
+                "npc_b": 4,
+                "npc_a": 4,
+                "npc_c": 4
+            },
+            "words": {
+                "npc_b": [
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_a": [
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_c": [
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ]
+            }
+        },
+        {
+            "day": 3,
+            "frames": 4,
+            "learned": {
+                "npc_b": 4,
+                "npc_a": 4,
+                "npc_c": 4
+            },
+            "words": {
+                "npc_b": [
+                    "いい",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_a": [
+                    "いい",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_c": [
+                    "いい",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ]
+            }
+        }
+    ],
+    "full_daily": [
+        {
+            "day": 1,
+            "frames": 2,
+            "learned": {
+                "npc_b": 2,
+                "npc_a": 2,
+                "npc_c": 2
+            },
+            "words": {
+                "npc_b": [
+                    "ひだまり"
+                ],
+                "npc_a": [
+                    "ひだまり"
+                ],
+                "npc_c": [
+                    "ひだまり"
+                ]
+            }
+        },
+        {
+            "day": 2,
+            "frames": 4,
+            "learned": {
+                "npc_b": 4,
+                "npc_a": 4,
+                "npc_c": 4
+            },
+            "words": {
+                "npc_b": [
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_a": [
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_c": [
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ]
+            }
+        },
+        {
+            "day": 3,
+            "frames": 4,
+            "learned": {
+                "npc_b": 4,
+                "npc_a": 4,
+                "npc_c": 4
+            },
+            "words": {
+                "npc_b": [
+                    "いい",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_a": [
+                    "いい",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ],
+                "npc_c": [
+                    "いい",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "わたせる"
+                ]
+            }
+        },
+        {
+            "day": 4,
+            "frames": 4,
+            "learned": {
+                "npc_b": 4,
+                "npc_a": 4,
+                "npc_c": 4
+            },
+            "words": {
+                "npc_b": [
+                    "いい",
+                    "いや",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "まつ",
+                    "わたせる"
+                ],
+                "npc_a": [
+                    "いい",
+                    "いや",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "まつ",
+                    "わたせる"
+                ],
+                "npc_c": [
+                    "いい",
+                    "いや",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "まつ",
+                    "わたせる"
+                ]
+            }
+        },
+        {
+            "day": 5,
+            "frames": 14,
+            "learned": {
+                "npc_b": 14,
+                "npc_a": 14,
+                "npc_c": 14
+            },
+            "words": {
+                "npc_b": [
+                    "いい",
+                    "いや",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "まつ",
+                    "わたせる"
+                ],
+                "npc_a": [
+                    "いい",
+                    "いや",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "まつ",
+                    "わたせる"
+                ],
+                "npc_c": [
+                    "いい",
+                    "いや",
+                    "かわり",
+                    "ひだまり",
+                    "ほしい",
+                    "まつ",
+                    "わたせる"
+                ]
+            }
+        }
+    ],
+    "learned": {
+        "npc_b": {
+            "camp": "ひだまり",
+            "request": "ほしい",
+            "accept": "いい",
+            "decline": "いや",
+            "offer": "わたせる",
+            "wait": "まつ",
+            "exchange": "かわり"
+        },
+        "npc_a": {
+            "camp": "ひだまり",
+            "request": "ほしい",
+            "accept": "いい",
+            "decline": "いや",
+            "offer": "わたせる",
+            "wait": "まつ",
+            "exchange": "かわり"
+        },
+        "npc_c": {
+            "camp": "ひだまり",
+            "request": "ほしい",
+            "accept": "いい",
+            "decline": "いや",
+            "offer": "わたせる",
+            "wait": "まつ",
+            "exchange": "かわり"
+        }
+    },
+    "summary": {
+        "unfavorable": {
+            "declined": 4,
+            "waiting": 4
+        },
+        "reciprocal": {
+            "declined": 1,
+            "exchanged": 5,
+            "waiting": 2
+        },
+        "unavailable": {
+            "declined": 4,
+            "waiting": 4
+        }
+    },
+    "probes": [
+        {
+            "choice": "accept",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "accept",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いい",
+                    "interpreted_concept": "accept"
+                }
+            ],
+            "receipt": {
+                "item_id": 0,
+                "us": 432006000000,
+                "offer_id": "npc_a:432004000000:social-trade-offer:1:432004000000",
+                "target": null,
+                "reason": null,
+                "operation": "social-trade-response:1:432006000000",
+                "status": "exchanged",
+                "own_before": {
+                    "food": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        8,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "own_after": {
+                    "food": [
+                        1,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        7,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "action": "item_accept",
+                "actor": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    7,
+                    0
+                ],
+                "npc_a": [
+                    7,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "exchanged",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 1,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:2:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:2:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 2,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "accept",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "accept",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いい",
+                    "interpreted_concept": "accept"
+                }
+            ],
+            "receipt": {
+                "item_id": 0,
+                "us": 432006000000,
+                "offer_id": "npc_a:432004000000:social-trade-offer:3:432004000000",
+                "target": null,
+                "reason": null,
+                "operation": "social-trade-response:3:432006000000",
+                "status": "exchanged",
+                "own_before": {
+                    "food": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        8,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "own_after": {
+                    "food": [
+                        1,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        7,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "action": "item_accept",
+                "actor": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    7,
+                    0
+                ],
+                "npc_a": [
+                    7,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "exchanged",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 3,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "accept",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "accept",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いい",
+                    "interpreted_concept": "accept"
+                }
+            ],
+            "receipt": {
+                "item_id": 0,
+                "us": 432006000000,
+                "offer_id": "npc_a:432004000000:social-trade-offer:4:432004000000",
+                "target": null,
+                "reason": null,
+                "operation": "social-trade-response:4:432006000000",
+                "status": "exchanged",
+                "own_before": {
+                    "food": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        8,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "own_after": {
+                    "food": [
+                        1,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        7,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "action": "item_accept",
+                "actor": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    7,
+                    0
+                ],
+                "npc_a": [
+                    7,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "exchanged",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 4,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "accept",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "accept",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いい",
+                    "interpreted_concept": "accept"
+                }
+            ],
+            "receipt": {
+                "item_id": 0,
+                "us": 432006000000,
+                "offer_id": "npc_a:432004000000:social-trade-offer:5:432004000000",
+                "target": null,
+                "reason": null,
+                "operation": "social-trade-response:5:432006000000",
+                "status": "exchanged",
+                "own_before": {
+                    "food": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        8,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "own_after": {
+                    "food": [
+                        1,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        7,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "action": "item_accept",
+                "actor": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    7,
+                    0
+                ],
+                "npc_a": [
+                    7,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "exchanged",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 5,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:6:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:6:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 6,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:7:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:7:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 7,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "accept",
+            "probabilities": {
+                "decline": 0.1292504097428045,
+                "accept": 0.7417574230053048,
+                "wait": 0.1289921672518906
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": 1.7492705830022979,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": 1.7472705830022979,
+                "need_before": 0
+            },
+            "scenario": "reciprocal",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "accept",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いい",
+                    "interpreted_concept": "accept"
+                }
+            ],
+            "receipt": {
+                "item_id": 0,
+                "us": 432006000000,
+                "offer_id": "npc_a:432004000000:social-trade-offer:8:432004000000",
+                "target": null,
+                "reason": null,
+                "operation": "social-trade-response:8:432006000000",
+                "status": "exchanged",
+                "own_before": {
+                    "food": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        8,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "own_after": {
+                    "food": [
+                        1,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        7,
+                        0
+                    ],
+                    "items": {
+                        "stored": [
+                        ],
+                        "held": [
+                        ]
+                    }
+                },
+                "action": "item_accept",
+                "actor": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    7,
+                    0
+                ],
+                "npc_a": [
+                    7,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    8,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "exchanged",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 8,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:1:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:1:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 1,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:2:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:2:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 2,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:3:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:3:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 3,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:4:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:4:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 4,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:5:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:5:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 5,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:6:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:6:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 6,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:7:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:7:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 7,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": {
+                "waste_relief": 0,
+                "security": 0,
+                "need_after": 0,
+                "aid": 0,
+                "waste_before": 0,
+                "relationship": 0,
+                "investment": 0,
+                "cost": -0.002,
+                "material": -0.3227867517590516,
+                "nutrient_demand": [
+                    0,
+                    0,
+                    0
+                ],
+                "waste_after": 0,
+                "total": -0.3247867517590516,
+                "need_before": 0
+            },
+            "scenario": "unfavorable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:8:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:8:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 8,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:1:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:1:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 1,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:2:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:2:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 2,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:3:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:3:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 3,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:4:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:4:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 4,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:5:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:5:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 5,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:6:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:6:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 6,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "decline",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 0,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "decline",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "いや",
+                    "interpreted_concept": "decline"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432006000000,
+                "item_id": 0,
+                "status": "declined",
+                "operation": "social-trade-response:7:432006000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:7:432004000000",
+                "action": "item_decline",
+                "actor": "npc_b",
+                "target": null
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "declined",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 7,
+            "caller_state_unchanged": true
+        },
+        {
+            "choice": "wait",
+            "probabilities": {
+                "decline": 0.5004999998333334,
+                "accept": 0,
+                "wait": 0.49950000016666657
+            },
+            "pending_offers": 1,
+            "normal_lw_connected": false,
+            "fixed_fixture": "contact,opportunity,displayed_goods,role_dispatch; optional_taste_examples",
+            "recipient_gradient": null,
+            "scenario": "unavailable",
+            "utterances": [
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "request",
+                    "us": 432001000000,
+                    "status": "interpreted",
+                    "text": "ほしい",
+                    "interpreted_concept": "request"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:988180bf0c9328c9e8bd082755c647048ae82481fd06799bad05f2e1a4e1339c",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "offer",
+                    "us": 432002000000,
+                    "status": "interpreted",
+                    "text": "わたせる",
+                    "interpreted_concept": "offer"
+                },
+                {
+                    "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+                    "speaker": "npc_a",
+                    "listener": "npc_b",
+                    "intent": "exchange",
+                    "us": 432003000000,
+                    "status": "interpreted",
+                    "text": "かわり",
+                    "interpreted_concept": "exchange"
+                },
+                {
+                    "interpreted_ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+                    "speaker": "npc_b",
+                    "listener": "npc_a",
+                    "intent": "wait",
+                    "us": 432005000000,
+                    "status": "interpreted",
+                    "text": "まつ",
+                    "interpreted_concept": "wait"
+                }
+            ],
+            "receipt": {
+                "reason": null,
+                "us": 432004000000,
+                "item_id": 0,
+                "status": "offered",
+                "operation": "social-trade-offer:8:432004000000",
+                "offer_id": "npc_a:432004000000:social-trade-offer:8:432004000000",
+                "action": "item_offer",
+                "actor": "npc_a",
+                "target": "npc_b"
+            },
+            "after": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "before": {
+                "npc_b": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_a": [
+                    8,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "npc_c": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "status": "waiting",
+            "checks": {
+                "food_conserved": true,
+                "nonnegative": true,
+                "owner_changes_match": true
+            },
+            "seed": 8,
+            "caller_state_unchanged": true
+        }
+    ],
+    "course_seconds_including_compilation": 0.7366176,
+    "probe_seconds_including_compilation": 3.6027482
+}
