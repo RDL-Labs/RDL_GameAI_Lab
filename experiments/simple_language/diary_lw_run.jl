@@ -21,6 +21,16 @@ Only config.days, scene.symbol_diary and scene.symbol_diary_naming change.
 diary_run_read(path) = JSON3.read(read(path,String),Dict{String,Any})
 diary_run_sha(path) = bytes2hex(sha256(read(path)))
 
+# An input file is not itself a completed comparison run. Temporary/custom
+# inputs can live beside unrelated runs (or no run at all); do not label their
+# parent directory as a source of timing and behavior results.
+function diary_run_reference_for_input(input_path)
+    input=abspath(input_path)
+    basename(input)=="input.json" || return nothing
+    isfile(input) && isfile(joinpath(dirname(input),"run/result.json")) || return nothing
+    dirname(input)
+end
+
 function diary_run_prepare(input_path, output, days;teacher_api=false,combinations=false,minutes=false)
     ispath(output) && error("fresh output required: $output")
     0 < days <= 180 || error("supported day range is 1..180")
@@ -80,7 +90,8 @@ function diary_run_prepare(input_path, output, days;teacher_api=false,combinatio
         "julia"=>string(VERSION),"requested_days"=>days,"actors"=>actors,
         "base_input"=>abspath(input_path),"base_input_sha256"=>diary_run_sha(input_path),
         "input_sha256"=>diary_run_sha(joinpath(output,"input.json")),
-        "reference_run"=>dirname(abspath(input_path)),"config"=>input["config"],
+        "comparison_baseline_input"=>abspath(input_path),
+        "reference_run"=>diary_run_reference_for_input(input_path),"config"=>input["config"],
         "config_changes"=>Dict("days"=>Dict("before"=>original["config"]["days"],"after"=>days)),
         "scene_changes"=>Dict{String,Any}(key=>Dict{String,Any}("before"=>get(original["scene"],key,nothing),"after"=>true)
             for key in ("symbol_diary","symbol_diary_naming")),
@@ -156,7 +167,9 @@ function diary_run_verify(output;reference=nothing)
     if !isdefined(@__MODULE__,:DiaryLWAnalysis)
         include(joinpath(output,"analyze.jl"))
     end
-    baseline=reference===nothing ? conditions["reference_run"] : abspath(reference)
+    # Input provenance is distinct from a completed run used for time/behavior
+    # comparison. comparison_baseline_input must never be passed to collect_run.
+    baseline=reference===nothing ? get(conditions,"reference_run",nothing) : abspath(reference)
     analysis_module=Base.invokelatest(getglobal,@__MODULE__,:DiaryLWAnalysis)
     report=Base.invokelatest(Base.invokelatest(getglobal,analysis_module,:analyze_run),output;reference=baseline)
     if get(conditions,"teacher_api",false)
