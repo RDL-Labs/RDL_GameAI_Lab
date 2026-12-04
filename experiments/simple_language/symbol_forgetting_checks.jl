@@ -10,6 +10,12 @@ end
 sf_check_bytes(value)=begin
     buffer=IOBuffer();serialize(buffer,value);take!(buffer)
 end
+# Fixture duration follows the configurable default, not the historical .8
+# rate. Include the first protected review and one rounding-margin review.
+sf_check_unused_reviews(support=1.)=max(3,2+ceil(Int,
+    log(LW.SYMBOL_FORGETTING_RULES.minimum_support/support)/log(LW.SYMBOL_FORGETTING_RULES.retention)))
+sf_check_max_support(memory)=maximum(link["support"] for node in values(memory["words"])
+    for link in values(node["links"]))
 function sf_check_fixture(;seed=37,actor=first(LW.IDS))
     state=LW.incidental_item_state(actor,seed)
     map=LW.mb_map_state(actor)
@@ -33,7 +39,8 @@ sf_check_call(f,id,now)=LW.D("id"=>id,"caller"=>f.actor,"kind"=>1,"direction"=>"
 @testset "unused forms fade at default sleep rate while actual use protects a link" begin
     f=sf_check_fixture();targets=copy(f.memory["targets"])
     target_values=deepcopy(targets);forgotten=Any[];support=Float64[]
-    for day in 1:20
+    review_days=max(20,sf_check_unused_reviews())
+    for day in 1:review_days
         now=day*86_400_000_000
         @test LW.symbol_mark_used!(f.memory,"Y",f.fruit;source="daily-said:$day",role="spoken",now)
         @test LW.symbol_mark_used!(f.memory,"P",f.fruit;source="daily-heard:$day",role="heard",now)
@@ -42,7 +49,7 @@ sf_check_call(f,id,now)=LW.D("id"=>id,"caller"=>f.actor,"kind"=>1,"direction"=>"
         append!(forgotten,result.forgotten)
         push!(support,f.memory["words"]["X"]["links"][f.fruit]["support"])
     end
-    @test support[1:3]≈[1.,.8,.64]
+    @test support[1:3]≈[1.,LW.SYMBOL_FORGETTING_RULES.retention,LW.SYMBOL_FORGETTING_RULES.retention^2]
     @test isempty(LW.symbol_distribution(f.memory,"X"))
     @test only(LW.symbol_distribution(f.memory,"Y")).ref==f.fruit
     @test only(LW.symbol_distribution(f.memory,"P")).ref==f.fruit
@@ -51,18 +58,18 @@ sf_check_call(f,id,now)=LW.D("id"=>id,"caller"=>f.actor,"kind"=>1,"direction"=>"
     @test all(ref->f.memory["targets"][ref]===targets[ref],keys(targets))
     @test !LW.symbol_observe!(f.memory,"prior:X:$(f.fruit)","X",Dict(f.fruit=>1.))
     @test isempty(LW.symbol_distribution(f.memory,"X")) # An old receipt is not relearning.
-    @test !LW.symbol_mark_used!(f.memory,"X",f.fruit;source="stale-name",role="heard",now=21*86_400_000_000)
+    @test !LW.symbol_mark_used!(f.memory,"X",f.fruit;source="stale-name",role="heard",now=(review_days+1)*86_400_000_000)
     @test isempty(LW.symbol_distribution(f.memory,"X"))
 end
 
 @testset "candidate scoring and an unknown form cannot extend retention" begin
     f=sf_check_fixture();control=sf_check_roundtrip(f)
-    for day in 1:12
+    for day in 1:max(12,sf_check_unused_reviews())
         for repeat in 1:4
             LW.symbol_distribution(f.memory,"X")
             # Existing P is selected until this sleep; do not manufacture a new
             # name after all the old names have already become inactive.
-            LW.configured_alphabet_word(f.state,f.map,1)
+            isempty(LW.symbol_distribution(f.memory,"P")) || LW.configured_alphabet_word(f.state,f.map,1)
         end
         @test !LW.symbol_mark_used!(f.memory,"Z",f.fruit;
             source="unknown:$day",role="heard",now=day*86_400_000_000)
@@ -88,7 +95,7 @@ end
     @test_throws ErrorException LW.symbol_sleep_forget!(f.memory,1)
     @test LW.symbol_feedback!(f.memory,decision.source,nothing)
     LW.symbol_sleep_forget!(f.memory,3)
-    @test f.memory["words"]["P"]["links"][f.fruit]["support"]≈.8
+    @test f.memory["words"]["P"]["links"][f.fruit]["support"]≈LW.SYMBOL_FORGETTING_RULES.retention
     @test LW.symbol_mark_used!(f.memory,"P",f.fruit;source="one-real-call",role="spoken",now=4)
     used=sf_check_bytes(f.memory)
     @test !LW.symbol_mark_used!(f.memory,"P",f.fruit;source="one-real-call",role="spoken",now=4)
@@ -119,7 +126,8 @@ end
     @test LW.configured_symbol_agreement_announce!(f.state,"home",proposal,"X",confirmations;
         source=announcement.id,now=1,receipt=announcement)
     @test LW.configured_symbol_agreement_word(f.state,f.fruit)=="X"
-    for day in 1:30;LW.configured_symbol_mb_sleep!(f.state,day,day*86_400_000_000);end
+    review_days=sf_check_unused_reviews(sf_check_max_support(f.memory))
+    for day in 1:review_days;LW.configured_symbol_mb_sleep!(f.state,day,day*86_400_000_000);end
     @test LW.configured_symbol_agreement_word(f.state,f.fruit)===nothing
     groups=f.state["symbol_mb_language"]["name_agreements"]["groups"]
     @test groups["home"]["relations"][f.fruit]["status"]=="forgotten"
@@ -128,7 +136,8 @@ end
     @test LW.symbol_observe!(f.memory,"new-real-observation","X",Dict(f.fruit=>1.))
     @test !isempty(LW.symbol_distribution(f.memory,"X"))
     @test !LW.configured_symbol_agreement_announce!(f.state,"home",proposal,"X",confirmations;
-        source="late-old-announcement",now=31,receipt=merge(announcement,(id="late-old-announcement",us=31)))
+        source="late-old-announcement",now=(review_days+1)*86_400_000_000,
+        receipt=merge(announcement,(id="late-old-announcement",us=(review_days+1)*86_400_000_000)))
     @test LW.configured_symbol_agreement_word(f.state,f.fruit)===nothing
 end
 
@@ -202,7 +211,7 @@ end
     learning=LW.sleeper(1,LW.REST-1_000_000)
     @test LW.receipt!(learning,now;on_complete=callback)
     @test completed[]==1
-    @test f.memory["words"]["X"]["links"][f.fruit]["support"]≈.8
+    @test f.memory["words"]["X"]["links"][f.fruit]["support"]≈LW.SYMBOL_FORGETTING_RULES.retention
     after=sf_check_bytes(f.state)
     @test !LW.receipt!(learning,now;on_complete=callback)
     @test !LW.receipt!(learning,now+1_000_000;on_complete=callback)

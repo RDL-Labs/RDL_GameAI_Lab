@@ -126,8 +126,10 @@ end
         @test fixture.memory["pending"]===nothing
         @test !LW.symbol_feedback!(fixture.memory,trial.source,Dict(correction_ref=>1.))
     end
-    for day in 2:32
-        @test LW.symbol_sleep_forget!(owner.memory,day)==LW.symbol_sleep_forget!(restored.memory,day)
+    # Accelerate this serialization/relearning fixture independently of the
+    # configurable default sleep-retention rate.
+    for day in 2:4
+        @test LW.symbol_sleep_forget!(owner.memory,day;retention=.01)==LW.symbol_sleep_forget!(restored.memory,day;retention=.01)
     end
     @test isempty(LW.symbol_distribution(owner.memory,HW_CHECK_WORD))
     @test !LW.symbol_observe!(owner.memory,"prior:$HW_CHECK_WORD:1:1",HW_CHECK_WORD,Dict(own_ref=>1.))

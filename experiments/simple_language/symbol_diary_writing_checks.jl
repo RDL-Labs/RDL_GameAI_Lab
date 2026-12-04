@@ -55,13 +55,17 @@ function sdw_evidence_bytes(memory)
 end
 sdw_write(fixture,day=1;kwargs...)=LW.SymbolDiary.diary_write!(fixture.state,sdw_experiences(fixture,day);
     start_us=(day-1)*100,end_us=day*100,kwargs...)
+# Let an unused support-2 alias cross the configured floor. The writing/use
+# contract stays the same when the production sleep-retention rate changes.
+const SDW_SLEEP_CYCLES=max(20,2+ceil(Int,
+    log(LW.SYMBOL_FORGETTING_RULES.minimum_support/2.)/log(LW.SYMBOL_FORGETTING_RULES.retention)))
 
 sdw_checks=@testset "diary writing marks lexical use without experience relearning" begin
-    @testset "twenty writing/sleep cycles preserve chosen words, not every alias" begin
+    @testset "default-rate writing/sleep cycles preserve chosen words, not every alias" begin
         fixture=sdw_fixture();memory=sdw_memory(fixture.state)
         evidence_before=sdw_evidence_bytes(memory)
         original_payloads=copy(memory["targets"])
-        for day in 1:20
+        for day in 1:SDW_SLEEP_CYCLES
             supports_before=sdw_supports(memory)
             diary=sdw_write(fixture,day)
             @test diary.text=="くだもの つくる おわり"
@@ -111,7 +115,8 @@ sdw_checks=@testset "diary writing marks lexical use without experience relearni
         @test restored_memory["words"]["つくる"]["links"][restored.action]["used_since_sleep"]
 
         forgotten=sdw_fixture();sdw_write(forgotten)
-        for day in 1:20;LW.symbol_sleep_forget!(sdw_memory(forgotten.state),day);end
+        # Accelerated forgotten-state fixture; replay must not restore a word.
+        for day in 1:2;LW.symbol_sleep_forget!(sdw_memory(forgotten.state),day;retention=.01);end
         forgotten_before=sdw_bytes(forgotten.state)
         old_period=sdw_write(forgotten;name_missing=true)
         @test isempty(old_period.text) && isempty(old_period.created_names)
@@ -150,7 +155,8 @@ sdw_checks=@testset "diary writing marks lexical use without experience relearni
     end
     @testset "writing cannot reactivate forgotten words or bind foreign meanings" begin
         fixture=sdw_fixture();memory=sdw_memory(fixture.state)
-        for day in 1:20;LW.symbol_sleep_forget!(memory,day);end
+        # This tests the inactive-link boundary, independently of calendar rate.
+        for day in 1:2;LW.symbol_sleep_forget!(memory,day;retention=.01);end
         words_before=sdw_bytes(memory["words"]);evidence_before=sdw_evidence_bytes(memory)
         diary=sdw_write(fixture,21)
         @test isempty(diary.text) && !diary.vocabulary_use_applied
@@ -201,7 +207,7 @@ sdw_counts=Test.get_test_counts(sdw_checks)
 sdw_summary=LW.D("passed"=>sdw_counts.passes+sdw_counts.cumulative_passes,
     "failed"=>sdw_counts.fails+sdw_counts.cumulative_fails,
     "errors"=>sdw_counts.errors+sdw_counts.cumulative_errors,
-    "sleep_cycles"=>20,"normal_runtime_adapter"=>true,"real_api"=>false,
+    "sleep_cycles"=>SDW_SLEEP_CYCLES,"normal_runtime_adapter"=>true,"real_api"=>false,
     "scope"=>"written lexical retention, source replay, ownership, unchanged episode/H/outcome/RNG")
 if !isempty(ARGS)
     mkpath(ARGS[1]);write(joinpath(ARGS[1],"writing_checks.json"),JSON3.write(sdw_summary))

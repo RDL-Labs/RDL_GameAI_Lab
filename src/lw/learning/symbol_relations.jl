@@ -10,9 +10,10 @@ isdefined(@__MODULE__,:configured_symbol_valid_word) || include("../configured_p
 # becoming an assured outcome. H/threshold and softmax reuse BasicLoop unchanged.
 const SYMBOL_RELATION_RULES=(prior_samples=1.,context_gain=1.,records=128)
 # Provisional sleep consolidation units, not elapsed-wall-time freshness.
-# Unused name relations retain 80% of support per completed sleep-review day;
+# Unused name relations retain 95% of support per completed sleep-review day;
+# provisional slower forgetting (2026-12-05), shared by taught/self-named words.
 # below 0.1 association units they leave retrieval, while their audit/H remains.
-const SYMBOL_FORGETTING_RULES=(retention=.8,minimum_support=.1)
+const SYMBOL_FORGETTING_RULES=(retention=.95,minimum_support=.1)
 
 function symbol_memory(owner;seed=1,word_profile="hiragana")
     symbol_profile=configured_symbol_word_profile(word_profile)

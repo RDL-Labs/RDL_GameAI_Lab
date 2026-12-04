@@ -6,6 +6,12 @@ isdefined(@__MODULE__, :LW) || include(joinpath(@__DIR__, "../../src/lw/LW.jl"))
 const SSV_DAY_US = 17_280_000_000
 const SSV_FACILITIES = [(id=1,x=0.,z=.5,work_radius=1.25,height=1.,radius=.2,
     color="brown",processing_kinds=[3,5])]
+# Production-wrapper checks need enough unused reviews to cross the current
+# configurable floor, rather than assuming the former 30-day duration.
+ssv_unused_reviews(memory)=max(3,2+ceil(Int,
+    log(LW.SYMBOL_FORGETTING_RULES.minimum_support/maximum(link["support"]
+        for node in values(memory["words"]) for link in values(node["links"]))) /
+    log(LW.SYMBOL_FORGETTING_RULES.retention)))
 ssv_roundtrip(value) = begin
     buffer=IOBuffer(); serialize(buffer,value); seekstart(buffer); deserialize(buffer)
 end
@@ -260,7 +266,9 @@ end
     end
     # Forgetting one constituent closes the former consent; relearning the word
     # is not a fresh public agreement and cannot resurrect that consent.
-    for day in 1:30;LW.configured_symbol_mb_sleep!(requester.state,day,day*SSV_DAY_US);end
+    for day in 1:ssv_unused_reviews(requester.memory)
+        LW.configured_symbol_mb_sleep!(requester.state,day,day*SSV_DAY_US)
+    end
     @test LW.configured_symbol_agreement_word(requester.state,requester_ref;group=meeting["group"])===nothing
     for (word,ref) in (("やき",only(keys(requester.memory["words"]["やき"]["links"]))),("さかな",fish_ref))
         LW.symbol_observe!(requester.memory,"relearn:"*word,word,Dict(ref=>1.))
@@ -300,7 +308,7 @@ end
 
 @testset "unused initial names can fade without setup resurrecting them" begin
     owner=ssv_owner("unused")
-    for day in 1:30
+    for day in 1:ssv_unused_reviews(owner.memory)
         LW.configured_symbol_mb_sleep!(owner.state,day,day*SSV_DAY_US)
     end
     @test all(isempty(LW.symbol_distribution(owner.memory,row.hiragana))

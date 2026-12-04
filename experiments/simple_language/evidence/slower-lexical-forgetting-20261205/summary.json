@@ -1,0 +1,422 @@
+{
+    "generated_utc": "2026-12-04T15:40:56.004",
+    "julia": "1.13.1",
+    "source_checkpoint": "C:\\Users\\ken_m\\Documents\\Codex\\social-vocabulary-training-lw-30d-20261204\\checkpoints\\day-005.jls",
+    "source_sha256": "fcafabe85b0d0168ceed80c6d15a275a964268a84b1e07c23e2a192b15a70e0c",
+    "source_day": 5,
+    "source_input": "C:\\Users\\ken_m\\Documents\\Codex\\social-vocabulary-training-lw-30d-20261204\\input.json",
+    "day_us": 17280000000,
+    "actors": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+    ],
+    "reviews": 25,
+    "current_default": {
+        "retention": 0.95,
+        "minimum_support": 0.1
+    },
+    "scope": "Copied owner lexical memories; 25 completed sleep reviews; no world, perception, new learning or conversational resimulation.",
+    "initial_flags": "Existing used_since_sleep and pending interpretations are preserved from the checkpoint.",
+    "agreements": "Retired owner name agreements are synchronized after every applied core review, as in the normal sleep adapter.",
+    "use_fixture": "Separate scenario: every fifth review, mark already-known request/offer expressions as spoken; no inactive relation is revived.",
+    "results": [
+        {
+            "use_every": 0,
+            "retention": 0.8,
+            "initially_known": 24,
+            "finally_known": 0,
+            "agreements_closed": 16,
+            "owners": [
+                {
+                    "owner": "npc_a",
+                    "initial": 7,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 22,
+                        "request": 22,
+                        "accept": 18,
+                        "decline": 19,
+                        "offer": 23,
+                        "wait": 19,
+                        "exchange": 18
+                    }
+                },
+                {
+                    "owner": "npc_b",
+                    "initial": 7,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 21,
+                        "request": 21,
+                        "accept": 22,
+                        "decline": 22,
+                        "offer": 22,
+                        "wait": 22,
+                        "exchange": 22
+                    }
+                },
+                {
+                    "owner": "npc_c",
+                    "initial": 7,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 21,
+                        "request": 22,
+                        "accept": 22,
+                        "decline": 22,
+                        "offer": 18,
+                        "wait": 22,
+                        "exchange": 22
+                    }
+                },
+                {
+                    "owner": "npc_d",
+                    "initial": 3,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 15,
+                        "request": 17,
+                        "accept": null,
+                        "decline": null,
+                        "offer": 18,
+                        "wait": null,
+                        "exchange": null
+                    }
+                }
+            ]
+        },
+        {
+            "use_every": 0,
+            "retention": 0.9,
+            "initially_known": 24,
+            "finally_known": 22,
+            "agreements_closed": 0,
+            "owners": [
+                {
+                    "owner": "npc_a",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_b",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_c",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_d",
+                    "initial": 3,
+                    "final": 1,
+                    "first_unknown_day": {
+                        "camp": 25,
+                        "request": 30,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                }
+            ]
+        },
+        {
+            "use_every": 0,
+            "retention": 0.95,
+            "initially_known": 24,
+            "finally_known": 24,
+            "agreements_closed": 0,
+            "owners": [
+                {
+                    "owner": "npc_a",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_b",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_c",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_d",
+                    "initial": 3,
+                    "final": 3,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                }
+            ]
+        },
+        {
+            "use_every": 5,
+            "retention": 0.8,
+            "initially_known": 24,
+            "finally_known": 0,
+            "agreements_closed": 16,
+            "owners": [
+                {
+                    "owner": "npc_a",
+                    "initial": 7,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 22,
+                        "request": 26,
+                        "accept": 18,
+                        "decline": 19,
+                        "offer": 27,
+                        "wait": 19,
+                        "exchange": 18
+                    }
+                },
+                {
+                    "owner": "npc_b",
+                    "initial": 7,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 21,
+                        "request": 24,
+                        "accept": 22,
+                        "decline": 22,
+                        "offer": 26,
+                        "wait": 22,
+                        "exchange": 22
+                    }
+                },
+                {
+                    "owner": "npc_c",
+                    "initial": 7,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 21,
+                        "request": 26,
+                        "accept": 22,
+                        "decline": 22,
+                        "offer": 21,
+                        "wait": 22,
+                        "exchange": 22
+                    }
+                },
+                {
+                    "owner": "npc_d",
+                    "initial": 3,
+                    "final": 0,
+                    "first_unknown_day": {
+                        "camp": 15,
+                        "request": 19,
+                        "accept": null,
+                        "decline": null,
+                        "offer": 21,
+                        "wait": null,
+                        "exchange": null
+                    }
+                }
+            ]
+        },
+        {
+            "use_every": 5,
+            "retention": 0.9,
+            "initially_known": 24,
+            "finally_known": 23,
+            "agreements_closed": 0,
+            "owners": [
+                {
+                    "owner": "npc_a",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_b",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_c",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_d",
+                    "initial": 3,
+                    "final": 2,
+                    "first_unknown_day": {
+                        "camp": 25,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                }
+            ]
+        },
+        {
+            "use_every": 5,
+            "retention": 0.95,
+            "initially_known": 24,
+            "finally_known": 24,
+            "agreements_closed": 0,
+            "owners": [
+                {
+                    "owner": "npc_a",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_b",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_c",
+                    "initial": 7,
+                    "final": 7,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                },
+                {
+                    "owner": "npc_d",
+                    "initial": 3,
+                    "final": 3,
+                    "first_unknown_day": {
+                        "camp": null,
+                        "request": null,
+                        "accept": null,
+                        "decline": null,
+                        "offer": null,
+                        "wait": null,
+                        "exchange": null
+                    }
+                }
+            ]
+        }
+    ],
+    "invariants": {
+        "source_checkpoint_unchanged": true,
+        "copied_owners_original_unchanged": true,
+        "targets_loops_H_predictions_RNG_pending_completed_unchanged": true,
+        "all_requested_reviews_applied": true
+    }
+}

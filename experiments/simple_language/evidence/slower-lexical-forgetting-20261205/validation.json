@@ -1,0 +1,15 @@
+{
+  "date_jst": "2026-12-05",
+  "julia": "1.13.1",
+  "threads": 1,
+  "starting_head": "d572910",
+  "production_change": {"unused_retention_before": 0.8, "unused_retention_after": 0.95, "minimum_support": 0.1},
+  "existing_contracts": {
+    "exit_code": 0, "passed": 2399, "failed": 0, "errors": 0, "test_seconds": 26.4,
+    "by_suite": {"symbol_forgetting": 378, "symbol_diary_writing": 901, "symbol_starter_vocabulary": 298, "hiragana_word": 464, "symbol_expression": 66, "symbol_diary": 105, "symbol_diary_naming": 187}
+  },
+  "local_comparison_contracts": {"exit_code": 0, "passed": 75, "failed": 0, "errors": 0, "test_seconds": 5.6, "file": "experiments/simple_language/symbol_retention_comparison_checks.jl"},
+  "saved_memory_comparison": {"exit_code": 0, "cases": 24, "reviews_per_case": 25, "agreement_retirement_connected": true, "world_simulation_rerun": false, "source_checkpoint_modified": false},
+  "timing_scope": "Test-reported durations exclude Julia startup/source loading; these are not full LW performance measurements.",
+  "full_comparison_output": "C:/Users/ken_m/Documents/Codex/symbol-retention-day005-comparison-agreement-20261205"
+}

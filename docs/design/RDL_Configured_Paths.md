@@ -82,6 +82,9 @@
 整理周期・係数は暫定。教官会議では忘れた本人の公開再確認要求を観測してから
 新提案へ進む役割を追加。教官からprivate記憶は参照しない。
 [設定・保存・検査](LW_Unused_Name_Consolidation_20261202.md)。
+2026-12-05: 未使用支持の保持率を0.8から0.95へ緩和。ON/OFF・睡眠周期・下限・
+使用日の保持・語義の再学習条件は同じ。既に非活性の関係は自動復活させない。
+[比較と適用範囲](LW_Slower_Lexical_Forgetting_20261205.md)。
 
 2026-12-02: `symbol_consensus_meeting.jl` / `symbol_name_agreement.jl` は教官進行の名称合意。
 `scene.symbol_consensus_meeting=false` が既定。2日目以降の開催、果実教材、集合、
