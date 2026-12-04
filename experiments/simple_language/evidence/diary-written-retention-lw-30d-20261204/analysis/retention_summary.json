@@ -1,0 +1,80 @@
+{
+  "limitations": [
+    "Day-end snapshots include intervening speech, perception, meetings and new writing; they are not exact immediately-after-sleep measurements.",
+    "A positive next-review check means the recorded word/ref remained active at the first later day-end with a higher completed sleep-review count.",
+    "Never written does not mean never spoken/heard; daily bounded receipts cannot prove absence of all other uses.",
+    "The last written day, or an owner without later completed sleep, is pending rather than a successful future-sleep check.",
+    "Keeping a word/ref active does not prove that a composed phrase was later chosen or that its meaning is objectively correct."
+  ],
+  "actors": {
+    "npc_a": {
+      "next_sleep_inactive": 0,
+      "unique_compound_expressions": 8,
+      "initial_never_written_inactive_final": 4,
+      "next_sleep_active": 397,
+      "days_with_recorded_writing": 30,
+      "next_sleep_checks": 397,
+      "write_mark_checks": 412,
+      "unique_written_links": 90,
+      "days_without_writing_field": 0,
+      "written_links_active_final": 28,
+      "next_sleep_support_decreased": 0,
+      "unique_written_expressions": 89,
+      "pending_next_sleep": 15,
+      "write_mark_failures": 0,
+      "initial_never_written_links": 4
+    },
+    "npc_d": {
+      "next_sleep_inactive": 0,
+      "unique_compound_expressions": 8,
+      "initial_never_written_inactive_final": 4,
+      "next_sleep_active": 419,
+      "days_with_recorded_writing": 30,
+      "next_sleep_checks": 419,
+      "write_mark_checks": 433,
+      "unique_written_links": 99,
+      "days_without_writing_field": 0,
+      "written_links_active_final": 38,
+      "next_sleep_support_decreased": 0,
+      "unique_written_expressions": 98,
+      "pending_next_sleep": 14,
+      "write_mark_failures": 0,
+      "initial_never_written_links": 4
+    },
+    "npc_b": {
+      "next_sleep_inactive": 0,
+      "unique_compound_expressions": 8,
+      "initial_never_written_inactive_final": 4,
+      "next_sleep_active": 412,
+      "days_with_recorded_writing": 30,
+      "next_sleep_checks": 412,
+      "write_mark_checks": 428,
+      "unique_written_links": 97,
+      "days_without_writing_field": 0,
+      "written_links_active_final": 35,
+      "next_sleep_support_decreased": 0,
+      "unique_written_expressions": 96,
+      "pending_next_sleep": 16,
+      "write_mark_failures": 0,
+      "initial_never_written_links": 4
+    },
+    "npc_c": {
+      "next_sleep_inactive": 0,
+      "unique_compound_expressions": 8,
+      "initial_never_written_inactive_final": 4,
+      "next_sleep_active": 365,
+      "days_with_recorded_writing": 30,
+      "next_sleep_checks": 365,
+      "write_mark_checks": 377,
+      "unique_written_links": 83,
+      "days_without_writing_field": 0,
+      "written_links_active_final": 32,
+      "next_sleep_support_decreased": 0,
+      "unique_written_expressions": 82,
+      "pending_next_sleep": 12,
+      "write_mark_failures": 0,
+      "initial_never_written_links": 4
+    }
+  },
+  "days": 30
+}
