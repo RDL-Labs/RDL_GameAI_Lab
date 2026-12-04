@@ -97,4 +97,5 @@ julia --project=. --startup-file=no --threads=1 experiments/simple_language/soci
   旧コミットとの全状態比較ではない。task_focus OFF時も実際の釣りcastと加工進捗を
   優先し、他個体の作業や終了済み作業が妨げにならないことを14項目で検査した。
 
-30日生活試験の入力・実行時間・習得状況・取引結果は別の実験記録へ残す。
+30日生活試験の入力・実行時間・習得状況・取引結果は
+[接続版の実験記録](LW_Social_Vocabulary_Training_30d_20261204.md)へ残す。

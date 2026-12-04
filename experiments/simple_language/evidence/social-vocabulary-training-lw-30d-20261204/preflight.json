@@ -1,0 +1,1 @@
+{"passed":true,"checked_utc":"2026-12-04T14:02:46.763","source_head":"e7e36a8bf4dc3d867d6df449b7e4326b376beca7","requested_days":30,"training_days":5,"actors":["npc_a","npc_b","npc_c","npc_d"],"frozen_source_verified":true,"only_three_training_input_fields_changed":true,"normal_day_us":17280000000,"five_day_training_connected":true,"sleep_semantic_generalization_connected":false}
