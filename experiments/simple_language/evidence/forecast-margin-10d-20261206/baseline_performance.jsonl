@@ -1,0 +1,10 @@
+{"day":1,"performance":{"simulation_seconds":121.7690822,"gc_seconds":3.1347204,"checkpoint_seconds":2.9741175,"total_seconds":124.7431997,"allocated_bytes":15945325003}}
+{"day":2,"performance":{"simulation_seconds":53.011453100000004,"gc_seconds":1.2937219,"checkpoint_seconds":0.4446137,"total_seconds":53.4560668,"allocated_bytes":7961114033}}
+{"day":3,"performance":{"simulation_seconds":21.353744499999998,"gc_seconds":0.5173379,"checkpoint_seconds":0.2881123,"total_seconds":21.6418568,"allocated_bytes":3374337270}}
+{"day":4,"performance":{"simulation_seconds":28.2168694,"gc_seconds":0.7546964,"checkpoint_seconds":0.3541938,"total_seconds":28.5710632,"allocated_bytes":5327920570}}
+{"day":5,"performance":{"simulation_seconds":132.4839227,"gc_seconds":3.3489852,"checkpoint_seconds":0.7113083,"total_seconds":133.195231,"allocated_bytes":21534153725}}
+{"day":6,"performance":{"simulation_seconds":28.7201992,"gc_seconds":0.8071647,"checkpoint_seconds":0.8291319,"total_seconds":29.5493311,"allocated_bytes":4736025170}}
+{"day":7,"performance":{"simulation_seconds":56.569014100000004,"gc_seconds":1.8738064,"checkpoint_seconds":0.8970893,"total_seconds":57.4661034,"allocated_bytes":9321030097}}
+{"day":8,"performance":{"simulation_seconds":35.2982849,"gc_seconds":0.9844,"checkpoint_seconds":1.0119516,"total_seconds":36.3102365,"allocated_bytes":6003720556}}
+{"day":9,"performance":{"simulation_seconds":145.7859254,"gc_seconds":4.149394,"checkpoint_seconds":1.2758786,"total_seconds":147.061804,"allocated_bytes":25471882597}}
+{"day":10,"performance":{"simulation_seconds":119.8306739,"gc_seconds":2.8387228,"checkpoint_seconds":1.643454,"total_seconds":121.4741279,"allocated_bytes":19856590834}}

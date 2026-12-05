@@ -23,7 +23,7 @@
 | 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
 |---|---|---|
 | Hと候補選択 | [BasicLoop](../src/lw/decision/basic_loop.jl) と[共通確率変換](../src/common/relational_selection.jl)。候補自身のHを減点し、親Hによる温度上昇を使わない。H更新の互換modeと選択作用は別。 | [11/30の選択作用変更](design/LW_Selection_H_Penalty_20261130.md)。人・捕食者・兎の対象経路を修正。[合成勾配監査](design/LW_Composite_Gradient_Audit_20261129.md)の候補前の足切り・領域間優先などは全撤去していない。 |
-| 共通試行・時間見込み | [action_trial](../src/lw/learning/action_trial.jl)、[time_forecast](../src/lw/learning/time_forecast.jl) を実行継続・調達・親/日次計画へ接続。予測の幅外の差を扱い、予測時刻の満了だけで強制終了しない。 | [12/5変更・12/6完了の9日目比較](design/LW_Time_Forecast_Margin_20261205.md)。共通契約と同じ保存状態からの局所比較。加工待機・身体対処・動物設定経路等の専用時間式は残る。 |
+| 共通試行・時間見込み | [action_trial](../src/lw/learning/action_trial.jl)、[time_forecast](../src/lw/learning/time_forecast.jl) を実行継続・調達・親/日次計画へ接続。予測の幅外の差を扱い、予測時刻の満了だけで強制終了しない。 | [9日目局所比較](design/LW_Time_Forecast_Margin_20261205.md)と[12/6の初期状態から10日](design/LW_Time_Forecast_Margin_10Day_20261206.md)。新規10日では採取・荷下ろしを保ち、日内時間19.8%減。ただし1回比較・行動差込みで、帰還目的の歩行/見回しは増加。加工待機・身体対処・動物設定経路等の専用時間式は残る。 |
 | 探索・帰還・経路MB | [navigation_forecast](../src/lw/decision/navigation_forecast.jl)、[mb_routes](../src/lw/learning/mb_routes.jl)、[mb_daily_plan](../src/lw/learning/mb_daily_plan.jl)。通常入口に経路があり、MB地図等は `config.mb_simulation`、`general_landmarks` 等の有効化を要する。 | [共通予測の移動10日](design/LW_Common_Forecast_Navigation10_20261123.md)。経路の選択・実行・結果接続を確認した範囲。未知地形の一般的な帰還保証や、全目的の自律生成ではない。 |
 | 観測・ρ・局所照明 | [perception](../src/lw/perception)、[local_lighting](../src/lw/perception/local_lighting.jl) を通常LWの対象別観測へ接続。`scene.local_lighting` は既定true。ρや地面観測等の追加機能には別設定がある。 | [12/3の照明接続](design/LW_Local_Lighting_20261203.md)。対象点への照明と本人の視野・遮蔽を分ける。動物への同一照明モデルの全面接続や、個体による光学の学習を意味しない。 |
 | 予測可能性・恐怖 | [predictability_model](../src/lw/learning/predictability_model.jl)、[判断アダプター](../src/lw/decision/predictability.jl) が食料調達の出発・継続・帰還へ接続。`scene.predictability_forecast=false` が既定。 | [通常接続と10日試験](design/LW_Predictability_Integration_20261203.md)。本人の粗い往復時間・活動負担を学ぶ初版。照明下の各区間を別々に認識する接続は未実施。 |
@@ -76,6 +76,7 @@
 |---|---|---|
 | [「習う」親MB版10日](design/LW_Learning_Parent_10Day_20261205.md) | `0956c2b`、人4体、初期研修5日、身体・採取・加工・釣り・非公開倉庫・取引・援助・個人宅・日記ON。動物/危険/API/名称会議/議事録OFF。 | 10日完了・終了コード0の記録。本人再使用、教え手交代、通常交渉での使用を確認。親Hは全て0で、見積超過・身体割込みの長期効果は未検証。 |
 | [時間見込み変更の9日目](design/LW_Time_Forecast_Margin_20261205.md) | 開始HEAD `6c78dd7`。上記実験の8日末保存を使う旧新比較で、初日から新仕様で育てた試験ではない。 | 両版9日目完了、変更版は12/6 JST完了の記録。局所同一入力と1日全体の挙動を分けている。これを現行HEADの新規10日/30日完走へ拡張しない。 |
+| [余白のある時間見込み・新規10日](design/LW_Time_Forecast_Margin_10Day_20261206.md) | `e13807b`（実装は`7f0c8dc`と同じ）。初期状態、人4体、上記親MB版10日と入力同値、研修5日、動物/危険/APIなし。 | 10日・exit 0、4体生存/行動可能、40日記、271項目PASS。実採取75→78、荷下ろし41→53、日内743→596秒。全80個体日の行動集計を照合。単発・行動差込みで、帰還・長い釣りや既知の候補構築問題は残る。 |
 | [日記執筆保持30日](design/LW_Diary_Written_Retention_30d_20261204.md) | `7db858d9`、人4体・動物なし。日記、暫定命名、教官API会議/議事録を有効化した当時の条件。 | 30日完了の記録。ただし12/5以降の教え合い・時間見込み等の変更前。同日の[「現行30日」開始記録](design/LW_Current_Language_30d_20261204.md)は外部停止・日末未保存で、別の完走証拠ではない。 |
 
 ## 更新時の確認
