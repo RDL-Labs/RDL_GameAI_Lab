@@ -1,3 +1,6 @@
+> 2026-12-06 文書入口整理：以下は各時点の状態と更新の記録。過去の「未接続」「完成」を現在の全体状態と同一視しない。
+> 現在の入口は[主要機能の接続状況](../FEATURE_STATUS.md)、文書を探すときは[分野別索引](../INDEX.md)を参照。既存の記録本文は保持する。
+
 - [Julia荷重付き乗り越え](../../experiments/julia_migration/lw_integrated/climbing_report.md)：有限接続・43検査PASS。3日生活で7実乗り越え、荷重5/6・着地点・高障害の局所検査。既存2seed回帰一致。荷下ろしは未接続。
 
 - [Julia危険対応の走行](../../experiments/julia_migration/lw_integrated/running_report.md)：有限接続・42検査PASS。3日有効/無効比較で24実走行、対応消耗不一致0。一般探索の走行・登攀・荷下ろしは未接続。

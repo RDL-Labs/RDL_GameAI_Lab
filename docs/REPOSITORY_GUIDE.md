@@ -12,6 +12,8 @@
 
 ## 考察と文書
 
+[文書の入口](README.md)から、[現行方針](policy/CURRENT.md)、[主要機能の接続状況](FEATURE_STATUS.md)、[分野別索引](INDEX.md)へ進む。以下の既存記録は、それぞれの対象時点と実験経路で読む。
+
 [考察と研究メモ](reflections/README.md)に、対話から生まれた仮説と今後の検討課題を保存する。設計は`docs/design`、実験条件は`docs/experiment-contracts`、結果は`docs/experiment-evidence`と`experiments`で扱う。既存の考察は元の場所を保ち、索引から参照する。
 
 ## Python・外部連携の扱い

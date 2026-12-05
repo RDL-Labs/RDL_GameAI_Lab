@@ -1,0 +1,85 @@
+# 主要機能の接続状況
+
+確認日: **2026-12-06**。実装の基準: **`7f0c8dc`**。対象は主にJulia LWと、その周辺の実験・表示経路。
+これは主要機能の接続先と確認範囲の案内であり、全関数・全設定・全実験を検査した一覧ではない。
+
+[現在の方針](policy/CURRENT.md) · [分野別文書索引](INDEX.md) · [リポジトリ案内](REPOSITORY_GUIDE.md)
+
+## 読み方
+
+- **規範**は[現行の共通方針](policy/CURRENT.md)。[原文](design/RDL_Common_Relational_Policy.md)には経緯も残す。共通の関係・要求・見込み・費用・候補自身のHによる比較を目指すことと、全経路が移行済みであることは別。
+- **通常LW接続**は `run_integrated → lw_day` から到達する実装があること。既定ON、全入力での発火、長期効果の確認を意味しない。領域間の優先や候補生成の仮置きも残る。
+- 表の**既定**は特記しない限り、現行 `scene` / `config` から値を省略した場合。新規CLIの既定、保存済み入力、実験ランナーによる設定を区別する。設定間の依存条件もある。
+- **記録**はリンク先が報告する版・条件・検査範囲。今回その実験を再実行したり、リポジトリ外の保存状態を再監査したりしていない。文書名の「局所」「Local」だけで現行の未接続を判断しない。
+
+入口は [native.jl](../integrations/lightweight_julia/native.jl)、設定変換は [integrated.jl](../src/lw/simulation/integrated.jl)、主な依存条件・呼出しは [day.jl](../src/lw/simulation/day.jl) にある。
+新規CLIは小規模構成で、`mb_simulation` 等はOFF。`continuous_descent` は新規CLIでONだが、保存入力にキーがなければOFFとして読む。保存 `--spec` にCLI既定を上書きしない。
+
+数値・係数の配置と意味は[数値設定一覧](design/LW_Parameter_Catalog.md)から実装の定義へ、固定判断・初期知識・実験介入の区分は[設定経路](design/RDL_Configured_Paths.md)へ進む。
+一般の機能フラグ、世界・身体の規則、`configured_paths/` の暫定固定を同一視しない。
+
+## 認知・選択・移動
+
+| 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
+|---|---|---|
+| Hと候補選択 | [BasicLoop](../src/lw/decision/basic_loop.jl) と[共通確率変換](../src/common/relational_selection.jl)。候補自身のHを減点し、親Hによる温度上昇を使わない。H更新の互換modeと選択作用は別。 | [11/30の選択作用変更](design/LW_Selection_H_Penalty_20261130.md)。人・捕食者・兎の対象経路を修正。[合成勾配監査](design/LW_Composite_Gradient_Audit_20261129.md)の候補前の足切り・領域間優先などは全撤去していない。 |
+| 共通試行・時間見込み | [action_trial](../src/lw/learning/action_trial.jl)、[time_forecast](../src/lw/learning/time_forecast.jl) を実行継続・調達・親/日次計画へ接続。予測の幅外の差を扱い、予測時刻の満了だけで強制終了しない。 | [12/5変更・12/6完了の9日目比較](design/LW_Time_Forecast_Margin_20261205.md)。共通契約と同じ保存状態からの局所比較。加工待機・身体対処・動物設定経路等の専用時間式は残る。 |
+| 探索・帰還・経路MB | [navigation_forecast](../src/lw/decision/navigation_forecast.jl)、[mb_routes](../src/lw/learning/mb_routes.jl)、[mb_daily_plan](../src/lw/learning/mb_daily_plan.jl)。通常入口に経路があり、MB地図等は `config.mb_simulation`、`general_landmarks` 等の有効化を要する。 | [共通予測の移動10日](design/LW_Common_Forecast_Navigation10_20261123.md)。経路の選択・実行・結果接続を確認した範囲。未知地形の一般的な帰還保証や、全目的の自律生成ではない。 |
+| 観測・ρ・局所照明 | [perception](../src/lw/perception)、[local_lighting](../src/lw/perception/local_lighting.jl) を通常LWの対象別観測へ接続。`scene.local_lighting` は既定true。ρや地面観測等の追加機能には別設定がある。 | [12/3の照明接続](design/LW_Local_Lighting_20261203.md)。対象点への照明と本人の視野・遮蔽を分ける。動物への同一照明モデルの全面接続や、個体による光学の学習を意味しない。 |
+| 予測可能性・恐怖 | [predictability_model](../src/lw/learning/predictability_model.jl)、[判断アダプター](../src/lw/decision/predictability.jl) が食料調達の出発・継続・帰還へ接続。`scene.predictability_forecast=false` が既定。 | [通常接続と10日試験](design/LW_Predictability_Integration_20261203.md)。本人の粗い往復時間・活動負担を学ぶ初版。照明下の各区間を別々に認識する接続は未実施。 |
+
+## 身体・生活・睡眠
+
+| 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
+|---|---|---|
+| 身体・栄養・消化 | [human](../src/body/human.jl)、[macronutrients](../src/body/macronutrients.jl) と [physiology](../src/lw/simulation/physiology.jl)。`config.digestion` は省略時OFF。有効な消化と三栄養素身体からHumanBodyを構築する。 | [reserveを別枠に持たない身体](design/LW_Human_Body_Without_Reserve_20261120.md)、[消化台帳](design/LW_Digestion_Ledger_Stop74_20261124.md)。旧Body経路も残るため、全実験が同じ身体モデルとは限らない。 |
+| 食品・採取・加工・釣り | [food_resources](../src/lw/world/food_resources.jl)、[acquisition](../src/lw/decision/acquisition.jl)、[fishing](../src/lw/world/fishing.jl) が通常LWへ接続。種類別食料・MB・釣り場などの条件が必要。`scene.food_processing` は既定trueだが、食品や施設を自動生成する意味ではない。 | [出来立て味の通常接続](design/LW_Fresh_Food_Local_20261129.md)、[食品目的の階層](design/LW_Food_Goal_First_20261124.md)。保存・移送・期限・栄養と主観評価を分離。初期レシピや実演研修は設定経路で、加工法の自力発明とは区別する。 |
+| 睡眠・記憶整理・身体修復 | [general_sleep](../src/lw/learning/general_sleep.jl)、[mb_sleep](../src/lw/learning/mb_sleep.jl)、[activity_capacity_lw](../src/lw/configured_paths/activity_capacity_lw.jl)。`general_sleep` / `mb_sleep` は省略時OFF、`scene.sleep_external_gate` は既定true、`activity_capacity` は既定false。 | [睡眠修復の接続記録](design/LW_Sleep_Repair_Integration_20261127.md)。外界入力の停止、内部整理、身体の修復は別機能。活動消耗版の現地睡眠等には暫定候補・固定時間があり、危険/呼びかけによる途中覚醒や修復材料の消費は未接続範囲がある。 |
+| 個人宅・帰宅後の生活 | [personal_houses](../src/lw/world/personal_houses.jl)、[personal_house_idle](../src/lw/configured_paths/personal_house_idle.jl)。`scene.personal_house_idle=false` が既定。旧 `post_return_idle` とは条件・役割が異なる。 | [個人宅](design/LW_Personal_Houses_20261126.md)、[12/5の生活10日](design/LW_Learning_Parent_10Day_20261205.md)。家の所有・初期位置や滞在制御には設定が残る。個人宅での生活が全て経験から獲得されたという意味ではない。 |
+| 廃止済みの通常介入 | [day.jl](../src/lw/simulation/day.jl) の `retired_action_paths` は `home_rest_reward` / `movement_inertia` を **effective=false** と記録。旧ON入力を受理しても実行しない。`night_fear=on` は入口で拒否する。 | [固定休息報酬・旧慣性の撤去](design/LW_Retired_Rest_Inertia_20261126.md)、[旧夜間恐怖の撤去](design/LW_Night_Fear_Retirement_20261203.md)。残る旧関数・古い説明を現役機能に数えない。身体の休息、場所経験、連続方向選択まで廃止したわけではない。 |
+
+## 取引・援助・コミュニケーション
+
+| 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
+|---|---|---|
+| 混合取引・在庫/加工品の見込み | [item_social](../src/lw/decision/item_social.jl)、[trade_stock_outlook](../src/lw/decision/trade_stock_outlook.jl)、[negotiation](../src/lw/configured_paths/negotiation.jl)。`incidental_items=false` が既定、`item_exchange` の省略値はその有効状態に従う。食品専用コントローラーは通常dayで動かさない。 | [混合取引への一本化](design/LW_Mixed_Trade_Only_20261126.md)、[売却/援助の合成選択](design/LW_Sale_Aid_Compound_Selection_20261129.md)、[12/5の通常10日](design/LW_Learning_Parent_10Day_20261205.md)。成立数には片側譲渡も含まれ、双方向交換数とは別。入口の全制御が統一済みとはしない。 |
+| 関係・援助要求・視覚援助 | [social_relations](../src/lw/learning/social_relations.jl)、[visual_aid](../src/lw/decision/visual_aid.jl)、[aid_deliberation](../src/lw/decision/aid_deliberation.jl) が接続。`social_relationships` / `aid_deliberation` は既定false。 | [疲労表情の分離](design/LW_Expression_Fatigue_Separation_20261130.md)、[援助の動機](design/LW_Aid_Response_Motivation_20261130.md)。要求・応答・実移転・Hを分ける。疲れて見える原因と適切な援助の一般推定は未完成。介助摂食は別の[暫定固定経路](design/LW_Human_Incapacitation_Aid_20261124.md)。 |
+| 呼びかけ・人物確認・加工問答 | [trade_communication](../src/lw/decision/trade_communication.jl)、[camp_trade_calls](../src/lw/configured_paths/camp_trade_calls.jl)、[work_symbol_reports](../src/lw/configured_paths/work_symbol_reports.jl)。通常dayに接続し、`scene.camp_trade_calls=false` が既定。 | [加工進捗の本人語彙接続](design/LW_Work_Progress_Learned_Language_20261204.md)。未知・不聴取・返答・実物を分け、返答だけで加工完了や受渡し成功にしない。呼ぶ機会・自己状態の意味射影などには仮設定が残る。 |
+| 本人MBによる語・構成・交渉解釈 | [symbol_relations](../src/lw/learning/symbol_relations.jl)、[symbol_expressions](../src/lw/learning/symbol_expressions.jl)、[negotiation_language](../src/lw/configured_paths/negotiation_language.jl)。`alphabet_trade_language` / `symbol_mb_language` は既定false。 | [12/5の交渉語接続](design/LW_Negotiation_Learned_Language_20261205.md)、[観察学習](design/LW_Negotiation_Observation_Learning_20261205.md)。後者の `negotiation_observation_learning` も既定false。聞いた語と公開動作から学ぶが、動作の意味分類・初期語彙/構成は仮設定を含む。 |
+
+## 教育・日記・語彙保持
+
+| 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
+|---|---|---|
+| 社会語彙研修・教え合い・「習う」親 | [social_vocabulary_runtime](../src/lw/configured_paths/social_vocabulary_runtime.jl)、[social_teaching_runtime](../src/lw/configured_paths/social_teaching_runtime.jl) が通常dayに接続。`social_vocabulary_training` / `social_teaching_course` は既定false。 | [通常課程接続](design/LW_Teaching_Course_Runtime_20261205.md)、[親MB版10日](design/LW_Learning_Parent_10Day_20261205.md)。本人再使用・相手の理解・役割交代を確認。登録・順番・集合位置・初期見積は設定経路。自発的な受講動機や全語の習得を示さない。 |
+| 本人語彙の日記・暫定命名 | [symbol_diary](../src/lw/learning/symbol_diary.jl)、[symbol_diary_runtime](../src/lw/configured_paths/symbol_diary_runtime.jl) を日末へ接続。`symbol_diary` / `symbol_diary_naming` は既定false。 | [日末接続](design/LW_Symbol_Diary_Runtime_20261203.md)、[執筆による語使用](design/LW_Diary_Lexical_Use_20261204.md)。本文は本人の語と構成を使う。経験代表の選択・命名は設定経路で、自由な文章構成の自動獲得ではない。表示/再保存/旧日記改訂は新規経験に数えない。 |
+| 呼称会議・教官API・議事録 | [symbol_diary_meeting](../src/lw/configured_paths/symbol_diary_meeting.jl)、[symbol_teacher_api](../src/lw/configured_paths/symbol_teacher_api.jl)。通常LWへの任意接続あり。`symbol_diary_teacher_api` / `symbol_diary_combinations` / `symbol_diary_teacher_minutes` は既定false。 | [複合語・議事録の通常接続](design/LW_Diary_Combinations_Minutes_Runtime_20261203.md)、[12/4の日記30日](design/LW_Diary_Written_Retention_30d_20261204.md)。APIは公開議題の呼称提案・観察者用出力。本人の意味理解や集団合意を代行せず、議事録を本人MBへ戻さない。 |
+| 語の実使用・睡眠保持・忘却 | [symbol_relations](../src/lw/learning/symbol_relations.jl) と日末/睡眠接続。本人MB言語の有効時、`symbol_unused_name_decay=true` が既定。発話・解釈・執筆の実使用を共通保持へ渡す。 | [12/5の忘却調整](design/LW_Slower_Lexical_Forgetting_20261205.md)。共通保持係数を変更済み。使用だけで支持を加算せず、失われた語を自動復活させない。長期試験はその凍結版・入力で読む。 |
+
+## 生態系・GPU・表示・外部連携
+
+| 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
+|---|---|---|
+| 数値CPUの独立生態系 | [numeric_ecology](../experiments/numeric_ecology/README.md) の実験入口。草食・捕食・動体/方向視覚・過採食の比較版を保存。 | ここでの「未統合」「繁殖未実装」は当該独立実験の範囲。後続のLW放牧接続まで未実装と読まない。数値化した旧MB実験と簡易生態系も別。 |
+| 通常LWの兎・繁殖・捕食FSM | [LWGrazing](../src/ecology/lw_grazing/LWGrazing.jl) をdayが構築・更新・保存。`wildlife.enabled=false`、`reproduction=false`、`predator_count=0` が既定。人の動体観測にも接続。 | [LW放牧・繁殖・捕食接続](design/LW_Wildlife_Grazing.md)。通常LWの捕食者FSMと次行の動物単独認知を区別。人による狩猟・捕食者の危険学習・生態系全体の質量/エネルギー保存は、この接続で完成したものではない。 |
+| 動物単独の共通認知・長期条件 | [predator_cognition](../src/ecology/lw_grazing/predator_cognition.jl)、[crossing_longrun](../experiments/lw_wildlife/crossing_longrun.jl)。共通選択/試行/学習の一部を再利用し、種別の設定経路を併用。 | [捕食者共通認知の記録](../experiments/lw_wildlife/predator_cognition_report.md)、[合成勾配監査](design/LW_Composite_Gradient_Audit_20261129.md)。同じ地形でも人間生活を動かす通常LW試験とは別。兎の状態選択、捕食中のFSM、猛禽の固定処理等まで共通MBへ全面移行していない。 |
+| GPU/バッチ近傍判定 | [neighbor_batch](../src/ecology/herbivore/neighbor_batch.jl)、[neighbor_opencl](../src/ecology/herbivore/neighbor_opencl.jl)。動物長期ランナーの `neighbor_backend` は既定 `cpu`、GPU/監査/自動切替は任意。 | [同じ保存状態の1日比較](../experiments/lw_wildlife/evidence/gpu-integrated-replay.json)。静的障害物に対する兎の近傍可視判定が対象。河川・草・H・選択はCPUで、境界はCPUへ戻す。全認知のGPU化でも、一般的な高速化の保証でもない。 |
+| 観察UI・局所ライブ | [Julia LW観察室](../gui-p5/lw-observer/README.md) は保存状態の再実行リプレイと局所ライブ取引。[旧p5 Viewer](../gui-p5/README.md) はPython bridgeの読み取り表示。 | Julia観察室の局所ライブは2体・初回固定提示等の限定条件。通常生活全体のライブ操作画面とは別。記録にない判断は補完せず、補間軌道も実行軌道と区別。記録上の実ブラウザ表示未検証の制約も残る。 |
+| Godot・Luanti | [Godot](../godot/rdl-game-ai-workbench/README.md)、[Luanti](../integrations/luanti/README.md) の既存連携を維持。Juliaの主要機能移行とは別の経路。 | Python bridge等の観測・行動連携があることと、現行Julia LW/生態系全体の接続・同値を分ける。今回エンジンを起動せず、現行環境での動作確認は未実施。 |
+| API操作個体 | [api_trade_agent](../src/lw/configured_paths/api_trade_agent.jl)、[専用ランナー](../experiments/simple_language/api_agent_run.jl) の実験用凍結コピーへ接続。通常LWにAPI操作個体は接続しない。上の教官APIとは別機能。 | [API個体の試験記録](../experiments/simple_language/API_AGENT.md)。本人への投影と既存候補集合を入力し、世界を止めてAPIを呼ぶ。候補生成等に既存MB判断が残り、独立した汎用認知・正確な自己記憶の成立を示さない。 |
+
+## 実際の実験条件を読む基準
+
+代表例は次のとおり。これらをリポジトリ全体の既定値や、現在実行中の設定として扱わない。
+
+| 記録 | 凍結版・実際の条件 | 確認範囲 |
+|---|---|---|
+| [「習う」親MB版10日](design/LW_Learning_Parent_10Day_20261205.md) | `0956c2b`、人4体、初期研修5日、身体・採取・加工・釣り・非公開倉庫・取引・援助・個人宅・日記ON。動物/危険/API/名称会議/議事録OFF。 | 10日完了・終了コード0の記録。本人再使用、教え手交代、通常交渉での使用を確認。親Hは全て0で、見積超過・身体割込みの長期効果は未検証。 |
+| [時間見込み変更の9日目](design/LW_Time_Forecast_Margin_20261205.md) | 開始HEAD `6c78dd7`。上記実験の8日末保存を使う旧新比較で、初日から新仕様で育てた試験ではない。 | 両版9日目完了、変更版は12/6 JST完了の記録。局所同一入力と1日全体の挙動を分けている。これを現行HEADの新規10日/30日完走へ拡張しない。 |
+| [日記執筆保持30日](design/LW_Diary_Written_Retention_30d_20261204.md) | `7db858d9`、人4体・動物なし。日記、暫定命名、教官API会議/議事録を有効化した当時の条件。 | 30日完了の記録。ただし12/5以降の教え合い・時間見込み等の変更前。同日の[「現行30日」開始記録](design/LW_Current_Language_30d_20261204.md)は外部停止・日末未保存で、別の完走証拠ではない。 |
+
+## 更新時の確認
+
+接続の追加・撤去時には、入口、実際の呼出し、既定値、依存設定、保存/結果への記録を確認して該当行を更新する。
+新しい実験結果は版・入力・完了状態・測定区間を確認し、局所成功を長期保証へ広げない。
+古い監査の結論が後続変更で置き換わった場合は、その変更記録と現行ソースを優先し、過去の記録自体は保持する。
