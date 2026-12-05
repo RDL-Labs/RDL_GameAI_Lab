@@ -7,6 +7,7 @@
 # 同じ発話/待機episodeをポーリングで増殖させず、待機時計/H/加工進捗は触らない。
 configured_negotiation_language_enabled(state)=state!==nothing && configured_social_training_enabled(state)
 include("negotiation_observation.jl")
+include("negotiation_teaching.jl")
 
 function configured_negotiation_language_state!(state)
     get!(() -> D("messages"=>D(),"records"=>Any[],"counts"=>D(),
@@ -69,6 +70,9 @@ function configured_negotiation_message!(speaker,listener,w,concept,source,now;a
     # Freeze this message's interpretation first. Seeing a new gesture may teach
     # a word for the next interaction, but cannot retroactively authorize this one.
     configured_negotiation_observe_context!(observation_context,w,packet,concept)
+    if configured_negotiation_repair_enabled(speaker) || configured_negotiation_repair_enabled(listener)
+        configured_negotiation_repair_failure!(speaker,listener,w,concept,source,now,outcome;attending)
+    end
     outcome
 end
 
@@ -183,8 +187,11 @@ end
 function configured_negotiation_snapshot(state)
     channel=get(state,"negotiation_language",nothing)
     observation=get(state,"negotiation_observation",nothing)
-    channel===nothing && observation===nothing && return nothing
+    repair=get(state,"negotiation_repair",nothing)
+    channel===nothing && observation===nothing && repair===nothing && return nothing
     snapshot=channel===nothing ? D() : deepcopy(channel)
     observation===nothing || (snapshot["observational_learning"]=deepcopy(observation))
+    repair===nothing || (snapshot["repair_learning"]=D("enabled"=>repair["enabled"],
+        "pending"=>deepcopy(repair["pending"]),"records"=>deepcopy(repair["records"])))
     snapshot
 end

@@ -1,0 +1,58 @@
+{
+  "base_commit": "33d773f",
+  "julia": "1.13.1",
+  "threads": 1,
+  "checks": [
+    {
+      "name": "negotiation_teaching_checks",
+      "passed": 273,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "negotiation_language_checks",
+      "passed": 183,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "negotiation_observation_checks",
+      "passed": 221,
+      "failed": 0,
+      "errors": 0,
+      "exit_code": 0
+    }
+  ],
+  "local_capture": {
+    "actual_day": 40,
+    "actual_us": 674313000000,
+    "baseline": "language_unexpressed",
+    "source_checkpoint": "day-039.jls",
+    "original_unchanged": true
+  },
+  "local_comparison": {
+    "learned": "いい",
+    "retry": "exchanged",
+    "teacher_selection": "teach",
+    "same_seed": true,
+    "source": "newcomer-accept-teaching-compare-final-20261205/comparison.json",
+    "original_failure_unchanged": true,
+    "teaching_assets_unchanged": true,
+    "positions_unchanged": true
+  },
+  "ci_catalog": {
+    "validated": 109,
+    "core": 9,
+    "added_suite": "social",
+    "full_ci_run": false
+  },
+  "source_sha256": {
+    "src/lw/configured_paths/negotiation_language.jl": "410c1d585aad3a7409dc383b39a12cabea30604f2d443363a89b76fd34526375",
+    "src/lw/configured_paths/negotiation_teaching.jl": "380cfb13787aa2aa5100d3270060f2bcf693e667fedde95717d93c664b7615c3",
+    "experiments/simple_language/negotiation_teaching_checks.jl": "8dbcf5cafc3f5437c4711651b824b47901b6eae757904094d54e23c645e34398",
+    "experiments/simple_language/newcomer_accept_teaching_local.jl": "ae914cf864959d253301cc9a3efcf4d631169bb776a1198921ddc951ad1927da"
+  },
+  "scope": "Actual LW replay until selected E response; subsequent local staged teaching and explicit retry. No long run, physiology progression, API call, or automatic per-tick LW teaching scheduler."
+}
