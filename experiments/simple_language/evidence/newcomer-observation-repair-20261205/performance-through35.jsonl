@@ -1,0 +1,3 @@
+{"day":33,"performance":{"simulation_seconds":199.8585208,"gc_seconds":7.0148068,"checkpoint_seconds":11.1669566,"total_seconds":211.0254774,"allocated_bytes":25936354345}}
+{"day":34,"performance":{"simulation_seconds":55.560014100000004,"gc_seconds":1.9233026,"checkpoint_seconds":8.7785406,"total_seconds":64.3385547,"allocated_bytes":9148307501}}
+{"day":35,"performance":{"simulation_seconds":44.4366579,"gc_seconds":1.7258175,"checkpoint_seconds":8.3908216,"total_seconds":52.8274795,"allocated_bytes":8487615134}}
