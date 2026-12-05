@@ -1,0 +1,1377 @@
+{
+  "schema": "forecast-margin-communication-other-v1",
+  "run": "C:/Users/ken_m/Documents/Codex/forecast-margin-lw-10d-20261206",
+  "actors": {
+    "npc_a": {
+      "alphabet_counters": {
+        "call_understood": 52,
+        "learned_observation": 14,
+        "trade_outcome_expired": 3,
+        "configured_starter_name": 6,
+        "sleep_name_review": 10,
+        "sale_reply_spoken": 44,
+        "sale_reply_understood": 43,
+        "call_spoken": 45,
+        "meeting_bind": 2
+      },
+      "alphabet_coverage": {
+        "configured_starter_name": {
+          "saved": 6,
+          "counter": 6,
+          "complete": true
+        },
+        "learned_observation": {
+          "saved": 14,
+          "counter": 14,
+          "complete": true
+        },
+        "sleep_name_review": {
+          "saved": 10,
+          "counter": 10,
+          "complete": true
+        },
+        "sale_reply_understood": {
+          "saved": 35,
+          "counter": 43,
+          "complete": false
+        },
+        "call_understood": {
+          "saved": 42,
+          "counter": 52,
+          "complete": false
+        },
+        "sale_reply_spoken": {
+          "saved": 40,
+          "counter": 44,
+          "complete": false
+        },
+        "call_spoken": {
+          "saved": 34,
+          "counter": 45,
+          "complete": false
+        },
+        "trade_outcome_expired": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        },
+        "meeting_bind": {
+          "saved": 2,
+          "counter": 2,
+          "complete": true
+        }
+      },
+      "alphabet_failures": [],
+      "camp_counters": {
+        "proposal_evaluated": 44,
+        "expired_outgoing": 2,
+        "outcome": 3,
+        "peer_ended": 35,
+        "sell_reply": 44,
+        "communication_unresolved": 8,
+        "opportunity_result": 3,
+        "sell_call": 44,
+        "opportunity_interrupted": 42,
+        "call": 1,
+        "call_skipped": 884
+      },
+      "camp_coverage": {
+        "call_skipped": {
+          "saved": 281,
+          "counter": 884,
+          "complete": false
+        },
+        "sell_reply": {
+          "saved": 29,
+          "counter": 44,
+          "complete": false
+        },
+        "proposal_evaluated": {
+          "saved": 29,
+          "counter": 44,
+          "complete": false
+        },
+        "sell_call": {
+          "saved": 23,
+          "counter": 44,
+          "complete": false
+        },
+        "opportunity_interrupted": {
+          "saved": 22,
+          "counter": 42,
+          "complete": false
+        },
+        "peer_ended": {
+          "saved": 22,
+          "counter": 35,
+          "complete": false
+        },
+        "communication_unresolved": {
+          "saved": 1,
+          "counter": 8,
+          "complete": false
+        },
+        "opportunity_result": {
+          "saved": 1,
+          "counter": 3,
+          "complete": false
+        },
+        "outcome": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        },
+        "expired_outgoing": {
+          "saved": 0,
+          "counter": 2,
+          "complete": false
+        },
+        "call": {
+          "saved": 0,
+          "counter": 1,
+          "complete": false
+        }
+      },
+      "saved_communication_unresolved": [
+        {
+          "reason": "language_unexpressed",
+          "us": 20850000000,
+          "peer": "npc_b",
+          "event": "communication_unresolved"
+        }
+      ],
+      "symbol_repair": [
+        {
+          "snapshot": 1,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 2,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 3,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 4,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 5,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 6,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 7,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 8,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 9,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 10,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": "final",
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        }
+      ],
+      "requested_meeting_counters": {
+        "action_rest": 416,
+        "show_observed": 5,
+        "self_named_show": 4
+      }
+    },
+    "npc_b": {
+      "alphabet_counters": {
+        "call_understood": 48,
+        "learned_observation": 14,
+        "expression_unavailable": 18,
+        "configured_starter_name": 6,
+        "sleep_name_review": 10,
+        "sale_reply_spoken": 40,
+        "sale_reply_understood": 44,
+        "call_spoken": 51,
+        "meeting_bind": 1
+      },
+      "alphabet_coverage": {
+        "configured_starter_name": {
+          "saved": 6,
+          "counter": 6,
+          "complete": true
+        },
+        "learned_observation": {
+          "saved": 14,
+          "counter": 14,
+          "complete": true
+        },
+        "expression_unavailable": {
+          "saved": 18,
+          "counter": 18,
+          "complete": true
+        },
+        "sleep_name_review": {
+          "saved": 10,
+          "counter": 10,
+          "complete": true
+        },
+        "sale_reply_understood": {
+          "saved": 39,
+          "counter": 44,
+          "complete": false
+        },
+        "call_understood": {
+          "saved": 36,
+          "counter": 48,
+          "complete": false
+        },
+        "sale_reply_spoken": {
+          "saved": 34,
+          "counter": 40,
+          "complete": false
+        },
+        "call_spoken": {
+          "saved": 40,
+          "counter": 51,
+          "complete": false
+        },
+        "meeting_bind": {
+          "saved": 1,
+          "counter": 1,
+          "complete": true
+        }
+      },
+      "alphabet_failures": [
+        {
+          "call_id": "camp-call:npc_b:9921000000",
+          "stage": "call_role",
+          "us": 9921000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9921
+        },
+        {
+          "call_id": "camp-call:npc_b:9922000000",
+          "stage": "call_role",
+          "us": 9922000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9922
+        },
+        {
+          "call_id": "camp-call:npc_b:9923000000",
+          "stage": "call_role",
+          "us": 9923000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9923
+        },
+        {
+          "call_id": "camp-intent:npc_b:9924000000",
+          "stage": "call_role",
+          "us": 9924000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9924
+        },
+        {
+          "call_id": "camp-intent:npc_b:9925000000",
+          "stage": "call_role",
+          "us": 9925000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9925
+        },
+        {
+          "call_id": "camp-intent:npc_b:9926000000",
+          "stage": "call_role",
+          "us": 9926000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9926
+        },
+        {
+          "call_id": "camp-call:npc_b:9990000000",
+          "stage": "call_role",
+          "us": 9990000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9990
+        },
+        {
+          "call_id": "camp-intent:npc_b:9991000000",
+          "stage": "call_role",
+          "us": 9991000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9991
+        },
+        {
+          "call_id": "camp-call:npc_b:9992000000",
+          "stage": "call_role",
+          "us": 9992000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9992
+        },
+        {
+          "call_id": "camp-intent:npc_b:10039000000",
+          "stage": "call_role",
+          "us": 10039000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10039
+        },
+        {
+          "call_id": "camp-call:npc_b:10103000000",
+          "stage": "call_role",
+          "us": 10103000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10103
+        },
+        {
+          "call_id": "camp-call:npc_b:10167000000",
+          "stage": "call_role",
+          "us": 10167000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10167
+        },
+        {
+          "call_id": "camp-intent:npc_b:10231000000",
+          "stage": "call_role",
+          "us": 10231000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10231
+        },
+        {
+          "call_id": "camp-intent:npc_b:10295000000",
+          "stage": "call_role",
+          "us": 10295000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10295
+        },
+        {
+          "call_id": "camp-intent:npc_b:10360000000",
+          "stage": "call_role",
+          "us": 10360000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10360
+        },
+        {
+          "call_id": "camp-call:npc_b:10361000000",
+          "stage": "call_role",
+          "us": 10361000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10361
+        },
+        {
+          "call_id": "camp-intent:npc_b:10362000000",
+          "stage": "call_role",
+          "us": 10362000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10362
+        },
+        {
+          "call_id": "camp-call:npc_b:10363000000",
+          "stage": "call_role",
+          "us": 10363000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 10363
+        }
+      ],
+      "camp_counters": {
+        "proposal_evaluated": 40,
+        "opportunity_interrupted": 48,
+        "opportunity_result": 3,
+        "peer_ended": 42,
+        "call": 1,
+        "expired_outgoing": 2,
+        "sell_reply": 40,
+        "call_skipped": 135,
+        "sell_call": 50,
+        "communication_unresolved": 5
+      },
+      "camp_coverage": {
+        "call_skipped": {
+          "saved": 131,
+          "counter": 135,
+          "complete": false
+        },
+        "peer_ended": {
+          "saved": 29,
+          "counter": 42,
+          "complete": false
+        },
+        "sell_call": {
+          "saved": 31,
+          "counter": 50,
+          "complete": false
+        },
+        "opportunity_interrupted": {
+          "saved": 30,
+          "counter": 48,
+          "complete": false
+        },
+        "sell_reply": {
+          "saved": 24,
+          "counter": 40,
+          "complete": false
+        },
+        "proposal_evaluated": {
+          "saved": 24,
+          "counter": 40,
+          "complete": false
+        },
+        "communication_unresolved": {
+          "saved": 1,
+          "counter": 5,
+          "complete": false
+        },
+        "opportunity_result": {
+          "saved": 1,
+          "counter": 3,
+          "complete": false
+        },
+        "call": {
+          "saved": 0,
+          "counter": 1,
+          "complete": false
+        },
+        "expired_outgoing": {
+          "saved": 0,
+          "counter": 2,
+          "complete": false
+        }
+      },
+      "saved_communication_unresolved": [
+        {
+          "reason": "language_unexpressed",
+          "us": 20850000000,
+          "peer": "npc_a",
+          "event": "communication_unresolved"
+        }
+      ],
+      "symbol_repair": [
+        {
+          "snapshot": 1,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 2,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 3,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 4,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 5,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 6,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 7,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 8,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 9,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 10,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": "final",
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        }
+      ],
+      "requested_meeting_counters": {
+        "action_rest": 299,
+        "self_named_show": 3
+      }
+    },
+    "npc_c": {
+      "alphabet_counters": {
+        "call_understood": 8,
+        "learned_observation": 14,
+        "expression_unavailable": 5,
+        "configured_starter_name": 6,
+        "sleep_name_review": 10,
+        "sale_reply_spoken": 1,
+        "sale_reply_understood": 1,
+        "call_spoken": 4
+      },
+      "alphabet_coverage": {
+        "configured_starter_name": {
+          "saved": 6,
+          "counter": 6,
+          "complete": true
+        },
+        "learned_observation": {
+          "saved": 14,
+          "counter": 14,
+          "complete": true
+        },
+        "expression_unavailable": {
+          "saved": 5,
+          "counter": 5,
+          "complete": true
+        },
+        "sleep_name_review": {
+          "saved": 10,
+          "counter": 10,
+          "complete": true
+        },
+        "call_understood": {
+          "saved": 8,
+          "counter": 8,
+          "complete": true
+        },
+        "call_spoken": {
+          "saved": 4,
+          "counter": 4,
+          "complete": true
+        },
+        "sale_reply_spoken": {
+          "saved": 1,
+          "counter": 1,
+          "complete": true
+        },
+        "sale_reply_understood": {
+          "saved": 1,
+          "counter": 1,
+          "complete": true
+        }
+      },
+      "alphabet_failures": [
+        {
+          "call_id": "camp-intent:npc_c:9922000000",
+          "stage": "call_role",
+          "us": 9922000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9922
+        },
+        {
+          "call_id": "camp-call:npc_c:9923000000",
+          "stage": "call_role",
+          "us": 9923000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9923
+        },
+        {
+          "call_id": "camp-call:npc_c:9924000000",
+          "stage": "call_role",
+          "us": 9924000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9924
+        },
+        {
+          "call_id": "camp-call:npc_c:9925000000",
+          "stage": "call_role",
+          "us": 9925000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9925
+        },
+        {
+          "call_id": "camp-call:npc_c:9926000000",
+          "stage": "call_role",
+          "us": 9926000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 9926
+        }
+      ],
+      "camp_counters": {
+        "proposal_evaluated": 1,
+        "opportunity_interrupted": 1,
+        "opportunity_result": 3,
+        "call": 2,
+        "sell_reply": 1,
+        "expired_outgoing": 2,
+        "call_skipped": 165,
+        "sell_call": 2
+      },
+      "camp_coverage": {
+        "call_skipped": {
+          "saved": 165,
+          "counter": 165,
+          "complete": true
+        },
+        "call": {
+          "saved": 2,
+          "counter": 2,
+          "complete": true
+        },
+        "opportunity_interrupted": {
+          "saved": 1,
+          "counter": 1,
+          "complete": true
+        },
+        "sell_reply": {
+          "saved": 1,
+          "counter": 1,
+          "complete": true
+        },
+        "proposal_evaluated": {
+          "saved": 1,
+          "counter": 1,
+          "complete": true
+        },
+        "sell_call": {
+          "saved": 2,
+          "counter": 2,
+          "complete": true
+        },
+        "opportunity_result": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        },
+        "expired_outgoing": {
+          "saved": 2,
+          "counter": 2,
+          "complete": true
+        }
+      },
+      "saved_communication_unresolved": [],
+      "symbol_repair": [
+        {
+          "snapshot": 1,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 2,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 3,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 4,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 5,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 6,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 7,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 8,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 9,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 10,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": "final",
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        }
+      ],
+      "requested_meeting_counters": {
+        "action_rest": 335,
+        "show_observed": 4,
+        "self_named_show": 5
+      }
+    },
+    "npc_d": {
+      "alphabet_counters": {
+        "call_understood": 6,
+        "learned_observation": 14,
+        "expression_unavailable": 31,
+        "configured_starter_name": 6,
+        "sleep_name_review": 10,
+        "sale_reply_spoken": 3,
+        "call_spoken": 4
+      },
+      "alphabet_coverage": {
+        "configured_starter_name": {
+          "saved": 6,
+          "counter": 6,
+          "complete": true
+        },
+        "learned_observation": {
+          "saved": 14,
+          "counter": 14,
+          "complete": true
+        },
+        "expression_unavailable": {
+          "saved": 31,
+          "counter": 31,
+          "complete": true
+        },
+        "sleep_name_review": {
+          "saved": 10,
+          "counter": 10,
+          "complete": true
+        },
+        "call_spoken": {
+          "saved": 4,
+          "counter": 4,
+          "complete": true
+        },
+        "call_understood": {
+          "saved": 6,
+          "counter": 6,
+          "complete": true
+        },
+        "sale_reply_spoken": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        }
+      },
+      "alphabet_failures": [
+        {
+          "call_id": "camp-intent:npc_d:4019000000",
+          "stage": "call_role",
+          "us": 4019000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4019
+        },
+        {
+          "call_id": "camp-intent:npc_d:4020000000",
+          "stage": "call_role",
+          "us": 4020000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4020
+        },
+        {
+          "call_id": "camp-call:npc_d:4021000000",
+          "stage": "call_role",
+          "us": 4021000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4021
+        },
+        {
+          "call_id": "camp-intent:npc_d:4044000000",
+          "stage": "call_role",
+          "us": 4044000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4044
+        },
+        {
+          "call_id": "camp-intent:npc_d:4049000000",
+          "stage": "call_role",
+          "us": 4049000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4049
+        },
+        {
+          "call_id": "camp-intent:npc_d:4050000000",
+          "stage": "call_role",
+          "us": 4050000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4050
+        },
+        {
+          "call_id": "camp-intent:npc_d:4051000000",
+          "stage": "call_role",
+          "us": 4051000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4051
+        },
+        {
+          "call_id": "camp-intent:npc_d:4052000000",
+          "stage": "call_role",
+          "us": 4052000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4052
+        },
+        {
+          "call_id": "camp-intent:npc_d:4053000000",
+          "stage": "call_role",
+          "us": 4053000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4053
+        },
+        {
+          "call_id": "camp-intent:npc_d:4054000000",
+          "stage": "call_role",
+          "us": 4054000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4054
+        },
+        {
+          "call_id": "camp-intent:npc_d:4055000000",
+          "stage": "call_role",
+          "us": 4055000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4055
+        },
+        {
+          "call_id": "camp-intent:npc_d:4056000000",
+          "stage": "call_role",
+          "us": 4056000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4056
+        },
+        {
+          "call_id": "camp-intent:npc_d:4057000000",
+          "stage": "call_role",
+          "us": 4057000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4057
+        },
+        {
+          "call_id": "camp-call:npc_d:4058000000",
+          "stage": "call_role",
+          "us": 4058000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4058
+        },
+        {
+          "call_id": "camp-intent:npc_d:4059000000",
+          "stage": "call_role",
+          "us": 4059000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4059
+        },
+        {
+          "call_id": "camp-call:npc_d:4060000000",
+          "stage": "call_role",
+          "us": 4060000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4060
+        },
+        {
+          "call_id": "camp-intent:npc_d:4061000000",
+          "stage": "call_role",
+          "us": 4061000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4061
+        },
+        {
+          "call_id": "camp-intent:npc_d:4062000000",
+          "stage": "call_role",
+          "us": 4062000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4062
+        },
+        {
+          "call_id": "camp-call:npc_d:4547000000",
+          "stage": "call_role",
+          "us": 4547000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4547
+        },
+        {
+          "call_id": "camp-call:npc_d:4675000000",
+          "stage": "call_role",
+          "us": 4675000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4675
+        },
+        {
+          "call_id": "camp-intent:npc_d:4868000000",
+          "stage": "call_role",
+          "us": 4868000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 4868
+        },
+        {
+          "call_id": "camp-intent:npc_d:6107000000",
+          "stage": "call_role",
+          "us": 6107000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 6107
+        },
+        {
+          "call_id": "camp-intent:npc_d:6171000000",
+          "stage": "call_role",
+          "us": 6171000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 6171
+        },
+        {
+          "call_id": "camp-intent:npc_d:7348000000",
+          "stage": "call_role",
+          "us": 7348000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 7348
+        },
+        {
+          "call_id": "camp-intent:npc_d:7412000000",
+          "stage": "call_role",
+          "us": 7412000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 7412
+        },
+        {
+          "call_id": "camp-intent:npc_d:8056000000",
+          "stage": "call_role",
+          "us": 8056000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 8056
+        },
+        {
+          "call_id": "camp-intent:npc_d:8184000000",
+          "stage": "call_role",
+          "us": 8184000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 8184
+        },
+        {
+          "call_id": "camp-intent:npc_d:8321000000",
+          "stage": "call_role",
+          "us": 8321000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 8321
+        },
+        {
+          "call_id": "camp-intent:npc_d:8322000000",
+          "stage": "call_role",
+          "us": 8322000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 8322
+        },
+        {
+          "call_id": "camp-call:npc_d:8323000000",
+          "stage": "call_role",
+          "us": 8323000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 8323
+        },
+        {
+          "call_id": "camp-intent:npc_d:8324000000",
+          "stage": "call_role",
+          "us": 8324000000,
+          "event": "expression_unavailable",
+          "day": 1,
+          "local_second": 8324
+        }
+      ],
+      "camp_counters": {
+        "proposal_evaluated": 3,
+        "opportunity_result": 4,
+        "call": 1,
+        "expired_outgoing": 4,
+        "sell_reply": 3,
+        "communication_unresolved": 3,
+        "call_skipped": 640,
+        "sell_call": 3
+      },
+      "camp_coverage": {
+        "call_skipped": {
+          "saved": 467,
+          "counter": 640,
+          "complete": false
+        },
+        "call": {
+          "saved": 1,
+          "counter": 1,
+          "complete": true
+        },
+        "opportunity_result": {
+          "saved": 4,
+          "counter": 4,
+          "complete": true
+        },
+        "expired_outgoing": {
+          "saved": 4,
+          "counter": 4,
+          "complete": true
+        },
+        "sell_call": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        },
+        "sell_reply": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        },
+        "proposal_evaluated": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        },
+        "communication_unresolved": {
+          "saved": 3,
+          "counter": 3,
+          "complete": true
+        }
+      },
+      "saved_communication_unresolved": [
+        {
+          "reason": "language_unexpressed",
+          "us": 17851000000,
+          "peer": "npc_a",
+          "event": "communication_unresolved"
+        },
+        {
+          "reason": "language_unexpressed",
+          "us": 17915000000,
+          "peer": "npc_a",
+          "event": "communication_unresolved"
+        },
+        {
+          "reason": "language_unexpressed",
+          "us": 17979000000,
+          "peer": "npc_a",
+          "event": "communication_unresolved"
+        }
+      ],
+      "symbol_repair": [
+        {
+          "snapshot": 1,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 2,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 3,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 4,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 5,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 6,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 7,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 8,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 9,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": 10,
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        },
+        {
+          "snapshot": "final",
+          "enabled": true,
+          "issue_count": 0,
+          "requests": 0,
+          "choices": 0
+        }
+      ],
+      "requested_meeting_counters": {
+        "action_rest": 266,
+        "show_observed": 2,
+        "self_named_show": 4
+      }
+    }
+  },
+  "failure_days": {
+    "1": 54
+  },
+  "requested_teacher_days": [
+    {
+      "day": 1,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 2,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 3,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 4,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 5,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 6,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 7,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 8,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 9,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    },
+    {
+      "day": 10,
+      "records": [],
+      "enabled": true,
+      "stage": "idle",
+      "counters": {},
+      "meeting": null,
+      "requester": null
+    }
+  ],
+  "notes": [
+    "Snapshots are deduplicated by actor and full canonical record contents. Coverage is checked against counters, not assumed.",
+    "Alphabet calls/replies, item negotiation and naming repair are separate channels. Construction failures can precede any utterance.",
+    "Camp records are bounded and include frequent skipped calls; missing saved examples do not imply missing failures. Teacher/repair event counters are separate from performance/learning outcomes."
+  ]
+}
