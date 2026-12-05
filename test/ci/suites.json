@@ -84,6 +84,10 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/simple_language/teaching_course_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/simple_language/negotiation_teaching_checks.jl"
     },
     {

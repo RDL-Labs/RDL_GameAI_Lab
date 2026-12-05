@@ -1,5 +1,15 @@
 # 数値設定の配置と意味
 
+## 初期研修での教え手交代（局所、2026-12-05）
+
+`configured_teaching_course_setup!(states, false)`が既定。
+`SOCIAL_TEACHING_COURSE_RULES`は既存の初期研修期間5日、1日86,400秒、記録上限を共用する。
+開始/終了時刻はμs、開始を含み終了を含まない。参加順・題材は明示教材設定。
+教える選択の重みや学習係数は追加せず、`NEGOTIATION_REPAIR_RULES`をそのまま使う。
+音声導入と実演を分け、本人の新発話が理解された後に次の相手へ教え手を交代する。
+初期研修処理を利用する局所課程で、通常LWの時間割への接続は未実施。
+[条件と結果](LW_Teaching_Course_Local_20261205.md)参照。
+
 ## 分からない反応・相手による教示（局所、2026-12-05）
 
 `configured_negotiation_repair_setup!(state, false)`が既定。社会語彙と交渉観察学習が必要。

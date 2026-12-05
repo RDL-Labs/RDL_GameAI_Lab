@@ -8,6 +8,7 @@
 configured_negotiation_language_enabled(state)=state!==nothing && configured_social_training_enabled(state)
 include("negotiation_observation.jl")
 include("negotiation_teaching.jl")
+include("social_teaching_course.jl")
 
 function configured_negotiation_language_state!(state)
     get!(() -> D("messages"=>D(),"records"=>Any[],"counts"=>D(),
