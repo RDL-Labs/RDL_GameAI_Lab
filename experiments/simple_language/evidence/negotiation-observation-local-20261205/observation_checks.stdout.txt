@@ -1,0 +1,4 @@
+E ordinary planner responses: [{"status":"exchanged","action":"item_accept","seed":1},{"status":"exchanged","action":"item_accept","seed":2},{"status":"exchanged","action":"item_accept","seed":3},{"status":"exchanged","action":"item_accept","seed":4}]
+Test Summary:                               | Pass  Total   Time
+normal negotiation observational vocabulary |  221    221  20.3s
+Observation evidence: C:\Users\ken_m\OneDrive\Documents\ChatGPT\GAME AI\RDL_GameAI_Lab\experiments\simple_language\evidence\negotiation-observation-local-20261205\observation_checks.json

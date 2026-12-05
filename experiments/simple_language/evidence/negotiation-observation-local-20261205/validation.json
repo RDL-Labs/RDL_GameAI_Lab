@@ -10,7 +10,7 @@
       "script": "negotiation_observation_checks.jl",
       "passed": 221,
       "exit_code": 0,
-      "log": "observation_checks.log"
+      "log": "observation_checks.stdout.txt"
     },
     {
       "script": "negotiation_language_checks.jl",
@@ -34,7 +34,7 @@
       "script": "social_vocabulary_runtime_checks.jl",
       "passed": 316,
       "exit_code": 0,
-      "log": "runtime.stdout.log"
+      "log": "runtime.stdout.txt"
     }
   ],
   "total_passed": 1614,
