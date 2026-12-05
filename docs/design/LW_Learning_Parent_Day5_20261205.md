@@ -100,6 +100,8 @@ Aはこれらと待機を保持。B/C/Dの親は確認済みとして終了し�
 
 ## 証拠
 
+初期状態からの継続確認は[親MB版の通常10日](LW_Learning_Parent_10Day_20261205.md)を参照。
+
 `experiments/simple_language/evidence/learning-parent-20261205/` に条件、両版analysis/completed、
 ソース指紋、変更前再現の一致範囲、比較集計、98項目の検査結果を保存。
 全ログと5日末保存は前掲ローカル出力。初期の比較ランナーにはJulia 1.13の動的include後の
