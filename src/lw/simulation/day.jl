@@ -152,6 +152,7 @@ include(joinpath(@__DIR__, "../configured_paths/processing_demonstration.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teacher_station.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teaching.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_vocabulary_runtime.jl"))
+include(joinpath(@__DIR__, "../decision/learning_parent.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_teaching_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/lateral_bias.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_learning.jl"))
@@ -767,9 +768,16 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             !configured_symbol_meeting_pending_busy(pending,a) &&
             !configured_social_runtime_working(foods,mb_maps[a],a) &&
             !configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now)
+        # 受講目的と今の聴取可能性を分ける。作業/約束/睡眠は奪わず、
+        # 拠点外に出ても保持した「習う」から既知教材へ接近できる。
+        teaching_awake=a->!(a in paused_ids) && !(a in collapsed_ids) && !(a in capacity_sleep_ids) &&
+            !configured_sleep_gate_active(learning[a],now,clock.day_us)
+        teaching_available=a->teaching_awake(a) && !configured_symbol_meeting_pending_busy(pending,a) &&
+            !configured_social_runtime_working(foods,mb_maps[a],a) &&
+            !configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now)
         teaching_course_participants=social_teaching_course ? configured_teaching_runtime_prepare!(
             processing_teacher,incidental_items,w,social_training_frame,now;
-            eligible=social_training_eligible,night_start_us=bounds[3]) : Set{String}()
+            eligible=teaching_available,awake=teaching_awake,maps=mb_maps,night_start_us=bounds[3]) : Set{String}()
         social_training_participants=social_vocabulary_training ? configured_social_runtime_prepare!(
             incidental_items,w,processing_teacher,social_training_frame,now;eligible=social_training_eligible) : ()
         social_teaching_course && union!(social_training_participants,teaching_course_participants)
@@ -1120,7 +1128,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     processing_feasible=food_processing_enabled && step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked",
                     processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]))
             provision_stay=false
-            if daily_delivery_enabled && !observing && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
+            if daily_delivery_enabled && !observing && !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
                 if provision_enabled && phase=="night" && at_home
                     returning=true # Existing night rest, do not start a new day goal while asleep.
                 else
@@ -1221,8 +1229,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan!==nothing
                 # Safety has authority before social, food and night priorities.
-            elseif social_teaching_course && capacity_mode=="active" && !food_hungry &&
-                    (teaching_lesson=configured_teaching_runtime_plan(processing_teacher,a,now))!==nothing
+            elseif social_teaching_course && capacity_mode=="active" &&
+                    (teaching_lesson=configured_teaching_runtime_plan(processing_teacher,a,now;
+                        map=mb_maps[a],w,yaw=yaw[a],rows=moves[a]["energy"]["rows"],frame=social_training_frame))!==nothing
                 plan=teaching_lesson
             elseif social_vocabulary_training && capacity_mode=="active" && !food_hungry &&
                     (social_lesson=configured_social_runtime_plan!(incidental_items[a],w,processing_teacher,
@@ -1711,6 +1720,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 pending[a]=merge(pending[a],(movement_forecast=navigation_forecast(plan,moves[a],navigation_target,navigation_family),))
             end
             plans[a]=plan
+            if haskey(plan,"learning_target")
+                learning_target=plan["learning_target"]
+                lateral_views!==nothing && steer_structure!(plan,learning_target,lateral_views[a],ground_continuity ? ground_models[a]["structures"] : nothing,w,a,yaw,resistance_at)
+                if learning_target["distance"]<=SOCIAL_LEARNING_PARENT_RULES.close_approach_distance
+                    plan["approach_angle"]=rad2deg(atan(learning_target["right"],learning_target["forward"]))
+                    plan["approach_span"]=min(SOCIAL_LEARNING_PARENT_RULES.approach_step,max(0.,learning_target["distance"]-SOCIAL_LEARNING_PARENT_RULES.arrival_tolerance/2))
+                end
+            end
             if haskey(plan,"camp_trade_target")
                 target=plan["camp_trade_target"]
                 steer_structure!(plan,target,lateral_views[a],ground_continuity ? ground_models[a]["structures"] : nothing,w,a,yaw,resistance_at)
@@ -2079,6 +2096,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     prediction=frozen_prediction,position=p,yaw=yaw[a])
             end
             mb_simulation && mb_record!(mb_maps[a],get(plan,"configured_observation",false) ? merge(plan,D("purpose_family"=>nothing)) : plan,status,body_energy(repetition_before)-body_energy(w.bodies[a]),now;turn=wrap_angle(yaw[a]-before_yaw),distance=hypot(w.positions[a][1]-p[1],w.positions[a][2]-p[2]))
+            if social_teaching_course && get(plan,"learning_parent",false)
+                learning_parent_step!(mb_maps[a],plan["parent_key"],now+1_000_000;
+                    elapsed=1.,energy=max(0.,body_energy(repetition_before)-body_energy(w.bodies[a])),
+                    stage=get(plan,"learning_stage","listen"))
+            end
             if repetition_pressure && !(a in focused_ids)
                 method=get(plan,"method",nothing)
                 # Protected/automatic actions break the chain; no forced wake-up.
@@ -2161,7 +2183,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     end
                 end
             end
-            daily_delivery_enabled && mb_daily_result!(mb_maps[a],plan,status,now,
+            daily_delivery_enabled && !get(plan,"learning_parent",false) && mb_daily_result!(mb_maps[a],plan,status,now,
                 body_energy(repetition_before)-body_energy(w.bodies[a]),daily_cargo_before;
                 acquired_source=isempty(cargo[a]) ? nothing : last(cargo[a]),delivered_sources=delivered)
             predictability_enabled && predictability_result!(mb_maps[a],body_energy(repetition_before)-body_energy(w.bodies[a]),now;

@@ -1,11 +1,110 @@
 # 暫定固定: scene.social_teaching_course=false が既定。
 # 初期研修の4動作語は教官→先行者→次の受講者という時間割にする。
-# 受講順IDS、既存の昼冒頭の研修窓、日/題材あたり1機会を作者設定とする。
+# 受講順IDS、昼冒頭の教材提示、日/題材あたり1機会を作者設定とする。
 # 保留の再抽選・語彙配布・相手の私的語彙参照はしない。翌復習日は別の予定機会。
-# 通常LWの最終planが双方とも授業の場合だけ発話/学習し、scanは通常executorへ渡す。
+# 通常LWでは習う親を保持し、接近/scanも通常executorへ渡す。
+# 最終planが双方とも聴取/実演できる授業の場合だけ発話/学習する。
 # 身体・睡眠・作業・安全を優先。将来は自発的な受講/教示相手選択へ置換する。
 # 記録/再開状態: processing_teacher.social_teaching_runtime、daily.social_teaching_course。
 const SOCIAL_TEACHING_RUNTIME_TOPICS=("exchange","accept","decline","wait")
+
+# 暫定固定: 既存 social_teaching_course（既定false）の受講契機・役割順は作者設定。
+# 聞こえた授業を「習う」親へ登録し、教材場所は初期研修の既知位置として与える。
+# 初期価値は加工の習う親と同尺度、見積りは旧授業窓120秒。身体中断は既存の
+# 睡眠を起こす要求境界を借りる。将来は受講動機・場所・所要時間の経験推定へ置換。
+const SOCIAL_LEARNING_PARENT_RULES=(strength=PROCESSING_TEACHING_RULES.parent_strength,
+    forecast_seconds=SYMBOL_MEETING_RULES.duration_us/1_000_000,
+    max_demand=HOUSE_IDLE_RULES.sleep_wake_demand,
+    arrival_radius=SYMBOL_MEETING_RULES.arrival_radius,
+    arrival_tolerance=SYMBOL_MEETING_RULES.arrival_tolerance,
+    # 近接時の歩幅調整は既存camp trade/house移動と同尺度を暫定借用。
+    close_approach_distance=1.25,approach_step=0.5)
+
+function configured_teaching_parent_prepare!(control,states,maps,w,station,frame,now;awake=actor->true)
+    parents=get!(() -> D(),control,"learning_parents")
+    if frame!==nothing
+        projected=configured_social_runtime_world(w,station)
+        key="initial-learning:"*string(frame.day)
+        for actor in control["settings"].actors
+            previous=get(maps[actor],"social_learning_parent",nothing)
+            previous!==nothing && get(previous,"day_key",nothing)==key && continue
+            awake(actor) && body_alive(w.bodies[actor]) &&
+                configured_social_training_audible(states[actor],projected,frame.event) || continue
+            previous!==nothing && learning_parent_close!(maps[actor],now,"next_class")
+            learning_parent_begin!(maps[actor],key,now;
+                forecast_seconds=SOCIAL_LEARNING_PARENT_RULES.forecast_seconds,
+                strength=SOCIAL_LEARNING_PARENT_RULES.strength)
+            parent=maps[actor]["social_learning_parent"];parent["day_key"]=key
+            parent["day"]=frame.day;parents[actor]=parent
+        end
+    elseif control["active"]===nothing
+        for actor in control["settings"].actors
+            learning_parent_close!(maps[actor],now,"public_lesson_ended")
+        end
+    end
+end
+
+configured_teaching_parent_engaged(station,map,actor,now)=configured_teaching_runtime_enabled(station) &&
+    station["social_teaching_runtime"]["last_prepare"]==now &&
+    actor in station["social_teaching_runtime"]["participants"] && learning_parent_active(map)!==nothing
+
+function configured_teaching_parent_plan(station,map,actor,now,w,yaw,rows,frame)
+    configured_teaching_parent_engaged(station,map,actor,now) || return nothing
+    parent=learning_parent_active(map)
+    control=station["social_teaching_runtime"]
+    review=learning_parent_review!(map,now)
+    # 暫定の継続/保留比較。親自身の残差だけを減点し、子候補の温度へ配らない。
+    # 見積内では再抽選しない。見積超過で継続価値が保留以下ならこの受講を閉じる。
+    if review.needs_review && review.score<=0
+        learning_parent_close!(map,now,"forecast_reconsidered")
+        # A deliberate withdrawal closes only the current pair's course. Defer
+        # the public-question cleanup until execute!, where states are present.
+        # Absence, approach and temporary bodily pauses create no withdrawal.
+        if control["active"]!==nothing
+            course=control["courses"][control["active"]];index=course["pair_index"]
+            if course["status"]=="active" && actor in course["actors"][index:index+1]
+                withdrawals=get!(() -> D(),control,"parent_withdrawals")
+                withdrawals[actor]=D("actor"=>actor,"course"=>control["active"],
+                    "parent_key"=>parent["key"],"us"=>now,"reason"=>"forecast_reconsidered")
+            end
+        end
+        return nothing
+    end
+    index=findfirst(==(actor),control["settings"].actors)
+    angle=360.0*(index-1)/length(control["settings"].actors)
+    radius=SOCIAL_LEARNING_PARENT_RULES.arrival_radius
+    # 教材位置に対する既知の受講位置。相手の未観測座標を追跡しない。
+    target=station["position"].+(radius*sind(angle),radius*cosd(angle))
+    dx,dz=target.-w.positions[actor];distance=hypot(dx,dz)
+    plan=D("action"=>"rest","method"=>"social_teaching_course:attend",
+        "configured_rule"=>"social_teaching_course","configured_observation"=>true,
+        "selection_mode"=>"configured","social_vocabulary_training"=>true,
+        "social_teaching_course"=>true,"learning_parent"=>true,"parent_goal"=>"learn",
+        "parent_key"=>parent["key"],"learning_stage"=>"listen")
+    if distance>SOCIAL_LEARNING_PARENT_RULES.arrival_tolerance
+        sn,cs=sincosd(yaw);forward=dx*sn+dz*cs;right=dx*cs-dz*sn
+        viable=filter(row->row["cost"]!==nothing && row["clear"],rows)
+        if isempty(viable)
+            merge!(plan,D("action"=>"scan","method"=>"social_teaching_course:look_for_access",
+                "scan_angle"=>SYMBOL_MEETING_RULES.view_turn_degrees,"learning_stage"=>"look"))
+        else
+            row=viable[argmin([hypot(forward-cosd(ANGLES[parse(Int,r["ref"])+1]),
+                right-sind(ANGLES[parse(Int,r["ref"])+1])) for r in viable])]
+            merge!(plan,D("action"=>"walk","method"=>"social_teaching_course:approach",
+                "direction"=>parse(Int,row["ref"]),"learning_stage"=>"approach",
+                "learning_target"=>D("forward"=>forward,"right"=>right,"distance"=>distance)))
+        end
+    elseif control["mode"]!="peer" && frame!==nothing && configured_teaching_runtime_direct_allowed(station,actor,frame)
+        turn=wrap_angle(atand(station["position"][1]-w.positions[actor][1],
+            station["position"][2]-w.positions[actor][2])-yaw)
+        plan["social_teaching_course"]=false
+        if abs(turn)>SYMBOL_MEETING_RULES.view_turn_degrees
+            merge!(plan,D("action"=>"scan","method"=>"social_teaching_course:look",
+                "scan_angle"=>clamp(turn,-90.,90.),"learning_stage"=>"look"))
+        end
+    end
+    plan
+end
 
 configured_teaching_runtime_enabled(station)=station!==nothing &&
     get(get(station,"social_teaching_runtime",D()),"enabled",false)
@@ -67,7 +166,7 @@ function configured_teaching_runtime_close!(course,states,now,reason)
 end
 
 function configured_teaching_runtime_prepare!(station,states,w,frame,now;
-        eligible=actor->true,night_start_us=SOCIAL_TEACHING_COURSE_RULES.day_us)
+        eligible=actor->true,awake=eligible,maps=nothing,night_start_us=SOCIAL_TEACHING_COURSE_RULES.day_us)
     configured_teaching_runtime_enabled(station) || return Set{String}()
     control=station["social_teaching_runtime"]
     control["last_prepare"]==now && return copy(control["participants"])
@@ -75,34 +174,50 @@ function configured_teaching_runtime_prepare!(station,states,w,frame,now;
     active=control["active"]
     if active!==nothing
         course=control["courses"][active]
-        if now>=course["finish_us"] || frame===nothing
+        if now>=course["finish_us"] || (frame===nothing && maps===nothing)
             configured_teaching_runtime_close!(course,states,now,"expired")
         end
         course["status"]=="active" || (control["active"]=nothing)
     end
-    frame===nothing && return Set{String}()
-    if control["active"]===nothing
-        frame.concept in SOCIAL_TEACHING_RUNTIME_TOPICS || return Set{String}()
+    maps!==nothing && configured_teaching_parent_prepare!(control,states,maps,w,station,frame,now;awake)
+    frame===nothing && control["active"]===nothing && return Set{String}()
+    if control["active"]===nothing && frame!==nothing && frame.concept in SOCIAL_TEACHING_RUNTIME_TOPICS
         key=string(frame.day)*":"*frame.concept
-        haskey(control["courses"],key) && return Set{String}()
-        leader=first(control["settings"].actors)
-        ref=configured_social_training_ref(states[leader],frame.concept)
-        known=ref!==nothing && configured_symbol_mb_known_expression(states[leader],ref)!==nothing
-        if known
-            day_us=control["settings"].day_us
-            finish_us=(frame.day-1)*day_us+min(day_us,night_start_us,SYMBOL_MEETING_RULES.duration_us)
-            course=configured_teaching_runtime_scope!(states,control["settings"].actors) do
-                configured_teaching_course_setup!(states,true;actors=control["settings"].actors,
-                    concept=frame.concept,source="initial-teaching-runtime:"*key,start_us=now,finish_us)
-            end
-            control["courses"][key]=course;control["active"]=key
+        if haskey(control["courses"],key)
+            # This episode is terminal; do not repeat its draw. Other public
+            # topics and the retained classroom parent may still be available.
+            control["mode"]="direct"
         else
-            control["mode"]="seed"
+            leader=first(control["settings"].actors)
+            ref=configured_social_training_ref(states[leader],frame.concept)
+            known=ref!==nothing && configured_symbol_mb_known_expression(states[leader],ref)!==nothing
+            if known
+                day_us=control["settings"].day_us
+                finish_us=(frame.day-1)*day_us+min(day_us,night_start_us,
+                    maps===nothing ? SYMBOL_MEETING_RULES.duration_us : day_us)
+                course=configured_teaching_runtime_scope!(states,control["settings"].actors) do
+                    configured_teaching_course_setup!(states,true;actors=control["settings"].actors,
+                        concept=frame.concept,source="initial-teaching-runtime:"*key,start_us=now,finish_us)
+                end
+                control["courses"][key]=course;control["active"]=key
+            else
+                control["mode"]="seed"
+            end
         end
     end
     control["active"]!==nothing && (control["mode"]="peer")
-    projected=configured_social_runtime_world(w,station)
+    projected=frame===nothing ? nothing : configured_social_runtime_world(w,station)
     for actor in control["settings"].actors
+        if maps!==nothing
+            parent=learning_parent_active(maps[actor])
+            parent===nothing && continue
+            if eligible(actor) && body_alive(w.bodies[actor]) && body_demand(w.bodies[actor])<=SOCIAL_LEARNING_PARENT_RULES.max_demand
+                push!(control["participants"],actor)
+            else
+                learning_parent_pause!(maps[actor],now,"body_sleep_work_or_obligation")
+            end
+            continue
+        end
         delta=w.positions[actor].-station["position"]
         eligible(actor) && body_alive(w.bodies[actor]) &&
             body_demand(w.bodies[actor])<=SYMBOL_MEETING_RULES.max_demand &&
@@ -122,8 +237,9 @@ function configured_teaching_runtime_direct_allowed(station,actor,frame)
     control["mode"]=="seed" && actor==first(control["settings"].actors)
 end
 
-function configured_teaching_runtime_plan(station,actor,now)
+function configured_teaching_runtime_plan(station,actor,now;map=nothing,w=nothing,yaw=0.,rows=nothing,frame=nothing)
     configured_teaching_runtime_enabled(station) || return nothing
+    map!==nothing && return configured_teaching_parent_plan(station,map,actor,now,w,yaw,rows,frame)
     control=station["social_teaching_runtime"]
     control["last_prepare"]==now && actor in control["participants"] || return nothing
     control["mode"] in ("seed","peer") || return nothing
@@ -140,6 +256,27 @@ function configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,fr
     control=station["social_teaching_runtime"]
     control["last_execute"]==now && return nothing
     control["last_execute"]=now
+    for actor in control["settings"].actors
+        plan=get(plans,actor,nothing)
+        parent=learning_parent_active(maps[actor])
+        (plan!==nothing && get(plan,"learning_parent",false)) || parent===nothing || parent["mode"]=="paused" ||
+            learning_parent_pause!(maps[actor],now,"final_plan_override")
+    end
+    if control["active"]!==nothing
+        course=control["courses"][control["active"]];index=course["pair_index"]
+        withdrawals=get(control,"parent_withdrawals",D())
+        for actor in course["actors"][index:index+1]
+            withdrawal=get(withdrawals,actor,nothing)
+            withdrawal===nothing && continue
+            withdrawal["course"]==control["active"] || continue
+            course["status"]=="active" || break
+            course["parent_withdrawal"]=deepcopy(withdrawal)
+            configured_teaching_runtime_close!(course,states,now,"parent_reconsidered")
+            delete!(withdrawals,actor)
+            control["active"]=nothing;control["mode"]="inactive"
+            return nothing
+        end
+    end
     # Direct instructor lessons also require the actual final classroom plan.
     for actor in control["settings"].actors
         plan=get(plans,actor,nothing)
@@ -167,6 +304,11 @@ function configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,fr
         configured_teaching_course_step!(course,states,maps,w,yaw,now;
             attending,illumination,visual_obstacles,lighting,relations)
     end
+    if result.status in ("role_swapped","completed")
+        parent=learning_parent_active(maps[learner])
+        parent!==nothing && learning_parent_confirm!(maps[learner],parent["key"],now,
+            D("source"=>course["source"]*":pair:"*string(index)*":use","self_use"=>true,"understood"=>true))
+    end
     if result.plan!==nothing
         scan=result.plan;actor=scan["actor"]
         # The ordinary executor applies relative scan_angle, not absolute yaw.
@@ -185,6 +327,8 @@ function configured_teaching_runtime_snapshot(station,day=nothing)
     for course in values(courses),record in course["records"]
         event=record["event"];counts[event]=get(counts,event,0)+1
     end
-    D("enabled"=>control["enabled"],"day"=>day,"courses"=>courses,"counts"=>counts,
+    parents=D(actor=>deepcopy(parent) for (actor,parent) in get(control,"learning_parents",D())
+        if day===nothing || get(parent,"day",nothing)==day)
+    D("enabled"=>control["enabled"],"day"=>day,"courses"=>courses,"counts"=>counts,"learning_parents"=>parents,
         "mode"=>control["mode"],"rule"=>"configured-initial-teaching-role-swap")
 end

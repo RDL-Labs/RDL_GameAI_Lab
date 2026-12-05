@@ -138,6 +138,77 @@ const TCR_TEST_RESULT=@testset "initial teaching course in normal LW" begin
         TCR_EVIDENCE["boundaries"]=Dict("final_plan_required"=>true,"relative_scan"=>true,
             "course_question_expired"=>true,"unrelated_question_preserved"=>true,"repair_scoped_to_classroom"=>true)
     end
+    @testset "parent withdrawal closes only its current pair and owned question" begin
+        classroom=social_training_fixture(;seed=97)
+        states=classroom.states;maps=classroom.maps;w=classroom.world;yaw=classroom.yaw
+        for actor in LW.IDS
+            w.bodies[actor]=LW.RDLBody.Body(10.,0.,100.,0.)
+        end
+        station=LW.D("actor"=>classroom.teacher,"position"=>w.positions[classroom.teacher],
+            "world"=>w,"internal_actor"=>first(LW.IDS))
+        spec=(social_vocabulary_training=true,negotiation_observation_learning=true,
+            social_teaching_course=true,social_vocabulary_training_days=5)
+        LW.configured_social_runtime_setup!(states,station,spec,TCR_CLOCK.day_us)
+        LW.configured_teaching_runtime_setup!(states,station,spec,TCR_CLOCK.day_us)
+        now=2TCR_CLOCK.day_us+LW.SYMBOL_MEETING_RULES.slot_us
+        frame=LW.configured_social_runtime_frame(station,now,TCR_CLOCK.day_us,5,"ひだまり")
+        leader,learner,other=LW.IDS[1:3]
+        @test LW.configured_social_training_observe!(states[leader],maps[leader],w,yaw[leader],frame.event,frame.demo;
+            illumination=1.,peer_ids=classroom.ids).learned
+        function withdrawal_frame(stamp;excluded=nothing)
+            current=LW.configured_social_runtime_frame(station,stamp,TCR_CLOCK.day_us,5,"ひだまり")
+            LW.configured_teaching_runtime_prepare!(station,states,w,current,stamp)
+            plans=LW.D(actor=>LW.configured_teaching_runtime_plan(station,actor,stamp) for actor in LW.IDS)
+            excluded===nothing || (plans[excluded]=LW.D("action"=>"walk","method"=>"not_arrived"))
+            current,plans
+        end
+        current,plans=withdrawal_frame(now+1_000_000;excluded=learner)
+        control=station["social_teaching_runtime"];course=control["courses"][control["active"]]
+        # Not enrolled or not arrived is not a withdrawal.
+        LW.configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,current,now+1_000_000;illumination=1.)
+        @test course["status"]=="active"
+        current,plans=withdrawal_frame(now+2_000_000)
+        @test LW.configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,current,now+2_000_000;illumination=1.).status=="lesson_unknown"
+        question=states[learner]["negotiation_repair"]["pending"]
+        unrelated=deepcopy(question)
+        unrelated["reaction"]=merge(unrelated["reaction"],(reference="ordinary-conversation",))
+        states[leader]["negotiation_repair"]["pending"]=unrelated
+
+        for actor in (leader,learner)
+            LW.learning_parent_begin!(maps[actor],"parent:$actor",now+2_000_000;forecast_seconds=1.,strength=1.)
+        end
+        LW.learning_parent_pause!(maps[learner],now+3_000_000,"body_sleep_work_or_obligation")
+        current,plans=withdrawal_frame(now+3_000_000;excluded=learner)
+        LW.configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,current,now+3_000_000;illumination=1.)
+        @test course["status"]=="active" && question["status"]=="pending"
+
+        # A different, later learner closing a parent does not cancel this pair.
+        LW.learning_parent_begin!(maps[other],"parent:$other",now+3_000_000;forecast_seconds=1.,strength=1.)
+        LW.learning_parent_step!(maps[other],"parent:$other",now+4_000_000;elapsed=3.)
+        current,plans=withdrawal_frame(now+4_000_000;excluded=learner)
+        @test LW.configured_teaching_runtime_plan(station,other,now+4_000_000;
+            map=maps[other],w,yaw=yaw[other],rows=Any[],frame=current)===nothing
+        LW.configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,current,now+4_000_000;illumination=1.)
+        @test course["status"]=="active" && question["status"]=="pending"
+
+        LW.learning_parent_step!(maps[learner],"parent:$learner",now+5_000_000;elapsed=3.)
+        current,plans=withdrawal_frame(now+5_000_000;excluded=learner)
+        @test LW.configured_teaching_runtime_plan(station,learner,now+5_000_000;
+            map=maps[learner],w,yaw=yaw[learner],rows=Any[],frame=current)===nothing
+        @test LW.learning_parent_active(maps[learner])===nothing
+        @test LW.learning_parent_active(maps[leader])!==nothing
+        LW.configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,current,now+5_000_000;illumination=1.)
+        @test course["status"]=="parent_reconsidered"
+        @test question["status"]=="parent_reconsidered"
+        @test unrelated["status"]=="pending"
+        @test control["active"]===nothing
+        @test LW.learning_parent_active(maps[leader])!==nothing
+        @test course["parent_withdrawal"]["actor"]==learner
+        @test LW.configured_social_training_ref(states[learner],frame.concept)===nothing
+        TCR_EVIDENCE["parent_withdrawal"]=Dict("same_tick_course_closed"=>true,
+            "course_question_closed"=>true,"unrelated_question_preserved"=>true,
+            "other_parent_retained"=>true,"absence_pause_and_other_pair_do_not_cancel"=>true)
+    end
     @testset "runtime setup is explicit and does not seed knowledge" begin
         actor=first(LW.IDS);state=LW.incidental_item_state(actor,97)
         states=Dict(actor=>state);station=LW.D()

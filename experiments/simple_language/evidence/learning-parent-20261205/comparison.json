@@ -1,0 +1,375 @@
+{
+  "threads": 1,
+  "day": 5,
+  "variants": {
+    "baseline": {
+      "runner": {
+        "gc_seconds": 11.378363,
+        "variant": "baseline",
+        "seconds": 152.1808488,
+        "bytes": 30273240759,
+        "ended_utc": "2026-12-05T11:20:00.179",
+        "original_checkpoint_unchanged": true,
+        "completed": true,
+        "started_utc": "2026-12-05T11:17:26.68",
+        "day": 5
+      },
+      "parents": {},
+      "measurement": {
+        "gc_seconds": 3.9456751,
+        "process_peak_rss_bytes": 3487232000,
+        "compilation_included": true,
+        "call_seconds": 113.9574291,
+        "allocated_bytes": 12598583090
+      },
+      "activity": {
+        "npc_c": {
+          "actions": {
+            "deposit": 1,
+            "discard_food": 0,
+            "process_food": 120,
+            "observe_salt_sample": 0,
+            "fish": 0,
+            "eat": 2,
+            "give": 0,
+            "walk": 105,
+            "pickup": 2,
+            "retrieve": 1,
+            "scan": 24,
+            "request": 0,
+            "rest": 17025
+          },
+          "body_demand": 0.011866795690757792,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 1
+          }
+        },
+        "npc_a": {
+          "actions": {
+            "refuse": 1,
+            "deposit": 1,
+            "discard_food": 0,
+            "process_food": 360,
+            "observe_salt_sample": 0,
+            "fish": 0,
+            "eat": 4,
+            "walk": 388,
+            "pickup": 2,
+            "retrieve": 4,
+            "scan": 40,
+            "give": 1,
+            "rest": 16479
+          },
+          "body_demand": 0.00984561251919398,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 13,
+            "returns": 13,
+            "unload_count": 1,
+            "unloaded_units": 1
+          }
+        },
+        "npc_b": {
+          "actions": {
+            "refuse": 0,
+            "deposit": 2,
+            "process_food": 120,
+            "observe_salt_sample": 0,
+            "fish": 0,
+            "eat": 3,
+            "give": 0,
+            "walk": 370,
+            "pickup": 2,
+            "retrieve": 2,
+            "scan": 52,
+            "request": 1,
+            "rest": 16728
+          },
+          "body_demand": 0.014470486056756542,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 9,
+            "returns": 9,
+            "unload_count": 2,
+            "unloaded_units": 2
+          }
+        },
+        "npc_d": {
+          "actions": {
+            "deposit": 2,
+            "discard_food": 0,
+            "process_food": 120,
+            "observe_salt_sample": 0,
+            "fish": 65,
+            "eat": 1,
+            "give": 0,
+            "walk": 135,
+            "pickup": 3,
+            "retrieve": 1,
+            "scan": 27,
+            "request": 0,
+            "rest": 16926
+          },
+          "body_demand": 0.2885806758513115,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 2,
+            "unloaded_units": 3
+          }
+        }
+      },
+      "course_counts": {
+        "expired": 1
+      },
+      "known_words": {
+        "npc_c": {
+          "request": "ほしい",
+          "offer": "わたせる"
+        },
+        "npc_a": {
+          "request": "ほしい",
+          "offer": "わたせる",
+          "exchange": "かわり"
+        },
+        "npc_b": {},
+        "npc_d": {}
+      },
+      "performance": {
+        "simulation_seconds": 56.205441,
+        "gc_seconds": 1.2585996,
+        "checkpoint_seconds": 0.3137574,
+        "total_seconds": 56.5191984,
+        "allocated_bytes": 7761069689
+      },
+      "original_day5_matches": {
+        "events": true,
+        "social_vocabulary_training": true,
+        "social_teaching_course": true,
+        "home_activity": true,
+        "counts": true,
+        "body": true
+      }
+    },
+    "parent": {
+      "runner": {
+        "gc_seconds": 12.159808,
+        "variant": "parent",
+        "seconds": 194.6306951,
+        "bytes": 44949594913,
+        "ended_utc": "2026-12-05T11:24:03.031",
+        "original_checkpoint_unchanged": true,
+        "completed": true,
+        "started_utc": "2026-12-05T11:20:48.079",
+        "day": 5
+      },
+      "parents": {
+        "npc_c": {
+          "energy": 0.04408602439025344,
+          "status": "achieved",
+          "elapsed": 120,
+          "active": null,
+          "confirmed": true,
+          "H": 0
+        },
+        "npc_a": {
+          "energy": 0.05688870248809508,
+          "status": "interrupted",
+          "elapsed": 120,
+          "active": null,
+          "confirmed": false,
+          "H": 0
+        },
+        "npc_b": {
+          "energy": 0.046095635933056656,
+          "status": "achieved",
+          "elapsed": 120,
+          "active": null,
+          "confirmed": true,
+          "H": 0
+        },
+        "npc_d": {
+          "energy": 0.0597938141963823,
+          "status": "achieved",
+          "elapsed": 120,
+          "active": null,
+          "confirmed": true,
+          "H": 0
+        }
+      },
+      "measurement": {
+        "gc_seconds": 5.2941978,
+        "process_peak_rss_bytes": 3618787328,
+        "compilation_included": true,
+        "call_seconds": 156.9903286,
+        "allocated_bytes": 26986299625
+      },
+      "activity": {
+        "npc_c": {
+          "actions": {
+            "deposit": 1,
+            "discard_food": 0,
+            "process_food": 240,
+            "observe_salt_sample": 0,
+            "fish": 0,
+            "eat": 2,
+            "give": 1,
+            "walk": 372,
+            "pickup": 1,
+            "retrieve": 3,
+            "scan": 55,
+            "request": 0,
+            "rest": 16605
+          },
+          "body_demand": 0.016514057049258297,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 6,
+            "returns": 6,
+            "unload_count": 1,
+            "unloaded_units": 1
+          }
+        },
+        "npc_a": {
+          "actions": {
+            "scan": 15,
+            "pickup": 1,
+            "observe_salt_sample": 0,
+            "rest": 17031,
+            "process_food": 0,
+            "walk": 228,
+            "eat": 1,
+            "discard_food": 0,
+            "fish": 0,
+            "deposit": 1,
+            "give": 1,
+            "retrieve": 2
+          },
+          "body_demand": 0.06376796496689485,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 3,
+            "returns": 3,
+            "unload_count": 1,
+            "unloaded_units": 1
+          }
+        },
+        "npc_b": {
+          "actions": {
+            "scan": 137,
+            "pickup": 0,
+            "observe_salt_sample": 0,
+            "rest": 17011,
+            "process_food": 120,
+            "walk": 10,
+            "eat": 1,
+            "refuse": 0,
+            "fish": 0,
+            "deposit": 0,
+            "give": 1,
+            "retrieve": 0
+          },
+          "body_demand": 0.18961789623070707,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 0,
+            "returns": 1,
+            "unload_count": 0,
+            "unloaded_units": 0
+          }
+        },
+        "npc_d": {
+          "actions": {
+            "deposit": 2,
+            "discard_food": 0,
+            "process_food": 120,
+            "observe_salt_sample": 0,
+            "fish": 0,
+            "eat": 1,
+            "give": 1,
+            "walk": 53,
+            "pickup": 1,
+            "retrieve": 1,
+            "scan": 264,
+            "request": 0,
+            "rest": 16837
+          },
+          "body_demand": 0.26282502797149426,
+          "alive": true,
+          "incapacitated": false,
+          "home": {
+            "departures": 2,
+            "returns": 2,
+            "unload_count": 2,
+            "unloaded_units": 2
+          }
+        }
+      },
+      "course_counts": {
+        "role_swapped": 6,
+        "lesson_unknown": 10,
+        "learned": 9,
+        "deferred": 1,
+        "completed": 3,
+        "teaching_selected": 9,
+        "orienting": 20
+      },
+      "known_words": {
+        "npc_c": {
+          "camp": "ひだまり",
+          "request": "ほしい",
+          "accept": "いい",
+          "decline": "いや",
+          "offer": "わたせる",
+          "exchange": "かわり"
+        },
+        "npc_a": {
+          "camp": "ひだまり",
+          "request": "ほしい",
+          "accept": "いい",
+          "decline": "いや",
+          "offer": "わたせる",
+          "wait": "まつ",
+          "exchange": "かわり"
+        },
+        "npc_b": {
+          "camp": "ひだまり",
+          "request": "ほしい",
+          "accept": "いい",
+          "decline": "いや",
+          "offer": "わたせる",
+          "exchange": "かわり"
+        },
+        "npc_d": {
+          "camp": "ひだまり",
+          "request": "ほしい",
+          "accept": "いい",
+          "decline": "いや",
+          "offer": "わたせる",
+          "exchange": "かわり"
+        }
+      },
+      "performance": {
+        "simulation_seconds": 98.2415451,
+        "gc_seconds": 2.6539406,
+        "checkpoint_seconds": 0.3028151,
+        "total_seconds": 98.5443602,
+        "allocated_bytes": 22123611781
+      },
+      "original_day5_matches": null
+    }
+  },
+  "original_checkpoint_sha256": "7e4bdf6f7b615e2b6583eaa4fee34a60be26ce16fa568891aca0d4d8e64d739a"
+}
