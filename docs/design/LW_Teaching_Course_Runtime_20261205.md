@@ -66,3 +66,8 @@ Windows長期実行は既存`run_julia_scheduled.ps1`を使う。
 全内部キーの一般的完全一致を保証する検査ではない。全CIは未実行。
 
 10日は別途、通常時計・4体で実行する。結果は完了後に追記する。
+
+実行中に読出し側を監査し、`negotiation_language`共通チャンネルへ入る課程の練習発話が
+通常交渉の語別使用数へ混ざる箇所を修正した。集計v2は全チャンネル累計/欠落検査を保持し、
+通常交渉sourceだけの語別使用と`normal_totals_from_saved_records`を分ける。35項目PASS。
+実行中の凍結ソース/解析器は変更せず、完了後に別の`negotiation-normal-only.json`として再集計する。

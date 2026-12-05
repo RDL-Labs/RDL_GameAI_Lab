@@ -85,8 +85,9 @@ function counter_coverage(counters,records)
 end
 
 function actor_report(result,actor,receipts,symbol_receipts,day_us,training_days)
-    own=sort!([receipt for (key,receipt) in receipts if key[1]==actor];
+    channel_own=sort!([receipt for (key,receipt) in receipts if key[1]==actor];
         by=row->(Int(row["us"]),String(row["event"]),String(row["source"])))
+    own=filter(row->normal_source(row["source"]),channel_own)
     symbol_own=sort!([receipt for (key,receipt) in symbol_receipts if key[1]==actor];
         by=row->(Int(row["us"]),String(row["role"]),String(row["source"]),String(row["word"])))
     symbol_normal=[row for row in symbol_own if normal_source(row["source"])]
@@ -100,7 +101,7 @@ function actor_report(result,actor,receipts,symbol_receipts,day_us,training_days
         delta=Dict(event=>Int(get(current,event,0))-get(previous,event,0) for event in EVENTS)
         any(value->value<0,values(delta)) && error("negotiation counters decreased: $actor day $day")
         previous=Dict(event=>Int(get(current,event,0)) for event in EVENTS)
-        rows=filter(row->day_of(row["us"],day_us)==day,own)
+        rows=filter(row->day_of(row["us"],day_us)==day,channel_own)
         readout=known(snapshot,actor);retention=Dict{String,Any}()
         for concept in CONCEPTS
             word=getv(readout,concept)
@@ -111,6 +112,7 @@ function actor_report(result,actor,receipts,symbol_receipts,day_us,training_days
         day in CHECKPOINT_DAYS && (checkpoints[string(day)]=retention)
         push!(daily,Dict("day"=>day,"cumulative_counts"=>previous,"count_delta"=>delta,
             "saved_records"=>count_receipts(rows),"coverage"=>counter_coverage(delta,rows),
+            "normal_saved_records"=>count_receipts(filter(row->normal_source(row["source"]),rows)),
             "retention"=>retention,"sleep_reviews"=>reviews[day]))
     end
     final_counters=getv(channel(result,actor),"counts",isempty(daily) ? Dict() : daily[end]["cumulative_counts"])
@@ -171,8 +173,10 @@ function actor_report(result,actor,receipts,symbol_receipts,day_us,training_days
                 later!==nothing && getv(later,"active",true) && getv(later,"support",0)>0))
     end
     Dict("channel_present"=>channel(result,actor)!==nothing,
-        "cumulative_counts"=>final_counters,"coverage"=>counter_coverage(final_counters,own),
-        "saved_record_counts"=>count_receipts(own),"concepts"=>usage,"checkpoints"=>checkpoints,
+        "cumulative_counts"=>final_counters,"coverage"=>counter_coverage(final_counters,channel_own),
+        "saved_record_counts"=>count_receipts(channel_own),"normal_saved_record_counts"=>count_receipts(own),
+        "excluded_non_negotiation_records"=>filter(row->!normal_source(row["source"]),channel_own),
+        "concepts"=>usage,"checkpoints"=>checkpoints,
         "daily"=>daily,"examples"=>examples,"normal_symbol_usage_receipts"=>symbol_normal,
         "written_symbol_receipts_saved"=>length(symbol_written),"sleep_followups"=>sleep_followups,
         "saved_negotiation_records"=>own)
@@ -205,13 +209,16 @@ function analyze_document(result,input;run="")
         for key in ("saved_spoken","saved_interpreted_as_concept","saved_unexpressed","post_training_spoken","post_training_interpreted")) for concept in CONCEPTS)
     complete=all(row["coverage"][event]["complete"] for row in values(actor_rows) for event in EVENTS)
     recorded_actors=[actor for actor in actors if actor_rows[actor]["channel_present"]]
-    Dict("schema"=>"negotiation-language-use-retention-v1","run"=>run,"days"=>length(result["daily"]),
+    normal_totals=Dict(event=>sum(Int(get(row["normal_saved_record_counts"]["events"],event,0)) for row in values(actor_rows)) for event in EVENTS)
+    Dict("schema"=>"negotiation-language-use-retention-v2","run"=>run,"days"=>length(result["daily"]),
         "day_us"=>day_us,"training_days"=>training_days,"totals"=>totals,
+        "totals_scope"=>"all communication channel sources, including classroom practice",
+        "normal_totals_from_saved_records"=>normal_totals,
         "actors_with_negotiation_channel"=>recorded_actors,
         "concept_totals_from_saved_records"=>concept_totals,"all_record_coverage_complete"=>complete,
         "concept_counts_are_lower_bounds"=>!complete,"actors"=>actor_rows,"trade"=>trade_report(result,day_us),
         "notes"=>[
-            "Negotiation counts are cumulative deltas; snapshots are not summed. Ordinary/future negotiation sources exclude lessons, diaries and teacher meetings.",
+            "Channel counters/coverage include classroom practice and use cumulative deltas, not snapshot sums. Concept usage and normal saved counts filter ordinary/future negotiation sources, excluding lessons, diaries and teacher meetings.",
             "Records are deduplicated by owner/event/source/peer. Coverage is checked against cumulative and daily counters; incomplete concept-specific counts are lower bounds.",
             "Received/interpretation is not acceptance or transfer. Speaker intent and listener interpretation are reported separately; a wrong interpretation is possible.",
             "Nameability is the saved owner-local known_words readout. Missing names do not prove deletion of every relation or unknownness of every word form.",

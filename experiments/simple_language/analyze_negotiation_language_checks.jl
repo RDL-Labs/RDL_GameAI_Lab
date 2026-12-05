@@ -54,6 +54,21 @@ end
     @test only(actor["sleep_followups"])["active_at_next_review_day_end"]
     @test actor["daily"][1]["retention"]["exchange"]["ref"]==f.ref
 
+    classroom=deepcopy(f.result)
+    lesson=NLA_D("event"=>"spoken","us"=>20,"source"=>"initial-teaching-runtime:1:exchange:pair:1:prompt",
+        "peer"=>"npc_b","intent"=>"exchange","text"=>"かわり","status"=>"unknown")
+    for snapshot in Iterators.flatten((classroom["daily"],(classroom,)))
+        comm=snapshot["incidental_items"][f.actor]["negotiation_language"]
+        comm["counts"]["spoken"]+=1;push!(comm["records"],deepcopy(lesson))
+    end
+    separated=NLA.analyze_document(classroom,f.input)
+    @test separated["totals"]["spoken"]==4
+    @test separated["normal_totals_from_saved_records"]["spoken"]==3
+    @test separated["concept_totals_from_saved_records"]["exchange"]["saved_spoken"]==3
+    @test length(separated["actors"][f.actor]["excluded_non_negotiation_records"])==1
+    @test separated["all_record_coverage_complete"]
+    @test separated["actors"][f.actor]["daily"][1]["normal_saved_records"]["events"]["spoken"]==1
+
     truncated=deepcopy(f.result)
     empty!(truncated["daily"][2]["incidental_items"][f.actor]["negotiation_language"]["records"])
     incomplete=NLA.analyze_document(truncated,f.input)
