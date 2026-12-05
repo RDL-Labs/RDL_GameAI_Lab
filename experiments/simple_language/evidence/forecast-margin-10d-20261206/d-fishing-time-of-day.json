@@ -1,0 +1,3592 @@
+{
+  "schema": "d-fishing-time-of-day-v1",
+  "reports": {
+    "baseline": {
+      "root": "C:/Users/ken_m/Documents/Codex/learning-parent-lw-10d-20261205",
+      "clock": {
+        "real_seconds_per_world_second": 5,
+        "profile": "human_scale_v1",
+        "phase_boundaries_us": [
+          60000000,
+          8640000000,
+          11520000000,
+          17280000000
+        ],
+        "reserve_rate_scale": 0.003703703703703704,
+        "strain_rate_scale": 0.016666666666666666,
+        "real_m_per_world_m": 10,
+        "sleep_rest_us": 2880000000,
+        "authority": "simulation calibration, not human physiology",
+        "day_us": 17280000000,
+        "quiet_night_us": 14400000000
+      },
+      "dayRows": [
+        {
+          "day": 1,
+          "fish_ticks": 180,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 179,
+            "no_catch": 1
+          },
+          "event_phases": {
+            "exploration": 180
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 2,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 3,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 4,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 5,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 6,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 7,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 8,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 9,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 10,
+          "fish_ticks": 360,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 358,
+            "no_catch": 1,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "exploration": 360
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        }
+      ],
+      "bouts": [
+        {
+          "start_us": 3809000000,
+          "end_us": 3989000000,
+          "start": {
+            "day": 1,
+            "local_second": 3809,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 1,
+            "local_second": 3989,
+            "is_night": false
+          },
+          "seconds": 180,
+          "status_ticks": {
+            "fishing": 179,
+            "no_catch": 1
+          },
+          "event_phases": {
+            "exploration": 180
+          },
+          "methods": {
+            "configured_fishing_trial": 180
+          },
+          "before": [
+            {
+              "day": 1,
+              "local_second": 3806,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_-45",
+              "selection_mode": "probabilistic_H",
+              "us": 3806000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 1,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3807,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_0",
+              "selection_mode": "probabilistic_H",
+              "us": 3807000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 1,
+              "local_second": 3989,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "survey",
+              "selection_mode": "probabilistic_H",
+              "us": 3989000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": null,
+              "action": "scan",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3990,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:shape:orange:6",
+              "selection_mode": "probabilistic_H",
+              "us": 3990000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3991,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:shape:orange:6",
+              "selection_mode": "probabilistic_H",
+              "us": 3991000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 1,
+              "local_second": 3809,
+              "is_night": false,
+              "configured_rule": "fishing_training_trial",
+              "landmark_color": null,
+              "method": "configured_fishing_trial",
+              "selection_mode": null,
+              "us": 3809000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3988,
+              "is_night": false,
+              "configured_rule": "fishing_training_trial",
+              "landmark_color": null,
+              "method": "configured_fishing_trial",
+              "selection_mode": null,
+              "us": 3988000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        },
+        {
+          "start_us": 162902000000,
+          "end_us": 163262000000,
+          "start": {
+            "day": 10,
+            "local_second": 7382,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 10,
+            "local_second": 7742,
+            "is_night": false
+          },
+          "seconds": 360,
+          "status_ticks": {
+            "fishing": 358,
+            "no_catch": 1,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "exploration": 360
+          },
+          "methods": {
+            "fish": 360
+          },
+          "before": [
+            {
+              "day": 10,
+              "local_second": 7362,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_45",
+              "selection_mode": "probabilistic_H",
+              "us": 162882000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 7363,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_45",
+              "selection_mode": "probabilistic_H",
+              "us": 162883000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 10,
+              "local_second": 7742,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "ground_2514",
+              "selection_mode": "probabilistic_H",
+              "us": 163262000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 7743,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "relation:home:green,gray,green,orange/30b28097d7866e7c:45",
+              "selection_mode": "probabilistic_H",
+              "us": 163263000000,
+              "route": "home:green,gray,green,orange/30b28097d7866e7c",
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 7744,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_-45",
+              "selection_mode": "probabilistic_H",
+              "us": 163264000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 1,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 10,
+              "local_second": 7382,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 162902000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 7561,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 163081000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 7562,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 163082000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 7741,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 163261000000,
+              "route": null,
+              "status": "picked_up",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        }
+      ],
+      "retained_fishing_trials": [
+        {
+          "H": 0,
+          "site": 23,
+          "predecessor": null,
+          "method": "fishing",
+          "observed_keys": [
+            "fishing:23",
+            "fishing:22"
+          ],
+          "published_elapsed": 380,
+          "evidence": "picked_up",
+          "energy": 0.4187093254825527,
+          "forecast": 3437.8132996313616,
+          "published_success": true,
+          "last_us": 163261000000,
+          "uncertainty": 0.9470247526491439,
+          "goal": "acquired_food",
+          "key": "fishing:23",
+          "published_energy": 0.4187093254825527,
+          "sensitivity": 1,
+          "total_seconds": 3685.8132996313616,
+          "id": 49,
+          "status": "achieved",
+          "elapsed": 380,
+          "last_clock": {
+            "day": 10,
+            "local_second": 7741,
+            "is_night": false
+          }
+        }
+      ],
+      "capacity_near_long_fishing": []
+    },
+    "current": {
+      "root": "C:/Users/ken_m/Documents/Codex/forecast-margin-lw-10d-20261206",
+      "clock": {
+        "real_seconds_per_world_second": 5,
+        "profile": "human_scale_v1",
+        "phase_boundaries_us": [
+          60000000,
+          8640000000,
+          11520000000,
+          17280000000
+        ],
+        "reserve_rate_scale": 0.003703703703703704,
+        "strain_rate_scale": 0.016666666666666666,
+        "real_m_per_world_m": 10,
+        "sleep_rest_us": 2880000000,
+        "authority": "simulation calibration, not human physiology",
+        "day_us": 17280000000,
+        "quiet_night_us": 14400000000
+      },
+      "dayRows": [
+        {
+          "day": 1,
+          "fish_ticks": 180,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 179,
+            "no_catch": 1
+          },
+          "event_phases": {
+            "exploration": 180
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 2,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 3,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 4,
+          "fish_ticks": 360,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 358,
+            "no_catch": 1,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "exploration": 360
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 5,
+          "fish_ticks": 488,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 486,
+            "no_catch": 2
+          },
+          "event_phases": {
+            "exploration": 488
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 6,
+          "fish_ticks": 604,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 601,
+            "no_catch": 3
+          },
+          "event_phases": {
+            "orientation": 43,
+            "exploration": 561
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 7,
+          "fish_ticks": 540,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 537,
+            "no_catch": 2,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "orientation": 44,
+            "exploration": 496
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 8,
+          "fish_ticks": 720,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 716,
+            "no_catch": 3,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "orientation": 44,
+            "exploration": 676
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 9,
+          "fish_ticks": 0,
+          "night_fish_ticks": 0,
+          "status_ticks": {},
+          "event_phases": {},
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        },
+        {
+          "day": 10,
+          "fish_ticks": 4462,
+          "night_fish_ticks": 0,
+          "status_ticks": {
+            "fishing": 4438,
+            "no_catch": 24
+          },
+          "event_phases": {
+            "orientation": 42,
+            "exploration": 4420
+          },
+          "night": {
+            "distance": 0,
+            "inside_ticks": 5760,
+            "outside_ticks": 0,
+            "counts": {
+              "sleep": 5759,
+              "rest": 1
+            },
+            "cognition": {
+              "normal": 1,
+              "sleep": 5759
+            }
+          }
+        }
+      ],
+      "bouts": [
+        {
+          "start_us": 3809000000,
+          "end_us": 3989000000,
+          "start": {
+            "day": 1,
+            "local_second": 3809,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 1,
+            "local_second": 3989,
+            "is_night": false
+          },
+          "seconds": 180,
+          "status_ticks": {
+            "fishing": 179,
+            "no_catch": 1
+          },
+          "event_phases": {
+            "exploration": 180
+          },
+          "methods": {
+            "configured_fishing_trial": 180
+          },
+          "before": [
+            {
+              "day": 1,
+              "local_second": 3806,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_-45",
+              "selection_mode": "probabilistic_H",
+              "us": 3806000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 1,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3807,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_0",
+              "selection_mode": "probabilistic_H",
+              "us": 3807000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 1,
+              "local_second": 3989,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "survey",
+              "selection_mode": "probabilistic_H",
+              "us": 3989000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": null,
+              "action": "scan",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3990,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:shape:orange:6",
+              "selection_mode": "probabilistic_H",
+              "us": 3990000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3991,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:shape:orange:6",
+              "selection_mode": "probabilistic_H",
+              "us": 3991000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 1,
+              "local_second": 3809,
+              "is_night": false,
+              "configured_rule": "fishing_training_trial",
+              "landmark_color": null,
+              "method": "configured_fishing_trial",
+              "selection_mode": null,
+              "us": 3809000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 1,
+              "local_second": 3988,
+              "is_night": false,
+              "configured_rule": "fishing_training_trial",
+              "landmark_color": null,
+              "method": "configured_fishing_trial",
+              "selection_mode": null,
+              "us": 3988000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        },
+        {
+          "start_us": 53796000000,
+          "end_us": 54156000000,
+          "start": {
+            "day": 4,
+            "local_second": 1956,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 4,
+            "local_second": 2316,
+            "is_night": false
+          },
+          "seconds": 360,
+          "status_ticks": {
+            "fishing": 358,
+            "no_catch": 1,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "exploration": 360
+          },
+          "methods": {
+            "fish": 360
+          },
+          "before": [
+            {
+              "day": 4,
+              "local_second": 1934,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_90",
+              "selection_mode": "probabilistic_H",
+              "us": 53774000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 4,
+              "local_second": 1935,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_90",
+              "selection_mode": "probabilistic_H",
+              "us": 53775000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 4,
+              "local_second": 2316,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "mb_chunk:home:af40c0b0b71d9a4e",
+              "selection_mode": "probabilistic_H",
+              "us": 54156000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 4,
+              "local_second": 2317,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "skyline_home",
+              "selection_mode": "probabilistic_H",
+              "us": 54157000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 4,
+              "local_second": 2318,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "skyline_home",
+              "selection_mode": "probabilistic_H",
+              "us": 54158000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 4,
+              "local_second": 1956,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 53796000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 4,
+              "local_second": 2135,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 53975000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 4,
+              "local_second": 2136,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 53976000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 4,
+              "local_second": 2315,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 54155000000,
+              "route": null,
+              "status": "picked_up",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        },
+        {
+          "start_us": 71605000000,
+          "end_us": 72093000000,
+          "start": {
+            "day": 5,
+            "local_second": 2485,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 5,
+            "local_second": 2973,
+            "is_night": false
+          },
+          "seconds": 488,
+          "status_ticks": {
+            "fishing": 486,
+            "no_catch": 2
+          },
+          "event_phases": {
+            "exploration": 488
+          },
+          "methods": {
+            "fish": 488
+          },
+          "before": [
+            {
+              "day": 5,
+              "local_second": 2464,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:light:bright:6",
+              "selection_mode": "probabilistic_H",
+              "us": 71584000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "scan",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 5,
+              "local_second": 2465,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_0",
+              "selection_mode": "probabilistic_H",
+              "us": 71585000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 5,
+              "local_second": 2973,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "survey",
+              "selection_mode": "probabilistic_H",
+              "us": 72093000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": null,
+              "action": "scan",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 5,
+              "local_second": 2974,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "mb_chunk:home:de77d497d0910da4",
+              "selection_mode": "probabilistic_H",
+              "us": 72094000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 5,
+              "local_second": 2975,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "goal_arrival:home",
+              "selection_mode": "probabilistic_H",
+              "us": 72095000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 5,
+              "local_second": 2485,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 71605000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 5,
+              "local_second": 2664,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 71784000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 5,
+              "local_second": 2665,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 71785000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 5,
+              "local_second": 2844,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 71964000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 5,
+              "local_second": 2845,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 71965000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        },
+        {
+          "start_us": 86417000000,
+          "end_us": 87021000000,
+          "start": {
+            "day": 6,
+            "local_second": 17,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 6,
+            "local_second": 621,
+            "is_night": false
+          },
+          "seconds": 604,
+          "status_ticks": {
+            "fishing": 601,
+            "no_catch": 3
+          },
+          "event_phases": {
+            "orientation": 43,
+            "exploration": 561
+          },
+          "methods": {
+            "fish": 604
+          },
+          "before": [
+            {
+              "day": 6,
+              "local_second": 15,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "reposition_45",
+              "selection_mode": "probabilistic_H",
+              "us": 86415000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 16,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "goal_arrival:food",
+              "selection_mode": "probabilistic_H",
+              "us": 86416000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 1,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 6,
+              "local_second": 621,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "mb_chunk:home:e6109149ea528646",
+              "selection_mode": "probabilistic_H",
+              "us": 87021000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 622,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "mb_recheck:home:e6109149ea528646",
+              "selection_mode": "probabilistic_H",
+              "us": 87022000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": null,
+              "action": "scan",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 624,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:light:dim:3",
+              "selection_mode": "probabilistic_H",
+              "us": 87024000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 6,
+              "local_second": 17,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86417000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 60,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86460000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 196,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86596000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 197,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86597000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 376,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86776000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 377,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86777000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 556,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86956000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 6,
+              "local_second": 557,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 86957000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        },
+        {
+          "start_us": 103696000000,
+          "end_us": 104236000000,
+          "start": {
+            "day": 7,
+            "local_second": 16,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 7,
+            "local_second": 556,
+            "is_night": false
+          },
+          "seconds": 540,
+          "status_ticks": {
+            "fishing": 537,
+            "no_catch": 2,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "orientation": 44,
+            "exploration": 496
+          },
+          "methods": {
+            "fish": 540
+          },
+          "before": [
+            {
+              "day": 7,
+              "local_second": 14,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_45",
+              "selection_mode": "probabilistic_H",
+              "us": 103694000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 15,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_0",
+              "selection_mode": "probabilistic_H",
+              "us": 103695000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 7,
+              "local_second": 556,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:sky:gray:-2",
+              "selection_mode": "probabilistic_H",
+              "us": 104236000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 1,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 557,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:sky:gray:-2",
+              "selection_mode": "probabilistic_H",
+              "us": 104237000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 560,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:sky:gray:-2",
+              "selection_mode": "probabilistic_H",
+              "us": 104240000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 7,
+              "local_second": 16,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 103696000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 60,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 103740000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 195,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 103875000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 196,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 103876000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 375,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 104055000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 376,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 104056000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 7,
+              "local_second": 555,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 104235000000,
+              "route": null,
+              "status": "picked_up",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        },
+        {
+          "start_us": 120976000000,
+          "end_us": 121696000000,
+          "start": {
+            "day": 8,
+            "local_second": 16,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 8,
+            "local_second": 736,
+            "is_night": false
+          },
+          "seconds": 720,
+          "status_ticks": {
+            "fishing": 716,
+            "no_catch": 3,
+            "picked_up": 1
+          },
+          "event_phases": {
+            "orientation": 44,
+            "exploration": 676
+          },
+          "methods": {
+            "fish": 720
+          },
+          "before": [
+            {
+              "day": 8,
+              "local_second": 13,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_45",
+              "selection_mode": "probabilistic_H",
+              "us": 120973000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 14,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_0",
+              "selection_mode": "probabilistic_H",
+              "us": 120974000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 8,
+              "local_second": 736,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "relation:home:green,gray,green,orange/30b28097d7866e7c:90",
+              "selection_mode": "probabilistic_H",
+              "us": 121696000000,
+              "route": "home:green,gray,green,orange/30b28097d7866e7c",
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 4,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 737,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:sky:gray:1",
+              "selection_mode": "probabilistic_H",
+              "us": 121697000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 748,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "cue:sky:gray:1",
+              "selection_mode": "probabilistic_H",
+              "us": 121708000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 3,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 8,
+              "local_second": 16,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 120976000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 60,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121020000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 195,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121155000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 196,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121156000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 375,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121335000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 376,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121336000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 555,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121515000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 556,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121516000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 8,
+              "local_second": 735,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 121695000000,
+              "route": null,
+              "status": "picked_up",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        },
+        {
+          "start_us": 155538000000,
+          "end_us": 160000000000,
+          "start": {
+            "day": 10,
+            "local_second": 18,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 10,
+            "local_second": 4480,
+            "is_night": false
+          },
+          "seconds": 4462,
+          "status_ticks": {
+            "fishing": 4438,
+            "no_catch": 24
+          },
+          "event_phases": {
+            "orientation": 42,
+            "exploration": 4420
+          },
+          "methods": {
+            "fish": 4462
+          },
+          "before": [
+            {
+              "day": 10,
+              "local_second": 15,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "step_0",
+              "selection_mode": "probabilistic_H",
+              "us": 155535000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 17,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "goal_arrival:food",
+              "selection_mode": "probabilistic_H",
+              "us": 155537000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            }
+          ],
+          "after": [
+            {
+              "day": 10,
+              "local_second": 4480,
+              "is_night": false,
+              "configured_rule": "activity_capacity",
+              "landmark_color": null,
+              "method": "capacity_sleep_start",
+              "selection_mode": null,
+              "us": 160000000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "rest",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 4481,
+              "is_night": false,
+              "method": "capacity_sleep",
+              "us": 160001000000,
+              "status": "performed",
+              "position": [
+                10.463429849852918,
+                2.9078354046709793
+              ],
+              "action": "rest",
+              "actor": "npc_d",
+              "phase": "sleep",
+              "configured_rule": "activity_capacity"
+            },
+            {
+              "day": 10,
+              "local_second": 5200,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "opening:0",
+              "selection_mode": "probabilistic_H",
+              "us": 160720000000,
+              "route": null,
+              "status": "performed",
+              "purpose_family": "home",
+              "direction": 2,
+              "action": "walk",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ],
+          "receipts": [
+            {
+              "day": 10,
+              "local_second": 18,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 155538000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "orientation",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 60,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 155580000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 197,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 155717000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 198,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 155718000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 377,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 155897000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 378,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 155898000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 557,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156077000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 558,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156078000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 737,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156257000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 738,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156258000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 917,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156437000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 918,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156438000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1097,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156617000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1098,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156618000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1277,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156797000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1278,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156798000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1457,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156977000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1458,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 156978000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1637,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157157000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1638,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157158000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1817,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157337000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1818,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157338000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1997,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157517000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 1998,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157518000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2177,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157697000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2178,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157698000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2357,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157877000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2358,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 157878000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2537,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158057000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2538,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158058000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2717,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158237000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2718,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158238000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2897,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158417000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 2898,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158418000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3077,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158597000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3078,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158598000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3257,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158777000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3258,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158778000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3437,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158957000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3438,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 158958000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3617,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159137000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3618,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159138000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3797,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159317000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3798,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159318000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3977,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159497000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 3978,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159498000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 4157,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159677000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 4158,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159678000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 4337,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159857000000,
+              "route": null,
+              "status": "no_catch",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            },
+            {
+              "day": 10,
+              "local_second": 4338,
+              "is_night": false,
+              "configured_rule": null,
+              "landmark_color": null,
+              "method": "fish",
+              "selection_mode": null,
+              "us": 159858000000,
+              "route": null,
+              "status": "fishing",
+              "purpose_family": "food",
+              "direction": null,
+              "action": "fish",
+              "actor": "npc_d",
+              "phase": "exploration",
+              "target": null
+            }
+          ]
+        }
+      ],
+      "retained_fishing_trials": [
+        {
+          "time_learned": true,
+          "H": 0,
+          "site": 22,
+          "time_model_key": "fishing:22:time:11",
+          "predecessor": null,
+          "observed_keys": [
+            "pickup:17",
+            "fishing:23",
+            "fishing:22"
+          ],
+          "method": "fishing",
+          "published_elapsed": 382,
+          "time_forecast": {
+            "nominal_seconds": 3437.8132996313616,
+            "upper_seconds": 5156.719949447042,
+            "lower_seconds": 1718.9066498156808,
+            "margin_seconds": 1718.9066498156808,
+            "center_seconds": 3437.8132996313616
+          },
+          "evidence": "picked_up",
+          "energy": 0.44016117804198984,
+          "forecast": 3437.8132996313616,
+          "published_success": true,
+          "last_us": 54155000000,
+          "uncertainty": 0.9470247526491439,
+          "goal": "acquired_food",
+          "key": "fishing:22",
+          "published_energy": 0.44016117804198984,
+          "sensitivity": 1,
+          "total_seconds": 3685.8132996313616,
+          "id": 19,
+          "status": "achieved",
+          "elapsed": 382,
+          "last_clock": {
+            "day": 4,
+            "local_second": 2315,
+            "is_night": false
+          }
+        },
+        {
+          "time_learned": true,
+          "H": 0,
+          "site": 22,
+          "time_model_key": "fishing:22:time:10",
+          "predecessor": null,
+          "observed_keys": [
+            "fishing:23",
+            "fishing:22"
+          ],
+          "method": "fishing",
+          "published_elapsed": 508,
+          "time_forecast": {
+            "nominal_seconds": 1273.1365572482694,
+            "upper_seconds": 1909.7048358724041,
+            "lower_seconds": 636.5682786241347,
+            "margin_seconds": 636.5682786241348,
+            "center_seconds": 1273.1365572482694
+          },
+          "evidence": "parent_purpose_changed",
+          "energy": 0.542592841195642,
+          "forecast": 1273.1365572482694,
+          "last_us": 72092000000,
+          "uncertainty": 0.8540307649286888,
+          "goal": "acquired_food",
+          "key": "fishing:22",
+          "published_energy": 0.542592841195642,
+          "sensitivity": 1,
+          "total_seconds": 1521.1365572482694,
+          "id": 23,
+          "status": "interrupted",
+          "elapsed": 508,
+          "last_clock": {
+            "day": 5,
+            "local_second": 2972,
+            "is_night": false
+          }
+        },
+        {
+          "time_learned": true,
+          "H": 0,
+          "site": 22,
+          "time_model_key": "fishing:22:time:10",
+          "predecessor": null,
+          "observed_keys": [
+            "fishing:22",
+            "fishing:23",
+            "fishing:21",
+            "fishing:20"
+          ],
+          "method": "fishing",
+          "published_elapsed": 621,
+          "time_forecast": {
+            "nominal_seconds": 1493.0784587624012,
+            "upper_seconds": 2239.6176881436018,
+            "lower_seconds": 746.5392293812006,
+            "margin_seconds": 746.5392293812006,
+            "center_seconds": 1493.0784587624012
+          },
+          "evidence": "parent_purpose_changed",
+          "energy": 0.6308953942402127,
+          "forecast": 1493.0784587624012,
+          "last_us": 87020000000,
+          "uncertainty": 0.8761250647447437,
+          "goal": "acquired_food",
+          "key": "fishing:22",
+          "published_energy": 0.6308953942402127,
+          "sensitivity": 1,
+          "total_seconds": 1741.0784587624012,
+          "id": 29,
+          "status": "interrupted",
+          "elapsed": 621,
+          "last_clock": {
+            "day": 6,
+            "local_second": 620,
+            "is_night": false
+          }
+        },
+        {
+          "time_learned": true,
+          "H": 0,
+          "site": 22,
+          "time_model_key": "fishing:22:time:10",
+          "predecessor": null,
+          "observed_keys": [
+            "fishing:22",
+            "fishing:23",
+            "fishing:21",
+            "fishing:20"
+          ],
+          "method": "fishing",
+          "published_elapsed": 556,
+          "time_forecast": {
+            "nominal_seconds": 1819.611218745491,
+            "upper_seconds": 2729.4168281182365,
+            "lower_seconds": 909.8056093727455,
+            "margin_seconds": 909.8056093727455,
+            "center_seconds": 1819.611218745491
+          },
+          "evidence": "picked_up",
+          "energy": 0.5662441735306061,
+          "forecast": 1819.611218745491,
+          "published_success": true,
+          "last_us": 104235000000,
+          "uncertainty": 0.8988543126139157,
+          "goal": "acquired_food",
+          "key": "fishing:22",
+          "published_energy": 0.5662441735306061,
+          "sensitivity": 1,
+          "total_seconds": 2067.611218745491,
+          "id": 31,
+          "status": "achieved",
+          "elapsed": 556,
+          "last_clock": {
+            "day": 7,
+            "local_second": 555,
+            "is_night": false
+          }
+        },
+        {
+          "time_learned": true,
+          "H": 0,
+          "site": 22,
+          "time_model_key": "fishing:22:time:10",
+          "predecessor": null,
+          "observed_keys": [
+            "fishing:22",
+            "fishing:23",
+            "fishing:21",
+            "fishing:20"
+          ],
+          "method": "fishing",
+          "published_elapsed": 736,
+          "time_forecast": {
+            "nominal_seconds": 1315.0949260011616,
+            "upper_seconds": 1841.1328964016266,
+            "lower_seconds": 423.755030642018,
+            "margin_seconds": 708.6889328798043,
+            "center_seconds": 1132.4439635218223
+          },
+          "evidence": "picked_up",
+          "energy": 0.7274438714739517,
+          "forecast": 1132.4439635218223,
+          "published_success": true,
+          "last_us": 121695000000,
+          "uncertainty": 0.8588340394667714,
+          "goal": "acquired_food",
+          "key": "fishing:22",
+          "published_energy": 0.7274438714739517,
+          "sensitivity": 1,
+          "total_seconds": 1380.4439635218223,
+          "id": 37,
+          "status": "achieved",
+          "elapsed": 736,
+          "last_clock": {
+            "day": 8,
+            "local_second": 735,
+            "is_night": false
+          }
+        },
+        {
+          "time_learned": true,
+          "H": 0.2342417517052966,
+          "site": 23,
+          "time_model_key": "fishing:23:time:11",
+          "predecessor": null,
+          "observed_keys": [
+            "fishing:22",
+            "fishing:23",
+            "fishing:21",
+            "fishing:20"
+          ],
+          "method": "fishing",
+          "published_elapsed": 4480,
+          "time_forecast": {
+            "nominal_seconds": 2583.2615294811117,
+            "upper_seconds": 3874.8922942216677,
+            "lower_seconds": 1291.6307647405558,
+            "margin_seconds": 1291.630764740556,
+            "center_seconds": 2583.2615294811117
+          },
+          "evidence": "sleep",
+          "energy": 4.119417943672829,
+          "forecast": 2583.2615294811117,
+          "last_us": 159999000000,
+          "uncertainty": 0.929224738426046,
+          "goal": "acquired_food",
+          "key": "fishing:23",
+          "published_energy": 4.119417943672829,
+          "sensitivity": 1,
+          "total_seconds": 2831.2615294811117,
+          "id": 44,
+          "status": "interrupted",
+          "elapsed": 4480,
+          "last_clock": {
+            "day": 10,
+            "local_second": 4479,
+            "is_night": false
+          }
+        }
+      ],
+      "capacity_near_long_fishing": [
+        {
+          "start": {
+            "day": 10,
+            "local_second": 18,
+            "is_night": false
+          },
+          "end_exclusive": {
+            "day": 10,
+            "local_second": 4480,
+            "is_night": false
+          },
+          "records": [
+            {
+              "day": 10,
+              "local_second": 4288,
+              "is_night": false,
+              "choice": "continue",
+              "source": "completed_stage",
+              "fatigue": 0.1821269820207143,
+              "projected_appraisal": 1.006386330490804,
+              "us": 159808000000,
+              "body_appraisal": 0.797613194469549,
+              "return_hours": 0.10096153846153846,
+              "wear": 0.08930919294616595,
+              "capacity": 0.9106908070538341
+            },
+            {
+              "day": 10,
+              "local_second": 4352,
+              "is_night": false,
+              "choice": "continue",
+              "source": "completed_stage",
+              "fatigue": 0.18479364868738068,
+              "projected_appraisal": 1.0333157904901207,
+              "us": 159872000000,
+              "body_appraisal": 0.8216067570329684,
+              "return_hours": 0.10096153846153846,
+              "wear": 0.09064252627949913,
+              "capacity": 0.9093574737205009
+            },
+            {
+              "day": 10,
+              "local_second": 4416,
+              "is_night": false,
+              "choice": "continue",
+              "source": "completed_stage",
+              "fatigue": 0.18746031535404706,
+              "projected_appraisal": 1.0606008060449925,
+              "us": 159936000000,
+              "body_appraisal": 0.8459558751519431,
+              "return_hours": 0.10096153846153846,
+              "wear": 0.09197585961283232,
+              "capacity": 0.9080241403871677
+            },
+            {
+              "day": 10,
+              "local_second": 4480,
+              "is_night": false,
+              "choice": "sleep_then_home",
+              "source": "completed_stage",
+              "fatigue": 0.19012698202071343,
+              "projected_appraisal": 1.08824137715542,
+              "us": 160000000000,
+              "body_appraisal": 0.8706605488264735,
+              "return_hours": 0.10096153846153846,
+              "wear": 0.0933091929461655,
+              "capacity": 0.9066908070538345
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Intervals are half open [start,end), split at day boundaries. Fish durations reconcile to saved daily cumulative counts.",
+    "Clock night uses input.clock.phase_boundaries_us[2] (11,520 seconds each 17,280-second day). Event phase sleep is a cognition/action label and does not establish clock nighttime.",
+    "Trial elapsed is active task work including approach, not necessarily fish-action duration. last_us is the last work tick and does not establish the original start time.",
+    "Final acquisition trial histories and capacity records are bounded. Exact time overlap does not establish why fishing was selected."
+  ]
+}

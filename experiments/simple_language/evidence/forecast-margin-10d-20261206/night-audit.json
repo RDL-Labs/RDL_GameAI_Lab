@@ -1,0 +1,3842 @@
+{
+  "schema": "forecast-margin-night-audit-v1",
+  "baseline": {
+    "root": "C:/Users/ken_m/Documents/Codex/learning-parent-lw-10d-20261205",
+    "clock": {
+      "real_seconds_per_world_second": 5,
+      "profile": "human_scale_v1",
+      "phase_boundaries_us": [
+        60000000,
+        8640000000,
+        11520000000,
+        17280000000
+      ],
+      "reserve_rate_scale": 0.003703703703703704,
+      "strain_rate_scale": 0.016666666666666666,
+      "real_m_per_world_m": 10,
+      "sleep_rest_us": 2880000000,
+      "authority": "simulation calibration, not human physiology",
+      "day_us": 17280000000,
+      "quiet_night_us": 14400000000
+    },
+    "verified_actor_days": 40,
+    "totals": {
+      "daylight": {
+        "walk|none": 173,
+        "scan|none": 40,
+        "rest|none": 313057,
+        "scan|home": 10610,
+        "eat|home": 72,
+        "process_food|home": 3814,
+        "rest|home": 71000,
+        "retrieve|home": 43,
+        "observe_salt_sample|home": 4,
+        "walk|food": 25851,
+        "scan|food": 10317,
+        "fish|food": 7148,
+        "walk|home": 10269,
+        "deposit|home": 41,
+        "pickup|food": 76,
+        "discard_food|food": 2,
+        "retrieve|food": 27,
+        "eat|food": 27,
+        "item_offer|home": 9,
+        "give|home": 11,
+        "refuse|home": 3,
+        "process_food|food": 1586,
+        "rest|food": 6474,
+        "item_decline|home": 116,
+        "item_pickup|home": 1,
+        "refuse|food": 2,
+        "request|home": 3,
+        "request|food": 5,
+        "item_pickup|food": 15,
+        "give|food": 2,
+        "item_accept|home": 1,
+        "item_counter|home": 1
+      },
+      "night": {
+        "rest|food": 13,
+        "rest|none": 224601,
+        "rest|home": 5786
+      },
+      "night_actions": {
+        "sleep": 224601,
+        "rest": 5799
+      },
+      "night_cognition": {
+        "normal": 5799,
+        "sleep": 224601
+      },
+      "night_distance": 0,
+      "night_outside_ticks": 0
+    },
+    "rows": [
+      {
+        "actor": "npc_a",
+        "day": 1,
+        "daylight": {
+          "walk|none": 2,
+          "scan|none": 1,
+          "rest|none": 6814,
+          "scan|home": 141,
+          "eat|home": 5,
+          "process_food|home": 240,
+          "rest|home": 3668,
+          "retrieve|home": 3,
+          "observe_salt_sample|home": 1,
+          "walk|food": 189,
+          "scan|food": 205,
+          "fish|food": 180,
+          "walk|home": 67,
+          "deposit|home": 2,
+          "pickup|food": 2
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 4739,
+          "intervals": 6
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 2,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 2,
+          "rest|none": 8357,
+          "discard_food|food": 1,
+          "retrieve|food": 2,
+          "eat|food": 1,
+          "scan|food": 2,
+          "walk|food": 13,
+          "pickup|food": 1,
+          "walk|home": 124,
+          "scan|home": 2705,
+          "deposit|home": 1,
+          "item_offer|home": 4,
+          "retrieve|home": 3,
+          "give|home": 2,
+          "eat|home": 2,
+          "rest|home": 287,
+          "refuse|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 230,
+          "last_second": 3442,
+          "intervals": 153
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 3,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 3,
+          "rest|none": 9475,
+          "retrieve|food": 1,
+          "process_food|food": 64,
+          "process_food|home": 56,
+          "eat|home": 1,
+          "walk|home": 475,
+          "rest|home": 558,
+          "rest|food": 199,
+          "walk|food": 315,
+          "scan|food": 64,
+          "pickup|food": 3,
+          "scan|home": 263,
+          "deposit|home": 1,
+          "item_decline|home": 29,
+          "eat|food": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 668,
+          "last_second": 2085,
+          "intervals": 156
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 4,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 4,
+          "rest|none": 10713,
+          "retrieve|food": 1,
+          "eat|food": 1,
+          "walk|food": 29,
+          "rest|food": 299,
+          "scan|food": 2,
+          "pickup|food": 2,
+          "scan|home": 37,
+          "walk|home": 55,
+          "give|home": 1,
+          "deposit|home": 1,
+          "rest|home": 362,
+          "item_offer|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 454,
+          "last_second": 880,
+          "intervals": 8
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 5,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 2,
+          "rest|none": 4840,
+          "retrieve|food": 3,
+          "process_food|food": 191,
+          "process_food|home": 169,
+          "eat|home": 3,
+          "walk|home": 376,
+          "rest|home": 4878,
+          "rest|food": 834,
+          "walk|food": 27,
+          "pickup|food": 1,
+          "scan|home": 177,
+          "deposit|home": 1,
+          "scan|food": 3,
+          "item_pickup|home": 1,
+          "refuse|food": 1,
+          "request|home": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 437,
+          "last_second": 6695,
+          "intervals": 87
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 6,
+        "daylight": {
+          "walk|food": 211,
+          "scan|food": 119,
+          "pickup|food": 1,
+          "walk|home": 85,
+          "scan|home": 35,
+          "deposit|home": 1,
+          "rest|home": 1396,
+          "rest|none": 9549,
+          "rest|food": 1,
+          "retrieve|food": 1,
+          "process_food|food": 120,
+          "eat|food": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 57,
+          "last_second": 8899,
+          "intervals": 26
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 7,
+        "daylight": {
+          "walk|food": 2146,
+          "scan|food": 818,
+          "pickup|food": 4,
+          "eat|food": 2,
+          "rest|food": 22,
+          "request|food": 1,
+          "walk|home": 148,
+          "item_pickup|food": 1,
+          "scan|home": 12,
+          "deposit|home": 1,
+          "rest|home": 1921,
+          "retrieve|home": 1,
+          "eat|home": 1,
+          "rest|none": 6442
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 3043,
+          "last_second": 4673,
+          "intervals": 8
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 8,
+        "daylight": {
+          "walk|food": 162,
+          "scan|food": 18,
+          "retrieve|food": 1,
+          "process_food|food": 119,
+          "process_food|home": 1,
+          "eat|home": 1,
+          "rest|food": 1,
+          "rest|none": 11217
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 9,
+        "daylight": {
+          "rest|home": 204,
+          "walk|home": 95,
+          "walk|food": 535,
+          "pickup|food": 2,
+          "eat|home": 1,
+          "rest|none": 10472,
+          "scan|food": 83,
+          "rest|food": 1,
+          "deposit|home": 1,
+          "scan|home": 4,
+          "retrieve|home": 1,
+          "process_food|home": 42,
+          "process_food|food": 78,
+          "eat|food": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 9786,
+          "last_second": 10059,
+          "intervals": 3
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 10,
+        "daylight": {
+          "walk|home": 1319,
+          "scan|home": 1158,
+          "walk|food": 158,
+          "pickup|food": 4,
+          "deposit|home": 2,
+          "scan|food": 32,
+          "eat|food": 1,
+          "rest|home": 453,
+          "rest|food": 1,
+          "retrieve|home": 1,
+          "process_food|home": 120,
+          "eat|home": 1,
+          "rest|none": 8270
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 2,
+          "last_second": 3100,
+          "intervals": 758
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 1,
+        "daylight": {
+          "walk|none": 1,
+          "scan|none": 2,
+          "rest|none": 1265,
+          "scan|home": 144,
+          "eat|home": 7,
+          "process_food|home": 240,
+          "rest|home": 9200,
+          "retrieve|home": 3,
+          "observe_salt_sample|home": 1,
+          "walk|food": 202,
+          "scan|food": 159,
+          "rest|food": 2,
+          "fish|food": 180,
+          "walk|home": 110,
+          "pickup|food": 3,
+          "deposit|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 10026,
+          "intervals": 7
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 2,
+        "daylight": {
+          "walk|none": 10,
+          "scan|none": 1,
+          "rest|none": 7135,
+          "retrieve|home": 4,
+          "process_food|home": 240,
+          "eat|home": 2,
+          "give|home": 2,
+          "scan|home": 236,
+          "scan|food": 2440,
+          "walk|food": 208,
+          "request|food": 3,
+          "rest|food": 192,
+          "deposit|home": 2,
+          "eat|food": 1,
+          "retrieve|food": 1,
+          "give|food": 1,
+          "pickup|food": 2,
+          "walk|home": 49,
+          "rest|home": 991
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 308,
+          "last_second": 3532,
+          "intervals": 6
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 3,
+        "daylight": {
+          "walk|none": 10,
+          "rest|none": 7488,
+          "scan|none": 4,
+          "retrieve|home": 2,
+          "process_food|home": 120,
+          "process_food|food": 120,
+          "eat|food": 2,
+          "walk|food": 21,
+          "rest|food": 576,
+          "pickup|food": 3,
+          "walk|home": 94,
+          "scan|home": 40,
+          "deposit|home": 2,
+          "rest|home": 3035,
+          "item_offer|home": 1,
+          "retrieve|food": 1,
+          "eat|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 770,
+          "last_second": 4115,
+          "intervals": 11
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 4,
+        "daylight": {
+          "walk|none": 10,
+          "rest|none": 11375,
+          "scan|none": 3,
+          "retrieve|food": 1,
+          "process_food|food": 82,
+          "process_food|home": 38,
+          "eat|home": 1,
+          "walk|home": 9,
+          "rest|home": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 5,
+        "daylight": {
+          "walk|none": 10,
+          "scan|none": 2,
+          "rest|none": 11376,
+          "retrieve|food": 1,
+          "process_food|home": 66,
+          "process_food|food": 54,
+          "eat|food": 1,
+          "walk|food": 9,
+          "rest|food": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 6,
+        "daylight": {
+          "walk|home": 46,
+          "scan|home": 1,
+          "walk|food": 13,
+          "pickup|food": 3,
+          "eat|food": 1,
+          "deposit|home": 1,
+          "rest|home": 23,
+          "rest|none": 11310,
+          "retrieve|home": 1,
+          "process_food|home": 120,
+          "eat|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 1,
+          "last_second": 2,
+          "intervals": 1
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 7,
+        "daylight": {
+          "walk|food": 88,
+          "pickup|food": 5,
+          "walk|home": 243,
+          "scan|home": 297,
+          "deposit|home": 2,
+          "eat|food": 1,
+          "rest|home": 575,
+          "rest|none": 10108,
+          "item_offer|home": 1,
+          "item_accept|home": 1,
+          "rest|food": 64,
+          "scan|food": 13,
+          "retrieve|home": 1,
+          "process_food|home": 120,
+          "eat|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 24,
+          "last_second": 2279,
+          "intervals": 98
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 8,
+        "daylight": {
+          "walk|food": 85,
+          "retrieve|food": 1,
+          "process_food|food": 60,
+          "process_food|home": 300,
+          "eat|home": 3,
+          "rest|food": 283,
+          "pickup|food": 2,
+          "walk|home": 244,
+          "scan|home": 29,
+          "deposit|home": 1,
+          "rest|home": 4346,
+          "retrieve|home": 2,
+          "refuse|home": 1,
+          "scan|food": 2,
+          "rest|none": 6161
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 312,
+          "last_second": 5275,
+          "intervals": 24
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 9,
+        "daylight": {
+          "walk|food": 413,
+          "scan|food": 75,
+          "pickup|food": 3,
+          "scan|home": 2517,
+          "walk|home": 1871,
+          "deposit|home": 1,
+          "rest|home": 528,
+          "rest|food": 181,
+          "fish|food": 64,
+          "eat|home": 2,
+          "rest|none": 5865
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 26,
+          "last_second": 5584,
+          "intervals": 1358
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 10,
+        "daylight": {
+          "walk|food": 20,
+          "scan|food": 1,
+          "retrieve|food": 1,
+          "process_food|food": 51,
+          "process_food|home": 69,
+          "eat|home": 1,
+          "rest|food": 1,
+          "rest|none": 11376
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 1,
+        "daylight": {
+          "walk|none": 2,
+          "scan|none": 2,
+          "rest|none": 1702,
+          "scan|home": 137,
+          "eat|home": 7,
+          "process_food|home": 240,
+          "rest|home": 8854,
+          "retrieve|home": 3,
+          "observe_salt_sample|home": 1,
+          "walk|food": 179,
+          "scan|food": 168,
+          "rest|food": 3,
+          "fish|food": 180,
+          "walk|home": 42
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 3983,
+          "intervals": 2
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 2,
+        "daylight": {
+          "walk|none": 8,
+          "rest|none": 8619,
+          "retrieve|food": 1,
+          "eat|home": 2,
+          "give|home": 1,
+          "scan|home": 53,
+          "deposit|home": 2,
+          "scan|food": 321,
+          "walk|food": 99,
+          "rest|food": 643,
+          "walk|home": 31,
+          "fish|food": 1620,
+          "process_food|home": 120
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 192,
+          "last_second": 2922,
+          "intervals": 2
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 3,
+        "daylight": {
+          "walk|none": 9,
+          "rest|none": 11376,
+          "scan|none": 4,
+          "retrieve|food": 1,
+          "process_food|food": 64,
+          "process_food|home": 56,
+          "eat|home": 1,
+          "walk|home": 7,
+          "walk|food": 1,
+          "rest|food": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 4,
+        "daylight": {
+          "walk|none": 8,
+          "rest|none": 9109,
+          "scan|none": 2,
+          "retrieve|food": 2,
+          "process_food|food": 184,
+          "eat|food": 1,
+          "walk|food": 85,
+          "rest|food": 242,
+          "pickup|food": 2,
+          "scan|food": 34,
+          "walk|home": 178,
+          "scan|home": 64,
+          "rest|home": 1522,
+          "deposit|home": 1,
+          "item_decline|home": 29,
+          "process_food|home": 56,
+          "eat|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 490,
+          "last_second": 2442,
+          "intervals": 46
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 5,
+        "daylight": {
+          "walk|none": 8,
+          "rest|none": 112,
+          "retrieve|food": 1,
+          "eat|food": 1,
+          "walk|food": 4519,
+          "rest|food": 161,
+          "scan|food": 1527,
+          "request|food": 1,
+          "item_pickup|food": 8,
+          "walk|home": 40,
+          "rest|home": 5140,
+          "request|home": 1,
+          "refuse|home": 1
+        },
+        "night": {
+          "rest|home": 5760
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "rest": 5760
+          },
+          "cognition": {
+            "normal": 5760
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 6,
+        "daylight": {
+          "walk|food": 992,
+          "scan|food": 115,
+          "rest|food": 4,
+          "rest|none": 9726,
+          "walk|home": 74,
+          "pickup|food": 2,
+          "eat|home": 2,
+          "scan|home": 6,
+          "rest|home": 477,
+          "deposit|home": 1,
+          "retrieve|home": 1,
+          "process_food|home": 120
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 3297,
+          "last_second": 3303,
+          "intervals": 1
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 7,
+        "daylight": {
+          "walk|food": 217,
+          "scan|food": 37,
+          "walk|home": 115,
+          "scan|home": 2,
+          "pickup|food": 2,
+          "eat|food": 1,
+          "fish|food": 3420,
+          "eat|home": 1,
+          "rest|home": 65,
+          "rest|none": 7660
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 240,
+          "last_second": 3766,
+          "intervals": 2
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 8,
+        "daylight": {
+          "walk|food": 1409,
+          "scan|food": 118,
+          "rest|food": 257,
+          "pickup|food": 2,
+          "eat|food": 1,
+          "scan|home": 7,
+          "walk|home": 158,
+          "deposit|home": 1,
+          "rest|home": 856,
+          "fish|food": 64,
+          "request|home": 1,
+          "retrieve|home": 1,
+          "eat|home": 1,
+          "rest|none": 8644
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 1511,
+          "last_second": 2001,
+          "intervals": 7
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 9,
+        "daylight": {
+          "walk|home": 605,
+          "walk|food": 93,
+          "pickup|food": 5,
+          "eat|food": 1,
+          "fish|food": 900,
+          "eat|home": 2,
+          "scan|home": 308,
+          "rest|home": 3487,
+          "scan|food": 1,
+          "deposit|home": 1,
+          "rest|food": 128,
+          "retrieve|home": 1,
+          "process_food|home": 120,
+          "rest|none": 5868
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 964,
+          "last_second": 4277,
+          "intervals": 212
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 10,
+        "daylight": {
+          "scan|food": 687,
+          "walk|food": 2377,
+          "rest|food": 1007,
+          "walk|home": 1296,
+          "retrieve|home": 4,
+          "process_food|home": 120,
+          "eat|home": 5,
+          "rest|home": 2104,
+          "scan|home": 825,
+          "pickup|food": 4,
+          "deposit|home": 2,
+          "give|home": 1,
+          "item_offer|home": 2,
+          "rest|none": 3086
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 1201,
+          "last_second": 8208,
+          "intervals": 541
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 1,
+        "daylight": {
+          "walk|none": 2,
+          "scan|none": 2,
+          "rest|none": 3304,
+          "scan|home": 154,
+          "eat|home": 6,
+          "process_food|home": 120,
+          "rest|home": 7212,
+          "retrieve|home": 4,
+          "observe_salt_sample|home": 1,
+          "walk|food": 171,
+          "scan|food": 186,
+          "rest|food": 3,
+          "fish|food": 180,
+          "walk|home": 172,
+          "deposit|home": 2,
+          "pickup|food": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 8316,
+          "intervals": 18
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 2,
+        "daylight": {
+          "walk|none": 11,
+          "scan|none": 2,
+          "rest|none": 6156,
+          "discard_food|food": 1,
+          "retrieve|food": 1,
+          "give|food": 1,
+          "scan|food": 272,
+          "walk|food": 184,
+          "walk|home": 426,
+          "eat|home": 1,
+          "rest|food": 481,
+          "pickup|food": 1,
+          "deposit|home": 2,
+          "scan|home": 218,
+          "rest|home": 3516,
+          "retrieve|home": 3,
+          "give|home": 2,
+          "process_food|home": 184,
+          "eat|food": 2,
+          "process_food|food": 56
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 638,
+          "last_second": 6947,
+          "intervals": 55
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 3,
+        "daylight": {
+          "walk|none": 12,
+          "rest|none": 11214,
+          "scan|none": 2,
+          "rest|home": 110,
+          "walk|home": 41,
+          "walk|food": 16,
+          "rest|food": 1,
+          "pickup|food": 1,
+          "deposit|home": 1,
+          "retrieve|home": 1,
+          "process_food|home": 120,
+          "eat|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 4,
+        "daylight": {
+          "walk|none": 11,
+          "rest|none": 8831,
+          "scan|none": 1,
+          "walk|food": 204,
+          "scan|food": 23,
+          "pickup|food": 3,
+          "eat|home": 1,
+          "scan|home": 752,
+          "walk|home": 777,
+          "deposit|home": 2,
+          "rest|home": 914,
+          "eat|food": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 255,
+          "last_second": 2785,
+          "intervals": 422
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 5,
+        "daylight": {
+          "walk|none": 11,
+          "scan|none": 1,
+          "rest|none": 8463,
+          "retrieve|food": 1,
+          "eat|food": 2,
+          "walk|food": 149,
+          "rest|food": 90,
+          "refuse|food": 1,
+          "scan|food": 10,
+          "pickup|food": 3,
+          "scan|home": 120,
+          "walk|home": 260,
+          "deposit|home": 1,
+          "rest|home": 2287,
+          "retrieve|home": 1,
+          "process_food|home": 81,
+          "process_food|food": 39
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 854,
+          "last_second": 3647,
+          "intervals": 64
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 6,
+        "daylight": {
+          "walk|food": 172,
+          "scan|food": 85,
+          "rest|food": 2,
+          "pickup|food": 2,
+          "eat|food": 1,
+          "walk|home": 21,
+          "deposit|home": 1,
+          "rest|home": 2,
+          "rest|none": 11234
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 7,
+        "daylight": {
+          "scan|food": 405,
+          "walk|food": 728,
+          "rest|food": 4,
+          "pickup|food": 3,
+          "eat|home": 2,
+          "walk|home": 156,
+          "scan|home": 142,
+          "give|home": 1,
+          "deposit|home": 1,
+          "item_counter|home": 1,
+          "rest|home": 899,
+          "rest|none": 9177,
+          "retrieve|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 842,
+          "last_second": 11031,
+          "intervals": 19
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 8,
+        "daylight": {
+          "walk|home": 59,
+          "scan|home": 8,
+          "retrieve|food": 1,
+          "process_food|food": 120,
+          "eat|food": 1,
+          "walk|food": 781,
+          "rest|food": 288,
+          "scan|food": 288,
+          "item_pickup|food": 1,
+          "pickup|food": 2,
+          "deposit|home": 1,
+          "rest|home": 762,
+          "retrieve|home": 1,
+          "process_food|home": 120,
+          "eat|home": 1,
+          "rest|none": 9086
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 2,
+          "last_second": 2353,
+          "intervals": 4
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 9,
+        "daylight": {
+          "walk|food": 4727,
+          "scan|food": 1313,
+          "pickup|food": 1,
+          "walk|home": 197,
+          "rest|food": 164,
+          "retrieve|food": 2,
+          "process_food|food": 64,
+          "process_food|home": 176,
+          "eat|home": 2,
+          "scan|home": 5,
+          "item_pickup|food": 5,
+          "rest|home": 2,
+          "rest|none": 4862
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 823,
+          "last_second": 6510,
+          "intervals": 5
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 10,
+        "daylight": {
+          "walk|food": 3904,
+          "scan|food": 691,
+          "pickup|food": 1,
+          "walk|home": 204,
+          "scan|home": 13,
+          "process_food|home": 240,
+          "eat|home": 2,
+          "rest|food": 337,
+          "retrieve|food": 2,
+          "process_food|food": 120,
+          "eat|food": 1,
+          "rest|none": 5220,
+          "item_decline|home": 58,
+          "give|home": 1,
+          "rest|home": 365,
+          "fish|food": 360,
+          "deposit|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 583,
+          "last_second": 7775,
+          "intervals": 6
+        }
+      }
+    ]
+  },
+  "current": {
+    "root": "C:/Users/ken_m/Documents/Codex/forecast-margin-lw-10d-20261206",
+    "clock": {
+      "real_seconds_per_world_second": 5,
+      "profile": "human_scale_v1",
+      "phase_boundaries_us": [
+        60000000,
+        8640000000,
+        11520000000,
+        17280000000
+      ],
+      "reserve_rate_scale": 0.003703703703703704,
+      "strain_rate_scale": 0.016666666666666666,
+      "real_m_per_world_m": 10,
+      "sleep_rest_us": 2880000000,
+      "authority": "simulation calibration, not human physiology",
+      "day_us": 17280000000,
+      "quiet_night_us": 14400000000
+    },
+    "verified_actor_days": 40,
+    "totals": {
+      "daylight": {
+        "walk|none": 174,
+        "scan|none": 42,
+        "rest|none": 327227,
+        "scan|home": 13077,
+        "eat|home": 65,
+        "process_food|home": 3833,
+        "rest|home": 67410,
+        "retrieve|home": 55,
+        "observe_salt_sample|home": 4,
+        "walk|food": 15719,
+        "scan|food": 6012,
+        "fish|food": 7894,
+        "walk|home": 11333,
+        "deposit|home": 53,
+        "pickup|food": 78,
+        "discard_food|food": 2,
+        "retrieve|food": 27,
+        "eat|food": 32,
+        "give|home": 18,
+        "item_offer|home": 11,
+        "process_food|food": 1807,
+        "rest|food": 5776,
+        "item_decline|home": 115,
+        "give|food": 2,
+        "request|food": 4,
+        "refuse|home": 3,
+        "item_pickup|home": 4,
+        "item_accept|home": 3,
+        "request|home": 4,
+        "refuse|food": 1,
+        "item_pickup|food": 3,
+        "item_offer|food": 5,
+        "item_decline|food": 7
+      },
+      "night": {
+        "rest|food": 15,
+        "rest|none": 230200,
+        "rest|home": 153,
+        "walk|home": 28,
+        "scan|home": 4
+      },
+      "night_actions": {
+        "sleep": 230200,
+        "rest": 168,
+        "walk": 28,
+        "scan": 4
+      },
+      "night_cognition": {
+        "normal": 74,
+        "sleep": 230200,
+        "focused": 126
+      },
+      "night_distance": 13.435479831190175,
+      "night_outside_ticks": 0
+    },
+    "rows": [
+      {
+        "actor": "npc_a",
+        "day": 1,
+        "daylight": {
+          "walk|none": 2,
+          "scan|none": 1,
+          "rest|none": 6814,
+          "scan|home": 141,
+          "eat|home": 5,
+          "process_food|home": 240,
+          "rest|home": 3668,
+          "retrieve|home": 3,
+          "observe_salt_sample|home": 1,
+          "walk|food": 189,
+          "scan|food": 205,
+          "fish|food": 180,
+          "walk|home": 67,
+          "deposit|home": 2,
+          "pickup|food": 2
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 4739,
+          "intervals": 6
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 2,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 2,
+          "rest|none": 5477,
+          "discard_food|food": 1,
+          "retrieve|food": 2,
+          "eat|food": 2,
+          "scan|food": 2,
+          "walk|food": 13,
+          "pickup|food": 1,
+          "walk|home": 266,
+          "scan|home": 3147,
+          "deposit|home": 3,
+          "retrieve|home": 5,
+          "give|home": 2,
+          "rest|home": 2342,
+          "process_food|home": 186,
+          "eat|home": 2,
+          "item_offer|home": 1,
+          "process_food|food": 54
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 230,
+          "last_second": 6242,
+          "intervals": 213
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 3,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 3,
+          "rest|none": 10090,
+          "retrieve|food": 1,
+          "process_food|food": 97,
+          "process_food|home": 23,
+          "eat|home": 1,
+          "walk|home": 296,
+          "rest|home": 76,
+          "rest|food": 64,
+          "walk|food": 169,
+          "scan|food": 39,
+          "pickup|food": 2,
+          "scan|home": 610,
+          "deposit|home": 3,
+          "retrieve|home": 2,
+          "give|home": 2,
+          "item_decline|home": 29,
+          "item_offer|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 596,
+          "last_second": 1521,
+          "intervals": 125
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 4,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 4,
+          "rest|none": 4917,
+          "retrieve|food": 1,
+          "give|food": 1,
+          "walk|food": 737,
+          "rest|food": 326,
+          "scan|food": 414,
+          "pickup|food": 2,
+          "eat|food": 3,
+          "walk|home": 147,
+          "deposit|home": 1,
+          "rest|home": 4699,
+          "scan|home": 14,
+          "retrieve|home": 2,
+          "process_food|home": 128,
+          "process_food|food": 112
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 6802,
+          "last_second": 10401,
+          "intervals": 11
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 5,
+        "daylight": {
+          "walk|none": 12,
+          "scan|none": 3,
+          "rest|none": 7955,
+          "walk|food": 76,
+          "scan|food": 5,
+          "process_food|food": 127,
+          "process_food|home": 113,
+          "eat|home": 1,
+          "walk|home": 102,
+          "rest|home": 2493,
+          "rest|food": 610,
+          "request|food": 1,
+          "pickup|food": 1,
+          "scan|home": 15,
+          "deposit|home": 1,
+          "refuse|home": 1,
+          "retrieve|home": 2,
+          "eat|food": 1,
+          "give|home": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 842,
+          "last_second": 5418,
+          "intervals": 8
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 6,
+        "daylight": {
+          "walk|food": 24,
+          "scan|food": 2,
+          "pickup|food": 1,
+          "walk|home": 55,
+          "scan|home": 1,
+          "deposit|home": 1,
+          "rest|home": 20,
+          "rest|none": 11294,
+          "retrieve|home": 1,
+          "process_food|home": 107,
+          "process_food|food": 13,
+          "eat|food": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 30,
+          "last_second": 31,
+          "intervals": 1
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 7,
+        "daylight": {
+          "walk|food": 1134,
+          "scan|food": 383,
+          "rest|food": 7,
+          "scan|home": 182,
+          "walk|home": 300,
+          "pickup|food": 3,
+          "eat|food": 1,
+          "item_pickup|home": 1,
+          "rest|home": 266,
+          "deposit|home": 1,
+          "rest|none": 9238,
+          "item_offer|home": 2,
+          "retrieve|home": 1,
+          "give|home": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 384,
+          "last_second": 2337,
+          "intervals": 84
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 8,
+        "daylight": {
+          "walk|food": 299,
+          "scan|food": 69,
+          "rest|food": 5,
+          "walk|home": 199,
+          "rest|home": 1206,
+          "pickup|food": 3,
+          "eat|food": 2,
+          "deposit|home": 1,
+          "scan|home": 16,
+          "refuse|home": 1,
+          "item_offer|home": 1,
+          "item_accept|home": 1,
+          "retrieve|home": 1,
+          "give|home": 1,
+          "request|home": 1,
+          "rest|none": 9714
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 322,
+          "last_second": 1717,
+          "intervals": 6
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 9,
+        "daylight": {
+          "walk|food": 47,
+          "scan|food": 4,
+          "pickup|food": 3,
+          "eat|home": 2,
+          "walk|home": 95,
+          "scan|home": 8,
+          "deposit|home": 1,
+          "rest|home": 771,
+          "rest|none": 10468,
+          "retrieve|food": 1,
+          "process_food|food": 52,
+          "process_food|home": 68
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 29,
+          "last_second": 10907,
+          "intervals": 3
+        }
+      },
+      {
+        "actor": "npc_a",
+        "day": 10,
+        "daylight": {
+          "walk|food": 113,
+          "scan|food": 41,
+          "pickup|food": 1,
+          "walk|home": 25,
+          "deposit|home": 1,
+          "rest|home": 218,
+          "rest|food": 64,
+          "scan|home": 1,
+          "retrieve|home": 1,
+          "process_food|home": 110,
+          "process_food|food": 10,
+          "eat|food": 1,
+          "rest|none": 10934
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 447,
+          "last_second": 448,
+          "intervals": 1
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 1,
+        "daylight": {
+          "walk|none": 1,
+          "scan|none": 2,
+          "rest|none": 1265,
+          "scan|home": 144,
+          "eat|home": 7,
+          "process_food|home": 240,
+          "rest|home": 9200,
+          "retrieve|home": 3,
+          "observe_salt_sample|home": 1,
+          "walk|food": 202,
+          "scan|food": 159,
+          "rest|food": 2,
+          "fish|food": 180,
+          "walk|home": 110,
+          "pickup|food": 3,
+          "deposit|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 10026,
+          "intervals": 7
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 2,
+        "daylight": {
+          "walk|none": 10,
+          "scan|none": 1,
+          "rest|none": 6946,
+          "retrieve|home": 7,
+          "process_food|home": 183,
+          "eat|home": 2,
+          "give|home": 4,
+          "scan|home": 3011,
+          "scan|food": 7,
+          "walk|food": 11,
+          "pickup|food": 1,
+          "walk|home": 210,
+          "rest|home": 1062,
+          "deposit|home": 2,
+          "item_offer|home": 4,
+          "request|home": 1,
+          "process_food|food": 57,
+          "eat|food": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 308,
+          "last_second": 4730,
+          "intervals": 191
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 3,
+        "daylight": {
+          "walk|none": 10,
+          "rest|none": 7126,
+          "scan|none": 4,
+          "walk|food": 76,
+          "scan|food": 12,
+          "pickup|food": 2,
+          "walk|home": 270,
+          "deposit|home": 4,
+          "rest|home": 2825,
+          "rest|food": 547,
+          "scan|home": 486,
+          "retrieve|home": 4,
+          "process_food|home": 120,
+          "eat|home": 2,
+          "give|home": 2,
+          "item_offer|home": 1,
+          "request|home": 1,
+          "item_decline|home": 28
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 842,
+          "last_second": 4056,
+          "intervals": 48
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 4,
+        "daylight": {
+          "walk|none": 10,
+          "rest|none": 11494,
+          "scan|none": 3,
+          "retrieve|food": 1,
+          "eat|food": 1,
+          "walk|food": 9,
+          "refuse|food": 1,
+          "rest|food": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 5,
+        "daylight": {
+          "walk|none": 10,
+          "scan|none": 2,
+          "rest|none": 11234,
+          "walk|food": 58,
+          "scan|food": 6,
+          "scan|home": 4,
+          "walk|home": 63,
+          "pickup|food": 2,
+          "deposit|home": 1,
+          "rest|home": 18,
+          "retrieve|home": 1,
+          "process_food|home": 120,
+          "eat|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 173,
+          "last_second": 217,
+          "intervals": 4
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 6,
+        "daylight": {
+          "walk|home": 74,
+          "retrieve|food": 1,
+          "eat|food": 2,
+          "walk|food": 165,
+          "scan|food": 33,
+          "rest|food": 1,
+          "pickup|food": 2,
+          "deposit|home": 1,
+          "rest|home": 147,
+          "rest|none": 10964,
+          "scan|home": 7,
+          "retrieve|home": 2,
+          "eat|home": 1,
+          "process_food|home": 118,
+          "process_food|food": 2
+        },
+        "night": {
+          "walk|home": 11,
+          "scan|home": 3,
+          "rest|home": 65,
+          "rest|none": 5681
+        },
+        "night_actions": {
+          "walk": 11,
+          "scan": 3,
+          "rest": 5746
+        },
+        "night_record": {
+          "distance": 5.238363995080906,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5681,
+            "rest": 65,
+            "walk": 11,
+            "scan": 3
+          },
+          "cognition": {
+            "normal": 16,
+            "sleep": 5681,
+            "focused": 63
+          }
+        },
+        "home_scan_span": {
+          "first_second": 9760,
+          "last_second": 11524,
+          "intervals": 6
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 7,
+        "daylight": {
+          "walk|food": 99,
+          "pickup|food": 2,
+          "scan|food": 15,
+          "scan|home": 7,
+          "walk|home": 132,
+          "deposit|home": 1,
+          "eat|food": 1,
+          "rest|home": 508,
+          "rest|none": 10755
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 61,
+          "last_second": 391,
+          "intervals": 6
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 8,
+        "daylight": {
+          "scan|food": 104,
+          "walk|food": 156,
+          "pickup|food": 2,
+          "eat|food": 1,
+          "scan|home": 4,
+          "walk|home": 155,
+          "deposit|home": 1,
+          "rest|home": 256,
+          "request|home": 1,
+          "item_decline|home": 29,
+          "rest|none": 10809,
+          "retrieve|home": 1,
+          "eat|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 263,
+          "last_second": 599,
+          "intervals": 4
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 9,
+        "daylight": {
+          "walk|food": 271,
+          "retrieve|food": 1,
+          "process_food|food": 120,
+          "eat|home": 4,
+          "rest|food": 639,
+          "rest|home": 3547,
+          "scan|food": 101,
+          "scan|home": 1400,
+          "walk|home": 1655,
+          "pickup|food": 4,
+          "rest|none": 3534,
+          "deposit|home": 1,
+          "eat|food": 1,
+          "retrieve|home": 2,
+          "process_food|home": 240
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 918,
+          "last_second": 7048,
+          "intervals": 809
+        }
+      },
+      {
+        "actor": "npc_b",
+        "day": 10,
+        "daylight": {
+          "scan|food": 21,
+          "walk|food": 219,
+          "pickup|food": 2,
+          "eat|food": 1,
+          "walk|home": 147,
+          "rest|none": 10469,
+          "deposit|home": 1,
+          "rest|home": 603,
+          "refuse|home": 1,
+          "scan|home": 56
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 926,
+          "last_second": 1022,
+          "intervals": 20
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 1,
+        "daylight": {
+          "walk|none": 2,
+          "scan|none": 2,
+          "rest|none": 1702,
+          "scan|home": 137,
+          "eat|home": 7,
+          "process_food|home": 240,
+          "rest|home": 8854,
+          "retrieve|home": 3,
+          "observe_salt_sample|home": 1,
+          "walk|food": 179,
+          "scan|food": 168,
+          "rest|food": 3,
+          "fish|food": 180,
+          "walk|home": 42
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 3983,
+          "intervals": 2
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 2,
+        "daylight": {
+          "walk|none": 8,
+          "rest|none": 7987,
+          "retrieve|food": 1,
+          "eat|home": 1,
+          "give|home": 1,
+          "scan|home": 87,
+          "deposit|home": 2,
+          "scan|food": 300,
+          "walk|food": 43,
+          "walk|home": 186,
+          "pickup|food": 1,
+          "rest|home": 2519,
+          "rest|food": 384
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 192,
+          "last_second": 3694,
+          "intervals": 20
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 3,
+        "daylight": {
+          "walk|none": 9,
+          "rest|none": 10426,
+          "scan|none": 4,
+          "retrieve|home": 2,
+          "process_food|home": 120,
+          "eat|home": 1,
+          "walk|home": 58,
+          "rest|food": 130,
+          "walk|food": 491,
+          "scan|food": 208,
+          "item_pickup|food": 2,
+          "pickup|food": 1,
+          "scan|home": 1,
+          "deposit|home": 1,
+          "rest|home": 65,
+          "give|home": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 1076,
+          "last_second": 1077,
+          "intervals": 1
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 4,
+        "daylight": {
+          "walk|none": 9,
+          "rest|none": 10830,
+          "scan|none": 2,
+          "retrieve|food": 1,
+          "eat|food": 2,
+          "request|food": 1,
+          "rest|food": 1,
+          "walk|food": 12,
+          "pickup|food": 1,
+          "scan|home": 2,
+          "walk|home": 34,
+          "deposit|home": 1,
+          "rest|home": 503,
+          "retrieve|home": 1,
+          "process_food|home": 113,
+          "process_food|food": 7
+        },
+        "night": {
+          "walk|home": 17,
+          "scan|home": 1,
+          "rest|home": 65,
+          "rest|none": 5677
+        },
+        "night_actions": {
+          "walk": 17,
+          "scan": 1,
+          "rest": 5742
+        },
+        "night_record": {
+          "distance": 8.197115836109269,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5677,
+            "rest": 65,
+            "walk": 17,
+            "scan": 1
+          },
+          "cognition": {
+            "normal": 20,
+            "sleep": 5677,
+            "focused": 63
+          }
+        },
+        "home_scan_span": {
+          "first_second": 137,
+          "last_second": 11525,
+          "intervals": 3
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 5,
+        "daylight": {
+          "walk|none": 9,
+          "rest|none": 10269,
+          "retrieve|food": 1,
+          "process_food|food": 120,
+          "eat|food": 1,
+          "item_offer|food": 1,
+          "scan|food": 49,
+          "walk|food": 447,
+          "pickup|food": 2,
+          "walk|home": 104,
+          "give|home": 1,
+          "rest|food": 1,
+          "deposit|home": 1,
+          "rest|home": 513,
+          "scan|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 1417,
+          "last_second": 1418,
+          "intervals": 1
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 6,
+        "daylight": {
+          "walk|food": 1152,
+          "scan|food": 379,
+          "rest|food": 1862,
+          "scan|home": 9,
+          "walk|home": 123,
+          "retrieve|food": 1,
+          "process_food|food": 176,
+          "eat|food": 2,
+          "rest|home": 3137,
+          "pickup|food": 1,
+          "deposit|home": 1,
+          "retrieve|home": 1,
+          "process_food|home": 64,
+          "rest|none": 4612
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 671,
+          "last_second": 6360,
+          "intervals": 8
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 7,
+        "daylight": {
+          "scan|food": 263,
+          "walk|food": 1529,
+          "rest|food": 132,
+          "walk|home": 237,
+          "scan|home": 72,
+          "pickup|food": 2,
+          "deposit|home": 1,
+          "rest|home": 716,
+          "retrieve|home": 2,
+          "process_food|home": 120,
+          "eat|home": 2,
+          "item_accept|home": 1,
+          "item_decline|home": 29,
+          "rest|none": 8414
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 1534,
+          "last_second": 3007,
+          "intervals": 33
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 8,
+        "daylight": {
+          "walk|food": 164,
+          "scan|food": 34,
+          "rest|food": 129,
+          "retrieve|food": 1,
+          "process_food|food": 78,
+          "process_food|home": 42,
+          "eat|home": 1,
+          "pickup|food": 2,
+          "walk|home": 60,
+          "deposit|home": 1,
+          "rest|home": 57,
+          "rest|none": 10951
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 9,
+        "daylight": {
+          "walk|food": 384,
+          "scan|food": 139,
+          "rest|food": 132,
+          "pickup|food": 3,
+          "eat|home": 2,
+          "walk|home": 170,
+          "retrieve|food": 1,
+          "eat|food": 1,
+          "deposit|home": 1,
+          "rest|home": 1669,
+          "rest|none": 8870,
+          "scan|home": 27,
+          "retrieve|home": 1,
+          "process_food|home": 120
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 1607,
+          "last_second": 4183,
+          "intervals": 9
+        }
+      },
+      {
+        "actor": "npc_c",
+        "day": 10,
+        "daylight": {
+          "walk|food": 596,
+          "scan|food": 152,
+          "rest|food": 130,
+          "retrieve|food": 1,
+          "process_food|food": 19,
+          "process_food|home": 101,
+          "eat|home": 2,
+          "request|food": 1,
+          "pickup|food": 1,
+          "scan|home": 149,
+          "walk|home": 217,
+          "deposit|home": 1,
+          "rest|home": 1453,
+          "retrieve|home": 1,
+          "rest|none": 8696
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 810,
+          "last_second": 2747,
+          "intervals": 58
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 1,
+        "daylight": {
+          "walk|none": 2,
+          "scan|none": 2,
+          "rest|none": 3304,
+          "scan|home": 154,
+          "eat|home": 6,
+          "process_food|home": 120,
+          "rest|home": 7212,
+          "retrieve|home": 4,
+          "observe_salt_sample|home": 1,
+          "walk|food": 171,
+          "scan|food": 186,
+          "rest|food": 3,
+          "fish|food": 180,
+          "walk|home": 172,
+          "deposit|home": 2,
+          "pickup|food": 1
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 120,
+          "last_second": 8316,
+          "intervals": 18
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 2,
+        "daylight": {
+          "walk|none": 11,
+          "scan|none": 2,
+          "rest|none": 6186,
+          "discard_food|food": 1,
+          "retrieve|food": 1,
+          "give|food": 1,
+          "scan|food": 445,
+          "walk|food": 411,
+          "scan|home": 1667,
+          "walk|home": 1999,
+          "eat|home": 3,
+          "rest|food": 307,
+          "item_offer|food": 3,
+          "pickup|food": 4,
+          "deposit|home": 2,
+          "rest|home": 476,
+          "give|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 273,
+          "last_second": 5364,
+          "intervals": 1026
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 3,
+        "daylight": {
+          "walk|none": 11,
+          "rest|none": 4649,
+          "scan|none": 2,
+          "walk|food": 608,
+          "scan|food": 162,
+          "pickup|food": 3,
+          "eat|food": 2,
+          "walk|home": 1789,
+          "deposit|home": 1,
+          "rest|home": 3000,
+          "scan|home": 921,
+          "rest|food": 128,
+          "retrieve|home": 1,
+          "process_food|home": 176,
+          "eat|home": 2,
+          "retrieve|food": 1,
+          "process_food|food": 64
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 862,
+          "last_second": 6755,
+          "intervals": 556
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 4,
+        "daylight": {
+          "walk|none": 11,
+          "rest|none": 9160,
+          "scan|none": 1,
+          "retrieve|food": 1,
+          "process_food|food": 146,
+          "process_food|home": 94,
+          "eat|home": 1,
+          "deposit|home": 1,
+          "walk|food": 942,
+          "scan|food": 771,
+          "rest|food": 8,
+          "item_pickup|food": 1,
+          "fish|food": 360,
+          "walk|home": 22,
+          "eat|food": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 5,
+        "daylight": {
+          "walk|none": 11,
+          "scan|none": 2,
+          "rest|none": 5402,
+          "retrieve|food": 4,
+          "give|home": 1,
+          "rest|home": 874,
+          "process_food|food": 304,
+          "item_decline|food": 7,
+          "eat|home": 3,
+          "walk|home": 226,
+          "scan|food": 941,
+          "walk|food": 3145,
+          "rest|food": 28,
+          "fish|food": 488,
+          "scan|home": 21,
+          "pickup|food": 3,
+          "request|food": 1,
+          "deposit|home": 2,
+          "eat|food": 1,
+          "process_food|home": 56
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 2973,
+          "last_second": 7080,
+          "intervals": 16
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 6,
+        "daylight": {
+          "walk|food": 19,
+          "fish|food": 604,
+          "walk|home": 69,
+          "scan|home": 47,
+          "rest|home": 3,
+          "retrieve|food": 1,
+          "process_food|food": 64,
+          "process_food|home": 56,
+          "eat|home": 1,
+          "rest|food": 1,
+          "rest|none": 10655
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 622,
+          "last_second": 720,
+          "intervals": 34
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 7,
+        "daylight": {
+          "walk|food": 598,
+          "fish|food": 540,
+          "walk|home": 536,
+          "scan|home": 304,
+          "rest|home": 5,
+          "scan|food": 46,
+          "process_food|home": 120,
+          "eat|home": 1,
+          "rest|food": 128,
+          "pickup|food": 2,
+          "item_pickup|home": 1,
+          "rest|none": 9233,
+          "deposit|home": 2,
+          "item_offer|home": 1,
+          "retrieve|food": 1,
+          "eat|food": 1,
+          "item_accept|home": 1
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 579,
+          "last_second": 2223,
+          "intervals": 91
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 8,
+        "daylight": {
+          "walk|food": 17,
+          "fish|food": 720,
+          "walk|home": 64,
+          "deposit|home": 2,
+          "item_offer|food": 1,
+          "scan|food": 60,
+          "retrieve|food": 1,
+          "process_food|food": 1,
+          "process_food|home": 119,
+          "eat|home": 1,
+          "rest|home": 32,
+          "rest|none": 10502
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "intervals": 0
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 9,
+        "daylight": {
+          "walk|food": 561,
+          "scan|food": 81,
+          "rest|food": 2,
+          "retrieve|food": 1,
+          "process_food|food": 184,
+          "eat|food": 1,
+          "pickup|food": 3,
+          "scan|home": 42,
+          "walk|home": 277,
+          "rest|home": 2101,
+          "deposit|home": 1,
+          "retrieve|home": 1,
+          "process_food|home": 56,
+          "eat|home": 1,
+          "rest|none": 8208
+        },
+        "night": {
+          "rest|home": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 769,
+          "last_second": 3220,
+          "intervals": 36
+        }
+      },
+      {
+        "actor": "npc_d",
+        "day": 10,
+        "daylight": {
+          "walk|food": 183,
+          "fish|food": 4462,
+          "rest|food": 1,
+          "rest|none": 5674,
+          "walk|home": 580,
+          "retrieve|food": 1,
+          "process_food|home": 120,
+          "eat|home": 1,
+          "pickup|food": 9,
+          "scan|home": 182,
+          "deposit|home": 2,
+          "rest|home": 296,
+          "scan|food": 6,
+          "eat|food": 1,
+          "item_pickup|home": 2
+        },
+        "night": {
+          "rest|food": 1,
+          "rest|none": 5759
+        },
+        "night_actions": {
+          "rest": 5760
+        },
+        "night_record": {
+          "distance": 0,
+          "inside_ticks": 5760,
+          "outside_ticks": 0,
+          "counts": {
+            "sleep": 5759,
+            "rest": 1
+          },
+          "cognition": {
+            "normal": 1,
+            "sleep": 5759
+          }
+        },
+        "home_scan_span": {
+          "first_second": 6130,
+          "last_second": 7198,
+          "intervals": 143
+        }
+      }
+    ]
+  },
+  "largestHomeScan": [
+    {
+      "actor": "npc_a",
+      "day": 2,
+      "daylight_home_scan": 3147,
+      "night_home_scan": 0,
+      "first_second": 230,
+      "last_second": 6242,
+      "intervals": 213
+    },
+    {
+      "actor": "npc_b",
+      "day": 2,
+      "daylight_home_scan": 3011,
+      "night_home_scan": 0,
+      "first_second": 308,
+      "last_second": 4730,
+      "intervals": 191
+    },
+    {
+      "actor": "npc_d",
+      "day": 2,
+      "daylight_home_scan": 1667,
+      "night_home_scan": 0,
+      "first_second": 273,
+      "last_second": 5364,
+      "intervals": 1026
+    },
+    {
+      "actor": "npc_b",
+      "day": 9,
+      "daylight_home_scan": 1400,
+      "night_home_scan": 0,
+      "first_second": 918,
+      "last_second": 7048,
+      "intervals": 809
+    },
+    {
+      "actor": "npc_d",
+      "day": 3,
+      "daylight_home_scan": 921,
+      "night_home_scan": 0,
+      "first_second": 862,
+      "last_second": 6755,
+      "intervals": 556
+    },
+    {
+      "actor": "npc_a",
+      "day": 3,
+      "daylight_home_scan": 610,
+      "night_home_scan": 0,
+      "first_second": 596,
+      "last_second": 1521,
+      "intervals": 125
+    },
+    {
+      "actor": "npc_b",
+      "day": 3,
+      "daylight_home_scan": 486,
+      "night_home_scan": 0,
+      "first_second": 842,
+      "last_second": 4056,
+      "intervals": 48
+    },
+    {
+      "actor": "npc_d",
+      "day": 7,
+      "daylight_home_scan": 304,
+      "night_home_scan": 0,
+      "first_second": 579,
+      "last_second": 2223,
+      "intervals": 91
+    }
+  ],
+  "notes": [
+    "No replay or source changes. Night starts at the recorded clock boundary; sensory ambient illumination is a step at the same boundary, with local torch/fire lighting separate.",
+    "Night action totals from event intervals match stored night_activity for all 80 actor-days after mapping sleep/idle modes to rest.",
+    "Timing correlation does not establish that darkness caused an action or an interruption."
+  ]
+}
