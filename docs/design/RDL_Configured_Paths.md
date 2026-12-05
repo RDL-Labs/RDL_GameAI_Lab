@@ -1,5 +1,12 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-05: 日末名称会議の加入時に限り、`configured_symbol_agreement_setup!`へ
+`allow_member_join=true`を渡す。既定false、追加加入のみ対応。
+名簿更新は仮設定で、旧提案を閉じるが過去の本人の語彙・合意は保持する。
+加入者への知識コピー・自動同意は行わず、新規合意には新しい全員確認を必要とする。
+記録は`members_joined`。将来は観測した加入表明からの更新へ置換する。
+[停止原因・再開・検査](LW_Newcomer_Observation_30d_20261205.md#33日目の停止と修正)を参照。
+
 2026-12-05: `scene.symbol_unseeded_actors=[]`を追加。新規加入者だけ暫定初期語彙を除外する。
 `alphabet_language.jl`の初期化へ隔離し、日記の初期構成語にも同じ除外を適用する。
 既得語彙の消去・取引強制・学習禁止は行わない。実験のconditions/preflightへ記録する。

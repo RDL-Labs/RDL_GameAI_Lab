@@ -337,7 +337,8 @@ function configured_symbol_diary_meeting_finish!(teacher,states,daily,day,day_us
                         topic_row["participants"][actor]="no_own_evidence";continue
                     end
                     own_ref=configured_symbol_diary_meeting_projection!(state,presentation["descriptor"],evidence)
-                    configured_symbol_agreement_setup!(state,true;group="home",members=IDS)
+                    configured_symbol_agreement_setup!(state,true;group="home",members=IDS,
+                        allow_member_join=true,now)
                     source=proposal_id*":"*actor
                     # Two distinct virtual classroom presentations. First provides
                     # the public label; the second is interpreted then compared

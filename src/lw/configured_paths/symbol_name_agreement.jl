@@ -6,8 +6,10 @@
 # 将来は相手/集団の想起と共同注意からこの文脈を選び、矛盾時の再交渉へ置換する。
 const SYMBOL_NAME_AGREEMENT_RULES=(records=SYMBOL_MB_LANGUAGE_RULES.records,)
 
-function configured_symbol_agreement_setup!(state,enabled;group="home",members=IDS)
+function configured_symbol_agreement_setup!(state,enabled;group="home",members=IDS,
+        allow_member_join=false,now=nothing)
     enabled isa Bool || error("symbol agreement flag must be Bool")
+    allow_member_join isa Bool || error("symbol agreement member join flag must be Bool")
     if !configured_symbol_mb_enabled(state)
         enabled && error("symbol agreement requires owner MB language")
         return nothing
@@ -24,7 +26,24 @@ function configured_symbol_agreement_setup!(state,enabled;group="home",members=I
     state["actor"] in member_ids || error("symbol agreement owner is not a group member")
     agreement_state=get!(() -> D("enabled"=>true,"groups"=>D(),"records"=>Any[]),channel,"name_agreements")
     if haskey(agreement_state["groups"],group_id)
-        Set(agreement_state["groups"][group_id]["members"])==Set(member_ids) || error("symbol agreement group membership changed")
+        agreement_group=agreement_state["groups"][group_id]
+        previous_members=agreement_group["members"]
+        if Set(previous_members)!=Set(member_ids)
+            allow_member_join || error("symbol agreement group membership changed")
+            issubset(Set(previous_members),Set(member_ids)) || error("symbol agreement only supports member additions")
+            now isa Integer && !(now isa Bool) && now>=0 || error("symbol agreement member join requires time")
+            # 暫定固定: 教官会議の公開名簿を追加加入時だけ更新する。
+            # allow_member_join=false が既定。古い確認/合意を新しい名簿で
+            # 再利用せず、旧提案は閉じる。過去のconfirmed_by・関係・語彙・Hは
+            # 保持し、加入者へ知識や同意を与えない。将来は観測した加入表明へ置換。
+            previous_proposals=sort!(String.(collect(keys(agreement_group["proposals"]))))
+            union!(agreement_group["closed_proposals"],previous_proposals)
+            agreement_group["members"]=copy(member_ids)
+            configured_symbol_agreement_record!(state,"members_joined",now;group=group_id,
+                previous_members=copy(previous_members),members=copy(member_ids),
+                added_members=[member for member in member_ids if !(member in previous_members)],
+                closed_previous_proposals=previous_proposals)
+        end
     else
         agreement_state["groups"][group_id]=D("members"=>copy(member_ids),"confirmations"=>D(),"proposals"=>D(),
             "announcements"=>D(),"relations"=>D(),"closed_proposals"=>Set{String}())
