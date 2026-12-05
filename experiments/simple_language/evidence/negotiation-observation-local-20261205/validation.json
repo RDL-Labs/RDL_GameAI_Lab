@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05",
+  "starting_commit": "74f459f61e7950085fe6366ff82c20857452d7f8",
+  "julia": "1.13.1",
+  "threads": 1,
+  "api_calls": 0,
+  "completed": true,
+  "tests": [
+    {
+      "script": "negotiation_observation_checks.jl",
+      "passed": 221,
+      "exit_code": 0,
+      "log": "observation_checks.log"
+    },
+    {
+      "script": "negotiation_language_checks.jl",
+      "passed": 183,
+      "exit_code": 0,
+      "log": "negotiation_language_checks.stdout.txt"
+    },
+    {
+      "script": "future_negotiation_language_checks.jl",
+      "passed": 835,
+      "exit_code": 0,
+      "log": "future_negotiation_language_checks.stdout.txt"
+    },
+    {
+      "script": "social_vocabulary_camp_checks.jl",
+      "passed": 59,
+      "exit_code": 0,
+      "log": "social_vocabulary_camp_checks.stdout.txt"
+    },
+    {
+      "script": "social_vocabulary_runtime_checks.jl",
+      "passed": 316,
+      "exit_code": 0,
+      "log": "runtime.stdout.log"
+    }
+  ],
+  "total_passed": 1614,
+  "runtime_observation_receipts": 0,
+  "limitations": [
+    "Local five-person fixture; the completed thirty-day checkpoint was not modified or extended.",
+    "Action meanings from public gestures remain declared provisional mappings.",
+    "E offer/decline/wait operations were authored; four separate ordinary-planner responses selected accept.",
+    "Runtime classroom validated setup and restart but contained zero ordinary negotiations.",
+    "Runtime and camp checks preceded the sender eviction fix; final observer/ordinary/future tests verify that fix.",
+    "No whole-world performance comparison or long-term learning claim."
+  ]
+}

@@ -6,6 +6,7 @@
 # 記録はincidental_items.negotiation_language。使用だけを共通睡眠保持へ渡す。
 # 同じ発話/待機episodeをポーリングで増殖させず、待機時計/H/加工進捗は触らない。
 configured_negotiation_language_enabled(state)=state!==nothing && configured_social_training_enabled(state)
+include("negotiation_observation.jl")
 
 function configured_negotiation_language_state!(state)
     get!(() -> D("messages"=>D(),"records"=>Any[],"counts"=>D(),
@@ -18,7 +19,7 @@ function configured_negotiation_language_record!(state,event,now;kwargs...)
         (String(k)=>v for (k,v) in kwargs)...),SOCIAL_VOCABULARY_TRAINING_RULES.records)
 end
 
-function configured_negotiation_message!(speaker,listener,w,concept,source,now;attending=true)
+function configured_negotiation_message!(speaker,listener,w,concept,source,now;attending=true,observation_context=nothing)
     sender_enabled=configured_negotiation_language_enabled(speaker)
     listener_enabled=configured_negotiation_language_enabled(listener)
     result(enabled,understood,status;packet=nothing,concept=nothing)=
@@ -31,6 +32,14 @@ function configured_negotiation_message!(speaker,listener,w,concept,source,now;a
     if prior!==nothing
         prior["intent"]==concept || error("conflicting negotiation message")
         return prior["result"]
+    end
+    # Result payloads are bounded, but an old operation/episode must not emit a
+    # new sensory event merely because its payload was evicted. Keep only its ID
+    # and intent as a durable replay tombstone (not a lexical memory/experience).
+    retired=get(channel,"retired_messages",nothing)
+    if retired!==nothing && haskey(retired,message_key)
+        retired[message_key]==concept || error("conflicting retired negotiation message")
+        return result(true,false,"stale_message")
     end
     speaker_capable=haskey(w.bodies,speaker["actor"]) && body_alive(w.bodies[speaker["actor"]])
     listener_capable=haskey(w.bodies,peer) && body_alive(w.bodies[peer])
@@ -54,8 +63,12 @@ function configured_negotiation_message!(speaker,listener,w,concept,source,now;a
     channel["messages"][message_key]=D("intent"=>concept,"us"=>now,"result"=>outcome)
     if length(channel["messages"])>SOCIAL_VOCABULARY_TRAINING_RULES.records
         oldest=first(sort!(collect(keys(channel["messages"]));by=k->(channel["messages"][k]["us"],k)))
+        get!(() -> D(),channel,"retired_messages")[oldest]=channel["messages"][oldest]["intent"]
         delete!(channel["messages"],oldest)
     end
+    # Freeze this message's interpretation first. Seeing a new gesture may teach
+    # a word for the next interaction, but cannot retroactively authorize this one.
+    configured_negotiation_observe_context!(observation_context,w,packet,concept)
     outcome
 end
 
@@ -74,7 +87,7 @@ function configured_negotiation_view(state,view)
 end
 
 function configured_negotiation_execute!(items,foods,w,stores,home,states,actor,op,action,now;
-        attending=actor->true,future_agreement_id=nothing,kwargs...)
+        attending=actor->true,future_agreement_id=nothing,observation_context=nothing,kwargs...)
     function execute()
         receipt=item_execute!(items,foods,w,stores,home,actor,op,action,now;kwargs...)
         if states!==nothing && receipt["status"]=="offered"
@@ -124,7 +137,7 @@ function configured_negotiation_execute!(items,foods,w,stores,home,states,actor,
         (understood=false,status="unavailable_participant")
     else
         configured_negotiation_message!(state,states[peer],w,concept,"negotiation:$actor:$op",now;
-            attending=attending(peer))
+            attending=attending(peer),observation_context)
     end
     receipt=if speech.understood
         execute()
@@ -144,7 +157,7 @@ function configured_negotiation_execute!(items,foods,w,stores,home,states,actor,
     receipt
 end
 
-function configured_negotiation_wait!(state,states,w,plan,now;attending=actor->true)
+function configured_negotiation_wait!(state,states,w,plan,now;attending=actor->true,observation_context=nothing)
     state===nothing && return nothing
     plan===nothing && return nothing
     states===nothing && return nothing
@@ -164,7 +177,14 @@ function configured_negotiation_wait!(state,states,w,plan,now;attending=actor->t
             trial!==nothing ? trial["start_us"] : get(waiting,"entries",get(waiting,"day",0))
     end
     source="negotiation-wait:$(state["actor"]):$peer:$episode"
-    configured_negotiation_message!(state,states[peer],w,"wait",source,now;attending=attending(peer))
+    configured_negotiation_message!(state,states[peer],w,"wait",source,now;attending=attending(peer),observation_context)
 end
 
-configured_negotiation_snapshot(state)=deepcopy(get(state,"negotiation_language",nothing))
+function configured_negotiation_snapshot(state)
+    channel=get(state,"negotiation_language",nothing)
+    observation=get(state,"negotiation_observation",nothing)
+    channel===nothing && observation===nothing && return nothing
+    snapshot=channel===nothing ? D() : deepcopy(channel)
+    observation===nothing || (snapshot["observational_learning"]=deepcopy(observation))
+    snapshot
+end

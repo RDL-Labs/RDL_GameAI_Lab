@@ -5,7 +5,8 @@
 # exchange/accept/decline語へ射影する。数値条件は既存の公開replyのまま。
 # 相手の私的役割やMBで未知語を補わず、意味理解だけで同意・受渡しにしない。
 include("work_symbol_reports.jl")
-function configured_future_begin!(states,maps,world,foods,guts,relations,caller,peer,reply,now;kitchen_for,attending=true)
+function configured_future_begin!(states,maps,world,foods,guts,relations,caller,peer,reply,now;
+        kitchen_for,attending=true,observation_context=nothing)
     # An opportunity is evaluated once, including refusal and failed expression.
     # Keep its receipt in the owner's saved state: polling/reload must not redraw
     # consent, overwrite a settled trial, or repair unknown words from true roles.
@@ -46,11 +47,12 @@ function configured_future_begin!(states,maps,world,foods,guts,relations,caller,
         owner["future_negotiation_evicted_through_us"]=evicted
     end
     agreed=configured_future_begin_once!(states,maps,world,foods,guts,relations,
-        caller,peer,reply,now;kitchen_for,attending)
+        caller,peer,reply,now;kitchen_for,attending,observation_context)
     attempt["result"]=agreed;attempt["status"]="completed"
     agreed
 end
-function configured_future_begin_once!(states,maps,world,foods,guts,relations,caller,peer,reply,now;kitchen_for,attending)
+function configured_future_begin_once!(states,maps,world,foods,guts,relations,caller,peer,reply,now;
+        kitchen_for,attending,observation_context=nothing)
     payment=reply["wanted"];payment===nothing && return false
     output=reply["supply"]["output"];stock=foods.personal[caller]
     stock[payment]>0 || return false
@@ -65,7 +67,7 @@ function configured_future_begin_once!(states,maps,world,foods,guts,relations,ca
     buyer=trade_compound_gradient(stock,after,material,valuation)["total"]
     id="$caller:$peer:$now"
     proposal=configured_negotiation_message!(states[caller],states[peer],world,"exchange",
-        "future-proposal:$id",now;attending)
+        "future-proposal:$id",now;attending,observation_context)
     (!proposal.enabled || (proposal.understood && proposal.concept=="exchange")) || return false
     for (actor,value) in ((caller,buyer),(peer,reply["gradient"]["total"]))
         loop=get!(() -> BasicLoop(actor*":future-agree";probabilistic=true,seed=states[actor]["loop"].seed),states[actor],"future_agree_loop")
@@ -78,7 +80,7 @@ function configured_future_begin_once!(states,maps,world,foods,guts,relations,ca
         counterpart=actor==caller ? peer : caller
         concept=choice["method"]=="agree" ? "accept" : "decline"
         response=configured_negotiation_message!(states[actor],states[counterpart],world,concept,
-            "future-consent:$id:$actor",now;attending)
+            "future-consent:$id:$actor",now;attending,observation_context)
         choice["method"]=="agree" &&
             (!response.enabled || (response.understood && response.concept=="accept")) || return false
     end

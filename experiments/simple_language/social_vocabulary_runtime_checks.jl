@@ -14,7 +14,7 @@ svr_bytes(value)=begin io=IOBuffer();serialize(io,value);take!(io) end
 svr_path(directory,day)=joinpath(directory,"day-"*lpad(day,3,'0')*".jls")
 svr_saved(directory,day)=deserialize(svr_path(directory,day)).state
 
-function svr_scene(;enabled=nothing)
+function svr_scene(;enabled=nothing,observation_enabled=nothing)
     ids=LW.IDS
     scene=merge(LW.native_scene(97),(
         name="social_vocabulary_short_clock_check",typed_food=true,food_desire=false,
@@ -35,8 +35,9 @@ function svr_scene(;enabled=nothing)
         obstacles=[(x=0.,z=8.,radius=.3,height=8.,color="ochre",solid=true)],
         food_facilities=[(id=1,x=0.,z=4.,work_radius=2.,height=1.,radius=.25,
             color="brown",processing_kinds=[3,5])]))
-    enabled===nothing ? scene : merge(scene,(social_vocabulary_training=enabled,
+    scene=enabled===nothing ? scene : merge(scene,(social_vocabulary_training=enabled,
         social_vocabulary_training_days=5,social_vocabulary_camp_name="ひだまり"))
+    observation_enabled===nothing ? scene : merge(scene,(negotiation_observation_learning=observation_enabled,))
 end
 
 function svr_rng_probe(state)
@@ -107,25 +108,52 @@ function svr_work_checks(saved)
 end
 
 @testset "social vocabulary normal LW calendar and restart" begin
+    @testset "negotiation observation setup is explicit and never seeds words" begin
+        actor=first(LW.IDS);state=LW.incidental_item_state(actor,97)
+        states=Dict(actor=>state)
+        disabled=(social_vocabulary_training=false,negotiation_observation_learning=false)
+        enabled=(social_vocabulary_training=true,negotiation_observation_learning=true)
+        before=svr_bytes(state)
+        @test LW.configured_social_runtime_setup!(states,nothing,disabled,SVR_CLOCK.day_us)===nothing
+        @test svr_bytes(state)==before
+        @test LW.configured_social_runtime_setup!(nothing,nothing,disabled,SVR_CLOCK.day_us)===nothing
+        @test_throws ErrorException LW.configured_social_runtime_setup!(states,nothing,
+            merge(disabled,(negotiation_observation_learning=true,)),SVR_CLOCK.day_us)
+        @test_throws ErrorException LW.configured_social_runtime_setup!(states,nothing,
+            merge(disabled,(negotiation_observation_learning=1,)),SVR_CLOCK.day_us)
+        @test svr_bytes(state)==before
+        LW.configured_alphabet_setup!(state,true;symbol_mb=true,seed=97)
+        teacher=LW.D()
+        @test LW.configured_social_runtime_setup!(states,teacher,enabled,SVR_CLOCK.day_us)===nothing
+        @test LW.configured_negotiation_observation_enabled(state)
+        @test isempty(state["symbol_mb_language"]["memory"]["words"])
+        before=svr_bytes((state,teacher))
+        @test LW.configured_social_runtime_setup!(states,teacher,enabled,SVR_CLOCK.day_us)===nothing
+        @test svr_bytes((state,teacher))==before
+        @test LW.configured_social_runtime_setup!(states,teacher,disabled,SVR_CLOCK.day_us)===nothing
+        @test !LW.configured_negotiation_observation_enabled(state)
+        @test !state["negotiation_observation"]["enabled"]
+    end
     @testset "default OFF and explicit OFF preserve behavior and RNG" begin
         mktempdir() do directory
             implicit_directory=joinpath(directory,"implicit")
             explicit_directory=joinpath(directory,"explicit")
             implicit=LW.lw_day(svr_scene(),SVR_CLOCK;SVR_KWARGS...,days=1,checkpoint_dir=implicit_directory)
-            explicit=LW.lw_day(svr_scene(;enabled=false),SVR_CLOCK;SVR_KWARGS...,days=1,checkpoint_dir=explicit_directory)
+            explicit=LW.lw_day(svr_scene(;enabled=false,observation_enabled=false),SVR_CLOCK;SVR_KWARGS...,days=1,checkpoint_dir=explicit_directory)
             implicit_state=svr_saved(implicit_directory,1);explicit_state=svr_saved(explicit_directory,1)
             svr_equivalent(implicit,explicit,implicit_state,explicit_state)
             @test all(LW.configured_social_runtime_snapshot(explicit_state[:incidental_items][actor])===nothing for actor in LW.IDS)
+            @test all(!haskey(explicit_state[:incidental_items][actor],"negotiation_observation") for actor in LW.IDS)
             @testset "real work remains protected with task focus OFF" begin
                 svr_work_checks(explicit_state)
             end
         end
     end
-    @testset "five days of real opportunities, expiry and day-three restart" begin
+    @testset "five days of opportunities, expiry and restart; observation=$observation_enabled" for observation_enabled in (false,true)
         mktempdir() do directory
             full_directory=joinpath(directory,"full")
             resume_directory=joinpath(directory,"resumed")
-            scene=svr_scene(;enabled=true)
+            scene=svr_scene(;enabled=true,observation_enabled)
             full=LW.lw_day(scene,SVR_CLOCK;SVR_KWARGS...,days=6,checkpoint_dir=full_directory)
             @test length(full["daily"])==6
             @test full["ended_us"]==6*SVR_CLOCK.day_us
@@ -133,6 +161,13 @@ end
                 saved=svr_saved(full_directory,day)
                 @test Set(keys(saved[:incidental_items]))==Set(LW.IDS)
                 for actor in LW.IDS
+                    observation=get(saved[:incidental_items][actor],"negotiation_observation",nothing)
+                    if observation_enabled
+                        @test observation!==nothing && observation["enabled"]
+                        @test LW.configured_negotiation_observation_enabled(saved[:incidental_items][actor])
+                    else
+                        @test observation===nothing
+                    end
                     snapshot=LW.configured_social_runtime_snapshot(saved[:incidental_items][actor],day)
                     @test snapshot!==nothing
                     @test full["daily"][day]["social_vocabulary_training"][actor]==snapshot
@@ -156,7 +191,19 @@ end
             end
             resumed=LW.lw_day(scene,SVR_CLOCK;SVR_KWARGS...,days=6,
                 resume_from=svr_path(full_directory,3),checkpoint_dir=resume_directory)
-            svr_equivalent(full,resumed,day6,svr_saved(resume_directory,6))
+            resumed_state=svr_saved(resume_directory,6)
+            svr_equivalent(full,resumed,day6,resumed_state)
+            for actor in LW.IDS
+                @test get(day6[:incidental_items][actor],"negotiation_observation",nothing)==
+                    get(resumed_state[:incidental_items][actor],"negotiation_observation",nothing)
+            end
+            if observation_enabled
+                # The classroom is not an authored transaction scenario. Report
+                # actual sensory receipts without a stochastic frequency gate.
+                receipts=sum(sum(values(state["negotiation_observation"]["counts"]);init=0)
+                    for state in values(day6[:incidental_items]);init=0)
+                println("negotiation observation runtime receipts: ",receipts)
+            end
         end
     end
 end

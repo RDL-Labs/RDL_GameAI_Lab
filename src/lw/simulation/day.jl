@@ -678,6 +678,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(social_vocabulary_training isa Bool && (!social_vocabulary_training ||
         (symbol_mb_language && mb_simulation && processing_teacher!==nothing)),
         "social_vocabulary_training_requires_symbol_mb_map_and_teacher")
+    negotiation_observation_learning=get(spec,:negotiation_observation_learning,false)
+    check(negotiation_observation_learning isa Bool && (!negotiation_observation_learning || social_vocabulary_training),
+        "negotiation_observation_learning_requires_social_vocabulary_training")
     configured_social_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_setup!(incidental_items[a],
         symbol_diary_enabled;name_missing=symbol_diary_naming),IDS)
@@ -718,10 +721,25 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         paused_ids=post_return_idle ? Set(a for a in IDS if !(a in collapsed_ids) && !tasting_pending(a) && (!trade_idle || configured_trade_idle_ready!(mb_maps[a],incidental_items[a],items,w,a,now,clock.day_us;social_notice=relations!==nothing && (get(relations[a],"aid_delivery",nothing)!==nothing || configured_social_notice(w,a,answered[a])))) && configured_post_return_idle!(mb_maps[a],now,clock.day_us,bounds[3];pending=haskey(pending,a),observing=configured_observation_enabled && now<clock.day_us,require_meal=post_return_meal)) : ()
         if camp_calls
+            # 暫定固定: negotiation_observation_learning=false (既定)。約束の発話は
+            # 通常のthinking_ids確定より前なので、現在の睡眠/停止/集中/自宅待機を除外。
+            # 後段で起きる人へこの先行発話を遡って見せず、取引処理の順序は変えない。
+            # 将来は時刻付きの共通注意観測へ置換する。context/closureは保存stateに置かない。
+            future_observation_context=if negotiation_observation_learning
+                future_observer_ids=Tuple(a for a in IDS if !(a in paused_ids) && !(a in collapsed_ids) &&
+                    !(a in capacity_sleep_ids) && !configured_sleep_gate_active(learning[a],now,clock.day_us) &&
+                    !(focus_enabled && get(get(mb_maps[a],"task_focus",D()),"active",false)) &&
+                    !(house_idle_enabled && get(get(mb_maps[a],"configured_house",D()),"mode",nothing)=="idle"))
+                (;states=incidental_items,maps=mb_maps,yaw,attending=a->a in future_observer_ids,
+                    illumination=visual_illumination,lighting=local_lighting,visual_obstacles=high)
+            else
+                nothing
+            end
             configured_camp_trade_tick!(incidental_items,mb_maps,w,foods,guts,relations,now,camp_inside,
                 a->configured_sleep_gate_active(learning[a],now,clock.day_us),
                 a->tasting_pending(a) || ((haskey(pending,a) || configured_camp_trade_working(mb_maps[a])) && get(foods.progress,a,(0,0))[1]==0) || configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;include_camp=false);
-                kitchen_for=food_kitchen,processing_requests=camp_processing,items,open_terms=camp_open_terms,future_products=get(spec,:camp_future_products,false))
+                kitchen_for=food_kitchen,processing_requests=camp_processing,items,open_terms=camp_open_terms,
+                future_products=get(spec,:camp_future_products,false),observation_context=future_observation_context)
         end
         # 暫定固定会議は昼間の自宅待機だけを起こす。睡眠・未決作業・身体要求は優先。
         meeting_eligible=a->camp_inside(a) && !(a in paused_ids) && !(a in collapsed_ids) &&
@@ -808,6 +826,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         focus_positions=copy(w.positions)
         wildlife!==nothing && (wildlife_previous_positions=collect(zip(wildlife.animals.x,wildlife.animals.z)))
         thinking_ids=Tuple(a for a in IDS if !(a in paused_ids) && !(a in house_paused_ids) && !(a in sleeping_ids) && !(a in collapsed_ids) && !(a in focused_ids))
+        # Only actors receiving this tick's external perception can learn from a
+        # public negotiation gesture. This context is ephemeral and never saved.
+        negotiation_observation_context=negotiation_observation_learning ?
+            (;states=incidental_items,maps=mb_maps,yaw,attending=a->a in thinking_ids,
+                illumination=visual_illumination,lighting=local_lighting,visual_obstacles=high) : nothing
         if get(spec,:food_aroma,false) && mb_simulation && foods!==nothing
             # One pre-action snapshot: later actors cannot smell earlier actors'
             # current-tick meals. Existing sleep/focus gates remain intact.
@@ -1752,7 +1775,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             plan=plans[a];action=plan["action"];op="op:$now:$a";p=w.positions[a];before_yaw=yaw[a];status="performed"
             incidental_items!==nothing && configured_negotiation_wait!(incidental_items[a],incidental_items,w,plan,now;
-                attending=peer->!(peer in sleeping_ids || peer in collapsed_ids))
+                attending=peer->!(peer in sleeping_ids || peer in collapsed_ids),
+                observation_context=negotiation_observation_context)
             get(plan,"purpose_family",nothing)!="food" && acquisition_finish!(mb_maps[a],"interrupted","parent_purpose_changed")
             if wildlife!==nothing && !(a in focused_ids)
                 wildlife_focus_state=mb_maps[a]["task_focus"];task_interrupt_record=get(wildlife_focus_state,"last_interrupt",nothing)
@@ -1839,6 +1863,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             elseif action in ITEM_ACTIONS
                 receipt=configured_negotiation_execute!(items,shared_stores ? nothing : foods,w,stores,spec.home,incidental_items,a,op,action,now;
                     attending=peer->!(peer in sleeping_ids || peer in collapsed_ids),
+                    observation_context=negotiation_observation_context,
                     future_agreement_id=get(plan,"future_agreement_id",nothing),
                     item_id=get(plan,"item_id",0),target=get(plan,"target",nothing),offer_id=get(plan,"offer_id",nothing),
                     give_items=get(plan,"give_items",Int[]),want_items=get(plan,"want_items",Int[]),

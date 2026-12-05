@@ -1,5 +1,14 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-05: `negotiation_observation.jl`を通常の提示/応答/待機/加工約束へ接続。
+`scene.negotiation_observation_learning=false`（既定）。既存の社会語彙機能が必要。
+選んだ発話へ身振りを添える対応と、その動作の分類は暫定固定。観察者は自分で見聞きした
+語と動作からのみ本人MBを更新する。語形・意図・在庫・取引成功の正解を注入しない。
+注視機会は既存の認知稼働に制限し、強制注視・集合・同意は加えない。
+記録は本人`negotiation_observation`と日別の交渉snapshot。
+将来は本人の身振り選択と観測行動列の抽象化へ置換する。
+[範囲・保存・局所条件](LW_Negotiation_Observation_Learning_20261205.md)。
+
 2026-12-04: 拠点名と取引語彙の5日研修を局所追加。
 局所版の`social_vocabulary_training.jl`は明示include、setupの既定OFFで検査した。
 日程・共同注意・公開ジェスチャーから通信の意味分類への射影は暫定固定。

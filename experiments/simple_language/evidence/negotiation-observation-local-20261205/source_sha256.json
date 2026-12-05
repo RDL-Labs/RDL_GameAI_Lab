@@ -1,0 +1,13 @@
+{
+  "src/lw/configured_paths/negotiation_observation.jl": "8a0c99ae3dbea7fc6a33147c89ac9ad92194225ede74667082b1ad49281483da",
+  "src/lw/configured_paths/negotiation_language.jl": "3ff11138a47aa7cf326ff61820313c7ca44390752234868e9290d99d06bc444c",
+  "src/lw/configured_paths/social_vocabulary_runtime.jl": "032337bf837be77b3035d8c25bf759d080589d2cb9ec7d610136f515e9a5c07d",
+  "src/lw/configured_paths/camp_future_products.jl": "873a800dc9c9b49228c7d8a8596c0cbe7ba207227f1036be3fba5dfe5d2ee881",
+  "src/lw/configured_paths/camp_trade_calls.jl": "6862be432e25cd2f8b7f0838da84bf870b17eab8173fffbd298beb224cfebe80",
+  "src/lw/simulation/day.jl": "038ae8f48ce58ecc9ecd1d0a67826764b258a675639563a746a018a007d8c5c2",
+  "experiments/simple_language/negotiation_observation_checks.jl": "cbe3d01e417158ca83058da767dfcd2167e914c07e6b407872bb111b49e078e6",
+  "experiments/simple_language/negotiation_language_checks.jl": "eecdfc6b03b8f4dc1a14e735c250dd8ca0e22e4d1667893655f6f5e225f335b9",
+  "experiments/simple_language/future_negotiation_language_checks.jl": "a1caf834286a6ca7c20053332ed182586eefe343085d454154237172f3aafa6f",
+  "experiments/simple_language/social_vocabulary_camp_checks.jl": "9aa83113083ad7fface914d220081dcede772a3c39dea95b04f9835b22dd9eb6",
+  "experiments/simple_language/social_vocabulary_runtime_checks.jl": "26f4c08a6a482e3267173dbd40dc2a026cd4d9de1f1ea8f792e5e6fdeb0982b5"
+}

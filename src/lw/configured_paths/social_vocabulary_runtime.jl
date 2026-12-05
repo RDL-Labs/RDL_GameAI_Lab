@@ -14,11 +14,15 @@ const SOCIAL_VOCABULARY_RUNTIME_RULES=(
 function configured_social_runtime_setup!(states,station,spec,day_us)
     enabled=get(spec,:social_vocabulary_training,false)
     enabled isa Bool || error("social vocabulary runtime flag must be Bool")
+    observation_enabled=get(spec,:negotiation_observation_learning,false)
+    observation_enabled isa Bool || error("negotiation observation flag must be Bool")
+    !observation_enabled || enabled || error("negotiation observation requires social vocabulary training")
     if !enabled
         if states!==nothing
             for state in values(states)
                 haskey(state,"social_vocabulary_runtime") && (state["social_vocabulary_runtime"]["enabled"]=false)
                 configured_social_training_setup!(state,false)
+                configured_negotiation_observation_setup!(state,false)
             end
         end
         station!==nothing && haskey(station,"social_vocabulary_runtime") &&
@@ -34,9 +38,10 @@ function configured_social_runtime_setup!(states,station,spec,day_us)
     control=get!(() -> D("enabled"=>true,"settings"=>settings),station,"social_vocabulary_runtime")
     control["settings"]==settings || error("social vocabulary runtime settings changed across restore")
     control["enabled"]=true
-    for actor in IDS
+    for actor in sort!(collect(keys(states)))
         state=states[actor];state["actor"]==actor || error("social vocabulary runtime owner mismatch")
         configured_social_training_setup!(state,true;days,day_us)
+        configured_negotiation_observation_setup!(state,observation_enabled)
         runtime=get!(() -> D("enabled"=>true,"days"=>D(),"participating"=>false,
             "last_prepare"=>nothing,"last_observe"=>nothing),state,"social_vocabulary_runtime")
         runtime["enabled"]=true

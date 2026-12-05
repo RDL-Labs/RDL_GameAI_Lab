@@ -70,6 +70,67 @@ end
     end
     @test winner!==nothing
     if winner!==nothing
+        @testset "fresh observer learns public future proposal and consent" begin
+            for agreed in (true,false)
+                observed=future_language_fixture(taught,winner_seed)
+                caller,peer,observer=observed.ids
+                learner=observed.states[observer]
+                LW.configured_alphabet_setup!(learner,true;symbol_mb=true,seed=winner_seed)
+                LW.configured_social_training_setup!(learner,true)
+                LW.configured_negotiation_observation_setup!(learner,true)
+                observed.maps[observer]=LW.mb_map_state(observer)
+                @test isempty(svt_memory(learner)["words"])
+                @test isempty(svt_memory(learner)["targets"])
+                @test isempty(learner["social_vocabulary_training"]["refs"])
+                @test all(!LW.configured_negotiation_observation_enabled(observed.states[a])
+                    for a in (caller,peer))
+                # Authored nearby view only; the existing consent draw remains
+                # unchanged. Reuse the unfavorable supplier case for refusal.
+                observed.w.positions[caller]=(-.25,0.)
+                observed.w.positions[peer]=(.25,0.)
+                observed.w.positions[observer]=(0.,-.75)
+                for actor in observed.ids;observed.w.hearing[actor]=true;end
+                agreed || (observed.reply["gradient"]["total"]=-100.)
+                observation_context=(;states=observed.states,maps=observed.maps,
+                    yaw=Dict(actor=>0. for actor in observed.ids),attending=actor->true,
+                    illumination=1.,lighting=nothing,visual_obstacles=[])
+                food_before=future_language_food(observed)
+                inventory_before=copy(observed.w.inventory)
+                offers_before=svt_bytes(observed.items["offers"])
+                @test future_language_begin!(observed;observation_context)==agreed
+                @test future_language_has_agreement(observed)==agreed
+                @test future_language_food(observed)==food_before
+                @test observed.w.inventory==inventory_before
+                @test svt_bytes(observed.items["offers"])==offers_before
+                concepts=agreed ? ("exchange","accept") : ("exchange","accept","decline")
+                @test Set(keys(learner["social_vocabulary_training"]["refs"]))==Set(concepts)
+                @test length(svt_memory(learner)["words"])==length(concepts)
+                @test learner["negotiation_observation"]["counts"]["learned"]==3
+                for concept in concepts
+                    ref=LW.configured_social_training_ref(learner,concept)
+                    target=svt_memory(learner)["targets"][ref]
+                    @test target["owner"]==observer
+                    @test ref!=LW.configured_social_training_ref(observed.states[caller],concept)
+                    @test length(target["evidence"])==(agreed && concept=="accept" ? 2 : 1)
+                    @test all(row->row["peer"] in (caller,peer) &&
+                        (startswith(row["source"],"future-proposal:") ||
+                         startswith(row["source"],"future-consent:")),target["evidence"])
+                end
+                # Rebuild ephemeral contexts around restored owner state. A
+                # replay must not add even one observer evidence/support sample.
+                for saved in ((states=observed.states,maps=observed.maps),
+                        svt_roundtrip((states=observed.states,maps=observed.maps)))
+                    replay=merge(observed,saved)
+                    replay_context=merge(observation_context,saved)
+                    before=svt_bytes(saved)
+                    @test future_language_begin!(replay;observation_context=replay_context)==agreed
+                    @test svt_bytes(saved)==before
+                    @test future_language_food(replay)==food_before
+                    @test replay.w.inventory==inventory_before
+                    @test svt_bytes(replay.items["offers"])==offers_before
+                end
+            end
+        end
         f=winner;caller,peer,_=f.ids
         @test future_language_spoken(f.states[caller],"かわり")
         @test future_language_spoken(f.states[caller],"いい")

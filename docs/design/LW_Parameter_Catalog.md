@@ -1,5 +1,13 @@
 # 数値設定の配置と意味
 
+## 交渉動作語の観察学習（2026-12-05）
+
+`scene.negotiation_observation_learning=false`、既存の社会語彙機能ONが必要。
+手の動作の視認距離は既存`PEER_WORK_SIGHT_DISTANCE=4`世界長単位、視野・遮蔽・照明・
+聴覚減衰・語の支持/H/睡眠保持は共通処理を使用。診断記録は既存128件。
+新しい学習係数や交渉頻度の保証は追加しない。公開動作の分類は教材と同じ暫定固定。
+[条件と検査](LW_Negotiation_Observation_Learning_20261205.md)。
+
 ## 通常交渉の学習済み動作語（2026-12-05）
 
 `negotiation_language.jl`は既存`social_vocabulary_training=false`のON時に有効。

@@ -162,7 +162,9 @@ function configured_camp_trade_working(map)
     focus=get(map,"task_focus",D())
     get(focus,"active",false) && get(get(focus,"plan",D()),"action",nothing) in ("fish","process_food")
 end
-function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,in_camp,sleeping,busy;kitchen_for=a->nothing,processing_requests=false,items=nothing,open_terms=false,future_products=false)
+function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,in_camp,sleeping,busy;
+        kitchen_for=a->nothing,processing_requests=false,items=nothing,open_terms=false,future_products=false,
+        observation_context=nothing)
     # Snapshot delivery before any current-tick actions; callers' newly created
     # announcements are heard on the next tick regardless of actor iteration order.
     function interrupt_meeting!(actor,meeting,reason)
@@ -312,7 +314,7 @@ function configured_camp_trade_tick!(states,maps,world,foods,guts,relations,now,
                 if reply["supply"]["mode"]=="supplier_processing"
                     supplier_meeting=configured_camp_trade_state!(states[peer])["meeting"]
                     supplier_meeting["preparation"]=copy(owner_reply["supply"])
-                    if future_products && !configured_future_begin!(states,maps,world,foods,guts,relations,caller,peer,reply,now;kitchen_for)
+                    if future_products && !configured_future_begin!(states,maps,world,foods,guts,relations,caller,peer,reply,now;kitchen_for,observation_context)
                         channel["meeting"]=nothing;supplier_meeting=nothing
                         configured_camp_trade_state!(states[peer])["meeting"]=nothing
                         configured_trade_opportunity_cancel!(states[caller],now;reason="future_terms_declined")
