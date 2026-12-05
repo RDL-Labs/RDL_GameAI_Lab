@@ -671,9 +671,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         "symbol_requested_meeting_excludes_daily_meetings")
     symbol_peer_meeting_enabled=symbol_meeting_enabled && !symbol_consensus_enabled
     symbol_meeting_enabled|=symbol_requested_enabled
+    symbol_unseeded_actors=get(spec,:symbol_unseeded_actors,String[])
     configured_alphabet_population_setup!(incidental_items,processing_teacher,IDS,choice_seed;
         enabled=alphabet_trade_language,symbol_mb=symbol_mb_language,
-        word_profile=get(spec,:symbol_word_profile,nothing),starter_vocabulary=symbol_starter_vocabulary)
+        word_profile=get(spec,:symbol_word_profile,nothing),starter_vocabulary=symbol_starter_vocabulary,
+        unseeded_actors=symbol_unseeded_actors)
     social_vocabulary_training=get(spec,:social_vocabulary_training,false)
     check(social_vocabulary_training isa Bool && (!social_vocabulary_training ||
         (symbol_mb_language && mb_simulation && processing_teacher!==nothing)),
@@ -685,7 +687,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     incidental_items!==nothing && foreach(a->configured_symbol_diary_setup!(incidental_items[a],
         symbol_diary_enabled;name_missing=symbol_diary_naming),IDS)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_combinations_setup!(
-        incidental_items[a],symbol_diary_combinations),IDS)
+        incidental_items[a],symbol_diary_combinations && !(a in symbol_unseeded_actors)),IDS)
     symbol_diary_teacher_api && configured_symbol_diary_meeting_setup!(processing_teacher,incidental_items,true;
         period_days=get(spec,:symbol_diary_meeting_period_days,SYMBOL_DIARY_MEETING_RULES.period_days),
         max_topics_per_actor=get(spec,:symbol_diary_meeting_topics_per_actor,SYMBOL_DIARY_MEETING_RULES.max_topics_per_actor),

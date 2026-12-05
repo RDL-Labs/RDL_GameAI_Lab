@@ -18,7 +18,7 @@ for a in IDS
     s=r["final_agents"][a];h=s["harvest"]
     summary["agents"][a]=D("position"=>s["position"],"body"=>s["body"],"inventory"=>s["inventory"],
         "stock"=>s["personal_stock"],"personal_house"=>s["personal_house"],"distance"=>s["distance"],"operations"=>sum(values(r["counts"][a])),
-        "night_statuses"=>[n["sleep"][a]["sleep"]["cycle"]["status"] for n in r["daily"]],
+        "night_statuses"=>[n["sleep"][a]["sleep"]["cycle"]["status"] for n in r["daily"] if haskey(n["sleep"],a)],
         "model_ref"=>h===nothing || h["model"]===nothing ? nothing : h["model"]["model_ref"],
         "replacement_used"=>h===nothing ? false : get(h,"replacement_used",false),"model_field"=>s["model_field"])
 end

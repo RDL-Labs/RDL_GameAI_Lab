@@ -42,16 +42,21 @@ end
 # starter option adds initial priors once to each owner's independent memory.
 # Future phonotactic preferences may be learned locally instead of scene-specified.
 function configured_alphabet_population_setup!(states,teacher,ids,seed;enabled,symbol_mb,word_profile=nothing,
-        starter_vocabulary=nothing)
+        starter_vocabulary=nothing,unseeded_actors=())
     enabled isa Bool || error("alphabet language flag must be Bool")
     symbol_mb isa Bool && (!symbol_mb || enabled) || error("symbol MB language requires alphabet language")
     (starter_vocabulary===nothing || starter_vocabulary isa Bool) || error("invalid symbol starter vocabulary flag")
     starter_vocabulary===true && !symbol_mb && error("symbol starter vocabulary requires owner MB language")
+    # 暫定固定: scene.symbol_unseeded_actors=[]。加入者の初期語彙注入だけを
+    # 除外する実験設定。取得済み語彙は消さず、以後の観察/使用も制限しない。
+    # 将来は教示・共同注意からの初期知識獲得へ置換する。
+    all(actor->actor in ids,unseeded_actors) || error("unknown unseeded actor")
+    length(unique(unseeded_actors))==length(unseeded_actors) || error("duplicate unseeded actor")
     symbol_profile=word_profile===nothing ? nothing : configured_symbol_word_profile(word_profile)
     if states!==nothing
         for actor in ids
             configured_alphabet_setup!(states[actor],enabled;symbol_mb,seed,word_profile=symbol_profile)
-            configured_symbol_starter_setup!(states[actor],starter_vocabulary)
+            configured_symbol_starter_setup!(states[actor],actor in unseeded_actors ? false : starter_vocabulary)
         end
     end
     enabled && configured_alphabet_teacher_setup!(teacher,seed;symbol_mb,word_profile=symbol_profile)

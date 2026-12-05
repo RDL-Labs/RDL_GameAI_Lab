@@ -1,5 +1,11 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-05: `scene.symbol_unseeded_actors=[]`を追加。新規加入者だけ暫定初期語彙を除外する。
+`alphabet_language.jl`の初期化へ隔離し、日記の初期構成語にも同じ除外を適用する。
+既得語彙の消去・取引強制・学習禁止は行わない。実験のconditions/preflightへ記録する。
+将来は教示・共同注意で初期語彙を獲得する形へ置換する。
+[30日継続の条件と検査](LW_Newcomer_Observation_30d_20261205.md)を参照。
+
 2026-12-05: `negotiation_observation.jl`を通常の提示/応答/待機/加工約束へ接続。
 `scene.negotiation_observation_learning=false`（既定）。既存の社会語彙機能が必要。
 選んだ発話へ身振りを添える対応と、その動作の分類は暫定固定。観察者は自分で見聞きした
