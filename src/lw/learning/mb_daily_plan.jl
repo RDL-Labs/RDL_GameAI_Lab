@@ -283,7 +283,8 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
     end
     loop=BasicLoop("daily-provisions";probabilistic=true)
     loop.rng=state["rng"]
-    delay=mb_response(s,"delay",(elapsed-forecast["seconds"])/max(1.,.25forecast["seconds"]))
+    time_band=get!(() -> time_forecast(forecast["seconds"]),forecast,"time_forecast")
+    delay=mb_response(s,"delay",time_forecast_residual(time_band,elapsed))
     loop.H=min(32.,max(delay,budget_penalty(t,e)))
     hunger!==nothing && (loop.H=max(loop.H,hunger["H"]))
     candidates=[D("method"=>"continue_food","priority"=>continue_score),D("method"=>"return_home","priority"=>return_score)]
@@ -299,8 +300,15 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
     prior=a["stage"]
     mb_daily_stage!(state,stage,now;completed=prior=="unknown_food" && mode=="known_food",reason="plan_revision")
     a["choice"]=choice
-    a["execution"]=execution_commitment(choice,now,choice=="home" ? back["seconds"] : food["seconds"];
-        context=(inventory,get(a,"plan_epoch",0),a["strategy"],a["stage"],replenishing),pressure=execution_pressure)
+    next_context=(inventory,get(a,"plan_epoch",0),a["strategy"],a["stage"],replenishing)
+    previous_execution=get(a,"execution",nothing)
+    if previous_execution!==nothing && previous_execution["key"]==choice && previous_execution["context"]==next_context
+        # Reconsidering and retaining the same scope does not restart its clock.
+        execution_reconsidered!(previous_execution,now;pressure=execution_pressure)
+    else
+        a["execution"]=execution_commitment(choice,now,choice=="home" ? back["seconds"] : food["seconds"];
+            context=next_context,pressure=execution_pressure)
+    end
     a["remaining_estimate"]=D("food_seconds"=>food["seconds"],"return_seconds"=>back["seconds"],
         "available_seconds"=>remaining,"food_source"=>evidence["source"],"return_known"=>home!==nothing || chain!==nothing)
     mb_daily_log!(state["decisions"],D("us"=>now,"review_reason"=>execution_reason,"stage"=>stage,"strategy"=>a["strategy"],"plan_started_us"=>a["plan_started_us"],"plan_epoch"=>a["plan_epoch"],"confidence"=>evidence["confidence"],

@@ -1,4 +1,5 @@
 # Sensitivity is independent of rho; actor-specific fixed gains, not learned yet.
+include("time_forecast.jl")
 function mb_sensitivity(values=D())
     out=D(k=>1. for k in ("delay","stagnation","energy","contradiction"))
     for (k,v) in pairs(values)
@@ -109,15 +110,17 @@ function mb_parent_estimate!(s,p,goal,target;use_arrival=true)
         horizon=base_cost+(q===nothing ? tail+max(4.,.25tail) : q)
         upper=max(2,ceil(Int,max(center,horizon)))
     end
+    time_band=time_forecast(center;upper)
+    upper=time_band["upper_seconds"]
     rate=max(.0001,model["energy_rate"])
     D(Pair{String,Any}["model"=>model["id"],"mode"=>mode,"source"=>evidence_count==0 ? "bootstrap" : "experience",
       "samples"=>n,"evidence_count"=>evidence_count,"prior_weight"=>prior_weight,"tail_mass"=>tail_mass,
       "mean_is_lower_bound"=>tail_mass>0,"baseline_actions"=>baseline,
       "expected_result"=>goal=="food" ? "acquired_food" : "confirmed_home",
-      "expected_actions"=>center,"upper_actions"=>upper,"active_seconds"=>upper,
+      "expected_actions"=>center,"upper_actions"=>upper,"active_seconds"=>upper,"time_forecast"=>time_band,
       "expected_energy"=>center*rate,
       "energy"=>upper*rate,"energy_quantum"=>max(.01,upper*rate),
-      "progress_window"=>max(8,cld(upper,4)),"expected_new_scenes"=>mode=="search" ? 1 : 0])
+      "progress_window"=>max(8,ceil(Int,upper/4)),"expected_new_scenes"=>mode=="search" ? 1 : 0])
 end
 
 # Experimental achievement value plus bounded, signed prediction advantage.
@@ -186,9 +189,10 @@ function mb_parent_candidates!(s,candidates,goal,target)
                 plain_estimate=mb_parent_estimate!(s,p,goal,target)
                 plain_budget=mb_plan_budget(s,plain_estimate,goal)
             end
-            # Forecast fields are scalar. Nested planning and later return-home
+            # Time-band snapshots and nested planning/return-home records
             # records belong to each candidate, never to a shared mutable dict.
             estimate=copy(plain_estimate)
+            estimate["time_forecast"]=copy(plain_estimate["time_forecast"])
             budget=plain_budget===nothing ? nothing : copy(plain_budget)
         end
         p["mb_parent_estimate"]=estimate
@@ -277,7 +281,8 @@ function mb_parent_H_increment!(s,goal,source,resolved,now;child_increment=0)
         push!(a["scenes"],frame.key)
     end
     window=e["progress_window"]
-    delay=mb_response(s,"delay",(a["actions"]-e["upper_actions"])/window)
+    time_band=get!(() -> time_forecast(e["expected_actions"];upper=e["upper_actions"]),e,"time_forecast")
+    delay=mb_response(s,"delay",time_forecast_residual(time_band,a["actions"])*time_band["center_seconds"]/window)
     stagnation=e["expected_new_scenes"]>0 && length(a["scenes"])<2 ? mb_response(s,"stagnation",a["actions"]/window-1) : 0
     excess=mb_response(s,"energy",(a["energy"]-e["energy"])/e["energy_quantum"])
     a["child_debt"]+=max(0,child_increment)

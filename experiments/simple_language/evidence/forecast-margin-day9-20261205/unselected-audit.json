@@ -1,0 +1,422 @@
+{
+  "scope": "D decisions from observer, joined to the final normal executor plan at the same microsecond and preceding tick. Source day.jl clears acquisition via parent_purpose_changed before the action observer for every non-food plan. This identifies current routing/clearing, not a direct CPU profile. A decision can be evaluated and discarded before execution.",
+  "baseline": {
+    "folder": "C:\\Users\\ken_m\\Documents\\Codex\\forecast-margin-day9-20261205\\baseline-day9",
+    "total_decisions": 342,
+    "review_reasons": {
+      "unselected": 338,
+      "forecast_elapsed": 4
+    },
+    "unselected": {
+      "count": 338,
+      "current_purpose": {
+        "food": 9,
+        "home": 329
+      },
+      "transitions": {
+        "null->food": 1,
+        "home->home": 326,
+        "home->food": 7,
+        "food->food": 1,
+        "null->home": 3
+      },
+      "gates": {
+        "normal": 338
+      },
+      "nonfood_final_plan": 329,
+      "nonfood_final_plan_choice_cleared": 329,
+      "missing_purpose_actions": [],
+      "food_after_food": [
+        {
+          "second": 2867,
+          "selected": "pickup:4",
+          "purpose": "food",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": "pickup:4",
+          "gate": "normal",
+          "previous_purpose": "food",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": "explore",
+          "trial_closures_seen": [
+            {
+              "key": "explore:unknown",
+              "status": "achieved",
+              "evidence": {
+                "kind": "observed_candidate",
+                "ref": 0
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "second": 155,
+          "selected": "pickup:11",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 156,
+          "selected": "pickup:17",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 157,
+          "selected": "pickup:17",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 158,
+          "selected": "pickup:17",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 159,
+          "selected": "explore",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 160,
+          "selected": "explore",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 161,
+          "selected": "pickup:11",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 162,
+          "selected": "explore",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 163,
+          "selected": "pickup:17",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 164,
+          "selected": "pickup:11",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        }
+      ]
+    }
+  },
+  "variant": {
+    "folder": "C:\\Users\\ken_m\\Documents\\Codex\\forecast-margin-day9-20261205\\variant-day9",
+    "total_decisions": 4584,
+    "review_reasons": {
+      "unselected": 4583,
+      "pressure_increased": 1
+    },
+    "unselected": {
+      "count": 4583,
+      "current_purpose": {
+        "food": 12,
+        "home": 4569,
+        "null": 2
+      },
+      "transitions": {
+        "null->food": 2,
+        "home->home": 4561,
+        "home->food": 9,
+        "food->food": 1,
+        "food->home": 5,
+        "home->null": 2,
+        "null->home": 3
+      },
+      "gates": {
+        "normal": 4583
+      },
+      "nonfood_final_plan": 4571,
+      "nonfood_final_plan_choice_cleared": 4571,
+      "missing_purpose_actions": [
+        {
+          "second": 5527,
+          "selected": "pickup:2",
+          "purpose": null,
+          "action": "rest",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 5592,
+          "selected": "pickup:2",
+          "purpose": null,
+          "action": "rest",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "give",
+          "previous_status": "transferred",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        }
+      ],
+      "food_after_food": [
+        {
+          "second": 937,
+          "selected": "pickup:4",
+          "purpose": "food",
+          "action": "pickup",
+          "status": "picked_up",
+          "choice_after_preexecution": "pickup:4",
+          "gate": "normal",
+          "previous_purpose": "food",
+          "previous_action": "pickup",
+          "previous_status": "picked_up",
+          "previous_choice": "pickup:4",
+          "trial_closures_seen": [
+            {
+              "key": "pickup:4",
+              "status": "achieved",
+              "evidence": "picked_up"
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "second": 115,
+          "selected": "pickup:0",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "scan",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 116,
+          "selected": "pickup:4",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 117,
+          "selected": "pickup:4",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 118,
+          "selected": "explore",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 119,
+          "selected": "pickup:4",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 120,
+          "selected": "pickup:11",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 121,
+          "selected": "pickup:11",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 122,
+          "selected": "pickup:17",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 123,
+          "selected": "explore",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        },
+        {
+          "second": 124,
+          "selected": "pickup:17",
+          "purpose": "home",
+          "action": "walk",
+          "status": "performed",
+          "choice_after_preexecution": null,
+          "gate": "normal",
+          "previous_purpose": "home",
+          "previous_action": "walk",
+          "previous_status": "performed",
+          "previous_choice": null,
+          "trial_closures_seen": []
+        }
+      ]
+    }
+  }
+}

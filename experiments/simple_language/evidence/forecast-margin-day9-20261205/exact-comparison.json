@@ -1,0 +1,1546 @@
+{
+  "scope": "Exact call snapshots plus isolated acquisition-feedback replay; no world/body/geometry execution. Feedback replay uses the 2867s captured start and the actual 2879s visible observation at the next comparison. Elapsed feedback is 12 one-second operations with zero energy so only time response is isolated. It is not proof of eventual pickup.",
+  "independent_calls": {
+    "baseline": [
+      {
+        "second": 2867,
+        "before": {
+          "method": "explore",
+          "ref": null,
+          "seconds": 1074,
+          "execution": {
+            "review_us": 141438000000,
+            "key": "explore",
+            "started_us": 140364000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "after": {
+          "method": "pickup:4",
+          "ref": 4,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "execution": {
+            "review_us": 141119000000,
+            "key": "pickup:4",
+            "started_us": 141107000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "active_before": {
+          "H": 0,
+          "site": null,
+          "predecessor": null,
+          "method": "explore",
+          "observed_keys": [],
+          "published_elapsed": 737,
+          "evidence": null,
+          "energy": 2.6945789156690694,
+          "forecast": 1074,
+          "last_us": 141106000000,
+          "uncertainty": 1,
+          "goal": "observed_new_acquisition_candidate",
+          "key": "explore:unknown",
+          "published_energy": 2.6945789156690694,
+          "sensitivity": 1,
+          "total_seconds": 1074,
+          "id": 38,
+          "status": "active",
+          "elapsed": 737
+        },
+        "active_after": null,
+        "new_decision": true,
+        "review_reason": "unselected",
+        "rng_state_changed": true,
+        "rng_hash_before": "8a0afc8cb002bac9a6146e9960c805c1a7babe1118755f5041cc1b280fef1150",
+        "rng_hash_after": "0860ba6c16d05d062b1c57fec6b67bf55c57a4f3fa44965a45e4749d85185031",
+        "candidates": [
+          {
+            "method": "pickup:4",
+            "priority": 3.1435725739728912,
+            "probability": 0.3983985302848984,
+            "gradient": {
+              "score": 3.145572573972891,
+              "local_H": 0,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 0,
+              "method_repulsion": 0.3438876549969223,
+              "urgency": 0.00040048009314303
+            }
+          },
+          {
+            "method": "pickup:0",
+            "priority": 3.1267378984196545,
+            "probability": 0.39174775914561555,
+            "gradient": {
+              "score": 3.1287378984196543,
+              "local_H": 0,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 0,
+              "method_repulsion": 0.3438876549969223,
+              "urgency": 0.001357461016226702
+            }
+          },
+          {
+            "method": "fishing:30",
+            "priority": -1.332468305822276,
+            "probability": 0.005222240975024437,
+            "gradient": {
+              "score": -0.5454764894317186,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.12424497510633667
+            }
+          },
+          {
+            "method": "fishing:31",
+            "priority": -1.332468305822276,
+            "probability": 0.005222240975024437,
+            "gradient": {
+              "score": -0.5454764894317186,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.12424497510633667
+            }
+          },
+          {
+            "method": "pickup:5",
+            "priority": -0.8498877561114402,
+            "probability": 0.0073447994618320135,
+            "gradient": {
+              "score": -1.3764767902504846,
+              "local_H": 67.0000000000005,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 4.219507705176114,
+              "method_repulsion": 0.09708180564041655,
+              "urgency": 0.08847440846086492
+            }
+          },
+          {
+            "method": "pickup:11",
+            "priority": 0.8813418758345035,
+            "probability": 0.04148044612643566,
+            "gradient": {
+              "score": 0.305212678455175,
+              "local_H": 10.396913109756097,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 2.4333425388870116,
+              "method_repulsion": 0.20155750322385932,
+              "urgency": 0.08847440846086492
+            }
+          },
+          {
+            "method": "pickup:17",
+            "priority": 1.5249665966932089,
+            "probability": 0.07895253581038097,
+            "gradient": {
+              "score": 2.569679027787545,
+              "local_H": 0.02859646953283068,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 0.02819522204949333,
+              "method_repulsion": 0.34223847072900776,
+              "urgency": 0.08847440846086492
+            }
+          },
+          {
+            "method": "explore",
+            "priority": 0.5929920828259537,
+            "probability": 0.07163144722078854,
+            "gradient": {
+              "score": 0.5929920828259537,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.08847440846086492
+            }
+          }
+        ]
+      },
+      {
+        "second": 2879,
+        "before": {
+          "method": "pickup:4",
+          "ref": 4,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "execution": {
+            "review_us": 141119000000,
+            "key": "pickup:4",
+            "started_us": 141107000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "after": {
+          "method": "pickup:0",
+          "ref": 0,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "execution": {
+            "review_us": 141131000000,
+            "key": "pickup:0",
+            "started_us": 141119000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "active_before": {
+          "H": 1,
+          "site": 4,
+          "predecessor": 38,
+          "method": "pickup",
+          "observed_keys": [
+            "pickup:4",
+            "pickup:0",
+            "fishing:30",
+            "fishing:31"
+          ],
+          "published_elapsed": 12,
+          "evidence": null,
+          "energy": 0.06444812282165913,
+          "forecast": 12,
+          "last_us": 141118000000,
+          "uncertainty": 0,
+          "goal": "acquired_food",
+          "key": "pickup:4",
+          "published_energy": 0.06444812282165913,
+          "sensitivity": 1,
+          "total_seconds": 12,
+          "id": 39,
+          "status": "active",
+          "elapsed": 12
+        },
+        "active_after": null,
+        "new_decision": true,
+        "review_reason": "forecast_elapsed",
+        "rng_state_changed": true,
+        "rng_hash_before": "cc4bfb7b1871ffc7b22e27693c00a4035f1f709620ef177db79cc44122985120",
+        "rng_hash_after": "85a32dd609d7eb4e2570afc3fc21227e6b28de438f946d9193768afa98f5a477",
+        "candidates": [
+          {
+            "method": "pickup:4",
+            "priority": 2.6065205792450516,
+            "probability": 0.2581218318652625,
+            "gradient": {
+              "score": 2.608520579245052,
+              "local_H": 1,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 0.6931471805599453,
+              "method_repulsion": 0.18794780995322022,
+              "urgency": 0.00024513930473851704
+            }
+          },
+          {
+            "method": "fishing:31",
+            "priority": -1.2913484837979043,
+            "probability": 0.0032299369887945,
+            "gradient": {
+              "score": -0.49178761717782715,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07585648802613966
+            }
+          },
+          {
+            "method": "fishing:30",
+            "priority": -1.2913484837979043,
+            "probability": 0.0032299369887945,
+            "gradient": {
+              "score": -0.49178761717782715,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07585648802613966
+            }
+          },
+          {
+            "method": "pickup:0",
+            "priority": 3.2745612317804014,
+            "probability": 0.5034439285143053,
+            "gradient": {
+              "score": 3.2765612317804016,
+              "local_H": 0,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 0,
+              "method_repulsion": 0.21305433797781617,
+              "urgency": 0.00024513930473851704
+            }
+          },
+          {
+            "method": "fishing:29",
+            "priority": -1.313542866630877,
+            "probability": 0.003159040196250568,
+            "gradient": {
+              "score": -0.4972835512088831,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07605203688350123
+            }
+          },
+          {
+            "method": "pickup:5",
+            "priority": -0.7787072107332302,
+            "probability": 0.008742567405466629,
+            "gradient": {
+              "score": -1.3052962448722747,
+              "local_H": 67.0000000000005,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 4.219507705176114,
+              "method_repulsion": 0.06021928155527777,
+              "urgency": 0.05415638716779365
+            }
+          },
+          {
+            "method": "pickup:11",
+            "priority": 0.9923013169311212,
+            "probability": 0.05137812137596536,
+            "gradient": {
+              "score": 0.41617211955179284,
+              "local_H": 10.396913109756097,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 2.4333425388870116,
+              "method_repulsion": 0.1249160834203128,
+              "urgency": 0.05415638716779365
+            }
+          },
+          {
+            "method": "pickup:17",
+            "priority": 1.6894900116650187,
+            "probability": 0.10317237389701724,
+            "gradient": {
+              "score": 2.7342024427593548,
+              "local_H": 0.02859646953283068,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 0.02819522204949333,
+              "method_repulsion": 0.21203307705026908,
+              "urgency": 0.05415638716779365
+            }
+          },
+          {
+            "method": "explore",
+            "priority": 0.627310104119025,
+            "probability": 0.06552226276814344,
+            "gradient": {
+              "score": 0.627310104119025,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.05415638716779365
+            }
+          }
+        ]
+      },
+      {
+        "second": 2891,
+        "before": {
+          "method": "pickup:0",
+          "ref": 0,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "execution": {
+            "review_us": 141131000000,
+            "key": "pickup:0",
+            "started_us": 141119000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "after": {
+          "method": "explore",
+          "ref": null,
+          "seconds": 1074,
+          "execution": {
+            "review_us": 142205000000,
+            "key": "explore",
+            "started_us": 141131000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "active_before": {
+          "H": 1,
+          "site": 0,
+          "predecessor": null,
+          "method": "pickup",
+          "observed_keys": [
+            "pickup:4",
+            "fishing:31",
+            "fishing:30",
+            "pickup:0",
+            "fishing:29"
+          ],
+          "published_elapsed": 12,
+          "evidence": null,
+          "energy": 0.06466040626020231,
+          "forecast": 12,
+          "last_us": 141130000000,
+          "uncertainty": 0,
+          "goal": "acquired_food",
+          "key": "pickup:0",
+          "published_energy": 0.06466040626020231,
+          "sensitivity": 1,
+          "total_seconds": 12,
+          "id": 40,
+          "status": "active",
+          "elapsed": 12
+        },
+        "active_after": null,
+        "new_decision": true,
+        "review_reason": "forecast_elapsed",
+        "rng_state_changed": true,
+        "rng_hash_before": "ee935d6e24e20b779f78256e6a27c71390291ef29f88b6cba70f1f5ce5b30584",
+        "rng_hash_after": "b7033ae08a383872b87398a4366b0e0e345e44705c4c48cd0ed358f2ca6c1de2",
+        "candidates": [
+          {
+            "method": "pickup:0",
+            "priority": 2.605473854399082,
+            "probability": 0.26013656843599176,
+            "gradient": {
+              "score": 2.607473854399082,
+              "local_H": 1,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 0.6931471805599453,
+              "method_repulsion": 0.18899328032318655,
+              "urgency": 0.00024639378074246837
+            }
+          },
+          {
+            "method": "fishing:32",
+            "priority": -1.29709878490613,
+            "probability": 0.009721681614566859,
+            "gradient": {
+              "score": -0.4921758052086055,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07624467605691798
+            }
+          },
+          {
+            "method": "pickup:8",
+            "priority": 3.2569219208100755,
+            "probability": 0.4990243153593747,
+            "gradient": {
+              "score": 3.2589219208100757,
+              "local_H": 0,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 0,
+              "method_repulsion": 0.2142259211441812,
+              "urgency": 0.0008351724785460325
+            }
+          },
+          {
+            "method": "pickup:5",
+            "priority": -0.7793882268612142,
+            "probability": 0.008814029162474838,
+            "gradient": {
+              "score": -1.3059772610002587,
+              "local_H": 67.0000000000005,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 4.219507705176114,
+              "method_repulsion": 0.06062315775975941,
+              "urgency": 0.05443352709129617
+            }
+          },
+          {
+            "method": "pickup:11",
+            "priority": 0.9912953217939622,
+            "probability": 0.0517812556491529,
+            "gradient": {
+              "score": 0.4151661244146338,
+              "local_H": 10.396913109756097,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 2.4333425388870116,
+              "method_repulsion": 0.12564493863396928,
+              "urgency": 0.05443352709129617
+            }
+          },
+          {
+            "method": "pickup:17",
+            "priority": 1.6880464184788677,
+            "probability": 0.10393641525727339,
+            "gradient": {
+              "score": 2.732758849573204,
+              "local_H": 0.02859646953283068,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 0.02819522204949333,
+              "method_repulsion": 0.21319953031291747,
+              "urgency": 0.05443352709129617
+            }
+          },
+          {
+            "method": "explore",
+            "priority": 0.6270329641955226,
+            "probability": 0.06658573452116565,
+            "gradient": {
+              "score": 0.6270329641955226,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.05443352709129617
+            }
+          }
+        ]
+      }
+    ],
+    "variant": [
+      {
+        "second": 2867,
+        "before": {
+          "method": "explore",
+          "ref": null,
+          "seconds": 1074,
+          "execution": {
+            "review_us": 141438000000,
+            "key": "explore",
+            "started_us": 140364000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "after": {
+          "method": "pickup:4",
+          "ref": 4,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "execution": {
+            "review_us": 141119000000,
+            "time_forecast": {
+              "nominal_seconds": 12,
+              "upper_seconds": 18,
+              "lower_seconds": 6,
+              "margin_seconds": 6,
+              "center_seconds": 12
+            },
+            "key": "pickup:4",
+            "started_us": 141107000000,
+            "reviewed_residual": 0,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "active_before": {
+          "H": 0,
+          "site": null,
+          "predecessor": null,
+          "method": "explore",
+          "observed_keys": [],
+          "published_elapsed": 737,
+          "evidence": null,
+          "energy": 2.6945789156690694,
+          "forecast": 1074,
+          "last_us": 141106000000,
+          "uncertainty": 1,
+          "goal": "observed_new_acquisition_candidate",
+          "key": "explore:unknown",
+          "published_energy": 2.6945789156690694,
+          "sensitivity": 1,
+          "total_seconds": 1074,
+          "id": 38,
+          "status": "active",
+          "elapsed": 737
+        },
+        "active_after": null,
+        "new_decision": true,
+        "review_reason": "unselected",
+        "rng_state_changed": true,
+        "rng_hash_before": "8a0afc8cb002bac9a6146e9960c805c1a7babe1118755f5041cc1b280fef1150",
+        "rng_hash_after": "0860ba6c16d05d062b1c57fec6b67bf55c57a4f3fa44965a45e4749d85185031",
+        "candidates": [
+          {
+            "method": "pickup:4",
+            "priority": 3.1435725739728912,
+            "probability": 0.3976726950710228,
+            "gradient": {
+              "score": 3.145572573972891,
+              "local_H": 0,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 0,
+              "method_repulsion": 0.3438876549969223,
+              "urgency": 0.00040048009314303
+            }
+          },
+          {
+            "method": "pickup:0",
+            "priority": 3.1267378984196545,
+            "probability": 0.39103404085367954,
+            "gradient": {
+              "score": 3.1287378984196543,
+              "local_H": 0,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 0,
+              "method_repulsion": 0.3438876549969223,
+              "urgency": 0.001357461016226702
+            }
+          },
+          {
+            "method": "fishing:30",
+            "priority": -1.332468305822276,
+            "probability": 0.005212726666845876,
+            "gradient": {
+              "score": -0.5454764894317186,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.12424497510633667
+            }
+          },
+          {
+            "method": "fishing:31",
+            "priority": -1.332468305822276,
+            "probability": 0.005212726666845876,
+            "gradient": {
+              "score": -0.5454764894317186,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.12424497510633667
+            }
+          },
+          {
+            "method": "pickup:5",
+            "priority": -0.8498877561114402,
+            "probability": 0.007331418102005109,
+            "gradient": {
+              "score": -1.3764767902504846,
+              "local_H": 67.0000000000005,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 4.219507705176114,
+              "method_repulsion": 0.09708180564041655,
+              "urgency": 0.08847440846086492
+            }
+          },
+          {
+            "method": "pickup:11",
+            "priority": 0.8813418758345035,
+            "probability": 0.04140487363759061,
+            "gradient": {
+              "score": 0.305212678455175,
+              "local_H": 10.396913109756097,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 2.4333425388870116,
+              "method_repulsion": 0.20155750322385932,
+              "urgency": 0.08847440846086492
+            }
+          },
+          {
+            "method": "pickup:17",
+            "priority": 1.5249665966932089,
+            "probability": 0.07880869358617655,
+            "gradient": {
+              "score": 2.569679027787545,
+              "local_H": 0.02859646953283068,
+              "method_H": 356.5457952235624,
+              "local_repulsion": 0.02819522204949333,
+              "method_repulsion": 0.34223847072900776,
+              "urgency": 0.08847440846086492
+            }
+          },
+          {
+            "method": "explore",
+            "priority": 0.6181533998253068,
+            "probability": 0.07332282541583365,
+            "gradient": {
+              "score": 0.6181533998253068,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.08704409278344682
+            }
+          }
+        ]
+      },
+      {
+        "second": 2879,
+        "before": {
+          "method": "pickup:4",
+          "ref": 4,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "execution": {
+            "review_us": 141119000000,
+            "key": "pickup:4",
+            "started_us": 141107000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "after": {
+          "method": "pickup:0",
+          "ref": 0,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "execution": {
+            "review_us": 141131000000,
+            "time_forecast": {
+              "nominal_seconds": 12,
+              "upper_seconds": 18,
+              "lower_seconds": 6,
+              "margin_seconds": 6,
+              "center_seconds": 12
+            },
+            "key": "pickup:0",
+            "started_us": 141119000000,
+            "reviewed_residual": 0,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "active_before": {
+          "H": 1,
+          "site": 4,
+          "predecessor": 38,
+          "method": "pickup",
+          "observed_keys": [
+            "pickup:4",
+            "pickup:0",
+            "fishing:30",
+            "fishing:31"
+          ],
+          "published_elapsed": 12,
+          "evidence": null,
+          "energy": 0.06444812282165913,
+          "forecast": 12,
+          "last_us": 141118000000,
+          "uncertainty": 0,
+          "goal": "acquired_food",
+          "key": "pickup:4",
+          "published_energy": 0.06444812282165913,
+          "sensitivity": 1,
+          "total_seconds": 12,
+          "id": 39,
+          "status": "active",
+          "elapsed": 12
+        },
+        "active_after": null,
+        "new_decision": true,
+        "review_reason": "pressure_increased",
+        "rng_state_changed": true,
+        "rng_hash_before": "cc4bfb7b1871ffc7b22e27693c00a4035f1f709620ef177db79cc44122985120",
+        "rng_hash_after": "85a32dd609d7eb4e2570afc3fc21227e6b28de438f946d9193768afa98f5a477",
+        "candidates": [
+          {
+            "method": "pickup:4",
+            "priority": 2.6065205792450516,
+            "probability": 0.2581218318652625,
+            "gradient": {
+              "score": 2.608520579245052,
+              "local_H": 1,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 0.6931471805599453,
+              "method_repulsion": 0.18794780995322022,
+              "urgency": 0.00024513930473851704
+            }
+          },
+          {
+            "method": "fishing:31",
+            "priority": -1.2913484837979043,
+            "probability": 0.0032299369887945,
+            "gradient": {
+              "score": -0.49178761717782715,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07585648802613966
+            }
+          },
+          {
+            "method": "fishing:30",
+            "priority": -1.2913484837979043,
+            "probability": 0.0032299369887945,
+            "gradient": {
+              "score": -0.49178761717782715,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07585648802613966
+            }
+          },
+          {
+            "method": "pickup:0",
+            "priority": 3.2745612317804014,
+            "probability": 0.5034439285143053,
+            "gradient": {
+              "score": 3.2765612317804016,
+              "local_H": 0,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 0,
+              "method_repulsion": 0.21305433797781617,
+              "urgency": 0.00024513930473851704
+            }
+          },
+          {
+            "method": "fishing:29",
+            "priority": -1.313542866630877,
+            "probability": 0.003159040196250568,
+            "gradient": {
+              "score": -0.4972835512088831,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07605203688350123
+            }
+          },
+          {
+            "method": "pickup:5",
+            "priority": -0.7787072107332302,
+            "probability": 0.008742567405466629,
+            "gradient": {
+              "score": -1.3052962448722747,
+              "local_H": 67.0000000000005,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 4.219507705176114,
+              "method_repulsion": 0.06021928155527777,
+              "urgency": 0.05415638716779365
+            }
+          },
+          {
+            "method": "pickup:11",
+            "priority": 0.9923013169311212,
+            "probability": 0.05137812137596536,
+            "gradient": {
+              "score": 0.41617211955179284,
+              "local_H": 10.396913109756097,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 2.4333425388870116,
+              "method_repulsion": 0.1249160834203128,
+              "urgency": 0.05415638716779365
+            }
+          },
+          {
+            "method": "pickup:17",
+            "priority": 1.6894900116650187,
+            "probability": 0.10317237389701724,
+            "gradient": {
+              "score": 2.7342024427593548,
+              "local_H": 0.02859646953283068,
+              "method_H": 357.54579522356215,
+              "local_repulsion": 0.02819522204949333,
+              "method_repulsion": 0.21203307705026908,
+              "urgency": 0.05415638716779365
+            }
+          },
+          {
+            "method": "explore",
+            "priority": 0.627310104119025,
+            "probability": 0.06552226276814344,
+            "gradient": {
+              "score": 0.627310104119025,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.05415638716779365
+            }
+          }
+        ]
+      },
+      {
+        "second": 2891,
+        "before": {
+          "method": "pickup:0",
+          "ref": 0,
+          "seconds": 12,
+          "acquire_seconds": 12,
+          "execution": {
+            "review_us": 141131000000,
+            "key": "pickup:0",
+            "started_us": 141119000000,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "after": {
+          "method": "explore",
+          "ref": null,
+          "seconds": 1074,
+          "time_forecast": {
+            "nominal_seconds": 1074,
+            "upper_seconds": 1611,
+            "lower_seconds": 537,
+            "margin_seconds": 537,
+            "center_seconds": 1074
+          },
+          "execution": {
+            "review_us": 142205000000,
+            "time_forecast": {
+              "nominal_seconds": 1074,
+              "upper_seconds": 1611,
+              "lower_seconds": 537,
+              "margin_seconds": 537,
+              "center_seconds": 1074
+            },
+            "key": "explore",
+            "started_us": 141131000000,
+            "reviewed_residual": 0,
+            "context": null,
+            "pressure": 0
+          }
+        },
+        "active_before": {
+          "H": 1,
+          "site": 0,
+          "predecessor": null,
+          "method": "pickup",
+          "observed_keys": [
+            "pickup:4",
+            "fishing:31",
+            "fishing:30",
+            "pickup:0",
+            "fishing:29"
+          ],
+          "published_elapsed": 12,
+          "evidence": null,
+          "energy": 0.06466040626020231,
+          "forecast": 12,
+          "last_us": 141130000000,
+          "uncertainty": 0,
+          "goal": "acquired_food",
+          "key": "pickup:0",
+          "published_energy": 0.06466040626020231,
+          "sensitivity": 1,
+          "total_seconds": 12,
+          "id": 40,
+          "status": "active",
+          "elapsed": 12
+        },
+        "active_after": null,
+        "new_decision": true,
+        "review_reason": "pressure_increased",
+        "rng_state_changed": true,
+        "rng_hash_before": "ee935d6e24e20b779f78256e6a27c71390291ef29f88b6cba70f1f5ce5b30584",
+        "rng_hash_after": "b7033ae08a383872b87398a4366b0e0e345e44705c4c48cd0ed358f2ca6c1de2",
+        "candidates": [
+          {
+            "method": "pickup:0",
+            "priority": 2.605473854399082,
+            "probability": 0.26013656843599176,
+            "gradient": {
+              "score": 2.607473854399082,
+              "local_H": 1,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 0.6931471805599453,
+              "method_repulsion": 0.18899328032318655,
+              "urgency": 0.00024639378074246837
+            }
+          },
+          {
+            "method": "fishing:32",
+            "priority": -1.29709878490613,
+            "probability": 0.009721681614566859,
+            "gradient": {
+              "score": -0.4921758052086055,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.07624467605691798
+            }
+          },
+          {
+            "method": "pickup:8",
+            "priority": 3.2569219208100755,
+            "probability": 0.4990243153593747,
+            "gradient": {
+              "score": 3.2589219208100757,
+              "local_H": 0,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 0,
+              "method_repulsion": 0.2142259211441812,
+              "urgency": 0.0008351724785460325
+            }
+          },
+          {
+            "method": "pickup:5",
+            "priority": -0.7793882268612142,
+            "probability": 0.008814029162474838,
+            "gradient": {
+              "score": -1.3059772610002587,
+              "local_H": 67.0000000000005,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 4.219507705176114,
+              "method_repulsion": 0.06062315775975941,
+              "urgency": 0.05443352709129617
+            }
+          },
+          {
+            "method": "pickup:11",
+            "priority": 0.9912953217939622,
+            "probability": 0.0517812556491529,
+            "gradient": {
+              "score": 0.4151661244146338,
+              "local_H": 10.396913109756097,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 2.4333425388870116,
+              "method_repulsion": 0.12564493863396928,
+              "urgency": 0.05443352709129617
+            }
+          },
+          {
+            "method": "pickup:17",
+            "priority": 1.6880464184788677,
+            "probability": 0.10393641525727339,
+            "gradient": {
+              "score": 2.732758849573204,
+              "local_H": 0.02859646953283068,
+              "method_H": 358.5457952235619,
+              "local_repulsion": 0.02819522204949333,
+              "method_repulsion": 0.21319953031291747,
+              "urgency": 0.05443352709129617
+            }
+          },
+          {
+            "method": "explore",
+            "priority": 0.6270329641955226,
+            "probability": 0.06658573452116565,
+            "gradient": {
+              "score": 0.6270329641955226,
+              "local_H": 0,
+              "method_H": 0,
+              "local_repulsion": 0,
+              "method_repulsion": 0,
+              "urgency": 0.05443352709129617
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "twelve_operation_replay": {
+    "baseline": {
+      "initial": {
+        "method": "pickup:4",
+        "ref": 4,
+        "seconds": 12,
+        "acquire_seconds": 12,
+        "execution": {
+          "review_us": 141119000000,
+          "key": "pickup:4",
+          "started_us": 141107000000,
+          "context": null,
+          "pressure": 0
+        }
+      },
+      "feedback": [
+        {
+          "operation": 1,
+          "elapsed": 1,
+          "H": 0.08333333333333333,
+          "forecast": 12,
+          "balance": {
+            "H": 0.08333333333333333,
+            "expected": 0.08333333333333333,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 2,
+          "elapsed": 2,
+          "H": 0.16666666666666666,
+          "forecast": 12,
+          "balance": {
+            "H": 0.16666666666666666,
+            "expected": 0.16666666666666666,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 3,
+          "elapsed": 3,
+          "H": 0.25,
+          "forecast": 12,
+          "balance": {
+            "H": 0.25,
+            "expected": 0.25,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 4,
+          "elapsed": 4,
+          "H": 0.3333333333333333,
+          "forecast": 12,
+          "balance": {
+            "H": 0.3333333333333333,
+            "expected": 0.3333333333333333,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 5,
+          "elapsed": 5,
+          "H": 0.41666666666666663,
+          "forecast": 12,
+          "balance": {
+            "H": 0.41666666666666663,
+            "expected": 0.41666666666666663,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 6,
+          "elapsed": 6,
+          "H": 0.49999999999999994,
+          "forecast": 12,
+          "balance": {
+            "H": 0.49999999999999994,
+            "expected": 0.49999999999999994,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 7,
+          "elapsed": 7,
+          "H": 0.5833333333333333,
+          "forecast": 12,
+          "balance": {
+            "H": 0.5833333333333333,
+            "expected": 0.5833333333333333,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 8,
+          "elapsed": 8,
+          "H": 0.6666666666666666,
+          "forecast": 12,
+          "balance": {
+            "H": 0.6666666666666666,
+            "expected": 0.6666666666666666,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 9,
+          "elapsed": 9,
+          "H": 0.75,
+          "forecast": 12,
+          "balance": {
+            "H": 0.75,
+            "expected": 0.75,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 10,
+          "elapsed": 10,
+          "H": 0.8333333333333334,
+          "forecast": 12,
+          "balance": {
+            "H": 0.8333333333333334,
+            "expected": 0.8333333333333334,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 11,
+          "elapsed": 11,
+          "H": 0.9166666666666667,
+          "forecast": 12,
+          "balance": {
+            "H": 0.9166666666666667,
+            "expected": 0.9166666666666667,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 12,
+          "elapsed": 12,
+          "H": 1,
+          "forecast": 12,
+          "balance": {
+            "H": 1,
+            "expected": 1,
+            "observed": 0
+          }
+        }
+      ],
+      "before_review": {
+        "method": "pickup:4",
+        "ref": 4,
+        "seconds": 12,
+        "acquire_seconds": 12,
+        "execution": {
+          "review_us": 141119000000,
+          "key": "pickup:4",
+          "started_us": 141107000000,
+          "context": null,
+          "pressure": 0
+        }
+      },
+      "after_review": {
+        "method": "pickup:0",
+        "ref": 0,
+        "seconds": 12,
+        "acquire_seconds": 12,
+        "execution": {
+          "review_us": 141131000000,
+          "key": "pickup:0",
+          "started_us": 141119000000,
+          "context": null,
+          "pressure": 0
+        }
+      },
+      "new_decision_at12": true,
+      "review_reason": "forecast_elapsed",
+      "rng_state_changed": true,
+      "rng_hash_before": "0860ba6c16d05d062b1c57fec6b67bf55c57a4f3fa44965a45e4749d85185031",
+      "rng_hash_after": "2c10249ddaf98db7b3ba78c964568a38f4898f8dbf591bac38ae445e752a0fba",
+      "time_models": null
+    },
+    "variant": {
+      "initial": {
+        "method": "pickup:4",
+        "ref": 4,
+        "seconds": 12,
+        "acquire_seconds": 12,
+        "time_forecast": {
+          "nominal_seconds": 12,
+          "upper_seconds": 18,
+          "lower_seconds": 6,
+          "margin_seconds": 6,
+          "center_seconds": 12
+        },
+        "execution": {
+          "review_us": 141119000000,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "key": "pickup:4",
+          "started_us": 141107000000,
+          "reviewed_residual": 0,
+          "context": null,
+          "pressure": 0
+        }
+      },
+      "feedback": [
+        {
+          "operation": 1,
+          "elapsed": 1,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.08333333333333333,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 2,
+          "elapsed": 2,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.16666666666666666,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 3,
+          "elapsed": 3,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.25,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 4,
+          "elapsed": 4,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.3333333333333333,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 5,
+          "elapsed": 5,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.41666666666666663,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 6,
+          "elapsed": 6,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.49999999999999994,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 7,
+          "elapsed": 7,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.5833333333333333,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 8,
+          "elapsed": 8,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.6666666666666666,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 9,
+          "elapsed": 9,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.75,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 10,
+          "elapsed": 10,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.8333333333333334,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 11,
+          "elapsed": 11,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 0.9166666666666667,
+            "observed": 0
+          }
+        },
+        {
+          "operation": 12,
+          "elapsed": 12,
+          "H": 0,
+          "forecast": 12,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "balance": {
+            "H": 0,
+            "expected": 1,
+            "observed": 0
+          }
+        }
+      ],
+      "before_review": {
+        "method": "pickup:4",
+        "ref": 4,
+        "seconds": 12,
+        "acquire_seconds": 12,
+        "time_forecast": {
+          "nominal_seconds": 12,
+          "upper_seconds": 18,
+          "lower_seconds": 6,
+          "margin_seconds": 6,
+          "center_seconds": 12
+        },
+        "execution": {
+          "review_us": 141119000000,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "key": "pickup:4",
+          "started_us": 141107000000,
+          "reviewed_residual": 0,
+          "context": null,
+          "pressure": 0
+        }
+      },
+      "after_review": {
+        "method": "pickup:4",
+        "ref": 4,
+        "seconds": 12,
+        "acquire_seconds": 12,
+        "time_forecast": {
+          "nominal_seconds": 12,
+          "upper_seconds": 18,
+          "lower_seconds": 6,
+          "margin_seconds": 6,
+          "center_seconds": 12
+        },
+        "execution": {
+          "review_us": 141119000000,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "key": "pickup:4",
+          "started_us": 141107000000,
+          "reviewed_residual": 0,
+          "context": null,
+          "pressure": 0
+        }
+      },
+      "new_decision_at12": false,
+      "review_reason": null,
+      "rng_state_changed": false,
+      "rng_hash_before": "0860ba6c16d05d062b1c57fec6b67bf55c57a4f3fa44965a45e4749d85185031",
+      "rng_hash_after": "0860ba6c16d05d062b1c57fec6b67bf55c57a4f3fa44965a45e4749d85185031",
+      "time_models": {
+        "explore:unknown:time:10": {
+          "center_ratio": 0.9372439478584731,
+          "completed": 1,
+          "spread_ratio": 0.46275605214152704,
+          "lower_bound_ratio": 0,
+          "censored": 0
+        }
+      }
+    }
+  },
+  "note": "A snapshot taken after old behavior has already charged H retains that debt. The controlled 12-operation replay starts before selecting ref4, so it measures the newly generated residual rather than retroactively deleting prior H. No whole-world transition or eventual pickup is asserted."
+}

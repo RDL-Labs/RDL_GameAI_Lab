@@ -1,0 +1,48 @@
+{
+  "checkpoint": "checkpoints/day-008.jls",
+  "animals": false,
+  "day_us": 17280000000,
+  "source_policy": "Original source/input/checkpoint unchanged. Copy then overlay explicit manifest. Preserve actor IDs.",
+  "day": 9,
+  "sensitivities": {
+    "npc_b": {
+      "delay": 0.5,
+      "contradiction": 0.5,
+      "stagnation": 0.5,
+      "energy": 0.5
+    },
+    "npc_a": {
+      "delay": 0.5,
+      "contradiction": 0.5,
+      "stagnation": 0.5,
+      "energy": 0.5
+    },
+    "npc_d": {
+      "delay": 1,
+      "contradiction": 1,
+      "stagnation": 1,
+      "energy": 1
+    },
+    "npc_c": {
+      "delay": 1,
+      "contradiction": 1,
+      "stagnation": 1,
+      "energy": 1
+    }
+  },
+  "base": "C:/Users/ken_m/Documents/Codex/learning-parent-lw-10d-20261205",
+  "diagnostics": "All normal action rows and per-tick positions. D acquisition decisions/probabilities/trials/parent estimates. Exact call snapshots at seconds 2867/2879/2891.",
+  "teaching_days": 5,
+  "timing": "Diagnostic IO and compilation included; not a clean performance comparison.",
+  "hazards": "off",
+  "threads": 1,
+  "actors": [
+    "npc_a",
+    "npc_b",
+    "npc_c",
+    "npc_d"
+  ],
+  "seed": 20261007,
+  "world_seed": 20261027,
+  "existing_configured_paths": "Input unchanged, including personal houses, house idle, processing/teaching/trade waits and initial training. No new configured behavior."
+}

@@ -1,0 +1,14 @@
+{
+  "repository": "C:\\Users\\ken_m\\OneDrive\\Documents\\ChatGPT\\GAME AI\\RDL_GameAI_Lab",
+  "files": [
+    "src/lw/parameters.jl",
+    "src/lw/learning/time_forecast.jl",
+    "src/lw/learning/action_trial.jl",
+    "src/lw/learning/execution_commitment.jl",
+    "src/lw/learning/mb_parent.jl",
+    "src/lw/learning/mb_daily_plan.jl",
+    "src/lw/decision/acquisition.jl",
+    "src/lw/decision/learning_parent.jl",
+    "src/lw/configured_paths/processing_teaching.jl"
+  ]
+}

@@ -7,6 +7,14 @@ include("food_goal.jl")
 acquisition_state()=D("sites"=>D(),"methods"=>D(),"choice"=>nothing,"next_us"=>0,"records"=>Any[],"active"=>nothing,"sequence"=>0,"trials"=>Any[])
 acquisition_key(method,site)=string(method,":",method=="explore" ? "unknown" : site)
 acquisition_episode(seconds)=D("forecast"=>max(1.,Float64(seconds)),"elapsed"=>0.,"H"=>0.,"completed"=>0)
+# Distinct observed places and coarse nominal-time scales keep a long search or
+# wait from becoming a multiplier on every short approach to another source.
+acquisition_time_key(method,site,seconds)=acquisition_key(method,site)*":time:"*string(floor(Int,log2(max(1.,seconds))))
+function acquisition_time_forecast(map,method,site,seconds)
+ state=get!(acquisition_state,map,"acquisition")
+ models=get!(state,"time_models",D())
+ time_forecast(seconds;model=get(models,acquisition_time_key(method,site,seconds),nothing))
+end
 function acquisition_publish!(state,trial;achieved=false)
  elapsed_delta=max(0.,trial["elapsed"]-get(trial,"published_elapsed",0.))
  energy_delta=max(0.,trial["energy"]-get(trial,"published_energy",0.))
@@ -15,13 +23,26 @@ function acquisition_publish!(state,trial;achieved=false)
   summary=get!(() -> acquisition_episode(trial["forecast"]),table,key)
   # Each scope keeps its own frozen expectation while unresolved, including
   # across site switches. A catch is an observation, not a blanket H reset.
-  if summary["H"]==0 && get(summary,"trial_id",nothing)!=trial["id"]
-   summary["forecast"]=trial["forecast"]
-  end
   balance=get!(() -> forecast_difference_state(summary["H"]),summary,"forecast_balance")
+  previous_allowance=get(summary,"time_allowance",0.)
+  if !haskey(summary,"time_forecast") || (summary["H"]==0 && get(summary,"trial_id",nothing)!=trial["id"])
+   # Preserve an existing ledger during upgrade/forecast replacement. The
+   # allowance is applied to the accumulated residual, never to each tiny step.
+   had_history=summary["elapsed"]>0 || get(summary,"completed",0)>0
+   if summary["H"]==0
+    summary["forecast"]=trial["forecast"]
+    summary["time_forecast"]=copy(get!(() -> time_forecast(trial["forecast"]),trial,"time_forecast"))
+   else
+    # An unresolved legacy scope keeps its old expected duration as well as H.
+    summary["time_forecast"]=time_forecast(summary["forecast"])
+   end
+   summary["time_allowance"]=summary["time_forecast"]["upper_seconds"]/summary["forecast"]
+   had_history && (balance["expected"]+=get(trial,"sensitivity",1.)*(summary["time_allowance"]-previous_allowance))
+  end
   sensitivity=get(trial,"sensitivity",1.)
   previous_H=balance["H"]
-  forecast_difference!(balance,sensitivity*elapsed_delta/summary["forecast"],sensitivity*observed_delta)
+  forecast_difference!(balance,sensitivity*elapsed_delta/summary["forecast"],sensitivity*observed_delta;
+      tolerance=sensitivity*summary["time_allowance"])
   if observed_delta>0
    released=max(0.,previous_H-balance["H"])
    reward=forecast_success_reward(observed_delta,released)
@@ -47,6 +68,13 @@ function acquisition_finish!(map,status,evidence;clear_choice=true)
  trial===nothing && return false
  action_trial_close!(trial,status,evidence) || return false
  (trial["elapsed"]>0 || status=="achieved") && acquisition_publish!(state,trial;achieved=status=="achieved")
+ if trial["elapsed"]>0 && !get(trial,"time_learned",false)
+  forecast=get!(() -> time_forecast(trial["forecast"]),trial,"time_forecast")
+  model_key=get(trial,"time_model_key",acquisition_time_key(trial["method"],trial["site"],forecast["nominal_seconds"]))
+  model=get!(time_forecast_model,get!(state,"time_models",D()),model_key)
+  time_forecast_learn!(model,forecast,trial["elapsed"];completed=status=="achieved")
+  trial["time_learned"]=true;trial["time_model_key"]=model_key
+ end
  status=="achieved" && trial["method"]=="explore" && (state["handoff_from"]=trial["id"])
  history=get!(() -> Any[],state,"trials");push!(history,deepcopy(trial))
  length(history)>ACQUISITION_TRIAL_RULES.history_limit && popfirst!(history)
@@ -60,6 +88,12 @@ function acquisition_begin!(map,method,site,seconds;observed_keys=String[])
  trial!==nothing && acquisition_finish!(map,"interrupted","different_candidate";clear_choice=false)
  state["sequence"]=get(state,"sequence",0)+1
  trial=action_trial(state["sequence"],key,method=="explore" ? "observed_new_acquisition_candidate" : "acquired_food",seconds)
+ choice=get(state,"choice",nothing)
+ if choice!==nothing && acquisition_key(choice["technique"],get(choice,"ref",nothing))==key && haskey(choice,"time_forecast")
+  trial["time_forecast"]=copy(choice["time_forecast"])
+  trial["forecast"]=trial["time_forecast"]["center_seconds"]
+ end
+ trial["time_model_key"]=acquisition_time_key(method,site,trial["time_forecast"]["nominal_seconds"])
  trial["method"]=String(method);trial["site"]=site;trial["observed_keys"]=copy(observed_keys)
  trial["predecessor"]=pop!(state,"handoff_from",nothing)
  state["active"]=trial
@@ -151,8 +185,15 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   site=get(get(map,"food_sites",Dict{Int,Any}()),get(choice,"ref",nothing),nothing)
   contradicted=site!==nothing && site["state"]=="empty" && get(choice,"site_state",nothing)!="empty" && site["observed_us"]>get(choice,"selected_us",now)
   commitment=get(choice,"execution",nothing)
-  review=commitment===nothing ? (now>=s["next_us"] ? "forecast_elapsed" : nothing) :
-      execution_review_reason(commitment,now;contradiction=contradicted)
+  if commitment===nothing
+   commitment=execution_commitment(choice["method"],get(choice,"selected_us",now),get(choice,"acquire_seconds",choice["seconds"]))
+   choice["execution"]=commitment
+  end
+  active=get(s,"active",nothing)
+  elapsed=active===nothing ? 0. : active["elapsed"]
+  pressure=get(get(s["sites"],acquisition_key(choice["technique"],choice["ref"]),D()),"H",0.)
+  review=execution_review_reason(commitment,now;contradiction=contradicted,elapsed_seconds=elapsed,pressure,
+      pressure_margin=TIME_FORECAST_RULES.review_residual_step)
   contradicted && (review="contradicted")
  end
  if choice!==nothing && review===nothing
@@ -171,7 +212,8 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   method=get(v,"acquisition","pickup")
   travel=mb_travel_seconds(v["distance"])
   work=get(v,"acquisition_seconds",1.)
-  acquire=travel+work
+  time_band=acquisition_time_forecast(map,method,v["ref"],travel+work)
+  acquire=time_band["center_seconds"]
   # Public initial recipe knowledge; no hidden stock or world success rates.
   kind=method=="fishing" ? RDLBody.FISH_FOOD : something(findfirst(==(get(v,"appearance","")),RDLBody.FOOD_APPEARANCE),1);output=RDLBody.FOOD_PROCESS_OUTPUT[kind]
   preparation=output==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? 128. : mb_travel_seconds(home["distance"]))
@@ -185,7 +227,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
    more=copy(owned);more[kind]+=1
    waste=max(0.,food_expected_waste(more,forecast)-food_expected_waste(owned,forecast))
   end
-  push!(rows,D("method"=>string(method,":",v["ref"]),"priority"=>value.score-2waste,"expected_extra_waste"=>waste,"ref"=>v["ref"],"technique"=>method,"seconds"=>seconds,"acquire_seconds"=>acquire,"travel_seconds"=>travel,"work_seconds"=>work,"preparation_seconds"=>preparation,"uncertainty"=>uncertainty,"gradient"=>value))
+  push!(rows,D("method"=>string(method,":",v["ref"]),"priority"=>value.score-2waste,"expected_extra_waste"=>waste,"ref"=>v["ref"],"technique"=>method,"seconds"=>seconds,"acquire_seconds"=>acquire,"time_forecast"=>time_band,"travel_seconds"=>travel,"work_seconds"=>work,"preparation_seconds"=>preparation,"uncertainty"=>uncertainty,"gradient"=>value))
  end
  # Recall sources before constructing a path. Multiple paths to one source do
  # not create extra goal votes. The existing parent estimate is a rough prior.
@@ -195,18 +237,20 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   for source in remembered
    ref=source["ref"];seconds=Float64(prior["upper_actions"])
    technique=haskey(s["sites"],acquisition_key("fishing",ref)) ? "fishing" : "pickup"
+   time_band=acquisition_time_forecast(map,technique,ref,seconds);seconds=time_band["center_seconds"]
    value=acquisition_value(map,technique,ref,seconds,1.,anxiety)
    availability=mb_food_availability(map,D("goal"=>"food","food_ref"=>ref))
    push!(rows,D("method"=>technique*":"*string(ref),"priority"=>value.score+log1p(source["strength"])+log(availability),
-    "ref"=>ref,"technique"=>technique,"source"=>"memory","seconds"=>seconds,"uncertainty"=>1.,
+    "ref"=>ref,"technique"=>technique,"source"=>"memory","seconds"=>seconds,"time_forecast"=>time_band,"uncertainty"=>1.,
     "food_availability"=>availability,"gradient"=>value))
   end
  end
  # Searching remains a candidate even when an old opportunity is visible.
  search=mb_parent_estimate!(map,D(),"food",nothing;use_arrival=false)
  seconds=Float64(search["upper_actions"])
+ time_band=acquisition_time_forecast(map,"explore",nothing,seconds);seconds=time_band["center_seconds"]
  value=acquisition_value(map,"explore","unknown",seconds,1.,anxiety)
- push!(rows,D("method"=>"explore","priority"=>value.score,"ref"=>nothing,"technique"=>"explore","seconds"=>seconds,"uncertainty"=>1.,"gradient"=>value))
+ push!(rows,D("method"=>"explore","priority"=>value.score,"ref"=>nothing,"technique"=>"explore","seconds"=>seconds,"time_forecast"=>time_band,"uncertainty"=>1.,"gradient"=>value))
  # 各候補の食事までの糖予算。同じ計算を探索にも適用し、特定手段を禁止しない。
  # 探索の未知の加工時間等は既存見積もりの限界として残す。
  for candidate in rows
@@ -229,6 +273,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
    selected["seconds"]=get!(selected_trial,"total_seconds",selected["seconds"])
    selected["uncertainty"]=get!(selected_trial,"uncertainty",selected["uncertainty"])
    haskey(selected,"acquire_seconds") && (selected["acquire_seconds"]=selected_trial["forecast"])
+   selected["time_forecast"]=copy(get!(() -> time_forecast(selected_trial["forecast"]),selected_trial,"time_forecast"))
   else
    acquisition_finish!(map,"interrupted","different_candidate";clear_choice=false)
   end
@@ -239,7 +284,16 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  s["choice"]=selected
  selected["selected_us"]=now
  selected["site_state"]=get(get(get(map,"food_sites",Dict{Int,Any}()),selected["ref"],D()),"state",nothing)
- selected["execution"]=execution_commitment(selected["method"],now,selected["seconds"])
+ pressure=get(get(s["sites"],acquisition_key(selected["technique"],selected["ref"]),D()),"H",0.)
+ if choice!==nothing && selected["method"]==choice["method"] && haskey(choice,"execution")
+  selected["execution"]=choice["execution"]
+  selected["time_forecast"]=copy(execution_time_forecast(selected["execution"]))
+  execution_reconsidered!(selected["execution"],now;pressure,
+      elapsed_seconds=selected_trial===nothing ? 0. : selected_trial["elapsed"])
+ else
+  selected["execution"]=execution_commitment(selected["method"],now,selected["time_forecast"]["center_seconds"];
+      pressure,forecast=selected["time_forecast"])
+ end
  s["next_us"]=selected["execution"]["review_us"]
  arrival=get(get(map,"goal_arrival",D()),"food",nothing)
  if arrival!==nothing && get(arrival,"target",nothing)!=selected["ref"]

@@ -200,7 +200,8 @@ function configured_processing_teaching_plan!(map,loop,foods,actor,packet,positi
         value_changed=hold["valuation"]!==nothing && abs(valuation-hold["valuation"])>=PROCESSING_TEACHING_RULES.hold_value_change
         # Passing time alone does not turn a deferral into repeated lottery
         # tickets. Recheck cheaply, retain its comparison baseline and RNG.
-        if reason in (nothing,"forecast_elapsed") && !value_changed
+        if reason in (nothing,"forecast_residual_changed") && !value_changed
+            execution_reconsidered!(hold["commitment"],now)
             hold["commitment"]["review_us"]=now+ceil(Int,PROCESSING_TEACHING_RULES.hold_review_seconds*1e6)
             return nothing
         end

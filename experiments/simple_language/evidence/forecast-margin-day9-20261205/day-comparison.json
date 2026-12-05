@@ -1,0 +1,1160 @@
+{
+  "note": "Same day8 checkpoint and inputs; all actors evolve after the implementation change. Exact same 2867-second encounter is not guaranteed. Read-only diagnostics do not alter RNG. CPU values include observer IO/compilation and are not a clean speed comparison. Source-coordinate distances are observer diagnostics, not actor knowledge. Parent H is sampled at actual food-purpose actions, not day-end.",
+  "baseline": {
+    "day": 9,
+    "actor_counts": {
+      "npc_b": {
+        "request": 0,
+        "rest": 12334,
+        "item_accept": 0,
+        "pickup": 3,
+        "item_offer": 0,
+        "refuse": 0,
+        "scan": 2592,
+        "eat": 2,
+        "give": 0,
+        "retrieve": 0,
+        "fish": 64,
+        "process_food": 0,
+        "deposit": 1,
+        "observe_salt_sample": 0,
+        "walk": 2284
+      },
+      "npc_a": {
+        "request": 0,
+        "rest": 16437,
+        "pickup": 2,
+        "item_offer": 0,
+        "refuse": 0,
+        "scan": 87,
+        "eat": 2,
+        "give": 0,
+        "retrieve": 1,
+        "fish": 0,
+        "process_food": 120,
+        "discard_food": 0,
+        "deposit": 1,
+        "observe_salt_sample": 0,
+        "item_decline": 0,
+        "item_pickup": 0,
+        "walk": 630
+      },
+      "npc_d": {
+        "rest": 10788,
+        "pickup": 1,
+        "refuse": 0,
+        "scan": 1318,
+        "eat": 2,
+        "give": 0,
+        "retrieve": 2,
+        "fish": 0,
+        "process_food": 240,
+        "discard_food": 0,
+        "deposit": 0,
+        "item_counter": 0,
+        "observe_salt_sample": 0,
+        "item_pickup": 5,
+        "walk": 4924
+      },
+      "npc_c": {
+        "request": 0,
+        "rest": 15243,
+        "pickup": 5,
+        "refuse": 0,
+        "scan": 309,
+        "eat": 3,
+        "give": 0,
+        "retrieve": 1,
+        "fish": 900,
+        "process_food": 120,
+        "deposit": 1,
+        "observe_salt_sample": 0,
+        "item_pickup": 0,
+        "item_decline": 0,
+        "walk": 698
+      }
+    },
+    "d": {
+      "actions": {
+        "walk": 4924,
+        "scan": 1318,
+        "pickup": 1,
+        "rest": 167,
+        "retrieve": 2,
+        "process_food": 240,
+        "eat": 2,
+        "item_pickup": 5
+      },
+      "purpose_actions": {
+        "food/walk": 4727,
+        "food/scan": 1313,
+        "food/pickup": 1,
+        "home/walk": 197,
+        "food/rest": 164,
+        "food/retrieve": 2,
+        "food/process_food": 64,
+        "home/process_food": 176,
+        "home/eat": 2,
+        "home/scan": 5,
+        "food/item_pickup": 5,
+        "home/rest": 3
+      },
+      "walk_status": {
+        "performed": 4917,
+        "blocked": 7
+      },
+      "walked_distance": 2322.7778648878284,
+      "home_distance": {
+        "first": 4.493177928856964,
+        "last": 4.00005290450734,
+        "min": 0.07062202154736914,
+        "max": 51.00252170836279,
+        "mean": 6.637214405028408
+      },
+      "food_parent_H": {
+        "first": 46.06582434012517,
+        "last": 63.94150514001665,
+        "min": 46.06582434012517,
+        "max": 63.94150514001665,
+        "mean": 54.003052377006696
+      },
+      "food_modes": {
+        "search": 6233,
+        "approach": 43
+      },
+      "gates": {
+        "normal": 6659,
+        "sleeping": 7197,
+        "house_idle": 3424
+      },
+      "pickups": [
+        {
+          "second": 25,
+          "status": "not_found",
+          "ref": 17,
+          "position": [
+            3.3352235606363463,
+            9.797857976339232
+          ]
+        }
+      ],
+      "approach_segments_total": 19,
+      "approach_segments_with_food_purpose": 3,
+      "approaches": [
+        {
+          "start": 7,
+          "end": 25,
+          "target": 17,
+          "actions": {
+            "walk": 18,
+            "pickup": 1
+          },
+          "purposes": {
+            "food": 19
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 9.687879006204263,
+            "last": 1.2133823470038494,
+            "min": 1.2133823470038494,
+            "max": 9.687879006204263,
+            "mean": 5.220714631802238
+          },
+          "parent_H": {
+            "first": 46.06582434012517,
+            "last": 46.06582434012517,
+            "min": 46.06582434012517,
+            "max": 46.06582434012517,
+            "mean": 46.06582434012515
+          },
+          "trial_at_start": 33,
+          "trial_at_end": 33
+        },
+        {
+          "start": 2867,
+          "end": 2878,
+          "target": 4,
+          "actions": {
+            "walk": 12
+          },
+          "purposes": {
+            "food": 12
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 7.248576487260087,
+            "last": 2.0359064622762024,
+            "min": 2.0359064622762024,
+            "max": 7.248576487260087,
+            "mean": 4.6511629348295775
+          },
+          "parent_H": {
+            "first": 54.730824340117444,
+            "last": 54.730824340117444,
+            "min": 54.730824340117444,
+            "max": 54.730824340117444,
+            "mean": 54.73082434011746
+          },
+          "trial_at_end": 39
+        },
+        {
+          "start": 2879,
+          "end": 2890,
+          "target": 0,
+          "actions": {
+            "walk": 12
+          },
+          "purposes": {
+            "food": 12
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 6.649057177356692,
+            "last": 1.6889865082526665,
+            "min": 1.6889865082526665,
+            "max": 6.649057177356692,
+            "mean": 4.129162161530355
+          },
+          "parent_H": {
+            "first": 54.7945476733856,
+            "last": 54.7945476733856,
+            "min": 54.7945476733856,
+            "max": 54.7945476733856,
+            "mean": 54.7945476733856
+          },
+          "trial_at_end": 40
+        }
+      ],
+      "decision_count": 342,
+      "review_reasons": {
+        "unselected": 338,
+        "forecast_elapsed": 4
+      },
+      "closed_trials": [
+        {
+          "id": 33,
+          "key": "pickup:17",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 154,
+          "forecast": 797,
+          "H": 0
+        },
+        {
+          "id": 34,
+          "key": "pickup:17",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 352,
+          "forecast": 797,
+          "H": 0
+        },
+        {
+          "id": 35,
+          "key": "pickup:17",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 1,
+          "forecast": 797,
+          "H": 0
+        },
+        {
+          "id": 36,
+          "key": "pickup:17",
+          "status": "interrupted",
+          "evidence": "different_candidate",
+          "elapsed": 787,
+          "forecast": 797,
+          "H": 0.02859646953283068
+        },
+        {
+          "id": 37,
+          "key": "pickup:11",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 480,
+          "forecast": 1074,
+          "H": 10.396913109756097
+        },
+        {
+          "id": 38,
+          "key": "explore:unknown",
+          "status": "achieved",
+          "evidence": {
+            "kind": "observed_candidate",
+            "ref": 0
+          },
+          "elapsed": 737,
+          "forecast": 1074,
+          "H": 0
+        },
+        {
+          "id": 39,
+          "key": "pickup:4",
+          "status": "interrupted",
+          "evidence": "different_candidate",
+          "elapsed": 12,
+          "forecast": 12,
+          "H": 1
+        },
+        {
+          "id": 40,
+          "key": "pickup:0",
+          "status": "interrupted",
+          "evidence": "different_candidate",
+          "elapsed": 12,
+          "forecast": 12,
+          "H": 1
+        },
+        {
+          "id": 41,
+          "key": "explore:unknown",
+          "status": "interrupted",
+          "evidence": "different_candidate",
+          "elapsed": 1072,
+          "forecast": 1074,
+          "H": 0
+        },
+        {
+          "id": 42,
+          "key": "pickup:11",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 331,
+          "forecast": 1074,
+          "H": 12.982850609756099
+        },
+        {
+          "id": 43,
+          "key": "explore:unknown",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 1148,
+          "forecast": 3163,
+          "H": 0
+        },
+        {
+          "id": 44,
+          "key": "explore:unknown",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 955,
+          "forecast": 3200,
+          "H": 0
+        }
+      ],
+      "time_models": null,
+      "final_physical": {
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 373.6088667408125,
+          "amino": 3.6192664727024115,
+          "burst": 10,
+          "body_demand": 0.06084506354023639,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 452.47583183853163,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.24176677367506,
+            "accumulated": 0.24176677367507704,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 25.247698625016735
+        },
+        "position": [
+          1.8619379783359769,
+          2.459716084310787
+        ],
+        "personal_stock": 4,
+        "inventory": 0,
+        "return_purpose": {
+          "completed": 15,
+          "active": true,
+          "started_us": 149760000000,
+          "entries": 16
+        }
+      },
+      "home_activity": {
+        "departures": 9,
+        "returns": 9,
+        "unload_count": 0,
+        "unloaded_units": 0
+      }
+    },
+    "diagnostic_timing": {
+      "day": 9,
+      "checkpoint_day": 8,
+      "seconds": 393.2640904,
+      "bytes": 55176338230,
+      "gc_seconds": 21.052077,
+      "actions": 19021,
+      "positions": 69120,
+      "original_source_hash": "58147d4595f0336d3a2161f04321d92495f293ecb016c1ba6a9610da96c76cc1",
+      "variant_source_hash": "58147d4595f0336d3a2161f04321d92495f293ecb016c1ba6a9610da96c76cc1",
+      "instrumented_source_hash": "86a6ed53f057c105b87b0a77f701da5e19032ad4c8412895b2a843fbf202815d",
+      "raw_full_daily_matches": false,
+      "excluded_aid_wall_clock_path_patterns": [
+        "r\"^/social_relationships/[^/]+/gradient_maps/records/\\d+/deliberation/seconds$\"",
+        "r\"^/social_relationships/[^/]+/aid_deliberation/records/\\d+/seconds$\"",
+        "r\"^/social_relationships/[^/]+/aid_deliberation/seconds_total$\"",
+        "r\"^/social_relationships/[^/]+/aid_deliberation/receipts/[^/]+/selected/aid_deliberation_trace/seconds$\""
+      ],
+      "behavioral_change": false,
+      "verification": {
+        "daily_counts": true,
+        "checkpoint_purposes": true,
+        "checkpoint_events": true,
+        "daily_social_relationships": true,
+        "daily_home_activity": true,
+        "daily_physical": true,
+        "checkpoint_counts": true,
+        "daily_sleep": true,
+        "position_rows": true,
+        "all_events_through_day": true,
+        "checkpoint_learning": true,
+        "day_events": true,
+        "days_completed": true,
+        "full_daily": false,
+        "daily_incidental_items": true
+      },
+      "completed": true,
+      "note": "Explicit patch replay from unchanged checkpoint. Equality fields describe expected behavioral differences, not pass/fail. Diagnostic CPU timing includes compilation and observer IO and is not a speed comparison. No full internal-state/RNG equality claim."
+    },
+    "daily_performance": {
+      "simulation_seconds": 212.0774847,
+      "gc_seconds": 5.4247553,
+      "checkpoint_seconds": 1.1605362,
+      "total_seconds": 213.2380209,
+      "allocated_bytes": 31035548335
+    }
+  },
+  "variant": {
+    "day": 9,
+    "actor_counts": {
+      "npc_b": {
+        "request": 0,
+        "rest": 17024,
+        "item_accept": 0,
+        "pickup": 1,
+        "item_offer": 0,
+        "refuse": 0,
+        "scan": 28,
+        "eat": 1,
+        "give": 0,
+        "retrieve": 1,
+        "fish": 0,
+        "process_food": 120,
+        "deposit": 1,
+        "observe_salt_sample": 0,
+        "walk": 104
+      },
+      "npc_a": {
+        "request": 0,
+        "rest": 16066,
+        "pickup": 1,
+        "item_offer": 0,
+        "refuse": 1,
+        "scan": 184,
+        "eat": 1,
+        "give": 0,
+        "retrieve": 0,
+        "fish": 0,
+        "process_food": 0,
+        "discard_food": 0,
+        "deposit": 0,
+        "observe_salt_sample": 0,
+        "item_decline": 0,
+        "item_pickup": 0,
+        "walk": 1027
+      },
+      "npc_d": {
+        "rest": 11934,
+        "pickup": 7,
+        "refuse": 1,
+        "scan": 2181,
+        "eat": 4,
+        "give": 1,
+        "retrieve": 1,
+        "fish": 0,
+        "process_food": 120,
+        "discard_food": 0,
+        "deposit": 1,
+        "item_counter": 0,
+        "observe_salt_sample": 0,
+        "item_pickup": 0,
+        "item_decline": 5,
+        "walk": 3025
+      },
+      "npc_c": {
+        "request": 2,
+        "rest": 11703,
+        "pickup": 1,
+        "item_offer": 1,
+        "refuse": 0,
+        "scan": 752,
+        "eat": 2,
+        "give": 0,
+        "retrieve": 1,
+        "fish": 1191,
+        "process_food": 120,
+        "deposit": 1,
+        "observe_salt_sample": 0,
+        "item_decline": 0,
+        "item_pickup": 0,
+        "walk": 3506
+      }
+    },
+    "d": {
+      "actions": {
+        "walk": 3025,
+        "scan": 2181,
+        "pickup": 7,
+        "retrieve": 1,
+        "process_food": 120,
+        "item_decline": 5,
+        "eat": 4,
+        "rest": 392,
+        "refuse": 1,
+        "give": 1,
+        "deposit": 1
+      },
+      "purpose_actions": {
+        "food/walk": 607,
+        "food/scan": 68,
+        "food/pickup": 7,
+        "home/scan": 2113,
+        "home/walk": 2418,
+        "food/retrieve": 1,
+        "food/process_food": 58,
+        "food/item_decline": 5,
+        "home/process_food": 62,
+        "home/eat": 4,
+        "food/rest": 167,
+        "null/rest": 141,
+        "food/refuse": 1,
+        "home/rest": 84,
+        "home/give": 1,
+        "home/deposit": 1
+      },
+      "walk_status": {
+        "performed": 3023,
+        "blocked": 2
+      },
+      "walked_distance": 1449.4653355267499,
+      "home_distance": {
+        "first": 4.493177928856964,
+        "last": 4.0238653299020335,
+        "min": 0.25950442550879527,
+        "max": 38.27893518398123,
+        "mean": 9.247980982648972
+      },
+      "food_parent_H": {
+        "first": 46.06582434012517,
+        "last": 46.06582434012517,
+        "min": 46.06582434012517,
+        "max": 46.06582434012517,
+        "mean": 46.065824340126035
+      },
+      "food_modes": {
+        "search": 810,
+        "approach": 104
+      },
+      "gates": {
+        "normal": 5738,
+        "house_idle": 5783,
+        "sleeping": 5759
+      },
+      "pickups": [
+        {
+          "second": 25,
+          "status": "not_found",
+          "ref": 17,
+          "position": [
+            3.3352235606363463,
+            9.797857976339232
+          ]
+        },
+        {
+          "second": 936,
+          "status": "picked_up",
+          "ref": 4,
+          "position": [
+            11.712973630931671,
+            27.266504762015995
+          ]
+        },
+        {
+          "second": 937,
+          "status": "picked_up",
+          "ref": 4,
+          "position": [
+            11.712973630931671,
+            27.266504762015995
+          ]
+        },
+        {
+          "second": 1007,
+          "status": "picked_up",
+          "ref": 0,
+          "position": [
+            12.599750808545613,
+            34.323895400356086
+          ]
+        },
+        {
+          "second": 2560,
+          "status": "picked_up",
+          "ref": 3,
+          "position": [
+            -9.24270115035082,
+            27.88089840461144
+          ]
+        },
+        {
+          "second": 3603,
+          "status": "picked_up",
+          "ref": 2,
+          "position": [
+            -9.758849162869817,
+            32.13659873846963
+          ]
+        },
+        {
+          "second": 4687,
+          "status": "picked_up",
+          "ref": 2,
+          "position": [
+            -9.469907730461147,
+            31.775019109924905
+          ]
+        }
+      ],
+      "approach_segments_total": 961,
+      "approach_segments_with_food_purpose": 6,
+      "approaches": [
+        {
+          "start": 7,
+          "end": 25,
+          "target": 17,
+          "actions": {
+            "walk": 18,
+            "pickup": 1
+          },
+          "purposes": {
+            "food": 19
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 9.687879006204263,
+            "last": 1.2133823470038494,
+            "min": 1.2133823470038494,
+            "max": 9.687879006204263,
+            "mean": 5.220714631802238
+          },
+          "parent_H": {
+            "first": 46.06582434012517,
+            "last": 46.06582434012517,
+            "min": 46.06582434012517,
+            "max": 46.06582434012517,
+            "mean": 46.06582434012515
+          },
+          "trial_at_start": 33,
+          "trial_at_end": 33
+        },
+        {
+          "start": 917,
+          "end": 935,
+          "target": 4,
+          "actions": {
+            "walk": 19
+          },
+          "purposes": {
+            "food": 19
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 9.560482813276328,
+            "last": 0.9999999999999997,
+            "min": 0.9999999999999997,
+            "max": 9.560482813276328,
+            "mean": 5.238346563624624
+          },
+          "parent_H": {
+            "first": 46.06582434012517,
+            "last": 46.06582434012517,
+            "min": 46.06582434012517,
+            "max": 46.06582434012517,
+            "mean": 46.06582434012515
+          },
+          "trial_at_end": 36
+        },
+        {
+          "start": 1002,
+          "end": 1006,
+          "target": 0,
+          "actions": {
+            "walk": 5
+          },
+          "purposes": {
+            "food": 5
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 2.7317783535115563,
+            "last": 1.0000000000000024,
+            "min": 1.0000000000000024,
+            "max": 2.7317783535115563,
+            "mean": 1.7972713674101672
+          },
+          "parent_H": {
+            "first": 46.06582434012517,
+            "last": 46.06582434012517,
+            "min": 46.06582434012517,
+            "max": 46.06582434012517,
+            "mean": 46.06582434012517
+          },
+          "trial_at_end": 38
+        },
+        {
+          "start": 2544,
+          "end": 2559,
+          "target": 3,
+          "actions": {
+            "walk": 16
+          },
+          "purposes": {
+            "food": 16
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 7.963319013644515,
+            "last": 1.0073294300400115,
+            "min": 1.0073294300400115,
+            "max": 7.963319013644515,
+            "mean": 4.398409676819197
+          },
+          "parent_H": {
+            "first": 46.06582434012517,
+            "last": 46.06582434012517,
+            "min": 46.06582434012517,
+            "max": 46.06582434012517,
+            "mean": 46.065824340125154
+          },
+          "trial_at_end": 40
+        },
+        {
+          "start": 3585,
+          "end": 3602,
+          "target": 2,
+          "actions": {
+            "walk": 18
+          },
+          "purposes": {
+            "food": 18
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 8.947837769876394,
+            "last": 0.9999999999999991,
+            "min": 0.9999999999999991,
+            "max": 8.947837769876394,
+            "mean": 4.95388325716554
+          },
+          "parent_H": {
+            "first": 46.06582434012517,
+            "last": 46.06582434012517,
+            "min": 46.06582434012517,
+            "max": 46.06582434012517,
+            "mean": 46.06582434012515
+          },
+          "trial_at_end": 41
+        },
+        {
+          "start": 4660,
+          "end": 4686,
+          "target": 2,
+          "actions": {
+            "walk": 26,
+            "scan": 1
+          },
+          "purposes": {
+            "food": 27
+          },
+          "observed_distance": null,
+          "actual_distance": {
+            "first": 8.143647447056464,
+            "last": 0.9999999999999989,
+            "min": 0.9999999999999989,
+            "max": 8.143647447056464,
+            "mean": 5.714956783064088
+          },
+          "parent_H": {
+            "first": 46.06582434012517,
+            "last": 46.06582434012517,
+            "min": 46.06582434012517,
+            "max": 46.06582434012517,
+            "mean": 46.06582434012515
+          },
+          "trial_at_end": 43
+        }
+      ],
+      "decision_count": 4584,
+      "review_reasons": {
+        "unselected": 4583,
+        "pressure_increased": 1
+      },
+      "closed_trials": [
+        {
+          "id": 33,
+          "key": "pickup:17",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 114,
+          "forecast": 797,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 797,
+            "upper_seconds": 1195.5,
+            "lower_seconds": 398.5,
+            "margin_seconds": 398.5,
+            "center_seconds": 797
+          },
+          "time_model_key": "pickup:17:time:9",
+          "time_learned": true
+        },
+        {
+          "id": 34,
+          "key": "pickup:17",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 191,
+          "forecast": 797,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 797,
+            "upper_seconds": 1195.5,
+            "lower_seconds": 398.5,
+            "margin_seconds": 398.5,
+            "center_seconds": 797
+          },
+          "time_model_key": "pickup:17:time:9",
+          "time_learned": true
+        },
+        {
+          "id": 35,
+          "key": "explore:unknown",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 190,
+          "forecast": 797,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 797,
+            "upper_seconds": 1195.5,
+            "lower_seconds": 398.5,
+            "margin_seconds": 398.5,
+            "center_seconds": 797
+          },
+          "time_model_key": "explore:unknown:time:9",
+          "time_learned": true
+        },
+        {
+          "id": 36,
+          "key": "pickup:4",
+          "status": "achieved",
+          "evidence": "picked_up",
+          "elapsed": 20,
+          "forecast": 41,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 41,
+            "upper_seconds": 61.5,
+            "lower_seconds": 20.5,
+            "margin_seconds": 20.5,
+            "center_seconds": 41
+          },
+          "time_model_key": "pickup:4:time:5",
+          "time_learned": true
+        },
+        {
+          "id": 37,
+          "key": "pickup:4",
+          "status": "achieved",
+          "evidence": "picked_up",
+          "elapsed": 1,
+          "forecast": 2,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 2,
+            "upper_seconds": 6,
+            "lower_seconds": 0,
+            "margin_seconds": 4,
+            "center_seconds": 2
+          },
+          "time_model_key": "pickup:4:time:1",
+          "time_learned": true
+        },
+        {
+          "id": 38,
+          "key": "pickup:0",
+          "status": "achieved",
+          "evidence": "picked_up",
+          "elapsed": 6,
+          "forecast": 12,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 12,
+            "upper_seconds": 18,
+            "lower_seconds": 6,
+            "margin_seconds": 6,
+            "center_seconds": 12
+          },
+          "time_model_key": "pickup:0:time:3",
+          "time_learned": true
+        },
+        {
+          "id": 39,
+          "key": "pickup:17",
+          "status": "interrupted",
+          "evidence": "parent_purpose_changed",
+          "elapsed": 64,
+          "forecast": 797,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 797,
+            "upper_seconds": 1195.5,
+            "lower_seconds": 398.5,
+            "margin_seconds": 398.5,
+            "center_seconds": 797
+          },
+          "time_model_key": "pickup:17:time:9",
+          "time_learned": true
+        },
+        {
+          "id": 40,
+          "key": "pickup:3",
+          "status": "achieved",
+          "evidence": "picked_up",
+          "elapsed": 17,
+          "forecast": 41,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 41,
+            "upper_seconds": 61.5,
+            "lower_seconds": 20.5,
+            "margin_seconds": 20.5,
+            "center_seconds": 41
+          },
+          "time_model_key": "pickup:3:time:5",
+          "time_learned": true
+        },
+        {
+          "id": 41,
+          "key": "pickup:2",
+          "status": "achieved",
+          "evidence": "picked_up",
+          "elapsed": 19,
+          "forecast": 41,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 41,
+            "upper_seconds": 61.5,
+            "lower_seconds": 20.5,
+            "margin_seconds": 20.5,
+            "center_seconds": 41
+          },
+          "time_model_key": "pickup:2:time:5",
+          "time_learned": true
+        },
+        {
+          "id": 42,
+          "key": "pickup:11",
+          "status": "interrupted",
+          "evidence": "different_candidate",
+          "elapsed": 32,
+          "forecast": 797,
+          "H": 6.896913109756097,
+          "time_forecast": {
+            "nominal_seconds": 797,
+            "upper_seconds": 1195.5,
+            "lower_seconds": 398.5,
+            "margin_seconds": 398.5,
+            "center_seconds": 797
+          },
+          "time_model_key": "pickup:11:time:9",
+          "time_learned": true
+        },
+        {
+          "id": 43,
+          "key": "pickup:2",
+          "status": "achieved",
+          "evidence": "picked_up",
+          "elapsed": 28,
+          "forecast": 36.6,
+          "H": 0,
+          "time_forecast": {
+            "nominal_seconds": 41,
+            "upper_seconds": 57.400000000000006,
+            "lower_seconds": 15.8,
+            "margin_seconds": 20.800000000000004,
+            "center_seconds": 36.6
+          },
+          "time_model_key": "pickup:2:time:5",
+          "time_learned": true
+        }
+      ],
+      "time_models": {
+        "pickup:2:time:5": {
+          "center_ratio": 0.8507317073170733,
+          "completed": 2,
+          "spread_ratio": 0.4478048780487805,
+          "lower_bound_ratio": 0,
+          "censored": 0
+        },
+        "pickup:3:time:5": {
+          "center_ratio": 0.8829268292682927,
+          "completed": 1,
+          "spread_ratio": 0.5170731707317073,
+          "lower_bound_ratio": 0,
+          "censored": 0
+        },
+        "pickup:4:time:5": {
+          "center_ratio": 0.8975609756097561,
+          "completed": 1,
+          "spread_ratio": 0.5024390243902439,
+          "lower_bound_ratio": 0,
+          "censored": 0
+        },
+        "pickup:0:time:3": {
+          "center_ratio": 0.9,
+          "completed": 1,
+          "spread_ratio": 0.5,
+          "lower_bound_ratio": 0,
+          "censored": 0
+        },
+        "explore:unknown:time:9": {
+          "center_ratio": 1,
+          "completed": 0,
+          "spread_ratio": 0.5,
+          "lower_bound_ratio": 0.2383939774153074,
+          "censored": 1
+        },
+        "pickup:17:time:9": {
+          "center_ratio": 1,
+          "completed": 0,
+          "spread_ratio": 0.5,
+          "lower_bound_ratio": 0.2396486825595985,
+          "censored": 3
+        },
+        "pickup:4:time:1": {
+          "center_ratio": 0.9,
+          "completed": 1,
+          "spread_ratio": 0.5,
+          "lower_bound_ratio": 0,
+          "censored": 0
+        },
+        "pickup:11:time:9": {
+          "center_ratio": 1,
+          "completed": 0,
+          "spread_ratio": 0.5,
+          "lower_bound_ratio": 0.04015056461731493,
+          "censored": 1
+        }
+      },
+      "final_physical": {
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 383.9838819232432,
+          "amino": 7.986512522916321,
+          "burst": 10,
+          "body_demand": 0.012829088433129982,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 466.08494299623226,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.2071339630665694,
+            "accumulated": 0.20713396306659865,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 24.114548550072733
+        },
+        "position": [
+          1.9436301477167706,
+          2.476678549709935
+        ],
+        "personal_stock": 7,
+        "inventory": 0,
+        "return_purpose": {
+          "completed": 15,
+          "active": true,
+          "started_us": 149760000000,
+          "entries": 16
+        }
+      },
+      "home_activity": {
+        "departures": 2,
+        "returns": 2,
+        "unload_count": 1,
+        "unloaded_units": 2
+      }
+    },
+    "diagnostic_timing": {
+      "day": 9,
+      "checkpoint_day": 8,
+      "seconds": 435.4232367,
+      "bytes": 59769365558,
+      "gc_seconds": 20.512922,
+      "actions": 32169,
+      "positions": 69120,
+      "original_source_hash": "58147d4595f0336d3a2161f04321d92495f293ecb016c1ba6a9610da96c76cc1",
+      "variant_source_hash": "5ede4f35516524628a150b50640fc5f5022a6d8ad026c0561aa794eca51efc17",
+      "instrumented_source_hash": "239a1033605623a1d69f3834350aeec8d0f972be0966ba0506afadcf349417da",
+      "raw_full_daily_matches": false,
+      "excluded_aid_wall_clock_path_patterns": [
+        "r\"^/social_relationships/[^/]+/gradient_maps/records/\\d+/deliberation/seconds$\"",
+        "r\"^/social_relationships/[^/]+/aid_deliberation/records/\\d+/seconds$\"",
+        "r\"^/social_relationships/[^/]+/aid_deliberation/seconds_total$\"",
+        "r\"^/social_relationships/[^/]+/aid_deliberation/receipts/[^/]+/selected/aid_deliberation_trace/seconds$\""
+      ],
+      "behavioral_change": true,
+      "verification": {
+        "daily_counts": false,
+        "checkpoint_purposes": false,
+        "checkpoint_events": false,
+        "daily_social_relationships": false,
+        "daily_home_activity": false,
+        "daily_physical": false,
+        "checkpoint_counts": false,
+        "daily_sleep": false,
+        "position_rows": true,
+        "all_events_through_day": false,
+        "checkpoint_learning": false,
+        "day_events": false,
+        "days_completed": true,
+        "full_daily": false,
+        "daily_incidental_items": false
+      },
+      "completed": true,
+      "note": "Explicit patch replay from unchanged checkpoint. Equality fields describe expected behavioral differences, not pass/fail. Diagnostic CPU timing includes compilation and observer IO and is not a speed comparison. No full internal-state/RNG equality claim."
+    },
+    "daily_performance": {
+      "simulation_seconds": 255.3137695,
+      "gc_seconds": 6.7242706,
+      "checkpoint_seconds": 1.0574134,
+      "total_seconds": 256.3711829,
+      "allocated_bytes": 35675579212
+    }
+  }
+}

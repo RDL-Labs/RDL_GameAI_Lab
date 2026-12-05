@@ -3,7 +3,9 @@ include("../../integrations/lightweight_julia/native.jl")
 @testset "shared execution review reasons" begin
  c=execution_commitment("food",0,100.;context=(0,"explore"),pressure=2.)
  @test execution_review_reason(c,99_000_000)===nothing
- @test execution_review_reason(c,100_000_000)=="forecast_elapsed"
+ @test execution_review_reason(c,100_000_000)===nothing
+ @test execution_review_reason(c,150_000_000)===nothing
+ @test execution_review_reason(c,175_000_000)=="forecast_residual_changed"
  @test execution_review_reason(c,1;key="home")=="scope_changed"
  @test execution_review_reason(c,1;context=(1,"explore"))=="evidence_changed"
  @test execution_review_reason(c,1;pressure=3.)=="pressure_increased"
@@ -41,7 +43,7 @@ end
  mb_daily_request!(s,move,nothing,false,0,70.,0.,0,600_000_000)
  a=s["daily_plan"]["active"]
  # Test a known unchanged choice with a longer frozen estimate.
- a["execution"]["review_us"]=500_000_000
+ a["execution"]=execution_commitment(a["choice"],0,500.;context=a["execution"]["context"],pressure=a["execution"]["pressure"])
  original=deepcopy(a["execution"]);count=length(s["daily_plan"]["decisions"])
  for (now,v) in ((65_000_000,Any[]),(130_000_000,Any[source]),(195_000_000,Any[]))
   mb_daily_request!(s,D("visible"=>v),nothing,false,0,70.,0.,now,600_000_000)

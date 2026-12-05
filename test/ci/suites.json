@@ -30,6 +30,14 @@
   "food": [
     {
       "args": [],
+      "path": "experiments/fishing/time_forecast_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/fishing/time_forecast_integration_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/acorn_food/proficiency_checks.jl"
     },
     {

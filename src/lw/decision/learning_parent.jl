@@ -109,9 +109,8 @@ function learning_parent_review!(map,now;interrupt=false)
     # meal/sleep/safety interruption. Its selected forecast remains unchanged.
     work_now=active["started_us"]+floor(Int,trial["elapsed"]*1_000_000)
     reason=execution_review_reason(active["execution"],work_now;pressure=trial["H"],
-        completed=active["confirmed"],interrupted=interrupt)
-    # Reaching the estimated duration exactly is still within estimate.
-    reason=="forecast_elapsed" && trial["H"]==0 && (reason=nothing)
+        completed=active["confirmed"],interrupted=interrupt,
+        pressure_margin=TIME_FORECAST_RULES.review_residual_step)
     (;H=trial["H"],score=active["strength"]-trial["H"],needs_review=reason!==nothing,
         reason,confirmed=active["confirmed"],elapsed=trial["elapsed"],forecast=trial["forecast"])
 end

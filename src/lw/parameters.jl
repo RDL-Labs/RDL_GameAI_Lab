@@ -1,4 +1,11 @@
 # Owner-side cognition settings. Separate from physical ability in body/parameters.
+if !isdefined(@__MODULE__, :TIME_FORECAST_RULES)
+    # 暫定認知近似。秒数は計測単位であり、中心値を厳密な締切にしない。
+    # 初期余白は4秒または中心の半分。経験後は比率の散らばりを学ぶ。
+    # review_residual_stepは正規化された遅延差の再検討粒度で、行動期限ではない。
+    const TIME_FORECAST_RULES=(minimum_seconds=1.,minimum_margin_seconds=4.,
+        initial_spread_ratio=.5,learning_rate=.2,review_residual_step=.25)
+end
 if !isdefined(@__MODULE__, :SUGAR_FORECAST_RULES)
     # 暫定認知近似。糖の不足をreference Eで正規化し候補費用にする。
     # 脂肪動員を予測しない保守的な食事期限であり、生存限界ではない。

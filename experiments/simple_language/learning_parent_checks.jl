@@ -33,12 +33,14 @@ isdefined(LW,:learning_parent_begin!) || Base.include(LW,joinpath(@__DIR__,"../.
     @test active["mode"]=="active" && active["pause_reason"]===nothing
     @test !LW.learning_parent_review!(map,100_000_001).needs_review
     @test LW.learning_parent_step!(map,"term",100_000_002;elapsed=5.,stage="child_success")
-    review=LW.learning_parent_review!(map,100_000_002)
+    @test LW.learning_parent_review!(map,100_000_002).H==0.
+    @test LW.learning_parent_step!(map,"term",100_000_002+1;elapsed=5.,stage="child_success")
+    review=LW.learning_parent_review!(map,100_000_003)
     @test review.H==.5 && review.score==3.5 && review.needs_review
     @test !active["confirmed"]
-    @test !LW.learning_parent_confirm!(map,"term",100_000_002,LW.D("source"=>"seen","understood"=>true))
-    @test !LW.learning_parent_confirm!(map,"term",100_000_002,LW.D("source"=>"use","self_use"=>true,"understood"=>false))
-    @test_throws ErrorException LW.learning_parent_confirm!(map,"other",100_000_002,LW.D())
+    @test !LW.learning_parent_confirm!(map,"term",100_000_003,LW.D("source"=>"seen","understood"=>true))
+    @test !LW.learning_parent_confirm!(map,"term",100_000_003,LW.D("source"=>"use","self_use"=>true,"understood"=>false))
+    @test_throws ErrorException LW.learning_parent_confirm!(map,"other",100_000_003,LW.D())
     @test LW.learning_parent_close!(map,100_000_003,"lesson_ended")
     closed=last(map["social_learning_parent"]["records"])["details"]
     @test closed["status"]=="interrupted" && closed["trial"]["H"]==.5
@@ -52,7 +54,7 @@ end
     map=LW.D("parent_mb"=>LW.D("H"=>7.),"meal_goal"=>LW.D("H"=>2.))
     unrelated=deepcopy(map)
     active=LW.learning_parent_begin!(map,"exchange",0;forecast_seconds=2.,strength=4.)
-    LW.learning_parent_step!(map,"exchange",1;elapsed=6.,energy=.2,stage="self_use")
+    LW.learning_parent_step!(map,"exchange",1;elapsed=10.,energy=.2,stage="self_use")
     @test active["trial"]["H"]==2.
     evidence=LW.D("source"=>"confirmed-new-use","self_use"=>true,"understood"=>true)
     @test LW.learning_parent_confirm!(map,"exchange",2,evidence)
@@ -60,7 +62,7 @@ end
     confirmation=last(map["social_learning_parent"]["records"])
     @test confirmation["event"]=="confirmed" && confirmation["details"]["released_H"]==2.
     @test LW.learning_parent_step!(map,"exchange",3;elapsed=10.,energy=.3,stage="teach_next")
-    @test active["trial"]["elapsed"]==16. && active["trial"]["energy"]==.5
+    @test active["trial"]["elapsed"]==20. && active["trial"]["energy"]==.5
     @test LW.learning_parent_review!(map,3).H==0.
     @test !LW.learning_parent_confirm!(map,"exchange",3,evidence)
     @test count(row->row["event"]=="confirmed",map["social_learning_parent"]["records"])==1

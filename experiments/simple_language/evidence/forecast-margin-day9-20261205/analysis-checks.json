@@ -1,0 +1,5 @@
+{
+  "checks": 32,
+  "passed": true,
+  "scope": "Derived evidence checks: 17280 actions per actor-day, non-rest D action trace equals saved counts, exact replay H and RNG-state behavior, unselected routing count consistency. Not a full state or resource audit."
+}

@@ -5,7 +5,7 @@ include("../../src/lw/LW.jl")
   trial=LW.action_trial(1,"test","local_goal",10.)
   @test LW.action_trial_step!(trial,12.,2.;now=1)
   @test !LW.action_trial_step!(trial,12.,2.;now=1)
-  @test trial["elapsed"]==12 && trial["energy"]==2 && trial["H"]==.2
+  @test trial["elapsed"]==12 && trial["energy"]==2 && trial["H"]==0.
   @test LW.action_trial_close!(trial,status,"observed")
   @test !LW.action_trial_step!(trial,1.,1.;now=2)
   @test !LW.action_trial_close!(trial,"achieved","again")
@@ -15,7 +15,7 @@ end
  map=LW.mb_map_state(first(LW.IDS));parent_before=deepcopy(map["parent_mb"])
  known=LW.D("ref"=>1,"acquisition"=>"pickup")
  LW.acquisition_begin!(map,"explore",nothing,100.;observed_keys=["pickup:1"])
- LW.acquisition_result!(map,"explore",nothing,100.,150.,false;now=1)
+ LW.acquisition_result!(map,"explore",nothing,100.,200.,false;now=1)
  @test LW.acquisition_key("explore",nothing)==LW.acquisition_key("explore","unknown")
  @test !LW.acquisition_observe!(map,[known])
  @test LW.acquisition_value(map,"explore","unknown",100.,1.,0.).local_H==.5
@@ -64,6 +64,8 @@ end
  @test map["acquisition"]["active"]===nothing
  @test isempty(map["acquisition"]["trials"])
  @test !LW.acquisition_finish!(map,"interrupted","home_comparison_only")
+ @test map["acquisition"]["choice"]===nothing # no execution, but the abandoned selection is cleared
+ LW.acquisition_targets!(map,Any[],loop,0)
  choice=map["acquisition"]["choice"]
  LW.acquisition_result!(map,choice["technique"],choice["ref"],choice["seconds"],1.,false;now=1)
  @test map["acquisition"]["active"]["elapsed"]==1
