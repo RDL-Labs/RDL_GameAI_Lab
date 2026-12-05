@@ -152,6 +152,7 @@ include(joinpath(@__DIR__, "../configured_paths/processing_demonstration.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teacher_station.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teaching.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_vocabulary_runtime.jl"))
+include(joinpath(@__DIR__, "../configured_paths/social_teaching_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/lateral_bias.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_learning.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_field.jl"))
@@ -684,6 +685,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(negotiation_observation_learning isa Bool && (!negotiation_observation_learning || social_vocabulary_training),
         "negotiation_observation_learning_requires_social_vocabulary_training")
     configured_social_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
+    social_teaching_course=get(spec,:social_teaching_course,false)
+    configured_teaching_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_setup!(incidental_items[a],
         symbol_diary_enabled;name_missing=symbol_diary_naming),IDS)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_combinations_setup!(
@@ -764,8 +767,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             !configured_symbol_meeting_pending_busy(pending,a) &&
             !configured_social_runtime_working(foods,mb_maps[a],a) &&
             !configured_house_obligation(states[a],incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now)
+        teaching_course_participants=social_teaching_course ? configured_teaching_runtime_prepare!(
+            processing_teacher,incidental_items,w,social_training_frame,now;
+            eligible=social_training_eligible,night_start_us=bounds[3]) : Set{String}()
         social_training_participants=social_vocabulary_training ? configured_social_runtime_prepare!(
             incidental_items,w,processing_teacher,social_training_frame,now;eligible=social_training_eligible) : ()
+        social_teaching_course && union!(social_training_participants,teaching_course_participants)
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()
         if house_idle_enabled
             for a in IDS
@@ -1051,7 +1058,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             foods!==nothing && mb_simulation && food_condition_observe!(mb_maps[a],foods.inventory[a],shared_stores ? foods.shared : foods.personal[a],at_home,now,clock.day_us;foods,actor=a,shared_stores)
             search_receipt=mb_simulation ? mb_maps[a]["receipt"] : nothing
             mb_simulation && mb_observe!(mb_maps[a],landmarks[a],now;home=at_home,food=any(f->f["distance"]<=1.25,moves[a]["visible"]))
-            social_vocabulary_training && configured_social_runtime_observe!(incidental_items[a],mb_maps[a],w,
+            social_vocabulary_training && !social_teaching_course && configured_social_runtime_observe!(incidental_items[a],mb_maps[a],w,
                 processing_teacher,social_training_frame,yaw[a],now;participating=a in social_training_participants,
                 camp_inside=camp_inside(a),visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
             mb_simulation && mb_search_resistance_observe!(mb_maps[a],moves[a],landmarks[a],search_receipt,now;rho=get(rho_baselines,a,rho_profile))
@@ -1214,6 +1221,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan!==nothing
                 # Safety has authority before social, food and night priorities.
+            elseif social_teaching_course && capacity_mode=="active" && !food_hungry &&
+                    (teaching_lesson=configured_teaching_runtime_plan(processing_teacher,a,now))!==nothing
+                plan=teaching_lesson
             elseif social_vocabulary_training && capacity_mode=="active" && !food_hungry &&
                     (social_lesson=configured_social_runtime_plan!(incidental_items[a],w,processing_teacher,
                         social_training_frame,yaw[a],now;participating=a in social_training_participants))!==nothing
@@ -1720,6 +1730,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         # Ordered action resolution: receipts are stamped at the end of this second.
         trade_work_wait && configured_trade_departure_guard!(plans,incidental_items,trade_workers,now,clock.day_us;relations,processing=!camp_calls)
+        social_teaching_course && configured_teaching_runtime_execute!(processing_teacher,incidental_items,mb_maps,w,
+            yaw,plans,social_training_frame,now;camp_inside,relations,
+            visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
         # Capture actual held displays before ordered actions; only actors that
         # execute their planned meeting action below may speak or learn.
         meeting_frame=symbol_requested_enabled ? configured_symbol_requested_runtime_frame(processing_teacher,incidental_items,w,foods,plans,yaw,now;
@@ -2257,6 +2270,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             processing_teaching && (daily[end]["processing_teacher"]=configured_processing_teacher_snapshot(processing_teacher))
             social_vocabulary_training && (daily[end]["social_vocabulary_training"]=D(
                 a=>configured_social_runtime_snapshot(incidental_items[a],length(daily)) for a in IDS))
+            social_teaching_course && (daily[end]["social_teaching_course"]=configured_teaching_runtime_snapshot(processing_teacher,length(daily)))
             symbol_consensus_enabled && (daily[end]["symbol_consensus"]=configured_symbol_consensus_snapshot(processing_teacher))
             symbol_requested_enabled && (daily[end]["symbol_requested_meeting"]=configured_symbol_requested_runtime_snapshot(processing_teacher))
             guts!==nothing && (daily[end]["digestion"]=D(a=>digestion_snapshot(guts[a]) for a in IDS))

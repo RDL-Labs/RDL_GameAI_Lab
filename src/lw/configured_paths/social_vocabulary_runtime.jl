@@ -118,6 +118,7 @@ function configured_social_runtime_prepare!(states,w,station,frame,now;eligible=
             continue
         end
         runtime["last_prepare"]=frame.event.id;runtime["participating"]=false
+        configured_teaching_runtime_direct_allowed(station,actor,frame) || continue
         configured_social_runtime_finished(state,frame) && continue
         delta=w.positions[actor].-station["position"]
         reason=!eligible(actor) ? "unavailable" :

@@ -4,7 +4,7 @@
 # 音声導入では身振りを出さず、聞き返し後に共通repairで実際に見せる。
 # 教える/保留は共通選択のまま。保留を成功するまで抽選し直さない。
 # scanはcallerが実行する。時刻/身体/取引は操作せず、受諾の練習を物の同意にしない。
-# 通常LW毎tickの時間割へは未接続。courseとstates/mapsを一緒に保存・復元する。
+# 通常LWはsocial_teaching_runtimeから駆動。courseとstates/mapsを一緒に保存・復元する。
 # 将来は自発的な教示目的と相手選択へ置換。記録先はcourse.recordsと本人の通信/語彙MB。
 const SOCIAL_TEACHING_COURSE_RULES=(
     days=SOCIAL_VOCABULARY_TRAINING_RULES.days,
@@ -80,7 +80,7 @@ function configured_teaching_course_step!(course,states,maps,w,yaw,now;
         # A verbal-only introduction is an explicit lesson stage, not a hidden
         # gesture observer being suppressed in an otherwise ordinary transaction.
         introduction=configured_negotiation_message!(teacher,learner,w,course["concept"],pair_source*":prompt",now;
-            attending=attending(learner))
+            attending=attending(learner_id))
         if introduction.understood
             course["stage"]="use"
             return finish("already_known";details=introduction)
@@ -105,7 +105,7 @@ function configured_teaching_course_step!(course,states,maps,w,yaw,now;
         # A NEW utterance tests the learner's own expression and the teacher's
         # own interpretation. It never changes the original unknown receipt.
         practice=configured_negotiation_message!(learner,teacher,w,course["concept"],pair_source*":use",now;
-            attending=attending(teacher))
+            attending=attending(teacher_id))
         practice.understood || return finish("use_"*practice.status;terminal=true,details=practice)
         if pair_index==length(actors)-1
             return finish("completed";terminal=true,details=practice)
