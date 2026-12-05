@@ -6,6 +6,7 @@
 # Dispatcher retains owner-local plans separately; only word packets cross the
 # interpretation boundary. Private kind IDs are never an unknown-word fallback.
 include("alphabet_language.jl")
+include("negotiation_language.jl")
 
 configured_alphabet_expressible(state,map,kind)=!configured_alphabet_enabled(state) ||
     configured_alphabet_word(state,map,kind)!==nothing

@@ -136,7 +136,7 @@ end
 
 function item_social_plan!(state,view,body,gut,stock,now;map=nothing,kitchen=nothing,relation=nothing,require_need=false,allow_start=true,communication=nothing,compare_incoming=false,requested_food=nothing,supply_request=nothing)
     require_need && error("necessity admission was replaced by compound trade valuation")
-    view=trade_awake_view(state,view)
+    view=trade_awake_view(state,configured_negotiation_view(state,view))
     view===nothing && return nothing
     body_alive(body) && body.strain<.8 && body.damage<1 || return nothing
     mind=item_social_state!(state)
@@ -443,6 +443,16 @@ end
 
 function item_social_executed!(state,plan,result;relation=nothing)
     mind=state["social"]
+    if startswith(string(get(result,"reason",nothing)),"language_")
+        # Unheard/unknown is not the peer refusing the material terms. Close the
+        # selected local attempt without success, reward or refusal learning.
+        resolved=resolve_method!(mind[plan["item_social_role"]],plan["source"],nothing,nothing;
+            creditable=false,goal_H_increment=0.)
+        item_push!(mind["records"],D("source"=>plan["source"],"partner"=>plan["partner"],
+            "action"=>plan["action"],"status"=>"communication_unresolved",
+            "reason"=>result["reason"],"us"=>result["us"]),64)
+        return resolved
+    end
     if result["status"]=="offered"
         mind["pending"]!==nothing && mind["pending"]["offer_id"]==result["offer_id"] && return false
         mind["pending"]=merge(deepcopy(plan),D("offer_id"=>result["offer_id"],

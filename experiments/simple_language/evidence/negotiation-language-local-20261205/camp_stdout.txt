@@ -1,0 +1,2 @@
+Test Summary:                                        | Pass  Total  Time
+learned request/offer words in ordinary camp packets |   59     59  8.3s

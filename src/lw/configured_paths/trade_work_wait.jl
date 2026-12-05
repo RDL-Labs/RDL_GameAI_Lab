@@ -22,7 +22,7 @@ function configured_trade_reply_wait(state,items,w,home,a,now)
         q=configured_trade_wait_state(state)
         q["reply_ticks"]=get(q,"reply_ticks",0)+1
         return D("action"=>"rest","method"=>"configured_trade_reply_wait",
-            "configured_rule"=>"wait_for_trade_reply","selection_mode"=>"configured","target"=>offer["target"])
+            "configured_rule"=>"wait_for_trade_reply","selection_mode"=>"configured","target"=>offer["target"],"offer_id"=>offer["id"])
     end
     nothing
 end

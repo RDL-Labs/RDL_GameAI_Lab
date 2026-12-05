@@ -215,6 +215,7 @@ function incidental_item_snapshot(state)
       "peer_work"=>haskey(state,"peer_work") ? deepcopy(D(k=>v for (k,v) in state["peer_work"] if k!="loop")) : nothing,
       "camp_trade"=>deepcopy(get(state,"camp_trade",nothing)),
       "alphabet_language"=>configured_alphabet_snapshot(state),
+      "negotiation_language"=>configured_negotiation_snapshot(state),
       "attention"=>deepcopy(get(state,"attention",nothing)),
       "exchange_relations"=>deepcopy(get(state,"exchange_relations",Any[])),
       "exchange_recalled_choices"=>get(state,"exchange_recalled_choices",0),

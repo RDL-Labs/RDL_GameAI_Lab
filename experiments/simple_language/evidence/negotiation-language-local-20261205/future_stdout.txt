@@ -1,0 +1,29 @@
+Test Summary:                            | Pass  Total  Time
+existing voice request uses owner desire |    4      4  2.9s
+Test Summary:                   | Pass  Total  Time
+private camp call and attention |   20     20  5.2s
+{"successful_seeds":11,"total_seeds":32,"address":{"peer":"npc_b","support":{"npc_b":0.3804450378185653},"probabilities":{"broadcast":0.40601956384127674,"npc_b":0.5939804361587232}}}
+Test Summary:                                            | Pass  Total  Time
+announced food reaches ordinary negotiation and learning |   83     83  6.2s
+Test Summary:                            | Pass  Total  Time
+simultaneous calls do not mutually block |    5      5  0.2s
+Test Summary:             | Pass  Total  Time
+processing reply boundary |   16     16  1.7s
+Test Summary:                                           | Pass  Total  Time
+undecided payment permits recipient processing material |    7      7  0.2s
+{"mode":"supplier_processing","exchanged":3,"total":32}
+{"mode":"recipient_processing","exchanged":18,"total":32}
+Test Summary:                                | Pass  Total  Time
+raw-only supply reaches ordinary negotiation |  357    357  1.4s
+future settlements: 7
+Test Summary:                                | Pass  Total  Time
+normal adapter future consent and settlement |  106    106  1.2s
+Test Summary:                                                    | Pass  Total  Time
+owner vocabulary report connects real preparation and settlement |   14     14  2.0s
+Test Summary:                                              | Pass  Total  Time
+future processing agreement uses learned negotiation words |  159    159  3.5s
+
+Observed process exit code: 0
+Total assertions: 771 PASS (612 existing + 159 future negotiation, including 37 bounded-cache regressions).
+Command: julia --project=. experiments/simple_language/future_negotiation_language_checks.jl
+Julia: 1.13.1; JULIA_DEPOT_PATH=C:/Users/ken_m/Documents/Codex/tools/julia-depot; stdout and stderr merged using 2>&1.

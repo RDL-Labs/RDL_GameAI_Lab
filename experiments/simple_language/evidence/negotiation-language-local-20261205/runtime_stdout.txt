@@ -1,0 +1,2 @@
+Test Summary:                                    | Pass  Total     Time
+social vocabulary normal LW calendar and restart |  135    135  1m34.6s

@@ -1,5 +1,13 @@
 # 数値設定の配置と意味
 
+## 通常交渉の学習済み動作語（2026-12-05）
+
+`negotiation_language.jl`は既存`social_vocabulary_training=false`のON時に有効。
+発話・受信・再送記録は既存`SOCIAL_VOCABULARY_TRAINING_RULES.records=128`を共用し、
+聴覚・語の支持/H/忘却・数量選択の係数は変更しない。待機語は新しい待機期限を作らない。
+動作→意味への設定対応と公開条件の読取りは認知学習と区別する。
+[接続と局所検査](LW_Negotiation_Learned_Language_20261205.md)。
+
 ## 語彙関係の忘却を緩和（2026-12-05）
 
 `SYMBOL_FORGETTING_RULES.retention`を0.8から0.95へ変更。未使用の語と本人MBの

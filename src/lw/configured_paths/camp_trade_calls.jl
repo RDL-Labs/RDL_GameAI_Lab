@@ -360,6 +360,7 @@ function configured_camp_trade_approach(state,home,position,yaw,rows;sight=nothi
         "camp_trade_target"=>D("forward"=>forward,"right"=>right,"distance"=>distance))
 end
 function configured_camp_trade_plan!(state,view,body,gut,stock,now;processing_items=nothing,kwargs...)
+    view=configured_negotiation_view(state,view)
     channel=configured_camp_trade_state!(state);meeting=channel["meeting"]
     meeting!==nothing && trade_peer_sleeping(state,meeting["peer"]) && return nothing
     if meeting!==nothing && haskey(meeting,"future")
@@ -390,6 +391,24 @@ end
 function configured_camp_trade_result!(states,actor,receipt,now;items=nothing)
     channel=configured_camp_trade_state!(states[actor]);meeting=channel["meeting"]
     meeting===nothing && return
+    if startswith(string(get(receipt,"reason",nothing)),"language_")
+        # Failure to communicate is neither a refusal nor a material outcome.
+        # A live physical offer is still pending; do not close it from this cue.
+        offer_id=get(receipt,"offer_id",nothing)
+        items!==nothing && offer_id!==nothing && haskey(items["offers"],offer_id) && return
+        peer=meeting["peer"]
+        for participant in (actor,peer)
+            own=configured_camp_trade_state!(states[participant])
+            current=own["meeting"]
+            current===nothing && continue
+            current["peer"]==(participant==actor ? peer : actor) || continue
+            configured_camp_trade_record!(states[participant],"communication_unresolved",now;
+                peer=current["peer"],reason=receipt["reason"])
+            configured_trade_opportunity_cancel!(states[participant],now;reason="communication_unresolved")
+            own["meeting"]=nothing
+        end
+        return
+    end
     call_event=get(meeting,"call_event",nothing)
     call_event===nothing && return
     peer=meeting["peer"];status=get(receipt,"status",nothing)

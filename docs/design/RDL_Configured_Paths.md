@@ -14,7 +14,11 @@
 近くで聞ける覚醒個体の注視scan/restは暫定固定。安全・身体・未決用事を優先し、
 遠方への集合や全5日の認知停止は行わない。視認/聴取失敗なら語を注入しない。
 通常呼びかけのbuy/sellを本人のrequest/offer語へ接続する対応も暫定固定で、
-未知時に送り手の意味情報をfallbackしない。他5概念の全交渉段階への接続は未実施。
+未知時に送り手の意味情報をfallbackしない。2026-12-05、交換・受諾・拒否・待機を
+`negotiation_language.jl`から通常の提示/実行と加工約束へ接続した。拠点名の移動全般への接続は未実施。
+動作→通信概念、公開された数量条件、相手のルーティングは暫定設定。本人の未知語を救済せず、
+待機語で見積もり期限やHをリセットしない。記録は`incidental_items.negotiation_language`。
+[条件・実行境界・局所検査](LW_Negotiation_Learned_Language_20261205.md)。
 日別`social_vocabulary_training[actor]`、本人stateの教示/研修記録へ保存する。
 教材・参加・発話機会は将来の本人の関心/共同注意/目的へ置換する。
 [通常接続の条件と境界](LW_Social_Vocabulary_Runtime_20261204.md)。

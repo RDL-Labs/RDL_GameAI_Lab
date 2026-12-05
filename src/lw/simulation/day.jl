@@ -1335,6 +1335,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 waiting=trade_work_wait && get(get(incidental_items[a],"configured_work_wait",D()),"target",nothing)!==nothing
                 item_view=(waiting || (camp_calls && configured_camp_trade_busy(incidental_items[a]))) && item_attention_enabled ? item_visible(items,w,spec.home,a,yaw[a],now;visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination,lighting=local_lighting) : item_attention_enabled ? item_attention_view!(incidental_items[a],items,w,spec.home,a,yaw[a],now;
                     purpose=:trade,allow_start=trade_start_available(states[a],now,clock.day_us),visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination,lighting=local_lighting) : get(o,"items",nothing)
+                item_view=configured_negotiation_view(incidental_items[a],item_view)
                 if trade_work_wait
                     plan=configured_trade_wait_poll!(incidental_items[a],trade_workers,
                         item_view===nothing ? String[] : item_view["trade_partners"],now,clock.day_us;
@@ -1750,6 +1751,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 continue
             end
             plan=plans[a];action=plan["action"];op="op:$now:$a";p=w.positions[a];before_yaw=yaw[a];status="performed"
+            incidental_items!==nothing && configured_negotiation_wait!(incidental_items[a],incidental_items,w,plan,now;
+                attending=peer->!(peer in sleeping_ids || peer in collapsed_ids))
             get(plan,"purpose_family",nothing)!="food" && acquisition_finish!(mb_maps[a],"interrupted","parent_purpose_changed")
             if wildlife!==nothing && !(a in focused_ids)
                 wildlife_focus_state=mb_maps[a]["task_focus"];task_interrupt_record=get(wildlife_focus_state,"last_interrupt",nothing)
@@ -1834,7 +1837,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 status=item_taste!(items,mb_maps[a],w,spec.home,a,plan["item_id"],now)
                 w.bodies[a],_,_,_=step(w.bodies[a],"rest",w.inventory[a])
             elseif action in ITEM_ACTIONS
-                receipt=item_execute!(items,shared_stores ? nothing : foods,w,stores,spec.home,a,op,action,now;
+                receipt=configured_negotiation_execute!(items,shared_stores ? nothing : foods,w,stores,spec.home,incidental_items,a,op,action,now;
+                    attending=peer->!(peer in sleeping_ids || peer in collapsed_ids),
+                    future_agreement_id=get(plan,"future_agreement_id",nothing),
                     item_id=get(plan,"item_id",0),target=get(plan,"target",nothing),offer_id=get(plan,"offer_id",nothing),
                     give_items=get(plan,"give_items",Int[]),want_items=get(plan,"want_items",Int[]),
                     give_food=get(plan,"give_food",[0,0,0,0]),want_food=get(plan,"want_food",[0,0,0,0]))

@@ -1,0 +1,59 @@
+{
+  "date_jst": "2026-12-05",
+  "base_commit": "76fb79a14123fe5a4ad7f1218d91cc70ef20adea",
+  "julia": "1.13.1",
+  "platform": "Windows",
+  "api_calls": 0,
+  "scope": "local tests and short-calendar LW integration; no new long-life run",
+  "checks": [
+    {
+      "path": "experiments/simple_language/negotiation_language_checks.jl",
+      "pass": 183,
+      "exit_code": 0,
+      "threads": 1,
+      "test_seconds": 18.3,
+      "wall_seconds": 29.0678647,
+      "stdout": "ordinary_stdout.txt"
+    },
+    {
+      "path": "experiments/simple_language/future_negotiation_language_checks.jl",
+      "pass": 771,
+      "existing_assertions": 612,
+      "new_assertions": 159,
+      "exit_code": 0,
+      "threads": "unspecified",
+      "stdout": "future_stdout.txt"
+    },
+    {
+      "path": "experiments/simple_language/social_vocabulary_camp_checks.jl",
+      "pass": 59,
+      "exit_code": 0,
+      "threads": 1,
+      "test_seconds": 8.3,
+      "wall_seconds": 19.0347532,
+      "stdout": "camp_stdout.txt"
+    },
+    {
+      "path": "experiments/simple_language/social_vocabulary_runtime_checks.jl",
+      "pass": 135,
+      "exit_code": 0,
+      "threads": 1,
+      "test_seconds": 94.6,
+      "wall_seconds": 105.3179449,
+      "stdout": "runtime_stdout.txt"
+    }
+  ],
+  "total_assertions": 1148,
+  "observations": [
+    "Ordinary planner accepted and exchanged in four authored food/taste seeds",
+    "Unheard/unknown/misinterpreted speech did not transfer property or learn peer refusal",
+    "Wait speech did not renew the forecast or add H",
+    "Future negotiation results survive replay and restore; receipt eviction cannot reopen old choices"
+  ],
+  "limits": [
+    "No new 10/30-day life simulation",
+    "No performance claim",
+    "No whole-state equivalence claim against the pre-change code",
+    "Action-to-concept mapping, publicly offered item amounts and peer routing remain declared configured bridges"
+  ]
+}
