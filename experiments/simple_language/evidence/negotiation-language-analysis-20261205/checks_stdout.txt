@@ -1,0 +1,2 @@
+Test Summary:                                                   | Pass  Total  Time
+saved negotiation analysis preserves coverage and owner meaning |   29     29  4.9s

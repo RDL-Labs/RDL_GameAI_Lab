@@ -50,3 +50,15 @@
 
 [開始条件](../../experiments/simple_language/evidence/negotiation-language-lw-30d-20261205/conditions.json)、
 [事前検査](../../experiments/simple_language/evidence/negotiation-language-lw-30d-20261205/preflight.json)。
+
+## 観察用集計
+
+`experiments/simple_language/analyze_negotiation_language_run.jl RUN_ROOT`が保存JSONだけを集計する。
+途中は`extract_negotiation_language_checkpoint.jl RUN_ROOT DAY`で確定した日末保存から既存の
+言語・取引snapshotを抽出し、集計の`--result SNAPSHOT_JSON --output REPORT_JSON`へ渡す。
+本人の再観測・学習・乱数・API呼出しは行わない。抽出時は凍結source・入力・保存SHAを確認する。
+
+集計の重複除去・欠測・誤解・未習得/忘却の29項目PASS。前回の5日末保存から抽出した
+4体の語彙/linkは、完成済み30日resultの5日末と一致し、checkpointのSHAも不変だった。
+検査証拠は[集計検証](../../experiments/simple_language/evidence/negotiation-language-analysis-20261205/checks.json)。
+専用交渉記録が存在しない旧版の0件を、交渉なしの証明に使わない。
