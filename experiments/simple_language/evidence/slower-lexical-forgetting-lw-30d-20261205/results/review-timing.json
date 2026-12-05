@@ -1,0 +1,154 @@
+{
+  "schema": "lexical-forgetting-timing-comparison-v1",
+  "runs": [
+    {
+      "run": "C:/Users/ken_m/Documents/Codex/social-vocabulary-training-lw-30d-20261204",
+      "completed_days": 30,
+      "native_seconds": 2859.6814976,
+      "gc_seconds": 79.128105,
+      "allocated_bytes": 494010445719,
+      "peak_rss_bytes": 3443961856,
+      "wrapper_seconds": null,
+      "day_count": 30,
+      "daily_total_seconds": 2733.8008876,
+      "daily_simulation_seconds": 2661.0206224000003,
+      "daily_checkpoint_seconds": 72.78026519999999,
+      "daily_median_seconds": 73.90977355,
+      "slowest": [
+        {
+          "day": 18,
+          "performance": {
+            "simulation_seconds": 201.3250148,
+            "gc_seconds": 5.4629143,
+            "checkpoint_seconds": 2.489035,
+            "total_seconds": 203.8140498,
+            "allocated_bytes": 37029038881
+          }
+        },
+        {
+          "day": 26,
+          "performance": {
+            "simulation_seconds": 169.9397089,
+            "gc_seconds": 4.6247396,
+            "checkpoint_seconds": 4.4989913,
+            "total_seconds": 174.4387002,
+            "allocated_bytes": 31083318791
+          }
+        },
+        {
+          "day": 6,
+          "performance": {
+            "simulation_seconds": 170.500947,
+            "gc_seconds": 4.4386008,
+            "checkpoint_seconds": 0.6335358,
+            "total_seconds": 171.1344828,
+            "allocated_bytes": 35241890904
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "first": 1,
+          "last": 5,
+          "mean_seconds": 53.76092212000001,
+          "sum_seconds": 268.80461060000005
+        },
+        {
+          "first": 6,
+          "last": 10,
+          "mean_seconds": 88.35393511999999,
+          "sum_seconds": 441.76967559999997
+        },
+        {
+          "first": 11,
+          "last": 20,
+          "mean_seconds": 82.70578268,
+          "sum_seconds": 827.0578268
+        },
+        {
+          "first": 21,
+          "last": 30,
+          "mean_seconds": 119.61687745999998,
+          "sum_seconds": 1196.1687745999998
+        }
+      ]
+    },
+    {
+      "run": "C:/Users/ken_m/Documents/Codex/slower-lexical-forgetting-lw-30d-20261205",
+      "completed_days": 30,
+      "native_seconds": 2772.6691691,
+      "gc_seconds": 75.8652299,
+      "allocated_bytes": 473977484288,
+      "peak_rss_bytes": 3520450560,
+      "wrapper_seconds": 2850.6021879,
+      "day_count": 30,
+      "daily_total_seconds": 2636.3964454,
+      "daily_simulation_seconds": 2564.5988060000004,
+      "daily_checkpoint_seconds": 71.79763940000001,
+      "daily_median_seconds": 73.5441606,
+      "slowest": [
+        {
+          "day": 18,
+          "performance": {
+            "simulation_seconds": 205.17150560000002,
+            "gc_seconds": 5.4615517,
+            "checkpoint_seconds": 2.569774,
+            "total_seconds": 207.7412796,
+            "allocated_bytes": 37253089025
+          }
+        },
+        {
+          "day": 6,
+          "performance": {
+            "simulation_seconds": 175.71108650000002,
+            "gc_seconds": 4.5576099,
+            "checkpoint_seconds": 0.6915527,
+            "total_seconds": 176.4026392,
+            "allocated_bytes": 35242322818
+          }
+        },
+        {
+          "day": 26,
+          "performance": {
+            "simulation_seconds": 169.49039159999998,
+            "gc_seconds": 4.4122663,
+            "checkpoint_seconds": 3.9545821,
+            "total_seconds": 173.4449737,
+            "allocated_bytes": 30941769230
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "first": 1,
+          "last": 5,
+          "mean_seconds": 56.89270348,
+          "sum_seconds": 284.4635174
+        },
+        {
+          "first": 6,
+          "last": 10,
+          "mean_seconds": 90.05248062000001,
+          "sum_seconds": 450.26240310000003
+        },
+        {
+          "first": 11,
+          "last": 20,
+          "mean_seconds": 84.46968837,
+          "sum_seconds": 844.6968837000001
+        },
+        {
+          "first": 21,
+          "last": 30,
+          "mean_seconds": 105.69736412,
+          "sum_seconds": 1056.9736412
+        }
+      ]
+    }
+  ],
+  "native_change_percent": -3.0427279601950574,
+  "notes": [
+    "One run per condition; lexical behavior and API outputs can differ. Not an isolated speed benchmark.",
+    "Native timing includes compilation and daily checkpoint saves, excludes final result JSON. Prior wrapper timing unavailable after recovered postprocessing failure."
+  ]
+}

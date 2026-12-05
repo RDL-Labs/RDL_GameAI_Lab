@@ -1,0 +1,458 @@
+{
+  "current_run": "C:/Users/ken_m/Documents/Codex/slower-lexical-forgetting-lw-30d-20261205",
+  "baseline_run": "C:/Users/ken_m/Documents/Codex/social-vocabulary-training-lw-30d-20261204",
+  "current_trade_counts": {
+    "given": 0,
+    "offered": 13,
+    "dropped": 0,
+    "picked_up": 20,
+    "retrieved": 0,
+    "declined": 9,
+    "unavailable": 0,
+    "exchanged": 4,
+    "stored": 0,
+    "expired": 0
+  },
+  "baseline_trade_counts": {
+    "given": 0,
+    "offered": 16,
+    "dropped": 0,
+    "picked_up": 22,
+    "retrieved": 0,
+    "declined": 12,
+    "unavailable": 0,
+    "exchanged": 4,
+    "stored": 0,
+    "expired": 0
+  },
+  "current_aid_given": 15,
+  "baseline_aid_given": 17,
+  "current_exchanges": [
+    {
+      "target": "npc_d",
+      "day": 2,
+      "give_food": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "id": "npc_c:17660000000:op:17660000000:npc_c",
+      "us": 17661000000,
+      "give_items": [],
+      "status": "exchanged",
+      "want_items": [],
+      "want_food": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "proposer": "npc_c"
+    },
+    {
+      "target": "npc_b",
+      "day": 9,
+      "give_food": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "id": "npc_d:141708000000:op:141708000000:npc_d",
+      "us": 141709000000,
+      "give_items": [],
+      "status": "exchanged",
+      "want_items": [],
+      "want_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "proposer": "npc_d"
+    },
+    {
+      "target": "npc_a",
+      "day": 13,
+      "give_food": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "id": "npc_c:210047000000:op:210047000000:npc_c",
+      "us": 210048000000,
+      "give_items": [],
+      "status": "exchanged",
+      "want_items": [
+        101
+      ],
+      "want_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "proposer": "npc_c"
+    },
+    {
+      "target": "npc_a",
+      "day": 28,
+      "give_food": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "id": "npc_d:471869000000:op:471869000000:npc_d",
+      "us": 471870000000,
+      "give_items": [],
+      "status": "exchanged",
+      "want_items": [
+        119
+      ],
+      "want_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "proposer": "npc_d"
+    }
+  ],
+  "current_final": {
+    "npc_b": {
+      "actions": {
+        "request": 19,
+        "rest": 450116,
+        "item_accept": 1,
+        "pickup": 51,
+        "item_offer": 7,
+        "refuse": 6,
+        "eat": 72,
+        "give": 4,
+        "fish": 17266,
+        "process_food": 3360,
+        "item_decline": 1,
+        "walk": 33826
+      },
+      "minimum_daily_energy": 341.4763327937966,
+      "night_outside_ticks": 1172,
+      "diary_final": {
+        "revision_changes": 0,
+        "text_tokens": 20,
+        "status": "written",
+        "known_words": 117,
+        "entries": 14,
+        "new_names": 0
+      },
+      "minimum_daily_fat": 275.3221016712567,
+      "minimum_daily_tissue": 98.27291596538525,
+      "aid_response": {
+        "requests": 19,
+        "withheld": 0,
+        "experienced": 6,
+        "give": 0,
+        "refuse": 6
+      },
+      "alive_all_day_ends": true,
+      "language": {
+        "call_understood": 25,
+        "learned_observation": 14,
+        "expression_unavailable": 16,
+        "configured_starter_name": 6,
+        "sleep_name_review": 30,
+        "sale_reply_spoken": 2,
+        "trade_outcome_declined": 1,
+        "sale_reply_understood": 40,
+        "call_spoken": 44,
+        "meeting_bind": 2
+      },
+      "incapacitated_day_ends": [],
+      "camp": {
+        "replied": 2,
+        "ignored": 35,
+        "negotiated": 2,
+        "calls": 44,
+        "expired": 4,
+        "heard": 37
+      },
+      "home": {
+        "departures": 154,
+        "returns": 153,
+        "inside": false,
+        "unload_count": 26,
+        "unloaded_units": 38
+      },
+      "body": {
+        "alive": true,
+        "fat": 364.2988052764863,
+        "amino": 0.8186425737217026,
+        "energy": 437.92312710464506,
+        "incapacitated": false,
+        "body_demand": 0.26774810017084033,
+        "tissue": 100,
+        "sugar": 22.805679254437052
+      }
+    },
+    "npc_a": {
+      "actions": {
+        "request": 9,
+        "rest": 429001,
+        "item_accept": 2,
+        "pickup": 43,
+        "item_offer": 0,
+        "refuse": 5,
+        "eat": 61,
+        "give": 3,
+        "fish": 16287,
+        "process_food": 3720,
+        "item_decline": 7,
+        "walk": 55178
+      },
+      "minimum_daily_energy": 228.54079983809783,
+      "night_outside_ticks": 5926,
+      "diary_final": {
+        "revision_changes": 0,
+        "text_tokens": 15,
+        "status": "written",
+        "known_words": 113,
+        "entries": 11,
+        "new_names": 0
+      },
+      "minimum_daily_fat": 157.49618234871352,
+      "minimum_daily_tissue": 96.70315675477495,
+      "aid_response": {
+        "requests": 9,
+        "withheld": 0,
+        "experienced": 5,
+        "give": 0,
+        "refuse": 5
+      },
+      "alive_all_day_ends": true,
+      "language": {
+        "call_understood": 49,
+        "learned_observation": 14,
+        "configured_starter_name": 6,
+        "sleep_name_review": 29,
+        "sale_reply_spoken": 41,
+        "trade_outcome_declined": 2,
+        "sale_reply_understood": 3,
+        "call_spoken": 20
+      },
+      "incapacitated_day_ends": [],
+      "camp": {
+        "replied": 41,
+        "ignored": 20,
+        "negotiated": 41,
+        "calls": 20,
+        "expired": 4,
+        "heard": 61
+      },
+      "home": {
+        "departures": 181,
+        "returns": 180,
+        "inside": false,
+        "unload_count": 20,
+        "unloaded_units": 29
+      },
+      "body": {
+        "alive": true,
+        "fat": 157.49618234871352,
+        "amino": 0,
+        "energy": 228.54079983809783,
+        "incapacitated": false,
+        "body_demand": 0.3778190896757657,
+        "tissue": 99.9588541666639,
+        "sugar": 21.08576332272041
+      }
+    },
+    "npc_d": {
+      "actions": {
+        "request": 7,
+        "rest": 427755,
+        "item_accept": 1,
+        "pickup": 48,
+        "item_offer": 3,
+        "refuse": 9,
+        "eat": 66,
+        "give": 4,
+        "fish": 29007,
+        "process_food": 3840,
+        "item_decline": 0,
+        "walk": 42862
+      },
+      "minimum_daily_energy": 343.059131857433,
+      "night_outside_ticks": 0,
+      "diary_final": {
+        "revision_changes": 0,
+        "text_tokens": 11,
+        "status": "written",
+        "known_words": 112,
+        "entries": 9,
+        "new_names": 0
+      },
+      "minimum_daily_fat": 268.1241356730497,
+      "minimum_daily_tissue": 99.43581281090621,
+      "aid_response": {
+        "requests": 7,
+        "withheld": 0,
+        "experienced": 10,
+        "give": 1,
+        "refuse": 9
+      },
+      "alive_all_day_ends": true,
+      "language": {
+        "call_understood": 28,
+        "learned_observation": 14,
+        "expression_unavailable": 33,
+        "meeting_bind": 1,
+        "configured_starter_name": 6,
+        "sleep_name_review": 30,
+        "sale_reply_spoken": 2,
+        "sale_reply_understood": 4,
+        "call_spoken": 11,
+        "trade_outcome_exchanged": 1
+      },
+      "incapacitated_day_ends": [],
+      "camp": {
+        "replied": 2,
+        "ignored": 27,
+        "negotiated": 2,
+        "calls": 11,
+        "expired": 7,
+        "heard": 29
+      },
+      "home": {
+        "departures": 148,
+        "returns": 147,
+        "inside": false,
+        "unload_count": 30,
+        "unloaded_units": 48
+      },
+      "body": {
+        "alive": true,
+        "fat": 353.365202378373,
+        "amino": 0.1703787549441582,
+        "energy": 425.6170583392824,
+        "incapacitated": false,
+        "body_demand": 0.3378944813925218,
+        "tissue": 100,
+        "sugar": 22.081477205965225
+      }
+    },
+    "npc_c": {
+      "actions": {
+        "request": 5,
+        "rest": 464502,
+        "item_accept": 0,
+        "pickup": 51,
+        "item_offer": 3,
+        "refuse": 7,
+        "eat": 59,
+        "give": 4,
+        "fish": 7620,
+        "process_food": 4080,
+        "item_decline": 1,
+        "walk": 29819
+      },
+      "minimum_daily_energy": 395.9776749800393,
+      "night_outside_ticks": 4695,
+      "diary_final": {
+        "revision_changes": 0,
+        "text_tokens": 20,
+        "status": "written",
+        "known_words": 104,
+        "entries": 14,
+        "new_names": 0
+      },
+      "minimum_daily_fat": 322.40539352637984,
+      "minimum_daily_tissue": 99.61907841314721,
+      "aid_response": {
+        "requests": 5,
+        "withheld": 0,
+        "experienced": 8,
+        "give": 1,
+        "refuse": 7
+      },
+      "alive_all_day_ends": true,
+      "language": {
+        "call_understood": 29,
+        "learned_observation": 14,
+        "expression_unavailable": 8,
+        "configured_starter_name": 6,
+        "sleep_name_review": 30,
+        "sale_reply_spoken": 4,
+        "trade_outcome_declined": 1,
+        "sale_reply_understood": 2,
+        "call_spoken": 9,
+        "meeting_bind": 2
+      },
+      "incapacitated_day_ends": [],
+      "camp": {
+        "replied": 4,
+        "ignored": 28,
+        "negotiated": 4,
+        "calls": 9,
+        "expired": 4,
+        "heard": 32
+      },
+      "home": {
+        "departures": 171,
+        "returns": 171,
+        "inside": true,
+        "unload_count": 29,
+        "unloaded_units": 36
+      },
+      "body": {
+        "alive": true,
+        "fat": 339.3653399203787,
+        "amino": 0,
+        "energy": 401.12754007001865,
+        "incapacitated": false,
+        "body_demand": 0.4514326301176726,
+        "tissue": 99.61907841314721,
+        "sugar": 12.143121736492796
+      }
+    }
+  },
+  "notes": [
+    "Actions are cumulative action ticks differenced by day, not completed outcomes. Rest includes sleep/idle.",
+    "Camp negotiated is proposal_evaluated, not a committed offer or successful exchange.",
+    "Body minima and incapacity are day-end snapshots, not continuous trajectory extrema.",
+    "Native sources differ only in lexical retention (.8 to .95); inputs match. Later API proposals and behavior trajectories may differ, so one run does not establish a general behavior improvement."
+  ]
+}
