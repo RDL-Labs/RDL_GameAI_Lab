@@ -1,0 +1,1059 @@
+{
+  "run": "C:/Users/ken_m/Documents/Codex/newcomer-observation-30d-repair2-20261205",
+  "days": 60,
+  "actor": "npc_e",
+  "join_day": 31,
+  "actor_present_days": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "observation": {
+    "cumulative_counts": {
+      "learned": 4,
+      "unattended": 17,
+      "unheard": 3,
+      "unobserved": 12
+    },
+    "saved_unique_sources": 36,
+    "record_coverage_complete": true,
+    "records": [
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:519392000000:npc_d",
+          "motion": "alternate",
+          "us": 519392000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 31
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:519393000000:npc_a",
+          "motion": "shake",
+          "us": 519393000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いや",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 31
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:519520000000:npc_d",
+          "motion": "alternate",
+          "us": 519520000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 31
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:519521000000:npc_a",
+          "motion": "shake",
+          "us": 519521000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いや",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 31
+      },
+      {
+        "addressed_peer": "npc_e",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:571658000000:npc_a",
+          "motion": "alternate",
+          "us": 571658000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "direct_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": "exchange",
+        "record": {
+          "source": "negotiation:npc_d:op:571804000000:npc_d",
+          "motion": "alternate",
+          "us": 571804000000,
+          "ref": "npc_e:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "learned"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": "decline",
+        "record": {
+          "source": "negotiation:npc_c:op:571806000000:npc_c",
+          "motion": "shake",
+          "us": 571806000000,
+          "ref": "npc_e:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "peer": "npc_c",
+          "text": "いや",
+          "event": "learned"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": "exchange",
+        "record": {
+          "source": "negotiation:npc_c:op:571924000000:npc_c",
+          "motion": "alternate",
+          "us": 571924000000,
+          "ref": "npc_e:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+          "peer": "npc_c",
+          "text": "かわり",
+          "event": "learned"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:571926000000:npc_a",
+          "motion": "nod",
+          "us": 571926000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いい",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_b:op:571992000000:npc_b",
+          "motion": "alternate",
+          "us": 571992000000,
+          "ref": null,
+          "peer": "npc_b",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_b",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_c:op:571994000000:npc_c",
+          "motion": "nod",
+          "us": 571994000000,
+          "ref": null,
+          "peer": "npc_c",
+          "text": "いい",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:571995000000:npc_d",
+          "motion": "alternate",
+          "us": 571995000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:571996000000:npc_a",
+          "motion": "shake",
+          "us": 571996000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いや",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:572060000000:npc_d",
+          "motion": "alternate",
+          "us": 572060000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 34
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_b:op:587652000000:npc_b",
+          "motion": "alternate",
+          "us": 587652000000,
+          "ref": null,
+          "peer": "npc_b",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 35
+      },
+      {
+        "addressed_peer": "npc_b",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:587653000000:npc_a",
+          "motion": "nod",
+          "us": 587653000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いい",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 35
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_b:op:622211000000:npc_b",
+          "motion": "alternate",
+          "us": 622211000000,
+          "ref": null,
+          "peer": "npc_b",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 37
+      },
+      {
+        "addressed_peer": "npc_b",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:622212000000:npc_a",
+          "motion": "nod",
+          "us": 622212000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いい",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 37
+      },
+      {
+        "addressed_peer": "npc_e",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_c:op:674312000000:npc_c",
+          "motion": "alternate",
+          "us": 674312000000,
+          "ref": null,
+          "peer": "npc_c",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "direct_conversation",
+        "day": 40
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:760473000000:npc_d",
+          "motion": "alternate",
+          "us": 760473000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unheard"
+        },
+        "context": "third_party_conversation",
+        "day": 45
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_c:op:760474000000:npc_c",
+          "motion": "shake",
+          "us": 760474000000,
+          "ref": null,
+          "peer": "npc_c",
+          "text": "いや",
+          "event": "unheard"
+        },
+        "context": "third_party_conversation",
+        "day": 45
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:761450000000:npc_d",
+          "motion": "alternate",
+          "us": 761450000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 45
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_c:op:761451000000:npc_c",
+          "motion": "shake",
+          "us": 761451000000,
+          "ref": null,
+          "peer": "npc_c",
+          "text": "いや",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 45
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:761516000000:npc_d",
+          "motion": "alternate",
+          "us": 761516000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 45
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_c:op:761517000000:npc_c",
+          "motion": "nod",
+          "us": 761517000000,
+          "ref": null,
+          "peer": "npc_c",
+          "text": "いい",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 45
+      },
+      {
+        "addressed_peer": "npc_e",
+        "context_evidence": "speaker_receipt",
+        "concept": "decline",
+        "record": {
+          "source": "negotiation:npc_d:op:769476000000:npc_d",
+          "motion": "shake",
+          "us": 769476000000,
+          "ref": "npc_e:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "peer": "npc_d",
+          "text": "いや",
+          "event": "learned"
+        },
+        "context": "direct_conversation",
+        "day": 45
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:813170000000:npc_d",
+          "motion": "alternate",
+          "us": 813170000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "かわり",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 48
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:813171000000:npc_a",
+          "motion": "nod",
+          "us": 813171000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いい",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 48
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_b:op:846994000000:npc_b",
+          "motion": "alternate",
+          "us": 846994000000,
+          "ref": null,
+          "peer": "npc_b",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 50
+      },
+      {
+        "addressed_peer": "npc_b",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:846995000000:npc_a",
+          "motion": "shake",
+          "us": 846995000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いや",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 50
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_c:op:847956000000:npc_c",
+          "motion": "alternate",
+          "us": 847956000000,
+          "ref": null,
+          "peer": "npc_c",
+          "text": "かわり",
+          "event": "unobserved"
+        },
+        "context": "third_party_conversation",
+        "day": 50
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:847957000000:npc_d",
+          "motion": "nod",
+          "us": 847957000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "いい",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 50
+      },
+      {
+        "addressed_peer": "npc_d",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_c:op:848061000000:npc_c",
+          "motion": "alternate",
+          "us": 848061000000,
+          "ref": null,
+          "peer": "npc_c",
+          "text": "かわり",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 50
+      },
+      {
+        "addressed_peer": "npc_c",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_d:op:848062000000:npc_d",
+          "motion": "shake",
+          "us": 848062000000,
+          "ref": null,
+          "peer": "npc_d",
+          "text": "いや",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 50
+      },
+      {
+        "addressed_peer": "npc_a",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_b:op:933180000000:npc_b",
+          "motion": "alternate",
+          "us": 933180000000,
+          "ref": null,
+          "peer": "npc_b",
+          "text": "かわり",
+          "event": "unheard"
+        },
+        "context": "third_party_conversation",
+        "day": 55
+      },
+      {
+        "addressed_peer": "npc_b",
+        "context_evidence": "speaker_receipt",
+        "concept": null,
+        "record": {
+          "source": "negotiation:npc_a:op:933181000000:npc_a",
+          "motion": "nod",
+          "us": 933181000000,
+          "ref": null,
+          "peer": "npc_a",
+          "text": "いい",
+          "event": "unattended"
+        },
+        "context": "third_party_conversation",
+        "day": 55
+      }
+    ],
+    "saved_contexts_by_status": {
+      "direct_conversation": {
+        "learned": 1,
+        "unobserved": 2
+      },
+      "third_party_conversation": {
+        "learned": 3,
+        "unattended": 17,
+        "unheard": 3,
+        "unobserved": 10
+      }
+    },
+    "channel_recorded": true,
+    "enabled_at_final_snapshot": true,
+    "coverage": {
+      "already_learned": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 0,
+        "saved_unique": 0
+      },
+      "learned": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 4,
+        "saved_unique": 4
+      },
+      "unattended": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 17,
+        "saved_unique": 17
+      },
+      "no_word": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 0,
+        "saved_unique": 0
+      },
+      "unavailable": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 0,
+        "saved_unique": 0
+      },
+      "unheard": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 3,
+        "saved_unique": 3
+      },
+      "no_evidence": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 0,
+        "saved_unique": 0
+      },
+      "unobserved": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 12,
+        "saved_unique": 12
+      }
+    }
+  },
+  "speech": {
+    "cumulative_counts": {
+      "received": 3,
+      "unexpressed": 6,
+      "spoken": 1
+    },
+    "records": [
+      {
+        "interpreted_ref": null,
+        "source": "negotiation:npc_a:op:571658000000:npc_a",
+        "us": 571658000000,
+        "status": "unknown",
+        "peer": "npc_a",
+        "text": "かわり",
+        "event": "received",
+        "interpreted_concept": null
+      },
+      {
+        "interpreted_ref": "npc_e:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+        "source": "negotiation:npc_c:op:674312000000:npc_c",
+        "us": 674312000000,
+        "status": "interpreted",
+        "peer": "npc_c",
+        "text": "かわり",
+        "event": "received",
+        "interpreted_concept": "exchange"
+      },
+      {
+        "source": "negotiation:npc_e:op:674313000000:npc_e",
+        "intent": "accept",
+        "us": 674313000000,
+        "status": "unexpressed",
+        "peer": "npc_c",
+        "text": null,
+        "event": "unexpressed"
+      },
+      {
+        "source": "negotiation:npc_e:op:674314000000:npc_e",
+        "intent": "accept",
+        "us": 674314000000,
+        "status": "unexpressed",
+        "peer": "npc_c",
+        "text": null,
+        "event": "unexpressed"
+      },
+      {
+        "source": "negotiation:npc_e:op:674315000000:npc_e",
+        "intent": "accept",
+        "us": 674315000000,
+        "status": "unexpressed",
+        "peer": "npc_c",
+        "text": null,
+        "event": "unexpressed"
+      },
+      {
+        "source": "negotiation:npc_e:op:674316000000:npc_e",
+        "intent": "accept",
+        "us": 674316000000,
+        "status": "unexpressed",
+        "peer": "npc_c",
+        "text": null,
+        "event": "unexpressed"
+      },
+      {
+        "source": "negotiation:npc_e:op:674317000000:npc_e",
+        "intent": "accept",
+        "us": 674317000000,
+        "status": "unexpressed",
+        "peer": "npc_c",
+        "text": null,
+        "event": "unexpressed"
+      },
+      {
+        "source": "negotiation:npc_e:op:674318000000:npc_e",
+        "intent": "accept",
+        "us": 674318000000,
+        "status": "unexpressed",
+        "peer": "npc_c",
+        "text": null,
+        "event": "unexpressed"
+      },
+      {
+        "source": "negotiation:npc_e:op:769475000000:npc_e",
+        "intent": "exchange",
+        "us": 769475000000,
+        "status": "understood",
+        "peer": "npc_d",
+        "text": "かわり",
+        "event": "spoken"
+      },
+      {
+        "interpreted_ref": "npc_e:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "source": "negotiation:npc_d:op:769476000000:npc_d",
+        "us": 769476000000,
+        "status": "interpreted",
+        "peer": "npc_d",
+        "text": "いや",
+        "event": "received",
+        "interpreted_concept": "decline"
+      }
+    ],
+    "channel_recorded": true,
+    "concepts": {
+      "accept": {
+        "saved_unexpressed": 6,
+        "saved_spoken": 0,
+        "saved_interpreted_as_concept": 0
+      },
+      "decline": {
+        "saved_unexpressed": 0,
+        "saved_spoken": 0,
+        "saved_interpreted_as_concept": 1
+      },
+      "wait": {
+        "saved_unexpressed": 0,
+        "saved_spoken": 0,
+        "saved_interpreted_as_concept": 0
+      },
+      "exchange": {
+        "saved_unexpressed": 0,
+        "saved_spoken": 1,
+        "saved_interpreted_as_concept": 1
+      }
+    },
+    "concept_counts_are_lower_bounds": false,
+    "coverage": {
+      "received": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 3,
+        "saved_unique": 3
+      },
+      "unexpressed": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 6,
+        "saved_unique": 6
+      },
+      "spoken": {
+        "complete": true,
+        "missing_records": 0,
+        "cumulative": 1,
+        "saved_unique": 1
+      }
+    }
+  },
+  "concepts": {
+    "accept": {
+      "observation_counts_are_lower_bounds": false,
+      "first_nameable_day": null,
+      "first_saved_successful_observation_us": null,
+      "saved_learning_contexts": {},
+      "observation_days": [],
+      "readout_loss_days": [],
+      "saved_learning_speakers": {},
+      "nameable_days": [],
+      "saved_interpreted_after_first_saved_observation": null,
+      "saved_successful_observations": 0,
+      "saved_successful_observation_sources": [],
+      "final_retention": {
+        "readout_source": "last_saved_day_end",
+        "memory_source": "result_top_level",
+        "nameable": false,
+        "ref": null,
+        "expression": null,
+        "readout_available": true,
+        "ref_present": false,
+        "links": [],
+        "readout_day": 60
+      },
+      "status": "never_nameable_in_saved_readouts",
+      "days_since_last_saved_observation": null,
+      "saved_spoken_after_first_saved_observation": null
+    },
+    "decline": {
+      "observation_counts_are_lower_bounds": false,
+      "first_nameable_day": 34,
+      "first_saved_successful_observation_us": 571806000000,
+      "saved_learning_contexts": {
+        "direct_conversation": 1,
+        "third_party_conversation": 1
+      },
+      "observation_days": [
+        34,
+        45
+      ],
+      "readout_loss_days": [],
+      "saved_learning_speakers": {
+        "npc_d": 1,
+        "npc_c": 1
+      },
+      "nameable_days": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "saved_interpreted_after_first_saved_observation": 1,
+      "saved_successful_observations": 2,
+      "saved_successful_observation_sources": [
+        "negotiation:npc_c:op:571806000000:npc_c",
+        "negotiation:npc_d:op:769476000000:npc_d"
+      ],
+      "final_retention": {
+        "readout_source": "last_saved_day_end",
+        "memory_source": "result_top_level",
+        "nameable": true,
+        "ref": "npc_e:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "expression": "いや",
+        "readout_available": true,
+        "ref_present": true,
+        "links": [
+          {
+            "support": 0.779664003454302,
+            "word": "いや",
+            "used_since_sleep": false,
+            "active": true
+          }
+        ],
+        "readout_day": 60
+      },
+      "status": "remains_nameable",
+      "days_since_last_saved_observation": 15,
+      "saved_spoken_after_first_saved_observation": 0
+    },
+    "wait": {
+      "observation_counts_are_lower_bounds": false,
+      "first_nameable_day": null,
+      "first_saved_successful_observation_us": null,
+      "saved_learning_contexts": {},
+      "observation_days": [],
+      "readout_loss_days": [],
+      "saved_learning_speakers": {},
+      "nameable_days": [],
+      "saved_interpreted_after_first_saved_observation": null,
+      "saved_successful_observations": 0,
+      "saved_successful_observation_sources": [],
+      "final_retention": {
+        "readout_source": "last_saved_day_end",
+        "memory_source": "result_top_level",
+        "nameable": false,
+        "ref": null,
+        "expression": null,
+        "readout_available": true,
+        "ref_present": false,
+        "links": [],
+        "readout_day": 60
+      },
+      "status": "never_nameable_in_saved_readouts",
+      "days_since_last_saved_observation": null,
+      "saved_spoken_after_first_saved_observation": null
+    },
+    "exchange": {
+      "observation_counts_are_lower_bounds": false,
+      "first_nameable_day": 34,
+      "first_saved_successful_observation_us": 571804000000,
+      "saved_learning_contexts": {
+        "third_party_conversation": 2
+      },
+      "observation_days": [
+        34
+      ],
+      "readout_loss_days": [],
+      "saved_learning_speakers": {
+        "npc_d": 1,
+        "npc_c": 1
+      },
+      "nameable_days": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "saved_interpreted_after_first_saved_observation": 1,
+      "saved_successful_observations": 2,
+      "saved_successful_observation_sources": [
+        "negotiation:npc_d:op:571804000000:npc_d",
+        "negotiation:npc_c:op:571924000000:npc_c"
+      ],
+      "final_retention": {
+        "readout_source": "last_saved_day_end",
+        "memory_source": "result_top_level",
+        "nameable": true,
+        "ref": "npc_e:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+        "expression": "かわり",
+        "readout_available": true,
+        "ref_present": true,
+        "links": [
+          {
+            "support": 0.6470670899474178,
+            "word": "かわり",
+            "used_since_sleep": false,
+            "active": true
+          }
+        ],
+        "readout_day": 60
+      },
+      "status": "remains_nameable",
+      "days_since_last_saved_observation": 26,
+      "saved_spoken_after_first_saved_observation": 1
+    }
+  },
+  "trade": {
+    "records": [],
+    "world_saved_unique_exchanges": 12,
+    "note": "Only authoritative portable-item exchanged receipts count as transfers. Speech, interpretation, assent and observation do not count as ownership transfer.",
+    "world_exchanged_cumulative": 12,
+    "saved_exchanges_involving_actor": 0,
+    "world_exchange_coverage_complete": true,
+    "actor_count_is_lower_bound": false
+  },
+  "notes": [
+    "Daily cumulative counters are differenced, never summed. Repeated receipts across snapshots are deduplicated; conflicts and counter decreases fail analysis.",
+    "Absent actor, missing channel, unavailable readout, and recorded zero are separate states. Missing records cannot establish nonlearning or nonuse.",
+    "Observation counts include direct interlocutors and third-party observers. Third-party status requires a matching saved speaker receipt; unmatched context remains unknown.",
+    "Observed learned means one owner-local word association update, not successful later interpretation, acceptance, or transfer. Source IDs identify samples, not unique vocabulary items.",
+    "Same-timestamp replay duplicates and stale observations are rejected before the runtime counters. Their absence is not a measured zero replay count.",
+    "Concept refs are compared to the recorded owner communication-ref schema; no refs or meanings are injected. Owner known_words readouts determine nameability.",
+    "Final nameability uses the top-level saved readout when available, otherwise the last saved day-end readout; readout_source/readout_day identify its provenance. Final relation links still come from the top-level saved memory, never a recalculated readout.",
+    "The first saved observation may be later than actual first learning when bounded records were lost. Exact concept/context/use counts are lower bounds whenever coverage is incomplete.",
+    "Teacher/diary source records and lesson counters are separate from negotiation observation; general source labels cannot prove an isolated causal learning route.",
+    "Sleep followups use later daily reviews and can contain further observation, speaking, hearing, diary writing or teacher work; retention is observational, not a causal comparison."
+  ]
+}
