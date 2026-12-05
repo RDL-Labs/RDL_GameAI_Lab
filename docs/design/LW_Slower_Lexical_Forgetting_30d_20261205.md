@@ -54,3 +54,15 @@
 前回のように事後集計だけ失敗した場合も、本体結果・保存日数と区別して扱う。
 
 [条件・入力・事前検査](../../experiments/simple_language/evidence/slower-lexical-forgetting-lw-30d-20261205/conditions.json)。
+
+## 終了後の語彙集計
+
+`experiments/simple_language/social_training_retention_analyze.jl RUN_ROOT`で、保存済みの
+本人ごとの`known_words`と通常発話記録から５・10・20・30日目を集計する。
+現行コードで過去MBを再解釈せず、研修・会議・日記を通常呼びかけ件数へ混ぜない。
+日別に再保存された有界イベント列は重複除去し、最終累積カウンタとの一致範囲を出す。
+一致しない場合は記録被覆が不完全として扱い、記録欠落を活動ゼロと解釈しない。
+
+比較元へ`--verify-baseline`を付けて検算済み：通常呼びかけ83件（ほしい12／わたせる71）、
+語不足65件（すべて`call_role`）、取引成立４件。５日目の保持数A/B/C=7・D=3、
+30日目A/B/D=0・C=1も既存調査と一致した。新しい実行の結果はまだ含まない。
