@@ -82,6 +82,33 @@ end
     @test report["symbol_sources"]["records"][1]["first_saved_day"]==31
     @test report["sleep_followups"][1]["next_review_day"]==32
 
+    # Native result.json has final memory but keeps known_words in daily only.
+    native_layout=deepcopy(fixture.result)
+    pop!(native_layout,"social_vocabulary_training")
+    native_report=NOA.analyze_document(JSON3.read(JSON3.write(native_layout)),fixture.input)
+    native_accept=native_report["concepts"]["accept"]["final_retention"]
+    @test native_accept["nameable"]===true
+    @test native_accept["expression"]=="いい"
+    @test native_accept["readout_source"]=="last_saved_day_end"
+    @test native_accept["readout_day"]==34
+    @test native_accept["memory_source"]=="result_top_level"
+    @test native_report["concepts"]["accept"]["status"]=="remains_nameable"
+    @test native_report["concepts"]["exchange"]["final_retention"]["nameable"]===false
+    @test native_report["concepts"]["exchange"]["status"]=="no_longer_nameable"
+
+    explicit_empty=deepcopy(fixture.result)
+    empty!(explicit_empty["social_vocabulary_training"][fixture.actor]["known_words"])
+    empty_report=NOA.analyze_document(explicit_empty,fixture.input)
+    @test empty_report["concepts"]["accept"]["final_retention"]["nameable"]===false
+    @test empty_report["concepts"]["accept"]["final_retention"]["readout_source"]=="result_top_level"
+
+    no_readout=deepcopy(native_layout)
+    pop!(no_readout["daily"][end],"social_vocabulary_training")
+    no_readout_report=NOA.analyze_document(no_readout,fixture.input)
+    @test no_readout_report["concepts"]["accept"]["final_retention"]["nameable"]===nothing
+    @test no_readout_report["concepts"]["accept"]["final_retention"]["readout_source"]===nothing
+    @test no_readout_report["concepts"]["accept"]["status"]=="readout_unavailable"
+
     truncated=deepcopy(fixture.result)
     empty!(truncated["daily"][31]["incidental_items"][fixture.actor]["negotiation_language"]["observational_learning"]["records"])
     truncated_report=NOA.analyze_document(truncated,fixture.input)

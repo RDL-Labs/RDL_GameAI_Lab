@@ -94,8 +94,8 @@ function counter_delta(current,previous;baseline_known=false)
     delta
 end
 
-function retention(snapshot,actor,concept)
-    readout=known(snapshot,actor);lexical=memory(snapshot,actor)
+function retention(snapshot,actor,concept;readout_snapshot=snapshot,readout_source="snapshot")
+    readout=known(readout_snapshot,actor);lexical=memory(snapshot,actor)
     ref=concept_ref(actor,concept);present=lexical===nothing ? nothing : ref in getv(lexical,"target_refs",())
     links=Any[]
     if present===true
@@ -108,7 +108,8 @@ function retention(snapshot,actor,concept)
     end
     sort!(links;by=row->row["word"])
     word=getv(readout,concept)
-    Dict("readout_available"=>readout!==nothing,"nameable"=>readout===nothing ? nothing : word!==nothing,
+    Dict("readout_available"=>readout!==nothing,"readout_source"=>readout===nothing ? nothing : readout_source,
+        "nameable"=>readout===nothing ? nothing : word!==nothing,
         "expression"=>word,"ref_present"=>present,"ref"=>present===true ? ref : nothing,"links"=>links)
 end
 
@@ -226,6 +227,11 @@ function analyze_document(result,input;actor="npc_e",join_day=31,run="")
     end
     obs_counters=getv(observations(result,actor),"counts")
     obs_coverage=coverage(obs_counters,obs,OBSERVATION_EVENTS)
+    # Native result.json stores social-vocabulary known_words only in daily
+    # snapshots. Read the final saved day-end view when the top-level readout is
+    # absent. An explicitly empty top-level readout remains authoritative.
+    final_readout_source=known(result,actor)===nothing ? "last_saved_day_end" : "result_top_level"
+    final_readout_snapshot=final_readout_source=="last_saved_day_end" ? last(snapshots) : result
     concepts=Dict{String,Any}();followups=Any[]
     for concept in CONCEPTS
         learning=[row for row in annotated if row["concept"]==concept && row["record"]["event"]=="learned"]
@@ -233,7 +239,10 @@ function analyze_document(result,input;actor="npc_e",join_day=31,run="")
         nameable_days=[row["day"] for row in daily if row["retention"][concept]["nameable"]===true]
         loss_days=[day for day in 2:length(daily) if daily[day-1]["retention"][concept]["nameable"]===true &&
             daily[day]["retention"][concept]["nameable"]===false]
-        final_retention=retention(result,actor,concept)
+        final_retention=retention(result,actor,concept;readout_snapshot=final_readout_snapshot,
+            readout_source=final_readout_source)
+        final_retention["readout_day"]=final_retention["readout_available"] ? length(daily) : nothing
+        final_retention["memory_source"]="result_top_level"
         concept_speech=[row for row in speech if (row["event"]=="received" ? getv(row,"interpreted_concept") : getv(row,"intent"))==concept]
         first_observation=isempty(learning) ? nothing : minimum(row["record"]["us"] for row in learning)
         context_counts=Dict{String,Int}();speaker_counts=Dict{String,Int}()
@@ -289,6 +298,7 @@ function analyze_document(result,input;actor="npc_e",join_day=31,run="")
             "Observed learned means one owner-local word association update, not successful later interpretation, acceptance, or transfer. Source IDs identify samples, not unique vocabulary items.",
             "Same-timestamp replay duplicates and stale observations are rejected before the runtime counters. Their absence is not a measured zero replay count.",
             "Concept refs are compared to the recorded owner communication-ref schema; no refs or meanings are injected. Owner known_words readouts determine nameability.",
+            "Final nameability uses the top-level saved readout when available, otherwise the last saved day-end readout; readout_source/readout_day identify its provenance. Final relation links still come from the top-level saved memory, never a recalculated readout.",
             "The first saved observation may be later than actual first learning when bounded records were lost. Exact concept/context/use counts are lower bounds whenever coverage is incomplete.",
             "Teacher/diary source records and lesson counters are separate from negotiation observation; general source labels cannot prove an isolated causal learning route.",
             "Sleep followups use later daily reviews and can contain further observation, speaking, hearing, diary writing or teacher work; retention is observational, not a causal comparison."])
