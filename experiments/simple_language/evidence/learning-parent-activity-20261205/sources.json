@@ -1,0 +1,52 @@
+[
+  {
+    "path": "C:/Users/ken_m/Documents/Codex/learning-parent-lw-10d-20261205/run/result.json",
+    "bytes": 70483741,
+    "sha256": "af3176186b455fe21f68673715e0de7d2d6ee1ee4fb53b389b3b68dd00d56b81"
+  },
+  {
+    "path": "C:/Users/ken_m/Documents/Codex/learning-parent-lw-10d-20261205/input.json",
+    "bytes": 39390,
+    "sha256": "a91bf341c78892fa0e6ef547e33b6adf4975b3f880359286829ab09c56e5ce3d"
+  },
+  {
+    "path": "C:/Users/ken_m/Documents/Codex/learning-parent-lw-10d-20261205/checkpoints/day-004.jls",
+    "bytes": 11567804,
+    "sha256": "04175b4452e9c46d0a0b85f3bc1535ae98bf45699a6f115804d60bdf1de745cc"
+  },
+  {
+    "path": "C:/Users/ken_m/Documents/Codex/learning-parent-lw-10d-20261205/checkpoints/day-008.jls",
+    "bytes": 27006458,
+    "sha256": "a25a190d860dc964bec1ef4c21d951fad1c4383bf616e01bdf79d206581f99e8"
+  },
+  {
+    "path": "C:/Users/ken_m/Documents/Codex/teaching-course-lw-10d-20261205/run/result.json",
+    "bytes": 56396387,
+    "sha256": "4e0cebed83d2bcc7791c4dbd98a77600e0a61ddcab060c375c9bd16026cf0a7f"
+  },
+  {
+    "path": "C:/Users/ken_m/Documents/Codex/teaching-course-lw-10d-20261205/input.json",
+    "bytes": 39390,
+    "sha256": "f23bea563ab0edb0fa4fd5af9059094da9617711a92f329c65a004ebd81387e8"
+  },
+  {
+    "path": "C:\\Users\\ken_m\\Documents\\Codex\\learning-parent-activity-20261205\\replay-day5\\movement_actions.jsonl",
+    "bytes": 87217187,
+    "sha256": "630d26cfa1f7c3bbd146791aa061159be51a294b9e591f372f09f07e916aaadd"
+  },
+  {
+    "path": "C:\\Users\\ken_m\\Documents\\Codex\\learning-parent-activity-20261205\\replay-day5\\positions.jsonl",
+    "bytes": 8915815,
+    "sha256": "b80cdb5e4ac45a37b42439ee6dc0cb7fdbc6a5a02682e6690fbef3b1cf734d8c"
+  },
+  {
+    "path": "C:\\Users\\ken_m\\Documents\\Codex\\learning-parent-activity-20261205\\replay-day9\\movement_actions.jsonl",
+    "bytes": 23132527,
+    "sha256": "4ae5b195716a83d3133650b3bd11e4fda57b0d85dd245ee7cf179f8bc7fd02d7"
+  },
+  {
+    "path": "C:\\Users\\ken_m\\Documents\\Codex\\learning-parent-activity-20261205\\replay-day9\\positions.jsonl",
+    "bytes": 9009111,
+    "sha256": "48e884998ee0993fa80db7d58aaaf08b56d22218b83c67e79e978bb70c01c2d0"
+  }
+]
