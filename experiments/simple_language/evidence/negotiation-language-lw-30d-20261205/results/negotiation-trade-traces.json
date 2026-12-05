@@ -1,0 +1,247 @@
+{
+  "matched_trades": 4,
+  "all_trades_matched": true,
+  "method": "Exact actor/peer/us and operation-source match; no inferred speech",
+  "trades": [
+    {
+      "day": 10,
+      "receipt": {
+        "expires_us": 158598000000,
+        "negotiation_id": "npc_b:158568000000:op:158568000000:npc_b",
+        "created_us": 158568000000,
+        "round": 0,
+        "offer_id": "npc_b:158568000000:op:158568000000:npc_b",
+        "give_items": [
+          101
+        ],
+        "us": 158569000000,
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "give_food": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": null,
+        "negotiation_status": "agreed",
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "root_id": "npc_b:158568000000:op:158568000000:npc_b",
+        "id": "npc_b:158568000000:op:158568000000:npc_b",
+        "status": "exchanged",
+        "want_items": []
+      },
+      "offer_speech": {
+        "source": "negotiation:npc_b:op:158568000000:npc_b",
+        "intent": "exchange",
+        "us": 158568000000,
+        "status": "understood",
+        "peer": "npc_a",
+        "text": "かわり",
+        "event": "spoken"
+      },
+      "accept_speech": {
+        "source": "negotiation:npc_a:op:158569000000:npc_a",
+        "intent": "accept",
+        "us": 158569000000,
+        "status": "understood",
+        "peer": "npc_b",
+        "text": "いい",
+        "event": "spoken"
+      }
+    },
+    {
+      "day": 10,
+      "receipt": {
+        "expires_us": 158663000000,
+        "negotiation_id": "npc_a:158633000000:op:158633000000:npc_a",
+        "created_us": 158633000000,
+        "round": 0,
+        "offer_id": "npc_a:158633000000:op:158633000000:npc_a",
+        "give_items": [],
+        "us": 158634000000,
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "give_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": null,
+        "negotiation_status": "agreed",
+        "want_food": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "root_id": "npc_a:158633000000:op:158633000000:npc_a",
+        "id": "npc_a:158633000000:op:158633000000:npc_a",
+        "status": "exchanged",
+        "want_items": [
+          102
+        ]
+      },
+      "offer_speech": {
+        "source": "negotiation:npc_a:op:158633000000:npc_a",
+        "intent": "exchange",
+        "us": 158633000000,
+        "status": "understood",
+        "peer": "npc_b",
+        "text": "かわり",
+        "event": "spoken"
+      },
+      "accept_speech": {
+        "source": "negotiation:npc_b:op:158634000000:npc_b",
+        "intent": "accept",
+        "us": 158634000000,
+        "status": "understood",
+        "peer": "npc_a",
+        "text": "いい",
+        "event": "spoken"
+      }
+    },
+    {
+      "day": 19,
+      "receipt": {
+        "expires_us": 311474000000,
+        "negotiation_id": "npc_b:311444000000:op:311444000000:npc_b",
+        "created_us": 311444000000,
+        "round": 0,
+        "offer_id": "npc_b:311444000000:op:311444000000:npc_b",
+        "give_items": [],
+        "us": 311445000000,
+        "proposer": "npc_b",
+        "target": "npc_c",
+        "give_food": [
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": null,
+        "negotiation_status": "agreed",
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "root_id": "npc_b:311444000000:op:311444000000:npc_b",
+        "id": "npc_b:311444000000:op:311444000000:npc_b",
+        "status": "exchanged",
+        "want_items": [
+          103
+        ]
+      },
+      "offer_speech": {
+        "source": "negotiation:npc_b:op:311444000000:npc_b",
+        "intent": "exchange",
+        "us": 311444000000,
+        "status": "understood",
+        "peer": "npc_c",
+        "text": "かわり",
+        "event": "spoken"
+      },
+      "accept_speech": {
+        "source": "negotiation:npc_c:op:311445000000:npc_c",
+        "intent": "accept",
+        "us": 311445000000,
+        "status": "understood",
+        "peer": "npc_b",
+        "text": "いい",
+        "event": "spoken"
+      }
+    },
+    {
+      "day": 25,
+      "receipt": {
+        "expires_us": 416451000000,
+        "negotiation_id": "npc_a:416421000000:op:416421000000:npc_a",
+        "created_us": 416421000000,
+        "round": 0,
+        "offer_id": "npc_a:416421000000:op:416421000000:npc_a",
+        "give_items": [],
+        "us": 416422000000,
+        "proposer": "npc_a",
+        "target": "npc_c",
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": null,
+        "negotiation_status": "agreed",
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "root_id": "npc_a:416421000000:op:416421000000:npc_a",
+        "id": "npc_a:416421000000:op:416421000000:npc_a",
+        "status": "exchanged",
+        "want_items": [
+          112
+        ]
+      },
+      "offer_speech": {
+        "source": "negotiation:npc_a:op:416421000000:npc_a",
+        "intent": "exchange",
+        "us": 416421000000,
+        "status": "understood",
+        "peer": "npc_c",
+        "text": "かわり",
+        "event": "spoken"
+      },
+      "accept_speech": {
+        "source": "negotiation:npc_c:op:416422000000:npc_c",
+        "intent": "accept",
+        "us": 416422000000,
+        "status": "understood",
+        "peer": "npc_a",
+        "text": "いい",
+        "event": "spoken"
+      }
+    }
+  ]
+}
