@@ -150,3 +150,27 @@ Julia 1.13.1・1スレッド、同じ入力に機能ONのみを追加した新�
 開始HEADでも同じで、時間見込みの余白4秒を含む現在の上限5秒では未超過となる。
 本体の見込み・Hは変更せず、テストで与える未解決作業量を固定見込みの上限と
 親の強度から作り、許容幅の外で親が再考するケースを検査するよう修正した。
+
+## 追加30日の継続運転（2026-12-06開始）
+
+10日末の4体・身体・世界・在庫・MB・語彙・RNGを引き継ぎ、11〜40日目を実行する。
+初期研修の再実行なし、動物/APIなし。設定変更は`config.days=10→40`のみ。
+通常の抽選を保ち、Dが保持した「いや」の使用や新たな教示を強制しない。
+
+出力先は `C:/Users/ken_m/Documents/Codex/facial-communication-lw-plus30d-20261206-v2`。
+元の凍結ソース`e94a1c8`、6個のランナー/分析ファイル、10日分のチェックポイントを
+そのまま複製した。親の完了済み出力は変更していない。
+[継続準備スクリプト](../../experiments/simple_language/facial_communication_continue.jl)と
+[事前照合記録](../../experiments/simple_language/evidence/facial-communication-runtime-20261206/continuation30-preflight.json)を参照。
+
+実行はコピーした`facial_runner.jl --resume OUTPUT OUTPUT/checkpoints/day-010.jls`。
+Julia 1.13.1・1スレッド、既存の単発Scheduled Task方式、実時間上限4時間。
+本項追記時点では実行中で、30日完了を報告するものではない。
+
+継続側のnative/wrapper時間は新しい30日だけの処理と起動・最終保存の費用。
+日別記録と日記には以前の10日も残るため、今回の費用や新しい経験の集計は
+`day > 10`で区別する。教わった時刻が前区間の語でも、後区間での新しい使用は追跡する。
+
+準備時の注意：native保存は`Main.BasicLoop`等を含むため、読込検査も元と同じ
+native入口の名前空間で行う。別の`Main.LW`モジュールだけを読み込むと復元できない。
+最初の準備検査でこれを検出して補助スクリプトを修正した。本体の型や保存物の移行は不要。
