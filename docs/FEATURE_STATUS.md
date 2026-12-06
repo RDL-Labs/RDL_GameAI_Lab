@@ -1,6 +1,6 @@
 # 主要機能の接続状況
 
-確認日: **2026-12-06**。文書整理時の基準: **`7f0c8dc`**。同日の表情接続 **`e94a1c8`** と10日結果を該当行へ追記。対象は主にJulia LWと、その周辺の実験・表示経路。
+確認日: **2026-12-06**。文書整理時の基準: **`7f0c8dc`**。同日の表情接続 **`e94a1c8`** と10日＋継続30日結果を該当行へ追記。対象は主にJulia LWと、その周辺の実験・表示経路。
 これは主要機能の接続先と確認範囲の案内であり、全関数・全設定・全実験を検査した一覧ではない。
 
 [現在の方針](policy/CURRENT.md) · [分野別文書索引](INDEX.md) · [リポジトリ案内](REPOSITORY_GUIDE.md)
@@ -52,7 +52,7 @@
 | 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
 |---|---|---|
 | 社会語彙研修・教え合い・「習う」親 | [social_vocabulary_runtime](../src/lw/configured_paths/social_vocabulary_runtime.jl)、[social_teaching_runtime](../src/lw/configured_paths/social_teaching_runtime.jl) が通常dayの研修へ接続。`social_vocabulary_training` / `social_teaching_course` は既定false。通常交渉のその場の聞き返し・教示進行は未接続で、repair hookは研修scopeだけ一時ONにする（今回のscope外はOFF）。 | [通常課程接続](design/LW_Teaching_Course_Runtime_20261205.md)、[親MB版10日](design/LW_Learning_Parent_10Day_20261205.md)、[12/6の伝達失敗追跡](design/LW_Communication_Repair_Audit_20261206.md)。研修で未知11→本人再使用9、通常の発話不能274記録→対応する教示0。登録・順番・集合位置等は設定経路。通常の公開動作からの観察学習と、その場の質問・教示を区別する。 |
-| 距離・ρによる表情観測と確認 | [communication_expression](../src/lw/configured_paths/communication_expression.jl)、[facial_communication_runtime](../src/lw/configured_paths/facial_communication_runtime.jl)を通常dayへ接続。`facial_communication_repair=false`が既定。語彙研修と交渉観察学習が必要。 | [局所試験](design/LW_Facial_Communication_Local_20261206.md)、[通常接続と10日試験](design/LW_Facial_Communication_Runtime_20261206.md)。通常生活でDがAから拒否語を学習・保持した1件を確認。その後の拒否機会がなく、自発再使用は未確認。近接scan/restの参加枠は暫定固定。感情原因や正解語を相手へ渡さない。 |
+| 距離・ρによる表情観測と確認 | [communication_expression](../src/lw/configured_paths/communication_expression.jl)、[facial_communication_runtime](../src/lw/configured_paths/facial_communication_runtime.jl)を通常dayへ接続。`facial_communication_repair=false`が既定。語彙研修と交渉観察学習が必要。 | [局所試験](design/LW_Facial_Communication_Local_20261206.md)、[通常接続と通算40日試験](design/LW_Facial_Communication_Runtime_20261206.md)。通常生活でDがAから拒否語を学習・保持した1件を確認。追加30日では表情学習0、Dの拒否機会もなく自発再使用は未確認。38日目Bは別経路の首振りを伴う観察から拒否語を学び、次の発話を理解。近接scan/restの参加枠は暫定固定。感情原因や正解語を相手へ渡さない。 |
 | 本人語彙の日記・暫定命名 | [symbol_diary](../src/lw/learning/symbol_diary.jl)、[symbol_diary_runtime](../src/lw/configured_paths/symbol_diary_runtime.jl) を日末へ接続。`symbol_diary` / `symbol_diary_naming` は既定false。 | [日末接続](design/LW_Symbol_Diary_Runtime_20261203.md)、[執筆による語使用](design/LW_Diary_Lexical_Use_20261204.md)。本文は本人の語と構成を使う。経験代表の選択・命名は設定経路で、自由な文章構成の自動獲得ではない。表示/再保存/旧日記改訂は新規経験に数えない。 |
 | 呼称会議・教官API・議事録 | [symbol_diary_meeting](../src/lw/configured_paths/symbol_diary_meeting.jl)、[symbol_teacher_api](../src/lw/configured_paths/symbol_teacher_api.jl)。通常LWへの任意接続あり。`symbol_diary_teacher_api` / `symbol_diary_combinations` / `symbol_diary_teacher_minutes` は既定false。 | [複合語・議事録の通常接続](design/LW_Diary_Combinations_Minutes_Runtime_20261203.md)、[12/4の日記30日](design/LW_Diary_Written_Retention_30d_20261204.md)。APIは公開議題の呼称提案・観察者用出力。本人の意味理解や集団合意を代行せず、議事録を本人MBへ戻さない。 |
 | 語の実使用・睡眠保持・忘却 | [symbol_relations](../src/lw/learning/symbol_relations.jl) と日末/睡眠接続。本人MB言語の有効時、`symbol_unused_name_decay=true` が既定。発話・解釈・執筆の実使用を共通保持へ渡す。 | [12/5の忘却調整](design/LW_Slower_Lexical_Forgetting_20261205.md)。共通保持係数を変更済み。使用だけで支持を加算せず、失われた語を自動復活させない。長期試験はその凍結版・入力で読む。 |

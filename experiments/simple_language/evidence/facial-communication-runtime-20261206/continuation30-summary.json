@@ -1,0 +1,873 @@
+{
+  "run_root": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-plus30d-20261206-v2",
+  "parent_run": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-10d-20261206",
+  "source_commit": "e94a1c89b44839b7d809281ab4ff6d00d228dfde",
+  "interval": {
+    "first_day": 11,
+    "last_day": 40,
+    "new_days": 30,
+    "inherited_days": 10
+  },
+  "completion": {
+    "completed": true,
+    "requested_days": 40,
+    "completed_days": 40,
+    "diary_count": 160,
+    "started_utc": "2026-12-06T06:53:43.153",
+    "ended_utc": "2026-12-06T07:19:06.516",
+    "resumed_from": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-lw-plus30d-20261206-v2\\checkpoints\\day-010.jls",
+    "wrapper_seconds": 1495.3769665,
+    "wrapper_allocated_bytes": 279559998460,
+    "wrapper_gc_seconds": 61.1657527,
+    "measurement": {
+      "gc_seconds": 48.9163322,
+      "process_peak_rss_bytes": 3829436416,
+      "compilation_included": true,
+      "call_seconds": 1416.8855613,
+      "allocated_bytes": 253086876672
+    }
+  },
+  "worker_exit": {
+    "ended_utc": "2026-12-06T07:19:30.7918146Z",
+    "error": null,
+    "started_utc": "2026-12-06T06:53:39.1017882Z",
+    "exit_code": 0
+  },
+  "worker_wall_seconds": 1551.69,
+  "verification": {
+    "verified": true,
+    "days": 40,
+    "diary_count": 160,
+    "verified_utc": "2026-12-06T07:19:06.235"
+  },
+  "performance": {
+    "days": 30,
+    "simulation_seconds": 1197.1775782999998,
+    "gc_seconds": 45.13168830000001,
+    "checkpoint_seconds": 112.29103419999998,
+    "total_seconds": 1309.4686125000003,
+    "allocated_bytes": 247559420823,
+    "mean_seconds": 43.64895375,
+    "median_seconds": 37.909086200000004,
+    "min_seconds": 20.7262504,
+    "max_seconds": 91.7042,
+    "max_day": 29
+  },
+  "performance_blocks": [
+    {
+      "first_day": 11,
+      "last_day": 20,
+      "days": 10,
+      "simulation_seconds": 397.28974930000004,
+      "gc_seconds": 12.904989599999999,
+      "checkpoint_seconds": 20.172128,
+      "total_seconds": 417.4618773000001,
+      "allocated_bytes": 75092162786,
+      "mean_seconds": 41.74618773,
+      "median_seconds": 37.1297645,
+      "min_seconds": 22.6750281,
+      "max_seconds": 79.8739867,
+      "max_day": 11
+    },
+    {
+      "first_day": 21,
+      "last_day": 30,
+      "days": 10,
+      "simulation_seconds": 377.36370750000003,
+      "gc_seconds": 14.5828539,
+      "checkpoint_seconds": 33.897390200000004,
+      "total_seconds": 411.2610977,
+      "allocated_bytes": 80460976920,
+      "mean_seconds": 41.12610977000001,
+      "median_seconds": 37.819120749999996,
+      "min_seconds": 20.7262504,
+      "max_seconds": 91.7042,
+      "max_day": 29
+    },
+    {
+      "first_day": 31,
+      "last_day": 40,
+      "days": 10,
+      "simulation_seconds": 422.5241215,
+      "gc_seconds": 17.6438448,
+      "checkpoint_seconds": 58.22151600000001,
+      "total_seconds": 480.74563750000004,
+      "allocated_bytes": 92006281117,
+      "mean_seconds": 48.07456375,
+      "median_seconds": 45.1073275,
+      "min_seconds": 30.6987744,
+      "max_seconds": 80.6763602,
+      "max_day": 34
+    }
+  ],
+  "daily_performance": [
+    {
+      "day": 11,
+      "performance": {
+        "simulation_seconds": 75.9205929,
+        "gc_seconds": 1.799524,
+        "checkpoint_seconds": 3.9533938,
+        "total_seconds": 79.8739867,
+        "allocated_bytes": 8630821776
+      }
+    },
+    {
+      "day": 12,
+      "performance": {
+        "simulation_seconds": 26.5122513,
+        "gc_seconds": 0.8127776,
+        "checkpoint_seconds": 1.2642983,
+        "total_seconds": 27.7765496,
+        "allocated_bytes": 5385821075
+      }
+    },
+    {
+      "day": 13,
+      "performance": {
+        "simulation_seconds": 24.6682593,
+        "gc_seconds": 1.1320682,
+        "checkpoint_seconds": 1.3804911,
+        "total_seconds": 26.0487504,
+        "allocated_bytes": 4334909758
+      }
+    },
+    {
+      "day": 14,
+      "performance": {
+        "simulation_seconds": 25.3465464,
+        "gc_seconds": 0.8189783,
+        "checkpoint_seconds": 1.5287288,
+        "total_seconds": 26.8752752,
+        "allocated_bytes": 5539602339
+      }
+    },
+    {
+      "day": 15,
+      "performance": {
+        "simulation_seconds": 21.1429102,
+        "gc_seconds": 0.6350919,
+        "checkpoint_seconds": 1.5321179,
+        "total_seconds": 22.6750281,
+        "allocated_bytes": 4741207773
+      }
+    },
+    {
+      "day": 16,
+      "performance": {
+        "simulation_seconds": 39.7095048,
+        "gc_seconds": 1.7349856,
+        "checkpoint_seconds": 1.7105242,
+        "total_seconds": 41.420029,
+        "allocated_bytes": 8026866627
+      }
+    },
+    {
+      "day": 17,
+      "performance": {
+        "simulation_seconds": 30.953992200000002,
+        "gc_seconds": 0.9893511,
+        "checkpoint_seconds": 1.8855078,
+        "total_seconds": 32.8395,
+        "allocated_bytes": 6224223606
+      }
+    },
+    {
+      "day": 18,
+      "performance": {
+        "simulation_seconds": 51.8731422,
+        "gc_seconds": 1.4187923,
+        "checkpoint_seconds": 1.9672782,
+        "total_seconds": 53.8404204,
+        "allocated_bytes": 10558240354
+      }
+    },
+    {
+      "day": 19,
+      "performance": {
+        "simulation_seconds": 46.646930600000005,
+        "gc_seconds": 2.017062,
+        "checkpoint_seconds": 2.1768905,
+        "total_seconds": 48.8238211,
+        "allocated_bytes": 9921336890
+      }
+    },
+    {
+      "day": 20,
+      "performance": {
+        "simulation_seconds": 54.5156194,
+        "gc_seconds": 1.5463586,
+        "checkpoint_seconds": 2.7728974,
+        "total_seconds": 57.2885168,
+        "allocated_bytes": 11729132588
+      }
+    },
+    {
+      "day": 21,
+      "performance": {
+        "simulation_seconds": 46.0637602,
+        "gc_seconds": 1.4935113,
+        "checkpoint_seconds": 2.9123157,
+        "total_seconds": 48.9760759,
+        "allocated_bytes": 9426204829
+      }
+    },
+    {
+      "day": 22,
+      "performance": {
+        "simulation_seconds": 45.0345469,
+        "gc_seconds": 1.91489,
+        "checkpoint_seconds": 3.0033272,
+        "total_seconds": 48.0378741,
+        "allocated_bytes": 9409179696
+      }
+    },
+    {
+      "day": 23,
+      "performance": {
+        "simulation_seconds": 26.4111917,
+        "gc_seconds": 0.8026921,
+        "checkpoint_seconds": 2.9019895,
+        "total_seconds": 29.3131812,
+        "allocated_bytes": 5669460405
+      }
+    },
+    {
+      "day": 24,
+      "performance": {
+        "simulation_seconds": 32.806699699999996,
+        "gc_seconds": 1.2597716,
+        "checkpoint_seconds": 3.2032705,
+        "total_seconds": 36.0099702,
+        "allocated_bytes": 7767185212
+      }
+    },
+    {
+      "day": 25,
+      "performance": {
+        "simulation_seconds": 36.2710419,
+        "gc_seconds": 1.1617536,
+        "checkpoint_seconds": 3.2847812,
+        "total_seconds": 39.5558231,
+        "allocated_bytes": 7706896827
+      }
+    },
+    {
+      "day": 26,
+      "performance": {
+        "simulation_seconds": 17.297107,
+        "gc_seconds": 1.3978646,
+        "checkpoint_seconds": 3.4291434,
+        "total_seconds": 20.7262504,
+        "allocated_bytes": 4002603685
+      }
+    },
+    {
+      "day": 27,
+      "performance": {
+        "simulation_seconds": 35.4551884,
+        "gc_seconds": 1.0891336,
+        "checkpoint_seconds": 3.4813459,
+        "total_seconds": 38.9365343,
+        "allocated_bytes": 7421387138
+      }
+    },
+    {
+      "day": 28,
+      "performance": {
+        "simulation_seconds": 17.6037444,
+        "gc_seconds": 0.7023635,
+        "checkpoint_seconds": 3.6957369,
+        "total_seconds": 21.2994813,
+        "allocated_bytes": 4218906934
+      }
+    },
+    {
+      "day": 29,
+      "performance": {
+        "simulation_seconds": 87.7128617,
+        "gc_seconds": 3.5958186,
+        "checkpoint_seconds": 3.9913383,
+        "total_seconds": 91.7042,
+        "allocated_bytes": 17970981940
+      }
+    },
+    {
+      "day": 30,
+      "performance": {
+        "simulation_seconds": 32.7075656,
+        "gc_seconds": 1.165055,
+        "checkpoint_seconds": 3.9941416,
+        "total_seconds": 36.7017072,
+        "allocated_bytes": 6868170254
+      }
+    },
+    {
+      "day": 31,
+      "performance": {
+        "simulation_seconds": 32.8871267,
+        "gc_seconds": 1.106879,
+        "checkpoint_seconds": 3.9945114,
+        "total_seconds": 36.8816381,
+        "allocated_bytes": 7623627951
+      }
+    },
+    {
+      "day": 32,
+      "performance": {
+        "simulation_seconds": 49.1445875,
+        "gc_seconds": 2.5977922,
+        "checkpoint_seconds": 4.1884294,
+        "total_seconds": 53.3330169,
+        "allocated_bytes": 10348052260
+      }
+    },
+    {
+      "day": 33,
+      "performance": {
+        "simulation_seconds": 31.298878099999996,
+        "gc_seconds": 0.9669901,
+        "checkpoint_seconds": 4.3462716,
+        "total_seconds": 35.6451497,
+        "allocated_bytes": 6684369050
+      }
+    },
+    {
+      "day": 34,
+      "performance": {
+        "simulation_seconds": 75.98377210000001,
+        "gc_seconds": 2.3433634,
+        "checkpoint_seconds": 4.6925881,
+        "total_seconds": 80.6763602,
+        "allocated_bytes": 16703149650
+      }
+    },
+    {
+      "day": 35,
+      "performance": {
+        "simulation_seconds": 50.1786644,
+        "gc_seconds": 1.6554386,
+        "checkpoint_seconds": 5.1767756,
+        "total_seconds": 55.35544,
+        "allocated_bytes": 10531583322
+      }
+    },
+    {
+      "day": 36,
+      "performance": {
+        "simulation_seconds": 48.8062632,
+        "gc_seconds": 2.4163986,
+        "checkpoint_seconds": 6.6135669,
+        "total_seconds": 55.4198301,
+        "allocated_bytes": 9847140829
+      }
+    },
+    {
+      "day": 37,
+      "performance": {
+        "simulation_seconds": 28.9604663,
+        "gc_seconds": 1.3039257,
+        "checkpoint_seconds": 6.8498675,
+        "total_seconds": 35.8103338,
+        "allocated_bytes": 6528074457
+      }
+    },
+    {
+      "day": 38,
+      "performance": {
+        "simulation_seconds": 25.938586799999996,
+        "gc_seconds": 1.1445218,
+        "checkpoint_seconds": 6.8756397,
+        "total_seconds": 32.8142265,
+        "allocated_bytes": 6164256562
+      }
+    },
+    {
+      "day": 39,
+      "performance": {
+        "simulation_seconds": 22.181750800000003,
+        "gc_seconds": 2.3149548,
+        "checkpoint_seconds": 8.5170236,
+        "total_seconds": 30.6987744,
+        "allocated_bytes": 5268031796
+      }
+    },
+    {
+      "day": 40,
+      "performance": {
+        "simulation_seconds": 57.14402559999999,
+        "gc_seconds": 1.7935806,
+        "checkpoint_seconds": 6.9668422,
+        "total_seconds": 64.1108678,
+        "allocated_bytes": 12307995240
+      }
+    }
+  ],
+  "final_bodies": {
+    "npc_b": {
+      "mobility": 1,
+      "strain": 0,
+      "damage": 0,
+      "fat": 360.7859343331575,
+      "amino": 5.178914742232023,
+      "burst": 10,
+      "body_demand": 0.008215856384945822,
+      "alive": true,
+      "rule": "three-nutrient-human-v2",
+      "energy": 443.6565407714023,
+      "incapacitated": false,
+      "activity_capacity": {
+        "repaired": 0.7767731236082893,
+        "accumulated": 0.77677312360803,
+        "fatigue": 0,
+        "wear": 0,
+        "capacity": 1
+      },
+      "tissue": 100,
+      "sugar": 27.69169169601284
+    },
+    "npc_a": {
+      "mobility": 1,
+      "strain": 0,
+      "damage": 0,
+      "fat": 380.76242595246345,
+      "amino": 8.417078035245659,
+      "burst": 10,
+      "body_demand": 0.016055989793593684,
+      "alive": true,
+      "rule": "three-nutrient-human-v2",
+      "energy": 462.5953432634631,
+      "incapacitated": false,
+      "activity_capacity": {
+        "repaired": 1.0990682627593047,
+        "accumulated": 1.0990682627593413,
+        "fatigue": 0,
+        "wear": 0,
+        "capacity": 1
+      },
+      "tissue": 100,
+      "sugar": 23.41583927575405
+    },
+    "npc_d": {
+      "mobility": 1,
+      "strain": 0,
+      "damage": 0,
+      "fat": 370.9978869427194,
+      "amino": 7.250236647874612,
+      "burst": 10,
+      "body_demand": 0.020111433376014586,
+      "alive": true,
+      "rule": "three-nutrient-human-v2",
+      "energy": 450.87921117998417,
+      "incapacitated": false,
+      "activity_capacity": {
+        "repaired": 1.0756519648206837,
+        "accumulated": 1.0756519648206446,
+        "fatigue": 0,
+        "wear": 0,
+        "capacity": 1
+      },
+      "tissue": 100,
+      "sugar": 22.631087589390184
+    },
+    "npc_c": {
+      "mobility": 1,
+      "strain": 0,
+      "damage": 0,
+      "fat": 373.3944887294289,
+      "amino": 0.5604557517020169,
+      "burst": 10,
+      "body_demand": 0.29638210195303055,
+      "alive": true,
+      "rule": "three-nutrient-human-v2",
+      "energy": 446.1757649264869,
+      "incapacitated": false,
+      "activity_capacity": {
+        "repaired": 1.092510217713247,
+        "accumulated": 1.0925102177133514,
+        "fatigue": 0,
+        "wear": 0,
+        "capacity": 1
+      },
+      "tissue": 100,
+      "sugar": 22.220820445356022
+    }
+  },
+  "saved_dayend_body_alerts": [],
+  "new_trade_counts": {
+    "given": 0,
+    "offered": 6,
+    "dropped": 0,
+    "picked_up": 10,
+    "retrieved": 0,
+    "declined": 1,
+    "unavailable": 1,
+    "exchanged": 3,
+    "stored": 0,
+    "expired": 2
+  },
+  "cumulative_trade_counts": {
+    "given": 0,
+    "offered": 12,
+    "dropped": 0,
+    "picked_up": 16,
+    "retrieved": 0,
+    "declined": 2,
+    "unavailable": 2,
+    "exchanged": 4,
+    "stored": 0,
+    "expired": 6
+  },
+  "trade_saved": {
+    "cumulative_counts": {
+      "given": 0,
+      "offered": 12,
+      "dropped": 0,
+      "picked_up": 16,
+      "retrieved": 0,
+      "declined": 2,
+      "unavailable": 2,
+      "exchanged": 4,
+      "stored": 0,
+      "expired": 6
+    },
+    "saved_unique_exchanges": 4,
+    "exchange_records_complete": true,
+    "saved_exchanges_by_day": {
+      "8": 1,
+      "29": 1,
+      "32": 1,
+      "38": 1
+    },
+    "learning_to_transfer_link": "not_inferred"
+  },
+  "new_channel_counts": {
+    "ordinary/unexpressed/unexpressed": 32,
+    "classroom/spoken/unknown": 0,
+    "classroom/received/unknown": 0,
+    "classroom/received/interpreted": 0,
+    "classroom/spoken/understood": 0,
+    "ordinary/received/interpreted": 17,
+    "ordinary/spoken/understood": 17,
+    "ordinary/spoken/unknown": 1,
+    "ordinary/received/unknown": 1
+  },
+  "new_observation_counts": {
+    "classroom/learned": 0,
+    "ordinary/learned": 13,
+    "ordinary/unattended": 30,
+    "ordinary/unobserved": 10,
+    "ordinary/unheard": 1
+  },
+  "new_facial_outcomes": {
+    "ordinary/unnoticed": 0,
+    "ordinary/deferred": 2,
+    "ordinary/participant_busy": 0,
+    "ordinary/interrupted_unavailable": 1,
+    "ordinary/learned": 0
+  },
+  "new_repair_records": {
+    "classroom/question": 0,
+    "classroom/orienting": 0,
+    "classroom/choice": 0,
+    "classroom/teaching_selected": 0,
+    "classroom/demonstrated": 0,
+    "classroom/learned": 0,
+    "classroom/deferred": 0,
+    "ordinary/question": 0,
+    "ordinary/orienting": 0,
+    "ordinary/choice": 0,
+    "ordinary/teaching_selected": 0,
+    "ordinary/demonstrated": 0,
+    "ordinary/learned": 0
+  },
+  "facial_cumulative_summary": {
+    "days": 40,
+    "facial_requested": true,
+    "facial_snapshot_present": true,
+    "facial_enabled": true,
+    "channel": {
+      "ordinary/unexpressed/unexpressed": 190,
+      "classroom/spoken/unknown": 11,
+      "classroom/received/unknown": 11,
+      "classroom/received/interpreted": 27,
+      "classroom/spoken/understood": 27,
+      "ordinary/received/interpreted": 37,
+      "ordinary/spoken/understood": 37,
+      "ordinary/spoken/unknown": 1,
+      "ordinary/received/unknown": 1
+    },
+    "original_failures": {
+      "ordinary/unexpressed/unexpressed": 190,
+      "classroom/received/unknown": 11,
+      "ordinary/received/unknown": 1
+    },
+    "original_failures_by_intent": {
+      "ordinary/wait": 89,
+      "ordinary/exchange": 10,
+      "classroom/accept": 3,
+      "classroom/exchange": 3,
+      "classroom/wait": 3,
+      "classroom/decline": 2,
+      "ordinary/decline": 92
+    },
+    "facial_episodes": 106,
+    "facial_outcomes": {
+      "ordinary/unnoticed": 90,
+      "ordinary/deferred": 11,
+      "ordinary/participant_busy": 2,
+      "ordinary/interrupted_unavailable": 2,
+      "ordinary/learned": 1
+    },
+    "facial_episode_stages": {
+      "held": {
+        "yes": 106
+      },
+      "noticed": {
+        "unknown": 94,
+        "yes": 12
+      },
+      "inspecting": {
+        "no": 104,
+        "yes": 2
+      },
+      "confirmed": {
+        "no": 105,
+        "yes": 1
+      },
+      "teaching_selected": {
+        "no": 105,
+        "yes": 1
+      },
+      "demonstrated": {
+        "unknown": 105,
+        "yes": 1
+      },
+      "learned": {
+        "no": 105,
+        "yes": 1
+      }
+    },
+    "facial_learning_episodes": 1,
+    "facial_successful_fresh_own_ref_reuse": 0,
+    "facial_successful_ordinary_own_ref_reuse": 0,
+    "learned_failure_chains": {
+      "classroom": 9,
+      "ordinary": 1
+    },
+    "learned_chain_successful_ordinary_own_ref_reuse": {
+      "classroom": 8
+    },
+    "saved_observational_outcomes": {
+      "classroom/learned": 9,
+      "ordinary/learned": 31,
+      "ordinary/unattended": 51,
+      "ordinary/unobserved": 30,
+      "ordinary/unheard": 3
+    },
+    "repair_record_events": {
+      "classroom/question": 11,
+      "classroom/orienting": 22,
+      "classroom/choice": 11,
+      "classroom/teaching_selected": 9,
+      "classroom/demonstrated": 9,
+      "classroom/learned": 9,
+      "classroom/deferred": 2,
+      "ordinary/question": 1,
+      "ordinary/orienting": 2,
+      "ordinary/choice": 1,
+      "ordinary/teaching_selected": 1,
+      "ordinary/demonstrated": 1,
+      "ordinary/learned": 1
+    },
+    "receipts_outside_saved_day_indices": 0,
+    "known_missing_channel_records": 0
+  },
+  "channel_coverage": [
+    {
+      "actor": "npc_a",
+      "scope": "channel",
+      "events": {
+        "received": {
+          "cumulative": 22,
+          "saved_unique": 22,
+          "missing_records": 0,
+          "complete": true
+        },
+        "spoken": {
+          "cumulative": 23,
+          "saved_unique": 23,
+          "missing_records": 0,
+          "complete": true
+        },
+        "unexpressed": {
+          "cumulative": 42,
+          "saved_unique": 42,
+          "missing_records": 0,
+          "complete": true
+        }
+      }
+    },
+    {
+      "actor": "npc_b",
+      "scope": "channel",
+      "events": {
+        "received": {
+          "cumulative": 26,
+          "saved_unique": 26,
+          "missing_records": 0,
+          "complete": true
+        },
+        "spoken": {
+          "cumulative": 18,
+          "saved_unique": 18,
+          "missing_records": 0,
+          "complete": true
+        },
+        "unexpressed": {
+          "cumulative": 106,
+          "saved_unique": 106,
+          "missing_records": 0,
+          "complete": true
+        }
+      }
+    },
+    {
+      "actor": "npc_c",
+      "scope": "channel",
+      "events": {
+        "received": {
+          "cumulative": 18,
+          "saved_unique": 18,
+          "missing_records": 0,
+          "complete": true
+        },
+        "spoken": {
+          "cumulative": 18,
+          "saved_unique": 18,
+          "missing_records": 0,
+          "complete": true
+        },
+        "unexpressed": {
+          "cumulative": 36,
+          "saved_unique": 36,
+          "missing_records": 0,
+          "complete": true
+        }
+      }
+    },
+    {
+      "actor": "npc_d",
+      "scope": "channel",
+      "events": {
+        "received": {
+          "cumulative": 10,
+          "saved_unique": 10,
+          "missing_records": 0,
+          "complete": true
+        },
+        "spoken": {
+          "cumulative": 17,
+          "saved_unique": 17,
+          "missing_records": 0,
+          "complete": true
+        },
+        "unexpressed": {
+          "cumulative": 6,
+          "saved_unique": 6,
+          "missing_records": 0,
+          "complete": true
+        }
+      }
+    }
+  ],
+  "facial_episode_coverage": [
+    {
+      "actor": "npc_a",
+      "present": true,
+      "cumulative_counts": {
+        "action_scan_performed": 13,
+        "action_rest_performed": 12,
+        "deferred": 3,
+        "finished": 42,
+        "steps": 3,
+        "unnoticed": 39,
+        "episodes": 42
+      },
+      "episodes_saved": 42,
+      "episodes_expected": 42,
+      "episodes_missing": 0,
+      "episodes_complete": true
+    },
+    {
+      "actor": "npc_b",
+      "present": true,
+      "cumulative_counts": {
+        "episodes": 55,
+        "action_scan_performed": 11,
+        "suppressed_failure": 52,
+        "action_rest_performed": 10,
+        "deferred": 6,
+        "finished": 55,
+        "steps": 6,
+        "unnoticed": 45,
+        "interrupted_unavailable": 2,
+        "participant_busy": 2
+      },
+      "episodes_saved": 55,
+      "episodes_expected": 55,
+      "episodes_missing": 0,
+      "episodes_complete": true
+    },
+    {
+      "actor": "npc_c",
+      "present": true,
+      "cumulative_counts": {
+        "action_scan_performed": 2,
+        "suppressed_failure": 33,
+        "action_rest_performed": 3,
+        "deferred": 2,
+        "finished": 3,
+        "steps": 3,
+        "unnoticed": 1,
+        "inspecting": 1,
+        "episodes": 3
+      },
+      "episodes_saved": 3,
+      "episodes_expected": 3,
+      "episodes_missing": 0,
+      "episodes_complete": true
+    },
+    {
+      "actor": "npc_d",
+      "present": true,
+      "cumulative_counts": {
+        "episodes": 6,
+        "action_scan_performed": 8,
+        "learned": 1,
+        "action_rest_performed": 9,
+        "finished": 6,
+        "steps": 6,
+        "unnoticed": 5,
+        "questioned": 1,
+        "teaching_selected": 1,
+        "inspecting": 1
+      },
+      "episodes_saved": 6,
+      "episodes_expected": 6,
+      "episodes_missing": 0,
+      "episodes_complete": true
+    }
+  ],
+  "interpretation_limits": [
+    "Daily performance is new days 11–40 only; worker/native/wrapper include startup and final outputs for this continuation.",
+    "Single run with changed actions and growing save state; not an isolated speed benchmark.",
+    "Alive/incapacitated checks here use saved day ends, not every tick.",
+    "Channel counts are unique receipt records, not counts of independently completed conversations.",
+    "Face low-level event arrays may be trimmed; durable episode coverage is separately verified.",
+    "Classroom previously-learned-chain reuse is cumulative and can overlap prior 10 days; not a new lesson count."
+  ],
+  "scheduler_cleanup": {
+    "task": "RDL-Julia-74d0a6961b4f422681fb5f0566dc9e15",
+    "removed_after_verified_completion": true
+  }
+}

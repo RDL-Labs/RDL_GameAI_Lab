@@ -1,0 +1,2533 @@
+{
+  "schema": "facial-continuation-reuse-trace-v1",
+  "run_root": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-plus30d-20261206-v2",
+  "old_run_root": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-10d-20261206",
+  "result_path": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-plus30d-20261206-v2/run/result.json",
+  "result_sha256": "541bd94816d439b6d878ab529be6181687401ef9d2fbe6ba2211457031f808e1",
+  "analysis_path": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-plus30d-20261206-v2/analysis/facial-communication.json",
+  "day_us": 17280000000,
+  "interval": {
+    "inherited_days": [
+      1,
+      10
+    ],
+    "continuation_days": [
+      11,
+      40
+    ],
+    "continuation_start_us_inclusive": 172800000000,
+    "ended_us": 691200000000
+  },
+  "conclusion": {
+    "new_facial_episodes": 3,
+    "new_facial_teaching_selected": 0,
+    "new_facial_learning_episodes": 0,
+    "total_facial_learning_episodes": 1,
+    "learned_decline_spoken_new_interval": 0,
+    "learned_decline_spoken_since_learning": 0,
+    "decline_attempts_since_learning": 0,
+    "new_learner_spoken": 2,
+    "new_learner_received": 1,
+    "new_learner_unexpressed": 0,
+    "new_world_offers_to_learner": 0,
+    "learner_response_sequence_day10": 2,
+    "learner_response_sequence_day40": 2,
+    "learned_decline_still_active_day40": true,
+    "interpretation": "No post-learning decline utterance or attempted decline occurred. The own word/ref remains active. No new incoming world offer or response selection for D was recorded. This is non-use without a new observed decline opportunity, not evidence of forgetting or a failed reuse."
+  },
+  "inherited_learning": {
+    "source": "negotiation:npc_d:op:121729000000:npc_d",
+    "first_successful_use": null,
+    "counts": {
+      "learned": 1,
+      "inspecting": 1,
+      "questioned": 1,
+      "orienting": 2,
+      "teaching_selected": 1
+    },
+    "created_us": 121729000000,
+    "question_source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "learner": "npc_d",
+    "last_status": "learned",
+    "noticed_us": 121732000000,
+    "last_us": 121737000000,
+    "lesson_source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "form": "word_search",
+    "learned_word": "いや",
+    "conversation_key": "offer:npc_d:121727000000:op:121727000000:npc_d",
+    "learned_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+    "learned_us": 121737000000,
+    "origin": "ordinary",
+    "demonstrated_us": 121737000000,
+    "finished_us": 121737000000,
+    "first_fresh_use": null,
+    "id": "communication-face:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "status": "learned",
+    "peer": "npc_a",
+    "actor": "npc_d",
+    "day": 8,
+    "learned_day": 8,
+    "original_receipt_retained": true,
+    "original": {
+      "actor": "npc_d",
+      "event": "unexpressed",
+      "source": "negotiation:npc_d:op:121729000000:npc_d",
+      "peer": "npc_a",
+      "us": 121729000000,
+      "text": null,
+      "status": "unexpressed",
+      "intent": "decline",
+      "day": 8
+    },
+    "learning": {
+      "actor": "npc_d",
+      "source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "us": 121737000000,
+      "text": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "day": 8
+    },
+    "stages": {
+      "held": true,
+      "noticed": true,
+      "inspecting": true,
+      "confirmed": true,
+      "teaching_selected": true,
+      "demonstrated": true,
+      "learned": true
+    },
+    "reuse": {
+      "first_exact_own_ref_use": null,
+      "first_successful_exact_own_ref_use": null,
+      "first_successful_ordinary_exact_own_ref_use": null,
+      "same_word_spoken_without_retained_ref": [],
+      "runtime_receipts_rejected": []
+    }
+  },
+  "new_learner_channel_receipts": [
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:397929000000:npc_d",
+      "intent": "exchange",
+      "us": 397929000000,
+      "status": "understood",
+      "peer": "npc_c",
+      "text": "かわり",
+      "event": "spoken",
+      "day": 24,
+      "day_second": 489
+    },
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:485672000000:npc_d",
+      "intent": "exchange",
+      "us": 485672000000,
+      "status": "understood",
+      "peer": "npc_a",
+      "text": "かわり",
+      "event": "spoken",
+      "day": 29,
+      "day_second": 1832
+    },
+    {
+      "actor": "npc_d",
+      "interpreted_ref": "npc_d:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+      "source": "negotiation:npc_a:op:485673000000:npc_a",
+      "us": 485673000000,
+      "status": "interpreted",
+      "peer": "npc_a",
+      "text": "いい",
+      "event": "received",
+      "interpreted_concept": "accept",
+      "day": 29,
+      "day_second": 1833
+    }
+  ],
+  "new_learner_spoken_chains": [
+    {
+      "spoken": {
+        "actor": "npc_d",
+        "source": "negotiation:npc_d:op:397929000000:npc_d",
+        "intent": "exchange",
+        "us": 397929000000,
+        "status": "understood",
+        "peer": "npc_c",
+        "text": "かわり",
+        "event": "spoken",
+        "day": 24,
+        "day_second": 489
+      },
+      "receiver": {
+        "actor": "npc_c",
+        "interpreted_ref": "npc_c:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+        "source": "negotiation:npc_d:op:397929000000:npc_d",
+        "us": 397929000000,
+        "status": "interpreted",
+        "peer": "npc_d",
+        "text": "かわり",
+        "event": "received",
+        "interpreted_concept": "exchange",
+        "day": 24,
+        "day_second": 489
+      },
+      "own_ref_receipt": {
+        "actor": "npc_d",
+        "source": "negotiation:npc_d:op:397929000000:npc_d",
+        "us": 397929000000,
+        "word": "かわり",
+        "ref": "npc_d:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+        "role": "spoken",
+        "event": "name_used",
+        "day": 24,
+        "day_second": 489
+      },
+      "understood": true,
+      "world_offer_and_resolution": [
+        {
+          "expires_us": 397959000000,
+          "negotiation_id": "npc_d:397929000000:op:397929000000:npc_d",
+          "created_us": 397929000000,
+          "round": 0,
+          "us": 397929000000,
+          "give_items": [
+            110
+          ],
+          "proposer": "npc_d",
+          "target": "npc_c",
+          "give_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "negotiation_status": "started",
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "root_id": "npc_d:397929000000:op:397929000000:npc_d",
+          "id": "npc_d:397929000000:op:397929000000:npc_d",
+          "status": "offered",
+          "want_items": [],
+          "day": 24,
+          "day_second": 489
+        },
+        {
+          "expires_us": 397959000000,
+          "negotiation_id": "npc_d:397929000000:op:397929000000:npc_d",
+          "created_us": 397929000000,
+          "round": 0,
+          "offer_id": "npc_d:397929000000:op:397929000000:npc_d",
+          "give_items": [
+            110
+          ],
+          "us": 397959000000,
+          "proposer": "npc_d",
+          "target": "npc_c",
+          "give_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null,
+          "negotiation_status": "interrupted",
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "root_id": "npc_d:397929000000:op:397929000000:npc_d",
+          "id": "npc_d:397929000000:op:397929000000:npc_d",
+          "status": "expired",
+          "want_items": [],
+          "day": 24,
+          "day_second": 519
+        }
+      ],
+      "is_learned_decline_reuse": false
+    },
+    {
+      "spoken": {
+        "actor": "npc_d",
+        "source": "negotiation:npc_d:op:485672000000:npc_d",
+        "intent": "exchange",
+        "us": 485672000000,
+        "status": "understood",
+        "peer": "npc_a",
+        "text": "かわり",
+        "event": "spoken",
+        "day": 29,
+        "day_second": 1832
+      },
+      "receiver": {
+        "actor": "npc_a",
+        "interpreted_ref": "npc_a:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+        "source": "negotiation:npc_d:op:485672000000:npc_d",
+        "us": 485672000000,
+        "status": "interpreted",
+        "peer": "npc_d",
+        "text": "かわり",
+        "event": "received",
+        "interpreted_concept": "exchange",
+        "day": 29,
+        "day_second": 1832
+      },
+      "own_ref_receipt": {
+        "actor": "npc_d",
+        "source": "negotiation:npc_d:op:485672000000:npc_d",
+        "us": 485672000000,
+        "word": "かわり",
+        "ref": "npc_d:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+        "role": "spoken",
+        "event": "name_used",
+        "day": 29,
+        "day_second": 1832
+      },
+      "understood": true,
+      "world_offer_and_resolution": [
+        {
+          "expires_us": 485702000000,
+          "negotiation_id": "npc_d:485672000000:op:485672000000:npc_d",
+          "created_us": 485672000000,
+          "round": 0,
+          "us": 485672000000,
+          "give_items": [],
+          "proposer": "npc_d",
+          "target": "npc_a",
+          "give_food": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "negotiation_status": "started",
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "root_id": "npc_d:485672000000:op:485672000000:npc_d",
+          "id": "npc_d:485672000000:op:485672000000:npc_d",
+          "status": "offered",
+          "want_items": [],
+          "day": 29,
+          "day_second": 1832
+        },
+        {
+          "expires_us": 485702000000,
+          "negotiation_id": "npc_d:485672000000:op:485672000000:npc_d",
+          "created_us": 485672000000,
+          "round": 0,
+          "offer_id": "npc_d:485672000000:op:485672000000:npc_d",
+          "give_items": [],
+          "us": 485673000000,
+          "proposer": "npc_d",
+          "target": "npc_a",
+          "give_food": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null,
+          "negotiation_status": "agreed",
+          "want_food": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "root_id": "npc_d:485672000000:op:485672000000:npc_d",
+          "id": "npc_d:485672000000:op:485672000000:npc_d",
+          "status": "exchanged",
+          "want_items": [],
+          "day": 29,
+          "day_second": 1833
+        }
+      ],
+      "is_learned_decline_reuse": false
+    }
+  ],
+  "post_learning_learner_channel_receipts": [
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:121738000000:npc_d",
+      "intent": "accept",
+      "us": 121738000000,
+      "status": "understood",
+      "peer": "npc_a",
+      "text": "いい",
+      "event": "spoken",
+      "day": 8,
+      "day_second": 778
+    },
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:131884000000:npc_d",
+      "intent": "exchange",
+      "us": 131884000000,
+      "status": "understood",
+      "peer": "npc_b",
+      "text": "かわり",
+      "event": "spoken",
+      "day": 8,
+      "day_second": 10924
+    },
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:397929000000:npc_d",
+      "intent": "exchange",
+      "us": 397929000000,
+      "status": "understood",
+      "peer": "npc_c",
+      "text": "かわり",
+      "event": "spoken",
+      "day": 24,
+      "day_second": 489
+    },
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:485672000000:npc_d",
+      "intent": "exchange",
+      "us": 485672000000,
+      "status": "understood",
+      "peer": "npc_a",
+      "text": "かわり",
+      "event": "spoken",
+      "day": 29,
+      "day_second": 1832
+    },
+    {
+      "actor": "npc_d",
+      "interpreted_ref": "npc_d:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+      "source": "negotiation:npc_a:op:485673000000:npc_a",
+      "us": 485673000000,
+      "status": "interpreted",
+      "peer": "npc_a",
+      "text": "いい",
+      "event": "received",
+      "interpreted_concept": "accept",
+      "day": 29,
+      "day_second": 1833
+    }
+  ],
+  "post_learning_exact_word_spoken": [],
+  "post_learning_exact_own_ref_name_use": [],
+  "new_facial_episodes": [
+    {
+      "source": "negotiation:npc_b:op:277444000000:npc_b",
+      "first_successful_use": null,
+      "counts": {
+        "deferred": 1
+      },
+      "learner": "npc_b",
+      "created_us": 277444000000,
+      "question_source": null,
+      "last_status": "deferred",
+      "noticed_us": 277447000000,
+      "last_us": 277447000000,
+      "lesson_source": null,
+      "conversation_key": "offer:npc_a:277443000000:op:277443000000:npc_a",
+      "form": "word_search",
+      "learned_ref": null,
+      "learned_word": null,
+      "learned_us": null,
+      "origin": "ordinary",
+      "first_fresh_use": null,
+      "finished_us": 277447000000,
+      "id": "communication-face:negotiation:npc_b:op:277444000000:npc_b:npc_b",
+      "status": "deferred",
+      "peer": "npc_a",
+      "actor": "npc_b",
+      "day": 17,
+      "learned_day": null,
+      "original_receipt_retained": true,
+      "original": {
+        "actor": "npc_b",
+        "event": "unexpressed",
+        "source": "negotiation:npc_b:op:277444000000:npc_b",
+        "peer": "npc_a",
+        "us": 277444000000,
+        "text": null,
+        "status": "unexpressed",
+        "intent": "decline",
+        "day": 17
+      },
+      "learning": null,
+      "stages": {
+        "held": true,
+        "noticed": true,
+        "inspecting": false,
+        "confirmed": false,
+        "teaching_selected": false,
+        "demonstrated": null,
+        "learned": false
+      },
+      "reuse": null
+    },
+    {
+      "source": "negotiation:npc_c:op:397930000000:npc_c",
+      "first_successful_use": null,
+      "counts": {
+        "deferred": 1,
+        "inspecting": 1
+      },
+      "learner": "npc_c",
+      "created_us": 397930000000,
+      "question_source": null,
+      "last_status": "deferred",
+      "noticed_us": 397932000000,
+      "last_us": 397933000000,
+      "lesson_source": null,
+      "conversation_key": "offer:npc_d:397929000000:op:397929000000:npc_d",
+      "form": "word_search",
+      "learned_ref": null,
+      "learned_word": null,
+      "learned_us": null,
+      "origin": "ordinary",
+      "first_fresh_use": null,
+      "finished_us": 397933000000,
+      "id": "communication-face:negotiation:npc_c:op:397930000000:npc_c:npc_c",
+      "status": "deferred",
+      "peer": "npc_d",
+      "actor": "npc_c",
+      "day": 24,
+      "learned_day": null,
+      "original_receipt_retained": true,
+      "original": {
+        "actor": "npc_c",
+        "event": "unexpressed",
+        "source": "negotiation:npc_c:op:397930000000:npc_c",
+        "peer": "npc_d",
+        "us": 397930000000,
+        "text": null,
+        "status": "unexpressed",
+        "intent": "decline",
+        "day": 24
+      },
+      "learning": null,
+      "stages": {
+        "held": true,
+        "noticed": true,
+        "inspecting": true,
+        "confirmed": false,
+        "teaching_selected": false,
+        "demonstrated": null,
+        "learned": false
+      },
+      "reuse": null
+    },
+    {
+      "source": "negotiation:npc_a:op:639649000000:npc_a",
+      "first_successful_use": null,
+      "counts": {},
+      "learner": "npc_b",
+      "created_us": 639649000000,
+      "question_source": null,
+      "lesson_source": null,
+      "conversation_key": "offer:npc_b:639648000000:op:639648000000:npc_b",
+      "form": "meaning_question",
+      "learned_ref": null,
+      "learned_word": null,
+      "learned_us": null,
+      "origin": "ordinary",
+      "first_fresh_use": null,
+      "finished_us": 639650000000,
+      "id": "communication-face:negotiation:npc_a:op:639649000000:npc_a:npc_b",
+      "status": "interrupted_unavailable",
+      "peer": "npc_a",
+      "actor": "npc_b",
+      "day": 38,
+      "learned_day": null,
+      "original_receipt_retained": true,
+      "original": {
+        "actor": "npc_b",
+        "event": "received",
+        "source": "negotiation:npc_a:op:639649000000:npc_a",
+        "peer": "npc_a",
+        "us": 639649000000,
+        "text": "いや",
+        "status": "unknown",
+        "interpreted_ref": null,
+        "interpreted_concept": null,
+        "day": 38
+      },
+      "learning": null,
+      "stages": {
+        "held": true,
+        "noticed": null,
+        "inspecting": false,
+        "confirmed": false,
+        "teaching_selected": false,
+        "demonstrated": null,
+        "learned": false
+      },
+      "reuse": null
+    }
+  ],
+  "new_repair_records": [],
+  "new_observation_learned_records": [
+    {
+      "actor": "npc_c",
+      "source": "negotiation-wait:npc_b:npc_a:camp-intent:npc_b:277379000000",
+      "motion": "palm",
+      "us": 277380000000,
+      "ref": "npc_c:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+      "peer": "npc_b",
+      "text": "まつ",
+      "event": "learned",
+      "day": 17,
+      "day_second": 900
+    },
+    {
+      "actor": "npc_b",
+      "source": "negotiation-wait:npc_a:npc_b:camp-intent:npc_b:277379000000",
+      "motion": "palm",
+      "us": 277383000000,
+      "ref": "npc_b:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+      "peer": "npc_a",
+      "text": "まつ",
+      "event": "learned",
+      "day": 17,
+      "day_second": 903
+    },
+    {
+      "actor": "npc_a",
+      "source": "negotiation-wait:npc_b:npc_a:npc_a:277443000000:op:277443000000:npc_a",
+      "motion": "palm",
+      "us": 277473000000,
+      "ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+      "peer": "npc_b",
+      "text": "まつ",
+      "event": "learned",
+      "day": 17,
+      "day_second": 993
+    },
+    {
+      "actor": "npc_c",
+      "source": "negotiation:npc_d:op:397929000000:npc_d",
+      "motion": "alternate",
+      "us": 397929000000,
+      "ref": "npc_c:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+      "peer": "npc_d",
+      "text": "かわり",
+      "event": "learned",
+      "day": 24,
+      "day_second": 489
+    },
+    {
+      "actor": "npc_b",
+      "source": "negotiation:npc_d:op:485672000000:npc_d",
+      "motion": "alternate",
+      "us": 485672000000,
+      "ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+      "peer": "npc_d",
+      "text": "かわり",
+      "event": "learned",
+      "day": 29,
+      "day_second": 1832
+    },
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_a:op:485673000000:npc_a",
+      "motion": "nod",
+      "us": 485673000000,
+      "ref": "npc_d:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+      "peer": "npc_a",
+      "text": "いい",
+      "event": "learned",
+      "day": 29,
+      "day_second": 1833
+    },
+    {
+      "actor": "npc_b",
+      "source": "negotiation:npc_a:op:537408000000:npc_a",
+      "motion": "alternate",
+      "us": 537408000000,
+      "ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+      "peer": "npc_a",
+      "text": "かわり",
+      "event": "learned",
+      "day": 32,
+      "day_second": 1728
+    },
+    {
+      "actor": "npc_a",
+      "source": "negotiation:npc_b:op:537409000000:npc_b",
+      "motion": "nod",
+      "us": 537409000000,
+      "ref": "npc_a:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+      "peer": "npc_b",
+      "text": "いい",
+      "event": "learned",
+      "day": 32,
+      "day_second": 1729
+    },
+    {
+      "actor": "npc_a",
+      "source": "negotiation-wait:npc_c:npc_a:camp-call:npc_a:555585000000",
+      "motion": "palm",
+      "us": 555597000000,
+      "ref": "npc_a:symbol-target:communication:716ecabb45ac6a88a049398fde2d3d5225c6dd3121ae9bbc5af457eb4baf056a",
+      "peer": "npc_c",
+      "text": "まつ",
+      "event": "learned",
+      "day": 33,
+      "day_second": 2637
+    },
+    {
+      "actor": "npc_b",
+      "source": "negotiation:npc_a:op:639649000000:npc_a",
+      "motion": "shake",
+      "us": 639649000000,
+      "ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "peer": "npc_a",
+      "text": "いや",
+      "event": "learned",
+      "day": 38,
+      "day_second": 289
+    },
+    {
+      "actor": "npc_b",
+      "source": "negotiation:npc_a:op:639650000000:npc_a",
+      "motion": "shake",
+      "us": 639650000000,
+      "ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "peer": "npc_a",
+      "text": "いや",
+      "event": "learned",
+      "day": 38,
+      "day_second": 290
+    },
+    {
+      "actor": "npc_b",
+      "source": "negotiation:npc_c:op:642138000000:npc_c",
+      "motion": "alternate",
+      "us": 642138000000,
+      "ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+      "peer": "npc_c",
+      "text": "かわり",
+      "event": "learned",
+      "day": 38,
+      "day_second": 2778
+    },
+    {
+      "actor": "npc_c",
+      "source": "negotiation:npc_b:op:642139000000:npc_b",
+      "motion": "nod",
+      "us": 642139000000,
+      "ref": "npc_c:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+      "peer": "npc_b",
+      "text": "いい",
+      "event": "learned",
+      "day": 38,
+      "day_second": 2779
+    }
+  ],
+  "new_observation_learned_by_actor": {
+    "npc_c": 3,
+    "npc_b": 6,
+    "npc_a": 3,
+    "npc_d": 1
+  },
+  "new_ordinary_decline_utterances": [
+    {
+      "spoken": {
+        "actor": "npc_a",
+        "source": "negotiation:npc_a:op:639649000000:npc_a",
+        "intent": "decline",
+        "us": 639649000000,
+        "status": "unknown",
+        "peer": "npc_b",
+        "text": "いや",
+        "event": "spoken",
+        "day": 38,
+        "day_second": 289
+      },
+      "receiver": {
+        "actor": "npc_b",
+        "interpreted_ref": null,
+        "source": "negotiation:npc_a:op:639649000000:npc_a",
+        "us": 639649000000,
+        "status": "unknown",
+        "peer": "npc_a",
+        "text": "いや",
+        "event": "received",
+        "interpreted_concept": null,
+        "day": 38,
+        "day_second": 289
+      },
+      "own_ref_receipt": {
+        "actor": "npc_a",
+        "source": "negotiation:npc_a:op:639649000000:npc_a",
+        "us": 639649000000,
+        "word": "いや",
+        "ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "role": "spoken",
+        "event": "name_used",
+        "day": 38,
+        "day_second": 289
+      },
+      "understood": false,
+      "world_offer_and_resolution": [],
+      "is_learned_decline_reuse": false
+    },
+    {
+      "spoken": {
+        "actor": "npc_a",
+        "source": "negotiation:npc_a:op:639650000000:npc_a",
+        "intent": "decline",
+        "us": 639650000000,
+        "status": "understood",
+        "peer": "npc_b",
+        "text": "いや",
+        "event": "spoken",
+        "day": 38,
+        "day_second": 290
+      },
+      "receiver": {
+        "actor": "npc_b",
+        "interpreted_ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "source": "negotiation:npc_a:op:639650000000:npc_a",
+        "us": 639650000000,
+        "status": "interpreted",
+        "peer": "npc_a",
+        "text": "いや",
+        "event": "received",
+        "interpreted_concept": "decline",
+        "day": 38,
+        "day_second": 290
+      },
+      "own_ref_receipt": {
+        "actor": "npc_a",
+        "source": "negotiation:npc_a:op:639650000000:npc_a",
+        "us": 639650000000,
+        "word": "いや",
+        "ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "role": "spoken",
+        "event": "name_used",
+        "day": 38,
+        "day_second": 290
+      },
+      "understood": true,
+      "world_offer_and_resolution": [],
+      "is_learned_decline_reuse": false
+    }
+  ],
+  "retention": [
+    {
+      "day": 8,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 1,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 1,
+          "H": 0,
+          "priority": 0.6931471805599453,
+          "score": 0.6931471805599453,
+          "probability": 1,
+          "expected": 0.5
+        }
+      ],
+      "forgetting": {
+        "reviews": 8,
+        "last_day": 7,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 9,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.95,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.95,
+          "H": 0,
+          "priority": 0.6678293725756554,
+          "score": 0.6678293725756554,
+          "probability": 1,
+          "expected": 0.48717948717948717
+        }
+      ],
+      "forgetting": {
+        "reviews": 9,
+        "last_day": 8,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 10,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.9025,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.9025,
+          "H": 0,
+          "priority": 0.6431688107537038,
+          "score": 0.6431688107537038,
+          "probability": 1,
+          "expected": 0.4743758212877793
+        }
+      ],
+      "forgetting": {
+        "reviews": 10,
+        "last_day": 9,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 11,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.8573749999999999,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.8573749999999999,
+          "H": 0,
+          "priority": 0.6191642005943744,
+          "score": 0.6191642005943744,
+          "probability": 1,
+          "expected": 0.46160576081835925
+        }
+      ],
+      "forgetting": {
+        "reviews": 11,
+        "last_day": 10,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 12,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.8145062499999999,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.8145062499999999,
+          "H": 0,
+          "priority": 0.5958133921401177,
+          "score": 0.5958133921401177,
+          "probability": 1,
+          "expected": 0.44888588837872556
+        }
+      ],
+      "forgetting": {
+        "reviews": 12,
+        "last_day": 11,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 13,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.7737809374999999,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.7737809374999999,
+          "H": 0,
+          "priority": 0.5731133912004729,
+          "score": 0.5731133912004729,
+          "probability": 1,
+          "expected": 0.4362325251902759
+        }
+      ],
+      "forgetting": {
+        "reviews": 13,
+        "last_day": 12,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 14,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.7350918906249998,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.7350918906249998,
+          "H": 0,
+          "priority": 0.5510603748925913,
+          "score": 0.5510603748925913,
+          "probability": 1,
+          "expected": 0.4236616484676275
+        }
+      ],
+      "forgetting": {
+        "reviews": 14,
+        "last_day": 13,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 15,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.6983372960937497,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.6983372960937497,
+          "H": 0,
+          "priority": 0.529649711326967,
+          "score": 0.529649711326967,
+          "probability": 1,
+          "expected": 0.4111888125521097
+        }
+      ],
+      "forgetting": {
+        "reviews": 15,
+        "last_day": 14,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 16,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.6634204312890623,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.6634204312890623,
+          "H": 0,
+          "priority": 0.5088759832248356,
+          "score": 0.5088759832248356,
+          "probability": 1,
+          "expected": 0.3988290746043962
+        }
+      ],
+      "forgetting": {
+        "reviews": 16,
+        "last_day": 15,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 17,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.6302494097246091,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.6302494097246091,
+          "H": 0,
+          "priority": 0.48873301521450063,
+          "score": 0.48873301521450063,
+          "probability": 1,
+          "expected": 0.38659692557783193
+        }
+      ],
+      "forgetting": {
+        "reviews": 17,
+        "last_day": 16,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 18,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.5987369392383786,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.5987369392383786,
+          "H": 0,
+          "priority": 0.4692139045192214,
+          "score": 0.4692139045192214,
+          "probability": 1,
+          "expected": 0.3745062270992566
+        }
+      ],
+      "forgetting": {
+        "reviews": 18,
+        "last_day": 17,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 19,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.5688000922764596,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.5688000922764596,
+          "H": 0,
+          "priority": 0.4503110547197705,
+          "score": 0.4503110547197705,
+          "probability": 1,
+          "expected": 0.3625701547805771
+        }
+      ],
+      "forgetting": {
+        "reviews": 19,
+        "last_day": 18,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 20,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.5403600876626365,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.5403600876626365,
+          "H": 0,
+          "priority": 0.43201621225072,
+          "score": 0.43201621225072,
+          "probability": 1,
+          "expected": 0.35080114837471954
+        }
+      ],
+      "forgetting": {
+        "reviews": 20,
+        "last_day": 19,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 21,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.5133420832795047,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.5133420832795047,
+          "H": 0,
+          "priority": 0.4143205052711882,
+          "score": 0.4143205052711882,
+          "probability": 1,
+          "expected": 0.33921086907664727
+        }
+      ],
+      "forgetting": {
+        "reviews": 21,
+        "last_day": 20,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 22,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.48767497911552943,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.48767497911552943,
+          "H": 0,
+          "priority": 0.3972144845382701,
+          "score": 0.3972144845382701,
+          "probability": 1,
+          "expected": 0.3278101641566008
+        }
+      ],
+      "forgetting": {
+        "reviews": 22,
+        "last_day": 21,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 23,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.46329123015975293,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.46329123015975293,
+          "H": 0,
+          "priority": 0.3806881659046488,
+          "score": 0.3806881659046488,
+          "probability": 1,
+          "expected": 0.316609039001193
+        }
+      ],
+      "forgetting": {
+        "reviews": 23,
+        "last_day": 22,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 24,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.44012666865176525,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.44012666865176525,
+          "H": 0,
+          "priority": 0.3647310740607771,
+          "score": 0.3647310740607771,
+          "probability": 1,
+          "expected": 0.3056166365308742
+        }
+      ],
+      "forgetting": {
+        "reviews": 24,
+        "last_day": 23,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 16
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 25,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.41812033521917696,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.41812033521917696,
+          "H": 0,
+          "priority": 0.3493322871462431,
+          "score": 0.3493322871462431,
+          "probability": 1,
+          "expected": 0.29484122386169337
+        }
+      ],
+      "forgetting": {
+        "reviews": 25,
+        "last_day": 24,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 16
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 26,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.3972143184582181,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.3972143184582181,
+          "H": 0,
+          "priority": 0.3344804818641178,
+          "score": 0.3344804818641178,
+          "probability": 1,
+          "expected": 0.28429018598702277
+        }
+      ],
+      "forgetting": {
+        "reviews": 26,
+        "last_day": 25,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 16
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 27,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.37735360253530714,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.37735360253530714,
+          "H": 0,
+          "priority": 0.3201639787457431,
+          "score": 0.3201639787457431,
+          "probability": 1,
+          "expected": 0.27397002617244326
+        }
+      ],
+      "forgetting": {
+        "reviews": 27,
+        "last_day": 26,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 16
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 28,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.35848592240854177,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.35848592240854177,
+          "H": 0,
+          "priority": 0.30637078723104566,
+          "score": 0.30637078723104566,
+          "probability": 1,
+          "expected": 0.26388637268537934
+        }
+      ],
+      "forgetting": {
+        "reviews": 28,
+        "last_day": 27,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 16
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 29,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.34056162628811465,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.34056162628811465,
+          "H": 0,
+          "priority": 0.29308865025045827,
+          "score": 0.29308865025045827,
+          "probability": 1,
+          "expected": 0.25404399142104106
+        }
+      ],
+      "forgetting": {
+        "reviews": 29,
+        "last_day": 28,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 30,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.3235335449737089,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.3235335449737089,
+          "H": 0,
+          "priority": 0.2803050880183067,
+          "score": 0.2803050880183067,
+          "probability": 1,
+          "expected": 0.2444468039381168
+        }
+      ],
+      "forgetting": {
+        "reviews": 30,
+        "last_day": 29,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 31,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.30735686772502346,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.30735686772502346,
+          "H": 0,
+          "priority": 0.26800744077345556,
+          "score": 0.26800744077345556,
+          "probability": 1,
+          "expected": 0.23509791038147504
+        }
+      ],
+      "forgetting": {
+        "reviews": 31,
+        "last_day": 30,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 32,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.2919890243387723,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.2919890243387723,
+          "H": 0,
+          "priority": 0.2561829102304971,
+          "score": 0.2561829102304971,
+          "probability": 1,
+          "expected": 0.22599961674458455
+        }
+      ],
+      "forgetting": {
+        "reviews": 32,
+        "last_day": 31,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 33,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.27738957312183365,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.27738957312183365,
+          "H": 0,
+          "priority": 0.24481859953323204,
+          "score": 0.24481859953323204,
+          "probability": 1,
+          "expected": 0.21715346591088625
+        }
+      ],
+      "forgetting": {
+        "reviews": 33,
+        "last_day": 32,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 34,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.263520094465742,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.263520094465742,
+          "H": 0,
+          "priority": 0.23390155153107772,
+          "score": 0.23390155153107772,
+          "probability": 1,
+          "expected": 0.20856027191017248
+        }
+      ],
+      "forgetting": {
+        "reviews": 34,
+        "last_day": 33,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 35,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.25034408974245487,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.25034408974245487,
+          "H": 0,
+          "priority": 0.2234187852278448,
+          "score": 0.2234187852278448,
+          "probability": 1,
+          "expected": 0.20022015683220495
+        }
+      ],
+      "forgetting": {
+        "reviews": 35,
+        "last_day": 34,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 36,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.2378268852553321,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.2378268852553321,
+          "H": 0,
+          "priority": 0.21335733028059692,
+          "score": 0.21335733028059692,
+          "probability": 1,
+          "expected": 0.19213258985425455
+        }
+      ],
+      "forgetting": {
+        "reviews": 36,
+        "last_day": 35,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 37,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.2259355409925655,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.2259355409925655,
+          "H": 0,
+          "priority": 0.20370425945364923,
+          "score": 0.20370425945364923,
+          "probability": 1,
+          "expected": 0.18429642786083128
+        }
+      ],
+      "forgetting": {
+        "reviews": 37,
+        "last_day": 36,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 38,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.2146387639429372,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.2146387639429372,
+          "H": 0,
+          "priority": 0.1944467189588408,
+          "score": 0.1944467189588408,
+          "probability": 1,
+          "expected": 0.17670995716140406
+        }
+      ],
+      "forgetting": {
+        "reviews": 38,
+        "last_day": 37,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 39,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.20390682574579033,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.20390682574579033,
+          "H": 0,
+          "priority": 0.18557195663775428,
+          "score": 0.18557195663775428,
+          "probability": 1,
+          "expected": 0.16937093584420465
+        }
+      ],
+      "forgetting": {
+        "reviews": 39,
+        "last_day": 38,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 40,
+      "word_present": true,
+      "known_word_owner_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "ref_link": {
+        "support": 0.1937114844585008,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "saved_word_distribution": [
+        {
+          "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "support": 0.1937114844585008,
+          "H": 0,
+          "priority": 0.1770673479643409,
+          "score": 0.1770673479643409,
+          "probability": 1,
+          "expected": 0.16227663634012324
+        }
+      ],
+      "forgetting": {
+        "reviews": 40,
+        "last_day": 39,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 10,
+        "unexpressed": 6,
+        "spoken": 17
+      },
+      "response_selection_sequence": 2
+    }
+  ],
+  "coverage": {
+    "learner_channel": [
+      {
+        "actor": "npc_d",
+        "scope": "channel",
+        "events": {
+          "received": {
+            "cumulative": 10,
+            "saved_unique": 10,
+            "missing_records": 0,
+            "complete": true
+          },
+          "spoken": {
+            "cumulative": 17,
+            "saved_unique": 17,
+            "missing_records": 0,
+            "complete": true
+          },
+          "unexpressed": {
+            "cumulative": 6,
+            "saved_unique": 6,
+            "missing_records": 0,
+            "complete": true
+          }
+        }
+      }
+    ],
+    "learner_repair_and_observation": [
+      {
+        "actor": "npc_d",
+        "scope": "repair",
+        "events": {
+          "learned": {
+            "cumulative": 4,
+            "saved_unique": 4,
+            "missing_records": 0,
+            "complete": true
+          },
+          "orienting": {
+            "cumulative": 8,
+            "saved_unique": 8,
+            "missing_records": 0,
+            "complete": true
+          },
+          "question": {
+            "cumulative": 4,
+            "saved_unique": 4,
+            "missing_records": 0,
+            "complete": true
+          },
+          "teaching_selected": {
+            "cumulative": 4,
+            "saved_unique": 4,
+            "missing_records": 0,
+            "complete": true
+          }
+        }
+      },
+      {
+        "actor": "npc_d",
+        "scope": "observation",
+        "events": {
+          "learned": {
+            "cumulative": 6,
+            "saved_unique": 6,
+            "missing_records": 0,
+            "complete": true
+          },
+          "unattended": {
+            "cumulative": 21,
+            "saved_unique": 21,
+            "missing_records": 0,
+            "complete": true
+          },
+          "unobserved": {
+            "cumulative": 4,
+            "saved_unique": 4,
+            "missing_records": 0,
+            "complete": true
+          }
+        }
+      }
+    ],
+    "all_facial_episode_coverage": [
+      {
+        "actor": "npc_a",
+        "present": true,
+        "cumulative_counts": {
+          "action_scan_performed": 13,
+          "action_rest_performed": 12,
+          "deferred": 3,
+          "finished": 42,
+          "steps": 3,
+          "unnoticed": 39,
+          "episodes": 42
+        },
+        "episodes_saved": 42,
+        "episodes_expected": 42,
+        "episodes_missing": 0,
+        "episodes_complete": true
+      },
+      {
+        "actor": "npc_b",
+        "present": true,
+        "cumulative_counts": {
+          "episodes": 55,
+          "action_scan_performed": 11,
+          "suppressed_failure": 52,
+          "action_rest_performed": 10,
+          "deferred": 6,
+          "finished": 55,
+          "steps": 6,
+          "unnoticed": 45,
+          "interrupted_unavailable": 2,
+          "participant_busy": 2
+        },
+        "episodes_saved": 55,
+        "episodes_expected": 55,
+        "episodes_missing": 0,
+        "episodes_complete": true
+      },
+      {
+        "actor": "npc_c",
+        "present": true,
+        "cumulative_counts": {
+          "action_scan_performed": 2,
+          "suppressed_failure": 33,
+          "action_rest_performed": 3,
+          "deferred": 2,
+          "finished": 3,
+          "steps": 3,
+          "unnoticed": 1,
+          "inspecting": 1,
+          "episodes": 3
+        },
+        "episodes_saved": 3,
+        "episodes_expected": 3,
+        "episodes_missing": 0,
+        "episodes_complete": true
+      },
+      {
+        "actor": "npc_d",
+        "present": true,
+        "cumulative_counts": {
+          "episodes": 6,
+          "action_scan_performed": 8,
+          "learned": 1,
+          "action_rest_performed": 9,
+          "finished": 6,
+          "steps": 6,
+          "unnoticed": 5,
+          "questioned": 1,
+          "teaching_selected": 1,
+          "inspecting": 1
+        },
+        "episodes_saved": 6,
+        "episodes_expected": 6,
+        "episodes_missing": 0,
+        "episodes_complete": true
+      }
+    ],
+    "known_missing_channel_records": 0,
+    "learner_channel_day10": {
+      "received": 9,
+      "unexpressed": 6,
+      "spoken": 15
+    },
+    "learner_channel_day40": {
+      "received": 10,
+      "unexpressed": 6,
+      "spoken": 17
+    },
+    "learner_channel_delta": {
+      "spoken": 2,
+      "received": 1,
+      "unexpressed": 0
+    },
+    "new_channel_by_actor_event": {
+      "npc_a/received": 7,
+      "npc_b/spoken": 6,
+      "npc_a/spoken": 8,
+      "npc_b/received": 7,
+      "npc_b/unexpressed": 24,
+      "npc_c/received": 3,
+      "npc_d/spoken": 2,
+      "npc_c/unexpressed": 8,
+      "npc_d/received": 1,
+      "npc_c/spoken": 2
+    },
+    "new_world_trade_counts": {
+      "unavailable": 1,
+      "picked_up": 10,
+      "offered": 6,
+      "expired": 2,
+      "exchanged": 3,
+      "declined": 1
+    }
+  },
+  "notes": [
+    "Read-only derivation; no simulation, replay, or source/result edits performed.",
+    "Channel, repair and observational receipts were deduplicated across all saved daily snapshots and final state, then compared with cumulative counters.",
+    "Own-ref speech joins use saved name_used(role=spoken) and matching source/word, not global text matching.",
+    "The new day38 いや utterances belong to A, not D; B did not understand the first.",
+    "Observational learned events are recorded separately and may reinforce existing words; they are not new facial teaching episodes.",
+    "World exchange receipts are separate from linguistic understanding and from reuse of the facial-learned decline word.",
+    "Face detail trace records are absent, but all 106 facial episode summaries match counters and channel evidence has no known missing records."
+  ],
+  "original_final_message": {
+    "intent": "decline",
+    "us": 121729000000,
+    "result": {
+      "enabled": true,
+      "understood": false,
+      "status": "unexpressed",
+      "packet": null,
+      "concept": null
+    }
+  },
+  "observational_decline_learning_separate_from_facial": {
+    "learner": "npc_b",
+    "teacher": "npc_a",
+    "word": "いや",
+    "own_ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+    "day37_known_word_ref": null,
+    "day38_known_word_ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+    "observation_learning_receipts": [
+      {
+        "actor": "npc_b",
+        "source": "negotiation:npc_a:op:639649000000:npc_a",
+        "motion": "shake",
+        "us": 639649000000,
+        "ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "peer": "npc_a",
+        "text": "いや",
+        "event": "learned",
+        "day": 38,
+        "day_second": 289
+      },
+      {
+        "actor": "npc_b",
+        "source": "negotiation:npc_a:op:639650000000:npc_a",
+        "motion": "shake",
+        "us": 639650000000,
+        "ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "peer": "npc_a",
+        "text": "いや",
+        "event": "learned",
+        "day": 38,
+        "day_second": 290
+      }
+    ],
+    "utterance_chains": [
+      {
+        "spoken": {
+          "actor": "npc_a",
+          "source": "negotiation:npc_a:op:639649000000:npc_a",
+          "intent": "decline",
+          "us": 639649000000,
+          "status": "unknown",
+          "peer": "npc_b",
+          "text": "いや",
+          "event": "spoken",
+          "day": 38,
+          "day_second": 289
+        },
+        "receiver": {
+          "actor": "npc_b",
+          "interpreted_ref": null,
+          "source": "negotiation:npc_a:op:639649000000:npc_a",
+          "us": 639649000000,
+          "status": "unknown",
+          "peer": "npc_a",
+          "text": "いや",
+          "event": "received",
+          "interpreted_concept": null,
+          "day": 38,
+          "day_second": 289
+        },
+        "own_ref_receipt": {
+          "actor": "npc_a",
+          "source": "negotiation:npc_a:op:639649000000:npc_a",
+          "us": 639649000000,
+          "word": "いや",
+          "ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "role": "spoken",
+          "event": "name_used",
+          "day": 38,
+          "day_second": 289
+        },
+        "understood": false,
+        "world_offer_and_resolution": [],
+        "is_learned_decline_reuse": false
+      },
+      {
+        "spoken": {
+          "actor": "npc_a",
+          "source": "negotiation:npc_a:op:639650000000:npc_a",
+          "intent": "decline",
+          "us": 639650000000,
+          "status": "understood",
+          "peer": "npc_b",
+          "text": "いや",
+          "event": "spoken",
+          "day": 38,
+          "day_second": 290
+        },
+        "receiver": {
+          "actor": "npc_b",
+          "interpreted_ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "source": "negotiation:npc_a:op:639650000000:npc_a",
+          "us": 639650000000,
+          "status": "interpreted",
+          "peer": "npc_a",
+          "text": "いや",
+          "event": "received",
+          "interpreted_concept": "decline",
+          "day": 38,
+          "day_second": 290
+        },
+        "own_ref_receipt": {
+          "actor": "npc_a",
+          "source": "negotiation:npc_a:op:639650000000:npc_a",
+          "us": 639650000000,
+          "word": "いや",
+          "ref": "npc_a:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+          "role": "spoken",
+          "event": "name_used",
+          "day": 38,
+          "day_second": 290
+        },
+        "understood": true,
+        "world_offer_and_resolution": [],
+        "is_learned_decline_reuse": false
+      }
+    ],
+    "facial_episode": {
+      "source": "negotiation:npc_a:op:639649000000:npc_a",
+      "first_successful_use": null,
+      "counts": {},
+      "learner": "npc_b",
+      "created_us": 639649000000,
+      "question_source": null,
+      "lesson_source": null,
+      "conversation_key": "offer:npc_b:639648000000:op:639648000000:npc_b",
+      "form": "meaning_question",
+      "learned_ref": null,
+      "learned_word": null,
+      "learned_us": null,
+      "origin": "ordinary",
+      "first_fresh_use": null,
+      "finished_us": 639650000000,
+      "id": "communication-face:negotiation:npc_a:op:639649000000:npc_a:npc_b",
+      "status": "interrupted_unavailable",
+      "peer": "npc_a",
+      "actor": "npc_b",
+      "day": 38,
+      "learned_day": null,
+      "original_receipt_retained": true,
+      "original": {
+        "actor": "npc_b",
+        "event": "received",
+        "source": "negotiation:npc_a:op:639649000000:npc_a",
+        "peer": "npc_a",
+        "us": 639649000000,
+        "text": "いや",
+        "status": "unknown",
+        "interpreted_ref": null,
+        "interpreted_concept": null,
+        "day": 38
+      },
+      "learning": null,
+      "stages": {
+        "held": true,
+        "noticed": null,
+        "inspecting": false,
+        "confirmed": false,
+        "teaching_selected": false,
+        "demonstrated": null,
+        "learned": false
+      },
+      "reuse": null
+    },
+    "learner_post_learning_channel": [
+      {
+        "interpreted_ref": null,
+        "source": "negotiation:npc_a:op:639649000000:npc_a",
+        "us": 639649000000,
+        "status": "unknown",
+        "peer": "npc_a",
+        "text": "いや",
+        "event": "received",
+        "interpreted_concept": null,
+        "day": 38,
+        "day_second": 289
+      },
+      {
+        "interpreted_ref": "npc_b:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "source": "negotiation:npc_a:op:639650000000:npc_a",
+        "us": 639650000000,
+        "status": "interpreted",
+        "peer": "npc_a",
+        "text": "いや",
+        "event": "received",
+        "interpreted_concept": "decline",
+        "day": 38,
+        "day_second": 290
+      },
+      {
+        "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+        "source": "negotiation:npc_c:op:642138000000:npc_c",
+        "us": 642138000000,
+        "status": "interpreted",
+        "peer": "npc_c",
+        "text": "かわり",
+        "event": "received",
+        "interpreted_concept": "exchange",
+        "day": 38,
+        "day_second": 2778
+      },
+      {
+        "source": "negotiation:npc_b:op:642139000000:npc_b",
+        "intent": "accept",
+        "us": 642139000000,
+        "status": "understood",
+        "peer": "npc_c",
+        "text": "いい",
+        "event": "spoken",
+        "day": 38,
+        "day_second": 2779
+      }
+    ],
+    "learner_post_learning_own_decline_spoken": [],
+    "final_word_link": {
+      "support": 1.9,
+      "used_since_sleep": false,
+      "active": true,
+      "outcome_sum": 0,
+      "outcome_samples": 0
+    },
+    "world_offer_and_resolution": [
+      {
+        "expires_us": 639678000000,
+        "negotiation_id": "npc_b:639648000000:op:639648000000:npc_b",
+        "created_us": 639648000000,
+        "round": 0,
+        "us": 639648000000,
+        "give_items": [
+          113
+        ],
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "give_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "negotiation_status": "started",
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "root_id": "npc_b:639648000000:op:639648000000:npc_b",
+        "id": "npc_b:639648000000:op:639648000000:npc_b",
+        "status": "offered",
+        "want_items": [],
+        "day": 38,
+        "day_second": 288
+      },
+      {
+        "expires_us": 639678000000,
+        "negotiation_id": "npc_b:639648000000:op:639648000000:npc_b",
+        "created_us": 639648000000,
+        "round": 0,
+        "offer_id": "npc_b:639648000000:op:639648000000:npc_b",
+        "give_items": [
+          113
+        ],
+        "us": 639650000000,
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "give_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reason": null,
+        "negotiation_status": "ended",
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "root_id": "npc_b:639648000000:op:639648000000:npc_b",
+        "id": "npc_b:639648000000:op:639648000000:npc_b",
+        "status": "declined",
+        "want_items": [],
+        "day": 38,
+        "day_second": 290
+      }
+    ],
+    "first_final_message": {
+      "intent": "decline",
+      "us": 639649000000,
+      "result": {
+        "enabled": true,
+        "understood": false,
+        "status": "unknown",
+        "packet": {
+          "id": "negotiation:npc_a:op:639649000000:npc_a",
+          "speaker": "npc_a",
+          "text": "いや",
+          "us": 639649000000
+        },
+        "concept": null
+      }
+    },
+    "second_final_message": {
+      "intent": "decline",
+      "us": 639650000000,
+      "result": {
+        "enabled": true,
+        "understood": true,
+        "status": "understood",
+        "packet": {
+          "id": "negotiation:npc_a:op:639650000000:npc_a",
+          "speaker": "npc_a",
+          "text": "いや",
+          "us": 639650000000
+        },
+        "concept": "decline"
+      }
+    },
+    "interpretation": "Day38 +289s B has an unknown received receipt and a same-source observational learned receipt with motion=shake. At +290s a distinct new A utterance is interpreted by B as decline using the new owner-local ref. This demonstrates later receiver interpretation, not B speaking its learned word, and not facial teaching completion. World resolution records declined, with no transfer. No counterfactual claim is made."
+  }
+}
