@@ -56,6 +56,9 @@ repair履歴自体には累積カウンタがなく、独立した全件coverage
 教示・本人再発話はなく、BからC/Dへの役割交代にも進まない。
 この2件は接続不能ではなく、実際に教える/保留を比較して保留を選んだケース。
 10日末もB/C/Dは拒否語を読み出せず、Aだけが「いや」を保持していた。
+後続確認では、Bの5・10日末は拒否の通信参照自体が未形成だった。
+判断側の拒否選択と、言語側の内容参照・語彙対応は区別する。
+「内容MBはあるが語だけない」と「言語側の内容参照もない」はunexpressedだけでは区別できない。
 
 ### 通常交渉：拒否したいが、言葉にできない
 
@@ -111,4 +114,7 @@ camp_tradeのcommunication_unresolvedは最終カウンタA8/B5/D3だが、両�
 今回の依頼は調査なので、接続・再実験は未実施。
 
 証拠: [communication-audit](../../experiments/simple_language/evidence/forecast-margin-10d-20261206/communication-audit/)。
-観察用スクリプトはそれぞれRUN OUTPUT_JSONを受け取る。元のinput/source/result/checkpointは不変。
+inspect_other_channels.cjsはRUN OUTPUT_JSONを受け取る。他2本は冒頭に入力と出力先を保持する。
+元のinput/source/result/checkpointは不変。
+
+後続：[表情の距離・ρ観測から確認・教示への局所接続](LW_Facial_Communication_Local_20261206.md)。通常dayへの接続は未実施。

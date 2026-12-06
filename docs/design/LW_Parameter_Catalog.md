@@ -1,5 +1,19 @@
 # 数値設定の配置と意味
 
+## 表情の距離・ρ観測と確認（局所、2026-12-06）
+
+`configured_paths/communication_expression.jl`の`COMMUNICATION_FACE_RULES`。
+距離尺度2世界単位、ρの基底0.25（ρ自体は0〜1）、粗い観測境界0.12。
+6特徴の境界は眉上げ/眉寄せ0.65、目/口の開き0.50、口角0.40、頬0.70。
+量子化の4/8段階は既存`BODY_APPEARANCE_RULES`を再利用。9形状の数値は表出の暫定原型。
+物理距離・視線・顔向き・照明で解像度を制限し、未観測を0や意味ラベルへ置換しない。
+
+`facial_communication_repair.jl`の`FACIAL_COMMUNICATION_REPAIR_RULES`は既存教示の
+初期見込み0.55、確認費用0.08、注視費用はその半分、公開会話の参照窓3秒と記録上限を共用。
+これらは主観効用・初期感覚の仮設定で、表情理解を学習済みとする値ではない。
+`configured_facial_repair_setup!`既定false、通常LW未接続。
+[局所の条件と検証](LW_Facial_Communication_Local_20261206.md)参照。
+
 ## 時間見込みの余白（2026-12-05）
 
 `src/lw/parameters.jl`の`TIME_FORECAST_RULES`。時間はシミュレーション秒。

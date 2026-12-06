@@ -133,7 +133,8 @@ function accept_compare(capture,output)
     accept_source_hash(joinpath(capture,"source/src"))==metadata["instrumented_source_hash"] || error("capture source changed")
     mkpath(output);cp(joinpath(capture,"source"),joinpath(output,"source"))
     repo=normpath(joinpath(@__DIR__,"../.."))
-    overlays=("src/lw/configured_paths/negotiation_language.jl","src/lw/configured_paths/negotiation_teaching.jl")
+    overlays=("src/lw/configured_paths/negotiation_language.jl","src/lw/configured_paths/negotiation_teaching.jl",
+        "src/lw/configured_paths/communication_expression.jl","src/lw/configured_paths/facial_communication_repair.jl")
     for file in overlays
         cp(joinpath(repo,file),joinpath(output,"source",file);force=true)
     end

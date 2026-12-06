@@ -13,6 +13,9 @@ const NEGOTIATION_REPAIR_RULES=(
     horizon_seconds=3., # 局所での向き直りと短い実演の予測範囲、物理時計の書換えには使わない。
     records=SOCIAL_VOCABULARY_TRAINING_RULES.records)
 
+include("communication_expression.jl")
+include("facial_communication_repair.jl")
+
 configured_negotiation_repair_enabled(state)=state!==nothing &&
     configured_negotiation_observation_enabled(state) && get(get(state,"negotiation_repair",D()),"enabled",false)
 
@@ -70,11 +73,15 @@ function configured_negotiation_repair_failure!(speaker,listener,w,concept,sourc
     if outcome.status=="unexpressed" && configured_negotiation_repair_enabled(speaker)
         term=findfirst(row->row.concept==concept,SOCIAL_VOCABULARY_TRAINING_TERMS)
         term===nothing && return nothing
-        configured_negotiation_repair_question!(speaker,listener["actor"],source,now,"word_search";
+        face_dispatch=configured_facial_repair_enabled(speaker) ? configured_facial_repair_stage! :
+            configured_negotiation_repair_question!
+        face_dispatch(speaker,listener["actor"],source,now,"word_search";
             motion=SOCIAL_VOCABULARY_TRAINING_TERMS[term].motion)
     elseif outcome.status in ("unknown","unresolved") && attending &&
             configured_negotiation_repair_enabled(listener) && outcome.packet!==nothing
-        configured_negotiation_repair_question!(listener,speaker["actor"],source,now,"meaning_question";
+        face_dispatch=configured_facial_repair_enabled(listener) ? configured_facial_repair_stage! :
+            configured_negotiation_repair_question!
+        face_dispatch(listener,speaker["actor"],source,now,"meaning_question";
             echo=outcome.packet.text,reference=outcome.packet.id)
     end
     nothing
