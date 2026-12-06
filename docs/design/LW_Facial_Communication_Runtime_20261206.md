@@ -465,3 +465,16 @@ julia --project=. experiments/simple_language/diary_lw_run.jl --prepare experime
 準備には上記の `diary_lw_run.jl --prepare` を使い、入力を
 `experiments/fishing/inputs/facial-communication-catch200-20261206.json` に変更する。
 実行日数は次の依頼で指定し、初期状態から開始する。1.2倍入力・過去の実験は保持する。
+
+### 2倍条件の30日開始
+
+ユーザー指定により2026-12-06 23:17 JSTに初期状態から30日を開始。
+凍結ソースは `37f2b70`、Julia 1.13.1・1スレッド、APIなし。
+catch200入力から変えたのは `config.days` の40→30だけで、全入力と凍結ハッシュを検査した。
+人4体・研修5日・既存の取引と表情repairを保持し、初期魚量60と季節再生は同じ。
+1日ごとの保存状態と `checkpoints/performance.jsonl` を残す。
+
+実験先：`C:/Users/ken_m/Documents/Codex/facial-communication-catch200-30d-20261206`。
+[開始記録](../../experiments/fishing/evidence/catch200-30d-20261206-launch.json)。
+これは開始の記録であり完了結果ではない。完了JSON、worker終了コード0、30日分の出力を確認する。
+釣りの試行/取得、加工/実食/移送/腐敗、取引、日別身体と実時間を確認対象とする。

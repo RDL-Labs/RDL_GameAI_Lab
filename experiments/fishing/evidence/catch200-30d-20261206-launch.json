@@ -1,0 +1,33 @@
+{
+  "status": "started",
+  "run_directory": "C:/Users/ken_m/Documents/Codex/facial-communication-catch200-30d-20261206",
+  "source_head": "37f2b70a797913e0768d64b18f103922295055ce",
+  "target_days": 30,
+  "started_utc": "2026-12-06T14:17:09.311",
+  "actors": [
+    "npc_a",
+    "npc_b",
+    "npc_c",
+    "npc_d"
+  ],
+  "threads": 1,
+  "fresh_initial_state": true,
+  "fishing_probability_multiplier": 2,
+  "input_sha256": "9fb4305fa38d37de65d0c7df1e9030146f8f3e07c33772eaadbe07dcf8a8c53a",
+  "input_changes_from_catch200": "config.days 40 -> 30 only; whole input equality checked",
+  "frozen_hashes_verified": true,
+  "task_name": "RDL-Julia-5568773bfd174d358418de7d38811219",
+  "checkpoint_interval_days": 1,
+  "checkpoint_timing": "checkpoints/performance.jsonl",
+  "completion_required": [
+    "completed.json",
+    "worker.exit.json exit_code 0",
+    "30 daily records"
+  ],
+  "analysis_targets": [
+    "fishing attempts and catches",
+    "fish processing, eating, transfer and spoilage",
+    "trade and facial clarification",
+    "daily body state and wall time"
+  ]
+}
