@@ -517,6 +517,7 @@ scarce局所条件はE初期果実2個・教育3日各1個・教育後補充0。
 - `src/lw/world/food_quality.jl`: `FOOD_LIFETIME_DAYS`。果実5日、未加工ドングリ360日、加工済みドングリ10日等。未加工ドングリは乾燥保管済みとする暫定世界設定（乾燥工程は省略）。既存保存ロットの期限は変更しない。
 - `src/body/digestion.jl`: 栄養組成、`NUTRIENT_TARGET`等の身体・味設定。
 - `experiments/fishing/river_scene.jl`: 地図別釣果率。世界の実験条件であり、個体の予測や感度ではない。
+- `experiments/fishing/inputs/facial-communication-catch120-20261206.json`: 次回用の世界条件として川15地点の `fishing_base_probability` を現行実験の1.2倍へ。通常6〜9.6%、好条件18/24/36%。基礎率のみで、残量・技能の作用は維持。[条件と局所検査](LW_Facial_Communication_Runtime_20261206.md#fishing-catch120)。過去入力や共通の予測初期値は変更しない。
 
 これらは配置を変えず参照先を明記した。釣り予測や身体へ重複して新しい値を作らない。
 `RS`、`SS`等の既存公開名は維持。整数／浮動小数点の型、演算順、比較の等号も維持する。
