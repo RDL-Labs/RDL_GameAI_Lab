@@ -21,7 +21,7 @@ function configured_negotiation_language_record!(state,event,now;kwargs...)
         (String(k)=>v for (k,v) in kwargs)...),SOCIAL_VOCABULARY_TRAINING_RULES.records)
 end
 
-function configured_negotiation_message!(speaker,listener,w,concept,source,now;attending=true,observation_context=nothing)
+function configured_negotiation_message!(speaker,listener,w,concept,source,now;attending=true,observation_context=nothing,conversation=nothing)
     sender_enabled=configured_negotiation_language_enabled(speaker)
     listener_enabled=configured_negotiation_language_enabled(listener)
     result(enabled,understood,status;packet=nothing,concept=nothing)=
@@ -72,8 +72,10 @@ function configured_negotiation_message!(speaker,listener,w,concept,source,now;a
     # a word for the next interaction, but cannot retroactively authorize this one.
     configured_negotiation_observe_context!(observation_context,w,packet,concept)
     if configured_negotiation_repair_enabled(speaker) || configured_negotiation_repair_enabled(listener)
-        configured_negotiation_repair_failure!(speaker,listener,w,concept,source,now,outcome;attending)
+        configured_negotiation_repair_failure!(speaker,listener,w,concept,source,now,outcome;attending,conversation)
     end
+    isdefined(@__MODULE__,:configured_facial_runtime_usage!) &&
+        configured_facial_runtime_usage!(speaker,listener,concept,source,now,outcome)
     outcome
 end
 
@@ -142,7 +144,9 @@ function configured_negotiation_execute!(items,foods,w,stores,home,states,actor,
         (understood=false,status="unavailable_participant")
     else
         configured_negotiation_message!(state,states[peer],w,concept,"negotiation:$actor:$op",now;
-            attending=attending(peer),observation_context)
+            attending=attending(peer),observation_context,
+            conversation=isdefined(@__MODULE__,:configured_facial_runtime_conversation) ?
+                configured_facial_runtime_conversation(state,peer;offer) : nothing)
     end
     receipt=if speech.understood
         execute()
@@ -182,7 +186,8 @@ function configured_negotiation_wait!(state,states,w,plan,now;attending=actor->t
             trial!==nothing ? trial["start_us"] : get(waiting,"entries",get(waiting,"day",0))
     end
     source="negotiation-wait:$(state["actor"]):$peer:$episode"
-    configured_negotiation_message!(state,states[peer],w,"wait",source,now;attending=attending(peer),observation_context)
+    configured_negotiation_message!(state,states[peer],w,"wait",source,now;attending=attending(peer),observation_context,
+        conversation="wait:"*string(episode))
 end
 
 function configured_negotiation_snapshot(state)

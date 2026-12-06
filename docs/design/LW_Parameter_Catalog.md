@@ -1,6 +1,6 @@
 # 数値設定の配置と意味
 
-## 表情の距離・ρ観測と確認（局所、2026-12-06）
+## 表情の距離・ρ観測と確認（2026-12-06）
 
 `configured_paths/communication_expression.jl`の`COMMUNICATION_FACE_RULES`。
 距離尺度2世界単位、ρの基底0.25（ρ自体は0〜1）、粗い観測境界0.12。
@@ -11,8 +11,15 @@
 `facial_communication_repair.jl`の`FACIAL_COMMUNICATION_REPAIR_RULES`は既存教示の
 初期見込み0.55、確認費用0.08、注視費用はその半分、公開会話の参照窓3秒と記録上限を共用。
 これらは主観効用・初期感覚の仮設定で、表情理解を学習済みとする値ではない。
-`configured_facial_repair_setup!`既定false、通常LW未接続。
-[局所の条件と検証](LW_Facial_Communication_Local_20261206.md)参照。
+`scene.facial_communication_repair=false`が既定。通常LWへの接続には
+`social_vocabulary_training`と`negotiation_observation_learning`が必要。
+`facial_communication_runtime.jl`の`FACIAL_COMMUNICATION_RUNTIME_RULES`は、
+参加の身体要求上限0.35を既存の語彙会議、近接距離4を作業観察、
+会話窓128秒を呼びかけから再利用する。1回の向き直り上限90度。
+身体要求は上限を超える場合に参加しない。会話窓は128秒以上で終了する。
+元の取引期限とは別で、期限を延長する値ではない。いずれも暫定の参加制御。
+[局所の条件と検証](LW_Facial_Communication_Local_20261206.md)、
+[通常接続と10日試験](LW_Facial_Communication_Runtime_20261206.md)参照。
 
 ## 時間見込みの余白（2026-12-05）
 

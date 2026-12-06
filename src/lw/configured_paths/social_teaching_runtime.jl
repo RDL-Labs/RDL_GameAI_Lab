@@ -109,17 +109,21 @@ end
 configured_teaching_runtime_enabled(station)=station!==nothing &&
     get(get(station,"social_teaching_runtime",D()),"enabled",false)
 
-# The classroom only drives classroom questions. Do not leave repair hooks ON
-# for ordinary trades outside the lesson, where no scheduler handles them yet.
+# The classroom drives its existing public questions directly. Temporarily bypass
+# facial staging, then restore the caller's independent ordinary-runtime switches.
 function configured_teaching_runtime_scope!(operation,states,actors)
     previous=Dict(actor=>get(get(states[actor],"negotiation_repair",D()),"enabled",false) for actor in actors)
+    previous_face=Dict(actor=>get(get(states[actor],"facial_communication",D()),"enabled",false) for actor in actors)
     try
         foreach(actor->configured_negotiation_repair_setup!(states[actor],true),actors)
+        foreach(actor->configured_facial_repair_setup!(states[actor],false),actors)
         operation()
     finally
         for actor in actors
             haskey(states[actor],"negotiation_repair") &&
                 (states[actor]["negotiation_repair"]["enabled"]=previous[actor])
+            haskey(states[actor],"facial_communication") &&
+                (states[actor]["facial_communication"]["enabled"]=previous_face[actor])
         end
     end
 end

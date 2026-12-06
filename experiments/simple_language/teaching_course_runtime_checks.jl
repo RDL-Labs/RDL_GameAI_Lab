@@ -183,15 +183,23 @@ const TCR_TEST_RESULT=@testset "initial teaching course in normal LW" begin
         @test course["status"]=="active" && question["status"]=="pending"
 
         # A different, later learner closing a parent does not cancel this pair.
+        # The forecast center is not a deadline: include its current margin,
+        # then supply enough unresolved work to outweigh the parent's strength.
+        function withdrawal_work(actor)
+            parent=LW.learning_parent_active(maps[actor])
+            forecast=parent["trial"]["time_forecast"]
+            forecast["upper_seconds"]+(parent["strength"]+1.)*forecast["center_seconds"]-
+                parent["trial"]["elapsed"]
+        end
         LW.learning_parent_begin!(maps[other],"parent:$other",now+3_000_000;forecast_seconds=1.,strength=1.)
-        LW.learning_parent_step!(maps[other],"parent:$other",now+4_000_000;elapsed=3.)
+        LW.learning_parent_step!(maps[other],"parent:$other",now+4_000_000;elapsed=withdrawal_work(other))
         current,plans=withdrawal_frame(now+4_000_000;excluded=learner)
         @test LW.configured_teaching_runtime_plan(station,other,now+4_000_000;
             map=maps[other],w,yaw=yaw[other],rows=Any[],frame=current)===nothing
         LW.configured_teaching_runtime_execute!(station,states,maps,w,yaw,plans,current,now+4_000_000;illumination=1.)
         @test course["status"]=="active" && question["status"]=="pending"
 
-        LW.learning_parent_step!(maps[learner],"parent:$learner",now+5_000_000;elapsed=3.)
+        LW.learning_parent_step!(maps[learner],"parent:$learner",now+5_000_000;elapsed=withdrawal_work(learner))
         current,plans=withdrawal_frame(now+5_000_000;excluded=learner)
         @test LW.configured_teaching_runtime_plan(station,learner,now+5_000_000;
             map=maps[learner],w,yaw=yaw[learner],rows=Any[],frame=current)===nothing

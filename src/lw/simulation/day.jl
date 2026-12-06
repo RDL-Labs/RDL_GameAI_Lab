@@ -154,6 +154,7 @@ include(joinpath(@__DIR__, "../configured_paths/processing_teaching.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_vocabulary_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/learning_parent.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_teaching_runtime.jl"))
+include(joinpath(@__DIR__, "../configured_paths/facial_communication_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/lateral_bias.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_learning.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_field.jl"))
@@ -688,6 +689,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     configured_social_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
     social_teaching_course=get(spec,:social_teaching_course,false)
     configured_teaching_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
+    facial_communication_repair=get(spec,:facial_communication_repair,false)
+    configured_facial_runtime_setup!(incidental_items,spec)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_setup!(incidental_items[a],
         symbol_diary_enabled;name_missing=symbol_diary_naming),IDS)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_combinations_setup!(
@@ -781,6 +784,20 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         social_training_participants=social_vocabulary_training ? configured_social_runtime_prepare!(
             incidental_items,w,processing_teacher,social_training_frame,now;eligible=social_training_eligible) : ()
         social_teaching_course && union!(social_training_participants,teaching_course_participants)
+        # 暫定固定の二者予約。身体・睡眠・作業・授業を先に保護し、近接会話の
+        # scan/restだけを通常executorへ渡す。意味理解/教示成功は予約では成立しない。
+        facial_runtime_eligible=a->teaching_awake(a) &&
+            !tasting_pending(a) && !configured_symbol_meeting_pending_busy(pending,a) &&
+            !configured_social_runtime_working(foods,mb_maps[a],a) &&
+            !(processing_teaching && configured_processing_teaching_engaged(mb_maps[a])) &&
+            !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) &&
+            (relations===nothing || get(relations[a],"aid_delivery",nothing)===nothing)
+        facial_runtime_participants=facial_communication_repair ? configured_facial_runtime_prepare!(
+            incidental_items,w,yaw,now;eligible=facial_runtime_eligible,
+            pair_available=(actor,peer)->configured_facial_runtime_pair_free(incidental_items[actor],peer,now;
+                social=states[actor],items),
+            occupied=union(Set(meeting_participants),Set(social_training_participants)),
+            visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) : ()
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()
         if house_idle_enabled
             for a in IDS
@@ -794,6 +811,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))
                 house_busy|=a in meeting_participants
                 house_busy|=a in social_training_participants
+                house_busy|=a in facial_runtime_participants
                 # 暫定固定の近接危険センサー。通行人だけでは起こさない。
                 house_sources=hazard_mode ? (dynamic_hazard_mode=="off" ? spec.hazards : dynamic_hazard_sources(hazard_world,sec+div(world_offset,1_000_000);patrol=dynamic_hazard_mode=="mixed")) : ()
                 house_t=sec+div(world_offset,1_000_000)
@@ -838,7 +856,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 shield=get(spec,:task_interrupt_shield,true),
                 need=notice===nothing ? 0. : food_anxiety(get(mb_maps[a],"food_security",nothing)),
                 progress=notice===nothing ? 0. : configured_task_progress(foods,a,fs["plan"]["action"]),
-                enabled=focus_enabled && !(a in meeting_participants) && !(a in social_training_participants) && !tasting_pending(a) && !(camp_calls && configured_camp_trade_busy(incidental_items[a])) && !(a in paused_ids) && !(a in house_paused_ids) && !(a in house_woken_ids) && !(a in sleeping_ids) && !(a in collapsed_ids)) && push!(focused_ids,a)
+                enabled=focus_enabled && !(a in meeting_participants) && !(a in social_training_participants) && !(a in facial_runtime_participants) && !tasting_pending(a) && !(camp_calls && configured_camp_trade_busy(incidental_items[a])) && !(a in paused_ids) && !(a in house_paused_ids) && !(a in house_woken_ids) && !(a in sleeping_ids) && !(a in collapsed_ids)) && push!(focused_ids,a)
         end
         focus_positions=copy(w.positions)
         wildlife!==nothing && (wildlife_previous_positions=collect(zip(wildlife.animals.x,wildlife.animals.z)))
@@ -1128,7 +1146,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     processing_feasible=food_processing_enabled && step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked",
                     processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]))
             provision_stay=false
-            if daily_delivery_enabled && !observing && !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
+            if daily_delivery_enabled && !observing && !(a in facial_runtime_participants) && !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
                 if provision_enabled && phase=="night" && at_home
                     returning=true # Existing night rest, do not start a new day goal while asleep.
                 else
@@ -1233,6 +1251,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     (teaching_lesson=configured_teaching_runtime_plan(processing_teacher,a,now;
                         map=mb_maps[a],w,yaw=yaw[a],rows=moves[a]["energy"]["rows"],frame=social_training_frame))!==nothing
                 plan=teaching_lesson
+            elseif a in facial_runtime_participants && capacity_mode=="active" &&
+                    (facial_runtime_plan=configured_facial_runtime_plan(incidental_items[a],now))!==nothing
+                plan=facial_runtime_plan
             elseif social_vocabulary_training && capacity_mode=="active" && !food_hungry &&
                     (social_lesson=configured_social_runtime_plan!(incidental_items[a],w,processing_teacher,
                         social_training_frame,yaw[a],now;participating=a in social_training_participants))!==nothing
@@ -1680,7 +1701,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             if orientation && !get(plan,"configured_observation",false) && plan["action"]=="scan" && !get(plan,"goal_arrival",false) && !get(plan,"safety",false) && !get(plan,"home_distance_confirm",false) && !haskey(plan,"mb_place") && !(general_landmarks && haskey(plan,"cue_kind")) && !haskey(plan,"mb_edge")
                 plan["scan_angle"]=orientation_scan!(sky[a],clock)
             end
-            plan["purpose_family"]=(get(plan,"symbol_meeting",false) || get(plan,"social_vocabulary_training",false)) ? nothing : returning ? "home" : "food"
+            plan["purpose_family"]=(get(plan,"symbol_meeting",false) || get(plan,"social_vocabulary_training",false) || get(plan,"facial_communication_repair",false)) ? nothing : returning ? "home" : "food"
             if mb_simulation && haskey(pending,a) && !get(plan,"configured_observation",false)
                 parent_family=pending[a].family
                 parent_target=parent_family=="home" ? home : isempty(food_targets) ? nothing : first(food_targets)
@@ -1750,6 +1771,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         social_teaching_course && configured_teaching_runtime_execute!(processing_teacher,incidental_items,mb_maps,w,
             yaw,plans,social_training_frame,now;camp_inside,relations,
             visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
+        facial_communication_repair && configured_facial_runtime_execute!(incidental_items,mb_maps,w,yaw,plans,now;
+            relations,visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
         # Capture actual held displays before ordered actions; only actors that
         # execute their planned meeting action below may speak or learn.
         meeting_frame=symbol_requested_enabled ? configured_symbol_requested_runtime_frame(processing_teacher,incidental_items,w,foods,plans,yaw,now;
@@ -2194,6 +2217,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             food_desire && food_desire_result!(mb_maps[a],plan,status,eaten_kind,meal_liking,now+1_000_000)
             mb_simulation && action in ("pickup","recover") && mb_food_contact!(mb_maps[a],plan,status,
                 food_remaining_observed,now+1_000_000,op)
+            facial_communication_repair && configured_facial_runtime_action_result!(incidental_items[a],plan,status,now)
             task_focus_record!(mb_maps[a]["task_focus"],plan,status,w.bodies[a],w.positions[a],yaw[a],phase,now,w.inventory[a],homes[a];enabled=focus_enabled,rest_enabled=get(spec,:rest_task_focus,true),pending_wait=states[a]["pending"])
             sig=(phase,leg,action,get(plan,"target",nothing),status,get(plan,"method",nothing),get(plan,"direction",nothing),get(plan,"selection_mode",nothing),get(plan,"configured_rule",nothing))
             if get(previous,a,nothing)!=sig || get(plan,"incidental_item",false)
@@ -2207,6 +2231,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 previous[a]=sig
             end
         end
+        facial_communication_repair && configured_facial_runtime_after_actions!(incidental_items)
         if symbol_requested_enabled
             configured_symbol_requested_runtime_finish!(processing_teacher,incidental_items,meeting_frame,meeting_receipts,now)
         elseif symbol_consensus_enabled
@@ -2293,6 +2318,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             social_vocabulary_training && (daily[end]["social_vocabulary_training"]=D(
                 a=>configured_social_runtime_snapshot(incidental_items[a],length(daily)) for a in IDS))
             social_teaching_course && (daily[end]["social_teaching_course"]=configured_teaching_runtime_snapshot(processing_teacher,length(daily)))
+            facial_communication_repair && (daily[end]["facial_communication_repair"]=configured_facial_runtime_snapshot(incidental_items))
             symbol_consensus_enabled && (daily[end]["symbol_consensus"]=configured_symbol_consensus_snapshot(processing_teacher))
             symbol_requested_enabled && (daily[end]["symbol_requested_meeting"]=configured_symbol_requested_runtime_snapshot(processing_teacher))
             guts!==nothing && (daily[end]["digestion"]=D(a=>digestion_snapshot(guts[a]) for a in IDS))
@@ -2341,7 +2367,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         "food_exchange"=>nothing,
         "portable_items"=>items===nothing ? nothing : item_snapshot(items),
         "cargo"=>[D("index"=>i,"source"=>dropped["origins"][i]) for i in sort(collect(keys(dropped["origins"])))])
-    merge(incidental_items===nothing ? D() : D("incidental_items"=>incidental_snapshot()),items===nothing ? D() : D("portable_items"=>item_snapshot(items)),relations===nothing ? D() : D("social_relationships"=>relation_snapshot()),guts===nothing ? D() : D("digestion"=>D(a=>digestion_snapshot(guts[a]) for a in IDS)),lateral_side=="off" ? D() : D("lateral"=>lateral_stats),D("ambient_vision"=>AmbientVision.RULE,"food_resources"=>environment["food_resources"],"wildlife"=>environment["wildlife"],"home_observation"=>configured_observation_enabled ? observation_states : nothing,"mb_map"=>mb_simulation ? mb_maps : nothing,"body_purpose"=>body_purpose ? configured_body_states : nothing,"observed_cues"=>general_landmarks ? cue_states : nothing,"shared_stock"=>shared,"shared_storage"=>shared_stores ? storage_stats : nothing,"skyline"=>skyline_mode=="off" ? nothing : skyline_states,"reposition"=>reposition ? reposition_states : nothing,"world_checkpoint"=>environment,"selection_trails"=>selection_trails ? trails : nothing,"experience_bundles"=>experience_bundles ? D(a=>bundle_snapshot(bundles[a]) for a in IDS) : nothing,"exploration_horizon"=>exploration_horizon ? horizons : nothing,"movement_inertia"=>nothing,"retired_action_paths"=>retired_action_paths,"body_field"=>body_field ? body_fields : nothing,"relation_field"=>relation_field ? relation_fields : nothing,"orientation"=>orientation ? sky : nothing,"safety_methods"=>continuous_safety ? D(a=>loop_snapshot(safety_loops[a]) for a in IDS) : nothing,"world_hazards"=>dynamic_hazard_mode!="off" ? hazard_world : nothing,"food_body"=>food_body ? D("hunger"=>hunger,"metabolic_loss"=>metabolism) : nothing,"ground_continuity"=>ground_continuity ? ground_models : nothing,"ground_perception"=>ground_perception ? ground_views : nothing,"ground_wear"=>ground_wear ? wear_snapshot(wear) : nothing,"sleep_action_models"=>sleep_actions ? action_models : nothing,"general_sleep"=>general_sleep ? general : nothing,"social_response"=>(social_response || food_body || relations!==nothing) ? response_stats : nothing,"ended_us"=>days*clock.day_us,"expired_fish"=>(foods===nothing ? 0 : foods.game.expired_fish),"initial_food"=>initial,"ground"=>sum(stock),"consumed"=>w.consumed,
+    merge(facial_communication_repair ? D("facial_communication_repair"=>configured_facial_runtime_snapshot(incidental_items)) : D(),incidental_items===nothing ? D() : D("incidental_items"=>incidental_snapshot()),items===nothing ? D() : D("portable_items"=>item_snapshot(items)),relations===nothing ? D() : D("social_relationships"=>relation_snapshot()),guts===nothing ? D() : D("digestion"=>D(a=>digestion_snapshot(guts[a]) for a in IDS)),lateral_side=="off" ? D() : D("lateral"=>lateral_stats),D("ambient_vision"=>AmbientVision.RULE,"food_resources"=>environment["food_resources"],"wildlife"=>environment["wildlife"],"home_observation"=>configured_observation_enabled ? observation_states : nothing,"mb_map"=>mb_simulation ? mb_maps : nothing,"body_purpose"=>body_purpose ? configured_body_states : nothing,"observed_cues"=>general_landmarks ? cue_states : nothing,"shared_stock"=>shared,"shared_storage"=>shared_stores ? storage_stats : nothing,"skyline"=>skyline_mode=="off" ? nothing : skyline_states,"reposition"=>reposition ? reposition_states : nothing,"world_checkpoint"=>environment,"selection_trails"=>selection_trails ? trails : nothing,"experience_bundles"=>experience_bundles ? D(a=>bundle_snapshot(bundles[a]) for a in IDS) : nothing,"exploration_horizon"=>exploration_horizon ? horizons : nothing,"movement_inertia"=>nothing,"retired_action_paths"=>retired_action_paths,"body_field"=>body_field ? body_fields : nothing,"relation_field"=>relation_field ? relation_fields : nothing,"orientation"=>orientation ? sky : nothing,"safety_methods"=>continuous_safety ? D(a=>loop_snapshot(safety_loops[a]) for a in IDS) : nothing,"world_hazards"=>dynamic_hazard_mode!="off" ? hazard_world : nothing,"food_body"=>food_body ? D("hunger"=>hunger,"metabolic_loss"=>metabolism) : nothing,"ground_continuity"=>ground_continuity ? ground_models : nothing,"ground_perception"=>ground_perception ? ground_views : nothing,"ground_wear"=>ground_wear ? wear_snapshot(wear) : nothing,"sleep_action_models"=>sleep_actions ? action_models : nothing,"general_sleep"=>general_sleep ? general : nothing,"social_response"=>(social_response || food_body || relations!==nothing) ? response_stats : nothing,"ended_us"=>days*clock.day_us,"expired_fish"=>(foods===nothing ? 0 : foods.game.expired_fish),"initial_food"=>initial,"ground"=>sum(stock),"consumed"=>w.consumed,
         "home_activity"=>home_activity_snapshot(storage_stats["home_activity"]),
         "discarded_food"=>food_waste_total(foods),"replenished_food"=>replenished,"replenishments"=>replenishments,
         "dropped_cargo"=>dropping ? D("dropped"=>dropped["dropped"],"recovered"=>dropped["recovered"],"cross_actor"=>dropped["cross_actor"],"records"=>dropped["records"],"sites"=>[D("index"=>i,"x"=>food[i].x,"z"=>food[i].z,"stock"=>stock[i],"source"=>dropped["origins"][i]) for i in sort(collect(keys(dropped["origins"])))]) : nothing,"climbing"=>climbing ? climb_stats : nothing,"running"=>running ? run_stats : nothing,"ground_effects"=>ground_mode=="flat" ? nothing : ground_stats,"safety"=>hazard_mode ? deepcopy(safety) : nothing,"repetition_pressure"=>repetition_pressure ? repetitions : nothing,"parent_breadth"=>parent_breadth ? breadth_stats : nothing,"counts"=>counts,"events"=>events,"final_agents"=>terminal,"daily"=>daily,"day_starts"=>day_starts))

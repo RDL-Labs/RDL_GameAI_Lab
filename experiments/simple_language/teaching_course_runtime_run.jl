@@ -15,7 +15,7 @@ const TEACHING_RUNTIME_FLAGS=Dict(
     # Disable its initial action/stage vocabulary together with that API course.
     "symbol_diary_combinations"=>false)
 
-function teaching_runtime_prepare(base,output,days=10)
+function teaching_runtime_prepare(base,output,days=10;additional_scene=Dict{String,Any}())
     base=abspath(base);output=abspath(output)
     isfile(joinpath(base,"completed.json")) || error("completed reference run required")
     original=diary_run_read(joinpath(base,"input.json"))
@@ -26,6 +26,9 @@ function teaching_runtime_prepare(base,output,days=10)
     prepared=deepcopy(original)
     for (key,value) in TEACHING_RUNTIME_FLAGS
         prepared["scene"][key]=value
+    end
+    for (key,value) in additional_scene
+        prepared["scene"][String(key)]=value
     end
     # The generic diary harness refuses inherited API settings unless explicitly
     # requested. Supply an API-free preparation input, then retain the REAL prior

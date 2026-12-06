@@ -3,7 +3,7 @@
 # 顔の幾何特徴だけを相手へ公開し、原因・意図・語彙参照は本人に保持する。
 # 相手の確認/注視/保留は、自分の公開会話履歴と現在の顔観測から共通選択。
 # 係数は主観効用の暫定値。将来は表出と解釈、確認の経験へ置換する。
-# 通常dayのスケジューラには未接続。局所driverがscan/ρを実行し時刻を進める。
+# 通常dayは別のopt-in runtimeがscan/ρを実行。局所driverも同じ段階を使う。
 # 相手IDは既存の会話相手対応の近似を使い、人物同定学習の統合とは扱わない。
 # 記録先: state.facial_communication。clear!は会話終了後にだけ明示的に呼ぶ。
 const FACIAL_COMMUNICATION_REPAIR_RULES=(
@@ -32,13 +32,21 @@ function configured_facial_repair_setup!(state,enabled=false)
 end
 
 function configured_facial_repair_record!(state,event,now;kwargs...)
+    if isdefined(@__MODULE__,:configured_facial_runtime_enabled) && configured_facial_runtime_enabled(state)
+        counts=get!(() -> D(),state["facial_communication"],"counts")
+        counts[event]=get(counts,event,0)+1
+    end
     item_push!(state["facial_communication"]["records"],D("event"=>event,"us"=>now,
         (String(key)=>value for (key,value) in kwargs)...),FACIAL_COMMUNICATION_REPAIR_RULES.records)
 end
 
 function configured_facial_repair_stage!(learner,peer,source,now,form;
-        motion=nothing,echo=nothing,reference=nothing)
+        motion=nothing,echo=nothing,reference=nothing,conversation=nothing)
     configured_facial_repair_enabled(learner) || return nothing
+    if isdefined(@__MODULE__,:configured_facial_runtime_enabled) && configured_facial_runtime_enabled(learner)
+        conversation=something(conversation,configured_facial_runtime_conversation(learner,peer))
+        configured_facial_runtime_stage_allowed!(learner,peer,now,conversation) || return nothing
+    end
     face_control=learner["facial_communication"]
     # Repeated unavailable operations cannot reopen a held/deferred episode.
     face_control["pending"]===nothing || return nothing
@@ -49,6 +57,7 @@ function configured_facial_repair_stage!(learner,peer,source,now,form;
         "peer"=>String(peer),"source"=>String(source),"phase"=>"face","status"=>"pending",
         "last_us"=>now,"last_result"=>nothing,"decision_signature"=>nothing)
     configured_facial_repair_record!(learner,"face_held",now;display=face_display)
+    isdefined(@__MODULE__,:configured_facial_runtime_staged!) && configured_facial_runtime_staged!(learner,conversation)
     nothing
 end
 
@@ -104,7 +113,7 @@ end
 
 function configured_facial_repair_step!(learner,states,maps,w,yaw,now;
         rho=0.,attending=actor->true,illumination=AmbientVision.illumination(w.seconds),
-        visual_obstacles=w.obstacles,lighting=nothing)
+        visual_obstacles=w.obstacles,lighting=nothing,relations=nothing)
     face_result(status;plan=nothing,learned=false)=(;status,plan,learned)
     configured_facial_repair_enabled(learner) || return face_result("disabled")
     face_pending=learner["facial_communication"]["pending"]
@@ -134,7 +143,7 @@ function configured_facial_repair_step!(learner,states,maps,w,yaw,now;
         face_existing_question===nothing && return face_finish("repair_missing";terminal=true)
         face_existing_question["reaction"].id==face_expected_question || return face_finish("repair_busy")
         face_step=configured_negotiation_repair_step!(learner,states,maps,w,yaw,now;
-            attending,illumination,visual_obstacles,lighting)
+            attending,illumination,visual_obstacles,lighting,relations)
         face_terminal=get(learner["negotiation_repair"]["pending"],"status","pending")!="pending"
         return face_finish(face_step.status;plan=face_step.plan,learned=face_step.learned,terminal=face_terminal)
     end

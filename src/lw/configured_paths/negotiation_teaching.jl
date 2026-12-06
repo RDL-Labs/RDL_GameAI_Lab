@@ -3,7 +3,7 @@
 # 教える/見送るは本人の関係・会話継続見込み・身体負担から共通選択。係数は仮設定。
 # 語形は教師本人のMBのみ。公開motion/教師自身の発話を使い、学習者のprivate intent/refを読まない。
 # 教示は同意/取引実行ではない。元通信結果は固定し、新しい本人の再発話でのみ交渉を進める。
-# 通常LWの毎tick教示スケジュールは未接続。局所driverがscanを実施して次時刻へ進める。
+# 通常LWはfacial_communication_repairの明示ON時のみ別runtimeが会話を進める。
 # 将来は自発的な確認・共同注意・所要時間の見込みへ置換。記録は本人.negotiation_repair。
 const NEGOTIATION_REPAIR_RULES=(
     expected_understanding=.55, # 語を教える初期見込み。SYMBOL_REPAIR_LOCAL.peer_expectedと同尺度。
@@ -34,6 +34,10 @@ function configured_negotiation_repair_setup!(state,enabled=false)
 end
 
 function configured_negotiation_repair_record!(state,event,now;kwargs...)
+    if isdefined(@__MODULE__,:configured_facial_runtime_enabled) && configured_facial_runtime_enabled(state)
+        counts=get!(() -> D(),state["negotiation_repair"],"counts")
+        counts[event]=get(counts,event,0)+1
+    end
     item_push!(state["negotiation_repair"]["records"],D("event"=>event,"us"=>now,
         (String(k)=>v for (k,v) in kwargs)...),NEGOTIATION_REPAIR_RULES.records)
 end
@@ -65,7 +69,7 @@ function configured_negotiation_repair_question!(learner,peer,source,now,form;
 end
 
 function configured_negotiation_repair_failure!(speaker,listener,w,concept,source,now,outcome;
-        attending=true)
+        attending=true,conversation=nothing)
     configured_negotiation_repair_enabled(speaker) || configured_negotiation_repair_enabled(listener) || return nothing
     # Deafness, sleep, bodily inability and interpreter-busy are not unknown meanings.
     haskey(w.bodies,speaker["actor"]) && haskey(w.bodies,listener["actor"]) &&
@@ -76,13 +80,15 @@ function configured_negotiation_repair_failure!(speaker,listener,w,concept,sourc
         face_dispatch=configured_facial_repair_enabled(speaker) ? configured_facial_repair_stage! :
             configured_negotiation_repair_question!
         face_dispatch(speaker,listener["actor"],source,now,"word_search";
-            motion=SOCIAL_VOCABULARY_TRAINING_TERMS[term].motion)
+            motion=SOCIAL_VOCABULARY_TRAINING_TERMS[term].motion,
+            (configured_facial_repair_enabled(speaker) ? (;conversation) : (;))...)
     elseif outcome.status in ("unknown","unresolved") && attending &&
             configured_negotiation_repair_enabled(listener) && outcome.packet!==nothing
         face_dispatch=configured_facial_repair_enabled(listener) ? configured_facial_repair_stage! :
             configured_negotiation_repair_question!
         face_dispatch(listener,speaker["actor"],source,now,"meaning_question";
-            echo=outcome.packet.text,reference=outcome.packet.id)
+            echo=outcome.packet.text,reference=outcome.packet.id,
+            (configured_facial_repair_enabled(listener) ? (;conversation) : (;))...)
     end
     nothing
 end
