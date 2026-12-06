@@ -1,0 +1,888 @@
+{
+  "schema": "facial-learned-decline-trace-v1",
+  "run_root": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-10d-20261206",
+  "result_path": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-lw-10d-20261206\\run\\result.json",
+  "result_sha256": "392192eb5aa99f4fd98df7abbf9b9bd523f60323104301dc20d5b36d804cd3a3",
+  "analysis_path": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-lw-10d-20261206\\analysis\\facial-communication.json",
+  "day_us": 17280000000,
+  "conclusion": {
+    "ordinary_facial_learning_episodes": 1,
+    "learner": "npc_d",
+    "teacher": "npc_a",
+    "learned_word": "いや",
+    "learned_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+    "spontaneous_exact_word_ref_reuse": 0,
+    "interpretation": "Actual absence of later decline/いや use, not a missing-record or ref-mapping failure.",
+    "word_retained_through_day": 10,
+    "original_failure_preserved": true
+  },
+  "episode": {
+    "source": "negotiation:npc_d:op:121729000000:npc_d",
+    "first_successful_use": null,
+    "counts": {
+      "learned": 1,
+      "inspecting": 1,
+      "questioned": 1,
+      "orienting": 2,
+      "teaching_selected": 1
+    },
+    "created_us": 121729000000,
+    "question_source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "learner": "npc_d",
+    "last_status": "learned",
+    "noticed_us": 121732000000,
+    "last_us": 121737000000,
+    "lesson_source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "form": "word_search",
+    "learned_word": "いや",
+    "conversation_key": "offer:npc_d:121727000000:op:121727000000:npc_d",
+    "learned_ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+    "learned_us": 121737000000,
+    "origin": "ordinary",
+    "demonstrated_us": 121737000000,
+    "finished_us": 121737000000,
+    "first_fresh_use": null,
+    "id": "communication-face:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "status": "learned",
+    "peer": "npc_a",
+    "actor": "npc_d",
+    "day": 8,
+    "learned_day": 8,
+    "original_receipt_retained": true,
+    "original": {
+      "actor": "npc_d",
+      "event": "unexpressed",
+      "source": "negotiation:npc_d:op:121729000000:npc_d",
+      "peer": "npc_a",
+      "us": 121729000000,
+      "text": null,
+      "status": "unexpressed",
+      "intent": "decline",
+      "day": 8
+    },
+    "learning": {
+      "actor": "npc_d",
+      "source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "us": 121737000000,
+      "text": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "day": 8
+    },
+    "stages": {
+      "held": true,
+      "noticed": true,
+      "inspecting": true,
+      "confirmed": true,
+      "teaching_selected": true,
+      "demonstrated": true,
+      "learned": true
+    },
+    "reuse": {
+      "first_exact_own_ref_use": null,
+      "first_successful_exact_own_ref_use": null,
+      "first_successful_ordinary_exact_own_ref_use": null,
+      "same_word_spoken_without_retained_ref": [],
+      "runtime_receipts_rejected": []
+    }
+  },
+  "timeline": [
+    {
+      "kind": "failed_decline",
+      "us": 121729000000,
+      "day": 8,
+      "day_second": 769,
+      "actor": "npc_d",
+      "peer": "npc_a",
+      "source": "negotiation:npc_d:op:121729000000:npc_d",
+      "status": "unexpressed"
+    },
+    {
+      "kind": "face_noticed",
+      "us": 121732000000,
+      "day": 8,
+      "day_second": 772,
+      "actor": "npc_a",
+      "peer": "npc_d",
+      "episode_id": "communication-face:negotiation:npc_d:op:121729000000:npc_d:npc_d"
+    },
+    {
+      "kind": "repair_receipt",
+      "actor": "npc_d",
+      "event": "question",
+      "us": 121733000000,
+      "day": 8,
+      "form": "word_search",
+      "day_second": 773
+    },
+    {
+      "kind": "repair_receipt",
+      "actor": "npc_d",
+      "event": "orienting",
+      "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "us": 121734000000,
+      "day": 8,
+      "day_second": 774
+    },
+    {
+      "kind": "repair_receipt",
+      "actor": "npc_d",
+      "event": "orienting",
+      "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "us": 121735000000,
+      "day": 8,
+      "day_second": 775
+    },
+    {
+      "kind": "repair_receipt",
+      "actor": "npc_a",
+      "event": "choice",
+      "source": "teaching-choice:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "us": 121736000000,
+      "day": 8,
+      "choice": "teach",
+      "day_second": 776
+    },
+    {
+      "kind": "repair_receipt",
+      "actor": "npc_d",
+      "event": "teaching_selected",
+      "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "us": 121736000000,
+      "day": 8,
+      "day_second": 776
+    },
+    {
+      "kind": "repair_receipt",
+      "actor": "npc_a",
+      "event": "demonstrated",
+      "source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "peer": "npc_d",
+      "us": 121737000000,
+      "text": "いや",
+      "day": 8,
+      "day_second": 777
+    },
+    {
+      "kind": "repair_receipt",
+      "actor": "npc_d",
+      "event": "learned",
+      "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "us": 121737000000,
+      "day": 8,
+      "day_second": 777
+    },
+    {
+      "kind": "observational_learning_receipt",
+      "actor": "npc_d",
+      "event": "learned",
+      "source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "peer": "npc_a",
+      "us": 121737000000,
+      "text": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "day": 8,
+      "day_second": 777
+    },
+    {
+      "kind": "later_learner_channel_receipt",
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:121738000000:npc_d",
+      "intent": "accept",
+      "us": 121738000000,
+      "status": "understood",
+      "peer": "npc_a",
+      "text": "いい",
+      "event": "spoken",
+      "day": 8,
+      "day_second": 778
+    },
+    {
+      "kind": "later_learner_channel_receipt",
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:131884000000:npc_d",
+      "intent": "exchange",
+      "us": 131884000000,
+      "status": "understood",
+      "peer": "npc_b",
+      "text": "かわり",
+      "event": "spoken",
+      "day": 8,
+      "day_second": 10924
+    }
+  ],
+  "source_chain": {
+    "origin": "ordinary",
+    "learner": "npc_d",
+    "teacher": "npc_a",
+    "source": "negotiation:npc_d:op:121729000000:npc_d",
+    "day": 8,
+    "original": {
+      "actor": "npc_d",
+      "event": "unexpressed",
+      "source": "negotiation:npc_d:op:121729000000:npc_d",
+      "peer": "npc_a",
+      "us": 121729000000,
+      "text": null,
+      "status": "unexpressed",
+      "intent": "decline",
+      "day": 8
+    },
+    "original_speaker_receipt": null,
+    "observer_source_intent": "decline",
+    "facial_episode_id": "communication-face:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "question_source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "lesson_source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+    "repair": [
+      {
+        "actor": "npc_d",
+        "event": "question",
+        "us": 121733000000,
+        "day": 8,
+        "form": "word_search"
+      },
+      {
+        "actor": "npc_d",
+        "event": "orienting",
+        "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+        "us": 121734000000,
+        "day": 8
+      },
+      {
+        "actor": "npc_d",
+        "event": "orienting",
+        "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+        "us": 121735000000,
+        "day": 8
+      },
+      {
+        "actor": "npc_a",
+        "event": "choice",
+        "source": "teaching-choice:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+        "us": 121736000000,
+        "day": 8,
+        "choice": "teach"
+      },
+      {
+        "actor": "npc_d",
+        "event": "teaching_selected",
+        "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+        "us": 121736000000,
+        "day": 8
+      },
+      {
+        "actor": "npc_a",
+        "event": "demonstrated",
+        "source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+        "peer": "npc_d",
+        "us": 121737000000,
+        "text": "いや",
+        "day": 8
+      },
+      {
+        "actor": "npc_d",
+        "event": "learned",
+        "source": "negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+        "us": 121737000000,
+        "day": 8
+      }
+    ],
+    "observational_outcomes": [
+      {
+        "actor": "npc_d",
+        "event": "learned",
+        "source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+        "peer": "npc_a",
+        "us": 121737000000,
+        "text": "いや",
+        "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+        "day": 8
+      }
+    ],
+    "learning": {
+      "actor": "npc_d",
+      "event": "learned",
+      "source": "negotiation-lesson:negotiation-question:negotiation:npc_d:op:121729000000:npc_d:npc_d",
+      "peer": "npc_a",
+      "us": 121737000000,
+      "text": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "day": 8
+    },
+    "reuse": {
+      "first_exact_own_ref_use": null,
+      "first_successful_exact_own_ref_use": null,
+      "first_successful_ordinary_exact_own_ref_use": null,
+      "same_word_spoken_without_retained_ref": [],
+      "runtime_receipts_rejected": []
+    }
+  },
+  "original_final_message": {
+    "intent": "decline",
+    "us": 121729000000,
+    "result": {
+      "enabled": true,
+      "understood": false,
+      "status": "unexpressed",
+      "packet": null,
+      "concept": null
+    }
+  },
+  "retention": [
+    {
+      "day": 7,
+      "saved_nameable_decline": null,
+      "word": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "word_present": false,
+      "ref_link": null,
+      "forgetting": {
+        "reviews": 7,
+        "last_day": 6,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 6,
+        "unexpressed": 5,
+        "spoken": 11
+      },
+      "response_selection_sequence": 0
+    },
+    {
+      "day": 8,
+      "saved_nameable_decline": "いや",
+      "word": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "word_present": true,
+      "ref_link": {
+        "support": 1,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "forgetting": {
+        "reviews": 8,
+        "last_day": 7,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 9,
+      "saved_nameable_decline": "いや",
+      "word": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "word_present": true,
+      "ref_link": {
+        "support": 0.95,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "forgetting": {
+        "reviews": 9,
+        "last_day": 8,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    },
+    {
+      "day": 10,
+      "saved_nameable_decline": "いや",
+      "word": "いや",
+      "ref": "npc_d:symbol-target:communication:fd5f8cbed3d05d63b3076b2d1fb011a3d1dbefed44211503bde4de377258b395",
+      "word_present": true,
+      "ref_link": {
+        "support": 0.9025,
+        "used_since_sleep": false,
+        "active": true,
+        "outcome_sum": 0,
+        "outcome_samples": 0
+      },
+      "forgetting": {
+        "reviews": 10,
+        "last_day": 9,
+        "forgotten_links": 0
+      },
+      "negotiation_counts": {
+        "received": 9,
+        "unexpressed": 6,
+        "spoken": 15
+      },
+      "response_selection_sequence": 2
+    }
+  ],
+  "post_learning_learner_channel_receipts": [
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:121738000000:npc_d",
+      "intent": "accept",
+      "us": 121738000000,
+      "status": "understood",
+      "peer": "npc_a",
+      "text": "いい",
+      "event": "spoken",
+      "day": 8,
+      "day_second": 778
+    },
+    {
+      "actor": "npc_d",
+      "source": "negotiation:npc_d:op:131884000000:npc_d",
+      "intent": "exchange",
+      "us": 131884000000,
+      "status": "understood",
+      "peer": "npc_b",
+      "text": "かわり",
+      "event": "spoken",
+      "day": 8,
+      "day_second": 10924
+    }
+  ],
+  "post_learning_receiver_receipts_for_learner_speech": [
+    {
+      "actor": "npc_b",
+      "interpreted_ref": "npc_b:symbol-target:communication:ab27b729d9cc4cb1c00960700446924159e9298d0f952aee3d55408b8e0b1b71",
+      "source": "negotiation:npc_d:op:131884000000:npc_d",
+      "us": 131884000000,
+      "status": "interpreted",
+      "peer": "npc_d",
+      "text": "かわり",
+      "event": "received",
+      "interpreted_concept": "exchange",
+      "day": 8,
+      "day_second": 10924
+    },
+    {
+      "actor": "npc_a",
+      "interpreted_ref": "npc_a:symbol-target:communication:c125d0397b605657bc89340953f5f2897a7e00a9b7d3474fa53720c8ccbbb3e3",
+      "source": "negotiation:npc_d:op:121738000000:npc_d",
+      "us": 121738000000,
+      "status": "interpreted",
+      "peer": "npc_d",
+      "text": "いい",
+      "event": "received",
+      "interpreted_concept": "accept",
+      "day": 8,
+      "day_second": 778
+    }
+  ],
+  "post_learning_decline_attempts": [],
+  "post_learning_learned_word_receipts": [],
+  "other_actors_later_communication_attempts_to_learner": [],
+  "later_new_world_offers_to_learner": [],
+  "actual_world_offer_and_transfer_records": [
+    {
+      "expires_us": 121757000000,
+      "negotiation_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "created_us": 121727000000,
+      "round": 0,
+      "us": 121727000000,
+      "give_items": [],
+      "proposer": "npc_d",
+      "target": "npc_a",
+      "give_food": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negotiation_status": "started",
+      "want_food": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "id": "npc_d:121727000000:op:121727000000:npc_d",
+      "status": "offered",
+      "want_items": [],
+      "day": 8,
+      "day_second": 767
+    },
+    {
+      "expires_us": 121757000000,
+      "negotiation_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "created_us": 121727000000,
+      "round": 0,
+      "offer_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "give_items": [],
+      "us": 121728000000,
+      "proposer": "npc_d",
+      "target": "npc_a",
+      "give_food": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": "countered",
+      "negotiation_status": "mismatch",
+      "want_food": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "root_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "id": "npc_d:121727000000:op:121727000000:npc_d",
+      "status": "declined",
+      "want_items": [],
+      "day": 8,
+      "day_second": 768
+    },
+    {
+      "expires_us": 121757000000,
+      "negotiation_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "created_us": 121728000000,
+      "round": 1,
+      "us": 121728000000,
+      "give_items": [],
+      "target": "npc_d",
+      "proposer": "npc_a",
+      "give_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negotiation_status": "adjusted",
+      "want_food": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counter_of": "npc_d:121727000000:op:121727000000:npc_d",
+      "root_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "id": "npc_a:121728000000:op:121728000000:npc_a",
+      "status": "offered",
+      "want_items": [],
+      "day": 8,
+      "day_second": 768
+    },
+    {
+      "expires_us": 121757000000,
+      "negotiation_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "created_us": 121728000000,
+      "round": 1,
+      "offer_id": "npc_a:121728000000:op:121728000000:npc_a",
+      "give_items": [],
+      "us": 121738000000,
+      "target": "npc_d",
+      "proposer": "npc_a",
+      "give_food": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reason": null,
+      "negotiation_status": "agreed",
+      "want_food": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counter_of": "npc_d:121727000000:op:121727000000:npc_d",
+      "root_id": "npc_d:121727000000:op:121727000000:npc_d",
+      "id": "npc_a:121728000000:op:121728000000:npc_a",
+      "status": "exchanged",
+      "want_items": [],
+      "day": 8,
+      "day_second": 778
+    }
+  ],
+  "learner_social_response_and_offer_records": [
+    {
+      "source": "items:response:npc_d:121729000000",
+      "partner": "npc_a",
+      "reason": "language_unexpressed",
+      "us": 121729000000,
+      "status": "communication_unresolved",
+      "action": "item_decline",
+      "day": 8,
+      "day_second": 769
+    },
+    {
+      "source": "items:response:npc_d:121738000000",
+      "partner": "npc_a",
+      "expected": 0.1563615854222665,
+      "us": 121738000000,
+      "actual": 0.1563615854222665,
+      "reason": null,
+      "necessity": {
+        "relief": 0,
+        "purpose": "food_security",
+        "required": false,
+        "before": 0
+      },
+      "subjective_gain": 0.1563615854222665,
+      "terms": {
+        "give_food": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "give_items": [],
+        "want_items": [],
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "counter_of": null,
+      "exchange_evidence": {
+        "failures": 0.36787944117144233,
+        "successes": 0
+      },
+      "status": "exchanged",
+      "action": "item_accept",
+      "use_transition": {
+        "correction": 0.40561581513651646,
+        "before": {
+          "value": 4.997820217775571,
+          "goal": 8
+        },
+        "after": {
+          "value": 4.997820217775571,
+          "goal": 8
+        }
+      },
+      "day": 8,
+      "day_second": 778
+    },
+    {
+      "source": "items:offer:npc_d:131884000000",
+      "partner": "npc_b",
+      "expected": -0.0010000000000000009,
+      "us": 131884000000,
+      "actual": 0,
+      "reason": "partner_unavailable",
+      "necessity": {
+        "relief": 0,
+        "purpose": "food_security",
+        "required": false,
+        "before": 0.287077723838534
+      },
+      "subjective_gain": 0.14799999999999996,
+      "terms": {
+        "give_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "give_items": [
+          103
+        ],
+        "want_items": [],
+        "want_food": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "counter_of": null,
+      "exchange_evidence": {
+        "failures": 0,
+        "successes": 0
+      },
+      "status": "unavailable",
+      "action": "item_offer",
+      "use_transition": {
+        "correction": 0,
+        "before": {
+          "value": 2.020377405890836,
+          "goal": 1
+        },
+        "after": {
+          "value": 2.020377405890836,
+          "goal": 1
+        }
+      },
+      "day": 8,
+      "day_second": 10924
+    }
+  ],
+  "coverage": {
+    "learner_receipt_coverage": [
+      {
+        "actor": "npc_d",
+        "scope": "channel",
+        "events": {
+          "received": {
+            "cumulative": 9,
+            "saved_unique": 9,
+            "missing_records": 0,
+            "complete": true
+          },
+          "spoken": {
+            "cumulative": 15,
+            "saved_unique": 15,
+            "missing_records": 0,
+            "complete": true
+          },
+          "unexpressed": {
+            "cumulative": 6,
+            "saved_unique": 6,
+            "missing_records": 0,
+            "complete": true
+          }
+        }
+      },
+      {
+        "actor": "npc_d",
+        "scope": "repair",
+        "events": {
+          "learned": {
+            "cumulative": 4,
+            "saved_unique": 4,
+            "missing_records": 0,
+            "complete": true
+          },
+          "orienting": {
+            "cumulative": 8,
+            "saved_unique": 8,
+            "missing_records": 0,
+            "complete": true
+          },
+          "question": {
+            "cumulative": 4,
+            "saved_unique": 4,
+            "missing_records": 0,
+            "complete": true
+          },
+          "teaching_selected": {
+            "cumulative": 4,
+            "saved_unique": 4,
+            "missing_records": 0,
+            "complete": true
+          }
+        }
+      },
+      {
+        "actor": "npc_d",
+        "scope": "observation",
+        "events": {
+          "learned": {
+            "cumulative": 5,
+            "saved_unique": 5,
+            "missing_records": 0,
+            "complete": true
+          },
+          "unattended": {
+            "cumulative": 8,
+            "saved_unique": 8,
+            "missing_records": 0,
+            "complete": true
+          },
+          "unobserved": {
+            "cumulative": 2,
+            "saved_unique": 2,
+            "missing_records": 0,
+            "complete": true
+          }
+        }
+      }
+    ],
+    "learner_episode_coverage": {
+      "actor": "npc_d",
+      "present": true,
+      "cumulative_counts": {
+        "questioned": 1,
+        "action_scan_performed": 6,
+        "learned": 1,
+        "action_rest_performed": 8,
+        "finished": 6,
+        "steps": 6,
+        "unnoticed": 5,
+        "teaching_selected": 1,
+        "inspecting": 1,
+        "episodes": 6
+      },
+      "episodes_saved": 6,
+      "episodes_expected": 6,
+      "episodes_missing": 0,
+      "episodes_complete": true
+    },
+    "post_learning_count_deltas": {
+      "received": 0,
+      "spoken": 0,
+      "unexpressed": 0
+    },
+    "no_new_response_selections_days_9_10": true
+  },
+  "notes": [
+    "This is a read-only derivation from frozen saved results; no simulation, source change or replay was performed.",
+    "Day8 +769s failed decline remained unexpressed. Learning occurred at +777s; +778s used a different known word, いい, for a newly selected acceptance.",
+    "The +778s exchange is supported by a separate world receipt; it is not counted as learned-decline reuse or as proof the new word caused a transfer.",
+    "The only other later learner negotiation utterance was かわり at day8 +10924s. Days9/10 channel counters and response sequence remained unchanged.",
+    "Exact own decline ref remains active and nameable: day8 support1, day9 .95, day10 .9025. Full learner channel receipts match cumulative counters.",
+    "Absent face detail trace buffers do not undermine this result: episode summaries, original/new language receipts, and lexical readouts are separate retained evidence."
+  ]
+}
