@@ -1804,6 +1804,14 @@ travel_cost=.12、home_value=.2、arrival=.48。安全な中央火の初期知�
 [10日接続条件](LW_Fire_Rest_10d_20261128.md)。
 # 食事共通評価（2026-11-29）
 
+2026-12-06取得食材見込み: `scene.food_owned_outlook=true`が既定、`food_desire`内で使用。
+`OWNED_FOOD_REVIEW_RULE`: `review_us=64_000_000`（既存の食品観測と同じ64秒）、
+`history_limit=16`（診断履歴上限）、`loss_gain=1.0`（記憶した1食分のエネルギー＋既知入手努力を
+食事効用へ変換する暫定倍率）。判断や摂食を固定する値ではない。
+在庫・設備へのアクセス変化時と実選択前は更新し、候補不能時は間隔内再利用する。
+既存`food_expiry_forecast`の共有消費枠、`food_storage_survival`の本人の保存率を共用。
+詳細は[魚の追跡と取得食材見込み](LW_Facial_Communication_Runtime_20261206.md#owned-food-outlook)。
+
 scene.meal_goalは既定false。src/lw/decision/meal_goal.jlのMEAL_GOAL_RULEは
 診断記録上限64を保持。味・要求の尺度は既存food_desireのものを使う。
 詳細は[LW_Meal_Odor_Connection_20261129.md](LW_Meal_Odor_Connection_20261129.md)。

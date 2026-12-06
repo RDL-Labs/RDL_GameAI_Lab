@@ -1,0 +1,85 @@
+{
+  "base_head": "99b7408",
+  "completed": true,
+  "passed": true,
+  "results": [
+    {
+      "path": "experiments/fishing/owned_food_outlook_checks.jl",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 24.454999923706055,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\1.log"
+    },
+    {
+      "path": "experiments/fishing/owned_food_review_checks.jl",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 22.038000106811523,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\2.log"
+    },
+    {
+      "path": "experiments/rock_gate/food_desire_checks.jl",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 20.98900008201599,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\3.log"
+    },
+    {
+      "path": "experiments/body_macronutrients/pending_meal_plan_checks.jl",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 14.60099983215332,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\4.log"
+    },
+    {
+      "path": "experiments/fishing/expiry_forecast_checks.jl",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 24.27900004386902,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\5.log"
+    },
+    {
+      "path": "experiments/fishing/disposal_loss_checks.jl",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 26.55900001525879,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\6.log"
+    },
+    {
+      "path": "experiments/social_relationships/stock_outlook_integration_checks.jl",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 51.625,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\7.log"
+    },
+    {
+      "path": "test/ci/run.jl",
+      "arguments": [
+        "core"
+      ],
+      "exit_code": 0,
+      "seconds": 159.9960000514984,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\8.log"
+    },
+    {
+      "path": "experiments/rock_gate/checkpoint_checks.jl",
+      "arguments": [
+        "experiments/rock_gate/evidence/staged-world/input.json"
+      ],
+      "exit_code": 0,
+      "seconds": 548.228000164032,
+      "log": "C:/Users/ken_m/Documents/Codex/owned-food-checks-20261206\\9.log"
+    }
+  ],
+  "final_pure_recheck": {
+    "path": "experiments/fishing/owned_food_outlook_checks.jl",
+    "passed": 52,
+    "failed": 0,
+    "reason": "Added preparation source-survival day-boundary checks",
+    "sha256": "b857304e17f1e151b4746007f10ea57122e7332f92e5c6c33f27e47f91519630"
+  },
+  "integration_checks": 23,
+  "core_scripts": 9,
+  "catalog_entries": 116,
+  "limits": "Local checks; no long-run spoilage prevention or speed claim."
+}

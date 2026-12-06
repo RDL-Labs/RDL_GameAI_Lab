@@ -328,6 +328,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     food_desire=get(spec,:food_desire,mb_simulation && get(spec,:typed_food,false))
     check(food_desire isa Bool && (!food_desire || (mb_simulation && basic_loop && get(spec,:typed_food,false))),"food_desire_requires_typed_mb")
     check(food_processing_enabled isa Bool,"food_processing_must_be_bool")
+    check(get(spec,:food_owned_outlook,true) isa Bool,"food_owned_outlook_must_be_bool")
     post_return_idle=get(spec,:post_return_idle,false)
     post_return_meal=get(spec,:post_return_meal,false)
     house_idle_enabled=get(spec,:personal_house_idle,false)
@@ -589,6 +590,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     home_activity_attach!(storage_stats,w.positions,spec.home,start_sec*1_000_000)
     for a in IDS;mb_maps[a]["trade_use_outlook"]=get(spec,:trade_use_outlook,false);mb_maps[a]["trade_stock_outlook"]=get(spec,:trade_stock_outlook,false);end
     for a in IDS;mb_maps[a]["meal_goal_enabled"]=get(spec,:meal_goal,false);end
+    for a in IDS;mb_maps[a]["owned_food_outlook_enabled"]=get(spec,:food_owned_outlook,true);end
     for a in IDS;mb_maps[a]["food_search_resistance_enabled"]=get(spec,:mb_food_search_resistance,true);end
     function process_sleep!(a,now,day,action,status)
                 cycle=learning[a]["sleep"]["cycle"]

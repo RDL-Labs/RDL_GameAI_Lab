@@ -4,6 +4,8 @@ include("food_aroma.jl")
 include("store_odor.jl")
 include("meal_goal.jl")
 include("../game_rules/fresh_food.jl")
+include("owned_food_outlook.jl")
+include("owned_food_review.jl")
 food_desire_state()=D("intent"=>nothing,"next_us"=>0,"records"=>Any[])
 function food_desire_record!(state,row)
  push!(state["records"],row);length(state["records"])>64 && popfirst!(state["records"])
@@ -172,7 +174,7 @@ function food_use_forecast(map,foods,actor,kind,prepared,gut,reserve,facilities,
  liking=food_expected_taste(map,output,gut,reserve;quality,fresh_strength)
  (;output,cost,skill,quality,liking)
 end
-function food_desire_candidates(map,foods,a,gut,reserve,at_home,stores,facilities,position;processing=true,items=nothing)
+function food_desire_candidates(map,foods,a,gut,reserve,at_home,stores,facilities,position;processing=true,items=nothing,owned_outlook=nothing)
  candidates=Any[];pressure=5food_eating_demand(gut,reserve)
  for kind in RDLBody.FOOD_KIND_IDS, source_quality in 1:4
   held=food_held_quality(foods,a,kind,source_quality)
@@ -208,11 +210,19 @@ function food_desire_candidates(map,foods,a,gut,reserve,at_home,stores,facilitie
    loss_risk=1-food_storage_survival(map,kind,1)
    usable_before_deadline=(!prepared || RDLBody.FOOD_PROCESS_TICKS[kind]<(clock.day_us-mod(clock.now,clock.day_us))/1e6)
    loss_relief=usable_before_deadline ? loss_risk*(.5+1.5urgency)*(1+max(0.,liking)) : 0.
+   # Compare the stock left after this meal with holding it. The eating budget
+   # is shared by all owned food; consuming fruit also uses an opportunity that
+   # could have been used for fish. Replace, never add to, the legacy urgency.
+   owned_change=owned_outlook===nothing ? nothing : owned_food_consumption_delta(owned_outlook,kind)
+   if owned_change!==nothing
+    loss_relief=usable_before_deadline ? OWNED_FOOD_REVIEW_RULE.loss_gain*owned_change["known_loss_relief"] : 0.
+   end
    method="meal:$(kind):$(prepared)"*(source_quality==2 ? "" : ":q$source_quality")
    salted && (method*=":salt")
    push!(candidates,D("salt_id"=>salted ? salt_id : nothing,"method"=>method,"priority"=>field.expected+loss_relief,"expiry_relief"=>loss_relief,"loss_risk"=>loss_risk,
     "raw_kind"=>kind,"food_kind"=>output,"prepare"=>prepared,"expected_liking"=>liking,"aroma_bonus"=>aroma_bonus,"cost"=>cost,
     "source_quality"=>source_quality,"quality"=>quality,"skill_forecast"=>skill))
+   owned_change!==nothing && (candidates[end]["owned_food_change"]=owned_change)
    if meal_goal_enabled(map)
     goal=meal_goal_value(map,output,quality,gut,reserve;cost,delay_seconds=prepared ? RDLBody.FOOD_PROCESS_TICKS[kind] : 0.)
     candidates[end]["priority"]=goal.expected+loss_relief+aroma_bonus
@@ -243,6 +253,9 @@ function food_desire_plan!(map,loop,foods,a,gut,body,at_home,stores,facilities,p
   requested=requested && food_eating_demand(gut,body_energy(body))>0
  end
  state=get!(food_desire_state,map,"food_desire")
+ # Future owned-food use remains visible even after pending digestion satisfies
+ # the immediate request. It is a forecast, not a new eating/processing order.
+ owned_outlook=owned_food_review!(map,foods,a,gut,body,at_home,stores,facilities,position,now;processing,items)
  intent=state["intent"]
  if intent===nothing
   now>=state["next_us"] || return nothing
@@ -250,7 +263,15 @@ function food_desire_plan!(map,loop,foods,a,gut,body,at_home,stores,facilities,p
       any(k->food_condition_aversion(map,k)>0 && (k in foods.inventory[a] || at_home && stores[k]>0),RDLBody.FOOD_KIND_IDS))
    return nothing
   end
-  candidates=food_desire_candidates(map,foods,a,gut,body_energy(body),at_home,stores,facilities,position;processing,items)
+  # Refresh once for an available meal choice, not twice on stock changes or
+  # every hungry tick where no meal can be executed. Disposal has its own evidence.
+  if owned_outlook!==nothing && owned_outlook["us"]!=now &&
+      (gut===nothing || can_ingest(gut)) && any(row->any(option->
+          get(option,"available_here",false)===true &&
+          option["method"] in ("use","prepare_and_use","salted_and_use"),row["options"]),owned_outlook["rows"])
+   owned_outlook=owned_food_review!(map,foods,a,gut,body,at_home,stores,facilities,position,now;processing,items,force=true)
+  end
+  candidates=food_desire_candidates(map,foods,a,gut,body_energy(body),at_home,stores,facilities,position;processing,items,owned_outlook)
   if !requested || gut!==nothing && !can_ingest(gut)
    filter!(c->get(c,"discard",false) || get(c,"defer",false),candidates)
   end

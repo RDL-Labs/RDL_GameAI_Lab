@@ -1,5 +1,10 @@
 # Julia CIの区分と実行方法
 
+2026-12-06取得食材見込み: `owned_food_outlook_checks.jl` と `owned_food_review_checks.jl`を
+任意`food`へ追加。共有消費枠、未知情報、予測の副作用なし、満腹時の見込み保持と
+非強制摂食、旧腐敗加点の置換、保存復元、候補不能時の再構築抑制を検査する。
+D25/C36の保存状態からの行動観察はローカル実験とし、coreの行動回数条件は増やさない。
+
 2026-12-05 時間見込みの余白: `time_forecast_checks.jl` と
 `time_forecast_integration_checks.jl`を任意`food`へ追加。中心/余白/累積残差、
 現試行の凍結、成功/未達の学習、再検討時の保持、旧保存からの復元を検査する。

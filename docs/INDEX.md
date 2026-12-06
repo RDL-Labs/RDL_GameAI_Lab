@@ -52,7 +52,7 @@
 
 - [共通判断・H・ρ・関係学習](#decision)（27件）
 - [見込み・探索・移動・感覚観測](#navigation)（40件）
-- [身体・食事・消化・加工](#body)（27件）
+- [身体・食事・消化・加工](#body)（28件）
 - [取引・援助・社会関係](#trade)（60件）
 - [発話・言語・教示・日記](#language)（49件）
 - [睡眠・休息・記憶整理](#sleep)（16件）
@@ -148,6 +148,8 @@
 ### 身体・食事・消化・加工
 
 身体状態と収支、疲労・活動容量、食料の用途・腐敗・感覚を扱う。加工研修は[言語・教示](#language)、加工品の約束は[取引・援助](#trade)、睡眠修復は[睡眠・休息](#sleep)を参照。
+
+- [取得食材の共有消費枠・保持損失とD25/C36局所検査](design/LW_Facial_Communication_Runtime_20261206.md#owned-food-outlook)
 
 - [Aの35〜38日目：脂肪の枯渇と食後の再蓄積](design/LW_A_Fat_Depletion_20261128.md)
 - [身体接続10日試験の悪化調査](design/LW_Activity_Capacity_Body_Audit_20261127.md)
