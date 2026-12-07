@@ -1824,6 +1824,11 @@ scene.meal_goalは既定false。src/lw/decision/meal_goal.jlのMEAL_GOAL_RULEは
 `configured_processing_teaching=false` が既定の研修固定値。観測/選択は既存の
 `PROCESSING_OBSERVATION_RULES` を共用。人体生理の実測値ではない。
 詳細は[初日加工研修](LW_First_Day_Processing_Teaching_20261129.md)。
+2026-12-07: `configured_food_spoilage_teaching=false` を追加。加工研修設備に全食品の
+正常/腐敗見本を展示する初日限定の設定経路。`FOOD_SPOILAGE_TEACHING_RULES` は
+公開補助役IDと拒否合図を保持。1観測に1対、同じ対は個体ごとに1回だけ。
+距離は既存 `PEER_WORK_STAGE_SIGHT.near`、照度・遮蔽は通常視覚を共用し、
+新しい保存寿命・損失係数は追加しない。[全食品の腐敗研修](LW_Food_Spoilage_Teaching_20261207.md)。
 後続改訂で固定便益1を廃止。実食からの味、現在要求、香りの既存成分を共用する。
 教官の香りも `FOOD_AROMA_RULE` を共用。[試食後の実習](LW_Teacher_Aroma_Taste_Practice_20261129.md)。
 

@@ -66,6 +66,18 @@
     },
     {
       "args": [],
+      "path": "experiments/fishing/food_condition_appearance_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/teaching/food_spoilage_training_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/teaching/food_spoilage_runtime_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/fishing/disposal_loss_checks.jl"
     },
     {

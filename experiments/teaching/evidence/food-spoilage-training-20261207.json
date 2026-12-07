@@ -1,0 +1,376 @@
+{
+  "base_commit": "2e5df35",
+  "experiment": "all-food-spoilage-teaching",
+  "scope": "first native day; observer appearance teaching only",
+  "run_directory": "C:/Users/ken_m/Documents/Codex/food-spoilage-training-1d-20261207",
+  "input_sha256": "a493f1752fc64d71aaad057b172b8a1c393113bdf3e1021b172d7d4cec0829ea",
+  "frozen_source_files": 371,
+  "source_matches_repository_except_experimental_roster": true,
+  "julia": "1.13.1",
+  "threads": 1,
+  "days": 1,
+  "clock_seconds_per_day": 17280,
+  "exit_code": 0,
+  "checks": {
+    "appearance": 33,
+    "old_spoilage_learning": 16,
+    "display": 124,
+    "short_runtime": 60,
+    "full_day": 52,
+    "old_spoilage_loss": 27
+  },
+  "timing": {
+    "native_call_seconds": 186.713672,
+    "allocated_bytes": 39570636806,
+    "gc_seconds": 12.0414006,
+    "integrated_call": {
+      "gc_seconds": 4.846166,
+      "process_peak_rss_bytes": 3697864704,
+      "compilation_included": true,
+      "call_seconds": 149.6737431,
+      "allocated_bytes": 21893846890
+    }
+  },
+  "actors": {
+    "npc_b": {
+      "seen": [
+        "spoilage_teacher_robot:red_round_fruit:grey_flesh",
+        "spoilage_teacher_robot:red_flesh:grey_flesh",
+        "spoilage_teacher_robot:brown_capped_ovoid:grey_flesh",
+        "spoilage_teacher_robot:brown_meal:grey_flesh",
+        "spoilage_teacher_robot:silver_fish:grey_flesh",
+        "spoilage_teacher_robot:roasted_fish:grey_flesh",
+        "spoilage_teacher_robot:salt_grilled_fish:grey_flesh"
+      ],
+      "records": [
+        {
+          "source": "ob:0:npc_b",
+          "normal_appearance": "red_round_fruit",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 0,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:2000000:npc_b",
+          "normal_appearance": "red_flesh",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 2000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:3000000:npc_b",
+          "normal_appearance": "brown_capped_ovoid",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 3000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:4000000:npc_b",
+          "normal_appearance": "brown_meal",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 4000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:5000000:npc_b",
+          "normal_appearance": "silver_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 5000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:6000000:npc_b",
+          "normal_appearance": "roasted_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 6000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:7000000:npc_b",
+          "normal_appearance": "salt_grilled_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 7000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        }
+      ],
+      "completed_us": 7000000,
+      "last_observation_us": 7000000
+    },
+    "npc_a": {
+      "seen": [
+        "spoilage_teacher_robot:red_round_fruit:grey_flesh",
+        "spoilage_teacher_robot:red_flesh:grey_flesh",
+        "spoilage_teacher_robot:brown_capped_ovoid:grey_flesh",
+        "spoilage_teacher_robot:brown_meal:grey_flesh",
+        "spoilage_teacher_robot:silver_fish:grey_flesh",
+        "spoilage_teacher_robot:roasted_fish:grey_flesh",
+        "spoilage_teacher_robot:salt_grilled_fish:grey_flesh"
+      ],
+      "records": [
+        {
+          "source": "ob:0:npc_a",
+          "normal_appearance": "red_round_fruit",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 0,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:1000000:npc_a",
+          "normal_appearance": "red_flesh",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 1000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:3000000:npc_a",
+          "normal_appearance": "brown_capped_ovoid",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 3000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:4000000:npc_a",
+          "normal_appearance": "brown_meal",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 4000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:5000000:npc_a",
+          "normal_appearance": "silver_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 5000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:6000000:npc_a",
+          "normal_appearance": "roasted_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 6000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:7000000:npc_a",
+          "normal_appearance": "salt_grilled_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 7000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        }
+      ],
+      "completed_us": 7000000,
+      "last_observation_us": 7000000
+    },
+    "npc_d": {
+      "seen": [
+        "spoilage_teacher_robot:red_round_fruit:grey_flesh",
+        "spoilage_teacher_robot:red_flesh:grey_flesh",
+        "spoilage_teacher_robot:brown_capped_ovoid:grey_flesh",
+        "spoilage_teacher_robot:brown_meal:grey_flesh",
+        "spoilage_teacher_robot:silver_fish:grey_flesh",
+        "spoilage_teacher_robot:roasted_fish:grey_flesh",
+        "spoilage_teacher_robot:salt_grilled_fish:grey_flesh"
+      ],
+      "records": [
+        {
+          "source": "ob:0:npc_d",
+          "normal_appearance": "red_round_fruit",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 0,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:3000000:npc_d",
+          "normal_appearance": "red_flesh",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 3000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:4000000:npc_d",
+          "normal_appearance": "brown_capped_ovoid",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 4000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:5000000:npc_d",
+          "normal_appearance": "brown_meal",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 5000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:6000000:npc_d",
+          "normal_appearance": "silver_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 6000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:7000000:npc_d",
+          "normal_appearance": "roasted_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 7000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:8000000:npc_d",
+          "normal_appearance": "salt_grilled_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 8000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        }
+      ],
+      "completed_us": 8000000,
+      "last_observation_us": 8000000
+    },
+    "npc_c": {
+      "seen": [
+        "spoilage_teacher_robot:red_round_fruit:grey_flesh",
+        "spoilage_teacher_robot:red_flesh:grey_flesh",
+        "spoilage_teacher_robot:brown_capped_ovoid:grey_flesh",
+        "spoilage_teacher_robot:brown_meal:grey_flesh",
+        "spoilage_teacher_robot:silver_fish:grey_flesh",
+        "spoilage_teacher_robot:roasted_fish:grey_flesh",
+        "spoilage_teacher_robot:salt_grilled_fish:grey_flesh"
+      ],
+      "records": [
+        {
+          "source": "ob:3000000:npc_c",
+          "normal_appearance": "red_round_fruit",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 3000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:4000000:npc_c",
+          "normal_appearance": "red_flesh",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 4000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:5000000:npc_c",
+          "normal_appearance": "brown_capped_ovoid",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 5000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:6000000:npc_c",
+          "normal_appearance": "brown_meal",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 6000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:7000000:npc_c",
+          "normal_appearance": "silver_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 7000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:8000000:npc_c",
+          "normal_appearance": "roasted_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 8000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        },
+        {
+          "source": "ob:9000000:npc_c",
+          "normal_appearance": "salt_grilled_fish",
+          "cue": "reject_changed_sample",
+          "evidence": "paired_display_and_teacher_rejection",
+          "us": 9000000,
+          "peer": "spoilage_teacher_robot",
+          "elapsed_days": null,
+          "changed_appearance": "grey_flesh"
+        }
+      ],
+      "completed_us": 9000000,
+      "last_observation_us": 9000000
+    }
+  }
+}

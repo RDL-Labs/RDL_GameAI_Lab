@@ -120,10 +120,24 @@ function food_storage_failure!(s,p)
     end
     p["storage_learned"]=true
 end
-function food_condition_result!(map,kind,usable,now)
-    s=get!(food_condition_state,map,"food_conditions");appearance=RDLBody.FOOD_APPEARANCE[kind]
+function food_condition_appearance_result!(map,appearance,usable,now;evidence=nothing)
+    # Public inspection/rejection evidence can teach an appearance without
+    # proving the observer lost an owned item or saw its storage lifetime.
+    # The caller must supply an observed result, not infer it from sight alone.
+    s=get!(food_condition_state,map,"food_conditions")
     e=get!(() -> D("samples"=>0,"usable"=>0),s["conditions"],appearance)
     e["samples"]+=1;e["usable"]+=Int(usable)
+    record=D("us"=>now,"appearance"=>appearance,"usable"=>usable,"samples"=>e["samples"])
+    evidence===nothing || (record["evidence"]=evidence)
+    push!(s["records"],record)
+    length(s["records"])>64 && popfirst!(s["records"])
+    record
+end
+function food_condition_result!(map,kind,usable,now)
+    s=get!(food_condition_state,map,"food_conditions");appearance=RDLBody.FOOD_APPEARANCE[kind]
+    # Preserve the ordinary result's previous bounded-history return value.
+    history_result=length(s["records"])>=64 ? first(s["records"]) : false
+    food_condition_appearance_result!(map,appearance,usable,now)
     # At most one storage episode per observed scope/day, not one failure per fish.
     if !usable
         for p in s["pending"]
@@ -133,8 +147,7 @@ function food_condition_result!(map,kind,usable,now)
             end
         end
     end
-    push!(s["records"],D("us"=>now,"appearance"=>appearance,"usable"=>usable,"samples"=>e["samples"]))
-    length(s["records"])>64 && popfirst!(s["records"])
+    history_result
 end
 function food_condition_usable(map,kind)
     s=get(map,"food_conditions",nothing);s===nothing && return .5

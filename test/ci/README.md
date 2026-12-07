@@ -1,5 +1,11 @@
 # Julia CIの区分と実行方法
 
+2026-12-07腐敗見本研修: `food_condition_appearance_checks.jl`、
+`food_spoilage_training_checks.jl`、`food_spoilage_runtime_checks.jl`を任意`food`へ追加。
+外観教示と本人の保存損失の分離、全食品の実物見本、視認/本人/時刻、重複防止、
+OFF同値と短縮時計での通常LW保存再開を検査する。coreは増やさない。
+通常の1日実験は別ランナーで実行し、長期の行動効果とは区別する。
+
 2026-12-06取得食材見込み: `owned_food_outlook_checks.jl` と `owned_food_review_checks.jl`を
 任意`food`へ追加。共有消費枠、未知情報、予測の副作用なし、満腹時の見込み保持と
 非強制摂食、旧腐敗加点の置換、保存復元、候補不能時の再構築抑制を検査する。

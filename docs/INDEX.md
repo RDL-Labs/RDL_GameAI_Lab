@@ -164,6 +164,7 @@
 - [疲労休息と継続の見積もり比較](design/LW_Fatigue_Forecast.md)
 - [魚の腐敗損失と入手労力の期待値](design/LW_Fish_Spoilage_Loss_20261129.md)
 - [腐敗経験から釣り候補への間接減点：30日結果の調査](design/LW_Fish_Spoilage_Acquisition_Audit_20261207.md)
+- [全食品の腐敗見本を観察する初日研修](design/LW_Food_Spoilage_Teaching_20261207.md)
 - [食材栄養2倍・10日試験](design/LW_Food_Double_10Days_20261128.md)
 - [食品の基準と現行身体での実効収支](design/LW_Food_Nutrition_Baseline_20261120.md)
 - [出来立ての味：局所試験](design/LW_Fresh_Food_Local_20261129.md)

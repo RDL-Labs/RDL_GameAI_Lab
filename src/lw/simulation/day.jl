@@ -151,6 +151,7 @@ include(joinpath(@__DIR__, "../decision/observed_processing.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_demonstration.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teacher_station.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teaching.jl"))
+include(joinpath(@__DIR__, "../configured_paths/food_spoilage_training.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_vocabulary_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/learning_parent.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_teaching_runtime.jl"))
@@ -309,6 +310,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         !get(spec,:configured_tasting_training,false) && !acorn_quest),"one_day_tasting_requires_personal_mb_without_other_tasting_course")
     processing_teaching=get(spec,:configured_processing_teaching,false)
     check(processing_teaching isa Bool && (!processing_teaching || (one_day_tasting && get(spec,:food_processing,true))),"processing_teaching_requires_one_day_tasting_processing")
+    spoilage_teaching=get(spec,:configured_food_spoilage_teaching,false)
+    check(spoilage_teaching isa Bool && (!spoilage_teaching || processing_teaching),"spoilage_teaching_requires_processing_teacher")
     one_day_tasting && foreach(m->configured_one_day_tasting_begin!(m,0;any_quality=processing_teaching),values(mb_maps))
     processing_teaching && foreach(m->configured_processing_teaching_begin!(m,0),values(mb_maps))
     tasting_pending(a)=(one_day_tasting && configured_one_day_tasting_active(mb_maps[a])) ||
@@ -689,6 +692,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     check(negotiation_observation_learning isa Bool && (!negotiation_observation_learning || social_vocabulary_training),
         "negotiation_observation_learning_requires_social_vocabulary_training")
     configured_social_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
+    spoilage_teaching && configured_food_spoilage_setup!(processing_teacher)
     social_teaching_course=get(spec,:social_teaching_course,false)
     configured_teaching_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
     facial_communication_repair=get(spec,:facial_communication_repair,false)
@@ -929,6 +933,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     end
                     push!(replenishments,D("day"=>day,"us"=>now,"added"=>added))
                 end
+            end
+        end
+        # 暫定固定の初日展示。通常の認知対象だけが近接視認し、行動は上書きしない。
+        if spoilage_teaching && day==0
+            for a in thinking_ids
+                configured_food_spoilage_tick!(mb_maps[a],processing_teacher["food_spoilage_display"],
+                    w,a,yaw,now;visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
             end
         end
         teaching_views=processing_teaching ? Dict{String,Any}() : nothing
@@ -2317,6 +2328,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             predictability_enabled && (daily[end]["predictability"]=D(a=>predictability_snapshot(mb_maps[a]) for a in IDS))
             processing_teaching && (daily[end]["processing_teacher"]=configured_processing_teacher_snapshot(processing_teacher))
+            spoilage_teaching && (daily[end]["food_spoilage_training"]=D(a=>configured_food_spoilage_snapshot(mb_maps[a]) for a in IDS))
             social_vocabulary_training && (daily[end]["social_vocabulary_training"]=D(
                 a=>configured_social_runtime_snapshot(incidental_items[a],length(daily)) for a in IDS))
             social_teaching_course && (daily[end]["social_teaching_course"]=configured_teaching_runtime_snapshot(processing_teacher,length(daily)))
