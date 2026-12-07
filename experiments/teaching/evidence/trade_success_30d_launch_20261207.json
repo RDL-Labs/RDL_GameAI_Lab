@@ -1,0 +1,69 @@
+{
+  "status": "started",
+  "not_completed_evidence": true,
+  "run_directory": "C:/Users/ken_m/Documents/Codex/trade-success-training-30d-20261207",
+  "source_head": "bcdd30a517395aa55a14fafe1eb1cc7c7f73940f",
+  "requested_days": 30,
+  "actors": [
+    "npc_a",
+    "npc_b",
+    "npc_c",
+    "npc_d"
+  ],
+  "threads": 1,
+  "started_utc": "2026-12-07T05:35:38.751",
+  "checkpoint": null,
+  "task_name": "RDL-Julia-2a754646705341088a40cd8b7e997ab0",
+  "input_sha256": "9d94607d00774ed1128d325878eaf5fcbccc67fee7666c1c9ac8bb558c3126c0",
+  "base_input_sha256": "c3bccc7eb4cf1ec0c45e6c5809086185bf881104ed130f1411bd86c16b14002a",
+  "runtime_sha256": "507A864B0F5157DC4F3BA056530B32165DBB7198FE8A4E21FD802426A677B974",
+  "day_sha256": "0E2DCACD802573EE4E5513229ABAC581361D573A63307A3755F16B621EF06DA8",
+  "prelaunch_checks": {
+    "failed": 0,
+    "errors": 0,
+    "passed": 89
+  },
+  "training": {
+    "day": 6,
+    "duration_simulation_seconds": 1024,
+    "stock_units_per_actor": 12,
+    "kinds": [
+      "cooked_fish",
+      "fruit"
+    ],
+    "pairs": [
+      [
+        "npc_a",
+        "npc_b"
+      ],
+      [
+        "npc_c",
+        "npc_d"
+      ]
+    ],
+    "configured_encounter": true,
+    "forced_acceptance": false,
+    "resource_added_once": true,
+    "default_enabled": false
+  },
+  "observation_targets": [
+    "training_receipts",
+    "post_training_trade",
+    "owner_learning_and_recall",
+    "fish_use_and_spoilage",
+    "body",
+    "daily_timing"
+  ],
+  "first_day_saved": {
+    "day": 1,
+    "performance": {
+      "simulation_seconds": 120.0211478,
+      "gc_seconds": 2.8683157,
+      "checkpoint_seconds": 3.0747595,
+      "total_seconds": 123.0959073,
+      "allocated_bytes": 16306165265
+    }
+  },
+  "observed_utc": "2026-12-07T05:42:16.1046993Z",
+  "stderr_bytes_at_observation": 0
+}
