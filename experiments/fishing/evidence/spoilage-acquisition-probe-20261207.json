@@ -1,0 +1,110 @@
+{
+  "scope": "Same real decision inputs. Remove learned fish retention only when pricing FISHING rows; keep every other candidate priority, anxiety, body, skills and H fixed. Initial retention and sensory cues remain. Probability differences are CONDITIONAL fishing-score effects, not a full re-evaluation of all alternatives or food security. No alternative is executed; original RNG is unchanged. All real events in 4000-second day30 prefix match original. No full internal-state equality or all-30-day causal comparison claimed.",
+  "prefix_seconds": 4000,
+  "instrumented_code_hash": "e7e197acf53a2e81661e28198e8c28b892e048fcbb95b8ed32b750c2a95b7625",
+  "checkpoint_sha256": "f6c96b8f1b5774e9d0c525bfc7d4a502711fc577675bb8a994f748723f2b8a7e",
+  "events_compared": 3068,
+  "measurement_seconds": 135.7733323,
+  "source_run": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-catch200-30d-20261206",
+  "original_code_hash": "40e2b1a6a41d85ec44901f3a0c878d9552f8b8f03c1e46df5936016d9fec9cac",
+  "all_actor_event_prefix_equal": true,
+  "day": 30,
+  "decision_count": 1240,
+  "actors": [
+    {
+      "actor": "npc_c",
+      "decisions": 588,
+      "changed": 100,
+      "max_conditional_probability_increase": 0.06575923237319942,
+      "first_us": 501120000000,
+      "last_us": 504972000000
+    },
+    {
+      "actor": "npc_d",
+      "decisions": 331,
+      "changed": 114,
+      "max_conditional_probability_increase": 0.012560319274957793,
+      "first_us": 501120000000,
+      "last_us": 503959000000
+    },
+    {
+      "actor": "npc_a",
+      "decisions": 321,
+      "changed": 321,
+      "max_conditional_probability_increase": 0.08943550214893992,
+      "first_us": 501146000000,
+      "last_us": 505114000000
+    }
+  ],
+  "representative": {
+    "counter_fishing_mass": 0.17663290057220374,
+    "method_H": 0,
+    "offset_seconds": 2756,
+    "us": 503876000000,
+    "actual_fishing_mass": 0.1050299024199439,
+    "changes": [
+      {
+        "method": "fishing:23",
+        "without_learned_retention": {
+          "waste": 0.5,
+          "capacity": 0.7236773400048371,
+          "risk": 0.5
+        },
+        "seconds": 3356.628245115,
+        "actual": {
+          "waste": 0.8016083159180507,
+          "capacity": 0.7236773400048371,
+          "risk": 0.8016083159180505
+        },
+        "counter_probability": 0.17663290057220374,
+        "actual_probability": 0.1050299024199439,
+        "actual_priority": -1.7802441546188343,
+        "gradient": {
+          "score": -0.17702752278273282,
+          "local_H": 0,
+          "method_H": 0,
+          "local_repulsion": 0,
+          "method_repulsion": 0,
+          "urgency": 0
+        },
+        "index": 1,
+        "counter_priority": -1.177027522782733
+      }
+    ],
+    "actor": "npc_a",
+    "owned": [
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "fish_storage": {
+      "5": {
+        "cue_failures": {
+          "0": 1
+        },
+        "shortest_observed_days": 1,
+        "unusable_episodes": 1,
+        "loss_weight": 0.5202669270828182,
+        "unexpected_loss": 20.810677083312726
+      },
+      "7": {
+        "cue_failures": {
+          "0": 1
+        },
+        "shortest_observed_days": 1,
+        "unusable_episodes": 1,
+        "loss_weight": 0.5,
+        "unexpected_loss": 20
+      },
+      "8": null
+    }
+  },
+  "local_output": "C:\\Users\\ken_m\\Documents\\Codex\\fish-storage-acquisition-probe-20261207-v2",
+  "full_probe": "probe.json",
+  "first_attempt": "Probe harness used a global identity dictionary that shadowed Base.identity; it failed before completing replay. Renamed to probe_identity, reran in fresh v2 directory. Original experiment and source unchanged."
+}
