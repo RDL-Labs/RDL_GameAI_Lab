@@ -155,6 +155,7 @@ include(joinpath(@__DIR__, "../configured_paths/food_spoilage_training.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_vocabulary_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/learning_parent.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_teaching_runtime.jl"))
+include(joinpath(@__DIR__, "../configured_paths/trade_success_runtime.jl"))
 include(joinpath(@__DIR__, "../configured_paths/facial_communication_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/lateral_bias.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_learning.jl"))
@@ -695,6 +696,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     spoilage_teaching && configured_food_spoilage_setup!(processing_teacher)
     social_teaching_course=get(spec,:social_teaching_course,false)
     configured_teaching_runtime_setup!(incidental_items,processing_teacher,spec,clock.day_us)
+    trade_success_training=get(spec,:configured_trade_success_training,false)
+    configured_trade_runtime_setup!(processing_teacher,incidental_items,spec,clock.day_us,spec.home;shared_stores)
     facial_communication_repair=get(spec,:facial_communication_repair,false)
     configured_facial_runtime_setup!(incidental_items,spec)
     incidental_items!==nothing && foreach(a->configured_symbol_diary_setup!(incidental_items[a],
@@ -790,6 +793,23 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         social_training_participants=social_vocabulary_training ? configured_social_runtime_prepare!(
             incidental_items,w,processing_teacher,social_training_frame,now;eligible=social_training_eligible) : ()
         social_teaching_course && union!(social_training_participants,teaching_course_participants)
+        # 交換実習の有限機会。既存の授業/作業/睡眠/援助は奪わず、本人宛ての
+        # 実習offerだけを親の継続として扱う。実行・栄養更新は通常経路に一度だけ渡す。
+        trade_training_available=a->teaching_awake(a) && !(a in social_training_participants) &&
+            !configured_symbol_meeting_pending_busy(pending,a) &&
+            !configured_social_runtime_working(foods,mb_maps[a],a) && !tasting_pending(a) &&
+            !(processing_teaching && configured_processing_teaching_engaged(mb_maps[a])) &&
+            get(states[a],"pending",nothing)===nothing &&
+            !configured_camp_trade_busy(incidental_items[a]) &&
+            get(get(incidental_items[a],"configured_work_wait",D()),"target",nothing)===nothing &&
+            (relations===nothing || get(relations[a],"aid_delivery",nothing)===nothing)
+        trade_training_frame=trade_success_training ? configured_trade_runtime_prepare!(
+            processing_teacher,incidental_items,w,foods,stores,now;eligible=trade_training_available,
+            orientation_end_us=bounds[1],night_start_us=bounds[3],items) :
+            (participants=Set{String}(),added=0,supplies=Any[])
+        trade_training_participants=trade_training_frame.participants
+        replenished+=trade_training_frame.added
+        append!(replenishments,trade_training_frame.supplies)
         # 暫定固定の二者予約。身体・睡眠・作業・授業を先に保護し、近接会話の
         # scan/restだけを通常executorへ渡す。意味理解/教示成功は予約では成立しない。
         facial_runtime_eligible=a->teaching_awake(a) &&
@@ -802,7 +822,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             incidental_items,w,yaw,now;eligible=facial_runtime_eligible,
             pair_available=(actor,peer)->configured_facial_runtime_pair_free(incidental_items[actor],peer,now;
                 social=states[actor],items),
-            occupied=union(Set(meeting_participants),Set(social_training_participants)),
+            occupied=union(Set(meeting_participants),Set(social_training_participants),trade_training_participants),
             visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) : ()
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()
         if house_idle_enabled
@@ -817,6 +837,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))
                 house_busy|=a in meeting_participants
                 house_busy|=a in social_training_participants
+                house_busy|=a in trade_training_participants
                 house_busy|=a in facial_runtime_participants
                 # 暫定固定の近接危険センサー。通行人だけでは起こさない。
                 house_sources=hazard_mode ? (dynamic_hazard_mode=="off" ? spec.hazards : dynamic_hazard_sources(hazard_world,sec+div(world_offset,1_000_000);patrol=dynamic_hazard_mode=="mixed")) : ()
@@ -862,7 +883,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 shield=get(spec,:task_interrupt_shield,true),
                 need=notice===nothing ? 0. : food_anxiety(get(mb_maps[a],"food_security",nothing)),
                 progress=notice===nothing ? 0. : configured_task_progress(foods,a,fs["plan"]["action"]),
-                enabled=focus_enabled && !(a in meeting_participants) && !(a in social_training_participants) && !(a in facial_runtime_participants) && !tasting_pending(a) && !(camp_calls && configured_camp_trade_busy(incidental_items[a])) && !(a in paused_ids) && !(a in house_paused_ids) && !(a in house_woken_ids) && !(a in sleeping_ids) && !(a in collapsed_ids)) && push!(focused_ids,a)
+                enabled=focus_enabled && !(a in meeting_participants) && !(a in social_training_participants) && !(a in trade_training_participants) && !(a in facial_runtime_participants) && !tasting_pending(a) && !(camp_calls && configured_camp_trade_busy(incidental_items[a])) && !(a in paused_ids) && !(a in house_paused_ids) && !(a in house_woken_ids) && !(a in sleeping_ids) && !(a in collapsed_ids)) && push!(focused_ids,a)
         end
         focus_positions=copy(w.positions)
         wildlife!==nothing && (wildlife_previous_positions=collect(zip(wildlife.animals.x,wildlife.animals.z)))
@@ -1159,7 +1180,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     processing_feasible=food_processing_enabled && step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked",
                     processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]))
             provision_stay=false
-            if daily_delivery_enabled && !observing && !(a in facial_runtime_participants) && !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
+            if daily_delivery_enabled && !observing && !(a in trade_training_participants) && !(a in facial_runtime_participants) && !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
                 if provision_enabled && phase=="night" && at_home
                     returning=true # Existing night rest, do not start a new day goal while asleep.
                 else
@@ -1260,6 +1281,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
             if plan!==nothing
                 # Safety has authority before social, food and night priorities.
+            elseif trade_success_training && capacity_mode=="active" && a in trade_training_participants &&
+                    (trade_lesson=configured_trade_runtime_plan!(processing_teacher,incidental_items,items,foods,
+                        w,stores,spec.home,yaw[a],a,now,moves[a]["energy"]["rows"];
+                        map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),
+                        relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,
+                        illumination=visual_illumination,lighting=local_lighting))!==nothing
+                plan=trade_lesson
             elseif social_teaching_course && capacity_mode=="active" &&
                     (teaching_lesson=configured_teaching_runtime_plan(processing_teacher,a,now;
                         map=mb_maps[a],w,yaw=yaw[a],rows=moves[a]["energy"]["rows"],frame=social_training_frame))!==nothing
@@ -1942,6 +1970,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 trade_start_record!(states[a],action,receipt["status"],now,clock.day_us,op)
                 haskey(plan,"item_social_role") && item_social_executed!(incidental_items[a],plan,receipt;
                     relation=relations===nothing ? nothing : relations[a])
+                trade_success_training && configured_trade_runtime_receipt!(processing_teacher,a,plan,receipt,now)
                 w.bodies[a],_,_,_=step(w.bodies[a],"rest",w.inventory[a])
             elseif action in ("trade_offer","trade_accept","trade_decline")
                 error("legacy food-only trade action is not supported in normal LW")
@@ -2137,6 +2166,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     elapsed=1.,energy=max(0.,body_energy(repetition_before)-body_energy(w.bodies[a])),
                     stage=get(plan,"learning_stage","listen"))
             end
+            trade_success_training && configured_trade_runtime_step!(processing_teacher,incidental_items,a,plan,now+1_000_000;
+                energy=max(0.,body_energy(repetition_before)-body_energy(w.bodies[a])))
             if repetition_pressure && !(a in focused_ids)
                 method=get(plan,"method",nothing)
                 # Protected/automatic actions break the chain; no forced wake-up.
@@ -2332,6 +2363,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             social_vocabulary_training && (daily[end]["social_vocabulary_training"]=D(
                 a=>configured_social_runtime_snapshot(incidental_items[a],length(daily)) for a in IDS))
             social_teaching_course && (daily[end]["social_teaching_course"]=configured_teaching_runtime_snapshot(processing_teacher,length(daily)))
+            trade_success_training && (daily[end]["trade_success_training"]=configured_trade_runtime_snapshot(processing_teacher))
             facial_communication_repair && (daily[end]["facial_communication_repair"]=configured_facial_runtime_snapshot(incidental_items))
             symbol_consensus_enabled && (daily[end]["symbol_consensus"]=configured_symbol_consensus_snapshot(processing_teacher))
             symbol_requested_enabled && (daily[end]["symbol_requested_meeting"]=configured_symbol_requested_runtime_snapshot(processing_teacher))

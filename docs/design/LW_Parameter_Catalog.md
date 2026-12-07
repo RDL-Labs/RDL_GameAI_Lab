@@ -4,7 +4,7 @@
 
 `configured_trade_success_training_setup(false)` が既定。ON時は参加者、source、
 開始/終了μs、最大step数を必須指定する。公開capは通常提示量の範囲0〜4。
-記録は有限course内で最大step数まで保持する。通常LWへの接続はまだない。
+記録は有限course内で最大step数まで保持する。このadapterは局所用で、通常dayへは下記の別adapterで接続する。
 `experiments/teaching/trade_success_fixture.jl` の `TRADE_SUCCESS_FIXTURE_RULES` は
 5×60秒の語彙観測、300秒から試食、310秒から接触、身体日17,280秒、
 身体初期化入力`reserve=70`、余剰12個、公開上限4個、品質2の局所教材条件。
@@ -12,6 +12,20 @@
 逆役65秒後、応答1秒間隔の各3step。64秒の通常開始間隔と30秒提示期限を変更しない。
 受諾率/報酬の上書きではなく、有限の対面機会の設定。
 [結果と限界](LW_Trade_Success_Training_Local_20261207.md)を参照。
+
+## 取引成功経験研修・通常接続（2026-12-07）
+
+`configured_paths/trade_success_runtime.jl` の `TRADE_SUCCESS_RUNTIME_RULES`。
+`scene.configured_trade_success_training=false` が既定。明示ON時だけ有効。
+`configured_trade_success_training_day` は既定で語彙研修日数+1（通常6日目）、
+`configured_trade_success_training_duration_seconds` は1,024秒、
+`configured_trade_success_training_stock` は各人12個。夜開始が先なら有限窓を短縮する。
+名簿順にAB/CDを組み、奇数番へ焼魚、偶数番へ果実を一度だけ配る。
+本人による教材公開は1種類・最大4個。通常開始間隔64秒、制御記録上限128件。
+集合半径・到着許容・身体要求上限は既存の `SOCIAL_LEARNING_PARENT_RULES` を共用する。
+供給は資源台帳に記録し、受諾・実移転・通常学習は強制しない。
+`daily.trade_success_training.total_counts` は開始からの累積値で、日ごとに加算しない。
+[接続・試験条件](LW_Trade_Success_Training_Runtime_20261207.md)を参照。
 
 ## 表情の距離・ρ観測と確認（2026-12-06）
 

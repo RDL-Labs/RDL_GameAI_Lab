@@ -112,6 +112,10 @@
   "social": [
     {
       "args": [],
+      "path": "experiments/teaching/trade_success_runtime_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/teaching/trade_success_checks.jl"
     },
     {
