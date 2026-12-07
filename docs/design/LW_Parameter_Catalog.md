@@ -1,5 +1,18 @@
 # 数値設定の配置と意味
 
+## 取引の成功経験研修・局所（2026-12-07）
+
+`configured_trade_success_training_setup(false)` が既定。ON時は参加者、source、
+開始/終了μs、最大step数を必須指定する。公開capは通常提示量の範囲0〜4。
+記録は有限course内で最大step数まで保持する。通常LWへの接続はまだない。
+`experiments/teaching/trade_success_fixture.jl` の `TRADE_SUCCESS_FIXTURE_RULES` は
+5×60秒の語彙観測、300秒から試食、310秒から接触、身体日17,280秒、
+身体初期化入力`reserve=70`、余剰12個、公開上限4個、品質2の局所教材条件。
+`trade_success_run.jl` の `TRADE_SUCCESS_LOCAL_RULES` は8round、128秒間隔、
+逆役65秒後、応答1秒間隔の各3step。64秒の通常開始間隔と30秒提示期限を変更しない。
+受諾率/報酬の上書きではなく、有限の対面機会の設定。
+[結果と限界](LW_Trade_Success_Training_Local_20261207.md)を参照。
+
 ## 表情の距離・ρ観測と確認（2026-12-06）
 
 `configured_paths/communication_expression.jl`の`COMMUNICATION_FACE_RULES`。

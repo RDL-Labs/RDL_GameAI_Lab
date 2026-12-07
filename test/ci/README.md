@@ -1,5 +1,9 @@
 # Julia CIの区分と実行方法
 
+2026-12-07取引成功経験研修: `experiments/teaching/trade_success_checks.jl`を任意`social`へ追加。
+有限在庫、公開量、本人の実受渡しに基づく学習、OFF、重複防止、保存再開/RNG、
+未知語/資源なし/遠距離/非参加を検査する。成功回数は必須条件にせずcoreを増やさない。
+
 2026-12-07腐敗見本研修: `food_condition_appearance_checks.jl`、
 `food_spoilage_training_checks.jl`、`food_spoilage_runtime_checks.jl`を任意`food`へ追加。
 外観教示と本人の保存損失の分離、全食品の実物見本、視認/本人/時刻、重複防止、
