@@ -1,0 +1,64 @@
+{
+  "status": "started",
+  "not_completed_evidence": true,
+  "run_directory": "C:/Users/ken_m/Documents/Codex/shared-fishing-rod-30d-20261207",
+  "source_head": "fda0098b17a605e759e96cbde57533276adab345",
+  "requested_days": 30,
+  "actors": [
+    "npc_a",
+    "npc_b",
+    "npc_c",
+    "npc_d"
+  ],
+  "threads": 1,
+  "started_utc": "2026-12-07T10:34:26.029",
+  "task_name": "RDL-Julia-c370c3cee6e742cbba72e3d968702bb9",
+  "input_sha256": "a227eef6f8d70c4df019abe2bfb4568f7a052227efa1f90ffc761e9dc7838495",
+  "base_input_sha256": "0d55a30133b91e878388b4419cc0cf2fa284dd1ce2f6945c5260962793b4ab21",
+  "rod": {
+    "id": 201,
+    "kind": 5,
+    "count": 1,
+    "configured_knowledge": true,
+    "configured_return": true
+  },
+  "reference_run": "C:/Users/ken_m/Documents/Codex/trade-success-training-30d-20261207",
+  "conditions": {
+    "seed": 20261007,
+    "sensitivities": [
+      0.5,
+      0.5,
+      1.0,
+      1.0
+    ],
+    "wildlife": false,
+    "hazards": false,
+    "api": false,
+    "trade": true,
+    "aid": true,
+    "diary": true,
+    "daily_checkpoints": true,
+    "fixed_training_retained": true,
+    "resource_regeneration": true
+  },
+  "input_delta_only": [
+    "fishing_rod_item_id",
+    "item_kinds",
+    "one rod in loose_items"
+  ],
+  "prelaunch_checks": {
+    "rod_local": 186,
+    "rod_runtime": 31,
+    "previous_turn_checks_passed": true
+  },
+  "observation_targets": [
+    "rod pickup and return by actor",
+    "tool unavailable",
+    "fishing attempts and catches",
+    "fish use and spoilage",
+    "trade and aid",
+    "body state",
+    "daily timing"
+  ],
+  "observed_utc": "2026-12-07T10:35:34.9507638Z"
+}
