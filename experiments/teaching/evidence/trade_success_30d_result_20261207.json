@@ -1,0 +1,1288 @@
+{
+  "run_directory": "C:/Users/ken_m/Documents/Codex/trade-success-training-30d-20261207",
+  "source_head": "bcdd30a517395aa55a14fafe1eb1cc7c7f73940f",
+  "checked_utc": "2026-12-07T07:11:46.8441375Z",
+  "result_sha256": "F5F43F59E12EDF38150D9D78AD5F5137E3174FD21C80ABD94EF56E3B8F9A95A7",
+  "completion": {
+    "completed": true,
+    "requested_days": 30,
+    "completed_days": 30,
+    "diary_count": 120,
+    "started_utc": "2026-12-07T05:35:38.751",
+    "ended_utc": "2026-12-07T06:07:43.765",
+    "resumed_from": null,
+    "wrapper_seconds": 1900.2515962,
+    "wrapper_allocated_bytes": 353643504858,
+    "wrapper_gc_seconds": 66.4607615,
+    "measurement": {
+      "gc_seconds": 54.0633628,
+      "process_peak_rss_bytes": 3792723968,
+      "compilation_included": true,
+      "call_seconds": 1823.7177593,
+      "allocated_bytes": 328786567302
+    }
+  },
+  "verification": {
+    "verified": true,
+    "days": 30,
+    "diary_count": 120,
+    "verified_utc": "2026-12-07T06:07:43.429"
+  },
+  "worker_exit": {
+    "ended_utc": "2026-12-07T06:07:45.2302402Z",
+    "error": null,
+    "started_utc": "2026-12-07T05:35:34.9953151Z",
+    "exit_code": 0
+  },
+  "checkpoint_count": 30,
+  "stderr_bytes": 0,
+  "one_shot_task_removed": true,
+  "timing": {
+    "source_head": "bcdd30a517395aa55a14fafe1eb1cc7c7f73940f",
+    "completed_days": 30,
+    "worker_exit": 0,
+    "worker_wall_seconds": 1930.2349251,
+    "wrapper_seconds": 1900.2515962,
+    "diary_count": 120,
+    "days_measured": 30,
+    "simulation_seconds": 1610.6303920999999,
+    "checkpoint_seconds": 68.71265740000001,
+    "daily_total_seconds": 1679.3430494999998,
+    "daily_mean_seconds": 55.97810164999999,
+    "daily_median_seconds": 41.55834865,
+    "daily_gc_seconds": 50.2063705,
+    "daily_allocated_bytes": 323028562631.0,
+    "peak_rss_bytes": 3792723968,
+    "slowest": [
+      {
+        "day": 20,
+        "performance": {
+          "simulation_seconds": 148.8925401,
+          "gc_seconds": 4.9061555,
+          "checkpoint_seconds": 3.0199574,
+          "total_seconds": 151.9124975,
+          "allocated_bytes": 32682697119
+        }
+      },
+      {
+        "day": 1,
+        "performance": {
+          "simulation_seconds": 120.0211478,
+          "gc_seconds": 2.8683157,
+          "checkpoint_seconds": 3.0747595,
+          "total_seconds": 123.0959073,
+          "allocated_bytes": 16306165265
+        }
+      },
+      {
+        "day": 7,
+        "performance": {
+          "simulation_seconds": 111.6633298,
+          "gc_seconds": 3.1473884,
+          "checkpoint_seconds": 0.7917285,
+          "total_seconds": 112.4550583,
+          "allocated_bytes": 21893255878
+        }
+      },
+      {
+        "day": 30,
+        "performance": {
+          "simulation_seconds": 93.8003986,
+          "gc_seconds": 3.1623775,
+          "checkpoint_seconds": 4.5200506,
+          "total_seconds": 98.3204492,
+          "allocated_bytes": 22847744644
+        }
+      },
+      {
+        "day": 12,
+        "performance": {
+          "simulation_seconds": 92.3863829,
+          "gc_seconds": 2.3080438,
+          "checkpoint_seconds": 1.5288234,
+          "total_seconds": 93.9152063,
+          "allocated_bytes": 19305055829
+        }
+      }
+    ],
+    "ten_day_groups": [
+      {
+        "first": 1,
+        "last": 10,
+        "mean_seconds": 51.46531268,
+        "total_seconds": 514.6531268
+      },
+      {
+        "first": 11,
+        "last": 20,
+        "mean_seconds": 63.004908429999986,
+        "total_seconds": 630.0490842999999
+      },
+      {
+        "first": 21,
+        "last": 30,
+        "mean_seconds": 53.46408384,
+        "total_seconds": 534.6408384
+      }
+    ]
+  },
+  "training": {
+    "count_scope": "training cumulative, not summed over days",
+    "actors": {
+      "npc_b": {
+        "training_relations_retained_day30": 2,
+        "closure_count": 1,
+        "confirmation_count": 1,
+        "parent_close_reason": "personally_completed_exchange",
+        "supplied": {
+          "kind": "fruit",
+          "units": 12,
+          "day6_seconds": 60.0
+        },
+        "selected": 2,
+        "owner_outcomes": [
+          {
+            "source": "items:response:npc_b:86463000000",
+            "actual": -0.0020000000000008882,
+            "expected": 4.12794006826478,
+            "status": "exchanged"
+          },
+          {
+            "source": "items:offer:npc_b:86462000000",
+            "actual": 4.127976003813358,
+            "expected": 2.063988001906679,
+            "status": "exchanged"
+          }
+        ],
+        "parent_ended_day6_seconds": 64.0,
+        "learned_successes_day5": 0,
+        "training_relation_count_day6": 2,
+        "learned_successes_day6": 2,
+        "parent_status": "achieved",
+        "successful_owner_receipts": 2,
+        "parent_active": false
+      },
+      "npc_a": {
+        "training_relations_retained_day30": 2,
+        "closure_count": 1,
+        "confirmation_count": 1,
+        "parent_close_reason": "personally_completed_exchange",
+        "supplied": {
+          "kind": "cooked_fish",
+          "units": 12,
+          "day6_seconds": 60.0
+        },
+        "selected": 2,
+        "owner_outcomes": [
+          {
+            "source": "items:response:npc_a:86463000000",
+            "actual": -0.002000000000000111,
+            "expected": -0.002000000000000113,
+            "status": "exchanged"
+          },
+          {
+            "source": "items:offer:npc_a:86462000000",
+            "actual": -0.002000000000000555,
+            "expected": -0.0010000000000000842,
+            "status": "exchanged"
+          }
+        ],
+        "parent_ended_day6_seconds": 64.0,
+        "learned_successes_day5": 0,
+        "training_relation_count_day6": 2,
+        "learned_successes_day6": 2,
+        "parent_status": "achieved",
+        "successful_owner_receipts": 2,
+        "parent_active": false
+      },
+      "npc_d": {
+        "training_relations_retained_day30": 1,
+        "closure_count": 1,
+        "confirmation_count": 1,
+        "parent_close_reason": "personally_completed_exchange",
+        "supplied": {
+          "kind": "fruit",
+          "units": 12,
+          "day6_seconds": 68.0
+        },
+        "selected": 1,
+        "owner_outcomes": [
+          {
+            "source": "items:offer:npc_d:86534000000",
+            "actual": 1.7170740835928362,
+            "expected": 0.8585370417964182,
+            "status": "exchanged"
+          }
+        ],
+        "parent_ended_day6_seconds": 136.0,
+        "learned_successes_day5": 0,
+        "training_relation_count_day6": 1,
+        "learned_successes_day6": 1,
+        "parent_status": "achieved",
+        "successful_owner_receipts": 1,
+        "parent_active": false
+      },
+      "npc_c": {
+        "training_relations_retained_day30": 1,
+        "closure_count": 1,
+        "confirmation_count": 1,
+        "parent_close_reason": "personally_completed_exchange",
+        "supplied": {
+          "kind": "cooked_fish",
+          "units": 12,
+          "day6_seconds": 78.0
+        },
+        "selected": 1,
+        "owner_outcomes": [
+          {
+            "source": "items:response:npc_c:86535000000",
+            "actual": -0.001999999999999445,
+            "expected": -0.0019999999999994467,
+            "status": "exchanged"
+          }
+        ],
+        "parent_ended_day6_seconds": 136.0,
+        "learned_successes_day5": 0,
+        "training_relation_count_day6": 1,
+        "learned_successes_day6": 1,
+        "parent_status": "achieved",
+        "successful_owner_receipts": 1,
+        "parent_active": false
+      }
+    },
+    "unchanged_from_day6_through30": true,
+    "no_supplies_before_day6": true,
+    "counts": {
+      "not_selected": 2,
+      "supplied": 4,
+      "completed": 4,
+      "selected": 6,
+      "executed": 6,
+      "owner_result": 6,
+      "window_ended": 1
+    },
+    "not_selected": [
+      {
+        "gradients": [],
+        "matching_gradient_count": 0,
+        "interpretation": "no matching retained decision trace; empty candidates/cooldown/body/pending cannot be distinguished from this record alone",
+        "actor": "npc_d",
+        "day6_seconds": 70.0
+      },
+      {
+        "gradients": [
+          {
+            "outcomes": [
+              {
+                "actual": null,
+                "us": 86481000000,
+                "status": "continued"
+              }
+            ],
+            "selected": "continue_activity",
+            "candidate_count": 6,
+            "selected_candidate": [
+              {
+                "expected": null,
+                "probability": 0.5509531645166429,
+                "action": "continue"
+              }
+            ]
+          }
+        ],
+        "matching_gradient_count": 1,
+        "interpretation": "read selected candidate and outcome",
+        "actor": "npc_c",
+        "day6_seconds": 81.0
+      }
+    ],
+    "settings": {
+      "actors": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "day": 6,
+      "day_us": 17280000000,
+      "duration_us": 1024000000,
+      "stock_units": 12,
+      "home": [
+        0,
+        6
+      ]
+    },
+    "day_seconds": 17280,
+    "records_complete": true,
+    "exchanges": [
+      {
+        "actual_food_delta_acceptor": {
+          "raw_acorn": 1,
+          "cooked_fish": -1
+        },
+        "day6_seconds": 63.0,
+        "offer_id": "npc_b:86462000000:op:86462000000:npc_b",
+        "give_items": [],
+        "proposer": "npc_b",
+        "acceptor": "npc_a",
+        "give_food": {
+          "raw_acorn": 1
+        },
+        "proposer_source": "items:offer:npc_b:86462000000",
+        "operation": "op:86463000000:npc_a",
+        "want_food": {
+          "cooked_fish": 1
+        },
+        "want_items": []
+      },
+      {
+        "actual_food_delta_acceptor": {
+          "cooked_fish": 1
+        },
+        "day6_seconds": 63.0,
+        "offer_id": "npc_a:86462000000:op:86462000000:npc_a",
+        "give_items": [],
+        "proposer": "npc_a",
+        "acceptor": "npc_b",
+        "give_food": {
+          "cooked_fish": 1
+        },
+        "proposer_source": "items:offer:npc_a:86462000000",
+        "operation": "op:86463000000:npc_b",
+        "want_food": {},
+        "want_items": []
+      },
+      {
+        "actual_food_delta_acceptor": {
+          "fruit": 1,
+          "cooked_fish": -1
+        },
+        "day6_seconds": 135.0,
+        "offer_id": "npc_d:86534000000:op:86534000000:npc_d",
+        "give_items": [],
+        "proposer": "npc_d",
+        "acceptor": "npc_c",
+        "give_food": {
+          "fruit": 1
+        },
+        "proposer_source": "items:offer:npc_d:86534000000",
+        "operation": "op:86535000000:npc_c",
+        "want_food": {
+          "cooked_fish": 1
+        },
+        "want_items": []
+      }
+    ],
+    "source_head": "bcdd30a517395aa55a14fafe1eb1cc7c7f73940f",
+    "failed_or_declined_owner_receipts": 0,
+    "training_day": 6,
+    "limitations": [
+      "Successful exchange is real transfer/consent, not necessarily positive prediction error or positive subjective reward.",
+      "Three transfers comprise two bilateral exchanges and one gift; A/B issued concurrent offers before either learned success.",
+      "Training materials, pairing, meeting location and participation window were configured; normal independent trade learning effectiveness needs separate baseline comparison."
+    ]
+  },
+  "trade": {
+    "scope": "world records de-duplicated across daily snapshots; training is explicit registered offer IDs; calls and aid are separate counters",
+    "total_world_counts": {
+      "given": 0,
+      "offered": 29,
+      "dropped": 0,
+      "picked_up": 32,
+      "retrieved": 0,
+      "declined": 16,
+      "unavailable": 1,
+      "exchanged": 10,
+      "stored": 0,
+      "expired": 3
+    },
+    "grouped_counts": {
+      "ordinary:expired": 3,
+      "training:exchanged": 3,
+      "ordinary:offered": 26,
+      "ordinary:declined": 16,
+      "ordinary:unavailable": 1,
+      "ordinary:exchanged": 7,
+      "training:offered": 3
+    },
+    "exchanges": [
+      {
+        "second": 63.0,
+        "round": 0,
+        "training": true,
+        "offer_id": "npc_b:86462000000:op:86462000000:npc_b",
+        "give_items": [],
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "give_food": {
+          "raw_acorn": 1
+        },
+        "reason": null,
+        "want_food": {
+          "cooked_fish": 1
+        },
+        "root_id": "npc_b:86462000000:op:86462000000:npc_b",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 6
+      },
+      {
+        "second": 63.0,
+        "round": 0,
+        "training": true,
+        "offer_id": "npc_a:86462000000:op:86462000000:npc_a",
+        "give_items": [],
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "give_food": {
+          "cooked_fish": 1
+        },
+        "reason": null,
+        "want_food": {},
+        "root_id": "npc_a:86462000000:op:86462000000:npc_a",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 6
+      },
+      {
+        "second": 135.0,
+        "round": 0,
+        "training": true,
+        "offer_id": "npc_d:86534000000:op:86534000000:npc_d",
+        "give_items": [],
+        "proposer": "npc_d",
+        "target": "npc_c",
+        "give_food": {
+          "fruit": 1
+        },
+        "reason": null,
+        "want_food": {
+          "cooked_fish": 1
+        },
+        "root_id": "npc_d:86534000000:op:86534000000:npc_d",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 6
+      },
+      {
+        "second": 189.0,
+        "round": 0,
+        "training": false,
+        "offer_id": "npc_a:103868000000:op:103868000000:npc_a",
+        "give_items": [],
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "give_food": {
+          "raw_acorn": 2
+        },
+        "reason": null,
+        "want_food": {
+          "fruit": 1
+        },
+        "root_id": "npc_a:103868000000:op:103868000000:npc_a",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 7
+      },
+      {
+        "second": 9036.0,
+        "round": 0,
+        "training": false,
+        "offer_id": "npc_a:147275000000:op:147275000000:npc_a",
+        "give_items": [],
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "give_food": {},
+        "reason": null,
+        "want_food": {
+          "raw_acorn": 1
+        },
+        "root_id": "npc_a:147275000000:op:147275000000:npc_a",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 9
+      },
+      {
+        "second": 9110.0,
+        "round": 0,
+        "training": false,
+        "offer_id": "npc_a:147339000000:op:147339000000:npc_a",
+        "give_items": [],
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "give_food": {
+          "fruit": 1
+        },
+        "reason": null,
+        "want_food": {
+          "raw_acorn": 1
+        },
+        "root_id": "npc_a:147339000000:op:147339000000:npc_a",
+        "status": "exchanged",
+        "want_items": [
+          103
+        ],
+        "day": 9
+      },
+      {
+        "second": 2995.0,
+        "round": 0,
+        "training": false,
+        "offer_id": "npc_a:158514000000:op:158514000000:npc_a",
+        "give_items": [
+          103
+        ],
+        "proposer": "npc_a",
+        "target": "npc_d",
+        "give_food": {},
+        "reason": null,
+        "want_food": {
+          "fruit": 1
+        },
+        "root_id": "npc_a:158514000000:op:158514000000:npc_a",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 10
+      },
+      {
+        "second": 1776.0,
+        "round": 0,
+        "training": false,
+        "offer_id": "npc_d:312815000000:op:312815000000:npc_d",
+        "give_items": [],
+        "proposer": "npc_d",
+        "target": "npc_c",
+        "give_food": {
+          "raw_acorn": 4
+        },
+        "reason": null,
+        "want_food": {},
+        "root_id": "npc_d:312815000000:op:312815000000:npc_d",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 19
+      },
+      {
+        "second": 2292.0,
+        "round": 0,
+        "training": false,
+        "offer_id": "npc_c:399731000000:op:399731000000:npc_c",
+        "give_items": [],
+        "proposer": "npc_c",
+        "target": "npc_d",
+        "give_food": {
+          "raw_acorn": 2
+        },
+        "reason": null,
+        "want_food": {},
+        "root_id": "npc_c:399731000000:op:399731000000:npc_c",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 24
+      },
+      {
+        "second": 137.0,
+        "round": 0,
+        "training": false,
+        "offer_id": "npc_a:501256000000:op:501256000000:npc_a",
+        "give_items": [
+          114
+        ],
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "give_food": {
+          "raw_acorn": 1
+        },
+        "reason": null,
+        "want_food": {},
+        "root_id": "npc_a:501256000000:op:501256000000:npc_a",
+        "status": "exchanged",
+        "want_items": [],
+        "day": 30
+      }
+    ],
+    "actors": {
+      "npc_b": {
+        "camp_counts": {
+          "replied": 28,
+          "event_counts": {
+            "proposal_evaluated": 24,
+            "expired_outgoing": 3,
+            "outcome": 3,
+            "peer_ended": 29,
+            "sell_reply": 24,
+            "communication_unresolved": 7,
+            "opportunity_result": 4,
+            "sell_call": 35,
+            "opportunity_interrupted": 32,
+            "reply": 4,
+            "call": 1,
+            "call_skipped": 463
+          },
+          "ignored": 15,
+          "last_day": 29,
+          "sleep_ignored": 0,
+          "expired": 3,
+          "calls": 36,
+          "negotiated": 24,
+          "heard": 43
+        },
+        "aid_outcomes": {
+          "npc_a": {
+            "given": 0,
+            "no_response_observed": 2,
+            "refuse": 0,
+            "request_not_executed": 0,
+            "unobserved": 0
+          },
+          "npc_d": {
+            "given": 0,
+            "no_response_observed": 0,
+            "refuse": 1,
+            "request_not_executed": 0,
+            "unobserved": 0
+          }
+        },
+        "actions": {
+          "request": 3,
+          "item_accept": 5,
+          "give": 6,
+          "item_offer": 10,
+          "refuse": 2,
+          "item_decline": 7,
+          "item_pickup": 5
+        },
+        "visual_aid": {
+          "next_us": 507369000000,
+          "candidates": 16,
+          "abandoned": 0,
+          "selected": 6,
+          "decisions": 11,
+          "transferred": 6
+        },
+        "social_counts": {
+          "candidates": 85,
+          "declined": 5,
+          "need_skipped": 0,
+          "accepted": 5,
+          "decisions": 32,
+          "continued": 10,
+          "proposed": 2,
+          "counterproposed": 0
+        }
+      },
+      "npc_a": {
+        "camp_counts": {
+          "replied": 68,
+          "event_counts": {
+            "proposal_evaluated": 71,
+            "meeting": 4,
+            "expired_outgoing": 3,
+            "outcome": 2,
+            "peer_ended": 16,
+            "sell_reply": 67,
+            "communication_unresolved": 10,
+            "opportunity_result": 6,
+            "sell_call": 28,
+            "opportunity_interrupted": 28,
+            "reply": 1,
+            "call": 6,
+            "call_skipped": 8589
+          },
+          "ignored": 13,
+          "last_day": 29,
+          "sleep_ignored": 0,
+          "expired": 3,
+          "calls": 34,
+          "negotiated": 71,
+          "heard": 81
+        },
+        "aid_outcomes": {
+          "npc_b": {
+            "given": 0,
+            "no_response_observed": 1,
+            "refuse": 0,
+            "request_not_executed": 0,
+            "unobserved": 0
+          },
+          "npc_d": {
+            "given": 0,
+            "no_response_observed": 0,
+            "refuse": 1,
+            "request_not_executed": 0,
+            "unobserved": 0
+          },
+          "npc_c": {
+            "given": 0,
+            "no_response_observed": 0,
+            "refuse": 1,
+            "request_not_executed": 0,
+            "unobserved": 0
+          }
+        },
+        "actions": {
+          "request": 3,
+          "item_accept": 1,
+          "give": 5,
+          "item_counter": 2,
+          "item_offer": 6,
+          "refuse": 1,
+          "item_decline": 31,
+          "item_pickup": 18
+        },
+        "visual_aid": {
+          "next_us": 503397000000,
+          "candidates": 18,
+          "abandoned": 1,
+          "selected": 6,
+          "decisions": 11,
+          "transferred": 5
+        },
+        "social_counts": {
+          "candidates": 63,
+          "declined": 1,
+          "need_skipped": 0,
+          "accepted": 1,
+          "decisions": 42,
+          "continued": 2,
+          "proposed": 8,
+          "counterproposed": 2
+        }
+      },
+      "npc_d": {
+        "camp_counts": {
+          "replied": 6,
+          "event_counts": {
+            "proposal_evaluated": 6,
+            "meeting": 1,
+            "expired_outgoing": 5,
+            "outcome": 1,
+            "peer_ended": 40,
+            "sell_reply": 5,
+            "communication_unresolved": 3,
+            "opportunity_result": 7,
+            "sell_call": 43,
+            "opportunity_interrupted": 40,
+            "reply": 1,
+            "call": 4,
+            "call_skipped": 7381
+          },
+          "ignored": 14,
+          "last_day": 29,
+          "sleep_ignored": 0,
+          "expired": 5,
+          "calls": 47,
+          "negotiated": 6,
+          "heard": 20
+        },
+        "aid_outcomes": {
+          "npc_b": {
+            "given": 0,
+            "no_response_observed": 0,
+            "refuse": 1,
+            "request_not_executed": 0,
+            "unobserved": 0
+          },
+          "npc_a": {
+            "given": 0,
+            "no_response_observed": 0,
+            "refuse": 1,
+            "request_not_executed": 0,
+            "unobserved": 0
+          },
+          "npc_c": {
+            "given": 1,
+            "no_response_observed": 2,
+            "refuse": 1,
+            "request_not_executed": 0,
+            "unobserved": 0
+          }
+        },
+        "actions": {
+          "request": 6,
+          "item_accept": 2,
+          "give": 4,
+          "item_counter": 1,
+          "item_offer": 12,
+          "refuse": 2,
+          "item_decline": 30,
+          "item_pickup": 6
+        },
+        "visual_aid": {
+          "next_us": 512649000000,
+          "candidates": 10,
+          "abandoned": 0,
+          "selected": 4,
+          "decisions": 8,
+          "transferred": 4
+        },
+        "social_counts": {
+          "candidates": 87,
+          "declined": 4,
+          "need_skipped": 0,
+          "accepted": 2,
+          "decisions": 52,
+          "continued": 7,
+          "proposed": 10,
+          "counterproposed": 1
+        }
+      },
+      "npc_c": {
+        "camp_counts": {
+          "replied": 5,
+          "event_counts": {
+            "proposal_evaluated": 3,
+            "expired_outgoing": 3,
+            "outcome": 1,
+            "peer_ended": 2,
+            "sell_reply": 3,
+            "opportunity_result": 4,
+            "sell_call": 5,
+            "opportunity_interrupted": 3,
+            "reply": 2,
+            "call": 2,
+            "call_skipped": 1054
+          },
+          "ignored": 15,
+          "last_day": 29,
+          "sleep_ignored": 0,
+          "expired": 3,
+          "calls": 7,
+          "negotiated": 3,
+          "heard": 20
+        },
+        "aid_outcomes": {
+          "npc_b": {
+            "given": 0,
+            "no_response_observed": 1,
+            "refuse": 1,
+            "request_not_executed": 1,
+            "unobserved": 0
+          },
+          "npc_d": {
+            "given": 0,
+            "no_response_observed": 1,
+            "refuse": 0,
+            "request_not_executed": 0,
+            "unobserved": 0
+          }
+        },
+        "actions": {
+          "request": 4,
+          "item_accept": 2,
+          "give": 6,
+          "item_offer": 9,
+          "refuse": 2,
+          "item_decline": 6,
+          "item_pickup": 3
+        },
+        "visual_aid": {
+          "next_us": 512700000000,
+          "candidates": 18,
+          "abandoned": 0,
+          "selected": 5,
+          "decisions": 11,
+          "transferred": 5
+        },
+        "social_counts": {
+          "candidates": 63,
+          "declined": 3,
+          "need_skipped": 0,
+          "accepted": 2,
+          "decisions": 26,
+          "continued": 9,
+          "proposed": 9,
+          "counterproposed": 0
+        }
+      }
+    },
+    "ordinary_bilateral": 3,
+    "ordinary_unilateral": 4,
+    "ordinary_fish_exchanges": 0,
+    "ordinary_declines_excluding_counteroffer_replacements": 13,
+    "counteroffer_replacements": 3,
+    "separate_aid_transfers": 21
+  },
+  "body": {
+    "final": {
+      "npc_b": {
+        "mobility": 1,
+        "strain": 0,
+        "damage": 0,
+        "fat": 386.321747095723,
+        "amino": 10.065203387385242,
+        "burst": 10,
+        "body_demand": 0.010265529093469731,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 471.1222635453722,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 1.421482209282029,
+          "accumulated": 1.4214822092819805,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "tissue": 100,
+        "sugar": 24.73531306226398
+      },
+      "npc_a": {
+        "mobility": 1,
+        "strain": 0,
+        "damage": 0,
+        "fat": 377.8041920999915,
+        "amino": 7.778974108113366,
+        "burst": 10,
+        "body_demand": 0.018621077841055475,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 458.4925449256748,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.7125893751643163,
+          "accumulated": 0.7125893751641742,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "tissue": 100,
+        "sugar": 22.90937871756996
+      },
+      "npc_d": {
+        "mobility": 0.9888082994876574,
+        "strain": 0,
+        "damage": 0,
+        "fat": 337.991956928625,
+        "amino": 0,
+        "burst": 10,
+        "body_demand": 0.39773468411920937,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 404.56103017734176,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.8634861964677762,
+          "accumulated": 0.8698202242454871,
+          "fatigue": 0,
+          "wear": 0.006334027777777794,
+          "capacity": 0.9936659722222222
+        },
+        "tissue": 99.75556812498564,
+        "sugar": 16.813505123731122
+      },
+      "npc_c": {
+        "mobility": 1,
+        "strain": 0,
+        "damage": 0,
+        "fat": 384.94524044343416,
+        "amino": 5.1797404410479295,
+        "burst": 10,
+        "body_demand": 0.007328937026784792,
+        "alive": true,
+        "rule": "three-nutrient-human-v2",
+        "energy": 468.40234152262695,
+        "incapacitated": false,
+        "activity_capacity": {
+          "repaired": 0.5574566421555696,
+          "accumulated": 0.5574566421554923,
+          "fatigue": 0,
+          "wear": 0,
+          "capacity": 1
+        },
+        "tissue": 100,
+        "sugar": 28.277360638144824
+      }
+    },
+    "daily_incapacitated_days": {
+      "npc_b": [],
+      "npc_a": [],
+      "npc_d": [],
+      "npc_c": []
+    }
+  },
+  "fish": {
+    "fishing": {
+      "npc_b": {
+        "caught": 8,
+        "attempts": 30,
+        "interrupted": 2
+      },
+      "npc_a": {
+        "caught": 0,
+        "attempts": 9,
+        "interrupted": 3
+      },
+      "npc_d": {
+        "caught": 16,
+        "attempts": 50,
+        "interrupted": 9
+      },
+      "npc_c": {
+        "caught": 3,
+        "attempts": 22,
+        "interrupted": 2
+      }
+    },
+    "owner_acquired_total": 63,
+    "caught": 27,
+    "initial_and_configured": 36,
+    "configured_supplies": {
+      "processing_teaching_taste:7": 4,
+      "trade_success_training:7": 24,
+      "one_day_tasting_sample:8": 0,
+      "one_day_tasting_sample:7": 0,
+      "processing_demonstration_sample:5": 4
+    },
+    "initial_salted_fish": 4,
+    "processed": 19,
+    "salted": 10,
+    "eaten": 32,
+    "eaten_cooked": 18,
+    "eaten_salted": 14,
+    "spoiled": 31,
+    "spoiled_raw": 12,
+    "spoiled_cooked": 19,
+    "remaining": 0,
+    "food_ledger": {
+      "expired_fish": 31,
+      "initial": [
+        93,
+        0,
+        126,
+        0,
+        60,
+        0,
+        0,
+        4
+      ],
+      "consumed": [
+        40,
+        0,
+        51,
+        138,
+        0,
+        0,
+        18,
+        14
+      ],
+      "processed_inputs": [
+        0,
+        0,
+        134,
+        0,
+        19,
+        0,
+        0,
+        0
+      ],
+      "expired_by_kind": {
+        "1": 12,
+        "5": 12,
+        "7": 19
+      },
+      "added": [
+        44,
+        0,
+        168,
+        4,
+        31,
+        0,
+        28,
+        0
+      ],
+      "salted_fish": 10
+    },
+    "limitations": [
+      "Unharvested world food is excluded from owner acquisitions.",
+      "Individual consumption or spoilage cannot be attributed to caught versus supplied fish from these aggregate counts.",
+      "Per-owner spoilage and batch provenance were not audited."
+    ]
+  },
+  "body_fish_crosscheck": {
+    "completed_days": 30,
+    "fishing_counters_match_all_daily_records": true,
+    "per_actor": {
+      "npc_b": {
+        "fishing": {
+          "caught": 8,
+          "attempts": 30,
+          "interrupted": 2
+        },
+        "fish_remaining": 0,
+        "daily_incapacitated_days": [],
+        "fish_processed": 7,
+        "fish_eaten": {
+          "5": 0,
+          "7": 6,
+          "8": 5
+        },
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 386.321747095723,
+          "amino": 10.065203387385242,
+          "burst": 10,
+          "body_demand": 0.010265529093469731,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 471.1222635453722,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 1.421482209282029,
+            "accumulated": 1.4214822092819805,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 24.73531306226398
+        }
+      },
+      "npc_a": {
+        "fishing": {
+          "caught": 0,
+          "attempts": 9,
+          "interrupted": 3
+        },
+        "fish_remaining": 0,
+        "daily_incapacitated_days": [],
+        "fish_processed": 1,
+        "fish_eaten": {
+          "5": 0,
+          "7": 4,
+          "8": 1
+        },
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 377.8041920999915,
+          "amino": 7.778974108113366,
+          "burst": 10,
+          "body_demand": 0.018621077841055475,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 458.4925449256748,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.7125893751643163,
+            "accumulated": 0.7125893751641742,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 22.90937871756996
+        }
+      },
+      "npc_d": {
+        "fishing": {
+          "caught": 16,
+          "attempts": 50,
+          "interrupted": 9
+        },
+        "fish_remaining": 0,
+        "daily_incapacitated_days": [],
+        "fish_processed": 9,
+        "fish_eaten": {
+          "5": 0,
+          "7": 6,
+          "8": 6
+        },
+        "body": {
+          "mobility": 0.9888082994876574,
+          "strain": 0,
+          "damage": 0,
+          "fat": 337.991956928625,
+          "amino": 0,
+          "burst": 10,
+          "body_demand": 0.39773468411920937,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 404.56103017734176,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.8634861964677762,
+            "accumulated": 0.8698202242454871,
+            "fatigue": 0,
+            "wear": 0.006334027777777794,
+            "capacity": 0.9936659722222222
+          },
+          "tissue": 99.75556812498564,
+          "sugar": 16.813505123731122
+        }
+      },
+      "npc_c": {
+        "fishing": {
+          "caught": 3,
+          "attempts": 22,
+          "interrupted": 2
+        },
+        "fish_remaining": 0,
+        "daily_incapacitated_days": [],
+        "fish_processed": 2,
+        "fish_eaten": {
+          "5": 0,
+          "7": 2,
+          "8": 2
+        },
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 384.94524044343416,
+          "amino": 5.1797404410479295,
+          "burst": 10,
+          "body_demand": 0.007328937026784792,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 468.40234152262695,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.5574566421555696,
+            "accumulated": 0.5574566421554923,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 28.277360638144824
+        }
+      }
+    },
+    "scope": "Human-owned fish units; unharvested world resource stock excluded. Source identity of each consumed/spoiled unit is not tracked; no per-actor spoilage inference.",
+    "fish_flow": {
+      "spoiled_raw": 12,
+      "balance_verified": true,
+      "consumed_salt_grilled": 14,
+      "entered_human_custody": 63,
+      "remaining": 0,
+      "consumed_cooked": 18,
+      "consumed_raw": 0,
+      "consumed_total": 32,
+      "spoiled_total": 31,
+      "raw_processed": 19,
+      "spoiled_cooked": 19,
+      "salt_grilled_produced": 10
+    },
+    "evidence": [
+      "run/result.json final_agents",
+      "daily digestion records deduplicated by actor/time/kind",
+      "food_resources consumed/processed_inputs/expired_by_kind",
+      "food_resources game_proficiency skills/fishing",
+      "replenishments",
+      "input.json scene.initial_personal_food_counts"
+    ],
+    "fish_sources": {
+      "trade_training_cooked": 24,
+      "processing_demonstration_raw": 4,
+      "caught": 27,
+      "processing_taste_cooked": 4,
+      "initial_personal_salt_grilled": 4
+    },
+    "run": "trade-success-training-30d-20261207",
+    "meal_records_match_global_consumed": true
+  }
+}
