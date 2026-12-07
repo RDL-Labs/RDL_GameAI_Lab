@@ -1,0 +1,1020 @@
+{
+  "sources": {
+    "result": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-catch200-30d-20261206/run/result.json",
+    "completion": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-catch200-30d-20261206/completed.json",
+    "report": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-catch200-30d-20261206/analysis/report.json",
+    "human_body_definition": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-catch200-30d-20261206/source/src/body/human.jl:17",
+    "macro_energy_definition": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-catch200-30d-20261206/source/src/body/macronutrients.jl:71"
+  },
+  "scope": {
+    "completed_days": 30,
+    "start_us": 0,
+    "end_us": 518400000000,
+    "day_us": 17280000000,
+    "observed_events": 60330
+  },
+  "trade": {
+    "world_counts": {
+      "given": 0,
+      "offered": 14,
+      "dropped": 0,
+      "picked_up": 13,
+      "retrieved": 0,
+      "declined": 7,
+      "unavailable": 0,
+      "exchanged": 3,
+      "stored": 0,
+      "expired": 4
+    },
+    "negotiation_counts": {
+      "mismatch": 0,
+      "agreed": 3,
+      "started": 14,
+      "adjusted": 0,
+      "ended": 7,
+      "interrupted": 4
+    },
+    "action_attempt_counts": {
+      "item_offer:item_unavailable": 10,
+      "item_offer:item_offered": 14,
+      "item_accept:item_exchanged": 3
+    },
+    "offer_classifications": {
+      "bilateral": 4,
+      "request_only": 1,
+      "gift_offer": 9
+    },
+    "accepted_executed": 3,
+    "executed_classifications": {
+      "bilateral": 2,
+      "gift_offer": 1
+    },
+    "offers": [
+      {
+        "id": "npc_d:72242000000:op:72242000000:npc_d",
+        "proposer": "npc_d",
+        "target": "npc_c",
+        "created_us": 72242000000,
+        "us": 72242000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 5,
+        "classification": "bilateral",
+        "give_food": {},
+        "want_food": {
+          "fruit": 1
+        },
+        "give_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_d:88022000000:op:88022000000:npc_d",
+        "proposer": "npc_d",
+        "target": "npc_b",
+        "created_us": 88022000000,
+        "us": 88022000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 6,
+        "classification": "request_only",
+        "give_food": {},
+        "want_food": {
+          "fruit": 1
+        },
+        "give_items": [],
+        "want_items": []
+      },
+      {
+        "id": "npc_a:138965000000:op:138965000000:npc_a",
+        "proposer": "npc_a",
+        "target": "npc_d",
+        "created_us": 138965000000,
+        "us": 138965000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 9,
+        "classification": "bilateral",
+        "give_food": {
+          "raw_acorn": 4
+        },
+        "want_food": {},
+        "give_items": [],
+        "want_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ]
+      },
+      {
+        "id": "npc_a:155652000000:op:155652000000:npc_a",
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "created_us": 155652000000,
+        "us": 155652000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 10,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_b:242928000000:op:242928000000:npc_b",
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "created_us": 242928000000,
+        "us": 242928000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 15,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 108,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_b:242999000000:op:242999000000:npc_b",
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "created_us": 242999000000,
+        "us": 242999000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 15,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 108,
+            "label": "rock_salt",
+            "kind": 4
+          },
+          {
+            "id": 109,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_a:243064000000:op:243064000000:npc_a",
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "created_us": 243064000000,
+        "us": 243064000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 15,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_b:259631000000:op:259631000000:npc_b",
+        "proposer": "npc_b",
+        "target": "npc_d",
+        "created_us": 259631000000,
+        "us": 259631000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 16,
+        "classification": "bilateral",
+        "give_food": {},
+        "want_food": {
+          "fruit": 1
+        },
+        "give_items": [
+          {
+            "id": 108,
+            "label": "rock_salt",
+            "kind": 4
+          },
+          {
+            "id": 109,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_a:277803000000:op:277803000000:npc_a",
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "created_us": 277803000000,
+        "us": 277803000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 17,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          },
+          {
+            "id": 107,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_d:294633000000:op:294633000000:npc_d",
+        "proposer": "npc_d",
+        "target": "npc_a",
+        "created_us": 294633000000,
+        "us": 294633000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 18,
+        "classification": "bilateral",
+        "give_food": {
+          "fruit": 1
+        },
+        "want_food": {},
+        "give_items": [],
+        "want_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ]
+      },
+      {
+        "id": "npc_b:328552000000:op:328552000000:npc_b",
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "created_us": 328552000000,
+        "us": 328552000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 20,
+        "classification": "gift_offer",
+        "give_food": {
+          "raw_acorn": 1
+        },
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 108,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_b:329403000000:op:329403000000:npc_b",
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "created_us": 329403000000,
+        "us": 329403000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 20,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 109,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_d:434910000000:op:434910000000:npc_d",
+        "proposer": "npc_d",
+        "target": "npc_b",
+        "created_us": 434910000000,
+        "us": 434910000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 26,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 104,
+            "label": "rock_salt",
+            "kind": 4
+          },
+          {
+            "id": 105,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      },
+      {
+        "id": "npc_a:466876000000:op:466876000000:npc_a",
+        "proposer": "npc_a",
+        "target": "npc_b",
+        "created_us": 466876000000,
+        "us": 466876000000,
+        "status": "offered",
+        "negotiation_status": "started",
+        "day": 28,
+        "classification": "gift_offer",
+        "give_food": {},
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 107,
+            "label": "rock_salt",
+            "kind": 4
+          },
+          {
+            "id": 108,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      }
+    ],
+    "executed": [
+      {
+        "id": "npc_a:138965000000:op:138965000000:npc_a",
+        "proposer": "npc_a",
+        "target": "npc_d",
+        "created_us": 138965000000,
+        "us": 138966000000,
+        "status": "exchanged",
+        "negotiation_status": "agreed",
+        "day": 9,
+        "classification": "bilateral",
+        "give_food": {
+          "raw_acorn": 4
+        },
+        "want_food": {},
+        "give_items": [],
+        "want_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ]
+      },
+      {
+        "id": "npc_d:294633000000:op:294633000000:npc_d",
+        "proposer": "npc_d",
+        "target": "npc_a",
+        "created_us": 294633000000,
+        "us": 294634000000,
+        "status": "exchanged",
+        "negotiation_status": "agreed",
+        "day": 18,
+        "classification": "bilateral",
+        "give_food": {
+          "fruit": 1
+        },
+        "want_food": {},
+        "give_items": [],
+        "want_items": [
+          {
+            "id": 102,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ]
+      },
+      {
+        "id": "npc_b:328552000000:op:328552000000:npc_b",
+        "proposer": "npc_b",
+        "target": "npc_a",
+        "created_us": 328552000000,
+        "us": 328553000000,
+        "status": "exchanged",
+        "negotiation_status": "agreed",
+        "day": 20,
+        "classification": "gift_offer",
+        "give_food": {
+          "raw_acorn": 1
+        },
+        "want_food": {},
+        "give_items": [
+          {
+            "id": 108,
+            "label": "rock_salt",
+            "kind": 4
+          }
+        ],
+        "want_items": []
+      }
+    ]
+  },
+  "aid": {
+    "give_action_attempts": 23,
+    "give_statuses": {
+      "transferred": 22,
+      "unavailable": 1
+    },
+    "successful_transfer_events": 22,
+    "successful_by_food_kind": {
+      "acorn_meal": 2,
+      "raw_acorn": 14,
+      "fruit": 6
+    },
+    "successful_by_actor": {
+      "npc_d": 3,
+      "npc_c": 7,
+      "npc_b": 6,
+      "npc_a": 6
+    },
+    "visual_proactive_transfers": 21,
+    "response_to_request_transfers": 1,
+    "request_count": 8,
+    "request_outcomes": {
+      "no_response_observed": 4,
+      "given": 1,
+      "refuse": 3
+    },
+    "given_response_kind_source": "final_agents.npc_b.social.records outcome=given received_kind=3",
+    "configured_rules": {
+      "aid_deliberation_one_review": 23
+    },
+    "transfer_events": [
+      {
+        "us": 17402000000,
+        "actor": "npc_d",
+        "target": "npc_c",
+        "method": "visual_give:npc_c:kind:4",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "acorn_meal"
+      },
+      {
+        "us": 17471000000,
+        "actor": "npc_c",
+        "target": "npc_d",
+        "method": "visual_give:npc_d:kind:4",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "acorn_meal"
+      },
+      {
+        "us": 17523000000,
+        "actor": "npc_b",
+        "target": "npc_c",
+        "method": "visual_give:npc_c:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 17823000000,
+        "actor": "npc_b",
+        "target": "npc_c",
+        "method": "visual_give:npc_c:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 17830000000,
+        "actor": "npc_a",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 18827000000,
+        "actor": "npc_b",
+        "target": "npc_d",
+        "method": "visual_give:npc_d:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 19884000000,
+        "actor": "npc_a",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:1",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "fruit"
+      },
+      {
+        "us": 20845000000,
+        "actor": "npc_b",
+        "target": "npc_a",
+        "method": "visual_give:npc_a:kind:1",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "fruit"
+      },
+      {
+        "us": 20911000000,
+        "actor": "npc_a",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:1",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 2,
+        "food_label": "fruit"
+      },
+      {
+        "us": 34681000000,
+        "actor": "npc_d",
+        "target": "npc_c",
+        "method": "visual_give:npc_c:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 3,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 51961000000,
+        "actor": "npc_b",
+        "target": "npc_a",
+        "method": "visual_give:npc_a:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 4,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 69241000000,
+        "actor": "npc_c",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 5,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 69947000000,
+        "actor": "npc_b",
+        "target": "npc_a",
+        "method": "visual_give:npc_a:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 5,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 72037000000,
+        "actor": "npc_c",
+        "target": "npc_a",
+        "method": "visual_give:npc_a:kind:1",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 5,
+        "food_label": "fruit"
+      },
+      {
+        "us": 72225000000,
+        "actor": "npc_a",
+        "target": "npc_c",
+        "method": "visual_give:npc_c:kind:1",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 5,
+        "food_label": "fruit"
+      },
+      {
+        "us": 88010000000,
+        "actor": "npc_d",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:1",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 6,
+        "food_label": "fruit"
+      },
+      {
+        "us": 88430000000,
+        "actor": "npc_c",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 6,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 105411000000,
+        "actor": "npc_c",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 7,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 138941000000,
+        "actor": "npc_a",
+        "target": "npc_d",
+        "method": "visual_give:npc_d:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 9,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 155656000000,
+        "actor": "npc_a",
+        "target": "npc_b",
+        "method": null,
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 10,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 467325000000,
+        "actor": "npc_c",
+        "target": "npc_b",
+        "method": "visual_give:npc_b:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 28,
+        "food_label": "raw_acorn"
+      },
+      {
+        "us": 484285000000,
+        "actor": "npc_c",
+        "target": "npc_a",
+        "method": "visual_give:npc_a:kind:3",
+        "status": "transferred",
+        "configured_rule": "aid_deliberation_one_review",
+        "day": 29,
+        "food_label": "raw_acorn"
+      }
+    ]
+  },
+  "health": {
+    "all_alive": true,
+    "all_actionable": true,
+    "all_day_end_alive": true,
+    "actors": {
+      "npc_a": {
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 376.3177559546275,
+          "amino": 7.298138543639325,
+          "burst": 10,
+          "body_demand": 0.01998884605258568,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 456.2694746666766,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.5443918501221481,
+            "accumulated": 0.5443918501220951,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 22.65358016840983
+        },
+        "macronutrients": {
+          "alive": true,
+          "sugar": 22.65358016840983,
+          "fat": 376.3177559546275,
+          "tissue": 100,
+          "amino": 7.298138543639325,
+          "gut": 0,
+          "repair_need": 0,
+          "body_demand": 0.01998884605258568,
+          "sugar_need": 0.24488066105300565,
+          "fat_need": 0,
+          "protein_need": 0,
+          "sugar_demand": 0.05996653815775704,
+          "fat_demand": 0,
+          "protein_demand": 0,
+          "fullness": 0,
+          "ability": 1,
+          "ingested": 2399.999999999999,
+          "rejected": 1.0373923942097463e-12,
+          "spent": 1661.9858476487448,
+          "conversion_loss": 208.50656333312713,
+          "excreted": 293.6381143522612,
+          "unmet": 0,
+          "sugar_used": 582.5680594516685,
+          "fat_used": 1079.4177882004751,
+          "amino_used": 0,
+          "tissue_used": 0,
+          "repaired": 19.070103221912984,
+          "converted_to_sugar": 101.73957142164458,
+          "stored_fat": 802.1352169954653,
+          "energy": 506.2694746666766
+        },
+        "day30_actions": {
+          "request": 0,
+          "rest": 15478,
+          "item_accept": 0,
+          "pickup": 2,
+          "item_offer": 0,
+          "refuse": 0,
+          "scan": 226,
+          "eat": 3,
+          "give": 0,
+          "retrieve": 2,
+          "fish": 1021,
+          "process_food": 120,
+          "discard_food": 0,
+          "deposit": 1,
+          "observe_salt_sample": 0,
+          "item_pickup": 0,
+          "item_decline": 0,
+          "walk": 427
+        }
+      },
+      "npc_b": {
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 394.6829801973361,
+          "amino": 4.539021576159948,
+          "burst": 10,
+          "body_demand": 0.022087561599920782,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 476.7170132612206,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.6486195407680396,
+            "accumulated": 0.648619540767821,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 27.49501148772453
+        },
+        "macronutrients": {
+          "alive": true,
+          "sugar": 27.49501148772453,
+          "fat": 394.6829801973361,
+          "tissue": 100,
+          "amino": 4.539021576159948,
+          "gut": 0,
+          "repair_need": 0,
+          "body_demand": 0.022087561599920782,
+          "sugar_need": 0.08349961707584908,
+          "fat_need": 0,
+          "protein_need": 0.24349640397334193,
+          "sugar_demand": 0.006972186051813427,
+          "fat_demand": 0,
+          "protein_demand": 0.05929049874794893,
+          "fullness": 0,
+          "ability": 1,
+          "ingested": 2719.999999999999,
+          "rejected": 1.0373923942097463e-12,
+          "spent": 1712.8843597665093,
+          "conversion_loss": 254.2310934267086,
+          "excreted": 496.5675335435731,
+          "unmet": 0,
+          "sugar_used": 627.4713145119837,
+          "fat_used": 1085.4130452586166,
+          "amino_used": 0,
+          "tissue_used": 0,
+          "repaired": 19.829939551189174,
+          "converted_to_sugar": 100.61420373923679,
+          "stored_fat": 884.711884163245,
+          "energy": 526.7170132612206
+        },
+        "day30_actions": {
+          "request": 0,
+          "rest": 15838,
+          "pickup": 2,
+          "item_offer": 0,
+          "scan": 256,
+          "eat": 4,
+          "give": 0,
+          "retrieve": 3,
+          "fish": 0,
+          "process_food": 0,
+          "deposit": 1,
+          "observe_salt_sample": 0,
+          "item_decline": 0,
+          "item_pickup": 0,
+          "walk": 1176
+        }
+      },
+      "npc_c": {
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 387.24942382565655,
+          "amino": 10.09447454443424,
+          "burst": 10,
+          "body_demand": 0.0094292500421786,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 472.29820960502786,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.6109436811528308,
+            "accumulated": 0.6109436811527225,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 24.954311234937077
+        },
+        "macronutrients": {
+          "alive": true,
+          "sugar": 24.954311234937077,
+          "fat": 387.24942382565655,
+          "tissue": 100,
+          "amino": 10.09447454443424,
+          "gut": 0,
+          "repair_need": 0,
+          "body_demand": 0.0094292500421786,
+          "sugar_need": 0.16818962550209748,
+          "fat_need": 0,
+          "protein_need": 0,
+          "sugar_demand": 0.0282877501265358,
+          "fat_demand": 0,
+          "protein_demand": 0,
+          "fullness": 0,
+          "ability": 1,
+          "ingested": 2479.999999999999,
+          "rejected": 1.0373923942097463e-12,
+          "spent": 1687.8467943370604,
+          "conversion_loss": 221.6038388294136,
+          "excreted": 318.65115723643675,
+          "unmet": 0,
+          "sugar_used": 600.575199411364,
+          "fat_used": 1087.271594925314,
+          "amino_used": 0,
+          "tissue_used": 0,
+          "repaired": 19.456189510403554,
+          "converted_to_sugar": 114.24491159027515,
+          "stored_fat": 833.4235292734443,
+          "energy": 522.2982096050278
+        },
+        "day30_actions": {
+          "request": 0,
+          "rest": 13409,
+          "pickup": 4,
+          "refuse": 0,
+          "scan": 731,
+          "eat": 4,
+          "give": 0,
+          "retrieve": 2,
+          "fish": 360,
+          "process_food": 240,
+          "discard_food": 0,
+          "deposit": 2,
+          "observe_salt_sample": 0,
+          "item_pickup": 0,
+          "item_decline": 0,
+          "walk": 2528
+        }
+      },
+      "npc_d": {
+        "body": {
+          "mobility": 1,
+          "strain": 0,
+          "damage": 0,
+          "fat": 376.16301698794325,
+          "amino": 3.4677952940392323,
+          "burst": 10,
+          "body_demand": 0.07827802197235324,
+          "alive": true,
+          "rule": "three-nutrient-human-v2",
+          "energy": 452.48594401845884,
+          "incapacitated": false,
+          "activity_capacity": {
+            "repaired": 0.9498801423133457,
+            "accumulated": 0.9498801423132215,
+            "fatigue": 0,
+            "wear": 0,
+            "capacity": 1
+          },
+          "tissue": 100,
+          "sugar": 22.855131736476363
+        },
+        "macronutrients": {
+          "alive": true,
+          "sugar": 22.855131736476363,
+          "fat": 376.16301698794325,
+          "tissue": 100,
+          "amino": 3.4677952940392323,
+          "gut": 0,
+          "repair_need": 0,
+          "body_demand": 0.07827802197235324,
+          "sugar_need": 0.23816227545078794,
+          "fat_need": 0,
+          "protein_need": 0.422034117660128,
+          "sugar_demand": 0.05672126944789699,
+          "fat_demand": 0,
+          "protein_demand": 0.17811279646916275,
+          "fullness": 0,
+          "ability": 1,
+          "ingested": 2440,
+          "rejected": 0,
+          "spent": 1760.4855781396516,
+          "conversion_loss": 216.0121723796208,
+          "excreted": 231.41630546582385,
+          "unmet": 0,
+          "sugar_used": 664.2255980844974,
+          "fat_used": 1096.2599800582082,
+          "amino_used": 0,
+          "tissue_used": 0,
+          "repaired": 20.540403381812137,
+          "converted_to_sugar": 107.692782456379,
+          "stored_fat": 881.6884870890689,
+          "energy": 502.48594401845884
+        },
+        "day30_actions": {
+          "request": 0,
+          "rest": 16516,
+          "item_accept": 0,
+          "pickup": 2,
+          "item_offer": 0,
+          "refuse": 0,
+          "scan": 113,
+          "eat": 2,
+          "give": 0,
+          "retrieve": 1,
+          "fish": 0,
+          "process_food": 120,
+          "discard_food": 1,
+          "deposit": 1,
+          "observe_salt_sample": 0,
+          "item_pickup": 0,
+          "item_decline": 0,
+          "walk": 524
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Counts are this one frozen 30-day run only; no comparison rerun.",
+    "exchanged includes one zero-consideration gift; only two executions are bilateral.",
+    "Accepted and executed describe the same 3 world transactions, not 6 events.",
+    "item_offer action attempts=24, but only14 created world offers;10 were item_unavailable.",
+    "Aid give23 contains22 successful transfers and1 unavailable; count successful separately from attempted.",
+    "All give attempts carry configured_rule=aid_deliberation_one_review; do not present them as entirely unconfigured emergent behavior.",
+    "Macronutrients.energy includes tissue+gut; body.energy is current spendable physical energy excluding protected tissue (50 here), not legacy reserve.",
+    "Day30 activity establishes continued behavior; no claim that every actor was active at every instant."
+  ]
+}

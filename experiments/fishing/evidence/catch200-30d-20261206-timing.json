@@ -1,0 +1,377 @@
+{
+  "run": "C:\\Users\\ken_m\\Documents\\Codex\\facial-communication-catch200-30d-20261206",
+  "source_head": "37f2b70a797913e0768d64b18f103922295055ce",
+  "target_days": 30,
+  "completed_days": 30,
+  "diaries": 120,
+  "worker_exit": 0,
+  "started_utc": "2026-12-06T14:17:05.5846669Z",
+  "ended_utc": "2026-12-06T14:40:34.6403952Z",
+  "worker_elapsed_seconds": 1409.056,
+  "wrapper": {
+    "completed": true,
+    "requested_days": 30,
+    "completed_days": 30,
+    "diary_count": 120,
+    "started_utc": "2026-12-06T14:17:09.311",
+    "ended_utc": "2026-12-06T14:40:34.176",
+    "resumed_from": null,
+    "wrapper_seconds": 1380.218002,
+    "wrapper_allocated_bytes": 260221582735,
+    "wrapper_gc_seconds": 52.6761773,
+    "measurement": {
+      "gc_seconds": 40.0650471,
+      "process_peak_rss_bytes": 3707760640,
+      "compilation_included": true,
+      "call_seconds": 1303.1846331,
+      "allocated_bytes": 236015374209
+    }
+  },
+  "freeze_verified_files": 376,
+  "checkpoint_count": 30,
+  "verified": {
+    "verified": true,
+    "days": 30,
+    "diary_count": 120,
+    "verified_utc": "2026-12-06T14:40:33.874"
+  },
+  "timing": {
+    "days": 30,
+    "simulation_seconds": 1122.3542572000001,
+    "checkpoint_seconds": 64.5847933,
+    "total_seconds": 1186.9390505,
+    "gc_seconds": 36.645312800000006,
+    "allocated_bytes": 230488368132,
+    "mean_day_seconds": 39.564635016666664,
+    "median_day_seconds": 32.5588887,
+    "slowest": [
+      {
+        "day": 1,
+        "seconds": 107.5421254
+      },
+      {
+        "day": 2,
+        "seconds": 76.4832031
+      },
+      {
+        "day": 30,
+        "seconds": 63.7993931
+      }
+    ],
+    "segments": [
+      {
+        "from": 1,
+        "to": 5,
+        "mean_seconds": 63.159617579999995
+      },
+      {
+        "from": 6,
+        "to": 10,
+        "mean_seconds": 36.01314422
+      },
+      {
+        "from": 11,
+        "to": 20,
+        "mean_seconds": 31.022511350000002
+      },
+      {
+        "from": 21,
+        "to": 30,
+        "mean_seconds": 38.0850128
+      }
+    ]
+  },
+  "baseline": {
+    "run": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-plus30d-20261206-v2",
+    "range": "days1-30 of saved40-day result; first10 were earlier process, 11-30 continuation",
+    "timing": {
+      "days": 30,
+      "simulation_seconds": 1348.9490503000004,
+      "checkpoint_seconds": 64.95518200000001,
+      "total_seconds": 1413.9042322999999,
+      "gc_seconds": 43.373514899999996,
+      "allocated_bytes": 245066649325,
+      "mean_day_seconds": 47.13014107666666,
+      "median_day_seconds": 40.7740704,
+      "slowest": [
+        {
+          "day": 1,
+          "seconds": 121.8061048
+        },
+        {
+          "day": 7,
+          "seconds": 104.7134656
+        },
+        {
+          "day": 29,
+          "seconds": 91.7042
+        }
+      ],
+      "segments": [
+        {
+          "from": 1,
+          "to": 5,
+          "mean_seconds": 60.352453659999995
+        },
+        {
+          "from": 6,
+          "to": 10,
+          "mean_seconds": 56.6837978
+        },
+        {
+          "from": 11,
+          "to": 20,
+          "mean_seconds": 41.74618773000001
+        },
+        {
+          "from": 21,
+          "to": 30,
+          "mean_seconds": 41.12610977
+        }
+      ]
+    },
+    "limitation": "Catch rates AND owned-food outlook source differ; activity differs; one run, not a speed or catch-rate-only control."
+  },
+  "daily_timing": [
+    {
+      "day": 1,
+      "simulation_seconds": 104.94827260000001,
+      "gc_seconds": 2.5243921,
+      "checkpoint_seconds": 2.5938528,
+      "total_seconds": 107.5421254,
+      "allocated_bytes": 16259932132
+    },
+    {
+      "day": 2,
+      "simulation_seconds": 76.1422663,
+      "gc_seconds": 1.9580352,
+      "checkpoint_seconds": 0.3409368,
+      "total_seconds": 76.4832031,
+      "allocated_bytes": 13802541841
+    },
+    {
+      "day": 3,
+      "simulation_seconds": 56.7294348,
+      "gc_seconds": 1.6052935,
+      "checkpoint_seconds": 0.3718732,
+      "total_seconds": 57.101308,
+      "allocated_bytes": 10498575463
+    },
+    {
+      "day": 4,
+      "simulation_seconds": 23.4012721,
+      "gc_seconds": 0.594622,
+      "checkpoint_seconds": 0.4009686,
+      "total_seconds": 23.8022407,
+      "allocated_bytes": 4877678431
+    },
+    {
+      "day": 5,
+      "simulation_seconds": 50.26465159999999,
+      "gc_seconds": 1.1951423,
+      "checkpoint_seconds": 0.6045591,
+      "total_seconds": 50.8692107,
+      "allocated_bytes": 10266023960
+    },
+    {
+      "day": 6,
+      "simulation_seconds": 25.4411086,
+      "gc_seconds": 0.6484245,
+      "checkpoint_seconds": 0.6619762,
+      "total_seconds": 26.1030848,
+      "allocated_bytes": 5077791472
+    },
+    {
+      "day": 7,
+      "simulation_seconds": 36.2825641,
+      "gc_seconds": 1.4149097,
+      "checkpoint_seconds": 0.7685779,
+      "total_seconds": 37.051142,
+      "allocated_bytes": 7488144803
+    },
+    {
+      "day": 8,
+      "simulation_seconds": 58.7218867,
+      "gc_seconds": 1.3812656,
+      "checkpoint_seconds": 0.8226187,
+      "total_seconds": 59.5445054,
+      "allocated_bytes": 11677740978
+    },
+    {
+      "day": 9,
+      "simulation_seconds": 24.630468999999998,
+      "gc_seconds": 0.8353783,
+      "checkpoint_seconds": 1.0958344,
+      "total_seconds": 25.7263034,
+      "allocated_bytes": 5412922658
+    },
+    {
+      "day": 10,
+      "simulation_seconds": 30.3875125,
+      "gc_seconds": 1.2312636,
+      "checkpoint_seconds": 1.253173,
+      "total_seconds": 31.6406855,
+      "allocated_bytes": 6212050214
+    },
+    {
+      "day": 11,
+      "simulation_seconds": 18.6227819,
+      "gc_seconds": 0.570996,
+      "checkpoint_seconds": 1.4542363,
+      "total_seconds": 20.0770182,
+      "allocated_bytes": 4159665661
+    },
+    {
+      "day": 12,
+      "simulation_seconds": 27.262816700000002,
+      "gc_seconds": 0.7014326,
+      "checkpoint_seconds": 1.414005,
+      "total_seconds": 28.6768217,
+      "allocated_bytes": 5881719219
+    },
+    {
+      "day": 13,
+      "simulation_seconds": 27.547531099999997,
+      "gc_seconds": 0.7206204,
+      "checkpoint_seconds": 1.6094651,
+      "total_seconds": 29.1569962,
+      "allocated_bytes": 5826735881
+    },
+    {
+      "day": 14,
+      "simulation_seconds": 36.1740977,
+      "gc_seconds": 1.628411,
+      "checkpoint_seconds": 1.6363715,
+      "total_seconds": 37.8104692,
+      "allocated_bytes": 7680964258
+    },
+    {
+      "day": 15,
+      "simulation_seconds": 24.5482325,
+      "gc_seconds": 0.7510972,
+      "checkpoint_seconds": 1.6738411,
+      "total_seconds": 26.2220736,
+      "allocated_bytes": 5563082553
+    },
+    {
+      "day": 16,
+      "simulation_seconds": 30.153276299999998,
+      "gc_seconds": 0.9522607,
+      "checkpoint_seconds": 1.9790898,
+      "total_seconds": 32.1323661,
+      "allocated_bytes": 6330516978
+    },
+    {
+      "day": 17,
+      "simulation_seconds": 30.949499000000003,
+      "gc_seconds": 0.9201032,
+      "checkpoint_seconds": 2.0359123,
+      "total_seconds": 32.9854113,
+      "allocated_bytes": 6496340530
+    },
+    {
+      "day": 18,
+      "simulation_seconds": 44.338287,
+      "gc_seconds": 1.8343984,
+      "checkpoint_seconds": 2.0565792,
+      "total_seconds": 46.3948662,
+      "allocated_bytes": 9873403083
+    },
+    {
+      "day": 19,
+      "simulation_seconds": 26.5290942,
+      "gc_seconds": 0.7556378,
+      "checkpoint_seconds": 2.4776208,
+      "total_seconds": 29.006715,
+      "allocated_bytes": 5816862614
+    },
+    {
+      "day": 20,
+      "simulation_seconds": 24.7824097,
+      "gc_seconds": 0.9848138,
+      "checkpoint_seconds": 2.9799663,
+      "total_seconds": 27.762376,
+      "allocated_bytes": 5585022776
+    },
+    {
+      "day": 21,
+      "simulation_seconds": 35.8054915,
+      "gc_seconds": 1.9869651,
+      "checkpoint_seconds": 3.7250978,
+      "total_seconds": 39.5305893,
+      "allocated_bytes": 8155469145
+    },
+    {
+      "day": 22,
+      "simulation_seconds": 19.182470600000002,
+      "gc_seconds": 0.5995578,
+      "checkpoint_seconds": 3.1437966,
+      "total_seconds": 22.3262672,
+      "allocated_bytes": 4569471774
+    },
+    {
+      "day": 23,
+      "simulation_seconds": 30.8865381,
+      "gc_seconds": 1.014873,
+      "checkpoint_seconds": 3.3182497,
+      "total_seconds": 34.2047878,
+      "allocated_bytes": 6886565962
+    },
+    {
+      "day": 24,
+      "simulation_seconds": 22.7316024,
+      "gc_seconds": 0.6688468,
+      "checkpoint_seconds": 3.1675087,
+      "total_seconds": 25.8991111,
+      "allocated_bytes": 5225283192
+    },
+    {
+      "day": 25,
+      "simulation_seconds": 39.3012745,
+      "gc_seconds": 1.2534887,
+      "checkpoint_seconds": 3.5357933,
+      "total_seconds": 42.8370678,
+      "allocated_bytes": 8258115468
+    },
+    {
+      "day": 26,
+      "simulation_seconds": 54.1787367,
+      "gc_seconds": 2.2229464,
+      "checkpoint_seconds": 3.3296379,
+      "total_seconds": 57.5083746,
+      "allocated_bytes": 10990159838
+    },
+    {
+      "day": 27,
+      "simulation_seconds": 30.985476,
+      "gc_seconds": 1.0610349,
+      "checkpoint_seconds": 3.7873108,
+      "total_seconds": 34.7727868,
+      "allocated_bytes": 6895297698
+    },
+    {
+      "day": 28,
+      "simulation_seconds": 25.133279,
+      "gc_seconds": 0.9351894,
+      "checkpoint_seconds": 4.0213179,
+      "total_seconds": 29.1545969,
+      "allocated_bytes": 6324808259
+    },
+    {
+      "day": 29,
+      "simulation_seconds": 26.8384505,
+      "gc_seconds": 0.9613775,
+      "checkpoint_seconds": 3.9787029,
+      "total_seconds": 30.8171534,
+      "allocated_bytes": 6522942213
+    },
+    {
+      "day": 30,
+      "simulation_seconds": 59.4534735,
+      "gc_seconds": 2.7325353,
+      "checkpoint_seconds": 4.3459196,
+      "total_seconds": 63.7993931,
+      "allocated_bytes": 11872539078
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "run": "C:/Users/ken_m/Documents/Codex/facial-communication-catch200-30d-20261206",
+  "scope": "Completed fresh 30-day run, frozen source 37f2b70a797913e0768d64b18f103922295055ce; read-only analysis, no simulation or source edits.",
+  "fish_kinds": {
+    "5": "raw_fish",
+    "7": "cooked_fish",
+    "8": "salt_grilled_fish"
+  },
+  "day_us": 17280000000,
+  "definitions": {
+    "attempts": "food_resources.game_proficiency.fishing[actor].attempts counts completed 180-tick casts. counts[actor].fish counts action ticks, not casts.",
+    "training": "mb_map[actor].fishing_training.records attempt_completed; all four are first-day fixed scaffold attempts and all missed.",
+    "processing": "food_resources.processed_inputs[5] (Julia 1-based), cross-checked against game_proficiency.skills[actor].fish_cooking.completed.",
+    "meals": "Union daily[].food_resources.meals by actor+us; per-snapshot ring is capped at 64. Union reconstructed 251 unique meals, equal to consumed sum, so complete for this run.",
+    "expiry": "Daily cumulative expired_by_kind deltas are reported at end-of-day boundary; day 1 means transition into day 2. Raw/cooked/salted fish all have a one-day lifetime and spoil at that world-day boundary. Do not interpret cooking as preservation.",
+    "trade": "Union daily[].portable_items.records inspected for any give_food/want_food in kinds 5,7,8; none. 22 give events identify nonfish kinds in method. One untyped transferred give at us=155656000000 (day 10, A to B) occurs after day 9 end with zero fish held and with no fish catches/supplies since, excluding fish. Accepted item-exchange events total 3, all food parts acorn/fruit."
+  },
+  "actors": [
+    {
+      "actor": "npc_a",
+      "attempts": 19,
+      "catches": 2,
+      "interrupted": 6,
+      "training_attempts": 1,
+      "training_catches": 0,
+      "after_training_attempts": 18,
+      "fish_action_ticks": 4030,
+      "processed_fish": 2,
+      "cooked_fish_meals": 1,
+      "salted_fish_meals": 2,
+      "first_day_fish_meals": 2,
+      "post_first_day_fish_meals": 1,
+      "expired_inferred": 2,
+      "held_fish_final": 0,
+      "baseline_first_30": {
+        "attempts": 43,
+        "catches": 3,
+        "interrupted": 7
+      }
+    },
+    {
+      "actor": "npc_b",
+      "attempts": 1,
+      "catches": 0,
+      "interrupted": 1,
+      "training_attempts": 1,
+      "training_catches": 0,
+      "after_training_attempts": 0,
+      "fish_action_ticks": 244,
+      "processed_fish": 1,
+      "cooked_fish_meals": 2,
+      "salted_fish_meals": 1,
+      "first_day_fish_meals": 3,
+      "post_first_day_fish_meals": 0,
+      "expired_inferred": 0,
+      "held_fish_final": 0,
+      "baseline_first_30": {
+        "attempts": 8,
+        "catches": 1,
+        "interrupted": 1
+      }
+    },
+    {
+      "actor": "npc_c",
+      "attempts": 20,
+      "catches": 5,
+      "interrupted": 0,
+      "training_attempts": 1,
+      "training_catches": 0,
+      "after_training_attempts": 19,
+      "fish_action_ticks": 3600,
+      "processed_fish": 5,
+      "cooked_fish_meals": 4,
+      "salted_fish_meals": 3,
+      "first_day_fish_meals": 3,
+      "post_first_day_fish_meals": 4,
+      "expired_inferred": 1,
+      "held_fish_final": 0,
+      "baseline_first_30": {
+        "attempts": 66,
+        "catches": 10,
+        "interrupted": 2
+      }
+    },
+    {
+      "actor": "npc_d",
+      "attempts": 43,
+      "catches": 7,
+      "interrupted": 3,
+      "training_attempts": 1,
+      "training_catches": 0,
+      "after_training_attempts": 42,
+      "fish_action_ticks": 7964,
+      "processed_fish": 4,
+      "cooked_fish_meals": 1,
+      "salted_fish_meals": 5,
+      "first_day_fish_meals": 2,
+      "post_first_day_fish_meals": 4,
+      "expired_inferred": 4,
+      "held_fish_final": 0,
+      "baseline_first_30": {
+        "attempts": 55,
+        "catches": 10,
+        "interrupted": 5
+      }
+    }
+  ],
+  "totals": {
+    "attempts": 83,
+    "catches": 14,
+    "training_attempts": 4,
+    "training_catches": 0,
+    "after_training_attempts": 79,
+    "interrupted": 10,
+    "realized_success_fraction": 0.1686746987951807,
+    "processed_raw_fish": 12,
+    "produced_cooked_fish": 5,
+    "produced_salted_fish": 7,
+    "fish_meals": 19,
+    "cooked_meals": 8,
+    "salted_meals": 11,
+    "expired_fish": 7,
+    "expired_raw": 6,
+    "expired_cooked": 1,
+    "discarded_spoiled": 7,
+    "held_fish_final": 0,
+    "fish_trade_rows": 0,
+    "fish_give_events": 0
+  },
+  "supply_and_balance": {
+    "initial_owned_salted_samples": 4,
+    "provided_raw_practice_samples": 4,
+    "provided_cooked_tasting_samples": 4,
+    "initial_river_fish": 60,
+    "river_renewal_inferred_from_added_minus_raw_samples": 12,
+    "final_river_fish": 58,
+    "catches": 14,
+    "owned_fish_total_available": 26,
+    "eaten": 19,
+    "expired": 7,
+    "final_held": 0,
+    "first_day_sample_food_eaten": 10,
+    "first_day_sample_food_expired": 2,
+    "caught_fish_eaten_after_first_day": 9,
+    "caught_fish_expired_after_first_day": 5,
+    "explanation": "No catches on day 1, all 12 supplied/initial fish samples resolve into 10 meals + 2 spoilage at day 1 boundary. No later actor fish supplies or fish transfers recorded. Thus later 9 fish meals + 5 raw fish spoiled are attributable to 14 catches at aggregate level; no persistent fish identity ledger."
+  },
+  "spoilage_by_day": [
+    {
+      "day_end": 1,
+      "raw": 1,
+      "cooked": 1,
+      "actors": [
+        {
+          "actor": "npc_a",
+          "kind": 7,
+          "count": 1,
+          "provenance": "processed practice sample"
+        },
+        {
+          "actor": "npc_d",
+          "kind": 5,
+          "count": 1,
+          "provenance": "raw practice sample"
+        }
+      ]
+    },
+    {
+      "day_end": 6,
+      "raw": 1,
+      "cooked": 0,
+      "actors": [
+        {
+          "actor": "npc_a",
+          "kind": 5,
+          "count": 1,
+          "provenance": "catch"
+        }
+      ]
+    },
+    {
+      "day_end": 27,
+      "raw": 2,
+      "cooked": 0,
+      "actors": [
+        {
+          "actor": "npc_c",
+          "kind": 5,
+          "count": 1,
+          "provenance": "catch"
+        },
+        {
+          "actor": "npc_d",
+          "kind": 5,
+          "count": 1,
+          "provenance": "catch"
+        }
+      ]
+    },
+    {
+      "day_end": 28,
+      "raw": 1,
+      "cooked": 0,
+      "actors": [
+        {
+          "actor": "npc_d",
+          "kind": 5,
+          "count": 1,
+          "provenance": "catch"
+        }
+      ]
+    },
+    {
+      "day_end": 29,
+      "raw": 1,
+      "cooked": 0,
+      "actors": [
+        {
+          "actor": "npc_d",
+          "kind": 5,
+          "count": 1,
+          "provenance": "catch"
+        }
+      ]
+    }
+  ],
+  "spoilage_attribution_method": "Per-actor daily catch and cooking counter deltas + complete meal union + spoiled store snapshots and waste records; no fish transfers. Expired_by_kind itself is global, so actor/kind attribution is reconstructed rather than a direct per-actor expiry receipt.",
+  "baseline_comparison": {
+    "run": "C:/Users/ken_m/Documents/Codex/facial-communication-lw-plus30d-20261206-v2",
+    "full_run_days": 40,
+    "comparison_days": "1-30 only",
+    "attempts": 172,
+    "catches": 24,
+    "training_attempts": 4,
+    "training_catches": 0,
+    "after_training_attempts": 168,
+    "realized_success_fraction": 0.13953488372093023,
+    "processed_fish": 26,
+    "fish_meals": 33,
+    "expired_fish": 3,
+    "limitations": "Different frozen implementation, including owned_food_outlook behavior; cannot isolate doubling world catch probability. Both actual attempts and catches decreased; realized success percentage rose slightly. Single fresh runs, not matched-state replay or replicated experiment."
+  },
+  "conclusion": "Fish was actually lost before use: 5 of 14 caught fish spoiled (plus 2 teaching samples). This is transient unconsumed stock, not evidence of a persistent fish surplus or fish trade; final fish held=0 and fish transfers=0.",
+  "evidence": {
+    "result": "run/result.json",
+    "attempts": "daily[29].food_resources.game_proficiency.fishing.{actor}.{attempts,caught,interrupted}",
+    "teaching": "mb_map.{actor}.fishing_training.records; replenishments filtered kinds 5,7,8; input.scene initial_personal_food_counts",
+    "food_flow": "daily[].food_resources.{consumed,processed_inputs,expired_by_kind,personal,inventory,waste,meals,game_proficiency.skills}",
+    "trades": "daily[].portable_items.records; events where action give or item_accept",
+    "source_rules": [
+      "source/src/lw/world/fishing.jl:15-72",
+      "source/src/lw/world/food_resources.jl:164-195",
+      "source/src/lw/world/food_expiry.jl:56-96",
+      "source/src/lw/simulation/day.jl:2268"
+    ],
+    "fish_absence_before_untyped_give": {
+      "event_us": 155656000000,
+      "previous_daily_index_0based": 8,
+      "actor": "npc_a",
+      "inventory": [],
+      "personal": [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "previous_catch_day": 6,
+      "next_catch_day": 30
+    }
+  }
+}
