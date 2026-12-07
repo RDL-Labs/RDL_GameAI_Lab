@@ -172,10 +172,17 @@ function acquisition_value(map,method,site,seconds,uncertainty,anxiety;yield_uni
   local_H=local_H,method_H=method_H,local_repulsion=local_repulsion,
   method_repulsion=method_repulsion,urgency=urgency)
 end
-function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=())
+function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true)
  s=get!(acquisition_state,map,"acquisition")
  acquisition_observe!(map,visible)
  choice=s["choice"]
+ # The caller supplies observed tool availability, not an unseen world holder.
+ # Remember the fishing place, but do not retain an unavailable means of food
+ # acquisition or count missing equipment as another unsuccessful fishing trial.
+ if !fishing_available && choice!==nothing && choice["technique"]=="fishing"
+  acquisition_finish!(map,"interrupted","tool_unavailable")
+  choice=nothing
+ end
  if committed_ref!==nothing && choice!==nothing && choice["ref"]==committed_ref
   held=filter(v->v["ref"]==committed_ref,visible)
   !isempty(held) && return held
@@ -210,6 +217,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  rows=Any[]
  for v in visible
   method=get(v,"acquisition","pickup")
+  !fishing_available && method=="fishing" && continue
   travel=mb_travel_seconds(v["distance"])
   work=get(v,"acquisition_seconds",1.)
   time_band=acquisition_time_forecast(map,method,v["ref"],travel+work)
@@ -237,6 +245,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   for source in remembered
    ref=source["ref"];seconds=Float64(prior["upper_actions"])
    technique=haskey(s["sites"],acquisition_key("fishing",ref)) ? "fishing" : "pickup"
+   !fishing_available && technique=="fishing" && continue
    time_band=acquisition_time_forecast(map,technique,ref,seconds);seconds=time_band["center_seconds"]
    value=acquisition_value(map,technique,ref,seconds,1.,anxiety)
    availability=mb_food_availability(map,D("goal"=>"food","food_ref"=>ref))

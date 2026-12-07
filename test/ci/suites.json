@@ -30,6 +30,14 @@
   "food": [
     {
       "args": [],
+      "path": "experiments/fishing/rod_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/fishing/rod_runtime_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/fishing/owned_food_outlook_checks.jl"
     },
     {

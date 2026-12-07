@@ -1,6 +1,6 @@
 # 主要機能の接続状況
 
-確認日: **2026-12-06**。文書整理時の基準: **`7f0c8dc`**。同日の表情接続 **`e94a1c8`** と10日＋継続30日結果を該当行へ追記。対象は主にJulia LWと、その周辺の実験・表示経路。
+確認日: **2026-12-06**。文書整理時の基準: **`7f0c8dc`**。同日の表情接続 **`e94a1c8`** と10日＋継続30日結果を該当行へ追記。2026-12-07に共有釣り竿の接続範囲を追記。対象は主にJulia LWと、その周辺の実験・表示経路。
 これは主要機能の接続先と確認範囲の案内であり、全関数・全設定・全実験を検査した一覧ではない。
 
 [現在の方針](policy/CURRENT.md) · [分野別文書索引](INDEX.md) · [リポジトリ案内](REPOSITORY_GUIDE.md)
@@ -34,6 +34,7 @@
 |---|---|---|
 | 身体・栄養・消化 | [human](../src/body/human.jl)、[macronutrients](../src/body/macronutrients.jl) と [physiology](../src/lw/simulation/physiology.jl)。`config.digestion` は省略時OFF。有効な消化と三栄養素身体からHumanBodyを構築する。 | [reserveを別枠に持たない身体](design/LW_Human_Body_Without_Reserve_20261120.md)、[消化台帳](design/LW_Digestion_Ledger_Stop74_20261124.md)。旧Body経路も残るため、全実験が同じ身体モデルとは限らない。 |
 | 食品・採取・加工・釣り | [food_resources](../src/lw/world/food_resources.jl)、[acquisition](../src/lw/decision/acquisition.jl)、[fishing](../src/lw/world/fishing.jl) が通常LWへ接続。種類別食料・MB・釣り場などの条件が必要。`scene.food_processing` は既定trueだが、食品や施設を自動生成する意味ではない。 | [出来立て味の通常接続](design/LW_Fresh_Food_Local_20261129.md)、[食品目的の階層](design/LW_Food_Goal_First_20261124.md)。保存・移送・期限・栄養と主観評価を分離。初期レシピや実演研修は設定経路で、加工法の自力発明とは区別する。 |
+| 共有釣り竿 | [世界側の道具条件](../src/lw/world/fishing_tool.jl)と[初期知識・取得返却](../src/lw/configured_paths/fishing_tool.jl)を通常dayへ接続。`scene.fishing_rod_item_id` 省略時OFF。指定時は本人が実物を手持ちしている間だけ釣り可能。 | [共有竿の設計と検査範囲](design/LW_Shared_Fishing_Rod_20261207.md)。入力では拠点に一本。本人の観測から利用不能と分かった場合、可視・記憶の釣り候補を外す。置場・用途・返却は暫定設定。長期効果・貸借交渉は未検証/未実装。 |
 | 取得済み食材の利用・損失見込み | [owned_food_outlook](../src/lw/decision/owned_food_outlook.jl)、[owned_food_review](../src/lw/decision/owned_food_review.jl)。`scene.food_owned_outlook=true`が既定、`food_desire`が動く場合に使用。食欲と独立して見込みを保持し、通常食事では共有消費枠を使った損失差へ置換。 | [D25/C36と接続範囲](design/LW_Facial_Communication_Runtime_20261206.md#owned-food-outlook)。先行加工・自宅起床・提供を自動で選ぶexecutorは未追加。魚を焼くだけで保存延長とはしない。 |
 | 睡眠・記憶整理・身体修復 | [general_sleep](../src/lw/learning/general_sleep.jl)、[mb_sleep](../src/lw/learning/mb_sleep.jl)、[activity_capacity_lw](../src/lw/configured_paths/activity_capacity_lw.jl)。`general_sleep` / `mb_sleep` は省略時OFF、`scene.sleep_external_gate` は既定true、`activity_capacity` は既定false。 | [睡眠修復の接続記録](design/LW_Sleep_Repair_Integration_20261127.md)。外界入力の停止、内部整理、身体の修復は別機能。活動消耗版の現地睡眠等には暫定候補・固定時間があり、危険/呼びかけによる途中覚醒や修復材料の消費は未接続範囲がある。 |
 | 個人宅・帰宅後の生活 | [personal_houses](../src/lw/world/personal_houses.jl)、[personal_house_idle](../src/lw/configured_paths/personal_house_idle.jl)。`scene.personal_house_idle=false` が既定。旧 `post_return_idle` とは条件・役割が異なる。 | [個人宅](design/LW_Personal_Houses_20261126.md)、[12/5の生活10日](design/LW_Learning_Parent_10Day_20261205.md)。家の所有・初期位置や滞在制御には設定が残る。個人宅での生活が全て経験から獲得されたという意味ではない。 |

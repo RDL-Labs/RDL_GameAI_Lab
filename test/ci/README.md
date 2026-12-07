@@ -1,5 +1,10 @@
 # Julia CIの区分と実行方法
 
+2026-12-07共有釣り竿: `experiments/fishing/rod_checks.jl` と
+`rod_runtime_checks.jl` を任意 `food` へ追加。所有排他・資源収支・再適用防止・
+保存復元・道具不足と釣場Hの分離、および短縮時計の通常LW接続を検査する。
+長期生活での利用回数をcoreへ追加しない。
+
 2026-12-07取引研修の通常接続: `experiments/teaching/trade_success_runtime_checks.jl`を任意`social`へ追加。
 通常dayのOFF一致、有限教材の一度供給、受諾/実移転と本人学習、窓終了、保存再開/RNGを検査する。
 短縮時計での接続検査と、通常時計の30日観察を分け、coreは増やさない。

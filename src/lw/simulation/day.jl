@@ -79,6 +79,8 @@ include(joinpath(@__DIR__, "../world/camp_torches.jl"))
 include(joinpath(@__DIR__, "../world/seasonal_food.jl"))
 include(joinpath(@__DIR__, "../world/food_exchange.jl"))
 include(joinpath(@__DIR__, "../world/portable_items.jl"))
+include(joinpath(@__DIR__, "../world/fishing_tool.jl"))
+include(joinpath(@__DIR__, "../configured_paths/fishing_tool.jl"))
 include(joinpath(@__DIR__, "../world/item_tasting.jl"))
 include(joinpath(@__DIR__, "../configured_paths/item_actions.jl"))
 include(joinpath(@__DIR__, "../decision/basic_loop.jl"))
@@ -496,6 +498,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         fishing_site(f) && check(site_food_kind(f)==RDLBody.FISH_FOOD,"fishing_requires_fish_food_pool")
     end
     items=portable_items(spec,w)
+    fishing_rod_item_id=get(spec,:fishing_rod_item_id,nothing)
+    fishing_tool_validate(items,fishing_rod_item_id)
     visual_training && check(items!==nothing && haskey(items["registry"],ROCK_SALT_ITEM),"missing_salt_display")
     salt_training && check(all(a->configured_salt_sample(items,a)!==nothing,IDS),"salt_training_requires_owned_samples")
     item_actions=configured_item_actions(spec,items!==nothing)
@@ -592,6 +596,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
     end
     home_activity_attach!(storage_stats,w.positions,spec.home,start_sec*1_000_000)
+    for a in IDS;configured_fishing_tool_setup!(mb_maps[a],spec);end
     for a in IDS;mb_maps[a]["trade_use_outlook"]=get(spec,:trade_use_outlook,false);mb_maps[a]["trade_stock_outlook"]=get(spec,:trade_stock_outlook,false);end
     for a in IDS;mb_maps[a]["meal_goal_enabled"]=get(spec,:meal_goal,false);end
     for a in IDS;mb_maps[a]["owned_food_outlook_enabled"]=get(spec,:food_owned_outlook,true);end
@@ -738,6 +743,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
         end
         paused_ids=post_return_idle ? Set(a for a in IDS if !(a in collapsed_ids) && !tasting_pending(a) && (!trade_idle || configured_trade_idle_ready!(mb_maps[a],incidental_items[a],items,w,a,now,clock.day_us;social_notice=relations!==nothing && (get(relations[a],"aid_delivery",nothing)!==nothing || configured_social_notice(w,a,answered[a])))) && configured_post_return_idle!(mb_maps[a],now,clock.day_us,bounds[3];pending=haskey(pending,a),observing=configured_observation_enabled && now<clock.day_us,require_meal=post_return_meal)) : ()
+        if fishing_rod_item_id!==nothing && post_return_idle
+            # Returning the borrowed tool is an outstanding home chore, even
+            # when an older input enables immediate post-return suspension.
+            filter!(a->!configured_fishing_tool_return_pending(mb_maps[a];
+                at_home=hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=1.25,
+                returning=true),paused_ids)
+        end
         if camp_calls
             # 暫定固定: negotiation_observation_learning=false (既定)。約束の発話は
             # 通常のthinking_ids確定より前なので、現在の睡眠/停止/集中/自宅待機を除外。
@@ -1114,6 +1126,13 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             integrate(a,now,obs[a]);o=obs[a];plan=nothing;home=homes[a]
             rho_profile=="home-distance" && observe_home_distance!(mb_maps[a]["home_distance"],home)
             at_home=home!==nothing && home["distance"]<=1.25
+            # Explicit tool lesson: observe the real object and own inventory;
+            # unseen ownership is never obtained from the world dictionary.
+            tool_view=fishing_rod_item_id===nothing ? nothing : item_visible(items,w,spec.home,a,yaw[a],now;
+                visual_obstacles=high,open_stores=false,foods,illumination=visual_illumination,lighting=local_lighting)
+            configured_fishing_tool_observe!(mb_maps[a],tool_view,now;at_home)
+            tool_blocked=configured_fishing_tool_blocked(mb_maps[a])
+            fishing_lesson_active=fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]) && !tool_blocked
             get(spec,:store_odor,false) && mb_simulation && store_odor_observe!(mb_maps[a],store_odor_signal(foods,w.positions[a],spec.home),now)
             foods!==nothing && mb_simulation && food_condition_observe!(mb_maps[a],foods.inventory[a],shared_stores ? foods.shared : foods.personal[a],at_home,now,clock.day_us;foods,actor=a,shared_stores)
             search_receipt=mb_simulation ? mb_maps[a]["receipt"] : nothing
@@ -1124,11 +1143,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             mb_simulation && mb_search_resistance_observe!(mb_maps[a],moves[a],landmarks[a],search_receipt,now;rho=get(rho_baselines,a,rho_profile))
             observing=configured_observation_enabled && now<clock.day_us
             food_targets=acorn_quest ? configured_acorn_quest_food_targets(mb_maps[a]["training_quest"],moves[a]["visible"]) : moves[a]["visible"]
-            if mb_simulation && !acorn_quest && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]))
+            if mb_simulation && !acorn_quest && !fishing_lesson_active
                 cast=foods===nothing ? nothing : get(get(foods.game.fishing,a,D()),"active",nothing)
                 committed=cast!==nothing && cast["last_us"]+1_000_000==now ? cast["site"]-1 : nothing
                 food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,
-                    body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],own_stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],held=foods===nothing ? () : foods.inventory[a])
+                    body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],own_stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],held=foods===nothing ? () : foods.inventory[a],fishing_available=!tool_blocked)
             end
             camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];night=phase=="night",lighting=local_lighting) : nothing
             configured_camp_landmark && configured_camp_landmark_observe!(observation_states[a]["camp_landmark"],camp_view,home,observing,now)
@@ -1180,7 +1199,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     processing_feasible=food_processing_enabled && step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked",
                     processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]))
             provision_stay=false
-            if daily_delivery_enabled && !observing && !(a in trade_training_participants) && !(a in facial_runtime_participants) && !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])) && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
+            if daily_delivery_enabled && !observing && !(a in trade_training_participants) && !(a in facial_runtime_participants) && !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now)) && !fishing_lesson_active && (!acorn_quest || configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
                 if provision_enabled && phase=="night" && at_home
                     returning=true # Existing night rest, do not start a new day goal while asleep.
                 else
@@ -1201,14 +1220,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     now,clock.day_us,at_home,moves[a]["visible"])
                 quest_return!==nothing && (returning=quest_return)
             end
-            if fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"])
+            if fishing_lesson_active
                 returning=configured_fishing_training_returning(mb_maps[a]["fishing_training"])
                 food_targets=configured_fishing_training_targets(moves[a]["visible"])
             end
             # Recipe constraints govern processing, not the current parent purpose.
             post_return_meal && configured_return_meal_hold(mb_maps[a],now,clock.day_us) && (returning=true)
             capacity_mode="active"
-            if capacity_enabled && !observing && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]))
+            if capacity_enabled && !observing && !fishing_lesson_active
                 capacity_mode=configured_capacity_request!(mb_maps[a],w.bodies[a],home,at_home,w.inventory[a],now,loops[a]["home"])
                 capacity_mode in ("home","rest_home") && (returning=true)
             end
@@ -1311,7 +1330,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 plan=taste_lesson
             elseif (aid_delivery_plan=aid_response_continue!(relations===nothing ? nothing : relations[a],aid_delivery_kinds,o["others"],now))!==nothing
                 plan=aid_delivery_plan
-            elseif fishing_training && (fish_lesson=configured_fishing_training_plan(mb_maps[a]["fishing_training"],foods.inventory[a],at_home,guts===nothing || can_ingest(guts[a]),moves[a]["visible"];items=items,actor=a))!==nothing
+            elseif fishing_lesson_active && (fish_lesson=configured_fishing_training_plan(mb_maps[a]["fishing_training"],foods.inventory[a],at_home,guts===nothing || can_ingest(guts[a]),moves[a]["visible"];items=items,actor=a))!==nothing
                 plan=fish_lesson
             elseif acorn_quest && (training_plan=configured_acorn_quest_training_plan(mb_maps[a]["training_quest"],foods.inventory[a],at_home,guts===nothing || can_ingest(guts[a]),step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked"))!==nothing
                 plan=training_plan
@@ -1730,6 +1749,28 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     plan=configured_legacy_navigation(returning,home,moves[a],dropped["origins"] )
                 end
             end
+            if fishing_rod_item_id!==nothing
+                tool_choice=get(get(mb_maps[a],"acquisition",D()),"choice",nothing)
+                tool_fishing=plan["action"]=="fish" || (!returning && (
+                    (tool_choice!==nothing && tool_choice["technique"]=="fishing") ||
+                    (fishing_lesson_active && mb_maps[a]["fishing_training"]["stage"]=="trial")))
+                # Preserve urgent/ongoing food, social and bodily work. Tool
+                # preparation replaces only navigation for the selected method.
+                tool_return=configured_fishing_tool_return_pending(mb_maps[a];at_home,fishing=tool_fishing,returning)
+                if (tool_return || (!observing && capacity_mode=="active")) && configured_fishing_tool_can_replace(plan;returning_tool=tool_return)
+                    tool_plan=configured_fishing_tool_plan!(mb_maps[a],tool_view,w.positions[a],yaw[a],moves[a]["energy"]["rows"],now;
+                        fishing=tool_fishing,returning,at_home)
+                    if tool_plan!==nothing
+                        plan=tool_plan
+                        # The discarded navigation candidate was not executed.
+                        if haskey(pending,a)
+                            tool_pending=pop!(pending,a)
+                            resolve_method!(loops[a][tool_pending.family],tool_pending.source,nothing,nothing;
+                                creditable=false,goal_H_increment=0)
+                        end
+                    end
+                end
+            end
             # Residual H is not an unfinished home-confirmation operation. Only
             # the legacy reset-on-success loop needs the old rest confirmation.
             if basic_loop && !(get(plan,"configured_rule",nothing) in ("wait_before_trade_offer","wait_for_trade_reply")) && !get(plan,"configured_observation",false) && !haskey(pending,a) && (plan["action"] in ("pickup","recover","deposit") || (at_home && plan["action"]=="rest" && loops[a]["home"].h_mode==:legacy && loops[a]["home"].H>0))
@@ -1743,6 +1784,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 plan["scan_angle"]=orientation_scan!(sky[a],clock)
             end
             plan["purpose_family"]=(get(plan,"symbol_meeting",false) || get(plan,"social_vocabulary_training",false) || get(plan,"facial_communication_repair",false)) ? nothing : returning ? "home" : "food"
+            get(plan,"fishing_tool",false) && (plan["purpose_family"]=plan["tool_role"]=="prepare" ? "food" : "home")
             if mb_simulation && haskey(pending,a) && !get(plan,"configured_observation",false)
                 parent_family=pending[a].family
                 parent_target=parent_family=="home" ? home : isempty(food_targets) ? nothing : first(food_targets)
@@ -1966,6 +2008,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     give_food=get(plan,"give_food",[0,0,0,0]),want_food=get(plan,"want_food",[0,0,0,0]))
                 # Item acquisition must never count as food acquisition.
                 status="item_"*receipt["status"]
+                configured_fishing_tool_result!(mb_maps[a],plan,receipt,now)
                 camp_calls && configured_camp_trade_result!(incidental_items,a,receipt,now;items)
                 trade_start_record!(states[a],action,receipt["status"],now,clock.day_us,op)
                 haskey(plan,"item_social_role") && item_social_executed!(incidental_items[a],plan,receipt;
@@ -1975,9 +2018,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             elseif action in ("trade_offer","trade_accept","trade_decline")
                 error("legacy food-only trade action is not supported in normal LW")
             elseif action=="fish"
-                w.bodies[a],work_status,_,_=step(w.bodies[a],"fish",w.inventory[a])
+                tool_ready=fishing_tool_available(items,a,fishing_rod_item_id)
+                w.bodies[a],work_status,_,_=step(w.bodies[a],tool_ready ? "fish" : "rest",w.inventory[a])
+                !tool_ready && (work_status="worked")
                 if work_status=="worked"
-                    status=fishing_tick!(foods,w,cargo,food,stock,a,plan["food_ref"]+1,now,op)
+                    status=fishing_tick!(foods,w,cargo,food,stock,a,plan["food_ref"]+1,now,op;items,required_rod=fishing_rod_item_id)
+                    configured_fishing_tool_result!(mb_maps[a],plan,status,now)
                     if mb_simulation
                         mb_maps[a]["game_skill_mbs"]=get(foods.game.skills,a,D())
                     end
@@ -2238,9 +2284,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             acorn_quest && configured_acorn_quest_result!(mb_maps[a]["training_quest"],action,status,now+1_000_000;
                 kind=action=="pickup" && status=="picked_up" ? foods.site_kinds[plan["food_ref"]+1] : eaten_kind,
                 source=action=="pickup" && status=="picked_up" ? op : nothing,delivered=delivered,liking=meal_liking)
-            if mb_simulation && fishing_enabled && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]))
+            if mb_simulation && fishing_enabled && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]) && !configured_fishing_tool_blocked(mb_maps[a]))
                 acquisition=get(get(mb_maps[a],"acquisition",D()),"choice",nothing)
-                if acquisition!==nothing && get(plan,"purpose_family",nothing)=="food" && (!(action in ("fish","pickup")) || get(plan,"food_ref",nothing)==acquisition["ref"]) && action in ("fish","pickup","walk","run","scan")
+                if acquisition!==nothing && get(plan,"purpose_family",nothing)=="food" && (!(action in ("fish","pickup")) || get(plan,"food_ref",nothing)==acquisition["ref"]) && action in ("fish","pickup","walk","run","scan") && status!="fishing_tool_missing"
                     acquisition_result!(mb_maps[a],acquisition["technique"],acquisition["ref"],get(acquisition,"acquire_seconds",acquisition["seconds"]),1.,status=="picked_up";sensitivity=mb_maps[a]["sensitivity"]["delay"],now,
                         energy=body_energy(repetition_before)-body_energy(w.bodies[a]))
                     if action=="fish" && status=="fishing_unavailable"
@@ -2248,6 +2294,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                         fishing_arrival_state=mb_maps[a]["goal_arrival"]["food"]
                         fishing_arrival_state["mode"]="search";fishing_arrival_state["target"]=nothing
                     end
+                end
+                if action=="fish" && status=="fishing_tool_missing"
+                    # A lost prerequisite is not evidence of an unproductive site.
+                    acquisition_finish!(mb_maps[a],"interrupted","tool_missing")
                 end
             end
             daily_delivery_enabled && !get(plan,"learning_parent",false) && mb_daily_result!(mb_maps[a],plan,status,now,
@@ -2271,6 +2321,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 action=="process_food" && (events[end]["food_facility_id"]=get(plan,"food_facility_id",nothing))
                 if get(plan,"incidental_item",false)
                     events[end]["incidental_item"]=true;events[end]["item_id"]=plan["item_id"]
+                end
+                if get(plan,"fishing_tool",false)
+                    events[end]["fishing_tool"]=true;events[end]["tool_role"]=plan["tool_role"]
+                    events[end]["item_id"]=get(plan,"item_id",fishing_rod_item_id)
                 end
                 previous[a]=sig
             end

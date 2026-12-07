@@ -13,7 +13,7 @@ function fishing_cancel!(r,a,now,reason)
     fishing_record!(s,D("us"=>now,"status"=>"interrupted","site"=>active["site"],"ticks"=>active["ticks"],"reason"=>reason))
     s["active"]=nothing
 end
-function fishing_tick!(r,w,cargo,food,stock,a,j,now,op)
+function fishing_tick!(r,w,cargo,food,stock,a,j,now,op;items=nothing,required_rod=nothing)
     # Replays of the same completed or partial tick cannot consume RNG/resources twice.
     s=fishing_state!(r,a);receipt=get(s,"receipt",nothing)
     if receipt!==nothing && receipt["us"]==now
@@ -21,10 +21,14 @@ function fishing_tick!(r,w,cargo,food,stock,a,j,now,op)
         return receipt["status"]
     end
     receipt!==nothing && now<receipt["us"] && error("fishing time rewind")
-    legal=1<=j<=length(food) && fishing_site(food[j]) &&
+    # Check the actual held object on every work tick, including continuation.
+    # A missing tool neither advances a cast nor consumes fish/attempt RNG.
+    # Replaying an already receipted tick above still returns its original result.
+    tool_available=fishing_tool_available(items,a,required_rod)
+    legal=tool_available && 1<=j<=length(food) && fishing_site(food[j]) &&
         hypot(w.positions[a][1]-food[j].x,w.positions[a][2]-food[j].z)<=1.25 &&
         !any(o->segment_hit(w.positions[a],(Float64(food[j].x),Float64(food[j].z)),o,0.),w.obstacles)
-    status="fishing_unavailable"
+    status=tool_available ? "fishing_unavailable" : "fishing_tool_missing"
     if legal
         active=s["active"]
         if active!==nothing && (active["site"]!=j || active["last_us"]+1_000_000!=now)
@@ -64,7 +68,7 @@ function fishing_tick!(r,w,cargo,food,stock,a,j,now,op)
             s["active"]=nothing
         end
     else
-        fishing_cancel!(r,a,now,"unavailable")
+        fishing_cancel!(r,a,now,tool_available ? "unavailable" : "tool_missing")
     end
     s["receipt"]=D("us"=>now,"site"=>j,"op"=>op,"status"=>status)
     status

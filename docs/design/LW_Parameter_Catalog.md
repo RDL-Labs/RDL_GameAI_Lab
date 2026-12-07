@@ -1,5 +1,22 @@
 # 数値設定の配置と意味
 
+## 共有釣り竿（2026-12-07）
+
+`scene.fishing_rod_item_id` は省略時 `nothing`（竿不要の従来挙動）。
+指定時は正の整数の既存・未消費物品IDを要求し、手持ち所有者だけが釣りを実行できる。
+`configured_paths/fishing_tool.jl` の `CONFIGURED_FISHING_TOOL_RULES` は
+接近距離 `1.25` 世界単位、本人の制御記録上限 `64` 件。
+用途・拠点の共同置場・取得と返却は初期知識/暫定設定経路で、釣果率や報酬の値ではない。
+物品の重量・所有・移転可能性は通常の物品世界へ委ねる。
+
+今回の入力は種類 `5`、実物ID `201` を一本、拠点 `(0, 6)` に置く。
+brown、size `0.8`、mass `0.4`、光量 `0` はゲーム世界の仮設定。
+基本種類表には追加せず、この入力の `item_kinds` で定義する。
+`acquisition_targets!` の `fishing_available=true` は既定互換のAPI引数で、
+本人の観測から利用不能と分かった場合に `false` を渡す。
+不足を釣場の不成果Hや捕獲失敗へ変換しない。
+[接続・所有条件・検査範囲](LW_Shared_Fishing_Rod_20261207.md)を参照。
+
 ## 取引の成功経験研修・局所（2026-12-07）
 
 `configured_trade_success_training_setup(false)` が既定。ON時は参加者、source、

@@ -56,7 +56,7 @@
 - [取引・援助・社会関係](#trade)（62件）
 - [発話・言語・教示・日記](#language)（49件）
 - [睡眠・休息・記憶整理](#sleep)（16件）
-- [世界・物品・生態系](#world)（17件）
+- [世界・物品・生態系](#world)（18件）
 - [性能・横断監査・検証運用](#audit)（14件）
 - [設定経路・数値設定・初期条件](#config)（14件）
 - [実装構造・外部連携・移行](#architecture)（15件）
@@ -339,6 +339,7 @@
 
 - [個人宅の世界側の土台](design/LW_Personal_Houses_20261126.md)
 - [LW：汎用的な落ち物と移転操作](design/LW_Portable_Items.md)
+- [拠点に一本の共有釣り竿・所有と取得返却](design/LW_Shared_Fishing_Rod_20261207.md)
 - [LWの同じ世界で兎を放牧する](design/LW_Wildlife_Grazing.md)
 - [捕食者の消費見積もりと55日目の餌場不成果](design/Predator_Cost_Day55_20261112.md)
 - [捕食者：餌場不成果・空腹による再検討（2026-11-12）](design/Predator_Foraging_H_Day55_20261112.md)
