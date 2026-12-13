@@ -52,7 +52,7 @@
 
 - [共通判断・H・ρ・関係学習](#decision)（27件）
 - [見込み・探索・移動・感覚観測](#navigation)（40件）
-- [身体・食事・消化・加工](#body)（28件）
+- [身体・食事・消化・加工](#body)（29件）
 - [取引・援助・社会関係](#trade)（62件）
 - [発話・言語・教示・日記](#language)（49件）
 - [睡眠・休息・記憶整理](#sleep)（16件）
@@ -175,6 +175,7 @@
 - [倉庫の異臭](design/LW_Store_Odor_20261129.md)
 - [食事までの糖予算による候補見積もり](design/LW_Sugar_Candidate_Forecast_20261122.md)
 - [糖基準の食料確保と脂肪の予備扱い](design/LW_Sugar_Provisioning_20261122.md)
+- [小規模クラフトネットワーク構築計画](design/LW_Craft_Network_Plan_20261213.md)
 - [種類別食料と拠点での加工](design/LW_Typed_Food_Processing.md)
 - [歩行消耗1%・身体評価10%の10日試験](design/LW_Wear_One_Percent_10Days_20261128.md)
 - [歩行1%版Dの食料・睡眠追跡](design/LW_Wear1_D_Trace_20261128.md)
