@@ -175,7 +175,7 @@
 - [倉庫の異臭](design/LW_Store_Odor_20261129.md)
 - [食事までの糖予算による候補見積もり](design/LW_Sugar_Candidate_Forecast_20261122.md)
 - [糖基準の食料確保と脂肪の予備扱い](design/LW_Sugar_Provisioning_20261122.md)
-- [多次元の関係地形としての概念ネットワーク構築計画（初回は食品加工）](design/LW_Craft_Network_Plan_20261213.md)
+- [多次元の関係地形としての概念ネットワーク構築計画（魚料理・灰汁抜き・土器・繊維加工）](design/LW_Craft_Network_Plan_20261213.md)
 - [種類別食料と拠点での加工](design/LW_Typed_Food_Processing.md)
 - [歩行消耗1%・身体評価10%の10日試験](design/LW_Wear_One_Percent_10Days_20261128.md)
 - [歩行1%版Dの食料・睡眠追跡](design/LW_Wear1_D_Trace_20261128.md)
