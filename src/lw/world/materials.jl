@@ -13,13 +13,17 @@ mutable struct Piece
     firing_seconds::Int
 end
 
+include("basket.jl")
+
 mutable struct World
     pieces::Vector{Piece}
     water::Int
     evaporated::Int
-    function World(clay_count::Int, water::Int)
-        min(clay_count, water) >= 0 || throw(ArgumentError("negative stock"))
-        new([Piece(:clay, :lump, 0, 0, 0, 0) for _ in 1:clay_count], water, 0)
+    transport::BasketTransport
+    function World(clay_count::Int, water::Int; vines::Int=0, long_grass::Int=0, site::Symbol=:camp)
+        min(clay_count, water, vines, long_grass) >= 0 || throw(ArgumentError("negative stock"))
+        new([Piece(:clay, :lump, 0, 0, 0, 0) for _ in 1:clay_count], water, 0,
+            BasketTransport(vines, long_grass, :unbuilt, site, fill(site, clay_count), Int[]))
     end
 end
 
@@ -45,6 +49,7 @@ end
 
 function wet!(world::World, id::Int)
     piece = world.pieces[id]
+    id in world.transport.cargo && return :unload_first
     piece.substance == :clay || return :rigid
     needed = CLAY_RULES.forming_water - piece.moisture
     needed == 0 && return :already_wet
@@ -58,6 +63,7 @@ end
 
 function form_bowl!(world::World, id::Int)
     piece = world.pieces[id]
+    id in world.transport.cargo && return :unload_first
     properties(piece).moldable || return :not_moldable
     piece.shape = :bowl
     :formed
@@ -67,6 +73,7 @@ end
 function expose!(world::World, id::Int, seconds::Int; heat::Int=0)
     min(seconds, heat) >= 0 || throw(ArgumentError("negative exposure"))
     piece = world.pieces[id]
+    id in world.transport.cargo && return :unload_first
     seconds == 0 && return :unchanged
     piece.substance == :ceramic && return :already_fired
     if heat < CLAY_RULES.firing_heat
