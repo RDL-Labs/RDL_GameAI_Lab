@@ -1,4 +1,5 @@
 module LW
+include("world/materials.jl")
 include("simulation/integrated.jl")
 include("world/generation.jl")
 include("simulation/policies.jl")

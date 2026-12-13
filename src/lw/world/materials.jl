@@ -1,0 +1,89 @@
+module Materials
+
+# Local game units. One batch is one piece of clay throughout processing.
+const CLAY_RULES = (forming_water=2, drying_seconds_per_unit=60,
+                    firing_heat=3, firing_seconds=180, vessel_capacity=4)
+
+mutable struct Piece
+    substance::Symbol
+    shape::Symbol
+    moisture::Int
+    contents::Int
+    drying_seconds::Int
+    firing_seconds::Int
+end
+
+mutable struct World
+    pieces::Vector{Piece}
+    water::Int
+    evaporated::Int
+    function World(clay_count::Int, water::Int)
+        min(clay_count, water) >= 0 || throw(ArgumentError("negative stock"))
+        new([Piece(:clay, :lump, 0, 0, 0, 0) for _ in 1:clay_count], water, 0)
+    end
+end
+
+function properties(piece::Piece)
+    ceramic = piece.substance == :ceramic
+    sealed = ceramic && piece.shape == :bowl
+    (; moldable=piece.substance == :clay && piece.moisture == CLAY_RULES.forming_water,
+       rigid=ceramic, retains_water=sealed,
+       capacity=sealed ? CLAY_RULES.vessel_capacity : 0)
+end
+
+function fill_water!(world::World, id::Int, amount::Int)
+    amount > 0 || throw(ArgumentError("expected positive amount"))
+    piece = world.pieces[id]
+    capacity = properties(piece).capacity
+    capacity > 0 || return :not_a_vessel
+    amount <= capacity - piece.contents || return :insufficient_capacity
+    amount <= world.water || return :insufficient_water
+    world.water -= amount
+    piece.contents += amount
+    :filled
+end
+
+function wet!(world::World, id::Int)
+    piece = world.pieces[id]
+    piece.substance == :clay || return :rigid
+    needed = CLAY_RULES.forming_water - piece.moisture
+    needed == 0 && return :already_wet
+    world.water >= needed || return :insufficient_water
+    world.water -= needed
+    piece.moisture += needed
+    piece.drying_seconds = 0
+    piece.firing_seconds = 0
+    :wetted
+end
+
+function form_bowl!(world::World, id::Int)
+    piece = world.pieces[id]
+    properties(piece).moldable || return :not_moldable
+    piece.shape = :bowl
+    :formed
+end
+
+# Advance only this piece's exposure. Heat is supplied by the local environment.
+function expose!(world::World, id::Int, seconds::Int; heat::Int=0)
+    min(seconds, heat) >= 0 || throw(ArgumentError("negative exposure"))
+    piece = world.pieces[id]
+    seconds == 0 && return :unchanged
+    piece.substance == :ceramic && return :already_fired
+    if heat < CLAY_RULES.firing_heat
+        piece.firing_seconds = 0
+        rate = CLAY_RULES.drying_seconds_per_unit
+        remaining = piece.moisture * rate - piece.drying_seconds
+        elapsed = piece.drying_seconds + min(seconds, remaining)
+        lost, piece.drying_seconds = divrem(elapsed, rate)
+        piece.moisture -= lost
+        world.evaporated += lost
+        return piece.moisture == 0 ? :dry : :drying
+    end
+    piece.moisture == 0 || return :too_wet
+    piece.firing_seconds += min(seconds, CLAY_RULES.firing_seconds - piece.firing_seconds)
+    piece.firing_seconds < CLAY_RULES.firing_seconds && return :firing
+    piece.substance = :ceramic
+    :fired
+end
+
+end
