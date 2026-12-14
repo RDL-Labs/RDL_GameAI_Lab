@@ -60,3 +60,4 @@ end
 
 include("../../world_features.jl")
 rich_landscape_scene(seed)=WorldFeatures.enrich_scene(native_landscape_scene(seed);seed)
+include("stone_sites.jl")
