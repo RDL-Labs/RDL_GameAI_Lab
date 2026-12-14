@@ -96,3 +96,6 @@
 `tree_landscape_scene(seed)` の tree_resources を含む入力で landmark_routes が有効なら、採取目的なしでも既存の視線に当たった木の外見を観測する。mb_simulation 有効時は成立した場面ノードの tree_views に色・距離帯・相対方向ごとに保持。照合キーと経路選択は従来通り。世界ID、分類名、在庫、硬さは渡さない。枝ぶりは静的な外見で、採取残量を示さない。通常の資源情報なしの地図には追加されない。検査は experiments/world_features/tree_checks.jl。
 
 既存の地図JSONでは scene.tree_visual_seed を指定すると、既存の world_id・kind・food_index から樹木情報を復元する。MBの tree_visible_ticks は木が視線に入った観測tick数（複数本でも1）。`julia --project=. experiments/world_features/prepare_tree_run.jl 新規出力先` で共有竿版4人10日の入力とソースを準備する。準備成功は本実験の完了を意味しない。
+
+### 川岸の粘土採取（局所）
+`LW.clay_sites(scene)` を新規世界で一度呼び、返った地点群を Materials.World と一緒に保存する。再生成すると初期在庫に戻る。到着済みの地点で `LW.dig_clay!(world,site)` が在庫を1減らし、籠に積める粘土塊のIDを返す。地点間の移動完了は局所試験で与える。通常生活の自律探索・採取や視覚には未接続。`julia --project=. experiments/craft/clay_site_checks.jl` で共有竿版地図を検査。引数に実験入力JSONも指定可能。

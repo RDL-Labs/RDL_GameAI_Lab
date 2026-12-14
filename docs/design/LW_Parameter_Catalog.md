@@ -2005,3 +2005,6 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 `src/lw/world/tree_resources.jl` の TREE_PROFILES は部位別の採取枠数と硬さの基準。TREE_RENEW_DAYS は採取から再生までの日数（枝60、根120、葉10、樹皮180、竹稈45）。いずれもゲーム用の仮値。通常地図には未適用。
 
 樹木の外見は tree_resources.jl の tree_appearance と visible_tree_traits に設定。高さ7以上を高木とし、視認範囲内では樹形と高低、距離8以内（fine は24以内）で枝葉、fine かつ8以内で樹皮を観測する。距離は視線と表面の交点まで。いずれも仮値。
+
+### 川岸の粘土（局所）
+`src/lw/world/clay_sites.jl` の CLAY_BANK は川を南北3区間に分け、両岸各1地点を上限に、中心線から横に2.5、障害物表面・食料地点から1.5以上離す。区間・岸ごとに80回まで試し、適地がなければ省く。初期在庫は6〜12塊、再生なし。いずれもゲーム用仮値。
