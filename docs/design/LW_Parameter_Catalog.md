@@ -1999,3 +1999,7 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 学習する活動負担は食事エネルギー単位で、全代謝量や実測の恐怖ではない。
 選択時から帰還までの時間・活動負担を対応させ、退出確認までの遅れを別に記録する。
 [通常接続・10日条件](LW_Predictability_Integration_20261203.md)を参照。
+
+### 樹木材料（局所）
+
+`src/lw/world/tree_resources.jl` の TREE_PROFILES は部位別の採取枠数と硬さの基準。TREE_RENEW_DAYS は採取から再生までの日数（枝60、根120、葉10、樹皮180、竹稈45）。いずれもゲーム用の仮値。通常地図には未適用。
