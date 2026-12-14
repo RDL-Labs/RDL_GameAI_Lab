@@ -144,7 +144,9 @@ mutable struct ResinLump
     const source::TreeExudate
     warmth::Int
     phase::Symbol
+    bonded::Bool
 end
+ResinLump(source, warmth, phase) = ResinLump(source, warmth, phase, false)
 
 function expose_resin!(lump::ResinLump, seconds::Int; heat::Int=0)
     min(seconds,heat) >= 0 || throw(ArgumentError("negative exposure"))

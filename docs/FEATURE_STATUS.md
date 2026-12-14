@@ -105,3 +105,6 @@ LW.tree_exudates は潜在枠の照会。collect_exudate! で直接採れるの�
 
 ### 樹脂塊の加熱・冷却
 LW.collect_exudate! の樹脂採取成功時は硬化した ResinLump を返す。source は木・採取枠・世代を含む元の候補。LW.expose_resin!(lump, seconds; heat=0) で同じ塊を更新し、熱への曝露時間は呼び出し側が与える。実際の焚火・接着作業・個体の判断への接続は未実施。experiments/world_features/tree_checks.jl で保存再開と反復を検査。
+
+### 木と石の樹脂接着（局所）
+LW.bond! は軟化した樹脂1塊を二つの表面の結合に割り当てる。LW.joint_strength は硬化後のみ有効。LW.test_joint! は限界超過で破断を記録。破断後の回収や再利用、物体の移動拘束、通常生活のクラフト判断は未接続。experiments/craft/adhesion_checks.jl で接着面の状態、再加熱、保存再開を検査。
