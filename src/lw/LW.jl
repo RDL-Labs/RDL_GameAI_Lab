@@ -2,6 +2,7 @@ module LW
 include("world/materials.jl")
 include("simulation/integrated.jl")
 include("world/generation.jl")
+include("world/branch_wind.jl")
 include("world/clay_sites.jl")
 include("world/sap_collection.jl")
 include("world/adhesion.jl")

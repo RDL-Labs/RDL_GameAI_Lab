@@ -114,3 +114,6 @@ LW.bind_cord! で完成済みの紐を使い、接着と同じ joint_strength �
 
 ### 植物繊維から結束（局所）
 LW.make_cord! は籠用の長草1束または蔓1本を消費、根は採取と製作を一括で処理して1枠を消費。成功時に既存の Cord を返す。experiments/craft/fiber_checks.jl で共有竿版の根218本を評価し、最強の根と長草・蔓を同じ表面で比較。長草と蔓は在庫が数量管理のため種類別の代表値。通常の個体による材料選択・製作や作業時間には未接続。
+
+### 風による枝のしなりと落枝（局所）
+LW.BranchWeather に樹木状態を渡し、branch_wind! で指定した枝に風イベントを適用。無風で復帰し、折れた場合は枝の採取枠を消費して pick_fallen_branch! で一度だけ拾える。落枝と曲がりを含めて保存する。通常LWの天候・描画・自律採取は未接続。experiments/world_features/branch_wind_checks.jl で共有竿地図374枝を検査。
