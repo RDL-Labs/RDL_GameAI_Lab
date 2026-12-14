@@ -246,7 +246,11 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     # Moving carried lights remain beacons; their area lighting is not modelled.
     local_lighting=prepare_local_lighting(visual_objects;enabled=get(spec,:local_lighting,true),
         settings=get(spec,:local_lighting_settings,(;)))
-    landmark_objects=landmark_routes ? prepare_landmark_objects(visual_objects,get(spec,:tree_resources,nothing)) : nothing
+    tree_resources=get(spec,:tree_resources,nothing)
+    if landmark_routes && tree_resources===nothing && hasproperty(spec,:tree_visual_seed)
+        tree_resources=scene_tree_resources(spec,spec.tree_visual_seed)
+    end
+    landmark_objects=landmark_routes ? prepare_landmark_objects(visual_objects,tree_resources) : nothing
     skyline_objects=skyline_mode=="off" ? nothing : prepare_skyline_objects(visual_objects)
     history=get(spec,:world_history,nothing)
     history!==nothing && (get(history,:portable_items,nothing)!==nothing || !isempty(get(spec,:portable_items,Any[])) || !isempty(get(spec,:loose_items,Any[]))) && error("portable item world transfer requires daily checkpoints")
@@ -1137,6 +1141,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             foods!==nothing && mb_simulation && food_condition_observe!(mb_maps[a],foods.inventory[a],shared_stores ? foods.shared : foods.personal[a],at_home,now,clock.day_us;foods,actor=a,shared_stores)
             search_receipt=mb_simulation ? mb_maps[a]["receipt"] : nothing
             mb_simulation && mb_observe!(mb_maps[a],landmarks[a],now;home=at_home,food=any(f->f["distance"]<=1.25,moves[a]["visible"]))
+            if mb_simulation && tree_resources !== nothing && any(f->haskey(f,"tree_view"),landmarks[a]["features"])
+                mb_maps[a]["tree_visible_ticks"]=get(mb_maps[a],"tree_visible_ticks",0)+1
+            end
             social_vocabulary_training && !social_teaching_course && configured_social_runtime_observe!(incidental_items[a],mb_maps[a],w,
                 processing_teacher,social_training_frame,yaw[a],now;participating=a in social_training_participants,
                 camp_inside=camp_inside(a),visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)

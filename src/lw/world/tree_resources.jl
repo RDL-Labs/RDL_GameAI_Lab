@@ -45,10 +45,15 @@ end
 
 function tree_landscape_scene(seed)
     scene = rich_landscape_scene(seed)
+    merge(scene, (tree_resources=scene_tree_resources(scene,seed),))
+end
+
+function scene_tree_resources(scene, seed)
     trees = Dict{Int,ResourceTree}()
     base = rand(Random.Xoshiro(seed), UInt64)
-    for o in Iterators.flatten((scene.obstacles, scene.low_obstacles))
-        o.kind == WorldFeatures.TREE || continue
+    for o in Iterators.flatten((scene.obstacles, get(scene,:low_obstacles,())))
+        get(o,:kind,0) == WorldFeatures.TREE || continue
+        haskey(trees,o.world_id) && error("duplicate tree world_id")
         key = base ⊻ UInt64(o.world_id)
         rng = Random.Xoshiro(key)
         kind = if o.food_index > 0
@@ -59,7 +64,7 @@ function tree_landscape_scene(seed)
         h = TREE_PROFILES[kind].hardness * (0.85 + 0.3rand(rng))
         trees[o.world_id] = ResourceTree(o.world_id, kind, o.food_index, key, h)
     end
-    merge(scene, (tree_resources=TreeResources(trees, Dict(), 0),))
+    TreeResources(trees, Dict(), 0)
 end
 
 function tree_parts(state::TreeResources, id::Int, part::Symbol, day::Int)
