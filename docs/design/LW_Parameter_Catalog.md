@@ -2013,3 +2013,6 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 tree_resources.jl の TREE_EXUDATES は針葉樹の樹脂1〜3単位、広葉樹の樹液2〜4単位。木のseedで容量を固定し、採取枠ごとに30日後、7日後に再生する。数量・日数・産出分類はゲーム用の仮値。季節や食用適性は未評価。
 
 樹液設置試験では src/lw/world/sap_collection.jl の SAP_DAYS_PER_UNIT を1日と仮定。流出日から枠ごとに再生し、土器の容量で停止。回収時に容量分まで計算し毎tick更新しない。
+
+### 採取済み樹脂の熱変化（局所）
+src/lw/world/tree_resources.jl の RESIN_RULES は実測物性ではなくゲーム用の仮値。熱段階2以上で蓄熱が毎秒2増え、未満で毎秒1減る。上限30で軟化、下限0で再硬化し、その間は直前の相を保つ。常温から15秒加熱、完全軟化から30秒冷却。高熱燃焼と劣化は未実装。

@@ -137,9 +137,32 @@ function tree_exudates(state::TreeResources, id::Int, part::Symbol, day::Int)
     result
 end
 
+# Local thermal model in game units. No burning or material loss in this trial.
+const RESIN_RULES = (softening_heat=2, thermal_capacity=30, heating_rate=2, cooling_rate=1)
+
+mutable struct ResinLump
+    const source::TreeExudate
+    warmth::Int
+    phase::Symbol
+end
+
+function expose_resin!(lump::ResinLump, seconds::Int; heat::Int=0)
+    min(seconds,heat) >= 0 || throw(ArgumentError("negative exposure"))
+    rules = RESIN_RULES
+    heating = heat >= rules.softening_heat
+    rate = heating ? rules.heating_rate : -rules.cooling_rate
+    # Saturation bounds the work even for a long unattended interval.
+    elapsed = min(seconds,cld(rules.thermal_capacity,abs(rate)))
+    lump.warmth = clamp(lump.warmth + elapsed*rate,0,rules.thermal_capacity)
+    # Between endpoints retain the last phase, so briefly removing heat is reversible.
+    lump.warmth == rules.thermal_capacity && (lump.phase = :soft)
+    lump.warmth == 0 && (lump.phase = :hard)
+    lump.phase
+end
+
 function collect_exudate!(state::TreeResources, unit::TreeExudate, day::Int)
     unit.part == :resin || return nothing
     unit in tree_exudates(state,unit.id,unit.part,day) || return nothing
     mark_tree_harvest!(state,unit,day,TREE_EXUDATES[unit.part].days)
-    unit
+    ResinLump(unit,0,:hard)
 end

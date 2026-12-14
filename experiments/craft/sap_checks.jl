@@ -31,7 +31,7 @@ const M=LW.Materials
     @test LW.retrieve_sap_vessel!(s,w,tree,1,1)==:pending
     @test LW.retrieve_sap_vessel!(s,w,tree,2,1)==:wrong_vessel
     resin=first(LW.tree_exudates(s,pine,:resin,1))
-    @test LW.collect_exudate!(s,resin,1)==resin
+    @test LW.collect_exudate!(s,resin,1).source==resin
     io=IOBuffer()
     serialize(io,(s,w))
     s,w=deserialize(seekstart(io))

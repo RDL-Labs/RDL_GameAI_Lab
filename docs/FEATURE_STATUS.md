@@ -102,3 +102,6 @@
 
 ### 樹脂と樹液（世界側の局所試験）
 LW.tree_exudates は潜在枠の照会。collect_exudate! で直接採れるのは針葉樹の自然樹脂のみ（共有竿地図33本70単位）。広葉樹には空の焼成済み土器を carry_vessel! で運び install_sap_vessel! で設置し、後日 retrieve_sap_vessel! で外して同じ器で持ち帰る。木と器は各1件まで。未貯留時は設置を維持。回収時に経過分を確定し、設置中の枠照会は流出分未反映。TreeResources と Materials.World は一対で保存する。移動完了と現地での操作は局所試験で与える。通常生活での自律採取・所有権・飲用は未接続。experiments/craft/sap_checks.jl と experiments/world_features/tree_checks.jl で検査。
+
+### 樹脂塊の加熱・冷却
+LW.collect_exudate! の樹脂採取成功時は硬化した ResinLump を返す。source は木・採取枠・世代を含む元の候補。LW.expose_resin!(lump, seconds; heat=0) で同じ塊を更新し、熱への曝露時間は呼び出し側が与える。実際の焚火・接着作業・個体の判断への接続は未実施。experiments/world_features/tree_checks.jl で保存再開と反復を検査。

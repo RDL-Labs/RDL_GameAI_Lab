@@ -75,27 +75,50 @@ using JSON3
             @test isempty(state.ready)
             continue
         end
-        basket = LW.TreeExudate[]
+        basket = LW.ResinLump[]
         for units in stock, unit in units
-            @test LW.collect_exudate!(state,unit,1) == unit
-            push!(basket,unit)
+            lump=LW.collect_exudate!(state,unit,1)
+            @test lump.source == unit && lump.phase == :hard && lump.warmth == 0
+            push!(basket,lump)
         end
         @test length(basket)==length(state.ready)==sum(length,stock)
         @test all(isempty(LW.tree_exudates(state,t.id,part,1)) for t in trees)
         io=IOBuffer()
         serialize(io,(state,basket))
         restored,items=deserialize(seekstart(io))
-        @test items==basket
+        @test all(a.source==b.source && a.phase==b.phase && a.warmth==b.warmth for (a,b) in zip(items,basket))
         @test all(isempty(LW.tree_exudates(restored,t.id,part,delay)) for t in trees)
-        @test LW.collect_exudate!(restored,first(items),delay)===nothing
+        @test LW.collect_exudate!(restored,first(items).source,delay)===nothing
         @test all(length(LW.tree_exudates(restored,t.id,part,delay+1))==length(units)
                   for (t,units) in zip(trees,stock))
-        @test LW.collect_exudate!(restored,first(items),delay+1)===nothing
-        id=first(items).id
+        @test LW.collect_exudate!(restored,first(items).source,delay+1)===nothing
+        id=first(items).source.id
         @test LW.tree_parts(restored,id,:branch,delay+1)==LW.tree_parts(source,id,:branch,1)
         fresh=first(LW.tree_exudates(restored,id,part,delay+1))
-        @test LW.collect_exudate!(restored,fresh,delay+1)==fresh
+        @test LW.collect_exudate!(restored,fresh,delay+1).source==fresh
         @test_throws ArgumentError LW.tree_exudates(restored,id,part,delay)
         println((part=part,trees=count(!isempty,stock),collected=length(items),renewed_day=delay+1))
     end
+end
+
+@testset "Reversible resin heating" begin
+    state=LW.tree_landscape_scene(20261005).tree_resources
+    id=minimum(t.id for t in values(state.trees) if t.kind==:conifer)
+    source=first(LW.tree_exudates(state,id,:resin,1))
+    lump=LW.collect_exudate!(state,source,1)
+    @test LW.collect_exudate!(state,source,1)===nothing
+    @test LW.expose_resin!(lump,100;heat=1)==:hard && lump.warmth==0
+    @test LW.expose_resin!(lump,10;heat=2)==:hard && lump.warmth==20
+    io=IOBuffer()
+    serialize(io,(state,lump))
+    restored,piece=deserialize(seekstart(io))
+    @test piece.warmth==20 && piece.source==source
+    @test LW.expose_resin!(piece,5;heat=2)==:soft
+    @test LW.expose_resin!(piece,29)==:soft && piece.warmth==1
+    @test LW.expose_resin!(piece,1)==:hard
+    @test LW.expose_resin!(piece,15;heat=2)==:soft
+    @test LW.expose_resin!(piece,typemax(Int))==:hard
+    @test piece.source==source && state.ready==restored.ready
+    @test_throws ArgumentError LW.expose_resin!(piece,-1)
+    @test_throws ArgumentError LW.expose_resin!(piece,1;heat=-1)
 end
