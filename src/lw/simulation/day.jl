@@ -246,7 +246,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     # Moving carried lights remain beacons; their area lighting is not modelled.
     local_lighting=prepare_local_lighting(visual_objects;enabled=get(spec,:local_lighting,true),
         settings=get(spec,:local_lighting_settings,(;)))
-    landmark_objects=landmark_routes ? prepare_landmark_objects(visual_objects) : nothing
+    landmark_objects=landmark_routes ? prepare_landmark_objects(visual_objects,get(spec,:tree_resources,nothing)) : nothing
     skyline_objects=skyline_mode=="off" ? nothing : prepare_skyline_objects(visual_objects)
     history=get(spec,:world_history,nothing)
     history!==nothing && (get(history,:portable_items,nothing)!==nothing || !isempty(get(spec,:portable_items,Any[])) || !isempty(get(spec,:loose_items,Any[]))) && error("portable item world transfer requires daily checkpoints")
@@ -1095,7 +1095,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         # Carried emitters follow the observed body; stored objects are hidden.
         current_landmarks=landmark_routes && items!==nothing ? vcat(landmark_objects,item_light_objects(items,w)) : landmark_objects
-        landmarks=landmark_routes ? Dict(a=>landmark_fan(current_landmarks,w.positions[a],yaw[a],"ob:$now:$a";night=phase=="night",all_colors=general_landmarks,illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids) : nothing
+        landmarks=landmark_routes ? Dict(a=>landmark_fan(current_landmarks,w.positions[a],yaw[a],"ob:$now:$a";night=phase=="night",all_colors=general_landmarks,illumination=visual_illumination,lighting=local_lighting,rho=get(rho_baselines,a,"coarse")) for a in thinking_ids) : nothing
         skyline_views=skyline_mode=="off" ? nothing : Dict(a=>(!get(spec,:predictive_skyline,false) ? skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting) : interval_skyline!(() -> skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting),skyline_states[a],get(ground_receipts,a,nothing),now,"ob:$now:$a";skyline_schedule_inputs(mb_maps[a],landmarks===nothing ? nothing : landmarks[a],moves[a],homes[a])...,fine=get(rho_baselines,a,"fine")=="fine",enabled=true,illumination=visual_illumination,lighting=local_lighting)) for a in thinking_ids)
         if skyline_views!==nothing
             for a in thinking_ids;record_skyline!(skyline_states[a],skyline_views[a]);end

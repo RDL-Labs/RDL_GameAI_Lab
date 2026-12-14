@@ -15,6 +15,28 @@ struct ResourceTree
     hardness::Float64
 end
 
+# Static visible traits only. No inventory, latent material quality or world key.
+function tree_appearance(o, resources)
+    resources === nothing && return nothing
+    tree = get(resources.trees, get(o, :world_id, 0), nothing)
+    tree === nothing && return nothing
+    rng = Random.Xoshiro(tree.seed ⊻ 0x176fa7cad4ba3151)
+    crown, leaf = tree.kind == :conifer ? ("tapered","needle") :
+        tree.kind == :bamboo ? ("upright","narrow") :
+        (rand(rng, ("rounded","spreading")), "broad")
+    (crown=crown, size=o.height >= 7 ? "tall" : "low",
+     branches=rand(rng, ("sparse","dense")), leaf=leaf,
+     bark=rand(rng, ("smooth","ridged")))
+end
+
+function visible_tree_traits(v, distance, rho)
+    coarse = (crown=v.crown, size=v.size)
+    fine = rho == "fine"
+    distance > (fine ? 24 : 8) && return coarse
+    medium = merge(coarse, (branches=v.branches, leaf=v.leaf))
+    fine && distance <= 8 ? merge(medium, (bark=v.bark,)) : medium
+end
+
 mutable struct TreeResources
     trees::Dict{Int,ResourceTree}
     ready::Dict{Tuple{Int,Symbol,Int},Int}

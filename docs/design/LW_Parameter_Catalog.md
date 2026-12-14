@@ -2003,3 +2003,5 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 ### 樹木材料（局所）
 
 `src/lw/world/tree_resources.jl` の TREE_PROFILES は部位別の採取枠数と硬さの基準。TREE_RENEW_DAYS は採取から再生までの日数（枝60、根120、葉10、樹皮180、竹稈45）。いずれもゲーム用の仮値。通常地図には未適用。
+
+樹木の外見は tree_resources.jl の tree_appearance と visible_tree_traits に設定。高さ7以上を高木とし、視認範囲内では樹形と高低、距離8以内（fine は24以内）で枝葉、fine かつ8以内で樹皮を観測する。距離は視線と表面の交点まで。いずれも仮値。

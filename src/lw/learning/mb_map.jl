@@ -42,6 +42,17 @@ function mb_observe!(s,obs,now;home=false,food=false)
         end
         if haskey(s["nodes"],frame.key)
             n=s["nodes"][frame.key];n["seen"]=now;n["home"]=home;n["food"]=food
+            # Keep detail alongside the scene without splitting its route key by rho.
+            for f in obs["features"]
+                haskey(f,"tree_view") || continue
+                views=get!(D,n,"tree_views")
+                angle=round(Int,wrap_angle(sum(f["azimuth"])/2-frame.anchor)/15)
+                slot=string(f["color"],"/",f["range_band"],"/",angle)
+                view=f["tree_view"]
+                if !haskey(views,slot) || length(view)>=length(views[slot])
+                    views[slot]=view
+                end
+            end
         end
     end
     mb_route_observe!(s,receipt,frame,now)

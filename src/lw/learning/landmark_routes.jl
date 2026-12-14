@@ -1,7 +1,8 @@
 include("../../perception/load.jl")
 isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
 # Static World geometry prepared once; observations retain the existing bounded output.
-prepare_landmark_objects(objects) = [(x=Float64(o.x),z=Float64(o.z),
+prepare_landmark_objects(objects, resources=nothing) = [(x=Float64(o.x),z=Float64(o.z),
+    tree_view=tree_appearance(o, resources),
     radius=Float64(o.radius),height=Float64(o.height),
     color=hasproperty(o,:color) ? String(o.color) : "ochre",
     light_source=hasproperty(o,:light_source) ? Float64(o.light_source) : 0.) for o in objects]
@@ -35,7 +36,7 @@ end
 
 # Port of the finite LW horizontal fan / directional color route roles.
 # World geometry is consumed only here; policy receives color/angle/band/source.
-function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.,lighting=nothing)
+function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.,lighting=nothing,rho="coarse")
     features=Any[]
     shape_ambient_range=48*AmbientVision.range_factor(:human,illumination)
     shape_local_lighting=lighting!==nothing && illumination<1.
@@ -59,6 +60,9 @@ function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,i
         if color!==nothing && (all_colors || color!="ochre")
             push!(features,D("color"=>color,"azimuth"=>[max(-90.,angle-7.5),min(90.,angle+7.5)],
                 "range_band"=>best<=8 ? "near" : best<=24 ? "mid" : "far","distance"=>best))
+            if hasproperty(hit,:tree_view) && hit.tree_view !== nothing
+                features[end]["tree_view"] = visible_tree_traits(hit.tree_view,best,rho)
+            end
         end
     end
     D("coverage"=>"complete","features"=>features,"source"=>source,"lights"=>light_fan(objects,position,yaw;night=night))
