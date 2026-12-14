@@ -35,14 +35,62 @@ function properties(piece::Piece)
        capacity=sealed ? CLAY_RULES.vessel_capacity : 0)
 end
 
-function fill_water!(world::World, id::Int, amount::Int)
+mutable struct Basin
+    capacity::Int
+    water::Int
+    channel::Bool
+    Basin() = new(0, 0, false)
+end
+
+# Local terrain only. A channel connects one excavated site to the finite supply.
+mutable struct WaterSites
+    bank::Symbol
+    supply::Int
+    basins::Dict{Symbol,Basin}
+    function WaterSites(bank::Symbol, supply::Int)
+        supply >= 0 || throw(ArgumentError("negative supply"))
+        new(bank, supply, Dict{Symbol,Basin}())
+    end
+end
+
+function dig_basin!(sites::WaterSites, site::Symbol, capacity_added::Int)
+    capacity_added > 0 || throw(ArgumentError("expected positive excavation"))
+    basin = get!(Basin, sites.basins, site)
+    basin.capacity = Base.checked_add(basin.capacity, capacity_added)
+    basin
+end
+
+function dig_channel!(sites::WaterSites, site::Symbol)
+    haskey(sites.basins, site) || return :no_basin
+    site == sites.bank && return :already_connected
+    basin = sites.basins[site]
+    basin.channel && return :already_connected
+    basin.channel = true
+    :connected
+end
+
+# incoming is the site's available flow over this interval, in water units.
+function flow!(sites::WaterSites, site::Symbol, incoming::Int)
+    incoming >= 0 || throw(ArgumentError("negative inflow"))
+    basin = get(sites.basins, site, nothing)
+    isnothing(basin) && return 0
+    site == sites.bank || basin.channel || return 0
+    transferred = min(incoming, sites.supply, basin.capacity - basin.water)
+    basin.water += transferred
+    sites.supply -= transferred
+    transferred
+end
+
+function fill_water!(world::World, id::Int, amount::Int; sites::Union{Nothing,WaterSites}=nothing)
     amount > 0 || throw(ArgumentError("expected positive amount"))
     piece = world.pieces[id]
     capacity = properties(piece).capacity
     capacity > 0 || return :not_a_vessel
     amount <= capacity - piece.contents || return :insufficient_capacity
-    amount <= world.water || return :insufficient_water
-    world.water -= amount
+    source = isnothing(sites) ? world : get(sites.basins, world.transport.piece_sites[id], nothing)
+    isnothing(source) && return :no_basin
+    amount <= source.water || return :insufficient_water
+    source.water -= amount
     piece.contents += amount
     :filled
 end
