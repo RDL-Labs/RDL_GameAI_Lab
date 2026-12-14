@@ -70,6 +70,11 @@ using JSON3
         stock = [LW.tree_exudates(state,t.id,part,1) for t in trees]
         @test all((t.kind==kind)==!isempty(units) for (t,units) in zip(trees,stock))
         @test isempty(state.ready)
+        if part == :sap
+            @test all(LW.collect_exudate!(state,u,1)===nothing for units in stock for u in units)
+            @test isempty(state.ready)
+            continue
+        end
         basket = LW.TreeExudate[]
         for units in stock, unit in units
             @test LW.collect_exudate!(state,unit,1) == unit

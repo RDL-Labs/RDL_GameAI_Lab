@@ -2011,3 +2011,5 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 
 ### 樹脂と樹液（局所）
 tree_resources.jl の TREE_EXUDATES は針葉樹の樹脂1〜3単位、広葉樹の樹液2〜4単位。木のseedで容量を固定し、採取枠ごとに30日後、7日後に再生する。数量・日数・産出分類はゲーム用の仮値。季節や食用適性は未評価。
+
+樹液設置試験では src/lw/world/sap_collection.jl の SAP_DAYS_PER_UNIT を1日と仮定。流出日から枠ごとに再生し、土器の容量で停止。回収時に容量分まで計算し毎tick更新しない。

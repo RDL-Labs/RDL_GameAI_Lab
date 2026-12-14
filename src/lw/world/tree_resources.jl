@@ -41,6 +41,7 @@ mutable struct TreeResources
     trees::Dict{Int,ResourceTree}
     ready::Dict{Tuple{Int,Symbol,Int},Int}
     last_harvest_day::Int
+    sap_vessels::Dict{Int,Tuple{Int,Int}} # tree => (piece id, installation day)
 end
 
 function tree_landscape_scene(seed)
@@ -64,7 +65,7 @@ function scene_tree_resources(scene, seed)
         h = TREE_PROFILES[kind].hardness * (0.85 + 0.3rand(rng))
         trees[o.world_id] = ResourceTree(o.world_id, kind, o.food_index, key, h)
     end
-    TreeResources(trees, Dict(), 0)
+    TreeResources(trees, Dict(), 0, Dict())
 end
 
 function tree_parts(state::TreeResources, id::Int, part::Symbol, day::Int)
@@ -119,6 +120,8 @@ struct TreeExudate
     seed::UInt64
 end
 
+exudate_capacity(tree,rule) = rand(Random.Xoshiro(tree.seed ⊻ 0xb632f1a15cc597db),rule.capacity)
+
 function tree_exudates(state::TreeResources, id::Int, part::Symbol, day::Int)
     day >= state.last_harvest_day || throw(ArgumentError("past tree state unavailable"))
     hasproperty(TREE_EXUDATES,part) || throw(ArgumentError("unknown tree exudate"))
@@ -126,7 +129,7 @@ function tree_exudates(state::TreeResources, id::Int, part::Symbol, day::Int)
     rule = TREE_EXUDATES[part]
     result = TreeExudate[]
     tree.kind == rule.kind || return result
-    capacity = rand(Random.Xoshiro(tree.seed ⊻ 0xb632f1a15cc597db), rule.capacity)
+    capacity = exudate_capacity(tree,rule)
     for slot in 1:capacity
         ready = get(state.ready, (id,part,slot), 0)
         day >= ready && push!(result, TreeExudate(id,part,slot,ready,tree.seed))
@@ -135,6 +138,7 @@ function tree_exudates(state::TreeResources, id::Int, part::Symbol, day::Int)
 end
 
 function collect_exudate!(state::TreeResources, unit::TreeExudate, day::Int)
+    unit.part == :resin || return nothing
     unit in tree_exudates(state,unit.id,unit.part,day) || return nothing
     mark_tree_harvest!(state,unit,day,TREE_EXUDATES[unit.part].days)
     unit

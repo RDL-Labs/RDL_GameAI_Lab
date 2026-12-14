@@ -11,7 +11,10 @@ mutable struct Piece
     contents::Int
     drying_seconds::Int
     firing_seconds::Int
+    liquid::Symbol
+    collecting::Bool
 end
+Piece(s,shape,m,c,d,f) = Piece(s,shape,m,c,d,f,c==0 ? :empty : :water,false)
 
 include("basket.jl")
 
@@ -86,11 +89,14 @@ function fill_water!(world::World, id::Int, amount::Int; sites::Union{Nothing,Wa
     piece = world.pieces[id]
     capacity = properties(piece).capacity
     capacity > 0 || return :not_a_vessel
+    piece.collecting && return :installed
+    piece.liquid in (:empty,:water) || return :other_liquid
     amount <= capacity - piece.contents || return :insufficient_capacity
     source = isnothing(sites) ? world : get(sites.basins, world.transport.piece_sites[id], nothing)
     isnothing(source) && return :no_basin
     amount <= source.water || return :insufficient_water
     source.water -= amount
+    piece.liquid = :water
     piece.contents += amount
     :filled
 end
