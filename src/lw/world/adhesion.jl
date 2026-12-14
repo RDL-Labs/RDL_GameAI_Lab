@@ -30,7 +30,9 @@ function surface_grip(s::BondSurface)
     texture * wetting * (1-ADHESION.moisture_penalty*s.moisture) * (1-s.dirt)
 end
 
-mutable struct ResinJoint
+abstract type MaterialJoint end
+
+mutable struct ResinJoint <: MaterialJoint
     const resin::ResinLump
     const limits::NamedTuple{(:a,:resin,:b),NTuple{3,Float64}}
     broken::Bool
@@ -49,15 +51,17 @@ function bond!(resin::ResinLump, a::BondSurface, b::BondSurface; area=1.)
     joint
 end
 
-function joint_strength(joint::ResinJoint)
-    (joint.broken || joint.resin.phase != :hard) && return 0.
+joint_active(joint::ResinJoint) = joint.resin.phase == :hard
+
+function joint_strength(joint::MaterialJoint)
+    (joint.broken || !joint_active(joint)) && return 0.
     minimum(joint.limits)
 end
 
-function test_joint!(joint::ResinJoint, load::Real)
+function test_joint!(joint::MaterialJoint, load::Real)
     isfinite(load) && load>=0 || throw(ArgumentError("invalid load"))
     joint.broken && return :broken
     load <= joint_strength(joint) && return :held
     joint.broken = true
-    joint.resin.phase == :soft ? :soft : argmin(joint.limits)
+    joint_active(joint) ? argmin(joint.limits) : :soft
 end

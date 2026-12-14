@@ -5,6 +5,7 @@ include("world/generation.jl")
 include("world/clay_sites.jl")
 include("world/sap_collection.jl")
 include("world/adhesion.jl")
+include("world/binding.jl")
 include("simulation/policies.jl")
 export run_integrated, lw_day, StatelessPolicy, StatefulPolicy, step_policies!
 end

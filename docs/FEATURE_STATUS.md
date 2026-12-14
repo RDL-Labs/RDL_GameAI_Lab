@@ -108,3 +108,6 @@ LW.collect_exudate! の樹脂採取成功時は硬化した ResinLump を返す�
 
 ### 木と石の樹脂接着（局所）
 LW.bond! は軟化した樹脂1塊を二つの表面の結合に割り当てる。LW.joint_strength は硬化後のみ有効。LW.test_joint! は限界超過で破断を記録。破断後の回収や再利用、物体の移動拘束、通常生活のクラフト判断は未接続。experiments/craft/adhesion_checks.jl で接着面の状態、再加熱、保存再開を検査。
+
+### 結束・接着の並列拘束（局所）
+LW.bind_cord! で完成済みの紐を使い、接着と同じ joint_strength と test_joint! で検査する。BoundJoint は同じ一対に対する樹脂と紐を呼び出し側が渡す前提。表面は結合時点の値。物体IDによる組み合わせ検証、紐の製作・回収、通常LWの判断と移動拘束は未接続。experiments/craft/binding_checks.jl で湿りと粗さ、分担、破断、再加熱、保存再開を検査する。
