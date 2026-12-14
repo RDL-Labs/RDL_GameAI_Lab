@@ -95,9 +95,47 @@ struct TreePiece
     hardness::Float64
 end
 
-function take_tree_piece!(state::TreeResources, piece::TreePiece, day::Int)
-    piece in tree_parts(state, piece.id, piece.part, day) || return false
-    state.ready[(piece.id,piece.part,piece.slot)] = Base.Checked.checked_add(day, TREE_RENEW_DAYS[piece.part])
+function mark_tree_harvest!(state, piece, day, delay)
+    state.ready[(piece.id,piece.part,piece.slot)] = Base.Checked.checked_add(day, delay)
     state.last_harvest_day = day
     true
+end
+
+function take_tree_piece!(state::TreeResources, piece::TreePiece, day::Int)
+    piece in tree_parts(state, piece.id, piece.part, day) || return false
+    mark_tree_harvest!(state, piece, day, TREE_RENEW_DAYS[piece.part])
+end
+
+# One unit per slot. Exudates have no wood hardness or branch dimensions.
+const TREE_EXUDATES = (
+    resin=(kind=:conifer, capacity=1:3, days=30),
+    sap=(kind=:broadleaf, capacity=2:4, days=7))
+
+struct TreeExudate
+    id::Int
+    part::Symbol
+    slot::Int
+    generation::Int
+    seed::UInt64
+end
+
+function tree_exudates(state::TreeResources, id::Int, part::Symbol, day::Int)
+    day >= state.last_harvest_day || throw(ArgumentError("past tree state unavailable"))
+    hasproperty(TREE_EXUDATES,part) || throw(ArgumentError("unknown tree exudate"))
+    tree = state.trees[id]
+    rule = TREE_EXUDATES[part]
+    result = TreeExudate[]
+    tree.kind == rule.kind || return result
+    capacity = rand(Random.Xoshiro(tree.seed ⊻ 0xb632f1a15cc597db), rule.capacity)
+    for slot in 1:capacity
+        ready = get(state.ready, (id,part,slot), 0)
+        day >= ready && push!(result, TreeExudate(id,part,slot,ready,tree.seed))
+    end
+    result
+end
+
+function collect_exudate!(state::TreeResources, unit::TreeExudate, day::Int)
+    unit in tree_exudates(state,unit.id,unit.part,day) || return nothing
+    mark_tree_harvest!(state,unit,day,TREE_EXUDATES[unit.part].days)
+    unit
 end

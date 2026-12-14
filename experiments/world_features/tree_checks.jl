@@ -56,3 +56,41 @@ end
     @test isempty(s.ready)
     @test all(o->o.tree_view===nothing,LW.prepare_landmark_objects(scene.obstacles))
 end
+
+using JSON3
+@testset "Resin and sap on shared rod map" begin
+    path = joinpath(@__DIR__,"../fishing/inputs/shared-rod-20261207.json")
+    input = JSON3.read(read(isempty(ARGS) ? path : first(ARGS)))
+    scene = input.scene
+    source = LW.scene_tree_resources(scene,get(scene,:tree_visual_seed,input.config.seed))
+    @test length(source.trees)==93
+    for (part,kind,delay) in ((:resin,:conifer,30),(:sap,:broadleaf,7))
+        state = deepcopy(source)
+        trees = sort(collect(values(state.trees));by=t->t.id)
+        stock = [LW.tree_exudates(state,t.id,part,1) for t in trees]
+        @test all((t.kind==kind)==!isempty(units) for (t,units) in zip(trees,stock))
+        @test isempty(state.ready)
+        basket = LW.TreeExudate[]
+        for units in stock, unit in units
+            @test LW.collect_exudate!(state,unit,1) == unit
+            push!(basket,unit)
+        end
+        @test length(basket)==length(state.ready)==sum(length,stock)
+        @test all(isempty(LW.tree_exudates(state,t.id,part,1)) for t in trees)
+        io=IOBuffer()
+        serialize(io,(state,basket))
+        restored,items=deserialize(seekstart(io))
+        @test items==basket
+        @test all(isempty(LW.tree_exudates(restored,t.id,part,delay)) for t in trees)
+        @test LW.collect_exudate!(restored,first(items),delay)===nothing
+        @test all(length(LW.tree_exudates(restored,t.id,part,delay+1))==length(units)
+                  for (t,units) in zip(trees,stock))
+        @test LW.collect_exudate!(restored,first(items),delay+1)===nothing
+        id=first(items).id
+        @test LW.tree_parts(restored,id,:branch,delay+1)==LW.tree_parts(source,id,:branch,1)
+        fresh=first(LW.tree_exudates(restored,id,part,delay+1))
+        @test LW.collect_exudate!(restored,fresh,delay+1)==fresh
+        @test_throws ArgumentError LW.tree_exudates(restored,id,part,delay)
+        println((part=part,trees=count(!isempty,stock),collected=length(items),renewed_day=delay+1))
+    end
+end

@@ -2008,3 +2008,6 @@ scene.store_odorは既定false。src/lw/decision/store_odor.jlのSTORE_ODOR_RULE
 
 ### 川岸の粘土（局所）
 `src/lw/world/clay_sites.jl` の CLAY_BANK は川を南北3区間に分け、両岸各1地点を上限に、中心線から横に2.5、障害物表面・食料地点から1.5以上離す。区間・岸ごとに80回まで試し、適地がなければ省く。初期在庫は6〜12塊、再生なし。いずれもゲーム用仮値。
+
+### 樹脂と樹液（局所）
+tree_resources.jl の TREE_EXUDATES は針葉樹の樹脂1〜3単位、広葉樹の樹液2〜4単位。木のseedで容量を固定し、採取枠ごとに30日後、7日後に再生する。数量・日数・産出分類はゲーム用の仮値。季節や食用適性は未評価。

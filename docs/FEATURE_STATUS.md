@@ -99,3 +99,6 @@
 
 ### 川岸の粘土採取（局所）
 `LW.clay_sites(scene)` を新規世界で一度呼び、返った地点群を Materials.World と一緒に保存する。再生成すると初期在庫に戻る。到着済みの地点で `LW.dig_clay!(world,site)` が在庫を1減らし、籠に積める粘土塊のIDを返す。地点間の移動完了は局所試験で与える。通常生活の自律探索・採取や視覚には未接続。`julia --project=. experiments/craft/clay_site_checks.jl` で共有竿版地図を検査。引数に実験入力JSONも指定可能。
+
+### 樹脂と樹液（世界側の局所試験）
+LW.tree_exudates(state,id,part,day) で :resin または :sap の候補を生成。LW.collect_exudate! は採取成功で1単位を返し、使用済み候補は nothing を返す。通常の視覚には在庫を渡さない。位置、容器、個体の所持・利用は未接続。experiments/world_features/tree_checks.jl で樹木観測版10日入力の93本を検査。初日に樹脂70単位・樹液88単位を回収し、保存再開後の再生と二重採取防止を確認した。
