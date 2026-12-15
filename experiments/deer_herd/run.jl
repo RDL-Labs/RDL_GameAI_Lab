@@ -5,7 +5,6 @@ const ARMS=((name="independent",bonds=false,synchrony=false),
             (name="bonds",bonds=true,synchrony=false),
             (name="synchrony",bonds=true,synchrony=true))
 const LINK_DISTANCE=8. # Diagnostic only, transitive spatial links in LW units.
-const YOUNG=(5,6)
 const TRACE_INTERVAL=60
 const LOW_FILL=.01 # Diagnostic: at most 1% full, even with a fractional tail.
 const PAIRS=[(i,j) for i in eachindex(START) for j in 1:i-1]

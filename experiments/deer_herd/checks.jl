@@ -148,6 +148,67 @@ end
     @test herd.attention[5].escape==(0.,0.)
     @test rand(copy(herd.rng))==rand(copy(other.rng))
 end
+@testset "A mother checks the last sighting, without tracking a hidden child" begin
+    herd=family(first(SEEDS))
+    mother,child=2,5
+    herd.gaze[mother]=-pi/2
+    att=herd.attention[mother]
+    @test isempty(herd.attention[1].young) # B and C are already adults
+    @test only(att.young).child==child
+    @test Deer.young_gaze_offset(att,START[mother],0.,0,herd.young_gaze_weight)==0.
+    obs=Deer.observe(herd,mother,nothing,1.)
+    @test obs.young_contacts==[(1,START[child])]
+    @test only(att.young).seen_tick<0
+    Deer.plan!(herd,mother,obs,.5,0.)
+    @test only(att.young).point==START[child]
+    offset(t)=Deer.young_gaze_offset(att,START[mother],0.,t,herd.young_gaze_weight)
+    @test offset(0)==0
+    peak=Deer.HERD.memory_seconds÷2
+    @test offset(peak)≈-herd.young_gaze_weight
+    @test offset(peak)<offset(1)<offset(Deer.HERD.memory_seconds)==0.
+    @test offset(1)≈offset(Deer.HERD.memory_seconds-1)
+    @test abs(Deer.young_gaze_offset(att,START[mother],pi/2,peak,herd.young_gaze_weight))<1e-12
+    att.risk=1.
+    @test offset(1)==0.
+    att.risk=0.
+    herd.tick=1
+    # A trunk breaks sight. The concealed child can move or disappear without
+    # changing the planned action, gaze shift or mother's stored coordinates.
+    push!(herd.world.obstacles,H.RDLMigrationProbe.Circle(-7.,27.,.3))
+    other=deepcopy(herd)
+    other.animals.z[child]=24.
+    other.animals.current_cell[child]=H.cell(other.world,-7.,24.)
+    @test Deer.observe(herd,mother,nothing,1.).young_contacts===nothing
+    for model in (herd,other)
+        hidden=Deer.observe(model,mother,nothing,1.)
+        @test hidden.young_contacts===nothing
+        Deer.plan!(model,mother,hidden,.5,0.)
+        @test only(model.attention[mother].young)==Deer.YoungTrace(child,START[child],0)
+    end
+    # Compare the next scan under an identical rest, including the turn limit.
+    for model in (herd,other)
+        model.gaze[mother]=Deer.SENSE.scan_amplitude*sin(model.tick/Deer.SENSE.scan_period+mother)
+        model.animals.heading[mother]=0.
+    end
+    control=deepcopy(herd)
+    control.young_gaze_weight=0.
+    rest=(state=H.REST,heading=0.,calling=false,request=0.)
+    for model in (herd,other,control)
+        Deer.execute!(model,mother,rest)
+    end
+    @test herd.gaze[mother]==other.gaze[mother]<control.gaze[mother]
+    @test abs(herd.gaze[mother]-control.gaze[mother])<=pi/6
+    @test herd.animals.energy==control.animals.energy
+    @test rand(copy(herd.rng))==rand(copy(control.rng))
+    pop!(herd.world.obstacles)
+    herd.gaze[mother]=-pi/2
+    Deer.plan!(herd,mother,Deer.observe(herd,mother,nothing,1.),.5,0.)
+    @test only(att.young).seen_tick==1 && offset(1)==0.
+    herd.bonds=false
+    @test Deer.observe(herd,mother,nothing,1.).young_contacts===nothing
+    @test_throws ArgumentError Deer.build(SCENE,START,MOTHERS;seed=1,young=(7,))
+    @test_throws ArgumentError Deer.build(SCENE,START,MOTHERS;seed=1,young_gaze_weight=1.1)
+end
 @testset "Shared grass ration, nonnegative stock, day replay" begin
     herd=family(first(SEEDS))
     w=herd.world

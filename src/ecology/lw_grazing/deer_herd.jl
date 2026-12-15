@@ -9,9 +9,11 @@ const SENSE = (companion_range=22., detail_range=8., disturbance_range=7.5,
                call_range=12., risk_retention=.72, call_strength=.80,
                risk_distance_discount=.45, scan_period=9., scan_amplitude=pi/3)
 # Kinship is prior familiarity after nearby recognition. Distances in LW units.
+# Provisional maternal gaze: up to .15 radians from the ordinary scan.
+# Peak halfway through the same 18 LW seconds as the young's memory.
 const HERD = (companion_gap=4., mother_gap=1.8, mother_weight=3., personal_space=1.3,
               attraction=1.6, separation=2., alignment=.7, forage_pull=1.2,
-              turn_noise=.4, obstruction_turn=pi/3, memory_seconds=18)
+              turn_noise=.4, obstruction_turn=pi/3, memory_seconds=18, young_gaze_weight=.15)
 # Unitless contributions to the shared per-candidate log scores. Reconsider
 # routine activities at staggered intervals, danger at sensory tick resolution.
 # One unit of observed activity weight gives half of the maximum social score.
@@ -71,11 +73,18 @@ function feeding_pressure(energy,gut)
     (;vacancy,drive)
 end
 
+struct YoungTrace
+    child::Int
+    point::Point
+    seen_tick::Int
+end
+
 Base.@kwdef mutable struct Attention
     risk::Float64 = 0.
     escape::Point = (0.,0.)
     remembered_mother::Point = (0.,0.)
     last_contact::Int = -HERD.memory_seconds
+    young::Vector{YoungTrace} = YoungTrace[]
     empty_patch::Int = 0
     grazing_H::Float64 = 0.
 end
@@ -94,22 +103,32 @@ mutable struct Herd
     tick::Int
     bonds::Bool
     synchrony::Bool
+    young_gaze_weight::Float64
     demand::Vector{Float64}
     ratio::Vector{Float64}
     active::Vector{Int}
 end
 
-function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchrony=true)
+function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchrony=true,
+               young=(),young_gaze_weight=HERD.young_gaze_weight)
     n=length(positions)
     n>0 && length(mothers)==n || throw(ArgumentError("one mother index per deer"))
     all(i->0<=mothers[i]<=n && mothers[i]!=i,1:n) || throw(ArgumentError("mother index"))
+    0<=young_gaze_weight<=1 || throw(ArgumentError("young gaze weight must be in [0,1]"))
+    attention=[Attention() for _ in 1:n]
+    for child in unique(young)
+        child in 1:n || throw(ArgumentError("young index"))
+        mother=mothers[child]
+        mother==0 && continue
+        push!(attention[mother].young,YoungTrace(child,(0.,0.),-HERD.memory_seconds))
+    end
     world,animals=build_habitat(scene,positions;seed=habitat_seed)
     animals.counts=zeros(Int,n,length(STATES))
     rng=Xoshiro(seed)
     animals.heading .= 2pi .* rand(rng,n)
-    Herd(world,animals,collect(Int,mothers),[Attention() for _ in 1:n],
+    Herd(world,animals,collect(Int,mothers),attention,
          [Rumen() for _ in 1:n],copy(animals.heading),
-         trues(n),falses(n),falses(n),rng,0,bonds,synchrony,zeros(length(world.grass)),
+         trues(n),falses(n),falses(n),rng,0,bonds,synchrony,young_gaze_weight,zeros(length(world.grass)),
          zeros(length(world.grass)),Int[])
 end
 
@@ -133,6 +152,7 @@ function observe(herd,i,stimulus,light)
     danger=direct ? 1-SENSE.risk_distance_discount*distance(origin,stimulus)/SENSE.disturbance_range : 0.
     away=direct ? unit((origin.-stimulus)...) : (0.,0.)
     contact=nothing
+    young_contacts=nothing
     pull=pushaway=alignment=(0.,0.)
     peer_weight=heard=watch=feeding=resting=walking=ruminating=0.
     nearby=grazers_seen=0
@@ -149,6 +169,13 @@ function observe(herd,i,stimulus,light)
         detail=gap<=SENSE.detail_range*factor
         mother=herd.bonds && detail && herd.mother[i]==j
         mother && (contact=point)
+        if herd.bonds && detail && herd.mother[j]==i
+            slot=findfirst(t->t.child==j,herd.attention[i].young)
+            if slot!==nothing
+                young_contacts===nothing && (young_contacts=Tuple{Int,Point}[])
+                push!(young_contacts,(slot,point))
+            end
+        end
         weight=(mother ? HERD.mother_weight : 1.)/(1+gap/HERD.companion_gap)
         peer_weight+=weight
         desired=mother ? HERD.mother_gap : HERD.companion_gap
@@ -175,7 +202,7 @@ function observe(herd,i,stimulus,light)
     end
     scale=1/max(peer_weight,eps())
     grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
-    (;direct,danger,away,heard,nearby,contact,grass,pushaway,pull=pull.*scale,
+    (;direct,danger,away,heard,nearby,contact,young_contacts,grass,pushaway,pull=pull.*scale,
       alignment=alignment.*scale,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
 end
 
@@ -204,6 +231,11 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     if obs.contact!==nothing
         att.remembered_mother=obs.contact
         att.last_contact=herd.tick
+    end
+    if obs.young_contacts!==nothing
+        for (slot,point) in obs.young_contacts
+            att.young[slot]=YoungTrace(att.young[slot].child,point,herd.tick)
+        end
     end
     pull=obs.pull
     age=herd.tick-att.last_contact
@@ -271,6 +303,27 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     (;state,heading,request,calling=obs.direct && state in (H.ALERT,H.FLEE))
 end
 
+# Only the mother's own memories can bend the next scan. Already identified
+# young need no check. Average the missing bearings to bound the total effect.
+function young_gaze_offset(att,origin,scan,tick,weight)
+    offset=0.
+    unseen_count=0
+    for trace in att.young
+        age=tick-trace.seen_tick
+        0<age<HERD.memory_seconds || continue
+        dx,dz=trace.point.-origin
+        dx==0 && dz==0 && continue
+        # A sudden correction on the first unseen tick can alternate between
+        # losing and finding a child at the blind spot. Grow concern as the
+        # memory fades; use its lateral component so either side of pi agrees.
+        elapsed=age/HERD.memory_seconds
+        strength=4*elapsed*(1-elapsed) # normalized to 1 at half the lifetime
+        offset+=strength*sin(atan(dz,dx)-scan)
+        unseen_count+=1
+    end
+    unseen_count==0 ? 0. : weight*(1-att.risk)*offset/unseen_count
+end
+
 function execute!(herd,i,plan)
     w=herd.world
     a=herd.animals
@@ -314,6 +367,9 @@ function execute!(herd,i,plan)
         herd.calling[i]=herd.moved[i]=false
     end
     desired=a.heading[i]+SENSE.scan_amplitude*sin(herd.tick/SENSE.scan_period+i)
+    if herd.bonds && !isempty(herd.attention[i].young)
+        desired+=young_gaze_offset(herd.attention[i],position(a,i),desired,herd.tick,herd.young_gaze_weight)
+    end
     herd.gaze[i]=P.turn_gaze(herd.gaze[i],desired)
 end
 

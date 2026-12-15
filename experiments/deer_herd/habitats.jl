@@ -90,7 +90,7 @@ end
 function plot_family(seed,arm,trees)
     scene=(landscape=(extent=PLOT.extent,phase=SCENE.landscape.phase),
            obstacles=trees[1:arm.trees],low_obstacles=[])
-    herd=Deer.build(scene,PLOT_START,MOTHERS;seed)
+    herd=Deer.build(scene,PLOT_START,MOTHERS;seed,young=YOUNG)
     w=herd.world
     @assert all(w.walkable) && all(!=(H.WATER),w.material)
     @assert all(p->H.clear(w,p,p),plot_pulse.(PULSE))
