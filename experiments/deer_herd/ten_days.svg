@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="678" viewBox="0 0 1080 678" xml:lang="ja">
+<title>鹿6頭の10日間　体力と未消化分の推移・群れの維持</title><rect width="1080" height="678" fill="#fafbf8"/><g font-family="Yu Gothic UI,Meiryo,sans-serif">
+<text x="44" y="48" font-size="27" fill="#183345" text-anchor="start" font-weight="700">鹿の群れ　10日間の栄養収支とまとまり</text>
+<text x="44" y="80" font-size="16" fill="#26394b" text-anchor="start" font-weight="400">6頭 × 5シード平均　｜　採食速度 1/4　｜　仲間への接近は両条件で有効</text>
+<text x="44" y="129" font-size="20" fill="#183345" text-anchor="start" font-weight="700">体力と未消化分の合計</text>
+<text x="80" y="420" font-size="14" fill="#627480" text-anchor="end" font-weight="400">30</text>
+<path d="M98 415 L938 415" fill="none" stroke="#dce3e2"/>
+<text x="80" y="380" font-size="14" fill="#627480" text-anchor="end" font-weight="400">40</text>
+<path d="M98 375 L938 375" fill="none" stroke="#dce3e2"/>
+<text x="80" y="340" font-size="14" fill="#627480" text-anchor="end" font-weight="400">50</text>
+<path d="M98 335 L938 335" fill="none" stroke="#dce3e2"/>
+<text x="80" y="300" font-size="14" fill="#627480" text-anchor="end" font-weight="400">60</text>
+<path d="M98 295 L938 295" fill="none" stroke="#dce3e2"/>
+<text x="80" y="260" font-size="14" fill="#627480" text-anchor="end" font-weight="400">70</text>
+<path d="M98 255 L938 255" fill="none" stroke="#93a9af"/>
+<text x="80" y="220" font-size="14" fill="#627480" text-anchor="end" font-weight="400">80</text>
+<path d="M98 215 L938 215" fill="none" stroke="#dce3e2"/>
+<text x="80" y="180" font-size="14" fill="#627480" text-anchor="end" font-weight="400">90</text>
+<path d="M98 175 L938 175" fill="none" stroke="#dce3e2"/>
+<text x="98" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">開始</text>
+<text x="182" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">1日</text>
+<text x="266" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">2日</text>
+<text x="350" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">3日</text>
+<text x="434" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">4日</text>
+<text x="518" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">5日</text>
+<text x="602" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">6日</text>
+<text x="686" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">7日</text>
+<text x="770" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">8日</text>
+<text x="854" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">9日</text>
+<text x="938" y="443" font-size="14" fill="#415764" text-anchor="middle" font-weight="400">10日</text>
+<circle cx="578" cy="123" r="6" fill="#b44323"/>
+<text x="593" y="129" font-size="17" fill="#b44323" text-anchor="start" font-weight="600">同期あり</text>
+<polyline points="98,255 182,260.4 266,273.6 350,299.2 434,304.9 518,322.6 602,345 686,354.4 770,365.4 854,371.7 938,378.6" fill="none" stroke="#b44323" stroke-width="3.5"/>
+<circle cx="98" cy="255" r="4.5" fill="#b44323"><title>同期あり 0日 70</title></circle>
+<circle cx="182" cy="260.4" r="4.5" fill="#b44323"><title>同期あり 1日 68.64</title></circle>
+<circle cx="266" cy="273.6" r="4.5" fill="#b44323"><title>同期あり 2日 65.36</title></circle>
+<circle cx="350" cy="299.2" r="4.5" fill="#b44323"><title>同期あり 3日 58.96</title></circle>
+<circle cx="434" cy="304.9" r="4.5" fill="#b44323"><title>同期あり 4日 57.53</title></circle>
+<circle cx="518" cy="322.6" r="4.5" fill="#b44323"><title>同期あり 5日 53.09</title></circle>
+<circle cx="602" cy="345" r="4.5" fill="#b44323"><title>同期あり 6日 47.51</title></circle>
+<circle cx="686" cy="354.4" r="4.5" fill="#b44323"><title>同期あり 7日 45.14</title></circle>
+<circle cx="770" cy="365.4" r="4.5" fill="#b44323"><title>同期あり 8日 42.41</title></circle>
+<circle cx="854" cy="371.7" r="4.5" fill="#b44323"><title>同期あり 9日 40.82</title></circle>
+<circle cx="938" cy="378.6" r="4.5" fill="#b44323"><title>同期あり 10日 39.09</title></circle>
+<text x="959" y="384.6" font-size="19" fill="#b44323" text-anchor="start" font-weight="700">39.1</text>
+<circle cx="766" cy="123" r="6" fill="#087870"/>
+<text x="781" y="129" font-size="17" fill="#087870" text-anchor="start" font-weight="600">同期なし</text>
+<polyline points="98,255 182,192.6 266,184.4 350,186.6 434,184.6 518,183.8 602,182 686,184.1 770,184.1 854,183.1 938,183.1" fill="none" stroke="#087870" stroke-width="3.5"/>
+<circle cx="98" cy="255" r="4.5" fill="#087870"><title>同期なし 0日 70</title></circle>
+<circle cx="182" cy="192.6" r="4.5" fill="#087870"><title>同期なし 1日 85.61</title></circle>
+<circle cx="266" cy="184.4" r="4.5" fill="#087870"><title>同期なし 2日 87.64</title></circle>
+<circle cx="350" cy="186.6" r="4.5" fill="#087870"><title>同期なし 3日 87.11</title></circle>
+<circle cx="434" cy="184.6" r="4.5" fill="#087870"><title>同期なし 4日 87.61</title></circle>
+<circle cx="518" cy="183.8" r="4.5" fill="#087870"><title>同期なし 5日 87.79</title></circle>
+<circle cx="602" cy="182" r="4.5" fill="#087870"><title>同期なし 6日 88.26</title></circle>
+<circle cx="686" cy="184.1" r="4.5" fill="#087870"><title>同期なし 7日 87.73</title></circle>
+<circle cx="770" cy="184.1" r="4.5" fill="#087870"><title>同期なし 8日 87.73</title></circle>
+<circle cx="854" cy="183.1" r="4.5" fill="#087870"><title>同期なし 9日 87.98</title></circle>
+<circle cx="938" cy="183.1" r="4.5" fill="#087870"><title>同期なし 10日 87.98</title></circle>
+<text x="959" y="189.1" font-size="19" fill="#087870" text-anchor="start" font-weight="700">88.0</text>
+<text x="44" y="498" font-size="20" fill="#183345" text-anchor="start" font-weight="700">全6頭がつながっていた時間の割合</text>
+<text x="555" y="498" font-size="15" fill="#546772" text-anchor="start" font-weight="400">距離8以内の仲間を経由して全頭がつながれば成立</text>
+<text x="118" y="548" font-size="16" fill="#b44323" text-anchor="end" font-weight="600">同期あり</text>
+<rect x="144" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.24"/>
+<text x="182" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">88.5%</text>
+<rect x="228" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.34"/>
+<text x="266" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">79.9%</text>
+<rect x="312" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.20"/>
+<text x="350" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">91.8%</text>
+<rect x="396" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.11"/>
+<text x="434" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">100.0%</text>
+<rect x="480" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.16"/>
+<text x="518" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">95.2%</text>
+<rect x="564" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.19"/>
+<text x="602" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">93.3%</text>
+<rect x="648" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.12"/>
+<text x="686" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">98.9%</text>
+<rect x="732" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.15"/>
+<text x="770" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">96.8%</text>
+<rect x="816" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.11"/>
+<text x="854" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">99.9%</text>
+<rect x="900" y="524" width="76" height="36" rx="4" fill="#b44323" fill-opacity="0.11"/>
+<text x="938" y="548" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">100.0%</text>
+<text x="118" y="593" font-size="16" fill="#087870" text-anchor="end" font-weight="600">同期なし</text>
+<rect x="144" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.11"/>
+<text x="182" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">100.0%</text>
+<rect x="228" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.11"/>
+<text x="266" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">100.0%</text>
+<rect x="312" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.17"/>
+<text x="350" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">95.2%</text>
+<rect x="396" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.11"/>
+<text x="434" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">99.6%</text>
+<rect x="480" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.11"/>
+<text x="518" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">99.9%</text>
+<rect x="564" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.13"/>
+<text x="602" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">97.9%</text>
+<rect x="648" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.16"/>
+<text x="686" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">95.7%</text>
+<rect x="732" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.15"/>
+<text x="770" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">96.3%</text>
+<rect x="816" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.34"/>
+<text x="854" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">80.0%</text>
+<rect x="900" y="569" width="76" height="36" rx="4" fill="#087870" fill-opacity="0.34"/>
+<text x="938" y="593" font-size="15" fill="#183345" text-anchor="middle" font-weight="600">80.0%</text>
+<text x="44" y="647" font-size="15" fill="#546772" text-anchor="start" font-weight="400">未消化分は、第一胃と消化途中の草をすべて利用できた場合の体力換算量。行動時の体力には未加算。</text>
+</g></svg>
