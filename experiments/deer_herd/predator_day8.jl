@@ -18,19 +18,20 @@ function posture_probe(deer)
     p.flee/(1-p.alert+p.alert*factor)
 end
 
-function placement(herd,approach,seed)
+function placement(herd,approach,seed;eligible=YOUNG,silhouette_scale=1.)
     approach===nothing && return nothing
     # Set the initial pose once. Thereafter only ordinary predator vision,
     # short memory, collision, and contact resolution govern the pursuit.
-    point=Deer.position(herd.animals,approach.anchor).+(0.,approach.offset)
-    heading=-sign(approach.offset)*pi/2
-    configured_deer_predator(herd,YOUNG,point,heading,seed)
+    offset=get(approach,:east,false) ? (approach.offset,0.) : (0.,approach.offset)
+    point=Deer.position(herd.animals,approach.anchor).+offset
+    heading=get(approach,:east,false) ? Float64(pi) : -sign(approach.offset)*pi/2
+    configured_deer_predator(herd,eligible,point,heading,seed;silhouette_scale)
 end
 
-function encounter_trial(snapshot,approach,seed;familiar=true)
+function encounter_trial(snapshot,approach,seed;familiar=true,eligible=YOUNG,silhouette_scale=1.)
     herd=deepcopy(snapshot)
     Deer.enable_contact_calls!(herd,TIMBRES;familiar)
-    encounter=placement(herd,approach,seed)
+    encounter=placement(herd,approach,seed;eligible,silhouette_scale)
     a=herd.animals
     choices=Vector{Union{Nothing,NamedTuple}}(nothing,length(START))
     function inspect(i,state,draw,scores,social,drive)
@@ -48,8 +49,8 @@ function encounter_trial(snapshot,approach,seed;familiar=true)
             origin=nothing
         else
             (;observations,target,mode,origin,victim)=configured_deer_encounter!(herd,encounter;on_choice=inspect)
-            @assert (target==0 || target in YOUNG) && (victim==0 || victim in YOUNG)
-            @assert all(i->encounter.alive[i]==(i in YOUNG && herd.alive[i]),eachindex(START))
+            @assert (target==0 || target in eligible) && (victim==0 || victim in eligible)
+            @assert all(i->encounter.alive[i]==(i in eligible && herd.alive[i]),eachindex(START))
         end
         deer=map(eachindex(START)) do i
             obs=observations[i]
@@ -64,7 +65,7 @@ function encounter_trial(snapshot,approach,seed;familiar=true)
     w=herd.world
     @assert w.initial+w.grown≈sum(w.grass)+w.eaten && w.eaten≈sum(a.consumed)
     @assert a.consumed≈a.gut.+a.digested.+getfield.(herd.rumens,:downstream)
-    @assert all(i->herd.alive[i] || i in YOUNG,eachindex(START))
+    @assert all(i->herd.alive[i] || i in eligible,eachindex(START))
     events=encounter===nothing ? NamedTuple[] : encounter.predator.events
     @assert count(!,herd.alive)==count(e->e.kind=="capture",events)
     if encounter!==nothing

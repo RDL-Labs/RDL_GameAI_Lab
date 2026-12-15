@@ -1,7 +1,7 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
-2026-12-15 鹿の局所試験では[幼獣だけを狙う捕食者](../../src/lw/configured_paths/deer_predator.jl)を仮置きする。
-通常LW・通常の鹿群で無効。`predator_day8.jl` が配置を指定した時だけ、幼獣のIDを追跡と接触判定の対象にする。
+2026-12-15 鹿の局所試験では[対象範囲を設定した捕食者](../../src/lw/configured_paths/deer_predator.jl)を仮置きする。
+通常LW・通常の鹿群で無効。`predator_day8.jl` は幼獣のみ。`large_predator_day8.jl` は幼獣のみと全頭を比較し、全頭のとき外見の相対寸法1と2を比較。配置時に `eligible` のIDを追跡と接触判定の対象にする。
 対照は配置なし。鹿全体の生存一覧と分けて扱い、鹿の選択には介入しない。将来は外見や成功見込みによる対象選択に置換する。
 条件別JSONの `runs` と `example.trace` に記録。[8日目の結果](../../experiments/deer_herd/README.md)参照。
 

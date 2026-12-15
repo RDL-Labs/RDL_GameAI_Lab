@@ -1,18 +1,18 @@
-# 暫定固定。鹿の局所試験だけで使用し通常LWでは無効。configured_deer_predator
-# の young に指定した幼獣だけを既存の視覚・捕食FSMに提示する。配置と対象区分は
-# 実験入力。将来は獲物の外見・捕獲見込みの評価に置換する。鹿には危険物の
-# 位置を既存の感覚判定にだけ渡し、誰が狙われたかを知らせない。
+# 暫定固定。通常LWでは無効。捕食対象の違いを比較する局所実験でのみ、
+# eligible のID（幼獣のみ／全頭）を視覚・接触に使う。将来は外見や捕獲見込みに置換。
+# 鹿には標的を知らせず、位置と相対寸法（silhouette_scale 既定1）を感覚判定にだけ渡す。
+# 実験ごとの JSON の trace に記録。追跡・衝突・捕獲率は既存の放牧用モデル。
 # The predator's eligibility mask is separate from the herd's live roster.
 # P.advance! checks the entire contact segment, not just the chosen target.
-function configured_deer_predator(herd,young,point,heading,seed)
+function configured_deer_predator(herd,eligible,point,heading,seed;silhouette_scale=1.)
     prey=falses(length(herd.alive))
-    for child in young
-        prey[child]=herd.alive[child]
+    for id in eligible
+        prey[id]=herd.alive[id]
     end
     cfg=(predator_count=1,predator_position=point)
     predator=LWGrazing.configured_wildlife_predator(herd.world,herd.animals,cfg,seed)
     predator.body.heading=predator.gaze=heading
-    (;world=herd.world,animals=herd.animals,alive=prey,life=nothing,predator)
+    (;world=herd.world,animals=herd.animals,alive=prey,life=nothing,predator,silhouette_scale)
 end
 
 function configured_deer_encounter!(herd,encounter;on_choice=nothing)
@@ -23,7 +23,8 @@ function configured_deer_encounter!(herd,encounter;on_choice=nothing)
     LWGrazing.configured_wildlife_predator_plan!(encounter,t)
     target=predator.target
     mode=predator.state
-    observations=LWGrazing.DeerHerd.step!(herd;stimulus=origin,on_choice)
+    observations=LWGrazing.DeerHerd.step!(herd;stimulus=origin,on_choice,
+                                         silhouette_scale=encounter.silhouette_scale)
     encounter.alive .&= herd.alive
     captures=predator.captures
     LWGrazing.configured_wildlife_predator_advance!(encounter,t)

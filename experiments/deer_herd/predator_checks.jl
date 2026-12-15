@@ -32,3 +32,39 @@ include("predator_day8.jl")
     @test !model.alive[5] && r.target!=5 && r.observations[5]===nothing
     @test all(h.alive[1:4])
 end
+
+@testset "Silhouette changes apparent size only across an open line of sight" begin
+    h=family(CASE.seed)
+    far=disturbance(0)
+    near=(START[1].+far)./2
+    h.gaze[1]=pi
+    @test !Deer.observe(h,1,far,0.).direct
+    enlarged=Deer.observe(h,1,far,0.;silhouette_scale=2.)
+    ordinary=Deer.observe(h,1,near,0.)
+    @test enlarged.direct && ordinary.direct
+    @test enlarged.danger==ordinary.danger && enlarged.away==ordinary.away
+    @test enlarged.danger>Deer.observe(h,1,far,1.).danger
+    @test_throws ArgumentError Deer.step!(h;stimulus=far,silhouette_scale=0.)
+    @test h.tick==0
+    h.gaze[1]=0.
+    @test !Deer.observe(h,1,far,0.;silhouette_scale=2.).direct
+    h.gaze[1]=pi
+    push!(h.world.obstacles,H.RDLMigrationProbe.Circle(-14.,26.,.5))
+    hidden=Deer.observe(h,1,far,0.;silhouette_scale=2.)
+    @test !hidden.direct && hidden.danger==0 && hidden.away==(0.,0.)
+end
+
+@testset "All ages eligible, no privileged target cue" begin
+    h=family(CASE.seed)
+    point=(-8.,28.)
+    all_ages=configured_deer_predator(h,eachindex(START),point,0.,CASE.seed;silhouette_scale=2.)
+    @test all(all_ages.alive) && all_ages.alive!==h.alive
+    other=family(CASE.seed)
+    young_only=configured_deer_predator(other,YOUNG,point,0.,CASE.seed;silhouette_scale=2.)
+    full=configured_deer_encounter!(h,all_ages)
+    young=configured_deer_encounter!(other,young_only)
+    @test full.target==2 && young.target!=2
+    @test full.observations==young.observations
+    @test h.animals.state==other.animals.state
+    @test rand(copy(h.rng))==rand(copy(other.rng))
+end

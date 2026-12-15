@@ -146,13 +146,16 @@ end
 
 # World -> observations. No access to another animal's destination, hunger,
 # threat memory or perception. Calls reveal neither the source of danger nor ID.
-function observe(herd,i,stimulus,light)
+function observe(herd,i,stimulus,light;silhouette_scale=1.)
     a=herd.animals
     origin=position(a,i)
     factor=AmbientVision.range_factor(:rabbit,light)
     seen(point,range)=visible(herd.world,origin,herd.gaze[i],point,range*factor)
-    direct=stimulus!==nothing && seen(stimulus,SENSE.disturbance_range)
-    danger=direct ? 1-SENSE.risk_distance_discount*distance(origin,stimulus)/SENSE.disturbance_range : 0.
+    # Same apparent size at twice the distance for a 2x silhouette. Keep
+    # the real endpoint for occlusion and bearing. No target or intent cue.
+    visual_range=SENSE.disturbance_range*silhouette_scale
+    direct=stimulus!==nothing && seen(stimulus,visual_range)
+    danger=direct ? 1-SENSE.risk_distance_discount*distance(origin,stimulus)/visual_range : 0.
     away=direct ? unit((origin.-stimulus)...) : (0.,0.)
     contact=nothing
     young_contacts=nothing
@@ -394,11 +397,13 @@ function execute!(herd,i,plan)
     herd.gaze[i]=P.turn_gaze(herd.gaze[i],desired)
 end
 
-"""Advance one LW second. A stimulus is a moving object's position, or nothing."""
-function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing)
+"""Advance one LW second. Silhouette is relative to the reference disturbance."""
+function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
+               silhouette_scale=1.)
+    isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     a=herd.animals
     empty!(herd.active)
-    observations=[herd.alive[i] ? observe(herd,i,stimulus,light) : nothing for i in eachindex(a.x)]
+    observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale) : nothing for i in eachindex(a.x)]
     plans=map(eachindex(a.x)) do i
         draw=rand(herd.rng)
         turn=2rand(herd.rng)-1
