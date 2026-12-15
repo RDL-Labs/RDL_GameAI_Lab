@@ -96,6 +96,7 @@ include("deer_contact.jl")
 
 mutable struct Herd
     world::H.World
+    obstacle_grid::Union{Nothing,H.ObstacleGrid}
     animals::H.Animals
     mother::Vector{Int}
     attention::Vector{Attention}
@@ -115,7 +116,7 @@ mutable struct Herd
     active::Vector{Int}
 end
 
-function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchrony=true,
+function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchrony=true,indexed=false,
                young=(),young_gaze_weight=HERD.young_gaze_weight)
     n=length(positions)
     n>0 && length(mothers)==n || throw(ArgumentError("one mother index per deer"))
@@ -128,11 +129,12 @@ function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchro
         mother==0 && continue
         push!(attention[mother].young,YoungTrace(child,(0.,0.),-HERD.memory_seconds))
     end
-    world,animals=build_habitat(scene,positions;seed=habitat_seed)
+    obstacle_grid=indexed ? H.ObstacleGrid() : nothing
+    world,animals=build_habitat(scene,positions;seed=habitat_seed,obstacle_grid)
     animals.counts=zeros(Int,n,length(STATES))
     rng=Xoshiro(seed)
     animals.heading .= 2pi .* rand(rng,n)
-    Herd(world,animals,collect(Int,mothers),attention,
+    Herd(world,obstacle_grid,animals,collect(Int,mothers),attention,
          [Rumen() for _ in 1:n],copy(animals.heading),
          trues(n),falses(n),nothing,falses(n),rng,0,bonds,synchrony,young_gaze_weight,zeros(length(world.grass)),
          zeros(length(world.grass)),Int[])
@@ -141,10 +143,10 @@ end
 position(a,i)=(a.x[i],a.z[i])
 distance(p,q)=hypot(p[1]-q[1],p[2]-q[2])
 unit(x,z)=(x,z)./max(hypot(x,z),eps())
-function visible(world,origin,gaze,point,sight)
+function visible(world,origin,gaze,point,sight,obstacle_grid=nothing)
     distance(origin,point)<=sight &&
         P.field_factor(atan(point[2]-origin[2],point[1]-origin[1])-gaze,true)>0 &&
-        P.los(world,origin,point)
+        P.los(world,origin,point,obstacle_grid)
 end
 
 # World -> observations. No access to another animal's destination, hunger,
@@ -153,7 +155,7 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
     a=herd.animals
     origin=position(a,i)
     factor=AmbientVision.range_factor(:rabbit,light)
-    seen(point,range)=visible(herd.world,origin,herd.gaze[i],point,range*factor)
+    seen(point,range)=visible(herd.world,origin,herd.gaze[i],point,range*factor,herd.obstacle_grid)
     # Same apparent size at twice the distance for a 2x silhouette. Keep
     # the real endpoint for occlusion and bearing. No target or intent cue.
     visual_range=SENSE.disturbance_range*silhouette_scale
@@ -348,7 +350,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     elseif state==H.SEARCH
         # Local traversable grass cells only, using the rabbit observer.
         forage=(0.,0.)
-        for patch in H.observe_neighbors!(herd.world,a,i,herd.tick)
+        for patch in H.observe_neighbors!(herd.world,a,i,herd.tick;obstacle_grid=herd.obstacle_grid)
             patch===nothing && continue
             P.field_factor(patch.direction-herd.gaze[i],true)>0 || continue
             weight=max(0.,patch.grass-obs.grass)/(1+patch.grass)
@@ -414,7 +416,7 @@ function execute!(herd,i,plan)
             next_point=origin.+min(speed,H.RABBIT_TERRAIN.water_speed).*direction
             cost*=H.RABBIT_TERRAIN.water_cost_multiplier
         end
-        herd.moved[i]=H.rabbit_land_step!(w,a,i,next_point)
+        herd.moved[i]=H.rabbit_land_step!(w,a,i,next_point,herd.obstacle_grid)
         if !herd.moved[i]
             a.blocked[i]+=1
             a.heading[i]+=HERD.obstruction_turn

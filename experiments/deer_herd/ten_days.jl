@@ -92,16 +92,16 @@ function continuous_trial(herd,days;stimulus_at=disturbance,observe_groups=nothi
     (;daily,changes,death_tick)
 end
 
-function run_ten_days(out)
+function run_ten_days(out;side=DEFAULT_SIDE)
     mkpath(out)
-    println("6 deer, same LW habitat ",first(SEEDS),", seeds ",SEEDS,", ",TRIAL_DAYS,
+    println("6 deer, ",side," x ",side,", indexed LW habitat ",first(SEEDS),", seeds ",SEEDS,", ",TRIAL_DAYS,
         " continuous days of ",DAY," s, pulse only at ",PULSE,", bite ",Deer.BODY.bite,
         ", links <= ",LINK_DISTANCE,", no people or other species. Arms ",reverse(ARMS))
-    continuous_trial(family(first(SEEDS)),1)
+    continuous_trial(family(first(SEEDS);side),1)
     for arm in reverse(ARMS), seed in SEEDS
-        herd=family(seed;bonds=arm.bonds,synchrony=arm.synchrony)
+        herd=family(seed;bonds=arm.bonds,synchrony=arm.synchrony,side)
         measured=@timed continuous_trial(herd,TRIAL_DAYS)
-        row=(;seed,arm=arm.name,bite=Deer.BODY.bite,day_seconds=DAY,seconds=measured.time,
+        row=(;seed,side,indexed=true,arm=arm.name,bite=Deer.BODY.bite,day_seconds=DAY,seconds=measured.time,
               measured.value...)
         open(joinpath(out,"$(arm.name)-$seed.json"),"w") do io
             JSON3.pretty(io,row)
@@ -115,5 +115,7 @@ function run_ten_days(out)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    run_ten_days(isempty(ARGS) ? joinpath(@__DIR__,"../../outputs/deer-ten-days") : only(ARGS))
+    length(ARGS)<=2 || error("usage: ten_days.jl [out_dir [side]]")
+    side=length(ARGS)==2 ? parse(Int,ARGS[2]) : DEFAULT_SIDE
+    run_ten_days(isempty(ARGS) ? joinpath(@__DIR__,"../../outputs/deer-ten-days-$side") : first(ARGS);side)
 end

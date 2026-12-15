@@ -46,10 +46,10 @@ mutable struct GrazingWorld
 end
 
 # Keep LW geometry and patch traits identical for standalone herbivore cohorts.
-function build_habitat(scene,positions;seed,grass_scale=1.,low_obstacles=true)
+function build_habitat(scene,positions;seed,grass_scale=1.,low_obstacles=true,obstacle_grid=nothing)
     s=merge((;pairs(scene)...),(positions=positions,
         low_obstacles=low_obstacles ? scene.low_obstacles : Any[]))
-    w,a=H.build((scene=s,);seed,grass_scale,rich=false)
+    w,a=H.build((scene=s,);seed,grass_scale,rich=false,obstacle_grid)
     w.traits=H.WorldFeatures.grass_traits(w.nx,w.nz;seed)
     w.capacity .*= w.traits.density;w.grass.=w.capacity;w.initial=sum(w.grass)
     w,a

@@ -5,7 +5,8 @@ const CASE=(seed=20261215,day=8,branch=136234,split=136815)
 const TIMBRES=(.10,.25,.75,.50,.30,.60)
 
 function day8_snapshots(baseline)
-    herd=family(CASE.seed)
+    # This exact separation was observed on the original bounded map.
+    herd=family(CASE.seed;side=ORIGINAL_SIDE)
     snapshots=Dict{Int,typeof(herd)}()
     function capture(h,groups)
         if h.tick in (CASE.branch,CASE.split)

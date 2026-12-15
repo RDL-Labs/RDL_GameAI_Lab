@@ -99,8 +99,8 @@ function maternal_trials(out;baseline=nothing)
         maternal_control(plot_family(seed,arm,trees),seed,arm.name,controls,baseline;stimulus_at=plot_pulse)
     end
     for seed in SEEDS
-        maternal_trial(family(seed),seed,"mixed",out)
-        maternal_control(family(seed),seed,"mixed",controls,baseline)
+        maternal_trial(family(seed;side=ORIGINAL_SIDE),seed,"mixed",out)
+        maternal_control(family(seed;side=ORIGINAL_SIDE),seed,"mixed",controls,baseline)
     end
     for dir in (controls,out)
         println(dir)

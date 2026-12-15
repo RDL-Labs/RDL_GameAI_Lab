@@ -1,5 +1,62 @@
 using Test, Serialization, Random
 include("feeding.jl")
+@testset "Wide habitat preserves the central pasture and extends only natural obstacles" begin
+    wide=family(first(SEEDS))
+    w=wide.world
+    core=family(first(SEEDS);side=ORIGINAL_SIDE,indexed=false).world
+    @test DEFAULT_SIDE>ORIGINAL_SIDE
+    @test w.xmin+w.xmax==core.xmin+core.xmax && w.zmin+w.zmax==core.zmin+core.zmax
+    @test w.obstacles[1:length(core.obstacles)]==core.obstacles
+    @test wide.obstacle_grid.source===w.obstacles
+    @test w.initial==sum(w.grass)
+    @test_throws ArgumentError deer_scene(ORIGINAL_SIDE+1)
+    cells=[H.cell(w,H.center(core,k)...) for k in eachindex(core.grass)]
+    for key in (:material,:walkable,:grass,:capacity)
+        @test getproperty(w,key)[cells]==getproperty(core,key)
+    end
+    for key in (:color,:density,:height)
+        @test getproperty(w.traits,key)[cells]==getproperty(core.traits,key)
+    end
+    @test sum(w.capacity)>sum(core.capacity)
+    natural=count(o->o.kind in (H.WorldFeatures.TREE,H.WorldFeatures.ROCK) && get(o,:solid,true),
+        vcat(collect(SCENE.obstacles),collect(SCENE.low_obstacles)))
+    @test length(w.obstacles)==length(core.obstacles)+natural*((DEFAULT_SIDE÷ORIGINAL_SIDE)^2-1)
+    @test all(o->w.xmin<=o.x<w.xmax && w.zmin<=o.z<w.zmax,w.obstacles)
+end
+
+@testset "Circular broad phase preserves occlusion, movement and draws" begin
+    seed=first(SEEDS)
+    original=family(seed;side=ORIGINAL_SIDE,indexed=false)
+    indexed=family(seed;side=ORIGINAL_SIDE)
+    @test indexed.world.walkable==original.world.walkable
+    @test indexed.world.grass==original.world.grass
+    for t in 0:WINDOW-1
+        @test isequal(Deer.step!(original;stimulus=disturbance(t)),
+                      Deer.step!(indexed;stimulus=disturbance(t)))
+    end
+    @test all(k->isequal(getfield(original.animals,k),getfield(indexed.animals,k)),fieldnames(H.Animals))
+    @test indexed.world.grass==original.world.grass
+    @test rand(copy(indexed.rng))==rand(copy(original.rng))
+    # Tangent at the endpoint, centre outside the sight disk, across a bucket edge.
+    obstacles=[H.RDLMigrationProbe.Circle(8.,0.,.5)]
+    grid=H.ObstacleGrid()
+    @test !H.segment_clear(obstacles,(-8.,0.),(7.5,0.),0.,grid)
+    @test H.segment_clear(obstacles,(-8.,0.),(7.25,0.),0.,grid)
+    @test !H.segment_clear(obstacles,(-8.,0.),(7.25,0.),.25,grid)
+    @test !H.segment_clear(obstacles,(7.5,0.),(7.5,0.),0.,grid)
+    empty!(obstacles)
+    @test H.segment_clear(obstacles,(-8.,0.),(7.5,0.),0.,grid)
+    # Repeatable probes across both signs, including bodies, empty space and obstacles.
+    rng=Xoshiro(seed)
+    for margin in (0.,.25)
+        @test all(1:1000) do _
+            p=(128rand(rng)-64,128rand(rng)-58)
+            q=p.+(44rand(rng)-22,44rand(rng)-22)
+            objects=indexed.world.obstacles
+            H.segment_clear(objects,p,q,margin,indexed.obstacle_grid)==H.segment_clear(objects,p,q,margin,nothing)
+        end
+    end
+end
 @testset "Observed agreement changes the choice without a leader" begin
     rates=feeding_probe.(0:5)
     @test all(diff(rates).>0)
@@ -109,7 +166,7 @@ end
 @testset "LW habitat and local sensory boundary" begin
     herd=family(first(SEEDS))
     w=herd.world
-    @test w.xmax-w.xmin==w.zmax-w.zmin==128
+    @test w.xmax-w.xmin==w.zmax-w.zmin==DEFAULT_SIDE
     @test !isempty(w.obstacles)
     @test all(p->H.clear(w,p,p),START)
     @test all(t->H.clear(w,disturbance(t),disturbance(t)),PULSE)

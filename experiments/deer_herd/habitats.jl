@@ -46,7 +46,7 @@ function mixed_trials(out)
     println("Original LW map, habitat seed ",first(SEEDS),", 6 deer, bonds and synchrony, ",
             TRIAL_DAYS," days, seeds ",SEEDS,", pulse ",PULSE,", link distance ",LINK_DISTANCE)
     for seed in SEEDS
-        habitat_trial(family(seed),seed,"mixed",out)
+        habitat_trial(family(seed;side=ORIGINAL_SIDE),seed,"mixed",out)
     end
 end
 

@@ -24,7 +24,7 @@ function spawn(w)
     x,z=H.center(w,k)
     Predator(x,z,0.,SEARCH,0,0,x,z,0,0,0,0,0,0,0.,zeros(Int,5))
 end
-los(w,p,q)=!any(o->H.RDLMigrationProbe.segment_hit(p,q,o,0.),w.obstacles)
+los(w,p,q,obstacle_grid=nothing)=H.segment_clear(w.obstacles,p,q,0.,obstacle_grid)
 function visible(w,p,a,i,t; motion=false, moved=true, gaze=nothing)
     k=H.cell(w,a.x[i],a.z[i])
     cover=H.grass_cover!(w,k,t;body_height=.4)

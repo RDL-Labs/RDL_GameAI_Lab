@@ -129,7 +129,7 @@ function trial(herd,seconds;pulse=true,trace=nothing)
 end
 
 function main(out)
-    println("LW shared-rod terrain / one family of six / no people, other animals or births")
+    println("LW deer terrain ",DEFAULT_SIDE," x ",DEFAULT_SIDE," / indexed / one family of six / no people, other animals or births")
     println("A-C adults, D yearling, E with B, F with C. No assigned actions or leader.")
     println("Grass per LW second: intake up to ",Deer.BODY.bite,", rumination up to ",Deer.RUMEN.chew)
     println("Seeds ",SEEDS,", fixed habitat ",first(SEEDS),", day ",DAY,
@@ -151,7 +151,7 @@ function main(out)
             end
         end
         extra=findall(.!metrics.direct .& (metrics.first_response.>=0) .& (quiet.first_response.<0))
-        push!(rows,(;seed,arm=arm.name,bite=Deer.BODY.bite,metrics...,quiet=quiet.first_response,extra,
+        push!(rows,(;seed,side=DEFAULT_SIDE,indexed=true,arm=arm.name,bite=Deer.BODY.bite,metrics...,quiet=quiet.first_response,extra,
                      seconds=run.time,bytes=run.bytes,gc=run.gctime))
         @printf("%d %-12s %6.3fs span %5.2f mother %5.2f joined %6.2f%% pairs G %5.2f%% R %5.2f%% starvation %d\n",
             seed,arm.name,run.time,metrics.span,metrics.mother_gap,100metrics.connected,
@@ -176,5 +176,5 @@ function main(out)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    main(isempty(ARGS) ? joinpath(@__DIR__,"../../outputs/deer-herd") : only(ARGS))
+    main(isempty(ARGS) ? joinpath(@__DIR__,"../../outputs/deer-herd-$DEFAULT_SIDE") : only(ARGS))
 end

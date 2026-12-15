@@ -13,5 +13,4 @@ const DAY=Int(LWGrazing.AmbientVision.RULE.day_seconds)
 const PULSE=0:4
 const WINDOW=30
 disturbance(t)=t in PULSE ? (-16. + .3*t,26.) : nothing
-family(seed;bonds=true,synchrony=true)=Deer.build(SCENE,START,MOTHERS;
-    seed,habitat_seed=first(SEEDS),bonds,synchrony,young=YOUNG)
+include("habitat.jl")

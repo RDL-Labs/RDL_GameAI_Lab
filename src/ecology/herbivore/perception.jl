@@ -7,7 +7,7 @@ function observe_state!(w,a,i,t,threat)
     (vegetation=vegetation,cell=k,old=a.state[i],energy=a.energy[i],gut=a.gut[i],sleepy=a.sleepy[i],grass=(!hasproperty(w,:layers) || w.layers===nothing) ? localgrass : vegetation.food,threat=danger)
 end
 
-function observe_neighbors!(w,a,i,t;radius=1)
+function observe_neighbors!(w,a,i,t;radius=1,obstacle_grid=nothing)
     k=cell(w,a.x[i],a.z[i]); ix=mod(k-1,w.nx)+1; iz=div(k-1,w.nx)+1
     offsets=radius==1 ? OFFSETS : [(dx,dz) for dx in -radius:radius for dz in -radius:radius if dx!=0 || dz!=0]
     map(offsets) do offset
@@ -17,7 +17,10 @@ function observe_neighbors!(w,a,i,t;radius=1)
         j=jx+(jz-1)*w.nx
         w.walkable[j] || return nothing
         p=center(w,j)
-        rabbit_neighbor_clear(w,a,i,j,t,(a.x[i],a.z[i]),p) || return nothing
+        origin=(a.x[i],a.z[i])
+        passable=obstacle_grid===nothing ? rabbit_neighbor_clear(w,a,i,j,t,origin,p) :
+            clear(w,origin,p,obstacle_grid)
+        passable || return nothing
         direction=atan(p[2]-a.z[i],p[1]-a.x[i])
         grass=grass!(w,j,t)
         vegetation=w.traits===nothing && (!hasproperty(w,:layers) || w.layers===nothing) ? nothing : configured_rabbit_layer_observation(observe_grass!(w,j,t),a.energy[i])
