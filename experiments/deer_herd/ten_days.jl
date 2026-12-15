@@ -22,7 +22,7 @@ end
 
 pending(herd)=Deer.BODY.yield .* (herd.animals.gut .+ getfield.(herd.rumens,:downstream))
 
-function continuous_trial(herd,days)
+function continuous_trial(herd,days;stimulus_at=disturbance,observe_groups=nothing)
     a=herd.animals
     n=length(START)
     labels=zeros(Int,n)
@@ -44,8 +44,9 @@ function continuous_trial(herd,days)
         linked=all_grazing=all_quiet=mixed=intake=peer_intake=0
         for _ in 1:DAY
             # The initial 0:4 pulse happens once, never again at daybreak.
-            Deer.step!(herd;stimulus=disturbance(herd.tick))
+            Deer.step!(herd;stimulus=stimulus_at(herd.tick))
             groups=components!(labels,herd)
+            observe_groups===nothing || observe_groups(herd,groups)
             if groups!=previous_group
                 push!(changes,(tick=herd.tick,groups=groups))
                 previous_group=groups
