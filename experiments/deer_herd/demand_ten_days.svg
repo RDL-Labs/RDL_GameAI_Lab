@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="808" viewBox="0 0 1080 808" xml:lang="ja" role="img" aria-labelledby="title desc">
+<title id="title">鹿6頭の10日間　採食圧の変更前後</title>
+<desc id="desc">体力と未消化分の合計は10日末に39.1から81.1へ改善。全頭がまとまった時間は10日平均94.4%から60.7%に低下。</desc>
+<rect width="1080" height="808" fill="#fafbf8"/>
+<g font-family="Yu Gothic UI,Meiryo,sans-serif">
+<text x="44" y="48" font-size="29" fill="#163047" font-weight="700" text-anchor="start">鹿の身体要求と群れのまとまり</text>
+<text x="44" y="81" font-size="17" fill="#536777" font-weight="400" text-anchor="start">6頭 × 5シード平均　｜　採食速度 1/4　｜　同期の強さは共通</text>
+<path d="M750 73 L784 73" stroke="#b04c27" stroke-width="4"/>
+<text x="796" y="79" font-size="18" fill="#b04c27" font-weight="700" text-anchor="start">変更前</text>
+<path d="M885 73 L919 73" stroke="#08746e" stroke-width="4"/>
+<text x="931" y="79" font-size="18" fill="#08746e" font-weight="700" text-anchor="start">変更後</text>
+<text x="44" y="125" font-size="21" fill="#163047" font-weight="700" text-anchor="start">体力と未消化分の合計</text>
+<text x="975" y="125" font-size="16" fill="#536777" font-weight="400" text-anchor="end">開始時の体力は全頭70</text>
+<text x="82" y="366" font-size="15" fill="#536777" font-weight="400" text-anchor="end">30</text>
+<path d="M100 361 L940 361" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="331" font-size="15" fill="#536777" font-weight="400" text-anchor="end">40</text>
+<path d="M100 326 L940 326" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="296" font-size="15" fill="#536777" font-weight="400" text-anchor="end">50</text>
+<path d="M100 291 L940 291" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="261" font-size="15" fill="#536777" font-weight="400" text-anchor="end">60</text>
+<path d="M100 256 L940 256" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="226" font-size="15" fill="#536777" font-weight="400" text-anchor="end">70</text>
+<path d="M100 221 L940 221" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="191" font-size="15" fill="#536777" font-weight="400" text-anchor="end">80</text>
+<path d="M100 186 L940 186" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="156" font-size="15" fill="#536777" font-weight="400" text-anchor="end">90</text>
+<path d="M100 151 L940 151" stroke="#d9e2e1" stroke-width="1"/>
+<text x="100" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">開始</text>
+<text x="184" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">1日</text>
+<text x="268" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">2日</text>
+<text x="352" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">3日</text>
+<text x="436" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">4日</text>
+<text x="520" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">5日</text>
+<text x="604" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">6日</text>
+<text x="688" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">7日</text>
+<text x="772" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">8日</text>
+<text x="856" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">9日</text>
+<text x="940" y="387" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">10日</text>
+<polyline fill="none" stroke="#b04c27" stroke-width="3.5" stroke-linejoin="round" points="100,221 184,225.8 268,237.2 352,259.6 436,264.6 520,280.2 604,299.7 688,308 772,317.6 856,323.1 940,329.2"/>
+<circle cx="100" cy="221" r="4.5" fill="#b04c27"><title>変更前 0日 70</title></circle>
+<circle cx="184" cy="225.8" r="4.5" fill="#b04c27"><title>変更前 1日 68.64</title></circle>
+<circle cx="268" cy="237.2" r="4.5" fill="#b04c27"><title>変更前 2日 65.36</title></circle>
+<circle cx="352" cy="259.6" r="4.5" fill="#b04c27"><title>変更前 3日 58.96</title></circle>
+<circle cx="436" cy="264.6" r="4.5" fill="#b04c27"><title>変更前 4日 57.53</title></circle>
+<circle cx="520" cy="280.2" r="4.5" fill="#b04c27"><title>変更前 5日 53.09</title></circle>
+<circle cx="604" cy="299.7" r="4.5" fill="#b04c27"><title>変更前 6日 47.51</title></circle>
+<circle cx="688" cy="308" r="4.5" fill="#b04c27"><title>変更前 7日 45.14</title></circle>
+<circle cx="772" cy="317.6" r="4.5" fill="#b04c27"><title>変更前 8日 42.41</title></circle>
+<circle cx="856" cy="323.1" r="4.5" fill="#b04c27"><title>変更前 9日 40.82</title></circle>
+<circle cx="940" cy="329.2" r="4.5" fill="#b04c27"><title>変更前 10日 39.09</title></circle>
+<text x="956" y="335.2" font-size="19" fill="#b04c27" font-weight="700" text-anchor="start">39.1</text>
+<polyline fill="none" stroke="#08746e" stroke-width="3.5" stroke-linejoin="round" points="100,221 184,188.5 268,183.6 352,185.6 436,182.6 520,181.6 604,181.3 688,181.3 772,184.5 856,184.9 940,182.2"/>
+<circle cx="100" cy="221" r="4.5" fill="#08746e"><title>変更後 0日 70</title></circle>
+<circle cx="184" cy="188.5" r="4.5" fill="#08746e"><title>変更後 1日 79.28</title></circle>
+<circle cx="268" cy="183.6" r="4.5" fill="#08746e"><title>変更後 2日 80.69</title></circle>
+<circle cx="352" cy="185.6" r="4.5" fill="#08746e"><title>変更後 3日 80.11</title></circle>
+<circle cx="436" cy="182.6" r="4.5" fill="#08746e"><title>変更後 4日 80.96</title></circle>
+<circle cx="520" cy="181.6" r="4.5" fill="#08746e"><title>変更後 5日 81.26</title></circle>
+<circle cx="604" cy="181.3" r="4.5" fill="#08746e"><title>変更後 6日 81.33</title></circle>
+<circle cx="688" cy="181.3" r="4.5" fill="#08746e"><title>変更後 7日 81.35</title></circle>
+<circle cx="772" cy="184.5" r="4.5" fill="#08746e"><title>変更後 8日 80.44</title></circle>
+<circle cx="856" cy="184.9" r="4.5" fill="#08746e"><title>変更後 9日 80.32</title></circle>
+<circle cx="940" cy="182.2" r="4.5" fill="#08746e"><title>変更後 10日 81.1</title></circle>
+<text x="956" y="188.2" font-size="19" fill="#08746e" font-weight="700" text-anchor="start">81.1</text>
+<text x="44" y="446" font-size="21" fill="#163047" font-weight="700" text-anchor="start">全6頭がつながっていた時間の割合</text>
+<text x="975" y="446" font-size="16" fill="#536777" font-weight="400" text-anchor="end">距離8以内の仲間を経由したつながりも含む</text>
+<text x="82" y="687" font-size="15" fill="#536777" font-weight="400" text-anchor="end">0%</text>
+<path d="M100 682 L940 682" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="645" font-size="15" fill="#536777" font-weight="400" text-anchor="end">20%</text>
+<path d="M100 640 L940 640" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="603" font-size="15" fill="#536777" font-weight="400" text-anchor="end">40%</text>
+<path d="M100 598 L940 598" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="561" font-size="15" fill="#536777" font-weight="400" text-anchor="end">60%</text>
+<path d="M100 556 L940 556" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="519" font-size="15" fill="#536777" font-weight="400" text-anchor="end">80%</text>
+<path d="M100 514 L940 514" stroke="#d9e2e1" stroke-width="1"/>
+<text x="82" y="477" font-size="15" fill="#536777" font-weight="400" text-anchor="end">100%</text>
+<path d="M100 472 L940 472" stroke="#d9e2e1" stroke-width="1"/>
+<text x="100" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">1日</text>
+<text x="193.3" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">2日</text>
+<text x="286.7" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">3日</text>
+<text x="380" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">4日</text>
+<text x="473.3" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">5日</text>
+<text x="566.7" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">6日</text>
+<text x="660" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">7日</text>
+<text x="753.3" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">8日</text>
+<text x="846.7" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">9日</text>
+<text x="940" y="708" font-size="15" fill="#536777" font-weight="400" text-anchor="middle">10日</text>
+<polyline fill="none" stroke="#b04c27" stroke-width="3.5" stroke-linejoin="round" points="100,496.2 193.3,514.2 286.7,489.2 380,472 473.3,482 566.7,486 660,474.3 753.3,478.8 846.7,472.1 940,472"/>
+<circle cx="100" cy="496.2" r="4.5" fill="#b04c27"><title>変更前 1日 88.49%</title></circle>
+<circle cx="193.3" cy="514.2" r="4.5" fill="#b04c27"><title>変更前 2日 79.92%</title></circle>
+<circle cx="286.7" cy="489.2" r="4.5" fill="#b04c27"><title>変更前 3日 91.82%</title></circle>
+<circle cx="380" cy="472" r="4.5" fill="#b04c27"><title>変更前 4日 100%</title></circle>
+<circle cx="473.3" cy="482" r="4.5" fill="#b04c27"><title>変更前 5日 95.24%</title></circle>
+<circle cx="566.7" cy="486" r="4.5" fill="#b04c27"><title>変更前 6日 93.34%</title></circle>
+<circle cx="660" cy="474.3" r="4.5" fill="#b04c27"><title>変更前 7日 98.89%</title></circle>
+<circle cx="753.3" cy="478.8" r="4.5" fill="#b04c27"><title>変更前 8日 96.78%</title></circle>
+<circle cx="846.7" cy="472.1" r="4.5" fill="#b04c27"><title>変更前 9日 99.94%</title></circle>
+<circle cx="940" cy="472" r="4.5" fill="#b04c27"><title>変更前 10日 100%</title></circle>
+<text x="956" y="478" font-size="19" fill="#b04c27" font-weight="700" text-anchor="start">100.0%</text>
+<polyline fill="none" stroke="#08746e" stroke-width="3.5" stroke-linejoin="round" points="100,504 193.3,568.3 286.7,558.1 380,556.3 473.3,562.5 566.7,598 660,608.4 753.3,556.1 846.7,515.5 940,517.1"/>
+<circle cx="100" cy="504" r="4.5" fill="#08746e"><title>変更後 1日 84.78%</title></circle>
+<circle cx="193.3" cy="568.3" r="4.5" fill="#08746e"><title>変更後 2日 54.12%</title></circle>
+<circle cx="286.7" cy="558.1" r="4.5" fill="#08746e"><title>変更後 3日 58.98%</title></circle>
+<circle cx="380" cy="556.3" r="4.5" fill="#08746e"><title>変更後 4日 59.87%</title></circle>
+<circle cx="473.3" cy="562.5" r="4.5" fill="#08746e"><title>変更後 5日 56.9%</title></circle>
+<circle cx="566.7" cy="598" r="4.5" fill="#08746e"><title>変更後 6日 40%</title></circle>
+<circle cx="660" cy="608.4" r="4.5" fill="#08746e"><title>変更後 7日 35.05%</title></circle>
+<circle cx="753.3" cy="556.1" r="4.5" fill="#08746e"><title>変更後 8日 59.95%</title></circle>
+<circle cx="846.7" cy="515.5" r="4.5" fill="#08746e"><title>変更後 9日 79.3%</title></circle>
+<circle cx="940" cy="517.1" r="4.5" fill="#08746e"><title>変更後 10日 78.5%</title></circle>
+<text x="956" y="523.1" font-size="19" fill="#08746e" font-weight="700" text-anchor="start">78.5%</text>
+<path d="M44 733 L1036 733" stroke="#ccd7d6" stroke-width="1"/>
+<text x="44" y="760" font-size="16" fill="#536777" font-weight="400" text-anchor="start">未消化分は、胃と消化途中の草を全量利用できた場合の体力換算量。</text>
+<text x="44" y="786" font-size="16" fill="#536777" font-weight="400" text-anchor="start">群れの分離には4頭と2頭に分かれて行動した時間も含む。10日間の終わりには5試行中3試行で全頭が一群。</text>
+</g></svg>

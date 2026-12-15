@@ -26,6 +26,35 @@ include("feeding.jl")
     @test Deer.routine_support(obs,1.,1.,1.).feeding==0
     @test Deer.routine_support(obs,0.,1.,0.).feeding==0
 end
+@testset "Energy shortfall still matters when five companions rest" begin
+    body=Deer.BODY
+    half=body.gut_limit/2
+    join_energy=body.target-body.hunger_span
+    for energy in (body.energy_limit,body.target,body.target-body.hunger_span/2,join_energy)
+        old_deficit=clamp((body.target-energy)/body.hunger_span,0.,1.)
+        base=Deer.CHOICE.vacancy_drive
+        @test Deer.feeding_pressure(energy,half).drive==.5*(base+(1-base)*old_deficit)
+    end
+    @test Deer.feeding_pressure(1.,body.gut_limit).drive==0.
+    # Same grass, stomach, neighbors and draw. Only the observer's energy changes.
+    herd,obs=feeding_scene(0;gut=half)
+    @test obs.resting>0 && obs.feeding==0
+    probes=map((join_energy,70.,50.,30.,10.)) do energy
+        herd.animals.energy[1]=energy
+        snapshot=Ref{NamedTuple}()
+        function record(i,state,draw,scores,social,drive)
+            rates=H.relational_score_distribution(collect(scores))
+            snapshot[]=(;social,drive,graze=rates[GRAZE_INDEX],rest=rates[REST_INDEX])
+        end
+        Deer.plan!(herd,1,obs,.5,0.;on_choice=record)
+        snapshot[]
+    end
+    @test all(p->p.social==first(probes).social,probes)
+    @test all(diff([p.drive for p in probes]).>0)
+    @test all(diff([p.graze for p in probes]).>0)
+    @test all(diff([p.rest for p in probes]).<0)
+    @test last(probes).rest>0 && last(probes).graze<1
+end
 @testset "Rumen storage, continuous fermentation, delayed absorption" begin
     herd,obs=feeding_scene(5;gut=Deer.BODY.gut_limit)
     a=herd.animals
@@ -130,10 +159,13 @@ end
     @test herd.ratio[k]≈.5 && w.grass[k]==0 && w.eaten≈stock
     @test w.initial+w.grown≈sum(w.grass)+w.eaten
     herd=family(first(SEEDS))
-    for t in 0:299
-        Deer.step!(herd;stimulus=disturbance(t))
+    # Checkpoint with both digestive stages populated. The first chewing
+    # decision can move in time; passage only begins on a later tick.
+    has_passage(r)=r.fine>0 && r.downstream>0
+    while herd.tick<DAY÷2 && !any(has_passage,herd.rumens)
+        Deer.step!(herd;stimulus=disturbance(herd.tick))
     end
-    @test any(r->r.fine>0 && r.downstream>0,herd.rumens)
+    @test any(has_passage,herd.rumens)
     io=IOBuffer()
     serialize(io,herd)
     resumed=deserialize(seekstart(io))

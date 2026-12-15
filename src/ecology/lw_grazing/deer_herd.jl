@@ -60,9 +60,13 @@ end
 
 function feeding_pressure(energy,gut)
     vacancy=clamp(1-gut/BODY.gut_limit,0.,1.)
-    deficit=clamp((BODY.target-energy)/BODY.hunger_span,0.,1.)
-    # Capacity makes intake possible even at target energy. Energy deficit
-    # increases the urge to graze but cannot make a full rumen hold more.
+    # One hunger span (20 energy below target) keeps the original slope.
+    # Beyond it, each additional span contributes less, with the same slope
+    # at the join. The pressure is a score input, not a probability. Above
+    # one it opposes rest, while observed social support remains additive.
+    shortfall=max(0.,(BODY.target-energy)/BODY.hunger_span)
+    excess=max(0.,shortfall-1.)
+    deficit=min(shortfall,1.)+excess/(1+excess)
     drive=vacancy*(CHOICE.vacancy_drive+(1-CHOICE.vacancy_drive)*deficit)
     (;vacancy,drive)
 end
