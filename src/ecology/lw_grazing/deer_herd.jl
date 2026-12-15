@@ -83,6 +83,7 @@ struct YoungTrace
 end
 
 Base.@kwdef mutable struct Attention
+    walk_trend::Point = (0.,0.) # This observer's recent net motion of visible companions.
     risk::Float64 = 0.
     escape::Point = (0.,0.)
     remembered_mother::Point = (0.,0.)
@@ -110,6 +111,8 @@ mutable struct Herd
     tick::Int
     bonds::Bool
     synchrony::Bool
+    collective_walk::Bool
+    attraction::Float64
     young_gaze_weight::Float64
     demand::Vector{Float64}
     ratio::Vector{Float64}
@@ -117,11 +120,13 @@ mutable struct Herd
 end
 
 function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchrony=true,indexed=false,
-               young=(),young_gaze_weight=HERD.young_gaze_weight)
+               young=(),young_gaze_weight=HERD.young_gaze_weight,
+               collective_walk=false,attraction=HERD.attraction)
     n=length(positions)
     n>0 && length(mothers)==n || throw(ArgumentError("one mother index per deer"))
     all(i->0<=mothers[i]<=n && mothers[i]!=i,1:n) || throw(ArgumentError("mother index"))
     0<=young_gaze_weight<=1 || throw(ArgumentError("young gaze weight must be in [0,1]"))
+    isfinite(attraction) && attraction>=0 || throw(ArgumentError("invalid companion attraction"))
     attention=[Attention() for _ in 1:n]
     for child in unique(young)
         child in 1:n || throw(ArgumentError("young index"))
@@ -136,13 +141,26 @@ function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchro
     animals.heading .= 2pi .* rand(rng,n)
     Herd(world,obstacle_grid,animals,collect(Int,mothers),attention,
          [Rumen() for _ in 1:n],copy(animals.heading),
-         trues(n),falses(n),nothing,falses(n),rng,0,bonds,synchrony,young_gaze_weight,zeros(length(world.grass)),
+         trues(n),falses(n),nothing,falses(n),rng,0,bonds,synchrony,collective_walk,attraction,
+         young_gaze_weight,zeros(length(world.grass)),
          zeros(length(world.grass)),Int[])
 end
 
 position(a,i)=(a.x[i],a.z[i])
 distance(p,q)=hypot(p[1]-q[1],p[2]-q[2])
 unit(x,z)=(x,z)./max(hypot(x,z),eps())
+
+# Include still silhouettes in the denominator. Opposing headings cancel.
+# Smooth over one routine choice interval (12 LW seconds); stale motion
+# alone cannot initiate a walk when nobody is seen moving now.
+function collective_motion(previous,walk_sum,peer_weight)
+    current=walk_sum./max(peer_weight,eps())
+    trend=previous.+(current.-previous)./CHOICE.interval
+    agreement=clamp(current[1]*trend[1]+current[2]*trend[2],0.,1.)
+    support=agreement*peer_weight/(CHOICE.half_support+peer_weight)
+    (;trend,support,alignment=unit(current...).*agreement)
+end
+
 function visible(world,origin,gaze,point,sight,obstacle_grid=nothing)
     distance(origin,point)<=sight &&
         P.field_factor(atan(point[2]-origin[2],point[1]-origin[1])-gaze,true)>0 &&
@@ -168,6 +186,7 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
     voice_level=0.
     voice_cue=(0.,0.)
     pull=pushaway=alignment=(0.,0.)
+    collective=herd.synchrony && herd.collective_walk
     peer_weight=heard=watch=feeding=resting=walking=ruminating=0.
     # Read only the previous tick. Increased resolution is for motion, not
     # identity, hidden companions, the predator's position or its target.
@@ -209,7 +228,7 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
         pull=pull.+direction.*(weight*clamp(gap/desired-1,0.,1.))
         pushaway=pushaway.-direction.*max(0.,1-gap/HERD.personal_space)
         # Only coarse motion at distance. Posture and kin require detail.
-        if herd.moved[j]
+        if !collective && herd.moved[j]
             alignment=alignment.+(cos(a.heading[j]),sin(a.heading[j])).*weight
         end
         # Count each observed activity once. A distant still silhouette
@@ -223,6 +242,9 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
             watch+=weight
         elseif herd.moved[j]
             walking+=weight
+            if collective
+                alignment=alignment.+(cos(a.heading[j]),sin(a.heading[j])).*weight
+            end
         elseif detail && a.state[j]==H.GRAZE
             feeding+=weight
             grazers_seen+=1
@@ -235,10 +257,12 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
     scale=1/max(peer_weight,eps())
     grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
     runners=runner_sum./(CHOICE.half_support+runner_weight)
+    motion=collective ? collective_motion(herd.attention[i].walk_trend,alignment,peer_weight) : nothing
+    observed_alignment=motion===nothing ? alignment.*scale : motion.alignment
     (;direct,danger,away,heard,nearby,contact,young_contacts,voice_level,voice_cue,
       flight_mode,prepared,runners,runner_weight,
-      grass,pushaway,pull=pull.*scale,
-      alignment=alignment.*scale,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
+      grass,pushaway,pull=pull.*scale,motion,
+      alignment=observed_alignment,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
 end
 
 # Shared social influence for ordinary activities. Evidence comes from local
@@ -246,7 +270,9 @@ end
 function routine_support(obs,vacancy,availability,risk)
     evidence=obs.walking+obs.feeding+obs.resting+obs.ruminating
     gain=CHOICE.synchrony*(1-risk)/(CHOICE.half_support+evidence)
-    (;walking=gain*obs.walking,feeding=gain*obs.feeding*availability*vacancy,
+    # Keep the original posture evidence for the other three activities.
+    walking=obs.motion===nothing ? gain*obs.walking : CHOICE.synchrony*(1-risk)*obs.motion.support
+    (;walking,feeding=gain*obs.feeding*availability*vacancy,
       resting=gain*obs.resting,ruminating=gain*obs.ruminating)
 end
 
@@ -283,6 +309,7 @@ end
 function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     a=herd.animals
     att=herd.attention[i]
+    obs.motion===nothing || (att.walk_trend=obs.motion.trend)
     if obs.contact!==nothing
         att.remembered_mother=obs.contact
         att.last_contact=herd.tick
@@ -356,7 +383,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
             weight=max(0.,patch.grass-obs.grass)/(1+patch.grass)
             forage=forage.+(cos(patch.direction),sin(patch.direction)).*weight
         end
-        direction=(cos(heading),sin(heading)).+HERD.attraction.*pull.+
+        direction=(cos(heading),sin(heading)).+herd.attraction.*pull.+
             HERD.separation.*obs.pushaway.+(herd.synchrony ? HERD.alignment : 0.).*obs.alignment.+
             HERD.forage_pull.*feeding.drive.*forage
         heading=atan(direction[2],direction[1])+HERD.turn_noise*turn

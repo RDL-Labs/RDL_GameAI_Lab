@@ -115,6 +115,49 @@ end
     @test Deer.routine_support(obs,1.,1.,1.).feeding==0
     @test Deer.routine_support(obs,0.,1.,0.).feeding==0
 end
+@testset "Coherent walking is local, directional and persistent" begin
+    still=(0.,0.)
+    one=Deer.collective_motion(still,(1.,0.),20.)
+    brief=Deer.collective_motion(still,(12.,0.),20.)
+    steady=Deer.collective_motion((.6,0.),(12.,0.),20.)
+    @test 0<one.support<brief.support<steady.support<1
+    @test steady.support≈.6^2*20/(20+Deer.CHOICE.half_support)
+    @test steady.alignment[1]>0 && steady.alignment[2]==0
+    @test Deer.collective_motion(steady.trend,(-12.,0.),20.).support==0
+    lost=Deer.collective_motion(steady.trend,still,0.)
+    @test lost.alignment==still && lost.support==0 && 0<lost.trend[1]<steady.trend[1]
+
+    # Two equidistant companions in sight, one moving each way.
+    positions=[(-6.,26.),(-7.,27.),(-5.,27.)]
+    herd=Deer.build(SCENE,positions,[0,0,0];seed=first(SEEDS),collective_walk=true)
+    herd.gaze[1]=pi/2
+    herd.animals.state.=H.SEARCH
+    herd.moved[2:3].=true
+    herd.animals.heading[2:3].=(0.,pi)
+    observe()=Deer.observe(herd,1,nothing,1.)
+    opposed=observe()
+    @test opposed.nearby==2 && opposed.walking>0
+    @test opposed.motion.support<eps()
+    herd.animals.heading[3]=0.
+    together=observe()
+    @test together.walking==opposed.walking && together.motion.support>0
+    @test herd.attention[1].walk_trend==still
+    Deer.plan!(herd,1,together,.5,0.)
+    @test herd.attention[1].walk_trend==together.motion.trend
+    @test observe().motion.support>together.motion.support
+    @test Deer.routine_support(together,1.,1.,1.).walking==0
+    herd.moved[3]=false
+    @test 0<observe().motion.support<together.motion.support
+    herd.animals.state[2]=H.FLEE
+    flight=Deer.observe(herd,1,nothing,1.;flight_mode=:sync)
+    @test flight.runner_weight>0 && flight.motion.support==0 && flight.alignment==still
+    herd.animals.state[2]=H.SEARCH
+    herd.animals.x[2]=positions[1][1]+2Deer.SENSE.companion_range
+    @test observe().nearby==1 && observe().motion.support==0
+    herd.synchrony=false
+    @test observe().motion===nothing
+    @test_throws ArgumentError Deer.build(SCENE,positions,[0,0,0];seed=1,attraction=-1.)
+end
 @testset "Energy shortfall still matters when five companions rest" begin
     body=Deer.BODY
     half=body.gut_limit/2
