@@ -116,21 +116,7 @@ function step!(w,a,t,demand,ratio,requests,active; policy=StateMachinePolicy(), 
         end
     end
     prepare_rabbit_neighbor_batch!(w,a,t,policy,alive,overrides)
-    # Simultaneous proportional allocation prevents first-agent access bias.
-    for k in active
-        if w.layers===nothing
-            amount=min(w.grass[k],demand[k]); ratio[k]=amount/demand[k]
-            w.grass[k]-=amount; w.eaten+=amount
-        else
-            l=w.layers
-            short_amount=min(l.short[k],demand[k]);long_amount=min(l.long[k],l.long_demand[k])
-            ratio[k]=demand[k]>0 ? short_amount/demand[k] : 0.
-            l.long_ratio[k]=l.long_demand[k]>0 ? long_amount/l.long_demand[k] : 0.
-            l.short[k]-=short_amount;l.long[k]-=long_amount
-            l.short_eaten+=short_amount;l.long_eaten+=long_amount
-            w.grass[k]=l.short[k]+l.long[k];w.eaten+=short_amount+long_amount
-        end
-    end
+    allocate_grass!(w,demand,ratio,active)
     for i in 1:n
         alive!==nothing && !alive[i] && continue
         state=a.state[i]; k=cell(w,a.x[i],a.z[i]); a.counts[i,state]+=1
@@ -202,6 +188,24 @@ function step!(w,a,t,demand,ratio,requests,active; policy=StateMachinePolicy(), 
         (overrides===nothing || overrides[i]==0) && approach_feedback!(policy,w,a,i,t)
     end
 end
+# Simultaneous proportional allocation prevents first-agent access bias.
+function allocate_grass!(w,demand,ratio,active)
+    for k in active
+        if w.layers===nothing
+            amount=min(w.grass[k],demand[k]); ratio[k]=amount/demand[k]
+            w.grass[k]-=amount; w.eaten+=amount
+        else
+            l=w.layers
+            short_amount=min(l.short[k],demand[k]);long_amount=min(l.long[k],l.long_demand[k])
+            ratio[k]=demand[k]>0 ? short_amount/demand[k] : 0.
+            l.long_ratio[k]=l.long_demand[k]>0 ? long_amount/l.long_demand[k] : 0.
+            l.short[k]-=short_amount;l.long[k]-=long_amount
+            l.short_eaten+=short_amount;l.long_eaten+=long_amount
+            w.grass[k]=l.short[k]+l.long[k];w.eaten+=short_amount+long_amount
+        end
+    end
+end
+
 function simulate(spec;days=3,seed=20261005,grass_scale=1.,out=nothing)
     w,a=build(spec;seed,grass_scale); n=length(a.x)
     demand=zeros(length(w.grass)); ratio=similar(demand); requests=zeros(n); active=Int[]

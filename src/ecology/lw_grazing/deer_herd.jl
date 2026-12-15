@@ -1,0 +1,270 @@
+"""One herd on the LW grazing world. Explicit opt-in, no change to the rabbit roster."""
+module DeerHerd
+using Random
+using ..LWGrazing: H, P, AmbientVision, build_habitat
+
+# Provisional game parameters. One tick = 1 LW second. Ranges in LW distance
+# units, inclusive. Broad vision and night sensitivity borrow the rabbit proxy.
+const SENSE = (companion_range=22., detail_range=8., disturbance_range=7.5,
+               call_range=12., risk_retention=.72, call_strength=.80,
+               risk_distance_discount=.45, scan_period=9., scan_amplitude=pi/3)
+# Kinship is prior familiarity after nearby recognition. Distances in LW units.
+const HERD = (companion_gap=4., mother_gap=1.8, mother_weight=3., personal_space=1.3,
+              attraction=1.6, separation=2., alignment=.7, forage_pull=1.2,
+              turn_noise=.4, obstruction_turn=pi/3, memory_seconds=18)
+# Unitless contributions to the shared per-candidate log scores. Reconsider
+# routine activities at staggered intervals, danger at sensory tick resolution.
+const CHOICE = (interval=12, graze=5., rest=3.6, hunger_walk=2., regroup=4.,
+                synchrony=2.8, vigilance=-2., vigilance_risk=15., flight=-9.,
+                flight_risk=25., crowd=4., attention=4., empty_patch_H=4.)
+# Short trial only. Energy/grass units and digestion use the grazing prototype's
+# scale. No pregnancy, growth or seasonal calibration.
+const BODY = (target=95., hunger_span=20., energy_limit=100., gut_limit=4.,
+              bite=.025, digestion=.02, yield=3., quiet_cost=.0047,
+              walk_cost=.012, flee_cost=.03, walk_speed=.22, flee_speed=.68)
+const ACTIONS = (H.SEARCH,H.GRAZE,H.REST,H.ALERT,H.FLEE)
+const Point = NTuple{2,Float64}
+
+Base.@kwdef mutable struct Attention
+    risk::Float64 = 0.
+    escape::Point = (0.,0.)
+    remembered_mother::Point = (0.,0.)
+    last_contact::Int = -HERD.memory_seconds
+    empty_patch::Int = 0
+    grazing_H::Float64 = 0.
+end
+
+mutable struct Herd
+    world::H.World
+    animals::H.Animals
+    mother::Vector{Int}
+    attention::Vector{Attention}
+    gaze::Vector{Float64}
+    alive::BitVector
+    calling::BitVector
+    moved::BitVector
+    rng::Xoshiro
+    tick::Int
+    bonds::Bool
+    synchrony::Bool
+    demand::Vector{Float64}
+    ratio::Vector{Float64}
+    active::Vector{Int}
+end
+
+function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchrony=true)
+    n=length(positions)
+    n>0 && length(mothers)==n || throw(ArgumentError("one mother index per deer"))
+    all(i->0<=mothers[i]<=n && mothers[i]!=i,1:n) || throw(ArgumentError("mother index"))
+    world,animals=build_habitat(scene,positions;seed=habitat_seed)
+    # H.build's historical counter has five columns, ALERT is the sixth code.
+    animals.counts=zeros(Int,n,length(H.STATES))
+    rng=Xoshiro(seed)
+    animals.heading .= 2pi .* rand(rng,n)
+    Herd(world,animals,collect(Int,mothers),[Attention() for _ in 1:n],copy(animals.heading),
+         trues(n),falses(n),falses(n),rng,0,bonds,synchrony,zeros(length(world.grass)),
+         zeros(length(world.grass)),Int[])
+end
+
+position(a,i)=(a.x[i],a.z[i])
+distance(p,q)=hypot(p[1]-q[1],p[2]-q[2])
+unit(x,z)=(x,z)./max(hypot(x,z),eps())
+function visible(world,origin,gaze,point,sight)
+    distance(origin,point)<=sight &&
+        P.field_factor(atan(point[2]-origin[2],point[1]-origin[1])-gaze,true)>0 &&
+        P.los(world,origin,point)
+end
+
+# World -> observations. No access to another animal's destination, hunger,
+# threat memory or perception. Calls reveal neither the source of danger nor ID.
+function observe(herd,i,stimulus,light)
+    a=herd.animals
+    origin=position(a,i)
+    factor=AmbientVision.range_factor(:rabbit,light)
+    seen(point,range)=visible(herd.world,origin,herd.gaze[i],point,range*factor)
+    direct=stimulus!==nothing && seen(stimulus,SENSE.disturbance_range)
+    danger=direct ? 1-SENSE.risk_distance_discount*distance(origin,stimulus)/SENSE.disturbance_range : 0.
+    away=direct ? unit((origin.-stimulus)...) : (0.,0.)
+    contact=nothing
+    pull=pushaway=alignment=(0.,0.)
+    peer_weight=heard=watch=feeding=resting=walking=0.
+    nearby=0
+    for j in eachindex(a.x)
+        (i==j || !herd.alive[j]) && continue
+        point=position(a,j)
+        gap=distance(origin,point)
+        if herd.calling[j] && gap<=SENSE.call_range
+            heard=max(heard,SENSE.call_strength*(1-gap/SENSE.call_range))
+        end
+        seen(point,SENSE.companion_range*P.vision_factor(true,herd.moved[j],false)) || continue
+        nearby+=1
+        direction=unit((point.-origin)...)
+        detail=gap<=SENSE.detail_range*factor
+        mother=herd.bonds && detail && herd.mother[i]==j
+        mother && (contact=point)
+        weight=(mother ? HERD.mother_weight : 1.)/(1+gap/HERD.companion_gap)
+        peer_weight+=weight
+        desired=mother ? HERD.mother_gap : HERD.companion_gap
+        pull=pull.+direction.*(weight*clamp(gap/desired-1,0.,1.))
+        pushaway=pushaway.-direction.*max(0.,1-gap/HERD.personal_space)
+        # Only coarse motion at distance. Posture and kin require detail.
+        if herd.moved[j]
+            walking+=weight
+            alignment=alignment.+(cos(a.heading[j]),sin(a.heading[j])).*weight
+        end
+        detail || continue
+        feeding+=weight*(a.state[j]==H.GRAZE)
+        resting+=weight*(a.state[j]==H.REST)
+        watch+=weight*(a.state[j] in (H.ALERT,H.FLEE))
+    end
+    scale=1/max(peer_weight,eps())
+    grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
+    (;direct,danger,away,heard,nearby,contact,grass,pushaway,pull=pull.*scale,
+      alignment=alignment.*scale,walking=walking*scale,feeding=feeding*scale,
+      resting=resting*scale,watch=watch*scale)
+end
+
+function plan!(herd,i,obs,draw,turn)
+    a=herd.animals
+    att=herd.attention[i]
+    if obs.contact!==nothing
+        att.remembered_mother=obs.contact
+        att.last_contact=herd.tick
+    end
+    pull=obs.pull
+    age=herd.tick-att.last_contact
+    if obs.contact===nothing && age<HERD.memory_seconds
+        delta=att.remembered_mother.-position(a,i)
+        pull=pull.+delta.*((1-age/HERD.memory_seconds)/max(HERD.mother_gap,hypot(delta...)))
+    end
+    herd.bonds || (pull=(0.,0.))
+    echo=herd.synchrony ? obs.heard : 0.
+    att.risk=max(obs.danger,echo,att.risk*SENSE.risk_retention)
+    # A call can heighten vigilance but carries no escape bearing.
+    if obs.direct
+        att.escape=obs.away
+    else
+        att.escape=att.escape.*SENSE.risk_retention
+    end
+    hunger=clamp((BODY.target-a.energy[i]-BODY.yield*a.gut[i])/BODY.hunger_span,0.,1.)
+    crowd=hypot(obs.pushaway...)
+    readiness=herd.synchrony ? obs.watch : 0.
+    imitation=herd.synchrony ? CHOICE.synchrony : 0.
+    reconsider=mod(herd.tick+i,CHOICE.interval)==0 || herd.tick==0 ||
+        obs.direct || echo>0 || readiness>0 || a.state[i] in (H.ALERT,H.FLEE) ||
+        (a.state[i]==H.GRAZE && obs.grass<BODY.bite) || herd.moved[i] && crowd>0
+    state=a.state[i]
+    if reconsider
+        grazing_H=att.empty_patch==a.current_cell[i] ? att.grazing_H : 0.
+        availability=min(1.,obs.grass/BODY.bite,max(0.,BODY.gut_limit-a.gut[i])/BODY.bite)
+        scores=[CHOICE.hunger_walk*hunger + CHOICE.regroup*hypot(pull...) +
+                    CHOICE.crowd*crowd + imitation*obs.walking,
+                CHOICE.graze*hunger*availability + imitation*obs.feeding - grazing_H,
+                CHOICE.rest*(1-hunger) + imitation*obs.resting,
+                CHOICE.vigilance + CHOICE.vigilance_risk*att.risk + CHOICE.attention*readiness,
+                CHOICE.flight + CHOICE.flight_risk*att.risk*hypot(att.escape...)]
+        probabilities=H.relational_score_distribution(scores)
+        choice=1
+        while choice<length(ACTIONS) && draw>probabilities[choice]
+            draw-=probabilities[choice]
+            choice+=1
+        end
+        state=ACTIONS[choice]
+    end
+    heading=a.heading[i]
+    if state==H.FLEE && hypot(att.escape...)>0
+        heading=atan(att.escape[2],att.escape[1])
+    elseif state==H.SEARCH
+        # Local traversable grass cells only, using the rabbit observer.
+        forage=(0.,0.)
+        for patch in H.observe_neighbors!(herd.world,a,i,herd.tick)
+            patch===nothing && continue
+            P.field_factor(patch.direction-herd.gaze[i],true)>0 || continue
+            weight=max(0.,patch.grass-obs.grass)/(1+patch.grass)
+            forage=forage.+(cos(patch.direction),sin(patch.direction)).*weight
+        end
+        direction=(cos(heading),sin(heading)).+HERD.attraction.*pull.+
+            HERD.separation.*obs.pushaway.+(herd.synchrony ? HERD.alignment : 0.).*obs.alignment.+
+            HERD.forage_pull.*hunger.*forage
+        heading=atan(direction[2],direction[1])+HERD.turn_noise*turn
+    end
+    request=state==H.GRAZE ? min(BODY.bite,max(0.,BODY.gut_limit-a.gut[i])) : 0.
+    (;state,heading,request,calling=obs.direct && state in (H.ALERT,H.FLEE))
+end
+
+function execute!(herd,i,plan)
+    w=herd.world
+    a=herd.animals
+    a.state[i]=plan.state
+    a.counts[i,plan.state]+=1
+    herd.calling[i]=plan.calling
+    herd.moved[i]=false
+    a.heading[i]=plan.heading
+    cost=BODY.quiet_cost
+    if plan.request>0
+        k=a.current_cell[i]
+        taken=plan.request*herd.ratio[k]
+        a.gut[i]+=taken
+        a.consumed[i]+=taken
+        att=herd.attention[i]
+        att.empty_patch=k
+        att.grazing_H=CHOICE.empty_patch_H*(1-taken/plan.request)
+    elseif plan.state in (H.SEARCH,H.FLEE)
+        speed=plan.state==H.FLEE ? BODY.flee_speed : BODY.walk_speed
+        cost=plan.state==H.FLEE ? BODY.flee_cost : BODY.walk_cost
+        origin=position(a,i)
+        direction=(cos(plan.heading),sin(plan.heading))
+        next_point=origin.+speed.*direction
+        if H.configured_rabbit_terrain_wet(w,origin,next_point)
+            next_point=origin.+min(speed,H.RABBIT_TERRAIN.water_speed).*direction
+            cost*=H.RABBIT_TERRAIN.water_cost_multiplier
+        end
+        herd.moved[i]=H.rabbit_land_step!(w,a,i,next_point)
+        if !herd.moved[i]
+            a.blocked[i]+=1
+            a.heading[i]+=HERD.obstruction_turn
+        end
+    end
+    a.energy[i]=max(0.,a.energy[i]-cost)
+    if a.energy[i]==0
+        a.starvation_ticks[i]+=1
+        herd.alive[i]=false
+        herd.calling[i]=herd.moved[i]=false
+    end
+    desired=a.heading[i]+SENSE.scan_amplitude*sin(herd.tick/SENSE.scan_period+i)
+    herd.gaze[i]=P.turn_gaze(herd.gaze[i],desired)
+end
+
+"""Advance one LW second. A stimulus is a moving object's position, or nothing."""
+function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick))
+    a=herd.animals
+    empty!(herd.active)
+    observations=[herd.alive[i] ? observe(herd,i,stimulus,light) : nothing for i in eachindex(a.x)]
+    plans=map(eachindex(a.x)) do i
+        draw=rand(herd.rng)
+        turn=2rand(herd.rng)-1
+        herd.alive[i] || return nothing
+        digested=min(a.gut[i],BODY.digestion)
+        a.gut[i]-=digested
+        a.digested[i]+=digested
+        a.energy[i]=min(BODY.energy_limit,a.energy[i]+BODY.yield*digested)
+        # Same RNG budget in all arms, regardless of actions or visibility.
+        plan=plan!(herd,i,observations[i],draw,turn)
+        if plan.request>0
+            k=a.current_cell[i]
+            herd.demand[k]==0 && push!(herd.active,k)
+            herd.demand[k]+=plan.request
+        end
+        plan
+    end
+    H.allocate_grass!(herd.world,herd.demand,herd.ratio,herd.active)
+    for i in eachindex(plans)
+        plans[i]===nothing || execute!(herd,i,plans[i])
+    end
+    for k in herd.active
+        herd.demand[k]=0.
+    end
+    herd.tick+=1
+    observations
+end
+end

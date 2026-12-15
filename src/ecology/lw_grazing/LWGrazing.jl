@@ -45,6 +45,16 @@ mutable struct GrazingWorld
     starvation_records::Vector{NamedTuple}
 end
 
+# Keep LW geometry and patch traits identical for standalone herbivore cohorts.
+function build_habitat(scene,positions;seed,grass_scale=1.,low_obstacles=true)
+    s=merge((;pairs(scene)...),(positions=positions,
+        low_obstacles=low_obstacles ? scene.low_obstacles : Any[]))
+    w,a=H.build((scene=s,);seed,grass_scale,rich=false)
+    w.traits=H.WorldFeatures.grass_traits(w.nx,w.nz;seed)
+    w.capacity .*= w.traits.density;w.grass.=w.capacity;w.initial=sum(w.grass)
+    w,a
+end
+
 function build(scene,clock;low_obstacles=true)
     cfg=get(scene,:wildlife,nothing)
     (cfg===nothing || !get(cfg,:enabled,false)) && return nothing
@@ -68,11 +78,7 @@ function build(scene,clock;low_obstacles=true)
     isfinite(rmin) && isfinite(rmax) && 0<=rmin<rmax || error("wildlife spawn annulus")
     # rich=true would alter existing trees and food. Keep the exact LW geometry,
     # add only the existing numeric grass-patch traits to this world's grass.
-    s=merge((;pairs(scene)...),(positions=Tuple{Float64,Float64}[],
-        low_obstacles=low_obstacles ? scene.low_obstacles : Any[]))
-    w,_=H.build((scene=s,);seed,grass_scale=scale,rich=false)
-    w.traits=H.WorldFeatures.grass_traits(w.nx,w.nz;seed)
-    w.capacity .*= w.traits.density;w.grass.=w.capacity;w.initial=sum(w.grass)
+    w,_=build_habitat(scene,Tuple{Float64,Float64}[];seed,grass_scale=scale,low_obstacles)
     candidates=Int[]
     for k in eachindex(w.grass)
         p=H.center(w,k)
@@ -237,4 +243,5 @@ function snapshot(s::GrazingWorld; previous=nothing, additional_predation_deaths
         eaten=a.consumed[i],blocked=a.blocked[i],human_seen_ticks=s.seen_ticks[i],
         alert_entries=s.alert_entries[i],flee_entries=s.flee_entries[i],state_ticks=a.counts[i,:]) for i in eachindex(s.alive)])
 end
+include("deer_herd.jl")
 end
