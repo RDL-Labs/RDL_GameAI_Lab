@@ -28,7 +28,8 @@ function placement(herd,approach,seed;eligible=YOUNG,silhouette_scale=1.)
     configured_deer_predator(herd,eligible,point,heading,seed;silhouette_scale)
 end
 
-function encounter_trial(snapshot,approach,seed;familiar=true,eligible=YOUNG,silhouette_scale=1.)
+function encounter_trial(snapshot,approach,seed;familiar=true,eligible=YOUNG,silhouette_scale=1.,
+                         flight_mode=:legacy,record_motion=false)
     herd=deepcopy(snapshot)
     Deer.enable_contact_calls!(herd,TIMBRES;familiar)
     encounter=placement(herd,approach,seed;eligible,silhouette_scale)
@@ -44,21 +45,26 @@ function encounter_trial(snapshot,approach,seed;familiar=true,eligible=YOUNG,sil
         fill!(choices,nothing)
         before=Tuple(Deer.position(a,i) for i in eachindex(START))
         if encounter===nothing
-            observations=Deer.step!(herd;on_choice=inspect)
+            observations=Deer.step!(herd;on_choice=inspect,flight_mode)
             target=victim=mode=0
             origin=nothing
         else
-            (;observations,target,mode,origin,victim)=configured_deer_encounter!(herd,encounter;on_choice=inspect)
+            (;observations,target,mode,origin,victim)=configured_deer_encounter!(herd,encounter;on_choice=inspect,flight_mode)
             @assert (target==0 || target in eligible) && (victim==0 || victim in eligible)
             @assert all(i->encounter.alive[i]==(i in eligible && herd.alive[i]),eachindex(START))
         end
         deer=map(eachindex(START)) do i
             obs=observations[i]
             obs===nothing && return nothing
-            (;state=a.state[i],moved=herd.moved[i],direct=obs.direct,heard=obs.heard,
+            record=(;state=a.state[i],moved=herd.moved[i],direct=obs.direct,heard=obs.heard,
               posture=obs.watch,alarm=herd.calling[i],contact=herd.calls.emitted[i]==t,
               matched=obs.voice_cue!=(0.,0.),mother_seen=obs.contact!==nothing,
               young_seen=obs.young_contacts!==nothing,risk=herd.attention[i].risk,choice=choices[i])
+            record_motion || return record
+            # Removal clears the live movement flag after contact. Measure
+            # displacement from the actual endpoints, including the final step.
+            step=Deer.position(a,i).-before[i]
+            merge(record,(;obs.prepared,obs.runners,obs.runner_weight,step,moved=step!=(0.,0.)))
         end
         push!(trace,(;elapsed,origin,target,mode,victim,before,deer))
     end

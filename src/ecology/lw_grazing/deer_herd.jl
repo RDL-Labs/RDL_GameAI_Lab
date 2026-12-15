@@ -22,6 +22,9 @@ const CHOICE = (interval=12, graze=5., rest=3.6, hunger_walk=2., regroup=4.,
                 vacancy_drive=.18, ruminate=8.,
                 synchrony=6., half_support=1., vigilance=-2., vigilance_risk=15., flight=-9.,
                 flight_risk=25., crowd=4., attention=4., empty_patch_H=4.)
+# Local comparison only. At full readiness distinguish a moving posture at
+# up to 1.5x ordinary detail distance (provisional), within normal visibility.
+const FLIGHT=(motion_detail_gain=.5,)
 # Short trial only. Energy/grass units use the grazing prototype's scale.
 # Intake per LW second is a quarter of the original .025. This puts the
 # quiet maintenance budget near 25% grazing with full bites and no losses.
@@ -146,7 +149,7 @@ end
 
 # World -> observations. No access to another animal's destination, hunger,
 # threat memory or perception. Calls reveal neither the source of danger nor ID.
-function observe(herd,i,stimulus,light;silhouette_scale=1.)
+function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
     a=herd.animals
     origin=position(a,i)
     factor=AmbientVision.range_factor(:rabbit,light)
@@ -164,6 +167,12 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.)
     voice_cue=(0.,0.)
     pull=pushaway=alignment=(0.,0.)
     peer_weight=heard=watch=feeding=resting=walking=ruminating=0.
+    # Read only the previous tick. Increased resolution is for motion, not
+    # identity, hidden companions, the predator's position or its target.
+    prepared=flight_mode!=:legacy && a.state[i] in (H.ALERT,H.FLEE) ? herd.attention[i].risk : 0.
+    motion_range=SENSE.detail_range*factor*(1+FLIGHT.motion_detail_gain*prepared)
+    runner_sum=(0.,0.)
+    runner_weight=0.
     nearby=grazers_seen=0
     for j in eachindex(a.x)
         (i==j || !herd.alive[j]) && continue
@@ -203,7 +212,12 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.)
         end
         # Count each observed activity once. A distant still silhouette
         # supplies no posture evidence; a recognized flight is not a stroll.
-        if detail && a.state[j] in (H.ALERT,H.FLEE)
+        if flight_mode!=:legacy && herd.moved[j] && gap<=motion_range && a.state[j]==H.FLEE
+            # A blocked escape supplies no heading. Familiar mothers already
+            # have extra weight at identification range; do not add it twice.
+            runner_sum=runner_sum.+(cos(a.heading[j]),sin(a.heading[j])).*weight
+            runner_weight+=weight
+        elseif detail && a.state[j] in (H.ALERT,H.FLEE)
             watch+=weight
         elseif herd.moved[j]
             walking+=weight
@@ -218,7 +232,9 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.)
     end
     scale=1/max(peer_weight,eps())
     grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
+    runners=runner_sum./(CHOICE.half_support+runner_weight)
     (;direct,danger,away,heard,nearby,contact,young_contacts,voice_level,voice_cue,
+      flight_mode,prepared,runners,runner_weight,
       grass,pushaway,pull=pull.*scale,
       alignment=alignment.*scale,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
 end
@@ -240,6 +256,26 @@ function choose_activity(scores,draw)
         choice+=1
     end
     ACTIONS[choice]
+end
+
+# Keep social direction out of personal threat memory. Alarms have no bearing.
+# Conflicting headings cancel; a directly observed escape vector has unit
+# length, so the bounded social vector cannot turn a deer toward that threat.
+function flight_response(att,obs,synchrony)
+    watch=synchrony ? obs.watch : 0.
+    if obs.flight_mode==:legacy
+        return (;bearing=att.escape,watch,urge=CHOICE.flight_risk*att.risk*hypot(att.escape...))
+    end
+    peers=synchrony && obs.flight_mode==:sync ? obs.runners : (0.,0.)
+    bearing=att.escape.+peers
+    # A fading sighting already limits risk. Limit the usable directional
+    # evidence by the weaker signal instead of discounting it twice.
+    directed=min(att.risk,max(hypot(att.escape...),hypot(peers...)))
+    heading=unit(bearing...)
+    agreement=max(0.,peers[1]*heading[1]+peers[2]*heading[2])
+    urge=(CHOICE.flight_risk+CHOICE.attention*obs.prepared)*directed +
+         CHOICE.synchrony*att.risk*agreement
+    (;bearing,watch=watch*(1-att.risk),urge)
 end
 
 function plan!(herd,i,obs,draw,turn;on_choice=nothing)
@@ -276,10 +312,12 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     feeding=feeding_pressure(a.energy[i],a.gut[i])
     coarse=max(0.,a.gut[i]-herd.rumens[i].fine)
     crowd=hypot(obs.pushaway...)
-    readiness=herd.synchrony ? obs.watch : 0.
+    flight=flight_response(att,obs,herd.synchrony)
     reconsider=mod(herd.tick+i,CHOICE.interval)==0 || herd.tick==0 ||
         (acoustic!==nothing && calls.matched_at[i]==herd.tick) ||
-        obs.direct || echo>0 || readiness>0 || a.state[i] in (H.ALERT,H.FLEE) ||
+        obs.direct || echo>0 || flight.watch>0 ||
+        (herd.synchrony && obs.flight_mode==:sync && obs.runner_weight>0) ||
+        a.state[i] in (H.ALERT,H.FLEE) ||
         (a.state[i]==H.GRAZE && (obs.grass<BODY.bite || a.gut[i]>=BODY.gut_limit)) ||
         (a.state[i]==RUMINATE && coarse<=0) || herd.moved[i] && crowd>0
     state=a.state[i]
@@ -292,8 +330,8 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
                     CHOICE.crowd*crowd + social.walking,
                 CHOICE.graze*feeding.drive*availability + social.feeding - grazing_H,
                 CHOICE.rest*(1-feeding.drive) + social.resting,
-                CHOICE.vigilance + CHOICE.vigilance_risk*att.risk + CHOICE.attention*readiness,
-                CHOICE.flight + CHOICE.flight_risk*att.risk*hypot(att.escape...)]
+                CHOICE.vigilance + CHOICE.vigilance_risk*att.risk + CHOICE.attention*flight.watch,
+                CHOICE.flight + flight.urge]
         # Only offer chewing when there are coarse particles. A visible
         # chewing posture supplies no information about another animal's fill.
         if coarse>0
@@ -305,8 +343,8 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
         on_choice===nothing || on_choice(i,state,draw,Tuple(scores),social,feeding.drive)
     end
     heading=a.heading[i]
-    if state==H.FLEE && hypot(att.escape...)>0
-        heading=atan(att.escape[2],att.escape[1])
+    if state==H.FLEE && hypot(flight.bearing...)>0
+        heading=atan(flight.bearing[2],flight.bearing[1])
     elseif state==H.SEARCH
         # Local traversable grass cells only, using the rabbit observer.
         forage=(0.,0.)
@@ -397,13 +435,14 @@ function execute!(herd,i,plan)
     herd.gaze[i]=P.turn_gaze(herd.gaze[i],desired)
 end
 
-"""Advance one LW second. Silhouette is relative to the reference disturbance."""
+"""Advance one LW second. Optional flight_mode: :legacy, :ready or :sync."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
-               silhouette_scale=1.)
+               silhouette_scale=1.,flight_mode=:legacy)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
+    flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
     empty!(herd.active)
-    observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale) : nothing for i in eachindex(a.x)]
+    observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale,flight_mode) : nothing for i in eachindex(a.x)]
     plans=map(eachindex(a.x)) do i
         draw=rand(herd.rng)
         turn=2rand(herd.rng)-1

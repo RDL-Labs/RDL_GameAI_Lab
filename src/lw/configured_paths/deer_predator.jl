@@ -15,7 +15,7 @@ function configured_deer_predator(herd,eligible,point,heading,seed;silhouette_sc
     (;world=herd.world,animals=herd.animals,alive=prey,life=nothing,predator,silhouette_scale)
 end
 
-function configured_deer_encounter!(herd,encounter;on_choice=nothing)
+function configured_deer_encounter!(herd,encounter;on_choice=nothing,flight_mode=:legacy)
     t=herd.tick
     predator=encounter.predator.body
     origin=(predator.x,predator.z)
@@ -23,7 +23,7 @@ function configured_deer_encounter!(herd,encounter;on_choice=nothing)
     LWGrazing.configured_wildlife_predator_plan!(encounter,t)
     target=predator.target
     mode=predator.state
-    observations=LWGrazing.DeerHerd.step!(herd;stimulus=origin,on_choice,
+    observations=LWGrazing.DeerHerd.step!(herd;stimulus=origin,on_choice,flight_mode,
                                          silhouette_scale=encounter.silhouette_scale)
     encounter.alive .&= herd.alive
     captures=predator.captures

@@ -68,3 +68,65 @@ end
     @test h.animals.state==other.animals.state
     @test rand(copy(h.rng))==rand(copy(other.rng))
 end
+
+@testset "Only recognized running supplies a social escape direction" begin
+    h=family(CASE.seed)
+    h.gaze[5]=pi/2
+    h.calling[2]=true
+    h.animals.state[2]=H.ALERT
+    alarm=Deer.observe(h,5,nothing,1.;flight_mode=:sync)
+    @test alarm.heard>0 && alarm.watch>0 && alarm.runners==(0.,0.)
+    Deer.plan!(h,5,alarm,.5,0.)
+    att=h.attention[5]
+    @test att.risk>0 && att.escape==(0.,0.)
+    @test Deer.flight_response(att,alarm,true).urge==0
+    h.animals.state[2]=H.FLEE
+    h.animals.heading[2]=0.
+    blocked=Deer.observe(h,5,nothing,1.;flight_mode=:sync)
+    @test blocked.runner_weight==0 && blocked.runners==(0.,0.)
+    h.moved[2]=true
+    h.animals.state[5]=H.ALERT
+    running=Deer.observe(h,5,nothing,1.;flight_mode=:sync)
+    @test running.prepared>0 && running.watch==0 && running.walking==0
+    @test running.runners[1]>0 && running.runners[2]==0
+    @test Deer.flight_response(att,running,false).urge==0
+    ready=Deer.observe(h,5,nothing,1.;flight_mode=:ready)
+    @test Deer.flight_response(att,ready,true).urge==0
+    follow=Deer.flight_response(att,running,true)
+    @test follow.bearing==running.runners && follow.urge>0
+    @test follow.urge>Deer.flight_response(att,merge(running,(prepared=0.,)),true).urge
+    Deer.plan!(h,5,running,.5,0.)
+    @test att.escape==(0.,0.) # peer motion is not a predator sighting
+    h.bonds=false
+    unknown=Deer.observe(h,5,nothing,1.;flight_mode=:sync)
+    @test 0<unknown.runner_weight<running.runner_weight
+    att.escape=(-1.,0.)
+    @test Deer.flight_response(att,running,true).bearing[1]<0
+    push!(h.world.obstacles,H.RDLMigrationProbe.Circle(-7.,27.,.3))
+    obscured=Deer.observe(h,5,nothing,1.;flight_mode=:sync)
+    @test obscured.heard>0 && obscured.runner_weight==0
+    @test_throws ArgumentError Deer.step!(h;flight_mode=:unknown)
+end
+
+@testset "Readiness resolves motion without extending identity or inventing danger" begin
+    h=family(CASE.seed)
+    h.gaze[5]=pi/2
+    h.moved[2]=true
+    h.animals.state[2]=H.FLEE
+    h.animals.z[2]=h.animals.z[5]+5
+    quiet=Deer.observe(h,5,nothing,0.;flight_mode=:sync)
+    @test quiet.runner_weight==0 && quiet.walking>0
+    h.animals.state[5]=H.ALERT
+    h.attention[5].risk=1.
+    focused=Deer.observe(h,5,nothing,0.;flight_mode=:sync)
+    @test focused.runner_weight>0 && focused.contact===nothing
+    @test focused.direct==false && focused.danger==0
+    h.gaze[5]=-pi/2
+    @test Deer.observe(h,5,nothing,0.;flight_mode=:sync).runner_weight==0
+    # Remove all fresh danger. Even coherent motion should not refresh risk.
+    for _ in 1:Deer.HERD.memory_seconds
+        Deer.plan!(h,5,focused,.5,0.)
+    end
+    @test h.attention[5].risk≈Deer.SENSE.risk_retention^Deer.HERD.memory_seconds
+    @test Deer.flight_response(h.attention[5],focused,true).urge<1
+end
