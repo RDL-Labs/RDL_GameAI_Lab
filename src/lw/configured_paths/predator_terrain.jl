@@ -10,6 +10,7 @@ configured_predator_terrain_wet(w,p,q)=any(point->H.material(w.phase,point...)==
 function configured_predator_terrain_clear(w,p,q)
     configured_predator_terrain_enabled(w) || return H.clear(w,p,q)
     w.xmin+.25<=q[1]<=w.xmax-.25 && w.zmin+.25<=q[2]<=w.zmax-.25 || return false
+    H.ocean_clear(w,p,q,H.WILDLIFE_BOUNDARY.body_margin) || return false
     !any(o->H.RDLMigrationProbe.segment_hit(p,q,o,.25),w.obstacles)
 end
 function configured_predator_terrain_speed(w,p,heading,speed)

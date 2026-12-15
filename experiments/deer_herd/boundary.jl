@@ -4,7 +4,7 @@ const EDGE_BAND=1. # LW units, strictly less than half a grass cell
 
 function boundary_run(seed,side,days)
     GC.gc()
-    setup=@timed family(seed;side)
+    setup=@timed family(seed;side,island=false)
     herd=setup.value
     world=herd.world
     nearest=fill(Inf,length(START))
@@ -27,10 +27,10 @@ function boundary_run(seed,side,days)
 end
 
 function compare_boundaries(out)
-    sides=(ORIGINAL_SIDE,2ORIGINAL_SIDE,4ORIGINAL_SIDE,DEFAULT_SIDE)
+    sides=(ORIGINAL_SIDE,2ORIGINAL_SIDE,4ORIGINAL_SIDE,WIDE_SIDE)
     println("6 deer, bonds and synchrony, indexed, sides ",sides,", habitat seed ",first(SEEDS),
         ", seeds ",SEEDS,", ",TRIAL_DAYS," days, pulse ",PULSE,", no other species, distance < ",EDGE_BAND)
-    boundary_run(first(SEEDS),DEFAULT_SIDE,1)
+    boundary_run(first(SEEDS),WIDE_SIDE,1)
     boundary_run(first(SEEDS),ORIGINAL_SIDE,1)
     mkpath(out)
     open(joinpath(out,"boundary.csv"),"w") do io
@@ -46,5 +46,5 @@ function compare_boundaries(out)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    compare_boundaries(isempty(ARGS) ? joinpath(@__DIR__,"../../outputs/deer-boundary-$DEFAULT_SIDE") : only(ARGS))
+    compare_boundaries(isempty(ARGS) ? joinpath(@__DIR__,"../../outputs/deer-boundary-$WIDE_SIDE") : only(ARGS))
 end

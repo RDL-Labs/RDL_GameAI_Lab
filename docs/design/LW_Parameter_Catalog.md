@@ -2,7 +2,8 @@
 
 ## 鹿の群れ（2026-12-15、局所）
 
-- [標準地形](../../experiments/deer_herd/habitat.jl)の `DEFAULT_SIDE` は1024 LW単位。旧入力の一辺 `ORIGINAL_SIDE`（128）の正の整数倍を指定可能。6頭の10日比較で512でも2/5シードが端に近づいたため暫定で8倍とした。[境界距離の診断](../../experiments/deer_herd/boundary.jl)は草区画の半幅 `EDGE_BAND`（1）未満に入った生存個体を移動後に数える。行動に使わない。
+- [標準地形](../../experiments/deer_herd/habitat.jl)は `DEFAULT_SIDE=4096` LW単位で外海を含む。旧入力 `ORIGINAL_SIDE=128` の正の整数倍を指定可能。島の最小半径が中央の旧地形の四隅まで届くようにする（現設定で一辺384以上）。標準サイズでのみ島を既定とし、`island=false` で矩形に戻せる。`WIDE_SIDE=1024` は[旧境界比較](../../experiments/deer_herd/boundary.jl)の最大幅。`EDGE_BAND=1` は草区画の半幅未満に入った生存個体を移動後に数える診断専用。
+- [島の海岸](../../src/ecology/herbivore/island.jl)は暫定の世界設定。短辺の半分に対して半径を `ISLAND_COAST.inner=0.58` から `outer=0.96` に正規化し、中央と周囲の海を確保する。角度4096標本で波を合成し線形補間する。`waves` は周回あたりの波数、相対振幅、位相（ラジアン）。2 LW単位の区画中心が半径を超えると外海。身体の余白は既存の0.25を使い、外海の区画に触れる移動を阻む。
 - [静的障害物索引](../../src/ecology/herbivore/obstacle_grid.jl)の `OBSTACLE_BUCKET_WIDTH` は8 LW単位。局所比較で使った検索区画幅。知覚範囲を制限しない。視線は身体余白0、移動と足元は既存の0.25を含める。円の広域判定だけに丸め誤差対策の16 ULPを見込み、接触を含む最終判定は従来どおり。
 - [警戒準備と逃走同期の比較](../../experiments/deer_herd/flight_day8.jl) は `step!` の `flight_mode` を既定の `:legacy`、準備のみの `:ready`、準備と同期の `:sync` で比較。後二者で前秒が警戒・逃走なら前秒の危険度を準備度とする。それ以外は0。動作を見分ける距離だけを `1 + FLIGHT.motion_detail_gain × 準備度` 倍にする。係数0.5は暫定で、夜間4〜6 LW単位。視界・遮蔽と母子識別の範囲は変えない。
 - 近くの警戒姿勢から警戒への加点は `1 − 危険度` 倍にする。逃走中の実移動は別に集計し、`:sync` かつ `synchrony=true` で方向と逃走候補へ接続。走った個体の移動方角の単位ベクトルを既存の距離・母の重みで合計し、`CHOICE.half_support`（1）と重み合計の和で割る。自身が見た危険から離れる方向と合成する。方向の根拠は自己と仲間のベクトル長の大きい方を危険度で上限とし、`CHOICE.flight_risk + CHOICE.attention × 準備度` を掛ける。合成方向への仲間の正の投影に `CHOICE.synchrony × 危険度` を掛けて加える。仲間の逃走で危険記憶を更新しない。

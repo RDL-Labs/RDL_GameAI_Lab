@@ -1,15 +1,19 @@
 using Test, Serialization, Random
 include("feeding.jl")
-@testset "Wide habitat preserves the central pasture and extends only natural obstacles" begin
+@testset "Island preserves the central pasture and clips natural obstacles" begin
     wide=family(first(SEEDS))
     w=wide.world
     core=family(first(SEEDS);side=ORIGINAL_SIDE,indexed=false).world
-    @test DEFAULT_SIDE>ORIGINAL_SIDE
+    @test DEFAULT_SIDE==4096
+    @test H.island_world(w) && !H.island_world(core)
+    @test !default_island(WIDE_SIDE)
     @test w.xmin+w.xmax==core.xmin+core.xmax && w.zmin+w.zmax==core.zmin+core.zmax
     @test w.obstacles[1:length(core.obstacles)]==core.obstacles
     @test wide.obstacle_grid.source===w.obstacles
     @test w.initial==sum(w.grass)
     @test_throws ArgumentError deer_scene(ORIGINAL_SIDE+1)
+    @test_throws ArgumentError deer_scene(ORIGINAL_SIDE;island=true)
+    @test_throws ArgumentError deer_scene(2ORIGINAL_SIDE;island=true)
     cells=[H.cell(w,H.center(core,k)...) for k in eachindex(core.grass)]
     for key in (:material,:walkable,:grass,:capacity)
         @test getproperty(w,key)[cells]==getproperty(core,key)
@@ -20,8 +24,36 @@ include("feeding.jl")
     @test sum(w.capacity)>sum(core.capacity)
     natural=count(o->o.kind in (H.WorldFeatures.TREE,H.WorldFeatures.ROCK) && get(o,:solid,true),
         vcat(collect(SCENE.obstacles),collect(SCENE.low_obstacles)))
-    @test length(w.obstacles)==length(core.obstacles)+natural*((DEFAULT_SIDE÷ORIGINAL_SIDE)^2-1)
+    @test length(core.obstacles)<length(w.obstacles)<length(core.obstacles)+natural*((DEFAULT_SIDE÷ORIGINAL_SIDE)^2-1)
     @test all(o->w.xmin<=o.x<w.xmax && w.zmin<=o.z<w.zmax,w.obstacles)
+    @test all(o->H.ocean_clear(w,(o.x,o.z),(o.x,o.z),o.radius),w.obstacles)
+    sea=reshape(w.material.==H.OCEAN,w.nx,w.nz)
+    @test all(sea[1,:]) && all(sea[end,:]) && all(sea[:,1]) && all(sea[:,end])
+    @test all(k->!sea[k] || (!w.walkable[k] && iszero(w.capacity[k]) && iszero(w.grass[k])),eachindex(w.grass))
+    @test H.grass!(w,1,DAY)==0
+    @test !H.clear(w,H.center(w,1),H.center(w,1),wide.obstacle_grid)
+    # The existing river can still be entered. Approaching open sea cannot.
+    @test any(eachindex(w.material)) do k
+        w.material[k]==H.WATER && H.clear(w,H.center(w,k),H.center(w,k),wide.obstacle_grid)
+    end
+    coast=findfirst(k->w.walkable[k] && sea[k-1],eachindex(w.material))
+    @test coast!==nothing
+    x,z=H.center(w,coast)
+    @test !H.clear(w,(x,z),(x-w.cellsize,z),wide.obstacle_grid)
+    @test !H.clear(w,(x,z),(x-w.cellsize,z))
+    Deer.P.configured_predator_terrain_enable!(w)
+    @test !Deer.P.configured_predator_terrain_clear(w,(x,z),(x-w.cellsize,z))
+    Deer.P.configured_predator_terrain_enable!(w;enabled=false)
+    @test !H.ocean_clear(w,(x,z),(x-w.cellsize/2+.1,z),.25)
+    @test H.ocean_clear(w,(x,z),(x,z),.25)
+    # Two land endpoints on opposite sides of a one-cell inlet.
+    k=H.cell(w,0.,6.)
+    w.material[k]=H.OCEAN
+    @test !H.ocean_clear(w,H.center(w,k-1),H.center(w,k+1),.25)
+    @test H.ocean_clear(w,H.center(w,k-1+w.nx),H.center(w,k+1+w.nx),.25)
+    original_wide=family(first(SEEDS);side=WIDE_SIDE).world
+    @test !H.island_world(original_wide)
+    @test length(original_wide.obstacles)==length(core.obstacles)+natural*((WIDE_SIDE÷ORIGINAL_SIDE)^2-1)
 end
 
 @testset "Circular broad phase preserves occlusion, movement and draws" begin

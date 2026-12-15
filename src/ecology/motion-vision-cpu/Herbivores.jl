@@ -41,8 +41,10 @@ cell(w,x,z)=clamp(floor(Int,(x-w.xmin)/w.cellsize)+1,1,w.nx)+(clamp(floor(Int,(z
 center(w,k)=(w.xmin+(mod(k-1,w.nx)+.5)*w.cellsize,w.zmin+(div(k-1,w.nx)+.5)*w.cellsize)
 include("../../lw/configured_paths/rabbit_terrain.jl")
 include("../herbivore/obstacle_grid.jl")
+include("../herbivore/island.jl")
 function clear(w,p,q,obstacle_grid=nothing)
     w.xmin+.25<=q[1]<=w.xmax-.25 && w.zmin+.25<=q[2]<=w.zmax-.25 || return false
+    ocean_clear(w,p,q,WILDLIFE_BOUNDARY.body_margin) || return false
     RABBIT_TERRAIN.enabled || (material(w.phase,q...)!=WATER && material(w.phase,(p[1]+q[1])/2,(p[2]+q[2])/2)!=WATER) || return false
     segment_clear(w.obstacles,p,q,.25,obstacle_grid)
 end
@@ -51,13 +53,15 @@ function build(spec; seed=20261005, grass_scale=1.,rich=false,obstacle_grid=noth
     nx=round(Int,(xmax-xmin)/2); nz=round(Int,(zmax-zmin)/2); n=nx*nz
     objects=[RDLMigrationProbe.Circle(Float64(o.x),Float64(o.z),Float64(o.radius)) for o in vcat(collect(s.obstacles),collect(s.low_obstacles)) if !hasproperty(o,:solid) || o.solid]
     w=World(xmin,zmin,xmax,zmax,2.,nx,nz,land.phase,zeros(UInt8,n),falses(n),zeros(n),zeros(n),zeros(Int,n),objects,rich ? NamedTuple[(x=Float64(o.x),z=Float64(o.z),radius=Float64(o.radius),height=Float64(o.height),color=UInt8(something(findfirst(==(o.color),WorldFeatures.COLORS),0)),kind=o.kind) for o in vcat(collect(s.obstacles),collect(s.low_obstacles))] : NamedTuple[],rich ? WorldFeatures.grass_traits(nx,nz;seed) : nothing,0.,0.,0.,nothing,Bool(get(get(s,:wildlife,NamedTuple()),:boundary_gradient,false)))
-    obstacle_grid===nothing || index_obstacles!(obstacle_grid,objects)
+    get(land,:island,false) && mark_ocean!(w)
+    obstacle_grid===nothing || index_obstacles!(obstacle_grid,w.obstacles)
     rng=MersenneTwister(seed)
     for k in 1:n
+        w.material[k]==OCEAN && continue
         p=center(w,k); m=material(w.phase,p...); w.material[k]=m
         w.walkable[k]=m!=WATER && (obstacle_grid===nothing ?
-            !any(o->hypot(p[1]-o.x,p[2]-o.z)<=o.radius+.25,objects) :
-            segment_clear(objects,p,p,.25,obstacle_grid))
+            !any(o->hypot(p[1]-o.x,p[2]-o.z)<=o.radius+.25,w.obstacles) :
+            segment_clear(w.obstacles,p,p,.25,obstacle_grid))
         cap=m==GRASSLAND ? 6. : m==BANK ? 5. : m==FOREST ? 2. : 0.
         w.capacity[k]=w.walkable[k] ? grass_scale*cap*(.75+.5rand(rng)) : 0.
     end

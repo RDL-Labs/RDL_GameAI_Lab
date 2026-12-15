@@ -92,16 +92,16 @@ function continuous_trial(herd,days;stimulus_at=disturbance,observe_groups=nothi
     (;daily,changes,death_tick)
 end
 
-function run_ten_days(out;side=DEFAULT_SIDE)
+function run_ten_days(out;side=DEFAULT_SIDE,island=default_island(side))
     mkpath(out)
-    println("6 deer, ",side," x ",side,", indexed LW habitat ",first(SEEDS),", seeds ",SEEDS,", ",TRIAL_DAYS,
+    println("6 deer, ",side," x ",side,", island=",island,", indexed LW habitat ",first(SEEDS),", seeds ",SEEDS,", ",TRIAL_DAYS,
         " continuous days of ",DAY," s, pulse only at ",PULSE,", bite ",Deer.BODY.bite,
         ", links <= ",LINK_DISTANCE,", no people or other species. Arms ",reverse(ARMS))
-    continuous_trial(family(first(SEEDS);side),1)
+    continuous_trial(family(first(SEEDS);side,island),1)
     for arm in reverse(ARMS), seed in SEEDS
-        herd=family(seed;bonds=arm.bonds,synchrony=arm.synchrony,side)
+        herd=family(seed;bonds=arm.bonds,synchrony=arm.synchrony,side,island)
         measured=@timed continuous_trial(herd,TRIAL_DAYS)
-        row=(;seed,side,indexed=true,arm=arm.name,bite=Deer.BODY.bite,day_seconds=DAY,seconds=measured.time,
+        row=(;seed,side,island,indexed=true,arm=arm.name,bite=Deer.BODY.bite,day_seconds=DAY,seconds=measured.time,
               measured.value...)
         open(joinpath(out,"$(arm.name)-$seed.json"),"w") do io
             JSON3.pretty(io,row)

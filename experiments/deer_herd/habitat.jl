@@ -1,11 +1,16 @@
 # Coordinates in LW units. Keep the original scene for historical replays.
 const ORIGINAL_SIDE=Int(SCENE.landscape.extent[2]-SCENE.landscape.extent[1])
-const DEFAULT_SIDE=1024 # Ten-day range comparison, not a change to deer behaviour.
+const WIDE_SIDE=1024 # Original rectangular ten-day comparison.
+const DEFAULT_SIDE=4096 # Entire island scene including open sea, in LW units.
+default_island(side)=side==DEFAULT_SIDE
 
-function deer_scene(side)
-    side==ORIGINAL_SIDE && return SCENE
+function deer_scene(side;island=default_island(side))
     side isa Integer && side>0 && iszero(rem(side,ORIGINAL_SIDE)) ||
         throw(ArgumentError("expected a positive integer multiple of $ORIGINAL_SIDE LW units"))
+    # Even the corners of the original square must fit inside the inner disk.
+    island && side*H.ISLAND_COAST.inner<hypot(ORIGINAL_SIDE,ORIGINAL_SIDE) &&
+        throw(ArgumentError("island must contain the central pasture"))
+    side==ORIGINAL_SIDE && return SCENE
     xmin,xmax,zmin,zmax=SCENE.landscape.extent
     cx,cz=(xmin+xmax)/2,(zmin+zmax)/2
     half=side/2
@@ -27,7 +32,7 @@ function deer_scene(side)
             push!(geometry,(;x,z,radius=o.radius))
         end
     end
-    (;landscape=(;extent,phase=SCENE.landscape.phase),obstacles=geometry,
+    (;landscape=(;extent,phase=SCENE.landscape.phase,island),obstacles=geometry,
       low_obstacles=empty(geometry),wildlife=get(SCENE,:wildlife,NamedTuple()))
 end
 
@@ -47,10 +52,12 @@ function restore_central_grass!(world,habitat_seed)
     world.initial=sum(world.grass)
 end
 
-function family(seed;bonds=true,synchrony=true,side=DEFAULT_SIDE,indexed=true)
+function family(seed;bonds=true,synchrony=true,side=DEFAULT_SIDE,indexed=true,island=default_island(side))
     habitat_seed=first(SEEDS)
-    herd=Deer.build(deer_scene(side),START,MOTHERS;seed,habitat_seed,bonds,synchrony,
-        young=YOUNG,indexed)
+    # A large unindexed control still needs a tractable initial walkability pass.
+    herd=Deer.build(deer_scene(side;island),START,MOTHERS;seed,habitat_seed,bonds,synchrony,
+        young=YOUNG,indexed=indexed || side>ORIGINAL_SIDE)
+    indexed || (herd.obstacle_grid=nothing)
     side==ORIGINAL_SIDE || restore_central_grass!(herd.world,habitat_seed)
     herd
 end
