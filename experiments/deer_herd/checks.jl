@@ -11,7 +11,10 @@ include("feeding.jl")
     @test feeding_probe(5;danger=true)<alone
     herd,obs=feeding_scene(5)
     @test obs.grazers_seen==5
-    @test Deer.plan!(herd,1,obs,.5,0.).state==H.GRAZE
+    grazing=Deer.plan!(herd,1,obs,.5,0.)
+    @test grazing.state==H.GRAZE
+    @test grazing.request==Deer.BODY.bite==.025/4
+    @test Deer.RUMEN.chew==.00625 && Deer.BODY.gut_limit==4. && Deer.BODY.yield==3.
     herd.synchrony=false
     @test Deer.plan!(herd,1,obs,.5,0.).state==H.REST
     # A coarse stationary silhouette is not evidence of another deer's meal.

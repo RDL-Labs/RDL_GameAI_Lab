@@ -104,8 +104,11 @@ function audit_starts(seed)
             without_deficit+=satisfied[i]
         end
     end
+    # Diagnostic potential only. Do not credit undigested grass to the animal.
+    pending_energy=Deer.BODY.yield .* (a.gut .+ getfield.(herd.rumens,:downstream))
     (;seed,starts,changed,without_deficit,rests,rest_to_graze,chews,chew_to_graze,
       all_seen,joined,chose_chewing,grass_available,chew_with_grass,first_chew,
+      pending_energy,
       end_energy=round.(a.energy;digits=2),meals=sum(a.consumed),behavior=vec(sum(a.counts;dims=1)))
 end
 

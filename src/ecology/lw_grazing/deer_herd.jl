@@ -21,9 +21,10 @@ const CHOICE = (interval=12, graze=5., rest=3.6, hunger_walk=2., regroup=4.,
                 synchrony=6., half_support=1., vigilance=-2., vigilance_risk=15., flight=-9.,
                 flight_risk=25., crowd=4., attention=4., empty_patch_H=4.)
 # Short trial only. Energy/grass units use the grazing prototype's scale.
-# No pregnancy, growth or seasonal calibration.
+# Intake per LW second is a quarter of the original .025. This puts the
+# quiet maintenance budget near 25% grazing with full bites and no losses.
 const BODY = (target=95., hunger_span=20., energy_limit=100., gut_limit=4.,
-              bite=.025, yield=3., quiet_cost=.0047,
+              bite=.00625, yield=3., quiet_cost=.0047,
               walk_cost=.012, flee_cost=.03, walk_speed=.22, flee_speed=.68)
 # Deer only. Keep the shared rabbit codes and tables unchanged.
 const STATES = (H.STATES...,"ruminate")
@@ -31,7 +32,7 @@ const RUMINATE = UInt8(length(STATES))
 const ACTIONS = (H.SEARCH,H.GRAZE,H.REST,H.ALERT,H.FLEE,RUMINATE)
 const Point = NTuple{2,Float64}
 
-# Provisional LW scale. Chew about one bite per four seconds. Fractions per
+# Provisional LW scale. Chewing rate is independent of bite size. Fractions per
 # second on the starting pools: at 1 coarse + 1 fine the eventual yield
 # (.00025 + .0009 + .00045) * 3 roughly covers one quiet second.
 const RUMEN = (chew=.00625, coarse_fermentation=.00025, fine_fermentation=.0009,

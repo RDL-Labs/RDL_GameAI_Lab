@@ -14,6 +14,8 @@ function trial(herd,seconds;pulse=true,trace=nothing)
     a=herd.animals
     diameter=mother_gap=0.
     together=graze_pairs=rest_pairs=splits=reunions=complete_ticks=grazing_ticks=0
+    all_grazing=all_quiet=mixed_grazing_quiet=graze_starts=0
+    was_grazing=falses(length(START))
     intake_ticks=intake_pairs=0
     chew_ticks=chew_pairs=five_eating=one_chewing=low_ticks=0
     total_fill=peak_fill=0.
@@ -60,7 +62,17 @@ function trial(herd,seconds;pulse=true,trace=nothing)
         # Compare spacing and co-activity only while the original six are alive.
         all(herd.alive) || continue
         complete_ticks+=1
-        grazing_ticks+=count(==(H.GRAZE),a.state)
+        # Group scans classify visible activity, independently of bite size.
+        grazing=count(==(H.GRAZE),a.state)
+        quiet=count(state->state in (H.REST,Deer.RUMINATE),a.state)
+        grazing_ticks+=grazing
+        all_grazing+=grazing==length(START)
+        all_quiet+=quiet==length(START)
+        mixed_grazing_quiet+=grazing>0 && quiet>0 && grazing+quiet==length(START)
+        for i in eachindex(a.state)
+            graze_starts+=!was_grazing[i] && a.state[i]==H.GRAZE
+            was_grazing[i]=a.state[i]==H.GRAZE
+        end
         # Count only animals that actually received grass on this tick.
         eating=count(i->a.consumed[i]>previous_intake[i],eachindex(previous_intake))
         intake_ticks+=eating
@@ -107,18 +119,20 @@ function trial(herd,seconds;pulse=true,trace=nothing)
     (;complete_ticks,span=diameter/complete_ticks,mother_gap=mother_gap/(complete_ticks*length(YOUNG)),
       connected=together/complete_ticks,splits,reunions,graze=graze_pairs/(complete_ticks*length(PAIRS)),
       graze_given_graze=2graze_pairs/max(1,grazing_ticks*(length(START)-1)),
+      all_grazing,all_quiet,mixed_grazing_quiet,graze_starts,grazing_ticks,
       intake_ticks,intake_given_intake=2intake_pairs/max(1,intake_ticks*(length(START)-1)),
       chew_ticks,chew_given_chew=2chew_pairs/max(1,chew_ticks*(length(START)-1)),
       five_eating,one_chewing,first_split,peak_fill,low_ticks,
       mean_fill=total_fill/(complete_ticks*length(START)),
       rest=rest_pairs/(complete_ticks*length(PAIRS)),meals=sum(a.consumed),
-      min_energy=minimum(a.energy),starved=count(!,herd.alive),
+      end_energy=copy(a.energy),min_energy=minimum(a.energy),starved=count(!,herd.alive),
       behavior=vec(sum(a.counts;dims=1)),direct,heard,watched,first_response)
 end
 
 function main(out)
     println("LW shared-rod terrain / one family of six / no people, other animals or births")
     println("A-C adults, D yearling, E with B, F with C. No assigned actions or leader.")
+    println("Grass per LW second: intake up to ",Deer.BODY.bite,", rumination up to ",Deer.RUMEN.chew)
     println("Seeds ",SEEDS,", fixed habitat ",first(SEEDS),", day ",DAY,
             " seconds. Pulse ",PULSE," seconds plus paired quiet controls. Arms ",ARMS)
     mkpath(out)
@@ -138,7 +152,7 @@ function main(out)
             end
         end
         extra=findall(.!metrics.direct .& (metrics.first_response.>=0) .& (quiet.first_response.<0))
-        push!(rows,(;seed,arm=arm.name,metrics...,quiet=quiet.first_response,extra,
+        push!(rows,(;seed,arm=arm.name,bite=Deer.BODY.bite,metrics...,quiet=quiet.first_response,extra,
                      seconds=run.time,bytes=run.bytes,gc=run.gctime))
         @printf("%d %-12s %6.3fs span %5.2f mother %5.2f joined %6.2f%% pairs G %5.2f%% R %5.2f%% starvation %d\n",
             seed,arm.name,run.time,metrics.span,metrics.mother_gap,100metrics.connected,
@@ -154,7 +168,8 @@ function main(out)
             (:span,:mother_gap,:connected,:splits,:reunions,:graze,:graze_given_graze,:intake_given_intake,
              :chew_given_chew,:mean_fill,:peak_fill,:rest,:meals,:seconds,:bytes)])
         println("totals ",[(key,sum(getproperty(row,key) for row in group)) for key in
-            (:low_ticks,:intake_ticks,:chew_ticks,:five_eating,:one_chewing,:starved)])
+            (:low_ticks,:intake_ticks,:chew_ticks,:five_eating,:one_chewing,:starved,
+             :all_grazing,:all_quiet,:mixed_grazing_quiet,:graze_starts,:grazing_ticks)])
         println("direct ",sum(sum(row.direct) for row in group)," additional indirect ",
             sum(length(row.extra) for row in group)," first seed ",group[1].first_response,
             " quiet ",group[1].quiet," behavior ",group[1].behavior)
