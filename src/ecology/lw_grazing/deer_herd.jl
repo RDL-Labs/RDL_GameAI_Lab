@@ -14,8 +14,10 @@ const HERD = (companion_gap=4., mother_gap=1.8, mother_weight=3., personal_space
               turn_noise=.4, obstruction_turn=pi/3, memory_seconds=18)
 # Unitless contributions to the shared per-candidate log scores. Reconsider
 # routine activities at staggered intervals, danger at sensory tick resolution.
+# One unit of observed activity weight gives half of the maximum social score.
+# Several nearby peers can outweigh quiet rest even at the target energy.
 const CHOICE = (interval=12, graze=5., rest=3.6, hunger_walk=2., regroup=4.,
-                synchrony=2.8, vigilance=-2., vigilance_risk=15., flight=-9.,
+                synchrony=6., half_support=1., vigilance=-2., vigilance_risk=15., flight=-9.,
                 flight_risk=25., crowd=4., attention=4., empty_patch_H=4.)
 # Short trial only. Energy/grass units and digestion use the grazing prototype's
 # scale. No pregnancy, growth or seasonal calibration.
@@ -109,22 +111,47 @@ function observe(herd,i,stimulus,light)
         pushaway=pushaway.-direction.*max(0.,1-gap/HERD.personal_space)
         # Only coarse motion at distance. Posture and kin require detail.
         if herd.moved[j]
-            walking+=weight
             alignment=alignment.+(cos(a.heading[j]),sin(a.heading[j])).*weight
         end
-        detail || continue
-        feeding+=weight*(a.state[j]==H.GRAZE)
-        resting+=weight*(a.state[j]==H.REST)
-        watch+=weight*(a.state[j] in (H.ALERT,H.FLEE))
+        # Count each observed activity once. A distant still silhouette
+        # supplies no posture evidence; a recognized flight is not a stroll.
+        if detail && a.state[j] in (H.ALERT,H.FLEE)
+            watch+=weight
+        elseif herd.moved[j]
+            walking+=weight
+        elseif detail && a.state[j]==H.GRAZE
+            feeding+=weight
+        elseif detail && a.state[j]==H.REST
+            resting+=weight
+        end
     end
     scale=1/max(peer_weight,eps())
     grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
     (;direct,danger,away,heard,nearby,contact,grass,pushaway,pull=pull.*scale,
-      alignment=alignment.*scale,walking=walking*scale,feeding=feeding*scale,
-      resting=resting*scale,watch=watch*scale)
+      alignment=alignment.*scale,walking,feeding,resting,watch=watch*scale)
 end
 
-function plan!(herd,i,obs,draw,turn)
+# Shared social influence for ordinary activities. Evidence comes from local
+# observations, not herd size. Preserve body, terrain, and danger gradients.
+function routine_support(obs,energy_forecast,availability,risk)
+    evidence=obs.walking+obs.feeding+obs.resting
+    gain=CHOICE.synchrony*(1-risk)/(CHOICE.half_support+evidence)
+    room=clamp((BODY.energy_limit-energy_forecast)/(BODY.energy_limit-BODY.target),0.,1.)
+    (;walking=gain*obs.walking,feeding=gain*obs.feeding*availability*room,
+      resting=gain*obs.resting)
+end
+
+function choose_activity(scores,draw)
+    probabilities=H.relational_score_distribution(scores)
+    choice=1
+    while choice<length(ACTIONS) && draw>probabilities[choice]
+        draw-=probabilities[choice]
+        choice+=1
+    end
+    ACTIONS[choice]
+end
+
+function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     a=herd.animals
     att=herd.attention[i]
     if obs.contact!==nothing
@@ -149,7 +176,6 @@ function plan!(herd,i,obs,draw,turn)
     hunger=clamp((BODY.target-a.energy[i]-BODY.yield*a.gut[i])/BODY.hunger_span,0.,1.)
     crowd=hypot(obs.pushaway...)
     readiness=herd.synchrony ? obs.watch : 0.
-    imitation=herd.synchrony ? CHOICE.synchrony : 0.
     reconsider=mod(herd.tick+i,CHOICE.interval)==0 || herd.tick==0 ||
         obs.direct || echo>0 || readiness>0 || a.state[i] in (H.ALERT,H.FLEE) ||
         (a.state[i]==H.GRAZE && obs.grass<BODY.bite) || herd.moved[i] && crowd>0
@@ -157,19 +183,19 @@ function plan!(herd,i,obs,draw,turn)
     if reconsider
         grazing_H=att.empty_patch==a.current_cell[i] ? att.grazing_H : 0.
         availability=min(1.,obs.grass/BODY.bite,max(0.,BODY.gut_limit-a.gut[i])/BODY.bite)
+        energy_forecast=a.energy[i]+BODY.yield*a.gut[i]
+        social=herd.synchrony ? routine_support(obs,energy_forecast,availability,att.risk) :
+            (walking=0.,feeding=0.,resting=0.)
         scores=[CHOICE.hunger_walk*hunger + CHOICE.regroup*hypot(pull...) +
-                    CHOICE.crowd*crowd + imitation*obs.walking,
-                CHOICE.graze*hunger*availability + imitation*obs.feeding - grazing_H,
-                CHOICE.rest*(1-hunger) + imitation*obs.resting,
+                    CHOICE.crowd*crowd + social.walking,
+                CHOICE.graze*hunger*availability + social.feeding - grazing_H,
+                CHOICE.rest*(1-hunger) + social.resting,
                 CHOICE.vigilance + CHOICE.vigilance_risk*att.risk + CHOICE.attention*readiness,
                 CHOICE.flight + CHOICE.flight_risk*att.risk*hypot(att.escape...)]
-        probabilities=H.relational_score_distribution(scores)
-        choice=1
-        while choice<length(ACTIONS) && draw>probabilities[choice]
-            draw-=probabilities[choice]
-            choice+=1
-        end
-        state=ACTIONS[choice]
+        state=choose_activity(scores,draw)
+        # Immutable evidence only. A local comparison can reuse the same draw
+        # without making another observation or advancing the simulation RNG.
+        on_choice===nothing || on_choice(i,state,draw,Tuple(scores),social,hunger)
     end
     heading=a.heading[i]
     if state==H.FLEE && hypot(att.escape...)>0
@@ -236,7 +262,7 @@ function execute!(herd,i,plan)
 end
 
 """Advance one LW second. A stimulus is a moving object's position, or nothing."""
-function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick))
+function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing)
     a=herd.animals
     empty!(herd.active)
     observations=[herd.alive[i] ? observe(herd,i,stimulus,light) : nothing for i in eachindex(a.x)]
@@ -249,7 +275,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         a.digested[i]+=digested
         a.energy[i]=min(BODY.energy_limit,a.energy[i]+BODY.yield*digested)
         # Same RNG budget in all arms, regardless of actions or visibility.
-        plan=plan!(herd,i,observations[i],draw,turn)
+        plan=plan!(herd,i,observations[i],draw,turn;on_choice)
         if plan.request>0
             k=a.current_cell[i]
             herd.demand[k]==0 && push!(herd.active,k)

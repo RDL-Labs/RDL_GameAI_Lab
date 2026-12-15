@@ -13,6 +13,8 @@ function trial(herd,seconds;pulse=true,trace=nothing)
     a=herd.animals
     diameter=mother_gap=0.
     together=graze_pairs=rest_pairs=splits=reunions=complete_ticks=grazing_ticks=0
+    intake_ticks=intake_pairs=0
+    previous_intake=copy(a.consumed)
     inactive=zeros(Int,length(START))
     connected=true
     direct=falses(length(START))
@@ -53,6 +55,11 @@ function trial(herd,seconds;pulse=true,trace=nothing)
         all(herd.alive) || continue
         complete_ticks+=1
         grazing_ticks+=count(==(H.GRAZE),a.state)
+        # Count only animals that actually received grass on this tick.
+        eating=count(i->a.consumed[i]>previous_intake[i],eachindex(previous_intake))
+        intake_ticks+=eating
+        intake_pairs+=eating*(eating-1)÷2
+        copyto!(previous_intake,a.consumed)
         for (i,j) in PAIRS
             gap=Deer.distance(Deer.position(a,i),Deer.position(a,j))
             span=max(span,gap)
@@ -76,6 +83,7 @@ function trial(herd,seconds;pulse=true,trace=nothing)
     (;complete_ticks,span=diameter/complete_ticks,mother_gap=mother_gap/(complete_ticks*length(YOUNG)),
       connected=together/complete_ticks,splits,reunions,graze=graze_pairs/(complete_ticks*length(PAIRS)),
       graze_given_graze=2graze_pairs/max(1,grazing_ticks*(length(START)-1)),
+      intake_ticks,intake_given_intake=2intake_pairs/max(1,intake_ticks*(length(START)-1)),
       rest=rest_pairs/(complete_ticks*length(PAIRS)),meals=sum(a.consumed),
       min_energy=minimum(a.energy),starved=count(!,herd.alive),
       behavior=vec(sum(a.counts;dims=1)),direct,heard,watched,first_response)
@@ -116,7 +124,7 @@ function main(out)
         group=filter(row->row.arm==arm.name,rows)
         avg(key)=sum(getproperty(row,key) for row in group)/length(group)
         println(arm.name," mean ",[(key,round(avg(key);digits=5)) for key in
-            (:span,:mother_gap,:connected,:splits,:reunions,:graze,:graze_given_graze,:rest,:meals,:seconds,:bytes)])
+            (:span,:mother_gap,:connected,:splits,:reunions,:graze,:graze_given_graze,:intake_given_intake,:rest,:meals,:seconds,:bytes)])
         println("direct ",sum(sum(row.direct) for row in group)," additional indirect ",
             sum(length(row.extra) for row in group)," first seed ",group[1].first_response,
             " quiet ",group[1].quiet," behavior ",group[1].behavior)

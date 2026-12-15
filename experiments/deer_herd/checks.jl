@@ -1,5 +1,26 @@
 using Test, Serialization, Random
-include("fixture.jl")
+include("feeding.jl")
+@testset "Observed agreement changes the choice without a leader" begin
+    rates=feeding_probe.(0:5)
+    @test all(diff(rates).>0)
+    @test feeding_probe(1;n=1)<.5<rates[end]<1
+    alone=feeding_probe(5;synchrony=false)
+    @test feeding_probe(0;synchrony=false)==alone
+    @test feeding_probe(5;energy=Deer.BODY.energy_limit)==alone
+    @test feeding_probe(5;grass=false)==alone
+    @test feeding_probe(5;danger=true)<alone
+    herd,obs=feeding_scene(5)
+    @test Deer.plan!(herd,1,obs,.5,0.).state==H.GRAZE
+    herd.synchrony=false
+    @test Deer.plan!(herd,1,obs,.5,0.).state==H.REST
+    # A coarse stationary silhouette is not evidence of another deer's meal.
+    herd,obs=feeding_scene(1;n=1)
+    herd.animals.z[2]=herd.animals.z[1]+Deer.SENSE.detail_range+1
+    far=Deer.observe(herd,1,nothing,1.)
+    @test far.nearby==1 && far.feeding==far.resting==far.walking==0
+    @test Deer.routine_support(obs,Deer.BODY.target,0.,0.).feeding==0
+    @test Deer.routine_support(obs,Deer.BODY.target,1.,1.).feeding==0
+end
 @testset "LW habitat and local sensory boundary" begin
     herd=family(first(SEEDS))
     w=herd.world
@@ -59,11 +80,18 @@ end
     io=IOBuffer()
     serialize(io,herd)
     resumed=deserialize(seekstart(io))
+    # Verify resumption and a decision diagnostic consuming no simulation RNG.
+    inspected=Ref(0)
+    function inspect_choice(i,state,draw,scores,social,hunger)
+        inspected[]+=1
+        @assert state==Deer.choose_activity(collect(scores),draw)
+    end
     for model in (herd,resumed)
         for t in model.tick:DAY-1
-            Deer.step!(model;stimulus=disturbance(t))
+            Deer.step!(model;stimulus=disturbance(t),on_choice=model===herd ? nothing : inspect_choice)
         end
     end
+    @test inspected[]>0
     a=herd.animals
     w=herd.world
     @test all(>=(0),w.grass)

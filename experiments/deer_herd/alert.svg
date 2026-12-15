@@ -19,7 +19,7 @@
 <text x="60" y="267">F</text>
 <rect x="170" y="250" width="51" height="23" rx="4" fill="#68b49e"><title>F 0秒 採食</title></rect>
 <text x="248" y="104" text-anchor="middle">1秒</text>
-<rect x="224" y="120" width="51" height="23" rx="4" fill="#68b49e"><title>A 1秒 採食</title></rect>
+<rect x="224" y="120" width="51" height="23" rx="4" fill="#ecaf52"><title>A 1秒 警戒</title></rect>
 <path d="M224 120 h51" stroke="#203348" stroke-width="3"/>
 <rect x="224" y="146" width="51" height="23" rx="4" fill="#ecaf52"><title>B 1秒 警戒</title></rect>
 <circle cx="249" cy="157" r="3.5" fill="#203348"/>
@@ -34,11 +34,16 @@
 <text x="302" y="104" text-anchor="middle">2秒</text>
 <rect x="278" y="120" width="51" height="23" rx="4" fill="#ecaf52"><title>A 2秒 警戒</title></rect>
 <path d="M278 120 h51" stroke="#203348" stroke-width="3"/>
-<rect x="278" y="146" width="51" height="23" rx="4" fill="#68b49e"><title>B 2秒 採食</title></rect>
-<rect x="278" y="172" width="51" height="23" rx="4" fill="#68b49e"><title>C 2秒 採食</title></rect>
+<rect x="278" y="146" width="51" height="23" rx="4" fill="#ecaf52"><title>B 2秒 警戒</title></rect>
+<circle cx="303" cy="157" r="3.5" fill="#203348"/>
+<rect x="278" y="172" width="51" height="23" rx="4" fill="#ecaf52"><title>C 2秒 警戒</title></rect>
+<circle cx="303" cy="183" r="3.5" fill="#203348"/>
 <rect x="278" y="198" width="51" height="23" rx="4" fill="#68b49e"><title>D 2秒 採食</title></rect>
+<circle cx="303" cy="209" r="3.5" fill="#203348"/>
 <rect x="278" y="224" width="51" height="23" rx="4" fill="#ecaf52"><title>E 2秒 警戒</title></rect>
+<circle cx="303" cy="235" r="3.5" fill="#203348"/>
 <rect x="278" y="250" width="51" height="23" rx="4" fill="#68b49e"><title>F 2秒 採食</title></rect>
+<circle cx="303" cy="261" r="3.5" fill="#203348"/>
 <text x="356" y="104" text-anchor="middle">3秒</text>
 <rect x="332" y="120" width="51" height="23" rx="4" fill="#ecaf52"><title>A 3秒 警戒</title></rect>
 <path d="M332 120 h51" stroke="#203348" stroke-width="3"/>
@@ -46,7 +51,7 @@
 <circle cx="357" cy="157" r="3.5" fill="#203348"/>
 <rect x="332" y="172" width="51" height="23" rx="4" fill="#ecaf52"><title>C 3秒 警戒</title></rect>
 <circle cx="357" cy="183" r="3.5" fill="#203348"/>
-<rect x="332" y="198" width="51" height="23" rx="4" fill="#68b49e"><title>D 3秒 採食</title></rect>
+<rect x="332" y="198" width="51" height="23" rx="4" fill="#ecaf52"><title>D 3秒 警戒</title></rect>
 <circle cx="357" cy="209" r="3.5" fill="#203348"/>
 <rect x="332" y="224" width="51" height="23" rx="4" fill="#ecaf52"><title>E 3秒 警戒</title></rect>
 <circle cx="357" cy="235" r="3.5" fill="#203348"/>
@@ -96,7 +101,7 @@
 <rect x="602" y="146" width="51" height="23" rx="4" fill="#68b49e"><title>B 8秒 採食</title></rect>
 <rect x="602" y="172" width="51" height="23" rx="4" fill="#68b49e"><title>C 8秒 採食</title></rect>
 <rect x="602" y="198" width="51" height="23" rx="4" fill="#68b49e"><title>D 8秒 採食</title></rect>
-<rect x="602" y="224" width="51" height="23" rx="4" fill="#ecaf52"><title>E 8秒 警戒</title></rect>
+<rect x="602" y="224" width="51" height="23" rx="4" fill="#68b49e"><title>E 8秒 採食</title></rect>
 <rect x="602" y="250" width="51" height="23" rx="4" fill="#68b49e"><title>F 8秒 採食</title></rect>
 <text x="680" y="104" text-anchor="middle">9秒</text>
 <rect x="656" y="120" width="51" height="23" rx="4" fill="#68b49e"><title>A 9秒 採食</title></rect>
@@ -135,18 +140,18 @@
 <text x="60" y="477">F</text>
 <rect x="170" y="460" width="51" height="23" rx="4" fill="#68b49e"><title>F 0秒 採食</title></rect>
 <text x="248" y="314" text-anchor="middle">1秒</text>
-<rect x="224" y="330" width="51" height="23" rx="4" fill="#68b49e"><title>A 1秒 採食</title></rect>
+<rect x="224" y="330" width="51" height="23" rx="4" fill="#ecaf52"><title>A 1秒 警戒</title></rect>
 <path d="M224 330 h51" stroke="#203348" stroke-width="3"/>
 <rect x="224" y="356" width="51" height="23" rx="4" fill="#68b49e"><title>B 1秒 採食</title></rect>
-<rect x="224" y="382" width="51" height="23" rx="4" fill="#6495c0"><title>C 1秒 移動</title></rect>
+<rect x="224" y="382" width="51" height="23" rx="4" fill="#68b49e"><title>C 1秒 採食</title></rect>
 <rect x="224" y="408" width="51" height="23" rx="4" fill="#68b49e"><title>D 1秒 採食</title></rect>
 <rect x="224" y="434" width="51" height="23" rx="4" fill="#68b49e"><title>E 1秒 採食</title></rect>
 <rect x="224" y="460" width="51" height="23" rx="4" fill="#68b49e"><title>F 1秒 採食</title></rect>
 <text x="302" y="314" text-anchor="middle">2秒</text>
-<rect x="278" y="330" width="51" height="23" rx="4" fill="#ecaf52"><title>A 2秒 警戒</title></rect>
+<rect x="278" y="330" width="51" height="23" rx="4" fill="#cb534c"><title>A 2秒 逃走</title></rect>
 <path d="M278 330 h51" stroke="#203348" stroke-width="3"/>
 <rect x="278" y="356" width="51" height="23" rx="4" fill="#68b49e"><title>B 2秒 採食</title></rect>
-<rect x="278" y="382" width="51" height="23" rx="4" fill="#6495c0"><title>C 2秒 移動</title></rect>
+<rect x="278" y="382" width="51" height="23" rx="4" fill="#68b49e"><title>C 2秒 採食</title></rect>
 <rect x="278" y="408" width="51" height="23" rx="4" fill="#68b49e"><title>D 2秒 採食</title></rect>
 <rect x="278" y="434" width="51" height="23" rx="4" fill="#68b49e"><title>E 2秒 採食</title></rect>
 <rect x="278" y="460" width="51" height="23" rx="4" fill="#68b49e"><title>F 2秒 採食</title></rect>
@@ -162,7 +167,7 @@
 <rect x="386" y="330" width="51" height="23" rx="4" fill="#ecaf52"><title>A 4秒 警戒</title></rect>
 <path d="M386 330 h51" stroke="#203348" stroke-width="3"/>
 <rect x="386" y="356" width="51" height="23" rx="4" fill="#68b49e"><title>B 4秒 採食</title></rect>
-<rect x="386" y="382" width="51" height="23" rx="4" fill="#6495c0"><title>C 4秒 移動</title></rect>
+<rect x="386" y="382" width="51" height="23" rx="4" fill="#68b49e"><title>C 4秒 採食</title></rect>
 <rect x="386" y="408" width="51" height="23" rx="4" fill="#68b49e"><title>D 4秒 採食</title></rect>
 <rect x="386" y="434" width="51" height="23" rx="4" fill="#68b49e"><title>E 4秒 採食</title></rect>
 <rect x="386" y="460" width="51" height="23" rx="4" fill="#68b49e"><title>F 4秒 採食</title></rect>
