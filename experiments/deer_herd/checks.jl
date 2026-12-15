@@ -209,6 +209,81 @@ end
     @test_throws ArgumentError Deer.build(SCENE,START,MOTHERS;seed=1,young=(7,))
     @test_throws ArgumentError Deer.build(SCENE,START,MOTHERS;seed=1,young_gaze_weight=1.1)
 end
+@testset "Contact calls use familiar sound, not alarm, sight, or sender identity" begin
+    herd=family(first(SEEDS))
+    mother,child=2,5
+    voices=(.10,.25,.75,.50,.30,.60)
+    @test herd.calls===nothing
+    @test_throws ArgumentError Deer.enable_contact_calls!(herd,(1.,))
+    next_draw=rand(copy(herd.rng))
+    calls=Deer.enable_contact_calls!(herd,voices)
+    @test rand(copy(herd.rng))==next_draw
+    @test all(isnothing,calls.familiar[1:4])
+    @test calls.familiar[child]==voices[mother]
+    att=herd.attention[mother]
+    memory=Deer.HERD.memory_seconds
+    @test Deer.contact_probability(att,2memory,0)==0.
+    att.young[1]=Deer.YoungTrace(child,START[child],0)
+    @test Deer.contact_probability(att,memory,0)==0.
+    peak=Deer.contact_probability(att,2memory,0)
+    @test 0<Deer.contact_probability(att,4memory,0)<peak<1
+    @test Deer.contact_probability(att,2memory,2memory-1)<peak
+    att.risk=1.
+    @test Deer.contact_probability(att,2memory,0)==0.
+    att.risk=0.
+    # Simulate one acoustic event without bypassing the child's senses.
+    herd.gaze[child]=pi/2
+    push!(herd.world.obstacles,H.RDLMigrationProbe.Circle(-7.,27.,.3))
+    calls.emitted[mother]=herd.tick
+    listen()=Deer.observe(herd,child,nothing,1.)
+    @test listen().voice_level==0.
+    herd.tick+=1
+    obs=listen()
+    @test obs.contact===nothing && obs.voice_level>0 && obs.heard==0
+    @test obs.voice_cue[2]>0 && abs(obs.voice_cue[1])<1e-12
+    @test Deer.observe(herd,6,nothing,1.).voice_cue==(0.,0.)
+    calls.timbre[mother]=voices[3]
+    @test listen().voice_level==obs.voice_level && listen().voice_cue==(0.,0.)
+    calls.timbre[mother]=voices[2]+Deer.CONTACT.timbre_span/2
+    @test listen().voice_cue[2]≈obs.voice_cue[2]/2
+    calls.timbre[mother]=voices[2]
+    herd.bonds=false
+    @test listen().voice_level==0.
+    herd.bonds=true
+    herd.animals.z[mother]=START[child][2]+Deer.SENSE.call_range
+    @test 0<listen().voice_level<obs.voice_level
+    herd.animals.z[mother]+=1
+    @test listen().voice_level==0.
+    herd.animals.z[mother]=START[mother][2]
+    child_att=herd.attention[child]
+    # A call changes the normal choice scores. It cannot create a sighting.
+    snapshot=deepcopy(herd)
+    plan=Deer.plan!(herd,child,obs,0.,0.)
+    @test plan.state==H.SEARCH && sin(plan.heading)>0 && !plan.calling
+    @test Deer.plan!(snapshot,child,obs,1.,0.).state!=H.SEARCH
+    @test child_att.last_contact<0 && child_att.risk==0.
+    @test calls.matched_at[child]==herd.tick
+    herd.tick+=1
+    quiet=listen()
+    @test quiet.voice_level==0.
+    pull=Deer.voice_pull!(calls,child,herd.tick,quiet,child_att)
+    @test 0<pull[2]<Deer.HERD.mother_weight*obs.voice_cue[2]
+    @test Deer.voice_pull!(calls,child,1+memory,quiet,child_att)===nothing
+    pop!(herd.world.obstacles)
+    seen=listen()
+    @test seen.contact==START[mother]
+    @test Deer.voice_pull!(calls,child,herd.tick,seen,child_att)===nothing
+    @test calls.bearing_cue[child]==(0.,0.)
+    io=IOBuffer()
+    serialize(io,snapshot)
+    resumed=deserialize(seekstart(io))
+    for _ in 1:4memory
+        @test Deer.step!(snapshot)==Deer.step!(resumed)
+    end
+    @test snapshot.calls.emitted==resumed.calls.emitted
+    @test snapshot.calls.matched_at==resumed.calls.matched_at
+    @test rand(copy(snapshot.calls.rng))==rand(copy(resumed.calls.rng))
+end
 @testset "Shared grass ration, nonnegative stock, day replay" begin
     herd=family(first(SEEDS))
     w=herd.world

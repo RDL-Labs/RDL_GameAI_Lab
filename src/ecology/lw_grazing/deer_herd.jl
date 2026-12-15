@@ -89,6 +89,8 @@ Base.@kwdef mutable struct Attention
     grazing_H::Float64 = 0.
 end
 
+include("deer_contact.jl")
+
 mutable struct Herd
     world::H.World
     animals::H.Animals
@@ -98,6 +100,7 @@ mutable struct Herd
     gaze::Vector{Float64}
     alive::BitVector
     calling::BitVector
+    calls::Union{Nothing,ContactCalls}
     moved::BitVector
     rng::Xoshiro
     tick::Int
@@ -128,7 +131,7 @@ function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchro
     animals.heading .= 2pi .* rand(rng,n)
     Herd(world,animals,collect(Int,mothers),attention,
          [Rumen() for _ in 1:n],copy(animals.heading),
-         trues(n),falses(n),falses(n),rng,0,bonds,synchrony,young_gaze_weight,zeros(length(world.grass)),
+         trues(n),falses(n),nothing,falses(n),rng,0,bonds,synchrony,young_gaze_weight,zeros(length(world.grass)),
          zeros(length(world.grass)),Int[])
 end
 
@@ -153,6 +156,9 @@ function observe(herd,i,stimulus,light)
     away=direct ? unit((origin.-stimulus)...) : (0.,0.)
     contact=nothing
     young_contacts=nothing
+    calls=herd.bonds ? herd.calls : nothing
+    voice_level=0.
+    voice_cue=(0.,0.)
     pull=pushaway=alignment=(0.,0.)
     peer_weight=heard=watch=feeding=resting=walking=ruminating=0.
     nearby=grazers_seen=0
@@ -162,6 +168,13 @@ function observe(herd,i,stimulus,light)
         gap=distance(origin,point)
         if herd.calling[j] && gap<=SENSE.call_range
             heard=max(heard,SENSE.call_strength*(1-gap/SENSE.call_range))
+        end
+        if calls!==nothing && calls.emitted[j]==herd.tick-1 && gap<=SENSE.call_range
+            level,cue=listen_contact(calls.familiar[i],calls.timbre[j],point.-origin,gap)
+            voice_level=max(voice_level,level)
+            if hypot(cue...)>hypot(voice_cue...)
+                voice_cue=cue
+            end
         end
         seen(point,SENSE.companion_range*P.vision_factor(true,herd.moved[j],false)) || continue
         nearby+=1
@@ -202,7 +215,8 @@ function observe(herd,i,stimulus,light)
     end
     scale=1/max(peer_weight,eps())
     grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
-    (;direct,danger,away,heard,nearby,contact,young_contacts,grass,pushaway,pull=pull.*scale,
+    (;direct,danger,away,heard,nearby,contact,young_contacts,voice_level,voice_cue,
+      grass,pushaway,pull=pull.*scale,
       alignment=alignment.*scale,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
 end
 
@@ -237,16 +251,20 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
             att.young[slot]=YoungTrace(att.young[slot].child,point,herd.tick)
         end
     end
+    echo=herd.synchrony ? obs.heard : 0.
+    att.risk=max(obs.danger,echo,att.risk*SENSE.risk_retention)
+    calls=herd.bonds ? herd.calls : nothing
+    acoustic=calls===nothing ? nothing : voice_pull!(calls,i,herd.tick,obs,att)
     pull=obs.pull
     age=herd.tick-att.last_contact
-    if obs.contact===nothing && age<HERD.memory_seconds
+    if acoustic!==nothing
+        pull=pull.+acoustic
+    elseif obs.contact===nothing && age<HERD.memory_seconds
         delta=att.remembered_mother.-position(a,i)
         pull=pull.+delta.*((1-age/HERD.memory_seconds)/max(HERD.mother_gap,hypot(delta...)))
     end
     herd.bonds || (pull=(0.,0.))
-    echo=herd.synchrony ? obs.heard : 0.
-    att.risk=max(obs.danger,echo,att.risk*SENSE.risk_retention)
-    # A call can heighten vigilance but carries no escape bearing.
+    # An alarm can heighten vigilance but carries no escape bearing.
     if obs.direct
         att.escape=obs.away
     else
@@ -257,6 +275,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     crowd=hypot(obs.pushaway...)
     readiness=herd.synchrony ? obs.watch : 0.
     reconsider=mod(herd.tick+i,CHOICE.interval)==0 || herd.tick==0 ||
+        (acoustic!==nothing && calls.matched_at[i]==herd.tick) ||
         obs.direct || echo>0 || readiness>0 || a.state[i] in (H.ALERT,H.FLEE) ||
         (a.state[i]==H.GRAZE && (obs.grass<BODY.bite || a.gut[i]>=BODY.gut_limit)) ||
         (a.state[i]==RUMINATE && coarse<=0) || herd.moved[i] && crowd>0
@@ -365,6 +384,8 @@ function execute!(herd,i,plan)
         a.starvation_ticks[i]+=1
         herd.alive[i]=false
         herd.calling[i]=herd.moved[i]=false
+    elseif herd.bonds && herd.calls!==nothing && !plan.calling
+        emit_contact!(herd.calls,i,herd.attention[i],herd.tick)
     end
     desired=a.heading[i]+SENSE.scan_amplitude*sin(herd.tick/SENSE.scan_period+i)
     if herd.bonds && !isempty(herd.attention[i].young)
