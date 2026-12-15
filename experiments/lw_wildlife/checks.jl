@@ -90,7 +90,8 @@ end
 
 # Small real LW day boundaries verify the capture/restore macro, not just the module.
 @testset "LW daily checkpoint includes grazing world" begin
-    cfg=merge((;pairs(input.config)...),(days=2,))
+    # The archived fixture predates retirement of the night-fear switch.
+    cfg=merge((;pairs(input.config)...),(days=2,night_fear="off"))
     # Full day/clock calibration is retained. First-day observation keeps this cheap.
     sc=scene(count=3,reproduction=true)
     fixture=(scene=sc,clock=input.clock,config=cfg)
