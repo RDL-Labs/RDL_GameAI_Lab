@@ -3,13 +3,14 @@ include("feeding.jl")
 @testset "Observed agreement changes the choice without a leader" begin
     rates=feeding_probe.(0:5)
     @test all(diff(rates).>0)
-    @test feeding_probe(1;n=1)<.5<rates[end]<1
     alone=feeding_probe(5;synchrony=false)
+    @test alone<feeding_probe(1;n=1)<rates[end]<1
     @test feeding_probe(0;synchrony=false)==alone
-    @test feeding_probe(5;energy=Deer.BODY.energy_limit)==alone
-    @test feeding_probe(5;grass=false)==alone
+    @test feeding_probe(5;energy=Deer.BODY.energy_limit)==rates[end]
+    @test feeding_probe(5;grass=false)==feeding_probe(5;grass=false,synchrony=false)
     @test feeding_probe(5;danger=true)<alone
     herd,obs=feeding_scene(5)
+    @test obs.grazers_seen==5
     @test Deer.plan!(herd,1,obs,.5,0.).state==H.GRAZE
     herd.synchrony=false
     @test Deer.plan!(herd,1,obs,.5,0.).state==H.REST
@@ -17,9 +18,61 @@ include("feeding.jl")
     herd,obs=feeding_scene(1;n=1)
     herd.animals.z[2]=herd.animals.z[1]+Deer.SENSE.detail_range+1
     far=Deer.observe(herd,1,nothing,1.)
-    @test far.nearby==1 && far.feeding==far.resting==far.walking==0
-    @test Deer.routine_support(obs,Deer.BODY.target,0.,0.).feeding==0
-    @test Deer.routine_support(obs,Deer.BODY.target,1.,1.).feeding==0
+    @test far.nearby==1 && far.grazers_seen==0 && far.feeding==far.resting==far.walking==far.ruminating==0
+    @test Deer.routine_support(obs,1.,0.,0.).feeding==0
+    @test Deer.routine_support(obs,1.,1.,1.).feeding==0
+    @test Deer.routine_support(obs,0.,1.,0.).feeding==0
+end
+@testset "Rumen storage, continuous fermentation, delayed absorption" begin
+    herd,obs=feeding_scene(5;gut=Deer.BODY.gut_limit)
+    a=herd.animals
+    rumen=herd.rumens[1]
+    # Chewing alone does not free capacity, digest, or supply energy.
+    before=a.energy[1]
+    chew=Deer.plan!(herd,1,obs,.5,0.)
+    @test chew.request==0
+    @test chew.state==Deer.RUMINATE
+    Deer.execute!(herd,1,chew)
+    @test rumen.fine==Deer.RUMEN.chew && a.gut[1]==Deer.BODY.gut_limit
+    @test a.energy[1]==before-Deer.BODY.quiet_cost && a.digested[1]==0
+    @test herd.rumens[2].fine==0
+    # Even away from chewing, both sizes ferment. Only fines pass, and
+    # particles that just passed cannot also be absorbed on this tick.
+    a.state[1]=H.SEARCH
+    expected=(a.gut[1]-rumen.fine)*Deer.RUMEN.coarse_fermentation+
+             rumen.fine*Deer.RUMEN.fine_fermentation
+    before=a.energy[1]
+    Deer.digest!(a,1,rumen)
+    @test a.digested[1]≈expected && a.energy[1]≈before+Deer.BODY.yield*expected
+    @test rumen.downstream≈Deer.RUMEN.chew*Deer.RUMEN.passage
+    @test a.gut[1]+a.digested[1]+rumen.downstream≈Deer.BODY.gut_limit
+    a.gut[2]=1.
+    Deer.digest!(a,2,herd.rumens[2])
+    @test a.digested[2]>0 && herd.rumens[2].downstream==0
+    herd.rumens[3].downstream=1.
+    Deer.digest!(a,3,herd.rumens[3])
+    @test a.digested[3]==Deer.RUMEN.absorption && a.gut[3]==0
+    @test a.digested[3]+herd.rumens[3].downstream≈1
+end
+@testset "Own contents and visible posture independently affect synchrony" begin
+    half=Deer.BODY.gut_limit/2
+    @test all(diff([feeding_probe(5;gut) for gut in (0.,half,Deer.BODY.gut_limit)]).<0)
+    @test feeding_probe(5;gut=half,energy=70.)>feeding_probe(5;gut=half)
+    @test activity_probe(0;gut=half,ruminating=5).ruminate>activity_probe(0;gut=half).ruminate
+    @test activity_probe(0;gut=half,fine=half,ruminating=5).ruminate==0
+    @test activity_probe(0;ruminating=5).ruminate==0
+    @test activity_probe(0;gut=half,ruminating=5,synchrony=false)==
+          activity_probe(0;gut=half,synchrony=false)
+    herd,obs=feeding_scene(0;n=1,ruminating=1,gut=half)
+    @test obs.ruminating>0 && obs.resting==obs.feeding==obs.walking==0
+    herd.animals.gut[2]=half
+    herd.rumens[2].fine=half/2
+    @test Deer.observe(herd,1,nothing,1.)==obs
+    herd.animals.z[2]=herd.animals.z[1]+Deer.SENSE.detail_range+1
+    @test Deer.observe(herd,1,nothing,1.).ruminating==0
+    herd.animals.state[1]=Deer.RUMINATE
+    danger=Deer.observe(herd,1,(-6.,27.),1.)
+    @test Deer.plan!(herd,1,danger,.5,0.).state in (H.ALERT,H.FLEE)
 end
 @testset "LW habitat and local sensory boundary" begin
     herd=family(first(SEEDS))
@@ -74,15 +127,16 @@ end
     @test herd.ratio[k]≈.5 && w.grass[k]==0 && w.eaten≈stock
     @test w.initial+w.grown≈sum(w.grass)+w.eaten
     herd=family(first(SEEDS))
-    for t in 0:2
+    for t in 0:299
         Deer.step!(herd;stimulus=disturbance(t))
     end
+    @test any(r->r.fine>0 && r.downstream>0,herd.rumens)
     io=IOBuffer()
     serialize(io,herd)
     resumed=deserialize(seekstart(io))
     # Verify resumption and a decision diagnostic consuming no simulation RNG.
     inspected=Ref(0)
-    function inspect_choice(i,state,draw,scores,social,hunger)
+    function inspect_choice(i,state,draw,scores,social,drive)
         inspected[]+=1
         @assert state==Deer.choose_activity(collect(scores),draw)
     end
@@ -97,11 +151,14 @@ end
     @test all(>=(0),w.grass)
     @test w.initial+w.grown≈sum(w.grass)+w.eaten
     @test w.eaten≈sum(a.consumed)>0
-    @test a.consumed≈a.gut.+a.digested
+    @test all(0 .<= getfield.(herd.rumens,:fine) .<= a.gut .<= Deer.BODY.gut_limit)
+    @test all(r->r.downstream>=0,herd.rumens)
+    @test a.consumed≈a.gut.+a.digested.+getfield.(herd.rumens,:downstream)
     @test all(==(DAY),sum(a.counts;dims=2))
     @test all(i->H.clear(w,Deer.position(a,i),Deer.position(a,i)),eachindex(a.x))
     @test all(f->getfield(a,f)==getfield(resumed.animals,f),fieldnames(H.Animals))
     @test all(f->getfield.(herd.attention,f)==getfield.(resumed.attention,f),fieldnames(Deer.Attention))
+    @test all(f->getfield.(herd.rumens,f)==getfield.(resumed.rumens,f),fieldnames(Deer.Rumen))
     @test w.grass==resumed.world.grass && w.updated==resumed.world.updated
     @test herd.alive==resumed.alive && herd.calling==resumed.calling &&
         herd.gaze==resumed.gaze && herd.moved==resumed.moved

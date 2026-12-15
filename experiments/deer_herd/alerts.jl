@@ -21,8 +21,8 @@ function observe_alarm(seed;muted=false,pulse=true)
 end
 
 function timeline(path,with_calls,visual)
-    colors=("#6495c0","#68b49e","#bcc2d2","#8892a0","#cb534c","#ecaf52")
-    labels=("移動","採食","休息","睡眠","逃走","警戒")
+    colors=("#6495c0","#68b49e","#bcc2d2","#8892a0","#cb534c","#ecaf52","#9b78be")
+    labels=("移動","採食","休息","睡眠","逃走","警戒","反芻")
     open(path,"w") do io
         println(io,"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 596" width="860" height="596">
         <rect width="860" height="596" fill="#faf9f5"/>

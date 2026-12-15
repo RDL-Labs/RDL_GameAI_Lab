@@ -7,6 +7,7 @@ const ARMS=((name="independent",bonds=false,synchrony=false),
 const LINK_DISTANCE=8. # Diagnostic only, transitive spatial links in LW units.
 const YOUNG=(5,6)
 const TRACE_INTERVAL=60
+const LOW_FILL=.01 # Diagnostic: at most 1% full, even with a fractional tail.
 const PAIRS=[(i,j) for i in eachindex(START) for j in 1:i-1]
 
 function trial(herd,seconds;pulse=true,trace=nothing)
@@ -14,6 +15,9 @@ function trial(herd,seconds;pulse=true,trace=nothing)
     diameter=mother_gap=0.
     together=graze_pairs=rest_pairs=splits=reunions=complete_ticks=grazing_ticks=0
     intake_ticks=intake_pairs=0
+    chew_ticks=chew_pairs=five_eating=one_chewing=low_ticks=0
+    total_fill=peak_fill=0.
+    first_split=nothing
     previous_intake=copy(a.consumed)
     inactive=zeros(Int,length(START))
     connected=true
@@ -47,8 +51,10 @@ function trial(herd,seconds;pulse=true,trace=nothing)
             end
             if trace!==nothing && (t<WINDOW || t%TRACE_INTERVAL==0)
                 o=observations[i]
-                println(trace,join((t,Char('A'+i-1),a.x[i],a.z[i],H.STATES[a.state[i]],
-                    a.energy[i],o.nearby,o.direct,o.heard,o.watch,herd.calling[i]),','))
+                rumen=herd.rumens[i]
+                println(trace,join((t,Char('A'+i-1),a.x[i],a.z[i],Deer.STATES[a.state[i]],
+                    a.energy[i],o.nearby,o.direct,o.heard,o.watch,herd.calling[i],
+                    a.gut[i],rumen.fine,rumen.downstream,a.consumed[i]-previous_intake[i]),','))
             end
         end
         # Compare spacing and co-activity only while the original six are alive.
@@ -59,6 +65,23 @@ function trial(herd,seconds;pulse=true,trace=nothing)
         eating=count(i->a.consumed[i]>previous_intake[i],eachindex(previous_intake))
         intake_ticks+=eating
         intake_pairs+=eating*(eating-1)÷2
+        chewing=count(==(Deer.RUMINATE),a.state)
+        chew_ticks+=chewing
+        chew_pairs+=chewing*(chewing-1)÷2
+        for gut in a.gut
+            fullness=gut/Deer.BODY.gut_limit
+            total_fill+=fullness
+            peak_fill=max(peak_fill,fullness)
+            low_ticks+=fullness<=LOW_FILL
+        end
+        if eating==length(START)-1
+            five_eating+=1
+            one_chewing+=chewing==1
+            if chewing==1 && first_split===nothing
+                first_split=(;t,deer=findfirst(==(Deer.RUMINATE),a.state),
+                             gut=copy(a.gut),fine=getfield.(herd.rumens,:fine))
+            end
+        end
         copyto!(previous_intake,a.consumed)
         for (i,j) in PAIRS
             gap=Deer.distance(Deer.position(a,i),Deer.position(a,j))
@@ -79,11 +102,15 @@ function trial(herd,seconds;pulse=true,trace=nothing)
     end
     w=herd.world
     @assert w.initial+w.grown≈sum(w.grass)+w.eaten && w.eaten≈sum(a.consumed)
+    @assert a.consumed≈a.gut.+a.digested.+getfield.(herd.rumens,:downstream)
     @assert vec(sum(a.counts;dims=2)).+inactive==fill(seconds,length(START))
     (;complete_ticks,span=diameter/complete_ticks,mother_gap=mother_gap/(complete_ticks*length(YOUNG)),
       connected=together/complete_ticks,splits,reunions,graze=graze_pairs/(complete_ticks*length(PAIRS)),
       graze_given_graze=2graze_pairs/max(1,grazing_ticks*(length(START)-1)),
       intake_ticks,intake_given_intake=2intake_pairs/max(1,intake_ticks*(length(START)-1)),
+      chew_ticks,chew_given_chew=2chew_pairs/max(1,chew_ticks*(length(START)-1)),
+      five_eating,one_chewing,first_split,peak_fill,low_ticks,
+      mean_fill=total_fill/(complete_ticks*length(START)),
       rest=rest_pairs/(complete_ticks*length(PAIRS)),meals=sum(a.consumed),
       min_energy=minimum(a.energy),starved=count(!,herd.alive),
       behavior=vec(sum(a.counts;dims=1)),direct,heard,watched,first_response)
@@ -106,7 +133,7 @@ function main(out)
         metrics=run.value
         if seed==first(SEEDS)
             open(joinpath(out,arm.name*".csv"),"w") do io
-                println(io,"tick,deer,x,z,state,energy,nearby,direct,heard,peer_alarm,calling")
+                println(io,"tick,deer,x,z,state,energy,nearby,direct,heard,peer_alarm,calling,gut,fine,downstream,intake")
                 @assert trial(build(),DAY;trace=io)==metrics
             end
         end
@@ -124,7 +151,10 @@ function main(out)
         group=filter(row->row.arm==arm.name,rows)
         avg(key)=sum(getproperty(row,key) for row in group)/length(group)
         println(arm.name," mean ",[(key,round(avg(key);digits=5)) for key in
-            (:span,:mother_gap,:connected,:splits,:reunions,:graze,:graze_given_graze,:intake_given_intake,:rest,:meals,:seconds,:bytes)])
+            (:span,:mother_gap,:connected,:splits,:reunions,:graze,:graze_given_graze,:intake_given_intake,
+             :chew_given_chew,:mean_fill,:peak_fill,:rest,:meals,:seconds,:bytes)])
+        println("totals ",[(key,sum(getproperty(row,key) for row in group)) for key in
+            (:low_ticks,:intake_ticks,:chew_ticks,:five_eating,:one_chewing,:starved)])
         println("direct ",sum(sum(row.direct) for row in group)," additional indirect ",
             sum(length(row.extra) for row in group)," first seed ",group[1].first_response,
             " quiet ",group[1].quiet," behavior ",group[1].behavior)

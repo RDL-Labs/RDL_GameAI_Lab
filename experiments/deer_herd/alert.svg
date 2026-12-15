@@ -230,5 +230,7 @@
 <text x="392" y="520">警戒</text>
 <rect x="472" y="506" width="22" height="16" rx="3" fill="#cb534c"/>
 <text x="502" y="520">逃走</text>
+<rect x="582" y="506" width="22" height="16" rx="3" fill="#9b78be"/>
+<text x="612" y="520">反芻</text>
 <text x="32" y="558">上線は刺激を直接視認した秒、黒丸は警戒声が届いた秒。色はその秒に選んだ行動。</text>
 <text x="32" y="580" font-size="13">行動 seed 20261215　｜　刺激は0〜4秒　｜　下段は警戒声の伝達だけを無効化</text></g></svg>

@@ -17,15 +17,54 @@ const HERD = (companion_gap=4., mother_gap=1.8, mother_weight=3., personal_space
 # One unit of observed activity weight gives half of the maximum social score.
 # Several nearby peers can outweigh quiet rest even at the target energy.
 const CHOICE = (interval=12, graze=5., rest=3.6, hunger_walk=2., regroup=4.,
+                vacancy_drive=.18, ruminate=8.,
                 synchrony=6., half_support=1., vigilance=-2., vigilance_risk=15., flight=-9.,
                 flight_risk=25., crowd=4., attention=4., empty_patch_H=4.)
-# Short trial only. Energy/grass units and digestion use the grazing prototype's
-# scale. No pregnancy, growth or seasonal calibration.
+# Short trial only. Energy/grass units use the grazing prototype's scale.
+# No pregnancy, growth or seasonal calibration.
 const BODY = (target=95., hunger_span=20., energy_limit=100., gut_limit=4.,
-              bite=.025, digestion=.02, yield=3., quiet_cost=.0047,
+              bite=.025, yield=3., quiet_cost=.0047,
               walk_cost=.012, flee_cost=.03, walk_speed=.22, flee_speed=.68)
-const ACTIONS = (H.SEARCH,H.GRAZE,H.REST,H.ALERT,H.FLEE)
+# Deer only. Keep the shared rabbit codes and tables unchanged.
+const STATES = (H.STATES...,"ruminate")
+const RUMINATE = UInt8(length(STATES))
+const ACTIONS = (H.SEARCH,H.GRAZE,H.REST,H.ALERT,H.FLEE,RUMINATE)
 const Point = NTuple{2,Float64}
+
+# Provisional LW scale. Chew about one bite per four seconds. Fractions per
+# second on the starting pools: at 1 coarse + 1 fine the eventual yield
+# (.00025 + .0009 + .00045) * 3 roughly covers one quiet second.
+const RUMEN = (chew=.00625, coarse_fermentation=.00025, fine_fermentation=.0009,
+               passage=.00045, absorption=.0025)
+Base.@kwdef mutable struct Rumen
+    fine::Float64 = 0.       # Part of a.gut, the rest is coarse grass.
+    downstream::Float64 = 0. # Left the rumen, not yet credited to a.energy.
+end
+
+# Fermentation continues during every activity. Fine particles can also leave
+# the store. Neither passage nor chewing by itself delivers energy.
+function digest!(a,i,rumen)
+    coarse=max(0.,a.gut[i]-rumen.fine)
+    fermented_coarse=coarse*RUMEN.coarse_fermentation
+    fermented_fine=rumen.fine*RUMEN.fine_fermentation
+    passed=rumen.fine*RUMEN.passage
+    absorbed=rumen.downstream*RUMEN.absorption
+    rumen.downstream+=passed-absorbed
+    rumen.fine-=fermented_fine+passed
+    a.gut[i]=(coarse-fermented_coarse)+rumen.fine
+    digested=fermented_coarse+fermented_fine+absorbed
+    a.digested[i]+=digested
+    a.energy[i]=min(BODY.energy_limit,a.energy[i]+BODY.yield*digested)
+end
+
+function feeding_pressure(energy,gut)
+    vacancy=clamp(1-gut/BODY.gut_limit,0.,1.)
+    deficit=clamp((BODY.target-energy)/BODY.hunger_span,0.,1.)
+    # Capacity makes intake possible even at target energy. Energy deficit
+    # increases the urge to graze but cannot make a full rumen hold more.
+    drive=vacancy*(CHOICE.vacancy_drive+(1-CHOICE.vacancy_drive)*deficit)
+    (;vacancy,drive)
+end
 
 Base.@kwdef mutable struct Attention
     risk::Float64 = 0.
@@ -41,6 +80,7 @@ mutable struct Herd
     animals::H.Animals
     mother::Vector{Int}
     attention::Vector{Attention}
+    rumens::Vector{Rumen}
     gaze::Vector{Float64}
     alive::BitVector
     calling::BitVector
@@ -59,11 +99,11 @@ function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchro
     n>0 && length(mothers)==n || throw(ArgumentError("one mother index per deer"))
     all(i->0<=mothers[i]<=n && mothers[i]!=i,1:n) || throw(ArgumentError("mother index"))
     world,animals=build_habitat(scene,positions;seed=habitat_seed)
-    # H.build's historical counter has five columns, ALERT is the sixth code.
-    animals.counts=zeros(Int,n,length(H.STATES))
+    animals.counts=zeros(Int,n,length(STATES))
     rng=Xoshiro(seed)
     animals.heading .= 2pi .* rand(rng,n)
-    Herd(world,animals,collect(Int,mothers),[Attention() for _ in 1:n],copy(animals.heading),
+    Herd(world,animals,collect(Int,mothers),[Attention() for _ in 1:n],
+         [Rumen() for _ in 1:n],copy(animals.heading),
          trues(n),falses(n),falses(n),rng,0,bonds,synchrony,zeros(length(world.grass)),
          zeros(length(world.grass)),Int[])
 end
@@ -89,8 +129,8 @@ function observe(herd,i,stimulus,light)
     away=direct ? unit((origin.-stimulus)...) : (0.,0.)
     contact=nothing
     pull=pushaway=alignment=(0.,0.)
-    peer_weight=heard=watch=feeding=resting=walking=0.
-    nearby=0
+    peer_weight=heard=watch=feeding=resting=walking=ruminating=0.
+    nearby=grazers_seen=0
     for j in eachindex(a.x)
         (i==j || !herd.alive[j]) && continue
         point=position(a,j)
@@ -121,30 +161,32 @@ function observe(herd,i,stimulus,light)
             walking+=weight
         elseif detail && a.state[j]==H.GRAZE
             feeding+=weight
+            grazers_seen+=1
         elseif detail && a.state[j]==H.REST
             resting+=weight
+        elseif detail && a.state[j]==RUMINATE
+            ruminating+=weight
         end
     end
     scale=1/max(peer_weight,eps())
     grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
     (;direct,danger,away,heard,nearby,contact,grass,pushaway,pull=pull.*scale,
-      alignment=alignment.*scale,walking,feeding,resting,watch=watch*scale)
+      alignment=alignment.*scale,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
 end
 
 # Shared social influence for ordinary activities. Evidence comes from local
 # observations, not herd size. Preserve body, terrain, and danger gradients.
-function routine_support(obs,energy_forecast,availability,risk)
-    evidence=obs.walking+obs.feeding+obs.resting
+function routine_support(obs,vacancy,availability,risk)
+    evidence=obs.walking+obs.feeding+obs.resting+obs.ruminating
     gain=CHOICE.synchrony*(1-risk)/(CHOICE.half_support+evidence)
-    room=clamp((BODY.energy_limit-energy_forecast)/(BODY.energy_limit-BODY.target),0.,1.)
-    (;walking=gain*obs.walking,feeding=gain*obs.feeding*availability*room,
-      resting=gain*obs.resting)
+    (;walking=gain*obs.walking,feeding=gain*obs.feeding*availability*vacancy,
+      resting=gain*obs.resting,ruminating=gain*obs.ruminating)
 end
 
 function choose_activity(scores,draw)
     probabilities=H.relational_score_distribution(scores)
     choice=1
-    while choice<length(ACTIONS) && draw>probabilities[choice]
+    while choice<length(scores) && draw>probabilities[choice]
         draw-=probabilities[choice]
         choice+=1
     end
@@ -173,29 +215,35 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
     else
         att.escape=att.escape.*SENSE.risk_retention
     end
-    hunger=clamp((BODY.target-a.energy[i]-BODY.yield*a.gut[i])/BODY.hunger_span,0.,1.)
+    feeding=feeding_pressure(a.energy[i],a.gut[i])
+    coarse=max(0.,a.gut[i]-herd.rumens[i].fine)
     crowd=hypot(obs.pushaway...)
     readiness=herd.synchrony ? obs.watch : 0.
     reconsider=mod(herd.tick+i,CHOICE.interval)==0 || herd.tick==0 ||
         obs.direct || echo>0 || readiness>0 || a.state[i] in (H.ALERT,H.FLEE) ||
-        (a.state[i]==H.GRAZE && obs.grass<BODY.bite) || herd.moved[i] && crowd>0
+        (a.state[i]==H.GRAZE && (obs.grass<BODY.bite || a.gut[i]>=BODY.gut_limit)) ||
+        (a.state[i]==RUMINATE && coarse<=0) || herd.moved[i] && crowd>0
     state=a.state[i]
     if reconsider
         grazing_H=att.empty_patch==a.current_cell[i] ? att.grazing_H : 0.
         availability=min(1.,obs.grass/BODY.bite,max(0.,BODY.gut_limit-a.gut[i])/BODY.bite)
-        energy_forecast=a.energy[i]+BODY.yield*a.gut[i]
-        social=herd.synchrony ? routine_support(obs,energy_forecast,availability,att.risk) :
-            (walking=0.,feeding=0.,resting=0.)
-        scores=[CHOICE.hunger_walk*hunger + CHOICE.regroup*hypot(pull...) +
+        social=herd.synchrony ? routine_support(obs,feeding.vacancy,availability,att.risk) :
+            (walking=0.,feeding=0.,resting=0.,ruminating=0.)
+        scores=[CHOICE.hunger_walk*feeding.drive + CHOICE.regroup*hypot(pull...) +
                     CHOICE.crowd*crowd + social.walking,
-                CHOICE.graze*hunger*availability + social.feeding - grazing_H,
-                CHOICE.rest*(1-hunger) + social.resting,
+                CHOICE.graze*feeding.drive*availability + social.feeding - grazing_H,
+                CHOICE.rest*(1-feeding.drive) + social.resting,
                 CHOICE.vigilance + CHOICE.vigilance_risk*att.risk + CHOICE.attention*readiness,
                 CHOICE.flight + CHOICE.flight_risk*att.risk*hypot(att.escape...)]
+        # Only offer chewing when there are coarse particles. A visible
+        # chewing posture supplies no information about another animal's fill.
+        if coarse>0
+            push!(scores,CHOICE.ruminate*coarse/BODY.gut_limit + social.ruminating)
+        end
         state=choose_activity(scores,draw)
         # Immutable evidence only. A local comparison can reuse the same draw
         # without making another observation or advancing the simulation RNG.
-        on_choice===nothing || on_choice(i,state,draw,Tuple(scores),social,hunger)
+        on_choice===nothing || on_choice(i,state,draw,Tuple(scores),social,feeding.drive)
     end
     heading=a.heading[i]
     if state==H.FLEE && hypot(att.escape...)>0
@@ -211,7 +259,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
         end
         direction=(cos(heading),sin(heading)).+HERD.attraction.*pull.+
             HERD.separation.*obs.pushaway.+(herd.synchrony ? HERD.alignment : 0.).*obs.alignment.+
-            HERD.forage_pull.*hunger.*forage
+            HERD.forage_pull.*feeding.drive.*forage
         heading=atan(direction[2],direction[1])+HERD.turn_noise*turn
     end
     request=state==H.GRAZE ? min(BODY.bite,max(0.,BODY.gut_limit-a.gut[i])) : 0.
@@ -235,6 +283,9 @@ function execute!(herd,i,plan)
         att=herd.attention[i]
         att.empty_patch=k
         att.grazing_H=CHOICE.empty_patch_H*(1-taken/plan.request)
+    elseif plan.state==RUMINATE
+        rumen=herd.rumens[i]
+        rumen.fine=min(a.gut[i],rumen.fine+RUMEN.chew)
     elseif plan.state in (H.SEARCH,H.FLEE)
         speed=plan.state==H.FLEE ? BODY.flee_speed : BODY.walk_speed
         cost=plan.state==H.FLEE ? BODY.flee_cost : BODY.walk_cost
@@ -270,10 +321,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         draw=rand(herd.rng)
         turn=2rand(herd.rng)-1
         herd.alive[i] || return nothing
-        digested=min(a.gut[i],BODY.digestion)
-        a.gut[i]-=digested
-        a.digested[i]+=digested
-        a.energy[i]=min(BODY.energy_limit,a.energy[i]+BODY.yield*digested)
+        digest!(a,i,herd.rumens[i])
         # Same RNG budget in all arms, regardless of actions or visibility.
         plan=plan!(herd,i,observations[i],draw,turn;on_choice)
         if plan.request>0
