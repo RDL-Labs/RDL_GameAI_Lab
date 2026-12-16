@@ -413,7 +413,7 @@ function young_gaze_offset(att,origin,scan,tick,weight)
     unseen_count==0 ? 0. : weight*(1-att.risk)*offset/unseen_count
 end
 
-function execute!(herd,i,plan)
+function execute!(herd,i,plan,island=nothing)
     w=herd.world
     a=herd.animals
     a.state[i]=plan.state
@@ -439,9 +439,12 @@ function execute!(herd,i,plan)
         origin=position(a,i)
         direction=(cos(plan.heading),sin(plan.heading))
         next_point=origin.+speed.*direction
-        if H.configured_rabbit_terrain_wet(w,origin,next_point)
+        if island===nothing ? H.configured_rabbit_terrain_wet(w,origin,next_point) :
+                             island_wet(w,origin,next_point)
             next_point=origin.+min(speed,H.RABBIT_TERRAIN.water_speed).*direction
             cost*=H.RABBIT_TERRAIN.water_cost_multiplier
+        elseif island!==nothing
+            cost*=island_land_cost(island,a.current_cell[i])
         end
         herd.moved[i]=H.rabbit_land_step!(w,a,i,next_point,herd.obstacle_grid)
         if !herd.moved[i]
@@ -466,7 +469,7 @@ end
 
 """Advance one LW second. Optional flight_mode: :legacy, :ready or :sync."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
-               silhouette_scale=1.,flight_mode=:legacy)
+               silhouette_scale=1.,flight_mode=:legacy,island=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -488,7 +491,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     end
     H.allocate_grass!(herd.world,herd.demand,herd.ratio,herd.active)
     for i in eachindex(plans)
-        plans[i]===nothing || execute!(herd,i,plans[i])
+        plans[i]===nothing || execute!(herd,i,plans[i],island)
     end
     for k in herd.active
         herd.demand[k]=0.
@@ -496,4 +499,5 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     herd.tick+=1
     observations
 end
+include("deer_island.jl")
 end

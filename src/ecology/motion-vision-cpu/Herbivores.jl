@@ -53,12 +53,20 @@ function build(spec; seed=20261005, grass_scale=1.,rich=false,obstacle_grid=noth
     nx=round(Int,(xmax-xmin)/2); nz=round(Int,(zmax-zmin)/2); n=nx*nz
     objects=[RDLMigrationProbe.Circle(Float64(o.x),Float64(o.z),Float64(o.radius)) for o in vcat(collect(s.obstacles),collect(s.low_obstacles)) if !hasproperty(o,:solid) || o.solid]
     w=World(xmin,zmin,xmax,zmax,2.,nx,nz,land.phase,zeros(UInt8,n),falses(n),zeros(n),zeros(n),zeros(Int,n),objects,rich ? NamedTuple[(x=Float64(o.x),z=Float64(o.z),radius=Float64(o.radius),height=Float64(o.height),color=UInt8(something(findfirst(==(o.color),WorldFeatures.COLORS),0)),kind=o.kind) for o in vcat(collect(s.obstacles),collect(s.low_obstacles))] : NamedTuple[],rich ? WorldFeatures.grass_traits(nx,nz;seed) : nothing,0.,0.,0.,nothing,Bool(get(get(s,:wildlife,NamedTuple()),:boundary_gradient,false)))
-    get(land,:island,false) && mark_ocean!(w)
+    # Optional precomputed surface for the seasonal deer island (same cell order).
+    surface=get(land,:surface_grid,nothing)
+    if surface===nothing
+        get(land,:island,false) && mark_ocean!(w)
+    else
+        size(surface)==(nx,nz) || throw(DimensionMismatch("surface grid vs LW extent"))
+        copyto!(w.material,vec(surface))
+    end
     obstacle_grid===nothing || index_obstacles!(obstacle_grid,w.obstacles)
     rng=MersenneTwister(seed)
     for k in 1:n
         w.material[k]==OCEAN && continue
-        p=center(w,k); m=material(w.phase,p...); w.material[k]=m
+        p=center(w,k); m=surface===nothing ? material(w.phase,p...) : w.material[k]
+        w.material[k]=m
         w.walkable[k]=m!=WATER && (obstacle_grid===nothing ?
             !any(o->hypot(p[1]-o.x,p[2]-o.z)<=o.radius+.25,w.obstacles) :
             segment_clear(w.obstacles,p,p,.25,obstacle_grid))

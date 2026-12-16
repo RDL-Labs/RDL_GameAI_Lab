@@ -6,13 +6,18 @@ const FAMILY_OFFSETS=((0,0),(0,4),(0,-5),(0,12),(6,-12),(-12,2),(-12,6),(-12,-7)
 const VOICE_SHIFTS=(0.,-.1,.1,-.2,.2,-.05,.05,-.15,.15,.24)
 const WALK_TRIAL=(seed=first(SEEDS),days=3,attractions=(3.2,2.4,1.6))
 
-function island_cohort(attraction,collective_walk)
+function island_family_inputs()
     positions=[p.+offset for offset in FAMILY_OFFSETS for p in START]
     family_size=length(START)
     families=eachindex(FAMILY_OFFSETS)
     mothers=[m==0 ? 0 : m+(f-1)*family_size for f in families for m in MOTHERS]
     young=[(f-1)*family_size+i for f in families for i in YOUNG]
     voices=[i in (2,3) ? TIMBRES[i]+VOICE_SHIFTS[f] : TIMBRES[i] for f in families for i in eachindex(START)]
+    (;positions,mothers,young,voices)
+end
+
+function island_cohort(attraction,collective_walk)
+    (;positions,mothers,young,voices)=island_family_inputs()
     herd=Deer.build(deer_scene(DEFAULT_SIDE),positions,mothers;seed=WALK_TRIAL.seed,
         indexed=true,young,attraction,collective_walk)
     restore_central_grass!(herd.world,WALK_TRIAL.seed)
