@@ -306,7 +306,7 @@ function flight_response(att,obs,synchrony)
     (;bearing,watch=watch*(1-att.risk),urge)
 end
 
-function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing)
+function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=nothing)
     a=herd.animals
     att=herd.attention[i]
     obs.motion===nothing || (att.walk_trend=obs.motion.trend)
@@ -342,6 +342,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing)
     coarse=max(0.,a.gut[i]-herd.rumens[i].fine)
     crowd=hypot(obs.pushaway...)
     flight=flight_response(att,obs,herd.synchrony)
+    rut_interest=rut_cue===nothing ? 0. : rut_cue.signal*(1-att.risk)
     reconsider=mod(herd.tick+i,CHOICE.interval)==0 || herd.tick==0 ||
         (acoustic!==nothing && calls.matched_at[i]==herd.tick) ||
         obs.direct || echo>0 || flight.watch>0 ||
@@ -361,6 +362,9 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing)
                 CHOICE.rest*(1-feeding.drive) + social.resting,
                 CHOICE.vigilance + CHOICE.vigilance_risk*att.risk + CHOICE.attention*flight.watch,
                 CHOICE.flight + flight.urge]
+        if rut_interest>0
+            scores[1]+=DEER_SCENT.walk_score*rut_interest
+        end
         # Only offer chewing when there are coarse particles. A visible
         # chewing posture supplies no information about another animal's fill.
         if coarse>0
@@ -388,6 +392,9 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing)
             HERD.forage_pull.*feeding.drive.*forage
         if migration!==nothing
             direction=direction.+migration_pull(migration,i,position(a,i),obs,feeding,att,a.current_cell[i])
+        end
+        if rut_interest>0
+            direction=direction.+(DEER_SCENT.pull*rut_interest).*rut_cue.direction
         end
         heading=atan(direction[2],direction[1])+HERD.turn_noise*turn
     end
@@ -476,13 +483,15 @@ function execute!(herd,i,plan,island=nothing,migration=nothing)
     herd.gaze[i]=P.turn_gaze(herd.gaze[i],desired)
 end
 
-"""Advance one LW second. Optional flight_mode: :legacy, :ready or :sync."""
+"""Advance one LW second. Optional flight_mode: :legacy, :ready or :sync.
+Pass the same configured_deer_rut state each step to enable reproductive scent."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
-               silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing)
+               silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
     empty!(herd.active)
+    rut===nothing || sense_rut!(rut,herd)
     observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale,flight_mode) : nothing for i in eachindex(a.x)]
     plans=map(eachindex(a.x)) do i
         draw=rand(herd.rng)
@@ -490,7 +499,8 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         herd.alive[i] || return nothing
         digest!(a,i,herd.rumens[i])
         # Same RNG budget in all arms, regardless of actions or visibility.
-        plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration)
+        rut_cue=rut===nothing ? nothing : rut.noses[i].cue
+        plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,rut_cue)
         if plan.request>0
             k=a.current_cell[i]
             herd.demand[k]==0 && push!(herd.active,k)
@@ -510,4 +520,5 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
 end
 include("deer_island.jl")
 include("deer_migration.jl")
+include("deer_rut.jl")
 end

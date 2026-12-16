@@ -1,0 +1,35 @@
+# 暫定固定。鹿の局所試験だけで、個別の発情開始秒と雄の繁殖欲求を外から指定。
+# step! の rut=nothing が既定。将来は季節、成熟、身体収支から更新する。
+# 発情に伴う匂いの相対値のみ。通常の体臭は含めない。行動の強制はしない。
+# 1 LW日ずつ2日前、前日、当日。翌日中に線形減衰。測定値ではない。
+const DEER_RUT_PHASE=(early=.2,eve=.5,peak=1.,fade_days=1)
+function configured_deer_emission(tick,start_tick)
+    rule=DEER_RUT_PHASE
+    offset=(tick-start_tick)/ISLAND_YEAR.seconds
+    offset< -2 && return 0.
+    offset< -1 && return rule.early
+    offset<0 && return rule.eve
+    offset<1 && return rule.peak
+    rule.peak*max(0.,1-(offset-1)/rule.fade_days)
+end
+
+# 雌は ID => 開始tick、雄は ID => 欲求（0〜1）。未指定の鹿には作用しない。
+# 出力先は outputs/deer-rut/results.json。時刻・役割は世界側だけが参照する。
+function configured_deer_rut(herd;does=(),stags=(),bearings=true)
+    n=length(herd.alive)
+    starts=Union{Nothing,Int}[nothing for _ in 1:n]
+    drives=zeros(n)
+    assigned=falses(n)
+    for (id,start) in does
+        id isa Integer && 1<=id<=n && !assigned[id] && start isa Integer || throw(ArgumentError("invalid doe or onset"))
+        assigned[id]=true
+        starts[id]=start
+    end
+    for (id,drive) in stags
+        id isa Integer && 1<=id<=n && !assigned[id] && drive isa Real && 0<=drive<=1 || throw(ArgumentError("invalid stag or drive"))
+        assigned[id]=true
+        drives[id]=drive
+    end
+    # bearings=false は局所比較用。強度による歩行意欲だけを残す。
+    RutScent(starts,drives,RutMarks(),[RutNose() for _ in 1:n],bearings)
+end

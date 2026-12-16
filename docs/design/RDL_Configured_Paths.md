@@ -1,5 +1,7 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-16 [鹿の残り香探索](../../experiments/deer_herd/README.md#rut)の[暫定固定入力](../../src/lw/configured_paths/deer_rut.jl)。`configured_deer_rut` で雌ごとの発情開始秒と雄ごとの欲求を指定し、鹿の `step!` に同じ `rut` を毎秒渡す時だけ作用する。既定は `nothing`。将来は季節・成熟・身体収支から決める。歩行の選択と方向に近傍の残り香を加味する。実験では初期の痕跡を作るため、雄の登場前だけ警戒刺激を加える。比較用に残り香の経過時間、新しい痕跡の有無、方角の利用を切り替え、`outputs/deer-rut/results.json` に条件と視認を記録する。
+
 2026-12-16 鹿の[季節移動の局所試験](../../experiments/deer_herd/README.md#migration)だけで[暫定固定の誘導](../../src/lw/configured_paths/deer_migration.jl)を使う。通常の鹿・季節島では無効。`migration_run` は年を四等分した季節の手掛かりを全頭に与え、`guide`（既定 `nothing`）指定時だけ教材座標と現在地から通常歩行の向きに加点する。季節の手掛かりは将来、日長・植生の変化などの観測に置換する。初年度100%、翌年50%、以降は教材を消す。研修期間の誘導はいずれ経験個体への追従に置換したい。歩行選択、逃走、報酬を上書きしない。季節別の採食場所は本人の移動と摂取から作る。比較時は `use_memory=false` で想起だけを外せる。誘導率・想起・採食・到達は `migration.json`、片方の場所記憶を消す対照操作は `transfer.json` の条件別に記録する。
 
 2026-12-15 鹿の局所試験では[対象範囲を設定した捕食者](../../src/lw/configured_paths/deer_predator.jl)を仮置きする。

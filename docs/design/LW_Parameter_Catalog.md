@@ -2,6 +2,9 @@
 
 ## 鹿の群れ（2026-12-15、局所）
 
+- [鹿の繁殖期の残り香](../../experiments/deer_herd/README.md#rut)（2026-12-16）。[DEER_RUT_PHASE](../../src/lw/configured_paths/deer_rut.jl) は個体別の発情開始からの相対日で、2日前0.2、前日0.5、当日1、翌日は1から0へ線形に減衰、他は0。雄の欲求は0〜1。季節や身体に連動させるまでの試験入力。
+- [DEER_SCENT](../../src/ecology/lw_grazing/deer_rut.jl) は4 LW四方の区画ごとに最強の痕跡1点。逃走速度から5 LW秒ごとに記録、1日の1/4（4,320秒）で消失。8 LW未満で検知し、鮮度と距離で線形に減衰。2.64 LW以内でその雄の反応を抑え、離れてから120秒で回復。通常歩行の選択に最大4、方向に最大1.6を既存の合流・接近係数から借用。危険度1でどちらも0。いずれも暫定値。
+
 - [季節移動の局所試験](../../experiments/deer_herd/README.md#migration)（2026-12-16）。[DEER_PLACE](../../src/ecology/lw_grazing/deer_migration.jl) は半径64 LW以内の最寄りの採食場所に実摂取量をまとめる。各個体が今季に保持する場所は最大16、満杯なら最小の場所を置換。季節末に摂取量最大の1か所を次の同じ季節に残す。想起の強さは最大0.32、安静1日分の草量で半分。中心から64 LW以内は距離に比例して弱まる。空腹・現在の草不足・直近の不成立Hの最大値から作用を20〜100%に調整し、危険度で弱める。
 - [DEER_MIGRATION_GUIDE](../../src/lw/configured_paths/deer_migration.jl) は明示した教材への強さ0.36、経過年倍率1・0.5・以後0。春夏と秋冬で切替。行き先、母子の初期間隔、評価半径は [MIGRATION_TRIAL](../../experiments/deer_herd/migration.jl)。実験用の仮値で、実際の鹿の測定値ではない。
 
