@@ -39,8 +39,11 @@ end
 # 通常は step! の encounters=nothing で無効。将来は観測特徴からの照合に置き換える。
 # 雄に渡すのは詳細視認の有無だけ。発情時刻、雌の位置、個体番号は記憶に渡さない。
 # recall=false は学習のみ、cool_visits=false は再訪による減衰を切る比較用。
-# 出力は outputs/deer-rut-visit/results.json。
-function configured_deer_encounters(rut;recall=true,cool_visits=true)
+# search_H=true は地点ごとの見込み差を使う局所試験。既定は前回の再訪のみ。
+# fade_expansion=false は外向き勾配を持続させる比較。地点Hはどちらも保持。
+# 出力は outputs/deer-rut-visit/results.json と outputs/deer-rut-visit-h/results.json。
+function configured_deer_encounters(rut;recall=true,cool_visits=true,search_H=false,fade_expansion=true)
     does=BitVector(start!==nothing for start in rut.starts)
-    DeerEncounters(does,rut.drives,[EncounterHistory() for _ in rut.drives],recall,cool_visits)
+    DeerEncounters(does,rut.drives,[EncounterHistory() for _ in rut.drives],recall,cool_visits,
+        search_H,fade_expansion)
 end

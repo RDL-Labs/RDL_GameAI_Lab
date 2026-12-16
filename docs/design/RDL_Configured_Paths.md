@@ -1,5 +1,9 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-16 [雄鹿の再訪と地点H](../../experiments/deer_herd/README.md#rut-visit-h)。既存の雌の識別と場外待機・再登場をそのまま使用。`configured_deer_encounters(rut; search_H=true)` で地点の見込み差を有効にする（既定無効）。雌の実際の不在や復帰予定は渡さない。Hの手掛かりは本人の観測と推定位置。探索方向の強制は行わない。出力は `outputs/deer-rut-visit-h/results.json`。
+
+地点Hを使う場合は `fade_expansion=true` が既定。外向きの勾配だけを時間で弱め、地点Hは残す。`false` は外向き勾配を持続させる比較用。どちらも通常の歩行の候補に作用し、再訪・離脱を強制しない。
+
 2026-12-16 [雄鹿の遭遇場所の局所試験](../../experiments/deer_herd/README.md#rut-visit)。[configured_deer_encounters(rut)](../../src/lw/configured_paths/deer_rut.jl) で指定した外見を詳細視野で雌と認識する仮設定。通常は `encounters=nothing`。雄は識別の有無と自身の実移動量を使う。匂いの指定は独立。明示した時の既定は想起あり・再訪で一時減衰あり。`recall=false` で記録だけにし、`cool_visits=false` で再訪による減衰を外す。実験側で雌を場外に置く間だけ移動・身体更新を止め、雄の帰着と無関係に再登場時刻を指定する。将来は外見の照合と群れ自身の移動で置き換える。出力は `outputs/deer-rut-visit/results.json`。
 
 2026-12-16 [雄の匂いの時間比較](../../experiments/deer_herd/README.md#rut-time)を追加。`rut` と方角が有効な時は既定で使い、`configured_deer_rut(...;temporal=false)` で空間勾配のみに戻せる。実験の追加対照では、雄が登場する直前の痕跡だけを対象に、付着時刻の順を反転して経過時間の並びの影響を調べる。これは試験用の入力変更で、通常の鹿には使わない。出力は `outputs/deer-rut-time/results.json`。

@@ -17,7 +17,7 @@ function visit_check(herd,encounters)
     @assert Deer.distance(encounters.observers[i].displacement,delta)<1e-8
 end
 
-function visit_morning(seed;separate=true,early_recall=false)
+function visit_morning(seed;separate=true,early_recall=false,search_H=false,fade_expansion=true)
     cfg=RUT_TRIAL
     positions=[VISIT.origin.+offset for offset in VISIT.offsets]
     push!(positions,VISIT.origin)
@@ -27,7 +27,7 @@ function visit_morning(seed;separate=true,early_recall=false)
     # ほかの2頭は試験期間中に発情由来の匂いなし。
     rut=Deer.configured_deer_rut(herd;
         does=Tuple(j=>(j==cfg.source ? DAY : 5*DAY) for j in cfg.group),stags=(cfg.stag=>1.,))
-    encounters=Deer.configured_deer_encounters(rut;recall=early_recall)
+    encounters=Deer.configured_deer_encounters(rut;recall=early_recall,search_H,fade_expansion)
     # No first-day scent. In the paired trials learn only on day 1, so
     # all branches inherit identical hunger, heading, memory, grass and RNG.
     for tick in 0:DAY-1
@@ -55,7 +55,8 @@ function visit_morning(seed;separate=true,early_recall=false)
     (;herd,rut,encounters,site,info=(;seed,eligible,site_gap,gap,visible,stag))
 end
 
-function revisit(initial,arm;seconds=VISIT.seconds)
+function revisit(initial,arm;seconds=VISIT.seconds,search_H=initial.encounters.search_H,
+                 fade_expansion=initial.encounters.fade_expansion,on_visit=nothing)
     arm in VISIT_ARMS || throw(ArgumentError("invalid visit condition"))
     @assert initial.info.eligible
     cfg=RUT_TRIAL
@@ -67,6 +68,8 @@ function revisit(initial,arm;seconds=VISIT.seconds)
     (vacant || late) && (herd.alive[collect(cfg.group)].=false)
     encounters.recall=arm in (:memory,:both,:empty_memory,:empty_persistent,:late_both)
     encounters.cool_visits=arm!=:empty_persistent
+    encounters.search_H=search_H
+    encounters.fade_expansion=fade_expansion
     scent=arm in (:scent,:both,:late_scent,:late_both) ? rut : nothing
     history=encounters.observers[i]
     first_site=first_sight=first_group=first_detail=first_signal=nothing
@@ -76,13 +79,15 @@ function revisit(initial,arm;seconds=VISIT.seconds)
     # BEFORE movement, as for vision, so a later step cannot create a visit.
     for elapsed in 0:seconds-1
         late && elapsed==VISIT.late && (herd.alive[collect(cfg.group)].=true)
-        site_gap=Deer.distance(Deer.position(herd.animals,i),initial.site)
+        before=Deer.position(herd.animals,i)
+        site_gap=Deer.distance(before,initial.site)
         min_gap=min(min_gap,site_gap)
         if site_gap<=VISIT.site
             site_seconds+=1
             first_site===nothing && (first_site=elapsed)
         end
         obs=Deer.step!(herd;encounters,rut=scent,flight_mode=:sync)[i]
+        on_visit===nothing || on_visit(elapsed,before,site_gap,history)
         if scent!==nothing && scent.noses[i].cue.signal>0 && first_signal===nothing
             first_signal=elapsed
         end

@@ -514,7 +514,11 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         # Same RNG budget in all arms, regardless of actions or visibility.
         rut_cue=rut===nothing ? nothing : rut.noses[i].cue
         if encounters!==nothing
-            rut_cue=encounter_cue!(encounters,i,observations[i].doe_seen,herd.tick,rut_cue)
+            obs=observations[i]
+            if encounters.search_H && encounters.recall && encounters.drives[i]>0
+                check_encounter_places!(encounters.observers[i],herd,i,obs,light)
+            end
+            rut_cue=encounter_cue!(encounters,i,obs.doe_seen,herd.tick,rut_cue;nearby=obs.nearby>0)
         end
         plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,rut_cue)
         if plan.request>0
