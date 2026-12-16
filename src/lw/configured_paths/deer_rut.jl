@@ -47,3 +47,19 @@ function configured_deer_encounters(rut;recall=true,cool_visits=true,search_H=fa
     DeerEncounters(does,rut.drives,[EncounterHistory() for _ in rut.drives],recall,cool_visits,
         search_H,fade_expansion)
 end
+
+# 暫定固定。季節島の複数年試験だけで年初に発情開始予定を更新する。通常は呼ばない。
+# 秋の中心日を年1回の基準にし、指定した雌以外は翌年末より先に置く。
+# 視認できる性別、雄の欲求、痕跡、記憶はリセットしない。将来は身体と季節から更新。
+# 年ごとの記録は outputs/deer-rut-years*/days.jsonl。移動や合流は強制しない。
+function configured_deer_island_rut!(rut,source,elapsed_days)
+    year=ISLAND_YEAR
+    elapsed_days>=0 && iszero(elapsed_days%year.days) || throw(ArgumentError("annual onset needs year boundary"))
+    rut.starts[source]===nothing && throw(ArgumentError("emitter must be a doe"))
+    for i in eachindex(rut.starts)
+        rut.starts[i]===nothing && continue
+        offset=i==source ? year.midpoints[3]-1 : 2year.days
+        rut.starts[i]=(elapsed_days+offset)*year.seconds
+    end
+    rut
+end
