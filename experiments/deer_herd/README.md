@@ -11,9 +11,21 @@
 
 1 LW秒ごとに各雄の雌識別の有無、匂いへの反応、地点Hの上昇を集計。12 LW秒ごとに行動前の位置と各雄から詳細視認できる雌のIDを監査用に記録し、識別の有無が本体と一致することを検査する。通常LWでは無効。Julia 1.13.1、1スレッド。出力先は新規ディレクトリを指定する。`STOP` ファイルで翌日開始前に停止できる。
 
+### 巡回の判定
+
+[集計](rut_patrol_audit.jl)・[検査](rut_patrol_audit_checks.jl)。初期群の混合と、雄自身が別の群れへ移ることを分ける。以下はすべて記録後の分析条件。
+
+1. 生きている雌を8 LW以内のつながりでまとめる。雄を介して群れ同士をつながない。同じ雌2頭以上を12秒間隔で11回（両端を含め120 LW秒）連続識別し、最後の時点でその雌が同じ群れにいるときに接触を記録。2群以上が同時に該当したら保留。
+2. 隣り合う接触記録で、前後の群れに共通の雌がおらず、雄自身の変位が22 LWを超えたら移動候補。さらに出発時にも到着先の雌2頭が一緒にいて、到着時にも元の雌2頭が一緒にいることを確認。両方とも他方の時点では雄から22 LWより遠く、接触中の群れから分かれているときだけ、別群への移動と数える。
+3. 連続する移動候補が両方とも上記を満たし、出発と帰着で同じ雌の組、中継でも同じ別の組を確認できた往復を巡回の証拠とする。離れた組と後で再会しただけの例は `recontacts` に分ける。確認できた日の最後の接触同士を比べる集計も併記する。両集計は同じ移動を含み得るので合算しない。
+
+短い立ち寄り、雌1頭への同行、群れの一部と一緒の移動、途中の群れの入れ替わりを含む巡回は見落とし得る。移動の目的はこの測定だけでは分からない。`patrol.json` は移動・再会と年次集計、`sightings.json` は日・雄・雌の順に12秒ごとの識別サンプル数を記録する。
+
 ```sh
 julia --startup-file=no --threads=1 --project=. experiments/deer_herd/rut_patrol_checks.jl
 julia --startup-file=no --threads=1 --project=. experiments/deer_herd/rut_patrol.jl outputs/deer-patrol
+julia --startup-file=no --threads=1 --project=. experiments/deer_herd/rut_patrol_audit_checks.jl
+julia --startup-file=no --threads=1 --project=. experiments/deer_herd/rut_patrol_audit.jl outputs/deer-patrol
 ```
 
 <a id="rut-years"></a>
