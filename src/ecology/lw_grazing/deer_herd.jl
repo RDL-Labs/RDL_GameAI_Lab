@@ -306,7 +306,7 @@ function flight_response(att,obs,synchrony)
     (;bearing,watch=watch*(1-att.risk),urge)
 end
 
-function plan!(herd,i,obs,draw,turn;on_choice=nothing)
+function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing)
     a=herd.animals
     att=herd.attention[i]
     obs.motion===nothing || (att.walk_trend=obs.motion.trend)
@@ -386,6 +386,9 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing)
         direction=(cos(heading),sin(heading)).+herd.attraction.*pull.+
             HERD.separation.*obs.pushaway.+(herd.synchrony ? HERD.alignment : 0.).*obs.alignment.+
             HERD.forage_pull.*feeding.drive.*forage
+        if migration!==nothing
+            direction=direction.+migration_pull(migration,i,position(a,i),obs,feeding,att,a.current_cell[i])
+        end
         heading=atan(direction[2],direction[1])+HERD.turn_noise*turn
     end
     request=state==H.GRAZE ? min(BODY.bite,max(0.,BODY.gut_limit-a.gut[i])) : 0.
@@ -413,7 +416,7 @@ function young_gaze_offset(att,origin,scan,tick,weight)
     unseen_count==0 ? 0. : weight*(1-att.risk)*offset/unseen_count
 end
 
-function execute!(herd,i,plan,island=nothing)
+function execute!(herd,i,plan,island=nothing,migration=nothing)
     w=herd.world
     a=herd.animals
     a.state[i]=plan.state
@@ -427,6 +430,9 @@ function execute!(herd,i,plan,island=nothing)
         taken=plan.request*herd.ratio[k]
         a.gut[i]+=taken
         a.consumed[i]+=taken
+        if migration!==nothing
+            record_bite!(migration.memory[i],migration.displacement[i],taken)
+        end
         att=herd.attention[i]
         att.empty_patch=k
         att.grazing_H=CHOICE.empty_patch_H*(1-taken/plan.request)
@@ -447,6 +453,9 @@ function execute!(herd,i,plan,island=nothing)
             cost*=island_land_cost(island,a.current_cell[i])
         end
         herd.moved[i]=H.rabbit_land_step!(w,a,i,next_point,herd.obstacle_grid)
+        if migration!==nothing && herd.moved[i]
+            migration.displacement[i]=migration.displacement[i].+(position(a,i).-origin)
+        end
         if !herd.moved[i]
             a.blocked[i]+=1
             a.heading[i]+=HERD.obstruction_turn
@@ -469,7 +478,7 @@ end
 
 """Advance one LW second. Optional flight_mode: :legacy, :ready or :sync."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
-               silhouette_scale=1.,flight_mode=:legacy,island=nothing)
+               silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -481,7 +490,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         herd.alive[i] || return nothing
         digest!(a,i,herd.rumens[i])
         # Same RNG budget in all arms, regardless of actions or visibility.
-        plan=plan!(herd,i,observations[i],draw,turn;on_choice)
+        plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration)
         if plan.request>0
             k=a.current_cell[i]
             herd.demand[k]==0 && push!(herd.active,k)
@@ -491,7 +500,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     end
     H.allocate_grass!(herd.world,herd.demand,herd.ratio,herd.active)
     for i in eachindex(plans)
-        plans[i]===nothing || execute!(herd,i,plans[i],island)
+        plans[i]===nothing || execute!(herd,i,plans[i],island,migration)
     end
     for k in herd.active
         herd.demand[k]=0.
@@ -500,4 +509,5 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     observations
 end
 include("deer_island.jl")
+include("deer_migration.jl")
 end
