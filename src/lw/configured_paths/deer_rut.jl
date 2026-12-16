@@ -34,3 +34,13 @@ function configured_deer_rut(herd;does=(),stags=(),bearings=true,temporal=true)
     # temporal=false は従来の空間勾配のみ。方角を使わない場合も時間比較なし。
     RutScent(starts,drives,RutMarks(),[RutNose() for _ in 1:n],bearings,temporal && bearings)
 end
+
+# 暫定固定。鹿の局所比較で、指定した雌の外見を姿勢が読める距離で識別できるとする。
+# 通常は step! の encounters=nothing で無効。将来は観測特徴からの照合に置き換える。
+# 雄に渡すのは詳細視認の有無だけ。発情時刻、雌の位置、個体番号は記憶に渡さない。
+# recall=false は学習のみ、cool_visits=false は再訪による減衰を切る比較用。
+# 出力は outputs/deer-rut-visit/results.json。
+function configured_deer_encounters(rut;recall=true,cool_visits=true)
+    does=BitVector(start!==nothing for start in rut.starts)
+    DeerEncounters(does,rut.drives,[EncounterHistory() for _ in rut.drives],recall,cool_visits)
+end

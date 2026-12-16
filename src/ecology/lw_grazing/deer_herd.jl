@@ -169,7 +169,7 @@ end
 
 # World -> observations. No access to another animal's destination, hunger,
 # threat memory or perception. Calls reveal neither the source of danger nor ID.
-function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
+function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,doe_cues=nothing)
     a=herd.animals
     origin=position(a,i)
     factor=AmbientVision.range_factor(:rabbit,light)
@@ -195,6 +195,7 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
     runner_sum=(0.,0.)
     runner_weight=0.
     nearby=grazers_seen=0
+    doe_seen=false
     for j in eachindex(a.x)
         (i==j || !herd.alive[j]) && continue
         point=position(a,j)
@@ -213,6 +214,9 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
         nearby+=1
         direction=unit((point.-origin)...)
         detail=gap<=SENSE.detail_range*factor
+        if detail && doe_cues!==nothing && doe_cues[j]
+            doe_seen=true
+        end
         mother=herd.bonds && detail && herd.mother[i]==j
         mother && (contact=point)
         if herd.bonds && detail && herd.mother[j]==i
@@ -259,10 +263,11 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy)
     runners=runner_sum./(CHOICE.half_support+runner_weight)
     motion=collective ? collective_motion(herd.attention[i].walk_trend,alignment,peer_weight) : nothing
     observed_alignment=motion===nothing ? alignment.*scale : motion.alignment
-    (;direct,danger,away,heard,nearby,contact,young_contacts,voice_level,voice_cue,
+    observed=(;direct,danger,away,heard,nearby,contact,young_contacts,voice_level,voice_cue,
       flight_mode,prepared,runners,runner_weight,
       grass,pushaway,pull=pull.*scale,motion,
       alignment=observed_alignment,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
+    doe_cues===nothing ? observed : (;observed...,doe_seen)
 end
 
 # Shared social influence for ordinary activities. Evidence comes from local
@@ -423,7 +428,7 @@ function young_gaze_offset(att,origin,scan,tick,weight)
     unseen_count==0 ? 0. : weight*(1-att.risk)*offset/unseen_count
 end
 
-function execute!(herd,i,plan,island=nothing,migration=nothing)
+function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothing)
     w=herd.world
     a=herd.animals
     a.state[i]=plan.state
@@ -463,6 +468,10 @@ function execute!(herd,i,plan,island=nothing,migration=nothing)
         if migration!==nothing && herd.moved[i]
             migration.displacement[i]=migration.displacement[i].+(position(a,i).-origin)
         end
+        if encounters!==nothing && herd.moved[i]
+            history=encounters.observers[i]
+            history.displacement=history.displacement.+(position(a,i).-origin)
+        end
         if !herd.moved[i]
             a.blocked[i]+=1
             a.heading[i]+=HERD.obstruction_turn
@@ -484,15 +493,19 @@ function execute!(herd,i,plan,island=nothing,migration=nothing)
 end
 
 """Advance one LW second. Optional flight_mode: :legacy, :ready or :sync.
-Pass the same configured_deer_rut state each step to enable reproductive scent."""
+Pass the same configured_deer_rut state each step for scent and/or
+configured_deer_encounters state for visual encounter memory."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
-               silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing)
+               silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing,
+               encounters=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
+    doe_cues=encounters===nothing ? nothing : encounters.does
+    doe_cues===nothing || length(doe_cues)==length(a.x) || throw(DimensionMismatch("encounter roster differs from herd"))
     empty!(herd.active)
     rut===nothing || sense_rut!(rut,herd)
-    observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale,flight_mode) : nothing for i in eachindex(a.x)]
+    observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale,flight_mode,doe_cues) : nothing for i in eachindex(a.x)]
     plans=map(eachindex(a.x)) do i
         draw=rand(herd.rng)
         turn=2rand(herd.rng)-1
@@ -500,6 +513,9 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         digest!(a,i,herd.rumens[i])
         # Same RNG budget in all arms, regardless of actions or visibility.
         rut_cue=rut===nothing ? nothing : rut.noses[i].cue
+        if encounters!==nothing
+            rut_cue=encounter_cue!(encounters,i,observations[i].doe_seen,herd.tick,rut_cue)
+        end
         plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,rut_cue)
         if plan.request>0
             k=a.current_cell[i]
@@ -510,7 +526,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     end
     H.allocate_grass!(herd.world,herd.demand,herd.ratio,herd.active)
     for i in eachindex(plans)
-        plans[i]===nothing || execute!(herd,i,plans[i],island,migration)
+        plans[i]===nothing || execute!(herd,i,plans[i],island,migration,encounters)
     end
     for k in herd.active
         herd.demand[k]=0.
@@ -521,4 +537,5 @@ end
 include("deer_island.jl")
 include("deer_migration.jl")
 include("deer_rut.jl")
+include("deer_encounters.jl")
 end

@@ -1,5 +1,7 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-16 [雄鹿の遭遇場所の局所試験](../../experiments/deer_herd/README.md#rut-visit)。[configured_deer_encounters(rut)](../../src/lw/configured_paths/deer_rut.jl) で指定した外見を詳細視野で雌と認識する仮設定。通常は `encounters=nothing`。雄は識別の有無と自身の実移動量を使う。匂いの指定は独立。明示した時の既定は想起あり・再訪で一時減衰あり。`recall=false` で記録だけにし、`cool_visits=false` で再訪による減衰を外す。実験側で雌を場外に置く間だけ移動・身体更新を止め、雄の帰着と無関係に再登場時刻を指定する。将来は外見の照合と群れ自身の移動で置き換える。出力は `outputs/deer-rut-visit/results.json`。
+
 2026-12-16 [雄の匂いの時間比較](../../experiments/deer_herd/README.md#rut-time)を追加。`rut` と方角が有効な時は既定で使い、`configured_deer_rut(...;temporal=false)` で空間勾配のみに戻せる。実験の追加対照では、雄が登場する直前の痕跡だけを対象に、付着時刻の順を反転して経過時間の並びの影響を調べる。これは試験用の入力変更で、通常の鹿には使わない。出力は `outputs/deer-rut-time/results.json`。
 
 2026-12-16 [鹿の残り香探索](../../experiments/deer_herd/README.md#rut)の[暫定固定入力](../../src/lw/configured_paths/deer_rut.jl)。`configured_deer_rut` で雌ごとの発情開始秒と雄ごとの欲求を指定し、鹿の `step!` に同じ `rut` を毎秒渡す時だけ作用する。既定は `nothing`。将来は季節・成熟・身体収支から決める。歩行の選択と方向に近傍の残り香を加味する。実験では初期の痕跡を作るため、雄の登場前だけ警戒刺激を加える。比較用に残り香の経過時間、新しい痕跡の有無、方角の利用を切り替え、`outputs/deer-rut/results.json` に条件と視認を記録する。

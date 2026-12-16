@@ -22,19 +22,24 @@ struct SeasonalMemory
 end
 SeasonalMemory()=SeasonalMemory(fill(nothing,4),FeedingPlace[])
 
-function record_bite!(memory,where_eaten,amount)
-    amount>0 || return
-    cfg=DEER_PLACE
-    places=memory.current
+function nearest_place(places,point,radius)
     nearest=0
-    gap=cfg.radius
+    gap=radius
     for i in eachindex(places)
-        d=distance(places[i].centre,where_eaten)
+        d=distance(places[i].centre,point)
         if d<=gap
             nearest=i
             gap=d
         end
     end
+    nearest
+end
+
+function record_bite!(memory,where_eaten,amount)
+    amount>0 || return
+    cfg=DEER_PLACE
+    places=memory.current
+    nearest=nearest_place(places,where_eaten,cfg.radius)
     if nearest!=0
         place=places[nearest]
         place.food+=amount
