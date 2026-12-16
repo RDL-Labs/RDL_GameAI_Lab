@@ -43,7 +43,7 @@
 | 身体・消化 | [三栄養素身体の局所実験](../experiments/body_macronutrients/README.md)、[味・満腹・消化](../experiments/digestion_taste/README.md)、[食料供給条件](../experiments/food_supply/README.md) |
 | 社会関係・取引 | [有限備蓄での取引生活](../experiments/trade_living/README.md)、[社会関係の統合報告](../experiments/social_relationships/unified_report.md) |
 | 言語・教示 | [簡易言語の実験群](../experiments/simple_language/README.md)。後続の通常接続は上の言語入口と[全件一覧](#language)から辿る。 |
-| 世界・生態系 | [数値CPU・生態系の独立実験](../experiments/numeric_ecology/README.md)、[LW放牧の報告](../experiments/lw_wildlife/report.md)、[鹿6頭の同期・警戒声](../experiments/deer_herd/README.md)、[鹿60頭の歩行同期](../experiments/deer_herd/README.md#collective-walk)、[北海道型の島と四季の草分布](../experiments/deer_herd/README.md#seasons)、[鹿の誘導と場所記憶](../experiments/deer_herd/README.md#migration)、[鹿の残り香探索](../experiments/deer_herd/README.md#rut)、[季節食料](../experiments/seasonal_food/README.md) |
+| 世界・生態系 | [数値CPU・生態系の独立実験](../experiments/numeric_ecology/README.md)、[LW放牧の報告](../experiments/lw_wildlife/report.md)、[鹿6頭の同期・警戒声](../experiments/deer_herd/README.md)、[鹿60頭の歩行同期](../experiments/deer_herd/README.md#collective-walk)、[北海道型の島と四季の草分布](../experiments/deer_herd/README.md#seasons)、[鹿の誘導と場所記憶](../experiments/deer_herd/README.md#migration)、[鹿の残り香探索](../experiments/deer_herd/README.md#rut)と[匂いの時間変化](../experiments/deer_herd/README.md#rut-time)、[季節食料](../experiments/seasonal_food/README.md) |
 | 性能・移行・外部接続 | [階層化後の負荷比較](../experiments/hierarchy_benchmark/README.md)、[Julia移行](../experiments/julia_migration/README.md)、[Luanti→Julia通信](../experiments/luanti_julia_latency/README.md) |
 
 ## 設計文書の全件一覧

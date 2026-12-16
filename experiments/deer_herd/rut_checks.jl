@@ -71,6 +71,56 @@ end
     @test escape==Deer.plan!(deepcopy(herd),2,threat,.99,0.;rut_cue=cue)
 end
 
+@testset "Remember a rising signal along the animal's displacement" begin
+    cfg=Deer.DEER_SCENT_TIME
+    for direction in ((1.,0.),(-1.,0.),(0.,1.),(0.,-1.))
+        nose=Deer.RutNose()
+        @test Deer.rut_trend!(nose,(0.,0.),.4,0)==(0.,0.)
+        @test Deer.rut_trend!(nose,direction,.6,cfg.sample-1)==(0.,0.)
+        @test nose.sample.level==.4
+        rise=Deer.rut_trend!(nose,direction,.6,cfg.sample)
+        @test sum(rise.*direction)>0
+        @test Deer.rut_trend!(nose,direction,.6,cfg.sample)==rise
+        dip=Deer.rut_trend!(nose,2 .* direction,.4,2cfg.sample)
+        @test 0<sum(dip.*direction)<sum(rise.*direction)
+        turn=Deer.rut_trend!(nose,direction,.8,3cfg.sample)
+        @test sum(turn.*direction)<0
+        flat=Deer.rut_trend!(nose,direction,.8,4cfg.sample)
+        @test hypot(flat...)<hypot(turn...)
+        @test Deer.rut_trend!(nose,direction,.8,4cfg.sample+cfg.span)==(0.,0.)
+        @test Deer.rut_trend!(nose,direction,.9,5cfg.sample+cfg.span)==(0.,0.)
+        @test Deer.rut_trend!(nose,direction,0.,6cfg.sample+cfg.span)==(0.,0.)
+        @test nose.sample===nothing
+    end
+end
+
+@testset "Temporal steering is local and independent of habituation and drive" begin
+    cfg=Deer.DEER_SCENT_TIME
+    origin=(0.,0.)
+    marks=Deer.RutMarks()
+    Deer.leave_rut_mark!(marks,(4.,0.),1.,0)
+    nose=Deer.RutNose()
+    other=Deer.RutNose()
+    first_cue=Deer.smell_rut!(nose,marks,origin,1.,0;temporal=true)
+    @test first_cue==Deer.smell_rut!(other,marks,origin,1.,0)
+    cue=Deer.smell_rut!(nose,marks,(1.,1.),.5,cfg.sample;temporal=true)
+    spatial=Deer.smell_rut!(other,marks,(1.,1.),.5,cfg.sample)
+    @test cue.signal==spatial.signal
+    @test cue.direction[2]>spatial.direction[2]
+    @test hypot(cue.direction...)<=1+eps()
+    @test other.sample===nothing
+    @test nose.sample.level>first_cue.signal
+    adapted=Deer.smell_rut!(nose,marks,(2.,0.),.5,2cfg.sample;temporal=true)
+    @test adapted==Deer.NO_RUT_CUE
+    @test nose.sample.level>first_cue.signal
+    @test Deer.smell_rut!(nose,marks,(20.,0.),1.,2cfg.sample+1;temporal=true)==Deer.NO_RUT_CUE
+    @test nose.sample===nothing
+    Deer.smell_rut!(nose,marks,origin,1.,3cfg.sample;temporal=true)
+    @test nose.sample.trend==(0.,0.)
+    @test Deer.smell_rut!(nose,marks,origin,1.,4cfg.sample;temporal=true,bearings=false).direction==(0.,0.)
+    @test nose.sample===nothing
+end
+
 @testset "No drive, frozen trail and resume" begin
     initial=crossing(first(SEEDS),1)
     control=deepcopy(initial.herd)
@@ -78,7 +128,9 @@ end
     inactive=replay_scent(initial,:renewed)
     inactive.drives[RUT_TRIAL.stag]=0.
     active=deepcopy(initial.herd)
-    trail=replay_scent(initial,:trail)
+    trail=replay_scent(initial,:trail;temporal=true)
+    @test Deer.configured_deer_rut(active).temporal
+    @test !Deer.configured_deer_rut(active;bearings=false).temporal
     for _ in 1:200
         Deer.step!(control)
         Deer.step!(passive;rut=inactive)
@@ -89,6 +141,7 @@ end
     @test active.rng==control.rng==passive.rng
     @test trail.marks==initial.rut.marks
     @test trail.marks!==initial.rut.marks
+    @test trail.noses[RUT_TRIAL.stag].sample!==nothing
     buffer=IOBuffer()
     serialize(buffer,(active,trail))
     restored,scent=deserialize(seekstart(buffer))
@@ -102,4 +155,5 @@ end
     @test trail.marks==scent.marks
     @test getfield.(trail.noses,:inspected)==getfield.(scent.noses,:inspected)
     @test getfield.(trail.noses,:cue)==getfield.(scent.noses,:cue)
+    @test getfield.(trail.noses,:sample)==getfield.(scent.noses,:sample)
 end

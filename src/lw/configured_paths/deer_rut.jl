@@ -15,7 +15,7 @@ end
 
 # 雌は ID => 開始tick、雄は ID => 欲求（0〜1）。未指定の鹿には作用しない。
 # 出力先は outputs/deer-rut/results.json。時刻・役割は世界側だけが参照する。
-function configured_deer_rut(herd;does=(),stags=(),bearings=true)
+function configured_deer_rut(herd;does=(),stags=(),bearings=true,temporal=true)
     n=length(herd.alive)
     starts=Union{Nothing,Int}[nothing for _ in 1:n]
     drives=zeros(n)
@@ -31,5 +31,6 @@ function configured_deer_rut(herd;does=(),stags=(),bearings=true)
         drives[id]=drive
     end
     # bearings=false は局所比較用。強度による歩行意欲だけを残す。
-    RutScent(starts,drives,RutMarks(),[RutNose() for _ in 1:n],bearings)
+    # temporal=false は従来の空間勾配のみ。方角を使わない場合も時間比較なし。
+    RutScent(starts,drives,RutMarks(),[RutNose() for _ in 1:n],bearings,temporal && bearings)
 end

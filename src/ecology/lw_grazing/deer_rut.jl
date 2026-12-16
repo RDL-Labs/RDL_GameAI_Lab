@@ -23,17 +23,31 @@ struct RutCue
     direction::Point
 end
 const NO_RUT_CUE=RutCue(0.,(0.,0.))
+
+# Provisional time resolution. Compare about one walking choice apart.
+# One habituation cycle sets the decay scale and the maximum sample gap.
+# One ordinary stride towards a full-strength point sets the noise scale.
+const DEER_SCENT_TIME=(sample=CHOICE.interval,span=DEER_SCENT.recovery,
+    noise=BODY.walk_speed/DEER_SCENT.radius)
+struct RutSample
+    tick::Int
+    point::Point
+    level::Float64
+    trend::Point
+end
 mutable struct RutNose
     inspected::Dict{RutCell,Int}
     cue::RutCue
+    sample::Union{Nothing,RutSample}
 end
-RutNose()=RutNose(Dict{RutCell,Int}(),NO_RUT_CUE)
+RutNose()=RutNose(Dict{RutCell,Int}(),NO_RUT_CUE,nothing)
 struct RutScent
     starts::Vector{Union{Nothing,Int}}
     drives::Vector{Float64}
     marks::RutMarks
     noses::Vector{RutNose}
     bearings::Bool
+    temporal::Bool
 end
 
 rut_cell(point)=floor.(Int,point./DEER_SCENT.cell)
@@ -54,11 +68,38 @@ function leave_rut_mark!(marks,point,strength,tick)
     end
 end
 
-function smell_rut!(nose,marks,origin,drive,tick;bearings=true)
+# Only self-displacement, elapsed time and received intensity. Neither the
+# depositing animal's direction nor the age or location of a mark is an input.
+function rut_trend!(nose,origin,level,tick)
+    cfg=DEER_SCENT_TIME
+    previous=nose.sample
+    if level<=0
+        nose.sample=nothing
+        return (0.,0.)
+    end
+    if previous===nothing || tick<previous.tick || tick-previous.tick>=cfg.span
+        nose.sample=RutSample(tick,origin,level,(0.,0.))
+        return (0.,0.)
+    end
+    elapsed=tick-previous.tick
+    elapsed<cfg.sample && return previous.trend
+    delta=origin.-previous.point
+    difference=level-previous.level
+    evidence=difference/(abs(difference)+cfg.noise)
+    # A dip between two marks can weaken the earlier hypothesis. Only a
+    # rise during actual motion can suggest another direction.
+    trend=previous.trend.*((1-elapsed/cfg.span)*(1+min(0.,evidence))).+
+          unit(delta...).*max(0.,evidence)
+    trend=trend./max(1.,hypot(trend...))
+    nose.sample=RutSample(tick,origin,level,trend)
+    trend
+end
+
+function smell_rut!(nose,marks,origin,drive,tick;bearings=true,temporal=false)
     cfg=DEER_SCENT
     cx,cz=rut_cell(origin)
     reach=ceil(Int,cfg.radius/cfg.cell)
-    peak=total=0.
+    peak=total=level=0.
     gradient=(0.,0.)
     for x in cx-reach:cx+reach,z in cz-reach:cz+reach
         key=(x,z)
@@ -74,14 +115,27 @@ function smell_rut!(nose,marks,origin,drive,tick;bearings=true)
         gap<=cfg.inspected && (nose.inspected[key]=tick)
         elapsed=tick-get(nose.inspected,key,tick-cfg.recovery)
         response=min(1.,elapsed/cfg.recovery)
-        signal=strength*(1-gap/cfg.radius)*drive*response
+        received=strength*(1-gap/cfg.radius)
+        level=max(level,received)
+        signal=received*drive*response
         peak=max(peak,signal)
         total+=signal
         gradient=gradient.+signal.*unit(delta...)
     end
     # One walking incentive, not one vote per footprint. Conflicting
     # directions cancel without amplifying the remaining weak signal.
-    nose.cue=RutCue(peak,bearings && total>0 ? gradient./total : (0.,0.))
+    direction=bearings && total>0 ? gradient./total : (0.,0.)
+    if temporal && bearings && drive>0
+        trend=rut_trend!(nose,origin,level,tick)
+        # Replace part of the spatial direction, keeping the incentive and
+        # the total steering budget unchanged for this observation.
+        if total>0
+            direction=direction.*(1-hypot(trend...)).+trend
+        end
+    else
+        nose.sample=nothing
+    end
+    nose.cue=RutCue(peak,direction)
 end
 
 function sense_rut!(rut,herd)
@@ -98,9 +152,11 @@ function sense_rut!(rut,herd)
     for i in eachindex(herd.alive)
         nose=rut.noses[i]
         if herd.alive[i] && rut.drives[i]>0
-            smell_rut!(nose,rut.marks,position(herd.animals,i),rut.drives[i],tick;bearings=rut.bearings)
+            smell_rut!(nose,rut.marks,position(herd.animals,i),rut.drives[i],tick;
+                bearings=rut.bearings,temporal=rut.temporal)
         else
             nose.cue=NO_RUT_CUE
+            nose.sample=nothing
         end
     end
     tick%cfg.interval==0 || return

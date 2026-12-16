@@ -9,7 +9,7 @@ const RUT_TRIAL=(side=256,habitat_seed=first(SEEDS),seeds=32,group=(1,2,3),
     window=1800,older_by=3*Deer.DEER_SCENT.lifetime÷4)
 const RUT_ARMS=(:off,:level,:old,:trail,:renewed)
 
-function crossing(seed,sign_x)
+function crossing(seed,sign_x;screen=false)
     cfg=RUT_TRIAL
     origin=sign_x>0 ? cfg.west : cfg.east
     positions=[(origin+sign_x*cfg.spacing*(i-1),0.) for i in cfg.group]
@@ -26,17 +26,22 @@ function crossing(seed,sign_x)
     herd.alive[cfg.stag]=true
     stag=Deer.position(herd.animals,cfg.stag)
     gap=minimum(Deer.distance(stag,Deer.position(herd.animals,i)) for i in cfg.group)
-    @assert gap>Deer.SENSE.companion_range && !any(herd.calling)
-    @assert Deer.observe(herd,cfg.stag,nothing,1.).nearby==0
+    alarm=any(herd.calling)
+    visible=Deer.observe(herd,cfg.stag,nothing,1.).nearby
+    eligible=gap>Deer.SENSE.companion_range && !alarm && visible==0
+    if !eligible && screen
+        return (;eligible,gap,sign_x,alarm,visible)
+    end
+    @assert eligible
     @assert all(m->m.tick<cfg.entry,values(rut.marks))
-    (;herd,rut,gap,sign_x)
+    (;herd,rut,gap,sign_x,eligible)
 end
 
-function replay_scent(initial,arm)
+function replay_scent(initial,arm;temporal=false)
     cfg=RUT_TRIAL
     arm in RUT_ARMS || throw(ArgumentError("unknown arm"))
     arm==:off && return nothing
-    rut=Deer.configured_deer_rut(initial.herd;stags=(cfg.stag=>1.,),bearings=arm!=:level)
+    rut=Deer.configured_deer_rut(initial.herd;stags=(cfg.stag=>1.,),bearings=arm!=:level,temporal)
     arm==:renewed && copyto!(rut.starts,initial.rut.starts)
     age_shift=arm==:old ? cfg.older_by : 0
     for (cell,mark) in initial.rut.marks
@@ -45,14 +50,15 @@ function replay_scent(initial,arm)
     rut
 end
 
-function follow_trail(initial,arm)
+function follow_trail(initial,arm;temporal=false)
     cfg=RUT_TRIAL
     herd=deepcopy(initial.herd)
-    rut=replay_scent(initial,arm)
+    rut=replay_scent(initial,arm;temporal)
     a=herd.animals
     i=cfg.stag
     first_signal=first_seen=first_group=nothing
     directed_walk=0
+    trend_walk=forward_walk=backward_walk=0
     nearest=initial.gap
     peak_signal=0.
     # Diagnostics only, relative to the frozen trail at entry. Stop on
@@ -83,7 +89,16 @@ function follow_trail(initial,arm)
             if cue.signal>0
                 first_signal===nothing && (first_signal=second)
                 peak_signal=max(peak_signal,cue.signal)
-                directed_walk+=a.state[i]==H.SEARCH && herd.moved[i] && !iszero(hypot(cue.direction...))
+                steering=a.state[i]==H.SEARCH && herd.moved[i] && !iszero(hypot(cue.direction...))
+                directed_walk+=steering
+                # Compare the inferred heading to the crossing axis only
+                # after acting. Never expose sign_x to the nose or planner.
+                sample=rut.noses[i].sample
+                if steering && sample!==nothing && hypot(sample.trend...)>0
+                    trend_walk+=1
+                    forward_walk+=sample.trend[1]*initial.sign_x>0
+                    backward_walk+=sample.trend[1]*initial.sign_x<0
+                end
             end
         end
     end
@@ -97,6 +112,7 @@ function follow_trail(initial,arm)
     row=(;arm,first_signal,first_seen,first_group,peak_signal,directed_walk,
         nearest,travel=a.distance[i],walk_ticks=a.counts[i,H.SEARCH],
         max_forward,last_in_range,cells_approached=length(inspected))
+    temporal && (row=merge(row,(;trend_walk,forward_walk,backward_walk)))
     row,herd.rng
 end
 
