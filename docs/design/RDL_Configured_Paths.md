@@ -1,5 +1,7 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-17 [複数群の試験](../../experiments/deer_herd/README.md#rut-patrol)。[configured_deer_staggered_rut!](../../src/lw/configured_paths/deer_rut.jl) は年初に雌の発情由来の匂いの開始日を専用乱数で割り当てる暫定固定。既定では呼び出さない。欲求1と雌識別は前回を継続。暦・識別は将来、身体と観測特徴による推定へ置換。初期の群れ番号・個体別視認記録は雄の判断に渡さず、群れの維持や巡回も強制しない。出力は `outputs/patrol*/calendar.json`、`days.jsonl`、`samples.bin`、`completed.json`。
+
 2026-12-16 [季節島の3年試験](../../experiments/deer_herd/README.md#rut-years)。[configured_deer_island_rut!](../../src/lw/configured_paths/deer_rut.jl) を各年の開始時に明示して雌1頭の発情由来の匂いを秋に繰り返す。ほかの2頭も外見で雌として識別可能。雄の欲求は比較元の1に固定。暦と外見の仮設定を使い、実際の雌の位置や発情の予定は雄に渡さない。今後は身体・季節で発情と欲求を更新する。通常は無効。出力は `outputs/deer-rut-years*/days.jsonl` と `completed.json`。
 
 2026-12-16 [雄鹿の再訪と地点H](../../experiments/deer_herd/README.md#rut-visit-h)。既存の雌の識別と場外待機・再登場をそのまま使用。`configured_deer_encounters(rut; search_H=true)` で地点の見込み差を有効にする（既定無効）。雌の実際の不在や復帰予定は渡さない。Hの手掛かりは本人の観測と推定位置。探索方向の強制は行わない。出力は `outputs/deer-rut-visit-h/results.json`。

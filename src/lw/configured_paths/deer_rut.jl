@@ -63,3 +63,17 @@ function configured_deer_island_rut!(rut,source,elapsed_days)
     end
     rut
 end
+
+# 暫定固定。複数群の局所試験だけで秋の中心を挟んで1日1頭ずつ発情のピークを置く。
+# 個体順は年ごとに試験専用乱数で分散。移動乱数・群れ番号・観測には触れない。
+# 通常は呼ばない。将来は個体の身体と季節に接続する。出力は patrol*/calendar.json。
+function configured_deer_staggered_rut!(rut,elapsed_days,calendar_rng)
+    year=ISLAND_YEAR
+    elapsed_days>=0 && iszero(elapsed_days%year.days) || throw(ArgumentError("need year boundary"))
+    order=shuffle!(calendar_rng,findall(!isnothing,rut.starts))
+    first_day=year.midpoints[3]-length(order)÷2
+    for (slot,id) in enumerate(order)
+        rut.starts[id]=(elapsed_days+first_day+slot-2)*year.seconds
+    end
+    order
+end
