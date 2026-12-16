@@ -2,6 +2,8 @@
 
 ## 鹿の群れ（2026-12-15、局所）
 
+- [匂いの道の中点試験](../../experiments/deer_herd/README.md#rut-middle)の [MIDPOINT, LINE](../../experiments/deer_herd/rut_middle.jl) は集計・対照実験専用。最初に片側へ4 LW（1区画）、8 LW（嗅覚半径）以上進んだ向きを記録。人工の直線は東西の出発位置の中点に左右5区画ずつ、中央を含む11点。4 LWの通過時間を逃走速度から6秒とし、中央の時刻は準備時間の半分。通常の鹿の選択には渡さない。
+
 - [雄の匂いの時間比較](../../experiments/deer_herd/README.md#rut-time)（2026-12-16）。[DEER_SCENT_TIME](../../src/ecology/lw_grazing/deer_rut.jl) は通常歩行を選び直す12 LW秒ごとに濃さを比較。前回から120秒以上空いたら比較しない。継続中は前の方向推定を毎回 `1−経過秒/120` 倍に弱める。感度の尺度は通常の1歩で生じ得る濃さの差 `0.22/8=0.0275`。この差で反応は最大の半分。雄の欲求と嗅ぎ慣れを掛ける前の濃さを使う。暫定値。
 
 - [鹿の繁殖期の残り香](../../experiments/deer_herd/README.md#rut)（2026-12-16）。[DEER_RUT_PHASE](../../src/lw/configured_paths/deer_rut.jl) は個体別の発情開始からの相対日で、2日前0.2、前日0.5、当日1、翌日は1から0へ線形に減衰、他は0。雄の欲求は0〜1。季節や身体に連動させるまでの試験入力。
