@@ -54,6 +54,30 @@ end
     two_pairs!(incomplete,DAY,61.,0x0c;alive=0x0d)
     @test !only(incomplete.legs).separate
     @test isempty(only(incomplete.legs).left)
+
+    mktempdir() do out
+        records=(stags=[(;id=i,legs=audit.legs,daily_legs=audit.daily_legs)],)
+        frames=patrol_frames()
+        fill!(frames,0)
+        frames[ALIVE_ROW,:].=0x0f
+        frames[5,:].=frames[7,:].=reinterpret(UInt64,60.)
+        for merged_sample in (false,true)
+            open(joinpath(out,"samples.bin"),"w") do io
+                write(io,frames)
+                middle=copy(frames)
+                if merged_sample
+                    middle[5,1]=reinterpret(UInt64,2.)
+                end
+                write(io,middle)
+                write(io,frames)
+            end
+            trips=group_round_trips(out,records)
+            @test length(trips)==2 && all(t->t.unchanged && t.linked==Int(merged_sample),trips)
+        end
+        push!(audit.legs[2].from.group,5)
+        @test !first(group_round_trips(out,records)).unchanged
+        pop!(audit.legs[2].from.group)
+    end
 end
 
 @testset "Read the binary record across days and check the complete length" begin

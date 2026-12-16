@@ -170,6 +170,50 @@ function patrol_loops(legs)
     loops
 end
 
+# Post-hoc cross-check. A different subset can be facing the stag on his
+# return. Flag changes in full membership and check all samples for mergers
+# of the two cores (at least two recurring does each), even without the stag.
+function group_round_trips(out,report)
+    frames=patrol_frames()
+    groups=zeros(UInt64,length(DOES))
+    trips=NamedTuple[]
+    open(joinpath(out,"samples.bin")) do io
+        for stag in report.stags, scale in (:legs,:daily_legs)
+            legs=getproperty(stag,scale)
+            for k in 2:length(legs)
+                a,b=legs[k-1],legs[k]
+                a.separate && b.separate || continue
+                origin=intersect(a.from.group,b.to.group)
+                other=intersect(a.to.group,b.from.group)
+                min(length(origin),length(other))>=VISIT.group_size || continue
+                unchanged=a.from.group==b.to.group && a.to.group==b.from.group
+                other_mask=reduce(|,id_bit.(other))
+                linked=shared=sample_count=0
+                first_tick=(a.from.day-1)*DAY+a.from.second
+                last_tick=(b.to.day-1)*DAY+b.to.second
+                seek(io,(a.from.day-1)*sizeof(frames))
+                for day in a.from.day:b.to.day
+                    read!(io,frames)
+                    for n in axes(frames,2)
+                        tick=(day-1)*DAY+(n-1)*PATROL.sample
+                        first_tick<=tick<=last_tick || continue
+                        sample_count+=1
+                        frame=@view frames[:,n]
+                        doe_components!(groups,frame)
+                        linked+=any(j->groups[j] & other_mask!=0,origin)
+                        seen=frame[ALIVE_ROW+stag.id-first(STAGS)+1]
+                        shared+=seen & other_mask!=0 && any(j->seen & id_bit(j)!=0,origin)
+                    end
+                end
+                @assert sample_count==1+(last_tick-first_tick)÷PATROL.sample
+                push!(trips,(;stag.id,scale,leg=k,origin,other,unchanged,start=a.from.day,
+                    join=a.to.day,leave=b.from.day,finish=b.to.day,sample_count,linked,shared))
+            end
+        end
+    end
+    trips
+end
+
 function patrol_totals(audit,rows)
     s=audit.id-first(STAGS)+1
     legs=audit.legs
@@ -242,7 +286,8 @@ end
 
 if abspath(PROGRAM_FILE)==@__FILE__
     out=only(ARGS)
-    report=audit_patrol(out;record_daily=true)
+    records=audit_patrol(out;record_daily=true)
+    report=(;records...,group_trips=group_round_trips(out,records))
     write(joinpath(out,"patrol.json"),JSON3.write(report))
     for stag in report.stags
         println(stag.id," identified ",length(stag.identified)," legs ",length(stag.legs),
