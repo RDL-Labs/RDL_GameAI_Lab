@@ -2,6 +2,15 @@
 
 2026-12-15、Julia 1.13.1。初版は db04f9a。家族に近づくことで集まる効果と、仲間の行動を観測して自分の行動を変える効果を切り分ける。6頭の局所試作。通常LWの人間・兎・捕食者の同時運転にはまだ追加していない。
 
+## 雄鹿の成長と群れを10年追う（2026-12-17）
+
+下記の成長ありと同じ4頭から開始する。[長期実行](growth_longrun.jl)は既定で3,600日。移動、発情、繁殖の設定と12 LW秒ごとの標本は3年試験と共通。途中で死亡した鹿もIDを残す。母子の位置関係に加えて、成熟後の雄と初期の雌3頭、幼獣7・9の再合流も確認対象。これは実行手順であり、完走の記録は実行先の completed.json を参照する。
+
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/growth_longrun.jl outputs/ten-years 3600
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/growth_longrun.jl outputs/resumed 3600 outputs/ten-years
+
+1行目が新規実行、2行目は停止後に別の出力先で再開する場合。日数は通算の目標。年末、最終日、STOP による途中停止で、最新の1件を state.jls へ置換する。途中停止は出力先直下に STOP を置き、現在の日末を待つ。初日完了前の停止では再開データを作らない。保存元のフォルダーはログごと保持し、同じ凍結ソースとJuliaを使って自身の信頼できる保存だけを読む。記録済みのバイト数までをコピーして再開し、元の状態とログは上書きしない。再開時の集計は from_day が復元した日末、seconds はその実行の所要時間。長期の全個体を一度にメモリへ展開する集計は避ける。保存・再開の検査は growth_longrun_checks.jl。
+
 <a id="growth"></a>
 ## 雄の成長と母への追従（2026-12-17）
 

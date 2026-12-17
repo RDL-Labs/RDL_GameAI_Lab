@@ -1,5 +1,6 @@
 # Seasonal deer only. Reuse both starting layouts without altering frozen trials.
 include("rut_patrol.jl")
+using Serialization
 
 const BREEDING_TRIAL=(seed=20261218,calendar_seed=PATROL.calendar_seed,days=3Deer.ISLAND_YEAR.days)
 
@@ -41,13 +42,51 @@ function breeding_day!(run,frames=nothing)
             Deer.distance(Deer.position(a,i),Deer.position(a,herd.mother[i])) : nothing for i in 1:n])
 end
 
-function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:off)
+# Only the long trial opts in. Replace the last good checkpoint after the
+# new state has been fully written. On resume the source is read-only.
+function save_breeding(out,run,initial,layout,comparison,record_family)
+    names=record_family ? ("days.jsonl","events.jsonl","family.bin") : ("days.jsonl","events.jsonl")
+    lengths=[name=>filesize(joinpath(out,name)) for name in names]
+    tmp=joinpath(out,"state.tmp")
+    serialize(tmp,(;version=VERSION,run,initial,layout,comparison,lengths))
+    Base.rename(tmp,joinpath(out,"state.jls"))
+    println("checkpoint day ",run.elapsed)
+    flush(stdout)
+end
+
+function restore_breeding(source,out,layout,comparison,days)
+    saved=deserialize(joinpath(source,"state.jls"))
+    saved.version==VERSION && saved.layout==layout && saved.comparison==comparison ||
+        error("checkpoint needs matching Julia, layout and comparison")
+    run=saved.run
+    run.elapsed<days || error("target must be after the saved day")
+    @assert run.trial.island_run.herd.tick==DAY*run.elapsed
+    @assert run.rut.drives===run.encounters.drives
+    island_stag_balance(run)
+    # The old run can have continued or crashed after this save. Copy just
+    # the matching log prefixes in bounded chunks into a fresh directory.
+    for (name,n) in saved.lengths
+        open(joinpath(source,name),"r") do src
+            open(joinpath(out,name),"w") do dest
+                while n>0
+                    chunk=read(src,min(n,1024^2))
+                    isempty(chunk) && error("truncated checkpoint log: $name")
+                    n-=write(dest,chunk)
+                end
+            end
+        end
+    end
+    run,saved.initial,length(run.events)+1
+end
+
+function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:off,
+                      checkpoint=false,resume=nothing)
     days>0 || throw(ArgumentError("positive duration required"))
     comparison in (:off,:control,:growth) || throw(ArgumentError("choose control or growth"))
     growth=comparison==:growth
     record_family=layout==:family && comparison!=:off
     mkpath(out)
-    any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP")) &&
+    any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP","state.jls","state.tmp")) &&
         error("use a fresh output directory")
     println("Seasonal island | layout ",layout," | days ",days," | movement ",RUT_YEARS.seed,
         " | terrain ",RUT_YEARS.terrain," | breeding ",BREEDING_TRIAL.seed,
@@ -56,17 +95,22 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         "maternal bonds, independent grazing from birth, collective movement, place H, scent ON",
         " | comparison ",comparison," | growth ",growth ? Deer.DEER_GROWTH : "off",
         " | family samples (LW seconds) ",record_family ? FAMILY_SAMPLE : "off",
+        " | annual and final save ",checkpoint," | resume ",resume,
         " | no guide, milk, calls, forced encounters, predators, humans or ageing deaths")
     flush(stdout)
     started=time_ns()
-    run=breeding_state(layout;growth)
+    run,initial,next_event=if resume===nothing
+        fresh=breeding_state(layout;growth)
+        (fresh,length(fresh.life),1)
+    else
+        restore_breeding(resume,out,layout,comparison,days)
+    end
     herd=run.trial.island_run.herd
-    initial=length(herd.alive)
-    next_event=1
+    from_day=run.elapsed
     frames=record_family ? IOBuffer() : nothing
-    open(joinpath(out,"events.jsonl"),"w") do events
-        open(joinpath(out,"days.jsonl"),"w") do stream
-            for day in 1:days
+    open(joinpath(out,"events.jsonl"),"a") do events
+        open(joinpath(out,"days.jsonl"),"a") do stream
+            for day in from_day+1:days
                 isfile(joinpath(out,"STOP")) && break
                 tm=@timed breeding_day!(run,frames)
                 row=tm.value
@@ -83,6 +127,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
                 end
                 next_event=length(run.events)+1
                 flush(events)
+                if checkpoint && iszero(day%Deer.ISLAND_YEAR.days)
+                    save_breeding(out,run,initial,layout,comparison,record_family)
+                end
                 if day==1 || day%RUT_YEARS.report_days==0 || !isempty(row.deaths)
                     println("day ",day," alive ",row.alive," young ",row.young,
                         " deaths ",row.deaths," elapsed ",round((time_ns()-started)/1e9;digits=1))
@@ -90,6 +137,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
                 flush(stdout)
             end
         end
+    end
+    if checkpoint && run.elapsed>0 && (!iszero(run.elapsed%Deer.ISLAND_YEAR.days) || run.elapsed==from_day)
+        save_breeding(out,run,initial,layout,comparison,record_family)
     end
     conceptions=count(e->e.kind==:peak && e.father>0,run.events)
     births=count(e->e.kind==:birth,run.events)
@@ -100,7 +150,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     @assert initial+births==length(herd.alive)
     balance=island_stag_balance(run)
     summary=(;layout,comparison,sample=record_family ? FAMILY_SAMPLE : nothing,
-        initial,requested=days,days=run.elapsed,complete=days==run.elapsed,
+        initial,from_day,requested=days,days=run.elapsed,complete=days==run.elapsed,
         alive=count(herd.alive),deaths=count(!,herd.alive),conceptions,births,losses,pending,mature,
         paid=run.paid,delivered=run.delivered,lost=run.lost,invested=sum(d->d.invested,run.life),
         balance,seconds=(time_ns()-started)/1e9)
