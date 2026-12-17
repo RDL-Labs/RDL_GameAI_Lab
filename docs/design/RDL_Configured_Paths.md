@@ -1,5 +1,7 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-17 [鹿の繁殖試験](../../experiments/deer_herd/README.md#breeding)。[configured_deer_breeding_year! と configured_deer_adult!](../../src/lw/configured_paths/deer_rut.jl) は `breeding_run` のみ。暫定固定として秋の発情日を割り当て、成熟時から成獣の雌として視認可能、雄なら欲求1とする。世界側は親子・同じ親を持つ組を除外する。個体には血統表や発情予定を渡さず、移動・遭遇・受胎を強制しない。身体と季節、学習による個体識別への置換を想定する。従来の `MigrationRun` をそのまま使えば無効。記録は `outputs/deer-breeding*/events.jsonl`、`days.jsonl`、`completed.json`。
+
 2026-12-17 [複数群の試験](../../experiments/deer_herd/README.md#rut-patrol)。[configured_deer_staggered_rut!](../../src/lw/configured_paths/deer_rut.jl) は年初に雌の発情由来の匂いの開始日を専用乱数で割り当てる暫定固定。既定では呼び出さない。欲求1と雌識別は前回を継続。暦・識別は将来、身体と観測特徴による推定へ置換。初期の群れ番号・個体別視認記録は雄の判断に渡さず、群れの維持や巡回も強制しない。出力は `outputs/patrol*/calendar.json`、`days.jsonl`、`samples.bin`、`completed.json`。
 
 2026-12-16 [季節島の3年試験](../../experiments/deer_herd/README.md#rut-years)。[configured_deer_island_rut!](../../src/lw/configured_paths/deer_rut.jl) を各年の開始時に明示して雌1頭の発情由来の匂いを秋に繰り返す。ほかの2頭も外見で雌として識別可能。雄の欲求は比較元の1に固定。暦と外見の仮設定を使い、実際の雌の位置や発情の予定は雄に渡さない。今後は身体・季節で発情と欲求を更新する。通常は無効。出力は `outputs/deer-rut-years*/days.jsonl` と `completed.json`。

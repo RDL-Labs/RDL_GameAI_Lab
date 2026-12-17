@@ -542,4 +542,5 @@ include("deer_island.jl")
 include("deer_migration.jl")
 include("deer_rut.jl")
 include("deer_encounters.jl")
+include("deer_breeding.jl")
 end

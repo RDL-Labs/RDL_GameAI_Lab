@@ -67,13 +67,37 @@ end
 # 暫定固定。複数群の局所試験だけで秋の中心を挟んで1日1頭ずつ発情のピークを置く。
 # 個体順は年ごとに試験専用乱数で分散。移動乱数・群れ番号・観測には触れない。
 # 通常は呼ばない。将来は個体の身体と季節に接続する。出力は patrol*/calendar.json。
-function configured_deer_staggered_rut!(rut,elapsed_days,calendar_rng)
+function configured_deer_staggered_rut!(rut,elapsed_days,calendar_rng;window=nothing)
     year=ISLAND_YEAR
     elapsed_days>=0 && iszero(elapsed_days%year.days) || throw(ArgumentError("need year boundary"))
+    window===nothing || (window isa Int && window>0) || throw(ArgumentError("need a positive window in days"))
     order=shuffle!(calendar_rng,findall(!isnothing,rut.starts))
-    first_day=year.midpoints[3]-length(order)÷2
+    # Only the growing population shares peak days when the window fills.
+    span=window===nothing ? length(order) : min(length(order),window)
+    first_day=year.midpoints[3]-span÷2
     for (slot,id) in enumerate(order)
-        rut.starts[id]=(elapsed_days+first_day+slot-2)*year.seconds
+        rut.starts[id]=(elapsed_days+first_day-1+mod(slot-1,span))*year.seconds
     end
     order
+end
+
+# 暫定固定。繁殖試験のみ。初期33頭の試験と同じ秋30日以内、成熟雄の欲求1。
+# 生まれた子の雌識別・雄側の関心は成熟時から。通常の step! には追加しない。
+# 将来は身体と季節の勾配へ。記録は outputs/deer-breeding*/events.jsonl。
+const DEER_BREEDING_CALENDAR=(window_days=30,stag_drive=1.)
+function configured_deer_breeding_year!(run,elapsed)
+    cfg=DEER_BREEDING_CALENDAR
+    herd=run.trial.island_run.herd
+    first_peak=elapsed+ISLAND_YEAR.midpoints[3]-cfg.window_days÷2
+    for (i,animal) in pairs(run.life)
+        # Schedule an immature doe only if mature before the earliest peak.
+        eligible=herd.alive[i] && animal.female && deer_mature(animal,first_peak-1)
+        run.rut.starts[i]=eligible ? 0 : nothing
+    end
+    configured_deer_staggered_rut!(run.rut,elapsed,run.calendar_rng;window=cfg.window_days)
+end
+function configured_deer_adult!(run,i)
+    female=run.life[i].female
+    run.encounters.does[i]=female
+    run.rut.drives[i]=female ? 0. : DEER_BREEDING_CALENDAR.stag_drive
 end
