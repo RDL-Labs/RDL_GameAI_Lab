@@ -58,7 +58,6 @@ function native_landscape_scene(seed)
         obstacles=[o for o in objects if o.height>.6],low_obstacles=[o for o in objects if o.height<=.6],ground_patches=Any[]))
 end
 
-include("../../world_features.jl")
+isdefined(@__MODULE__, :TreeResources) || include("tree_resources.jl")
 rich_landscape_scene(seed)=WorldFeatures.enrich_scene(native_landscape_scene(seed);seed)
 include("stone_sites.jl")
-include("tree_resources.jl")

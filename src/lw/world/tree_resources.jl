@@ -1,3 +1,6 @@
+using Random
+isdefined(@__MODULE__, :WorldFeatures) || include("../../world_features.jl")
+
 # World-side material profiles. Counts and renewal days are game parameters.
 const TREE_PROFILES = (
     nut       = (branch=4, root=2, leaf=4, bark=2, culm=0, hardness=0.80),

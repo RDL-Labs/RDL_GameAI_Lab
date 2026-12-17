@@ -1,5 +1,7 @@
 include("../../perception/load.jl")
 isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
+# Prebuilt scenes can enter through integrated.jl without running world generation.
+isdefined(@__MODULE__, :TreeResources) || include("../world/tree_resources.jl")
 # Static World geometry prepared once; observations retain the existing bounded output.
 prepare_landmark_objects(objects, resources=nothing) = [(x=Float64(o.x),z=Float64(o.z),
     tree_view=tree_appearance(o, resources),

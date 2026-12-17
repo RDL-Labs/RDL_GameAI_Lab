@@ -22,6 +22,14 @@ if length(ARGS)>=3
     end
     exit()
 end
+@testset "Landmarks from prebuilt scenes without world generation" begin
+    tree=(x=0.,z=1.,radius=0.5,height=8.,world_id=1,kind=WorldFeatures.TREE,food_index=0)
+    scene=(obstacles=[tree],tree_visual_seed=input["config"]["seed"])
+    @test only(prepare_landmark_objects(scene.obstacles)).tree_view===nothing
+    resources=scene_tree_resources(scene,scene.tree_visual_seed)
+    appearance=only(prepare_landmark_objects(scene.obstacles,resources)).tree_view
+    @test visible_tree_traits(appearance,5.,"fine").size=="tall"
+end
 mktempdir() do dir
     baseline,_=run_integrated(spec)
     saved,_=run_integrated(spec;checkpoint_dir=dir)
