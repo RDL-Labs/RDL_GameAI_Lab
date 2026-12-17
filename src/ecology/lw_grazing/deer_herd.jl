@@ -31,6 +31,15 @@ const FLIGHT=(motion_detail_gain=.5,)
 const BODY = (target=95., hunger_span=20., energy_limit=100., gut_limit=4.,
               bite=.00625, yield=3., quiet_cost=.0047,
               walk_cost=.012, flee_cost=.03, walk_speed=.22, flee_speed=.68)
+
+# Updated at day boundaries by the breeding model. Ordinary herds use the
+# original costs and the full maternal bonus. Identity stays in herd.mother.
+struct DeerProfile
+    cost_factor::Float64
+    maternal_bonus::Float64
+end
+const DEFAULT_PROFILE=DeerProfile(1.,1.)
+mother_spacing(profile)=HERD.mother_gap+(1-profile.maternal_bonus)*(HERD.companion_gap-HERD.mother_gap)
 # Deer only. Keep the shared rabbit codes and tables unchanged.
 const STATES = (H.STATES...,"ruminate")
 const RUMINATE = UInt8(length(STATES))
@@ -100,6 +109,7 @@ mutable struct Herd
     obstacle_grid::Union{Nothing,H.ObstacleGrid}
     animals::H.Animals
     mother::Vector{Int}
+    profiles::Vector{DeerProfile}
     attention::Vector{Attention}
     rumens::Vector{Rumen}
     gaze::Vector{Float64}
@@ -139,7 +149,7 @@ function build(scene,positions,mothers;seed,habitat_seed=seed,bonds=true,synchro
     animals.counts=zeros(Int,n,length(STATES))
     rng=Xoshiro(seed)
     animals.heading .= 2pi .* rand(rng,n)
-    Herd(world,obstacle_grid,animals,collect(Int,mothers),attention,
+    Herd(world,obstacle_grid,animals,collect(Int,mothers),fill(DEFAULT_PROFILE,n),attention,
          [Rumen() for _ in 1:n],copy(animals.heading),
          trues(n),falses(n),nothing,falses(n),rng,0,bonds,synchrony,collective_walk,attraction,
          young_gaze_weight,zeros(length(world.grass)),
@@ -187,7 +197,8 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,d
     voice_cue=(0.,0.)
     pull=pushaway=alignment=(0.,0.)
     collective=herd.synchrony && herd.collective_walk
-    peer_weight=heard=watch=feeding=resting=walking=ruminating=0.
+    peer_weight=alarm_total=heard=watch=feeding=resting=walking=ruminating=0.
+    profile=herd.profiles[i]
     # Read only the previous tick. Increased resolution is for motion, not
     # identity, hidden companions, the predator's position or its target.
     prepared=flight_mode!=:legacy && a.state[i] in (H.ALERT,H.FLEE) ? herd.attention[i].risk : 0.
@@ -226,9 +237,13 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,d
                 push!(young_contacts,(slot,point))
             end
         end
-        weight=(mother ? HERD.mother_weight : 1.)/(1+gap/HERD.companion_gap)
+        # Routine affiliation can fade. Keep the original danger response.
+        divisor=1+gap/HERD.companion_gap
+        alarm_weight=(mother ? HERD.mother_weight : 1.)/divisor
+        alarm_total+=alarm_weight
+        weight=mother ? (1+(HERD.mother_weight-1)*profile.maternal_bonus)/divisor : alarm_weight
         peer_weight+=weight
-        desired=mother ? HERD.mother_gap : HERD.companion_gap
+        desired=mother ? mother_spacing(profile) : HERD.companion_gap
         pull=pull.+direction.*(weight*clamp(gap/desired-1,0.,1.))
         pushaway=pushaway.-direction.*max(0.,1-gap/HERD.personal_space)
         # Only coarse motion at distance. Posture and kin require detail.
@@ -240,10 +255,10 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,d
         if flight_mode!=:legacy && herd.moved[j] && gap<=motion_range && a.state[j]==H.FLEE
             # A blocked escape supplies no heading. Familiar mothers already
             # have extra weight at identification range; do not add it twice.
-            runner_sum=runner_sum.+(cos(a.heading[j]),sin(a.heading[j])).*weight
-            runner_weight+=weight
+            runner_sum=runner_sum.+(cos(a.heading[j]),sin(a.heading[j])).*alarm_weight
+            runner_weight+=alarm_weight
         elseif detail && a.state[j] in (H.ALERT,H.FLEE)
-            watch+=weight
+            watch+=alarm_weight
         elseif herd.moved[j]
             walking+=weight
             if collective
@@ -266,7 +281,8 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,d
     observed=(;direct,danger,away,heard,nearby,contact,young_contacts,voice_level,voice_cue,
       flight_mode,prepared,runners,runner_weight,
       grass,pushaway,pull=pull.*scale,motion,
-      alignment=observed_alignment,walking,feeding,grazers_seen,resting,ruminating,watch=watch*scale)
+      alignment=observed_alignment,walking,feeding,grazers_seen,resting,ruminating,
+      watch=watch*(1/max(alarm_total,eps())))
     doe_cues===nothing ? observed : (;observed...,doe_seen)
 end
 
@@ -328,13 +344,14 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=
     att.risk=max(obs.danger,echo,att.risk*SENSE.risk_retention)
     calls=herd.bonds ? herd.calls : nothing
     acoustic=calls===nothing ? nothing : voice_pull!(calls,i,herd.tick,obs,att)
+    profile=herd.profiles[i]
     pull=obs.pull
     age=herd.tick-att.last_contact
     if acoustic!==nothing
-        pull=pull.+acoustic
+        pull=pull.+acoustic.*profile.maternal_bonus
     elseif obs.contact===nothing && age<HERD.memory_seconds
         delta=att.remembered_mother.-position(a,i)
-        pull=pull.+delta.*((1-age/HERD.memory_seconds)/max(HERD.mother_gap,hypot(delta...)))
+        pull=pull.+delta.*(profile.maternal_bonus*(1-age/HERD.memory_seconds)/max(mother_spacing(profile),hypot(delta...)))
     end
     herd.bonds || (pull=(0.,0.))
     # An alarm can heighten vigilance but carries no escape bearing.
@@ -477,7 +494,7 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
             a.heading[i]+=HERD.obstruction_turn
         end
     end
-    a.energy[i]=max(0.,a.energy[i]-cost)
+    a.energy[i]=max(0.,a.energy[i]-cost*herd.profiles[i].cost_factor)
     if a.energy[i]==0
         a.starvation_ticks[i]+=1
         herd.alive[i]=false

@@ -16,11 +16,25 @@ Base.@kwdef mutable struct DeerLife
 end
 deer_mature(animal,elapsed)=elapsed-animal.born>=DEER_LIFE.maturity_days
 
+# Game assumption, not a measured sex difference. Body cost rises to 110%
+# over the first LW year. Only the extra pull towards the mother fades
+# during the next year. Founders are adults. No order to leave, new goal,
+# or change in herd-wide synchrony, risk, sensory range or kinship.
+const DEER_GROWTH=(stag_cost=1.10,fade_days=ISLAND_YEAR.days)
+function deer_profile(animal,elapsed)
+    animal.female && return DEFAULT_PROFILE
+    age=elapsed-animal.born
+    size_fraction=clamp(age/DEER_LIFE.maturity_days,0.,1.)
+    dependence=1-clamp((age-DEER_LIFE.maturity_days)/DEER_GROWTH.fade_days,0.,1.)
+    DeerProfile(1+(DEER_GROWTH.stag_cost-1)*size_fraction,dependence)
+end
+
 mutable struct BreedingRun
     trial::MigrationRun
     rut::RutScent
     encounters::DeerEncounters
     life::Vector{DeerLife}
+    growth::Bool
     rng::Xoshiro
     calendar_rng::Xoshiro
     receptive::Vector{Int}
@@ -32,7 +46,7 @@ mutable struct BreedingRun
 end
 
 """Opt in on a fresh year-one island. Owns the supplied trial and its rut/encounter state."""
-function breeding_run(;trial,rut,encounters,seed,calendar_seed)
+function breeding_run(;trial,rut,encounters,seed,calendar_seed,growth=false)
     island=trial.island_run
     herd=island.herd
     herd.tick==0 && island.pasture.first_day==1 || throw(ArgumentError("start at the first day of year one"))
@@ -43,7 +57,7 @@ function breeding_run(;trial,rut,encounters,seed,calendar_seed)
         xor(encounters.does[i],rut.drives[i]>0),1:n) ||
         throw(ArgumentError("each founder needs one adult role"))
     life=[DeerLife(female=female) for female in encounters.does]
-    run=BreedingRun(trial,rut,encounters,life,Xoshiro(seed),Xoshiro(calendar_seed),
+    run=BreedingRun(trial,rut,encounters,life,growth,Xoshiro(seed),Xoshiro(calendar_seed),
         Int[],NamedTuple[],0,0.,0.,0.)
     for i in eachindex(life)
         configured_deer_adult!(run,i)
@@ -53,6 +67,12 @@ function breeding_run(;trial,rut,encounters,seed,calendar_seed)
 end
 
 function prepare_deer_day!(run)
+    if run.growth
+        herd=run.trial.island_run.herd
+        for (i,animal) in pairs(run.life)
+            herd.profiles[i]=deer_profile(animal,run.elapsed)
+        end
+    end
     if iszero(run.elapsed%ISLAND_YEAR.days)
         order=configured_deer_breeding_year!(run,run.elapsed)
         peaks=[(;doe=i,day=1+run.rut.starts[i]÷ISLAND_YEAR.seconds) for i in order]
@@ -141,6 +161,7 @@ function add_fawn!(run,mother)
     a.counts=vcat(a.counts,zeros(Int,1,length(STATES)))
     push!(herd.alive,true)
     push!(herd.mother,mother)
+    push!(herd.profiles,DEFAULT_PROFILE)
     push!(herd.attention,Attention())
     push!(herd.attention[mother].young,YoungTrace(child,(0.,0.),-HERD.memory_seconds))
     push!(herd.rumens,Rumen())
