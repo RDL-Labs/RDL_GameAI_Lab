@@ -2,11 +2,18 @@ using Test
 include("growth_longrun.jl")
 
 @testset "Island checkpoint and exact observation prefix" begin
+    @test filter(breeding_checkpoint_due,0:3600)==collect(180:180:3600)
     mktempdir() do root
         previous=joinpath(root,"previous")
         resumed=joinpath(root,"resumed")
         first_day=run_breeding(previous;days=1,comparison=:growth,checkpoint=true)
         @test first_day.complete && isfile(joinpath(previous,"state.jls"))
+        @test !isdir(joinpath(previous,"checkpoints"))
+        @test_throws ArgumentError run_breeding(resumed;days=181,resume_day=180)
+        @test_throws ArgumentError run_breeding(resumed;days=181,resume=previous,resume_day=179)
+        @test_throws ArgumentError run_breeding(resumed;days=180,resume=previous,resume_day=180)
+        @test_throws ErrorException run_breeding(resumed;days=181,resume=previous,resume_day=180,comparison=:growth)
+        @test !isfile(joinpath(resumed,"days.jsonl"))
         # A completed log line and a partial frame beyond the save must not
         # become part of the resumed run.
         for name in ("events.jsonl","days.jsonl","family.bin")
@@ -36,5 +43,38 @@ include("growth_longrun.jl")
         @test island_stag_balance(saved)==island_stag_balance(direct)
         save_breeding(resumed,saved,4,:family,:growth,true)
         @test !isfile(joinpath(resumed,"state.tmp"))
+    end
+end
+
+# Opt in to the full timeline. The year-end save must leave day 180 intact,
+# and the final partial half-year must only replace the latest state.
+if "--half-year" in ARGS
+    @testset "Resume from day 180 after a later year-end and final save" begin
+        mktempdir() do root
+            original=joinpath(root,"original")
+            branch=joinpath(root,"branch")
+            run_breeding(original;days=361,comparison=:growth,checkpoint=true)
+            @test sort(readdir(joinpath(original,"checkpoints")))==["day-000180.jls","day-000360.jls"]
+            resumed=run_breeding(branch;days=361,comparison=:growth,checkpoint=true,
+                                 resume=original,resume_day=180)
+            @test resumed.complete && resumed.from_day==180 && resumed.days==361
+            @test deserialize(breeding_archive(original,180)).run.elapsed==180
+            @test deserialize(breeding_archive(original,360)).run.elapsed==360
+            @test deserialize(breeding_archive(branch,360)).run.elapsed==360
+            for name in ("family.bin","events.jsonl")
+                @test read(joinpath(original,name))==read(joinpath(branch,name))
+            end
+            function comparable(dir)
+                [Dict(k=>v for (k,v) in pairs(JSON3.read(line)) if k != :seconds)
+                 for line in eachline(joinpath(dir,"days.jsonl"))]
+            end
+            @test isequal(comparable(original),comparable(branch))
+            left=deserialize(joinpath(original,"state.jls")).run
+            right=deserialize(joinpath(branch,"state.jls")).run
+            @test left.elapsed==right.elapsed==361
+            @test left.trial.island_run.herd.rng==right.trial.island_run.herd.rng
+            @test left.rng==right.rng && left.calendar_rng==right.calendar_rng
+            @test island_stag_balance(left)==island_stag_balance(right)
+        end
     end
 end

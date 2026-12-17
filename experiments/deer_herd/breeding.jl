@@ -42,23 +42,42 @@ function breeding_day!(run,frames=nothing)
             Deer.distance(Deer.position(a,i),Deer.position(a,herd.mother[i])) : nothing for i in 1:n])
 end
 
-# Only the long trial opts in. Replace the last good checkpoint after the
-# new state has been fully written. On resume the source is read-only.
+const BREEDING_CHECKPOINT_DAYS=Deer.ISLAND_YEAR.days÷2
+breeding_checkpoint_due(day)=day>0 && iszero(day%BREEDING_CHECKPOINT_DAYS)
+breeding_archive(out,day)=joinpath(out,"checkpoints","day-$(lpad(day,6,'0')).jls")
+
+# Publish a complete snapshot. Never write through state.jls: on filesystems
+# with hard links the latest state and its dated archive share the same bytes.
 function save_breeding(out,run,initial,layout,comparison,record_family)
     names=record_family ? ("days.jsonl","events.jsonl","family.bin") : ("days.jsonl","events.jsonl")
     lengths=[name=>filesize(joinpath(out,name)) for name in names]
     tmp=joinpath(out,"state.tmp")
     serialize(tmp,(;version=VERSION,run,initial,layout,comparison,lengths))
-    Base.rename(tmp,joinpath(out,"state.jls"))
+    latest=joinpath(out,"state.jls")
+    Base.rename(tmp,latest)
+    if breeding_checkpoint_due(run.elapsed)
+        archive=breeding_archive(out,run.elapsed)
+        mkpath(dirname(archive))
+        try
+            hardlink(latest,archive)
+        catch err
+            err isa Base.IOError && !ispath(archive) || rethrow()
+            cp(latest,tmp)
+            Base.rename(tmp,archive)
+        end
+    end
     println("checkpoint day ",run.elapsed)
     flush(stdout)
 end
 
-function restore_breeding(source,out,layout,comparison,days)
-    saved=deserialize(joinpath(source,"state.jls"))
+function restore_breeding(source,out,layout,comparison,days;resume_day=nothing)
+    path=resume_day===nothing ? joinpath(source,"state.jls") : breeding_archive(source,resume_day)
+    isfile(path) || error("checkpoint not found: $path")
+    saved=deserialize(path)
     saved.version==VERSION && saved.layout==layout && saved.comparison==comparison ||
         error("checkpoint needs matching Julia, layout and comparison")
     run=saved.run
+    resume_day===nothing || run.elapsed==resume_day || error("checkpoint day mismatch: $path")
     run.elapsed<days || error("target must be after the saved day")
     @assert run.trial.island_run.herd.tick==DAY*run.elapsed
     @assert run.rut.drives===run.encounters.drives
@@ -80,13 +99,18 @@ function restore_breeding(source,out,layout,comparison,days)
 end
 
 function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:off,
-                      checkpoint=false,resume=nothing)
+                      checkpoint=false,resume=nothing,resume_day=nothing)
     days>0 || throw(ArgumentError("positive duration required"))
+    if resume_day!==nothing
+        resume===nothing && throw(ArgumentError("resume_day needs a previous output directory"))
+        resume_day isa Int && breeding_checkpoint_due(resume_day) && resume_day<days ||
+            throw(ArgumentError("choose a positive multiple of $BREEDING_CHECKPOINT_DAYS before the target day"))
+    end
     comparison in (:off,:control,:growth) || throw(ArgumentError("choose control or growth"))
     growth=comparison==:growth
     record_family=layout==:family && comparison!=:off
     mkpath(out)
-    any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP","state.jls","state.tmp")) &&
+    any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP","state.jls","state.tmp","checkpoints")) &&
         error("use a fresh output directory")
     println("Seasonal island | layout ",layout," | days ",days," | movement ",RUT_YEARS.seed,
         " | terrain ",RUT_YEARS.terrain," | breeding ",BREEDING_TRIAL.seed,
@@ -95,7 +119,8 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         "maternal bonds, independent grazing from birth, collective movement, place H, scent ON",
         " | comparison ",comparison," | growth ",growth ? Deer.DEER_GROWTH : "off",
         " | family samples (LW seconds) ",record_family ? FAMILY_SAMPLE : "off",
-        " | annual and final save ",checkpoint," | resume ",resume,
+        " | checkpoint interval (days) ",checkpoint ? BREEDING_CHECKPOINT_DAYS : "off",
+        " | final save ",checkpoint," | resume ",resume," | resume day ",resume_day,
         " | no guide, milk, calls, forced encounters, predators, humans or ageing deaths")
     flush(stdout)
     started=time_ns()
@@ -103,7 +128,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         fresh=breeding_state(layout;growth)
         (fresh,length(fresh.life),1)
     else
-        restore_breeding(resume,out,layout,comparison,days)
+        restore_breeding(resume,out,layout,comparison,days;resume_day)
     end
     herd=run.trial.island_run.herd
     from_day=run.elapsed
@@ -127,7 +152,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
                 end
                 next_event=length(run.events)+1
                 flush(events)
-                if checkpoint && iszero(day%Deer.ISLAND_YEAR.days)
+                if checkpoint && breeding_checkpoint_due(day)
                     save_breeding(out,run,initial,layout,comparison,record_family)
                 end
                 if day==1 || day%RUT_YEARS.report_days==0 || !isempty(row.deaths)
@@ -138,7 +163,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
             end
         end
     end
-    if checkpoint && run.elapsed>0 && (!iszero(run.elapsed%Deer.ISLAND_YEAR.days) || run.elapsed==from_day)
+    if checkpoint && run.elapsed>0 && (!breeding_checkpoint_due(run.elapsed) || run.elapsed==from_day)
         save_breeding(out,run,initial,layout,comparison,record_family)
     end
     conceptions=count(e->e.kind==:peak && e.father>0,run.events)
