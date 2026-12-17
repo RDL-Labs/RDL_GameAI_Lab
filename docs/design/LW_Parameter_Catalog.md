@@ -573,8 +573,9 @@ BasicLoopの既定h_mode=:forecast_differenceでは温度1、H減点は既存Met
 
 ## 季節島の冬前の採食圧とドングリ（2026-12-17）
 
-[DEER_AUTUMN](../../src/ecology/lw_grazing/deer_autumn.jl) は [鹿の秋試験](../../experiments/deer_herd/README.md#autumn-forage) の `--autumn-forage` 専用。すべて暫定のゲーム値。
+[DEER_AUTUMN](../../src/ecology/lw_grazing/deer_autumn.jl) は [鹿の秋試験](../../experiments/deer_herd/README.md#autumn-forage) の `--autumn-forage` と `--early-stag-forage` で共通。すべて暫定のゲーム値。
 採食判断だけ、既存の秋の係数0〜1で脂肪基準200 Eから300 Eまで補間する。夏・秋・冬の中心は年内136・226・316日目。
+`STAG_FAT_LEAD_DAYS` は `--early-stag-forage` の成熟雄にだけ適用。夏の初日から準備を始める仮定で半季節（45 LW日）早め、91〜181日目に同じ勾配で上げる。181〜226日目は300 Eで保ち、以後の下降は共通。繁殖行動の期間と草・落果の暦は動かさない。
 各立木の年間落果24単位は安静時の1日分の草量より少なくした。秋を3等分し181・211・241日目の開始時に各1/3、271日目に残量の半分を残し、翌年初めに消す。
 同じ一口で栄養差が出るようにドングリの消化後の栄養は草の1.5倍。糖50%、アミノ酸10%、脂肪40%。胃の容量・反芻速度は草と共通。
 

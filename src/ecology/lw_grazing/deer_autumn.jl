@@ -72,14 +72,31 @@ function autumn_metabolism(run)
 end
 
 prepare_forage_day!(::Nothing,day)=nothing
+# Trial assumption for mature males only. Advance the rising limb by half
+# a season (45 LW days), hold the peak, then keep the original winter decline.
+const STAG_FAT_LEAD_DAYS=ISLAND_YEAR.days÷8
+function autumn_appetite(day)
+    target=island_mix(DEER_MACRO.fat_reference,DEER_AUTUMN.fat_reference,island_date(day).autumn)
+    Macronutrients.MacroParameters(fat_reference=target)
+end
+
+# Derived at day start, including after resume. Maturity is independent of
+# whether a stag is following a breeding cue. No new checkpoint fields.
+function early_stag_appetite(run)
+    doy=mod1(run.elapsed+1,ISLAND_YEAR.days)
+    peak=ISLAND_YEAR.midpoints[3]
+    appetite_day=doy<peak ? min(doy+STAG_FAT_LEAD_DAYS,peak) : doy
+    mature_stags=map(animal->!animal.female && deer_mature(animal,run.elapsed),run.life)
+    (;mature_stags,params=autumn_appetite(appetite_day))
+end
+
 function prepare_forage_day!(forage,day)
     day==forage.day && return
     day==forage.day+1 || throw(ArgumentError("forage calendar skipped a day"))
     forage.day=day
     cfg=DEER_AUTUMN
     doy=mod1(day,ISLAND_YEAR.days)
-    target=island_mix(DEER_MACRO.fat_reference,cfg.fat_reference,island_date(day).autumn)
-    forage.appetite=Macronutrients.MacroParameters(fat_reference=target)
+    forage.appetite=autumn_appetite(day)
     if doy in cfg.fall_days
         for patch in values(forage.patches)
             drop=patch.annual/length(cfg.fall_days)
@@ -95,9 +112,9 @@ function prepare_forage_day!(forage,day)
     end
 end
 
-feeding_condition(::Union{Nothing,DeerMetabolism},i,normal)=normal
-function feeding_condition(m::AutumnMetabolism,i,normal)
-    params=m.forage.appetite
+feeding_condition(::Union{Nothing,DeerMetabolism},i,normal,::Nothing=nothing)=normal
+function feeding_condition(m::AutumnMetabolism,i,normal,stag_appetite=nothing)
+    params=stag_appetite!==nothing && stag_appetite.mature_stags[i] ? stag_appetite.params : m.forage.appetite
     params.fat_reference==DEER_MACRO.fat_reference ? normal : deer_condition(m.bodies[i],params)
 end
 

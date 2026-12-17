@@ -35,6 +35,33 @@ include("breeding.jl")
     @test_throws ArgumentError Deer.prepare_forage_day!(supply,363)
 end
 
+@testset "Early summer appetite changes the mature male feeding decision only" begin
+    life=[Deer.DeerLife(female=true),Deer.DeerLife(female=false),
+          Deer.DeerLife(female=false,born=0)]
+    appetite(day)=Deer.early_stag_appetite((;life,elapsed=day-1))
+    target(day)=appetite(day).params.fat_reference
+    @test all(d->target(d)==Deer.autumn_appetite(d).fat_reference,1:91)
+    @test all(d->target(d)>target(d-1),92:181)
+    @test all(d->target(d)==Deer.DEER_AUTUMN.fat_reference,181:226)
+    @test all(d->target(d)==Deer.autumn_appetite(d).fat_reference,226:360)
+    @test all(d->target(d)==target(d+360),1:360)
+    @test appetite(360).mature_stags==[false,true,false]
+    @test appetite(361).mature_stags==[false,true,true]
+    bodies=[Deer.Macronutrients.MacroBody() for _ in life]
+    initial=sum(Deer.Macronutrients.nutrient_energy,bodies)
+    model=Deer.AutumnMetabolism(bodies,initial,Deer.AutumnForage())
+    early=appetite(136)
+    @test early.params.fat_reference≈250.
+    for i in eachindex(life)
+        normal=Deer.deer_condition(bodies[i])
+        baseline=Deer.feeding_condition(model,i,normal)
+        choice=Deer.feeding_condition(model,i,normal,early)
+        @test baseline==normal
+        @test i==2 ? choice<baseline : choice==baseline
+    end
+    @test sum(Deer.Macronutrients.nutrient_energy,bodies)==initial
+end
+
 @testset "Two neighbours, one last mixed mouthful, proportional chewing and delayed credit" begin
     run=breeding_state(:family;growth=true)
     herd=run.trial.island_run.herd
@@ -85,19 +112,27 @@ end
     @test supply.intake[end].consumed==0
 end
 
-@testset "Resume in autumn with stock, intake, place memory and RNG" begin
+@testset "Resume in autumn with stock, intake, place memory and RNG ($comparison)" for comparison in (:early_stag_forage,:autumn_forage)
     mktempdir() do root
         out=joinpath(root,"first")
         # Exercise the actual first 181 days and the first seasonal drop.
-        run_breeding(out;days=181,comparison=:autumn_forage,checkpoint=true)
+        early_stag=comparison==:early_stag_forage
+        run_breeding(out;days=181,comparison,checkpoint=true)
         saved=deserialize(joinpath(out,"state.jls"))
         @test saved.metabolism.forage.fallen>0
         @test isfile(breeding_archive(out,180))
         @test_throws ErrorException restore_breeding(out,root,:family,:seasonal_macro,182)
+        other=early_stag ? :autumn_forage : :early_stag_forage
+        @test_throws ErrorException restore_breeding(out,root,:family,other,182)
         dest=mkpath(joinpath(root,"again"))
-        run,_,_,model=restore_breeding(out,dest,:family,:autumn_forage,182;resume_day=180)
+        run,_,_,model=restore_breeding(out,dest,:family,comparison,182;resume_day=180)
         frame=IOBuffer()
-        row=breeding_day!(run,frame;seasonal=true,metabolism=model)
+        row=breeding_day!(run,frame;seasonal=true,metabolism=model,early_stag)
+        @test hasproperty(row,:stag_fat_reference)==early_stag
+        if early_stag
+            @test row.mature_stags==[4]
+            @test row.stag_fat_reference==300. && row.fat_reference≈250.
+        end
         @test row.acorn_consumed==getfield.(saved.metabolism.forage.intake,:consumed)
         @test row.acorn_digested==getfield.(saved.metabolism.forage.intake,:digested)
         @test breeding_balance(run,model)==breeding_balance(saved.run,saved.metabolism)

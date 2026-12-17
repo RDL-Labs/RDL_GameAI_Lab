@@ -55,6 +55,15 @@
 `completed.json` の `balance.eaten` は草だけ。`balance.acorns` で落果＝消失＋採食＋残りを照合する。
 再開時も同じモードを指定する。検査は最初の181日を実行し、180日末からの復元と初回落果日を比較する。
 
+<a id="early-stag-forage"></a>
+### 成熟雄だけ初夏から脂肪の蓄積を促す比較
+
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/growth_longrun.jl --early-stag-forage outputs/deer-early-stag 3600
+
+比較元は `--autumn-forage`。日初に満360日以上の雄だけ、採食に使う脂肪基準を年内91日目の200 Eから181日目の300 Eまで滑らかに上げ、226日目まで保つ。半季節前倒しする試験設定で、227日目以降の下降、雌と未成熟個体の年間基準、草と落果、身体の上限、受胎条件、繁殖欲求による移動期間は従来どおり。採食を強制せず、余剰栄養があれば既存の身体処理で脂肪が増える。
+
+`days.jsonl` の `mature_stags` は日初に該当した雄のID、`stag_fat_reference` はその基準、`fat_reference` は他の個体の基準。日末の実測は `bodies[i].fat`。保存と再開は同じモードを指定する。復元後も日付と性別・誕生日から対象と基準を再計算する。上の `autumn_checks.jl` で両モードの180日末から翌日の再現を検査する。
+
 <a id="seasonal-drive"></a>
 ### 成熟雄の繁殖欲求を秋に限定する比較
 

@@ -537,7 +537,7 @@ Pass the same configured_deer_rut state each step for scent and/or
 configured_deer_encounters state for visual encounter memory."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
                silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing,
-               encounters=nothing,stag_drive_active=true,metabolism=nothing)
+               encounters=nothing,stag_drive_active=true,metabolism=nothing,stag_appetite=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -562,7 +562,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
             rut_cue=encounter_cue!(encounters,i,obs.doe_seen,herd.tick,rut_cue;nearby=obs.nearby>0)
         end
         # Keep the same scent and encounter observations even outside the rut.
-        condition=feeding_condition(metabolism,i,a.energy[i])
+        condition=feeding_condition(metabolism,i,a.energy[i],stag_appetite)
         plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,forage,condition,
                    rut_cue=stag_drive_active ? rut_cue : NO_RUT_CUE)
         if plan.request>0

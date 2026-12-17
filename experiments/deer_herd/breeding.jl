@@ -20,14 +20,15 @@ function family_frame!(buffer,herd)
     end
 end
 
-function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing)
+function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,early_stag=false)
     herd=run.trial.island_run.herd
     a=herd.animals
     before=copy(herd.alive)
     stag_drive_active=Deer.configured_deer_stag_drive_active(run.elapsed;seasonal)
+    stag_appetite=early_stag ? Deer.early_stag_appetite(run) : nothing
     for tick in 0:DAY-1
         frames===nothing || !iszero(tick%FAMILY_SAMPLE) || family_frame!(frames,herd)
-        Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism)
+        Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism,stag_appetite)
     end
     n=length(run.life)
     @assert run.trial.island_run.pasture.elapsed_days==run.elapsed
@@ -51,6 +52,10 @@ function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing)
     forage=Deer.deer_forage(metabolism)
     forage===nothing && return detail
     @assert forage.day==run.elapsed
+    if early_stag
+        detail=(;detail...,stag_fat_reference=stag_appetite.params.fat_reference,
+            mature_stags=findall(stag_appetite.mature_stags))
+    end
     (;detail...,fat_reference=forage.appetite.fat_reference,
         acorn_consumed=getfield.(forage.intake,:consumed),acorn_digested=getfield.(forage.intake,:digested),
         acorn_fallen=forage.fallen,acorn_lost=forage.lost)
@@ -66,6 +71,7 @@ function breeding_balance(run,metabolism)
 end
 
 const BREEDING_CHECKPOINT_DAYS=Deer.ISLAND_YEAR.days÷2
+uses_autumn_forage(comparison)=comparison in (:autumn_forage,:early_stag_forage)
 breeding_checkpoint_due(day)=day>0 && iszero(day%BREEDING_CHECKPOINT_DAYS)
 breeding_archive(out,day)=joinpath(out,"checkpoints","day-$(lpad(day,6,'0')).jls")
 
@@ -106,8 +112,8 @@ function restore_breeding(source,out,layout,comparison,days;resume_day=nothing)
     @assert run.trial.island_run.herd.tick==DAY*run.elapsed
     @assert run.rut.drives===run.encounters.drives
     metabolism=get(saved,:metabolism,nothing)
-    (metabolism!==nothing)==(comparison in (:seasonal_macro,:autumn_forage)) || error("checkpoint body mode mismatch")
-    (metabolism isa Deer.AutumnMetabolism)==(comparison==:autumn_forage) || error("checkpoint forage mode mismatch")
+    (metabolism!==nothing)==(comparison==:seasonal_macro || uses_autumn_forage(comparison)) || error("checkpoint body mode mismatch")
+    (metabolism isa Deer.AutumnMetabolism)==uses_autumn_forage(comparison) || error("checkpoint forage mode mismatch")
     breeding_balance(run,metabolism)
     metabolism===nothing || Deer.deer_body_balance(run,metabolism)
     # The old run can have continued or crashed after this save. Copy just
@@ -134,8 +140,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         resume_day isa Int && breeding_checkpoint_due(resume_day) && resume_day<days ||
             throw(ArgumentError("choose a positive multiple of $BREEDING_CHECKPOINT_DAYS before the target day"))
     end
-    comparison in (:off,:control,:growth,:seasonal_growth,:seasonal_macro,:autumn_forage) || throw(ArgumentError("invalid comparison"))
-    autumn=comparison==:autumn_forage
+    autumn=uses_autumn_forage(comparison)
+    autumn || comparison in (:off,:control,:growth,:seasonal_growth,:seasonal_macro) || throw(ArgumentError("invalid comparison"))
+    early_stag=comparison==:early_stag_forage
     use_macro=autumn || comparison==:seasonal_macro
     seasonal=comparison==:seasonal_growth || use_macro
     growth=comparison==:growth || seasonal
@@ -151,6 +158,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         " | comparison ",comparison," | growth ",growth ? Deer.DEER_GROWTH : "off",
         " | post-rumen macros ",use_macro ? Deer.DEER_NUTRITION : "off",
         " | autumn forage ",autumn ? Deer.DEER_AUTUMN : "off",
+        " | mature stag fat lead (days) ",early_stag ? Deer.STAG_FAT_LEAD_DAYS : 0,
         " | stag drive for movement ",seasonal ? Deer.configured_deer_breeding_window() : "all year",
         " | family samples (LW seconds) ",record_family ? FAMILY_SAMPLE : "off",
         " | checkpoint interval (days) ",checkpoint ? BREEDING_CHECKPOINT_DAYS : "off",
@@ -172,7 +180,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         open(joinpath(out,"days.jsonl"),"a") do stream
             for day in from_day+1:days
                 isfile(joinpath(out,"STOP")) && break
-                tm=@timed breeding_day!(run,frames;seasonal,metabolism)
+                tm=@timed breeding_day!(run,frames;seasonal,metabolism,early_stag)
                 row=tm.value
                 if record_family
                     open(joinpath(out,"family.bin"),"a") do io
@@ -219,6 +227,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     end
     if autumn
         summary=(;summary...,autumn=Deer.DEER_AUTUMN)
+    end
+    if early_stag
+        summary=(;summary...,stag_fat_lead_days=Deer.STAG_FAT_LEAD_DAYS)
     end
     write(joinpath(out,"completed.json"),JSON3.write(summary))
     println(JSON3.write(summary))
