@@ -38,7 +38,7 @@ end
 @testset "Early summer appetite changes the mature male feeding decision only" begin
     life=[Deer.DeerLife(female=true),Deer.DeerLife(female=false),
           Deer.DeerLife(female=false,born=0)]
-    appetite(day)=Deer.early_stag_appetite((;life,elapsed=day-1))
+    appetite(day,alive=trues(length(life)))=Deer.early_stag_appetite((;life,elapsed=day-1),alive)
     target(day)=appetite(day).params.fat_reference
     @test all(d->target(d)==Deer.autumn_appetite(d).fat_reference,1:91)
     @test all(d->target(d)>target(d-1),92:181)
@@ -47,6 +47,8 @@ end
     @test all(d->target(d)==target(d+360),1:360)
     @test appetite(360).mature_stags==[false,true,false]
     @test appetite(361).mature_stags==[false,true,true]
+    @test appetite(361,[true,true,false]).mature_stags==[false,true,false]
+    @test appetite(361,[true,false,true]).mature_stags==[false,false,true]
     bodies=[Deer.Macronutrients.MacroBody() for _ in life]
     initial=sum(Deer.Macronutrients.nutrient_energy,bodies)
     model=Deer.AutumnMetabolism(bodies,initial,Deer.AutumnForage())

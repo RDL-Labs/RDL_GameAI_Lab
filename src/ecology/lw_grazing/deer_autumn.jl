@@ -82,11 +82,14 @@ end
 
 # Derived at day start, including after resume. Maturity is independent of
 # whether a stag is following a breeding cue. No new checkpoint fields.
-function early_stag_appetite(run)
+function early_stag_appetite(run,alive=run.trial.island_run.herd.alive)
     doy=mod1(run.elapsed+1,ISLAND_YEAR.days)
     peak=ISLAND_YEAR.midpoints[3]
     appetite_day=doy<peak ? min(doy+STAG_FAT_LEAD_DAYS,peak) : doy
-    mature_stags=map(animal->!animal.female && deer_mature(animal,run.elapsed),run.life)
+    # Birth dates persist after death. Match the herd's live roster at day start.
+    mature_stags=map(run.life,alive) do animal,living
+        living && !animal.female && deer_mature(animal,run.elapsed)
+    end
     (;mature_stags,params=autumn_appetite(appetite_day))
 end
 
