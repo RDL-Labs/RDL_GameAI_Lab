@@ -144,7 +144,7 @@ end
 
 # Append at the boundary after all previous-day decisions and grass debits.
 # ID is stable, even after a death. No parent's memory is copied into a calf.
-function add_fawn!(run,mother)
+function add_fawn!(run,mother,metabolism=nothing)
     herd=run.trial.island_run.herd
     doe=run.life[mother]
     a=herd.animals
@@ -184,21 +184,34 @@ function add_fawn!(run,mother)
     push!(run.encounters.does,false)
     push!(run.encounters.observers,EncounterHistory())
     push!(run.life,calf)
+    if metabolism!==nothing
+        newborn=deer_newborn_body(doe.invested)
+        push!(metabolism.bodies,newborn)
+        a.energy[child]=deer_condition(newborn)
+    end
     run.delivered+=doe.invested
     push!(run.events,(;kind=:birth,day=run.elapsed,mother,father=calf.father,child,
         female=calf.female,energy=doe.invested))
 end
 
-function gestate_deer!(run,i)
+function gestate_deer!(run,i,metabolism=nothing)
     herd=run.trial.island_run.herd
     a=herd.animals
     doe=run.life[i]
     if herd.alive[i] && run.elapsed<=doe.due
-        cost=min(a.energy[i],DEER_LIFE.daily_cost)
-        a.energy[i]-=cost
+        if metabolism===nothing
+            cost=min(a.energy[i],DEER_LIFE.daily_cost)
+            a.energy[i]-=cost
+            starved=a.energy[i]<=0
+        else
+            body=metabolism.bodies[i]
+            cost=deer_gestation_transfer!(body)
+            a.energy[i]=deer_condition(body)
+            starved=!body.alive
+        end
         doe.invested+=cost
         run.paid+=cost
-        if a.energy[i]<=0
+        if starved
             herd.alive[i]=herd.calling[i]=herd.moved[i]=false
             a.starvation_ticks[i]+=1
         end
@@ -207,7 +220,7 @@ function gestate_deer!(run,i)
         run.lost+=doe.invested
         push!(run.events,(;kind=:loss,day=run.elapsed,mother=i,father=doe.sire,energy=doe.invested))
     elseif run.elapsed>=doe.due && herd.world.material[a.current_cell[i]]!=H.WATER
-        add_fawn!(run,i)
+        add_fawn!(run,i,metabolism)
     else
         return # No extra pregnancy debit if the due day ended in water.
     end
@@ -215,13 +228,13 @@ function gestate_deer!(run,i)
     doe.invested=0.
 end
 
-function finish_deer_day!(run)
+function finish_deer_day!(run,metabolism=nothing)
     herd=run.trial.island_run.herd
     herd.tick==(run.elapsed+1)*ISLAND_YEAR.seconds || throw(ArgumentError("not a new day boundary"))
     run.elapsed+=1
     for i in eachindex(run.life)
         animal=run.life[i]
-        animal.due>0 && gestate_deer!(run,i)
+        animal.due>0 && gestate_deer!(run,i,metabolism)
         if animal.born>=0 && run.elapsed-animal.born==DEER_LIFE.maturity_days
             mother=herd.mother[i]
             filter!(trace->trace.child!=i,herd.attention[mother].young)
@@ -240,14 +253,14 @@ function finish_deer_day!(run)
     run
 end
 
-function step!(run::BreedingRun;kwargs...)
+function step!(run::BreedingRun;metabolism=nothing,kwargs...)
     herd=run.trial.island_run.herd
     if !isempty(run.receptive) && iszero(herd.tick%DEER_LIFE.sample_seconds)
         sample_deer_contacts!(run)
     end
-    observations=step!(run.trial;rut=run.rut,encounters=run.encounters,kwargs...)
+    observations=step!(run.trial;rut=run.rut,encounters=run.encounters,metabolism,kwargs...)
     if iszero(herd.tick%ISLAND_YEAR.seconds)
-        finish_deer_day!(run)
+        finish_deer_day!(run,metabolism)
     end
     observations
 end

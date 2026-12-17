@@ -19,6 +19,19 @@
 
 保存・再開の検査は [growth_longrun_checks.jl](growth_longrun_checks.jl)。引数に `--half-year` を付けると、361日連続実行と180日末からの再開で日別記録（所要時間を除く）、イベント、母子の標本、乱数状態と草の収支を比較する。
 
+<a id="seasonal-macro"></a>
+### 季節島で反芻後に人と同じ三栄養素モデルを使う
+
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/metabolism_checks.jl
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/growth_longrun.jl --seasonal-macro outputs/deer-macro 3600
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/growth_longrun.jl --seasonal-macro outputs/deer-branch 3600 outputs/deer-macro 180
+
+雄の成長と秋30日の繁殖欲求は季節版と同じ。草量、消化速度、採食速度は共通。[反芻後](../../src/ecology/lw_grazing/deer_metabolism.jl)に草1単位あたり3.09 Eを糖35%、アミノ酸15%、脂肪50%として1度だけ渡す。草の成分比の実測値ではない。初期4頭は各自、糖32、脂肪200、アミノ酸8、組織100 Eで開始。休息を修復の時間とみなす。維持と移動は従来の費用を人の代謝式に換算し、組織修復・変換損失も計上する。体組織が50 E以下に達すると死亡。
+
+この版の `energy` は栄養不足の度合いを既存の採食圧と受胎条件へ伝える0〜100の指標。独立した残高は持たない。第一胃の容量による採食圧の調整は既存のまま。妊娠中の母から毎日アミノ酸と燃料を移し、不足時は組織も使う。子の身体の合計は投資分だけ。出生後は従来どおり自力採食する。
+
+`days.jsonl` の `bodies` はID順の身体、`nutrition` は死亡後の残量を含む群れ全体の累積収支。毎日、初期量＋吸収＝身体残量＋消費＋変換損失・排出＋妊娠中の投資＋死産等の損失を検査する。出生済みの投資は子の身体に含む。保存した `metabolism` と `comparison=seasonal_macro` が再開に必要。旧版の保存は同じ旧条件でのみ再開する。
+
 <a id="seasonal-drive"></a>
 ### 成熟雄の繁殖欲求を秋に限定する比較
 

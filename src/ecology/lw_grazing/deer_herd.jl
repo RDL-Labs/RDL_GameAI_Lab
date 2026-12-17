@@ -58,7 +58,7 @@ end
 
 # Fermentation continues during every activity. Fine particles can also leave
 # the store. Neither passage nor chewing by itself delivers energy.
-function digest!(a,i,rumen)
+function digest!(a,i,rumen,metabolism=nothing)
     coarse=max(0.,a.gut[i]-rumen.fine)
     fermented_coarse=coarse*RUMEN.coarse_fermentation
     fermented_fine=rumen.fine*RUMEN.fine_fermentation
@@ -69,7 +69,11 @@ function digest!(a,i,rumen)
     a.gut[i]=(coarse-fermented_coarse)+rumen.fine
     digested=fermented_coarse+fermented_fine+absorbed
     a.digested[i]+=digested
-    a.energy[i]=min(BODY.energy_limit,a.energy[i]+BODY.yield*digested)
+    if metabolism===nothing
+        a.energy[i]=min(BODY.energy_limit,a.energy[i]+BODY.yield*digested)
+    else
+        feed_deer_body!(metabolism.bodies[i],digested)
+    end
 end
 
 function feeding_pressure(energy,gut)
@@ -445,7 +449,7 @@ function young_gaze_offset(att,origin,scan,tick,weight)
     unseen_count==0 ? 0. : weight*(1-att.risk)*offset/unseen_count
 end
 
-function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothing)
+function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothing,metabolism=nothing)
     w=herd.world
     a=herd.animals
     a.state[i]=plan.state
@@ -494,8 +498,16 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
             a.heading[i]+=HERD.obstruction_turn
         end
     end
-    a.energy[i]=max(0.,a.energy[i]-cost*herd.profiles[i].cost_factor)
-    if a.energy[i]==0
+    if metabolism===nothing
+        a.energy[i]=max(0.,a.energy[i]-cost*herd.profiles[i].cost_factor)
+        starved=a.energy[i]==0
+    else
+        body=metabolism.bodies[i]
+        advance_deer_body!(body,cost,herd.profiles[i].cost_factor,plan.state==H.REST)
+        a.energy[i]=deer_condition(body)
+        starved=!body.alive
+    end
+    if starved
         a.starvation_ticks[i]+=1
         herd.alive[i]=false
         herd.calling[i]=herd.moved[i]=false
@@ -514,7 +526,7 @@ Pass the same configured_deer_rut state each step for scent and/or
 configured_deer_encounters state for visual encounter memory."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
                silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing,
-               encounters=nothing,stag_drive_active=true)
+               encounters=nothing,stag_drive_active=true,metabolism=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -527,7 +539,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         draw=rand(herd.rng)
         turn=2rand(herd.rng)-1
         herd.alive[i] || return nothing
-        digest!(a,i,herd.rumens[i])
+        digest!(a,i,herd.rumens[i],metabolism)
         # Same RNG budget in all arms, regardless of actions or visibility.
         rut_cue=rut===nothing ? nothing : rut.noses[i].cue
         if encounters!==nothing
@@ -549,7 +561,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     end
     H.allocate_grass!(herd.world,herd.demand,herd.ratio,herd.active)
     for i in eachindex(plans)
-        plans[i]===nothing || execute!(herd,i,plans[i],island,migration,encounters)
+        plans[i]===nothing || execute!(herd,i,plans[i],island,migration,encounters,metabolism)
     end
     for k in herd.active
         herd.demand[k]=0.
@@ -562,4 +574,5 @@ include("deer_migration.jl")
 include("deer_rut.jl")
 include("deer_encounters.jl")
 include("deer_breeding.jl")
+include("deer_metabolism.jl")
 end
