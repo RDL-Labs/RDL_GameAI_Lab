@@ -20,13 +20,14 @@ function family_frame!(buffer,herd)
     end
 end
 
-function breeding_day!(run,frames=nothing)
+function breeding_day!(run,frames=nothing;seasonal=false)
     herd=run.trial.island_run.herd
     a=herd.animals
     before=copy(herd.alive)
+    stag_drive_active=Deer.configured_deer_stag_drive_active(run.elapsed;seasonal)
     for tick in 0:DAY-1
         frames===nothing || !iszero(tick%FAMILY_SAMPLE) || family_frame!(frames,herd)
-        Deer.step!(run;flight_mode=:sync)
+        Deer.step!(run;flight_mode=:sync,stag_drive_active)
     end
     n=length(run.life)
     @assert run.trial.island_run.pasture.elapsed_days==run.elapsed
@@ -35,11 +36,12 @@ function breeding_day!(run,frames=nothing)
     @assert a.consumed≈a.gut.+a.digested.+getfield.(herd.rumens,:downstream)
     @assert all(i->!herd.alive[i] || sum(@view a.counts[i,:])==
         (run.elapsed-max(0,run.life[i].born))*DAY,1:n)
-    (;day=run.elapsed,alive=count(herd.alive),deaths=[i for i in eachindex(before) if before[i] && !herd.alive[i]],
+    daily=(;day=run.elapsed,alive=count(herd.alive),deaths=[i for i in eachindex(before) if before[i] && !herd.alive[i]],
         pregnant=count(d->d.due>0,run.life),young=count(i->herd.alive[i] &&
             !Deer.deer_mature(run.life[i],run.elapsed),1:n),energy=copy(a.energy),
         mother_distance=[herd.mother[i]>0 && herd.alive[i] && herd.alive[herd.mother[i]] ?
             Deer.distance(Deer.position(a,i),Deer.position(a,herd.mother[i])) : nothing for i in 1:n])
+    seasonal ? (;daily...,stag_drive_active) : daily
 end
 
 const BREEDING_CHECKPOINT_DAYS=Deer.ISLAND_YEAR.days÷2
@@ -106,8 +108,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         resume_day isa Int && breeding_checkpoint_due(resume_day) && resume_day<days ||
             throw(ArgumentError("choose a positive multiple of $BREEDING_CHECKPOINT_DAYS before the target day"))
     end
-    comparison in (:off,:control,:growth) || throw(ArgumentError("choose control or growth"))
-    growth=comparison==:growth
+    comparison in (:off,:control,:growth,:seasonal_growth) || throw(ArgumentError("choose control, growth or seasonal_growth"))
+    seasonal=comparison==:seasonal_growth
+    growth=comparison==:growth || seasonal
     record_family=layout==:family && comparison!=:off
     mkpath(out)
     any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP","state.jls","state.tmp","checkpoints")) &&
@@ -118,6 +121,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         " | ",Deer.DEER_LIFE," | peak-day contacts, exclude parent/child & siblings, ",
         "maternal bonds, independent grazing from birth, collective movement, place H, scent ON",
         " | comparison ",comparison," | growth ",growth ? Deer.DEER_GROWTH : "off",
+        " | stag drive for movement ",seasonal ? Deer.configured_deer_breeding_window() : "all year",
         " | family samples (LW seconds) ",record_family ? FAMILY_SAMPLE : "off",
         " | checkpoint interval (days) ",checkpoint ? BREEDING_CHECKPOINT_DAYS : "off",
         " | final save ",checkpoint," | resume ",resume," | resume day ",resume_day,
@@ -137,7 +141,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         open(joinpath(out,"days.jsonl"),"a") do stream
             for day in from_day+1:days
                 isfile(joinpath(out,"STOP")) && break
-                tm=@timed breeding_day!(run,frames)
+                tm=@timed breeding_day!(run,frames;seasonal)
                 row=tm.value
                 if record_family
                     open(joinpath(out,"family.bin"),"a") do io

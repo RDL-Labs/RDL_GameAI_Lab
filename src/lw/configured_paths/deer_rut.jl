@@ -85,10 +85,22 @@ end
 # 生まれた子の雌識別・雄側の関心は成熟時から。通常の step! には追加しない。
 # 将来は身体と季節の勾配へ。記録は outputs/deer-breeding*/events.jsonl。
 const DEER_BREEDING_CALENDAR=(window_days=30,stag_drive=1.)
+function configured_deer_breeding_window()
+    span=DEER_BREEDING_CALENDAR.window_days
+    first_day=ISLAND_YEAR.midpoints[3]-span÷2
+    first_day:(first_day+span-1)
+end
+
+# 暫定固定。長期試験の --seasonal-drive だけで秋の繁殖暦を歩行の加点・方向に適用。
+# 既定は通年。観測・記憶・地点Hの更新後に切り替え、日別の有効状態を days.jsonl に残す。
+# 将来は季節・身体から欲求を更新する。elapsed は前日末までの通算日数。
+configured_deer_stag_drive_active(elapsed;seasonal=false)=
+    !seasonal || 1+mod(elapsed,ISLAND_YEAR.days) in configured_deer_breeding_window()
+
 function configured_deer_breeding_year!(run,elapsed)
     cfg=DEER_BREEDING_CALENDAR
     herd=run.trial.island_run.herd
-    first_peak=elapsed+ISLAND_YEAR.midpoints[3]-cfg.window_days÷2
+    first_peak=elapsed+first(configured_deer_breeding_window())
     for (i,animal) in pairs(run.life)
         # Schedule an immature doe only if mature before the earliest peak.
         eligible=herd.alive[i] && animal.female && deer_mature(animal,first_peak-1)

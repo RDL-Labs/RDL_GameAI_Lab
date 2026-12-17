@@ -19,6 +19,16 @@
 
 保存・再開の検査は [growth_longrun_checks.jl](growth_longrun_checks.jl)。引数に `--half-year` を付けると、361日連続実行と180日末からの再開で日別記録（所要時間を除く）、イベント、母子の標本、乱数状態と草の収支を比較する。
 
+<a id="seasonal-drive"></a>
+### 成熟雄の繁殖欲求を秋に限定する比較
+
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/growth_longrun.jl --seasonal-drive outputs/seasonal 3600
+    julia --startup-file=no --threads=1 --project=. experiments/deer_herd/growth_longrun.jl --seasonal-drive outputs/seasonal-branch 2700 outputs/seasonal 2520
+
+初期の雄と、試験中に成熟した雄を対象にする。`--seasonal-drive` は[暫定固定の繁殖暦](../../src/lw/configured_paths/deer_rut.jl)に従い、毎年211〜240日目だけ繁殖の手がかりを歩行の加点と進行方向に使う。雌の発情ピークを配置できる30日間を共通で使い、実際に発情中の雌がいるかは雄に知らせない。期間外も匂いの観測・遭遇場所の記憶・地点Hは更新する。成長、代謝、群れへの同期、受胎条件は通年と共通。将来は暦による切り替えを季節や身体に応じた欲求に置き換える。
+
+省略時は従来の通年版。季節版では `days.jsonl` に当日の有効状態 `stag_drive_active` を、保存と集計に `comparison=seasonal_growth` を記録する。再開時も同じ指定が必要。通年版とは相互に再開できない。半年ごとの保存・停止方法は上記と共通。
+
 <a id="growth"></a>
 ## 雄の成長と母への追従（2026-12-17）
 

@@ -1,6 +1,12 @@
 using Test
 include("growth_longrun.jl")
 
+@testset "Stag drive follows the breeding calendar across year boundaries" begin
+    active_days=[day for day in 1:3600 if Deer.configured_deer_stag_drive_active(day-1;seasonal=true)]
+    @test active_days==[360year+day for year in 0:9 for day in 211:240]
+    @test all(Deer.configured_deer_stag_drive_active,0:3599)
+end
+
 @testset "Island checkpoint and exact observation prefix" begin
     @test filter(breeding_checkpoint_due,0:3600)==collect(180:180:3600)
     mktempdir() do root
@@ -9,6 +15,7 @@ include("growth_longrun.jl")
         first_day=run_breeding(previous;days=1,comparison=:growth,checkpoint=true)
         @test first_day.complete && isfile(joinpath(previous,"state.jls"))
         @test !isdir(joinpath(previous,"checkpoints"))
+        @test_throws ErrorException run_breeding(resumed;days=2,resume=previous,comparison=:seasonal_growth)
         @test_throws ArgumentError run_breeding(resumed;days=181,resume_day=180)
         @test_throws ArgumentError run_breeding(resumed;days=181,resume=previous,resume_day=179)
         @test_throws ArgumentError run_breeding(resumed;days=180,resume=previous,resume_day=180)
@@ -43,6 +50,12 @@ include("growth_longrun.jl")
         @test island_stag_balance(saved)==island_stag_balance(direct)
         save_breeding(resumed,saved,4,:family,:growth,true)
         @test !isfile(joinpath(resumed,"state.tmp"))
+        seasonal=joinpath(root,"seasonal")
+        seasonal_branch=joinpath(root,"seasonal-branch")
+        run_breeding(seasonal;days=1,comparison=:seasonal_growth,checkpoint=true)
+        @test_throws ErrorException run_breeding(seasonal_branch;days=2,resume=seasonal,comparison=:growth)
+        run_breeding(seasonal_branch;days=2,resume=seasonal,comparison=:seasonal_growth)
+        @test all(!JSON3.read(line).stag_drive_active for line in eachline(joinpath(seasonal_branch,"days.jsonl")))
     end
 end
 
