@@ -47,7 +47,22 @@ function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing)
     bodies=[(;alive=b.alive,sugar=b.sugar,fat=b.fat,amino=b.amino,tissue=b.tissue,
         absorbed=b.ingested,spent=b.spent,conversion_loss=b.conversion_loss,
         excreted=b.excreted,unmet=b.unmet,rumen=a.gut[i]) for (i,b) in pairs(metabolism.bodies)]
-    (;row...,nutrition,bodies)
+    detail=(;row...,nutrition,bodies)
+    forage=Deer.deer_forage(metabolism)
+    forage===nothing && return detail
+    @assert forage.day==run.elapsed
+    (;detail...,fat_reference=forage.appetite.fat_reference,
+        acorn_consumed=getfield.(forage.intake,:consumed),acorn_digested=getfield.(forage.intake,:digested),
+        acorn_fallen=forage.fallen,acorn_lost=forage.lost)
+end
+
+function breeding_balance(run,metabolism)
+    forage=Deer.deer_forage(metabolism)
+    forage===nothing && return island_stag_balance(run)
+    @assert forage.day==run.elapsed
+    acorns=Deer.acorn_balance(forage)
+    grass=island_stag_balance(run;acorns_eaten=acorns.eaten)
+    (;grass...,acorns)
 end
 
 const BREEDING_CHECKPOINT_DAYS=Deer.ISLAND_YEAR.days÷2
@@ -90,9 +105,10 @@ function restore_breeding(source,out,layout,comparison,days;resume_day=nothing)
     run.elapsed<days || error("target must be after the saved day")
     @assert run.trial.island_run.herd.tick==DAY*run.elapsed
     @assert run.rut.drives===run.encounters.drives
-    island_stag_balance(run)
     metabolism=get(saved,:metabolism,nothing)
-    (metabolism!==nothing)==(comparison==:seasonal_macro) || error("checkpoint body mode mismatch")
+    (metabolism!==nothing)==(comparison in (:seasonal_macro,:autumn_forage)) || error("checkpoint body mode mismatch")
+    (metabolism isa Deer.AutumnMetabolism)==(comparison==:autumn_forage) || error("checkpoint forage mode mismatch")
+    breeding_balance(run,metabolism)
     metabolism===nothing || Deer.deer_body_balance(run,metabolism)
     # The old run can have continued or crashed after this save. Copy just
     # the matching log prefixes in bounded chunks into a fresh directory.
@@ -118,8 +134,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         resume_day isa Int && breeding_checkpoint_due(resume_day) && resume_day<days ||
             throw(ArgumentError("choose a positive multiple of $BREEDING_CHECKPOINT_DAYS before the target day"))
     end
-    comparison in (:off,:control,:growth,:seasonal_growth,:seasonal_macro) || throw(ArgumentError("invalid comparison"))
-    use_macro=comparison==:seasonal_macro
+    comparison in (:off,:control,:growth,:seasonal_growth,:seasonal_macro,:autumn_forage) || throw(ArgumentError("invalid comparison"))
+    autumn=comparison==:autumn_forage
+    use_macro=autumn || comparison==:seasonal_macro
     seasonal=comparison==:seasonal_growth || use_macro
     growth=comparison==:growth || seasonal
     record_family=layout==:family && comparison!=:off
@@ -133,6 +150,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         "maternal bonds, independent grazing from birth, collective movement, place H, scent ON",
         " | comparison ",comparison," | growth ",growth ? Deer.DEER_GROWTH : "off",
         " | post-rumen macros ",use_macro ? Deer.DEER_NUTRITION : "off",
+        " | autumn forage ",autumn ? Deer.DEER_AUTUMN : "off",
         " | stag drive for movement ",seasonal ? Deer.configured_deer_breeding_window() : "all year",
         " | family samples (LW seconds) ",record_family ? FAMILY_SAMPLE : "off",
         " | checkpoint interval (days) ",checkpoint ? BREEDING_CHECKPOINT_DAYS : "off",
@@ -142,7 +160,8 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     started=time_ns()
     run,initial,next_event,metabolism=if resume===nothing
         fresh=breeding_state(layout;growth)
-        (fresh,length(fresh.life),1,use_macro ? Deer.deer_metabolism(fresh) : nothing)
+        body_model=autumn ? Deer.autumn_metabolism(fresh) : use_macro ? Deer.deer_metabolism(fresh) : nothing
+        (fresh,length(fresh.life),1,body_model)
     else
         restore_breeding(resume,out,layout,comparison,days;resume_day)
     end
@@ -189,7 +208,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     pending=count(d->d.due>0,run.life)
     @assert conceptions==births+losses+pending
     @assert initial+births==length(herd.alive)
-    balance=island_stag_balance(run)
+    balance=breeding_balance(run,metabolism)
     summary=(;layout,comparison,sample=record_family ? FAMILY_SAMPLE : nothing,
         initial,from_day,requested=days,days=run.elapsed,complete=days==run.elapsed,
         alive=count(herd.alive),deaths=count(!,herd.alive),conceptions,births,losses,pending,mature,
@@ -197,6 +216,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         balance,seconds=(time_ns()-started)/1e9)
     if use_macro
         summary=(;summary...,settings=Deer.DEER_NUTRITION,nutrition=Deer.deer_body_balance(run,metabolism))
+    end
+    if autumn
+        summary=(;summary...,autumn=Deer.DEER_AUTUMN)
     end
     write(joinpath(out,"completed.json"),JSON3.write(summary))
     println(JSON3.write(summary))

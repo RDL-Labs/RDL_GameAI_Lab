@@ -17,9 +17,9 @@ end
 # Project the RMS of the three human deficits onto the existing 0..100
 # condition scale for grazing and conception. The rumen supplies satiety in
 # feeding_pressure. This score is neither spendable nor a death threshold.
-function deer_condition(body)
+function deer_condition(body,params=DEER_MACRO)
     body.alive || return 0.
-    demand=Macronutrients.body_signals(body,DEER_MACRO).body_demand
+    demand=Macronutrients.body_signals(body,params).body_demand
     BODY.energy_limit*(1-sqrt(demand))
 end
 
@@ -47,8 +47,9 @@ function advance_deer_body!(body,cost,factor,resting)
         tissue_maintenance_rate=0.,activity_rate=max(span,extra)*rate)
     Macronutrients.advance!(body,params,DEER_HOURS_PER_TICK;
         intensity=clamp(extra/span,0.,1.),sleeping=resting)
-    # No second digestion delay. The rumen's maximum output fits one tick.
-    @assert iszero(sum(body.gut)) && iszero(body.rejected)
+    # A concentrated ration may leave pending nutrients in the common gut.
+    # advance! retains them until absorption and the energy ledger includes them.
+    @assert iszero(body.rejected)
     body
 end
 
@@ -89,7 +90,7 @@ function deer_body_balance(run,metabolism)
     @assert all(i->bodies[i].alive==herd.alive[i] &&
         herd.animals.energy[i]==deer_condition(bodies[i]),eachindex(bodies))
     absorbed=sum(b->b.ingested,bodies)
-    @assert absorbed≈sum(herd.animals.digested)*BODY.yield*DEER_NUTRITION.yield_multiplier
+    @assert absorbed≈deer_ration_energy(herd.animals,deer_forage(metabolism))
     retained=sum(Macronutrients.nutrient_energy,bodies) # includes remains
     spent=sum(b->b.spent,bodies)
     losses=sum(b->b.excreted+b.conversion_loss,bodies)

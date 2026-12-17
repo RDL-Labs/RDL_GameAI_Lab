@@ -99,12 +99,12 @@ function island_stag_day!(state,monitor)
         positions=[Deer.position(a,j) for j in eachindex(herd.alive)])
 end
 
-function island_stag_balance(state)
+function island_stag_balance(state;acorns_eaten=0.)
     run=state.trial.island_run
     w=run.herd.world
     @assert w===run.pasture.world
     @assert w.initial+w.grown≈sum(w.grass)+w.eaten+run.pasture.unavailable
-    @assert sum(run.herd.animals.consumed)≈w.eaten
+    @assert sum(run.herd.animals.consumed)≈w.eaten+acorns_eaten
     (;initial=w.initial,grown=w.grown,eaten=w.eaten,unavailable=run.pasture.unavailable,
         remaining=sum(w.grass))
 end

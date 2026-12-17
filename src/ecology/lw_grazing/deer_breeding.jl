@@ -187,6 +187,7 @@ function add_fawn!(run,mother,metabolism=nothing)
     if metabolism!==nothing
         newborn=deer_newborn_body(doe.invested)
         push!(metabolism.bodies,newborn)
+        add_forager!(deer_forage(metabolism))
         a.energy[child]=deer_condition(newborn)
     end
     run.delivered+=doe.invested
@@ -255,6 +256,9 @@ end
 
 function step!(run::BreedingRun;metabolism=nothing,kwargs...)
     herd=run.trial.island_run.herd
+    if iszero(herd.tick%ISLAND_YEAR.seconds)
+        prepare_forage_day!(deer_forage(metabolism),run.elapsed+1)
+    end
     if !isempty(run.receptive) && iszero(herd.tick%DEER_LIFE.sample_seconds)
         sample_deer_contacts!(run)
     end

@@ -58,21 +58,24 @@ end
 
 # Fermentation continues during every activity. Fine particles can also leave
 # the store. Neither passage nor chewing by itself delivers energy.
-function digest!(a,i,rumen,metabolism=nothing)
-    coarse=max(0.,a.gut[i]-rumen.fine)
+function digest_rumen!(gut,rumen)
+    coarse=max(0.,gut-rumen.fine)
     fermented_coarse=coarse*RUMEN.coarse_fermentation
     fermented_fine=rumen.fine*RUMEN.fine_fermentation
     passed=rumen.fine*RUMEN.passage
     absorbed=rumen.downstream*RUMEN.absorption
     rumen.downstream+=passed-absorbed
     rumen.fine-=fermented_fine+passed
-    a.gut[i]=(coarse-fermented_coarse)+rumen.fine
-    digested=fermented_coarse+fermented_fine+absorbed
+    (coarse-fermented_coarse)+rumen.fine,fermented_coarse+fermented_fine+absorbed
+end
+
+function digest!(a,i,rumen,metabolism=nothing)
+    a.gut[i],digested=digest_rumen!(a.gut[i],rumen)
     a.digested[i]+=digested
     if metabolism===nothing
         a.energy[i]=min(BODY.energy_limit,a.energy[i]+BODY.yield*digested)
     else
-        feed_deer_body!(metabolism.bodies[i],digested)
+        feed_deer_ration!(metabolism,i,digested)
     end
 end
 
@@ -331,7 +334,8 @@ function flight_response(att,obs,synchrony)
     (;bearing,watch=watch*(1-att.risk),urge)
 end
 
-function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=nothing)
+function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=nothing,
+               forage=nothing,condition=herd.animals.energy[i])
     a=herd.animals
     att=herd.attention[i]
     obs.motion===nothing || (att.walk_trend=obs.motion.trend)
@@ -364,7 +368,9 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=
     else
         att.escape=att.escape.*SENSE.risk_retention
     end
-    feeding=feeding_pressure(a.energy[i],a.gut[i])
+    feeding=feeding_pressure(condition,a.gut[i])
+    # Ground food is sampled only underfoot and in the same visible neighbours.
+    local_food=deer_food(obs.grass,forage,a.current_cell[i])
     coarse=max(0.,a.gut[i]-herd.rumens[i].fine)
     crowd=hypot(obs.pushaway...)
     flight=flight_response(att,obs,herd.synchrony)
@@ -374,17 +380,17 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=
         obs.direct || echo>0 || flight.watch>0 ||
         (herd.synchrony && obs.flight_mode==:sync && obs.runner_weight>0) ||
         a.state[i] in (H.ALERT,H.FLEE) ||
-        (a.state[i]==H.GRAZE && (obs.grass<BODY.bite || a.gut[i]>=BODY.gut_limit)) ||
+        (a.state[i]==H.GRAZE && (local_food.amount<BODY.bite || a.gut[i]>=BODY.gut_limit)) ||
         (a.state[i]==RUMINATE && coarse<=0) || herd.moved[i] && crowd>0
     state=a.state[i]
     if reconsider
         grazing_H=att.empty_patch==a.current_cell[i] ? att.grazing_H : 0.
-        availability=min(1.,obs.grass/BODY.bite,max(0.,BODY.gut_limit-a.gut[i])/BODY.bite)
+        availability=min(1.,local_food.amount/BODY.bite,max(0.,BODY.gut_limit-a.gut[i])/BODY.bite)
         social=herd.synchrony ? routine_support(obs,feeding.vacancy,availability,att.risk) :
             (walking=0.,feeding=0.,resting=0.,ruminating=0.)
         scores=[CHOICE.hunger_walk*feeding.drive + CHOICE.regroup*hypot(pull...) +
                     CHOICE.crowd*crowd + social.walking,
-                CHOICE.graze*feeding.drive*availability + social.feeding - grazing_H,
+                CHOICE.graze*feeding.drive*availability*local_food.quality + social.feeding - grazing_H,
                 CHOICE.rest*(1-feeding.drive) + social.resting,
                 CHOICE.vigilance + CHOICE.vigilance_risk*att.risk + CHOICE.attention*flight.watch,
                 CHOICE.flight + flight.urge]
@@ -406,18 +412,20 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=
         heading=atan(flight.bearing[2],flight.bearing[1])
     elseif state==H.SEARCH
         # Local traversable grass cells only, using the rabbit observer.
-        forage=(0.,0.)
+        forage_pull=(0.,0.)
         for patch in H.observe_neighbors!(herd.world,a,i,herd.tick;obstacle_grid=herd.obstacle_grid)
             patch===nothing && continue
             P.field_factor(patch.direction-herd.gaze[i],true)>0 || continue
-            weight=max(0.,patch.grass-obs.grass)/(1+patch.grass)
-            forage=forage.+(cos(patch.direction),sin(patch.direction)).*weight
+            patch_value=deer_food(patch.grass,forage,patch.cell).value
+            weight=max(0.,patch_value-local_food.value)/(1+patch_value)
+            forage_pull=forage_pull.+(cos(patch.direction),sin(patch.direction)).*weight
         end
         direction=(cos(heading),sin(heading)).+herd.attraction.*pull.+
             HERD.separation.*obs.pushaway.+(herd.synchrony ? HERD.alignment : 0.).*obs.alignment.+
-            HERD.forage_pull.*feeding.drive.*forage
+            HERD.forage_pull.*feeding.drive.*forage_pull
         if migration!==nothing
-            direction=direction.+migration_pull(migration,i,position(a,i),obs,feeding,att,a.current_cell[i])
+            direction=direction.+migration_pull(migration,i,position(a,i),obs,feeding,att,a.current_cell[i];
+                                                food=local_food.amount)
         end
         if rut_interest>0
             direction=direction.+(DEER_SCENT.pull*rut_interest).*rut_cue.direction
@@ -458,19 +466,22 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
     herd.moved[i]=false
     a.heading[i]=plan.heading
     cost=BODY.quiet_cost
+    forage=deer_forage(metabolism)
     if plan.request>0
         k=a.current_cell[i]
         taken=plan.request*herd.ratio[k]
         a.gut[i]+=taken
         a.consumed[i]+=taken
+        bite_value=record_acorn_intake!(forage,i,k,taken)
         if migration!==nothing
-            record_bite!(migration.memory[i],migration.displacement[i],taken)
+            record_bite!(migration.memory[i],migration.displacement[i],bite_value)
         end
         att=herd.attention[i]
         att.empty_patch=k
         att.grazing_H=CHOICE.empty_patch_H*(1-taken/plan.request)
     elseif plan.state==RUMINATE
         rumen=herd.rumens[i]
+        chew_acorn_share!(forage,i,max(0.,a.gut[i]-rumen.fine))
         rumen.fine=min(a.gut[i],rumen.fine+RUMEN.chew)
     elseif plan.state in (H.SEARCH,H.FLEE)
         speed=plan.state==H.FLEE ? BODY.flee_speed : BODY.walk_speed
@@ -533,6 +544,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     doe_cues=encounters===nothing ? nothing : encounters.does
     doe_cues===nothing || length(doe_cues)==length(a.x) || throw(DimensionMismatch("encounter roster differs from herd"))
     empty!(herd.active)
+    forage=deer_forage(metabolism)
     rut===nothing || sense_rut!(rut,herd)
     observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale,flight_mode,doe_cues) : nothing for i in eachindex(a.x)]
     plans=map(eachindex(a.x)) do i
@@ -550,7 +562,8 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
             rut_cue=encounter_cue!(encounters,i,obs.doe_seen,herd.tick,rut_cue;nearby=obs.nearby>0)
         end
         # Keep the same scent and encounter observations even outside the rut.
-        plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,
+        condition=feeding_condition(metabolism,i,a.energy[i])
+        plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,forage,condition,
                    rut_cue=stag_drive_active ? rut_cue : NO_RUT_CUE)
         if plan.request>0
             k=a.current_cell[i]
@@ -559,7 +572,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         end
         plan
     end
-    H.allocate_grass!(herd.world,herd.demand,herd.ratio,herd.active)
+    allocate_forage!(herd,forage)
     for i in eachindex(plans)
         plans[i]===nothing || execute!(herd,i,plans[i],island,migration,encounters,metabolism)
     end
@@ -575,4 +588,5 @@ include("deer_rut.jl")
 include("deer_encounters.jl")
 include("deer_breeding.jl")
 include("deer_metabolism.jl")
+include("deer_autumn.jl")
 end

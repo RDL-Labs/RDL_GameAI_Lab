@@ -95,14 +95,14 @@ function migration_run(run::SeasonalHerd;guide=nothing,use_memory=true)
     MigrationRun(run,migration)
 end
 
-function migration_pull(migration,i,origin,obs,feeding,att,current_cell)
+function migration_pull(migration,i,origin,obs,feeding,att,current_cell;food=obs.grass)
     lesson=configured_deer_pull(migration.lesson,origin)
     memory=migration.memory[i]
     place=migration.use_memory ? memory.previous[migration.season] : nothing
     recalled=recall_pull(place,migration.displacement[i])
     # Availability, a short bite and the body may all report the same
     # shortage. Use the strongest pressure, never three separate rewards.
-    missing=1-min(1.,obs.grass/BODY.bite)
+    missing=1-min(1.,food/BODY.bite)
     missed=att.empty_patch==current_cell ? att.grazing_H/CHOICE.empty_patch_H : 0.
     pressure=clamp(max(feeding.drive,missing,missed),0.,1.)
     gain=island_mix(DEER_PLACE.quiet_fraction,1.,pressure)*(1-att.risk)
