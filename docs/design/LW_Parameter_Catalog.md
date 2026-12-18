@@ -11,7 +11,7 @@
 
 ## 鹿の群れ（2026-12-15、局所）
 
-- [河川試験の越冬記憶](../../experiments/deer_herd/README.md#winter-memory)（2026-12-18）。[DEER_BANK_WINTER](../../src/lw/configured_paths/deer_winter_memory.jl) は `:winter_banks` に限る暫定初期条件。既定は無効。季節4の1季分（90日）に相当する `food_days × DEER_PLACE.support_food` を前冬の経験量と仮定。既存の想起強度の上限に対して90/91。6地点の設定値は島上のLW座標で、北部2群は同じ地点。年末以降の更新は通常の採食記憶に従う。
+- [河川試験の越冬記憶](../../experiments/deer_herd/README.md#winter-memory)（2026-12-19）。[DEER_BANK_WINTER](../../src/lw/configured_paths/deer_winter_memory.jl) は `:winter_banks` と `:winter_arrival` に限る暫定初期条件。既定は無効。季節4の1季分（90日）に相当する `food_days × DEER_PLACE.support_food` を前冬の経験量と仮定。既存の想起強度の上限に対して90/91。6群の設定値は島上のLW座標で、北部2群は同じ地点。年末以降の更新は通常の採食記憶に従う。`:winter_arrival` だけ、本人の移動積算と冬の採食記憶の中心との距離が `DEER_PLACE.radius`（64 LW）以下なら、同じ採食圏に到着したとみなして今冬の引力を止める。
 
 - [水際の歩行と上陸](../../experiments/deer_herd/README.md#shore)（2026-12-18）。[DEER_SHORE](../../src/ecology/lw_grazing/deer_shore.jl) は鹿の暫定的な初期反応。各軸で `reach_cells=0.5` 区画先の8方向を調べる。直線岸の正面3方向の法線成分の和（1＋√2）で正規化し、大きさを1以下に抑える。直前の歩行方向の大きさ1を基準に、陸で水から離れる強さ `entry=1`、水中で岸に向かう強さ `landing=0.5`。渡り始めた後に引き返す力は弱めにした。通常の身体評価0〜100で不足率を求め、両方に「1＋`depletion_gain=1` × 不足率」を掛ける。季節限定の食欲補正は含めない。`SHORE_RESPONSE` の `gradient` と `recheck` は既定で有効。上陸完了の次の判断（1 LW秒後）だけ臨時再評価を加える。
 

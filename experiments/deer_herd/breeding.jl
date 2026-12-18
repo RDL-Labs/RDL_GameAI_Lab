@@ -22,15 +22,18 @@ function family_frame!(buffer,herd)
     end
 end
 
-function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,early_stag=false)
+function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,early_stag=false,
+                       stop_winter_pull=false)
     herd=run.trial.island_run.herd
     a=herd.animals
     before=copy(herd.alive)
     stag_drive_active=Deer.configured_deer_stag_drive_active(run.elapsed;seasonal)
     stag_appetite=early_stag ? Deer.early_stag_appetite(run) : nothing
+    place_arrivals=stop_winter_pull ? configured_winter_arrivals(run) : nothing
     for tick in 0:DAY-1
         frames===nothing || !iszero(tick%FAMILY_SAMPLE) || family_frame!(frames,herd)
-        Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism,stag_appetite)
+        place_arrivals===nothing || configured_check_winter_arrivals!(run,place_arrivals,tick)
+        Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism,stag_appetite,place_arrivals)
     end
     n=length(run.life)
     @assert run.trial.island_run.pasture.elapsed_days==run.elapsed
@@ -155,12 +158,13 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     use_macro=autumn || comparison==:seasonal_macro
     seasonal=comparison==:seasonal_growth || use_macro
     growth=comparison==:growth || seasonal
-    winter=layout==:winter_banks
+    stop_winter_pull=layout==:winter_arrival
+    winter=layout==:winter_banks || stop_winter_pull
     winter && !early_stag && error("winter banks require the same early stag forage conditions")
     # A dated half-year fork reads the unseeded control. A normal resume
     # of the experimental arm restores its own memories without re-seeding.
     fork_banks=winter && resume_day===BREEDING_CHECKPOINT_DAYS
-    record_family=layout in (:family,:banks,:winter_banks) && comparison!=:off
+    record_family=(layout in (:family,:banks) || winter) && comparison!=:off
     mkpath(out)
     any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP","state.jls","state.tmp","checkpoints")) &&
         error("use a fresh output directory")
@@ -176,6 +180,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         " | mature stag fat lead (days) ",early_stag ? Deer.STAG_FAT_LEAD_DAYS : 0,
         " | stag drive for movement ",seasonal ? Deer.configured_deer_breeding_window() : "all year",
         " | family samples (LW seconds) ",record_family ? FAMILY_SAMPLE : "off",
+        " | end winter recall on entry (radius LW) ",stop_winter_pull ? Deer.DEER_PLACE.radius : "off",
         " | checkpoint interval (days) ",checkpoint && !final_only ? BREEDING_CHECKPOINT_DAYS : "off",
         " | final save ",checkpoint," | resume ",resume," | resume day ",resume_day,
         " | no guide, milk, calls, forced encounters, predators, humans or ageing deaths")
@@ -201,7 +206,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         open(joinpath(out,"days.jsonl"),"a") do stream
             for day in from_day+1:days
                 isfile(joinpath(out,"STOP")) && break
-                tm=@timed breeding_day!(run,frames;seasonal,metabolism,early_stag)
+                tm=@timed breeding_day!(run,frames;seasonal,metabolism,early_stag,stop_winter_pull)
                 row=tm.value
                 if record_family
                     open(joinpath(out,"family.bin"),"a") do io

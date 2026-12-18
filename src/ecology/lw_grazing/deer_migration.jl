@@ -95,10 +95,12 @@ function migration_run(run::SeasonalHerd;guide=nothing,use_memory=true)
     MigrationRun(run,migration)
 end
 
-function migration_pull(migration,i,origin,obs,feeding,att,current_cell;food=obs.grass)
+function migration_pull(migration,i,origin,obs,feeding,att,current_cell;food=obs.grass,place_reached=false)
     lesson=configured_deer_pull(migration.lesson,origin)
     memory=migration.memory[i]
-    place=migration.use_memory ? memory.previous[migration.season] : nothing
+    # End the current trip only. Displacement, feeding history and the
+    # next season's experience continue to update in the usual way.
+    place=migration.use_memory && !place_reached ? memory.previous[migration.season] : nothing
     recalled=recall_pull(place,migration.displacement[i])
     # Availability, a short bite and the body may all report the same
     # shortage. Use the strongest pressure, never three separate rewards.

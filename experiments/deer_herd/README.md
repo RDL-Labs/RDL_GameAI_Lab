@@ -78,6 +78,18 @@
 
 総生存はともに17/24頭、受胎はともに15件。年末の妊娠は10→11、出生は両条件で0。人間用の生活圏に1頭以上が入った日数は108→65日（いずれも1〜5番が訪問、人間は未配置）。Julia 1.13.1、PC 1スレッド、今回の181〜360日目の実験処理は340.0秒、起動から終了まで347.5秒。前半180日は再計算していない。
 
+<a id="winter-arrival"></a>
+## 越冬地の到着後に想起による引力を切る（2026-12-19）
+
+前回の[越冬試験](#winter-memory)と同じ記憶を与える。`--winter-arrival` 限定の[暫定設定](../../src/lw/configured_paths/deer_winter_memory.jl)で、毎LW秒の行動前に本人の移動積算と現在の冬の採食記憶を比較する。距離が採食圏の半径64 LW以下になったら、今冬はその個体だけ記憶からの方向付けを終える。離れても再開しない。草への接近、仲間との同期、水際の回避、実際の採食記録と季節末の学習はそのまま。到達時点で食べられたとみなす処理もない。将来は現地の観測を含む到着認識に置き換える。
+
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_trial.jl --winter-arrival outputs/deer-arrival 360 outputs/deer-banks 180
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_winter_audit.jl outputs/deer-arrival
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_winter_audit.jl outputs/deer-winter 296 300
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_winter_audit.jl outputs/deer-arrival 296 300
+
+`events.jsonl` の `winter_arrival` に日付、日内のLW秒（0起点）、個体ID、記憶地点との距離を記す。冬の各日、保存された当年の到着履歴から解除状態を復元する。次の冬は新たに判定。集計の位置標本は12 LW秒ごとなので、短い進入はイベントだけに残る場合がある。期間指定時は両端の日を含み、死亡後の位置は除く。
+
 <a id="shore"></a>
 ## 水際の歩行と上陸後の再評価（2026-12-18）
 

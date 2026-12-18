@@ -59,6 +59,45 @@ end
         @test migration.memory[17].previous[4] !== migration.memory[21].previous[4]
         @test_throws AssertionError configured_bank_winter_memory!(run)
     end
+    @testset "Arrival ends this winter's recall, not feeding or future learning" begin
+        migration=run.trial.migration
+        @test isnothing(configured_winter_arrivals(run))
+        run.elapsed=3*(Deer.ISLAND_YEAR.days÷4)
+        migration.season=Deer.configured_deer_season(run.elapsed+1)
+        arrived=configured_winter_arrivals(run)
+        @test !any(arrived)
+        memory=migration.memory[17]
+        place=memory.previous[migration.season]
+        radius=Deer.DEER_PLACE.radius
+        before_rng=deepcopy(herd.rng)
+        outside=place.centre.+(radius+1.,0.)
+        migration.displacement[17]=outside
+        configured_check_winter_arrivals!(run,arrived,0)
+        @test !any(arrived)
+        migration.displacement[17]=place.centre.+(radius,0.)
+        configured_check_winter_arrivals!(run,arrived,1)
+        @test findall(arrived)==[17]
+        @test last(run.events)==(;kind=:winter_arrival,day=271,second=1,id=17,gap=radius)
+        migration.displacement[17]=outside
+        configured_check_winter_arrivals!(run,arrived,2)
+        @test count(e->e.kind==:winter_arrival,run.events)==1
+        @test memory.previous[4]===place && herd.rng==before_rng
+        @test configured_winter_arrivals(run)==arrived
+        pull_args=(migration,17,(0.,0.),(grass=0.,),(drive=1.,),herd.attention[17],herd.animals.current_cell[17])
+        @test Deer.migration_pull(pull_args...)[1]<0
+        @test Deer.migration_pull(pull_args...;place_reached=arrived[17])==(0.,0.)
+        # Restoring the existing event list also works on the following day.
+        buf=IOBuffer()
+        serialize(buf,run.events)
+        run.events=deserialize(seekstart(buf))
+        run.elapsed+=1
+        @test configured_winter_arrivals(run)==arrived
+        Deer.record_bite!(memory,outside,1.)
+        Deer.finish_season!(memory,migration.season)
+        @test memory.previous[4].centre==outside
+        run.elapsed+=Deer.ISLAND_YEAR.days
+        @test !any(configured_winter_arrivals(run))
+    end
 end
 
 @testset "Sampled crossings, downstream swims and camp visits are distinct" begin

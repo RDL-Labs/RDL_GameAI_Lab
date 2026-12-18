@@ -336,7 +336,7 @@ function flight_response(att,obs,synchrony)
     (;bearing,watch=watch*(1-att.risk),urge)
 end
 
-function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=nothing,
+function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_reached=false,rut_cue=nothing,
                forage=nothing,condition=herd.animals.energy[i],island=nothing,shore=SHORE_RESPONSE)
     a=herd.animals
     att=herd.attention[i]
@@ -428,7 +428,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=
             HERD.forage_pull.*feeding.drive.*forage_pull
         if migration!==nothing
             direction=direction.+migration_pull(migration,i,position(a,i),obs,feeding,att,a.current_cell[i];
-                                                food=local_food.amount)
+                                                food=local_food.amount,place_reached)
         end
         if rut_interest>0
             direction=direction.+(DEER_SCENT.pull*rut_interest).*rut_cue.direction
@@ -551,7 +551,7 @@ configured_deer_encounters state for visual encounter memory."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
                silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing,
                encounters=nothing,stag_drive_active=true,metabolism=nothing,stag_appetite=nothing,
-               shore_response=default_shore_response)
+               shore_response=default_shore_response,place_arrivals=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -578,6 +578,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         # Keep the same scent and encounter observations even outside the rut.
         condition=feeding_condition(metabolism,i,a.energy[i],stag_appetite)
         plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,forage,condition,island,
+                   place_reached=place_arrivals!==nothing && place_arrivals[i],
                    shore=shore_response(i),
                    rut_cue=stag_drive_active ? rut_cue : NO_RUT_CUE)
         if plan.request>0
