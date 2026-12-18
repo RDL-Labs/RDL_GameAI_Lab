@@ -11,6 +11,8 @@
 
 ## 鹿の群れ（2026-12-15、局所）
 
+- [河川試験の越冬記憶](../../experiments/deer_herd/README.md#winter-memory)（2026-12-18）。[DEER_BANK_WINTER](../../src/lw/configured_paths/deer_winter_memory.jl) は `:winter_banks` に限る暫定初期条件。既定は無効。季節4の1季分（90日）に相当する `food_days × DEER_PLACE.support_food` を前冬の経験量と仮定。既存の想起強度の上限に対して90/91。6地点の設定値は島上のLW座標で、北部2群は同じ地点。年末以降の更新は通常の採食記憶に従う。
+
 - [水際の歩行と上陸](../../experiments/deer_herd/README.md#shore)（2026-12-18）。[DEER_SHORE](../../src/ecology/lw_grazing/deer_shore.jl) は鹿の暫定的な初期反応。各軸で `reach_cells=0.5` 区画先の8方向を調べる。直線岸の正面3方向の法線成分の和（1＋√2）で正規化し、大きさを1以下に抑える。直前の歩行方向の大きさ1を基準に、陸で水から離れる強さ `entry=1`、水中で岸に向かう強さ `landing=0.5`。渡り始めた後に引き返す力は弱めにした。通常の身体評価0〜100で不足率を求め、両方に「1＋`depletion_gain=1` × 不足率」を掛ける。季節限定の食欲補正は含めない。`SHORE_RESPONSE` の `gradient` と `recheck` は既定で有効。上陸完了の次の判断（1 LW秒後）だけ臨時再評価を加える。
 
 - [雄の成長と母への追従](../../experiments/deer_herd/README.md#growth)（2026-12-17）。[DEER_GROWTH](../../src/ecology/lw_grazing/deer_breeding.jl) は仮の身体差。雄の安静・歩行・逃走の消費倍率は出生時1から成熟日齢360で1.10まで線形に上昇し、以後一定。初期の雄は成熟済み。母と識別したときの追加の重みは日齢360まで維持し、その後の360日で線形に消す。重み3→1、望む間隔1.8→4 LW、見失った後の接近の倍率1→0。雌は従来値。個体の係数は日初の経過日数で更新する。採食量・消化・反芻速度は据え置く。実測値への適合は未実施。

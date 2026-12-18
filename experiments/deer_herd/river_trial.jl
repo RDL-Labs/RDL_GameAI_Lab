@@ -1,9 +1,13 @@
 include("breeding.jl")
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    1<=length(ARGS)<=3 || error("river_trial.jl new_output [total_days [resume_directory]]")
-    days=length(ARGS)>=2 ? parse(Int,ARGS[2]) : Deer.ISLAND_YEAR.days
-    resume=length(ARGS)==3 ? ARGS[3] : nothing
+    winter=!isempty(ARGS) && first(ARGS)=="--winter-memory"
+    args=winter ? ARGS[2:end] : ARGS
+    1<=length(args)<=4 || error("river_trial.jl [--winter-memory] new_output [total_days [resume_directory [day]]]")
+    days=length(args)>=2 ? parse(Int,args[2]) : Deer.ISLAND_YEAR.days
+    resume=length(args)>=3 ? args[3] : nothing
+    resume_day=length(args)==4 ? parse(Int,args[4]) : nothing
+    layout=winter ? :winter_banks : :banks
     println("Initial positions only | ",JSON3.write(bank_founders()))
-    run_breeding(ARGS[1];layout=:banks,days,comparison=:early_stag_forage,checkpoint=true,resume)
+    run_breeding(args[1];layout,days,comparison=:early_stag_forage,checkpoint=true,resume,resume_day)
 end

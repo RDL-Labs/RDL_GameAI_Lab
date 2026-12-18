@@ -1,6 +1,7 @@
 # Seasonal deer only. Reuse both starting layouts without altering frozen trials.
 include("rut_patrol.jl")
 include("river_banks.jl")
+include("../../src/lw/configured_paths/deer_winter_memory.jl")
 using Serialization
 
 const BREEDING_TRIAL=(seed=20261218,calendar_seed=PATROL.calendar_seed,days=3Deer.ISLAND_YEAR.days)
@@ -154,7 +155,12 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     use_macro=autumn || comparison==:seasonal_macro
     seasonal=comparison==:seasonal_growth || use_macro
     growth=comparison==:growth || seasonal
-    record_family=layout in (:family,:banks) && comparison!=:off
+    winter=layout==:winter_banks
+    winter && !early_stag && error("winter banks require the same early stag forage conditions")
+    # A dated half-year fork reads the unseeded control. A normal resume
+    # of the experimental arm restores its own memories without re-seeding.
+    fork_banks=winter && resume_day===BREEDING_CHECKPOINT_DAYS
+    record_family=layout in (:family,:banks,:winter_banks) && comparison!=:off
     mkpath(out)
     any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP","state.jls","state.tmp","checkpoints")) &&
         error("use a fresh output directory")
@@ -176,11 +182,17 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     flush(stdout)
     started=time_ns()
     run,initial,next_event,metabolism=if resume===nothing
-        fresh=breeding_state(layout;growth)
+        fresh=breeding_state(winter ? :banks : layout;growth)
         body_model=autumn ? Deer.autumn_metabolism(fresh) : use_macro ? Deer.deer_metabolism(fresh) : nothing
         (fresh,length(fresh.life),1,body_model)
     else
-        restore_breeding(resume,out,layout,comparison,days;resume_day,copy_history)
+        restore_breeding(resume,out,fork_banks ? :banks : layout,comparison,days;resume_day,copy_history)
+    end
+    if winter && (resume===nothing || fork_banks)
+        seed_record=configured_bank_winter_memory!(run)
+        write(joinpath(out,"winter_seed.json"),JSON3.write(seed_record))
+        println("Prior winter place memory only | ",JSON3.write(seed_record))
+        fork_banks && checkpoint && save_breeding(out,run,initial,layout,comparison,record_family;metabolism)
     end
     herd=run.trial.island_run.herd
     from_day=run.elapsed

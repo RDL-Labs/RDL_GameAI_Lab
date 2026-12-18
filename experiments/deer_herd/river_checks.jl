@@ -38,6 +38,27 @@ end
             end
         end
     end
+    @testset "One previous winter place per bank, without training or extra draws" begin
+        migration=run.trial.migration
+        rngs=deepcopy((run.calendar_rng,run.rng,herd.rng))
+        @test all(m->all(isnothing,m.previous),migration.memory)
+        record=configured_bank_winter_memory!(run)
+        @test [r.id for r in record.seeds]==[1,5,9,13,17,21]
+        @test rngs==(run.calendar_rng,run.rng,herd.rng)
+        @test migration.guide===migration.lesson===nothing
+        @test sum(m->count(!isnothing,m.previous),migration.memory)==length(record.seeds)
+        @test Deer.configured_deer_season(270)==3 && Deer.configured_deer_season(271)==record.season
+        for r in record.seeds
+            memory=migration.memory[r.id]
+            place=memory.previous[record.season]
+            @test run.life[r.id].female && isempty(memory.current)
+            @test Deer.distance(place.centre.+r.origin,r.target)<1e-7
+            @test hypot(Deer.recall_pull(place,migration.displacement[r.id])...)>0
+            @test isnothing(memory.previous[migration.season])
+        end
+        @test migration.memory[17].previous[4] !== migration.memory[21].previous[4]
+        @test_throws AssertionError configured_bank_winter_memory!(run)
+    end
 end
 
 @testset "Sampled crossings, downstream swims and camp visits are distinct" begin

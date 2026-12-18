@@ -41,6 +41,20 @@
 
 全体は24頭から17頭。受胎15件のうち母の死亡による喪失5件、年末に妊娠継続10件。最初の出産予定は翌年で、初年の出生は0。Julia 1.13.1、1スレッド、PC上で実験本体645.2秒、起動から終了まで約661秒。別の鹿実験も並行稼働。180日末と360日末に保存した。
 
+<a id="winter-memory"></a>
+## 各群の雌1頭に越冬場所の記憶を与える（2026-12-18）
+
+初期配置の各4頭のうち、雌1・5・9・13・17・21番のみに前冬の採食経験を1件ずつ与える。[実験用の初期設定](../../src/lw/configured_paths/deer_winter_memory.jl)は既定で無効。`--winter-memory` を指定すると、冬（271〜360日目）の通常歩行に既存の[季節記憶](../../src/ecology/lw_grazing/deer_migration.jl)が働く。経験量の仮値は維持採食90日分。栄養の支給、外部誘導、群れ内の座標共有はない。翌年は実際に採食した場所で更新された記憶を使い、設定を繰り返さない。
+
+地点は初期位置を基準に12 LW刻み、直線96〜480 LW、島の水面と海を除く上下左右の経路が720 LW以内の草原から選んだ。中心が通行可能で、半径64 LWの円内に生産区画が2,700以上ある候補のうち、316日目の草の容量合計が最大の場所（比較時に整数丸め）。途中の個別障害物や秋までの群れの移動は選定に含めない。現地の草の残量や安全は保証しない。北部の両群には独立に同じ候補が残った。
+
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_checks.jl
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_trial.jl --winter-memory outputs/deer-winter 360 outputs/deer-banks 180
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_winter_audit.jl outputs/deer-banks
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/river_winter_audit.jl outputs/deer-winter
+
+上の例は対照の180日末から分岐し、前半の履歴を新しい出力先へ複製する。最後の2引数を省くと初日から実行。越冬記憶ありの出力から通常再開する場合は、日付を付けず再開元だけ指定する。設定時に `winter_seed.json` へ対象、初期位置、地点、経験量を出力。`family.bin` と年末の保存から[初年の冬を集計](river_winter_audit.jl)する。到達は記憶地点の半径64 LW以内。近接は同じ12 LW秒刻みの標本で両者がその円内かつ互いに22 LW以内。視認・追従の証明にはならない。記憶を与えていない生存個体については、翌冬用の採食記憶の中心までの距離も記録する。
+
 <a id="shore"></a>
 ## 水際の歩行と上陸後の再評価（2026-12-18）
 
