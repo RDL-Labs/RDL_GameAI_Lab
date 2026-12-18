@@ -52,6 +52,8 @@ function tree_landscape_scene(seed)
     merge(scene, (tree_resources=scene_tree_resources(scene,seed),))
 end
 
+tree_food_profile(seed,index)=rand(Random.Xoshiro(UInt64(seed) ⊻ UInt64(index) ⊻ 0xa3852ac439cb113f), (:nut,:fruit))
+
 function scene_tree_resources(scene, seed)
     trees = Dict{Int,ResourceTree}()
     base = rand(Random.Xoshiro(seed), UInt64)
@@ -61,7 +63,7 @@ function scene_tree_resources(scene, seed)
         key = base ⊻ UInt64(o.world_id)
         rng = Random.Xoshiro(key)
         kind = if o.food_index > 0
-            rand(Random.Xoshiro(UInt64(seed) ⊻ UInt64(o.food_index) ⊻ 0xa3852ac439cb113f), (:nut,:fruit))
+            tree_food_profile(seed,o.food_index)
         else
             rand(rng, (:conifer,:broadleaf,:bamboo))
         end

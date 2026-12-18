@@ -9,6 +9,7 @@ end
 
 function clay_sites(scene)
     land = scene.landscape
+    is_island_district(land) && return district_clay_sites(scene)
     xmin,xmax,zmin,zmax = land.extent
     rng = Random.Xoshiro(UInt64(land.seed) ⊻ 0xc1a7cd9c17134e51)
     obstacles = Iterators.flatten((scene.obstacles, get(scene,:low_obstacles,())))

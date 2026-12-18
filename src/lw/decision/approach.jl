@@ -8,7 +8,7 @@ function refine_approach!(plan,target,w,a,yaw,resistance_at)
     span=min(.5*(1-w.bodies[a].damage),max(0.,target["distance"]-1.))
     theta=deg2rad(yaw[a]+angle);s,c=sincos(theta);p=w.positions[a]
     q=(p[1]+s*span,p[2]+c*span)
-    clear=!any(o->segment_hit(p,q,o,.2),w.obstacles)
+    clear=movement_clear(w,p,q,resistance_at)
     resistance=resistance_at(((p[1]+q[1])/2,(p[2]+q[2])/2))
     _,status,_,_=step(w.bodies[a],"walk",w.inventory[a],resistance,clear)
     status=="performed" || return false

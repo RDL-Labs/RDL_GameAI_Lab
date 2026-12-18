@@ -65,6 +65,7 @@
 
 | 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
 |---|---|---|
+| 季節島の人間居住区 | 2026-12-18、[LW.island_settlement](../src/lw/world/island_settlement.jl) で選択。鹿と同じ島から内陸128四方を一度切り出し、地表・木・岩・家・松明・食料を通常の人間LWへ渡す。再生ありでは日境界に地域の生産暦を使う。既存地図の既定値は維持。 | [4人の初日と検査](../experiments/island_lw/README.md)。範囲外への移動、鹿との同時実行・資源競合は未接続。粘土は世界側の局所操作まで。 |
 | 鹿型草食動物の群れ | [DeerHerd](../src/ecology/lw_grazing/deer_herd.jl) を `LWGrazing.DeerHerd.build` で明示生成。LWの草地・地形・視覚と採食配分を利用。体力75未満でも増す採食圧、胃の充満度、反芻・発酵・通過、近くの仲間の姿勢を行動選択へ接続。`bonds=true` で `young` に幼獣を指定すると、母が[見失った子の方を見直す](../experiments/deer_herd/maternal.jl)。[母の連絡声と子の接近](../experiments/deer_herd/contact_day8.jl)は `enable_contact_calls!` で追加した時だけ有効。 | [6頭の栄養収支・同期・警戒声・母子の局所比較](../experiments/deer_herd/README.md)。[幼獣だけを狙う捕食者1頭](../experiments/deer_herd/predator_day8.jl)と[成獣も狙う大型個体](../experiments/deer_herd/large_predator_day8.jl)は8日目の局所設定のみ。[警戒からの逃走同期](../experiments/deer_herd/flight_day8.jl)は局所で `flight_mode=:sync` を指定。既定は `:legacy`。鹿の採食は毎秒最大0.00625。通常の `wildlife.enabled` では生成しない。人・兎との統合運転と骨の資源化は未接続。繁殖は下記の季節島実験のみ。 |
 | 鹿の群れ全体への歩行同期 | 2026-12-16、[DeerHerd.build](../src/ecology/lw_grazing/deer_herd.jl) で `synchrony=true, collective_walk=true` の時、本人に見える仲間の移動方向とその持続を歩行選択・方向に反映する。 | [島の60頭で3日間の比較](../experiments/deer_herd/README.md#collective-walk)。局所比較用。既定は従来の同期。母子の接近、連絡声、危険時の逃走判断は別に維持。 |
 | 鹿の標準地形と障害物索引 | 2026-12-15、[鹿の一群](../experiments/deer_herd/habitat.jl)の `family` は4096四方の島。静的障害物の区画索引を視線・足元の候補・移動・地形生成に利用。外海は進入不可。川は低速で渡れる。 | [中央10日と西岸1日](../experiments/deer_herd/README.md#island)。旧境界比較は128〜1024四方、8日目の再現は128四方の矩形を維持。人間・兎の通常LW入力は変更なし。 |

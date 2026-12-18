@@ -37,7 +37,9 @@ function camp_torches(spec,houses)
         any(h->hypot(x-h.x,z-h.z)<parameters.radius+h.radius,houses) && continue
         any(f->hypot(x-f.x,z-f.z)<parameters.radius+parameters.clearance,spec.food) && continue
         any(t->hypot(x-t.x,z-t.z)<2parameters.radius+parameters.clearance,torches) && continue
-        if land!==nothing
+        if is_island_district(land)
+            district_dry(land,x,z,parameters.radius+parameters.clearance) || continue
+        elseif land!==nothing
             extent=get(land,:extent,(-Inf,Inf,-Inf,Inf))
             extent[1]<=x-parameters.radius && x+parameters.radius<=extent[2] &&
                 extent[3]<=z-parameters.radius && z+parameters.radius<=extent[4] || continue

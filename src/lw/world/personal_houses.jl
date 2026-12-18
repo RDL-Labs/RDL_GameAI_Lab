@@ -34,7 +34,9 @@ function personal_houses(spec, actor_ids)
         hypot(x-camp[1],z-camp[2])>=common_radius+radius+clearance || continue
         any(o->hypot(x-o.x,z-o.z)<radius+clearance+get(o,:radius,0.),obstacles) && continue
         any(f->hypot(x-f.x,z-f.z)<radius+clearance,spec.food) && continue
-        if land!==nothing
+        if is_island_district(land)
+            district_dry(land,x,z,radius+clearance) || continue
+        elseif land!==nothing
             extent=get(land,:extent,(-Inf,Inf,-Inf,Inf))
             extent[1]<=x-radius && x+radius<=extent[2] &&
                 extent[3]<=z-radius && z+radius<=extent[4] || continue

@@ -57,7 +57,7 @@ function steer_structure!(plan,target,obstacles,structures,w,a,yaw,resistance_at
     v=use_rho ? rho_descent(angle,map;clearance=clearance,span=span) : structure_descent(angle,obstacles,structures;clearance=clearance)
     v===nothing && return false
     p=w.positions[a];sn,cs=sincosd(yaw[a]+v.angle);q=(p[1]+sn*span,p[2]+cs*span)
-    clear=!any(o->segment_hit(p,q,o,.2),w.obstacles)
+    clear=movement_clear(w,p,q,resistance_at)
     resistance=resistance_at(((p[1]+q[1])/2,(p[2]+q[2])/2))
     _,status,_,_=step(body,action,w.inventory[a],resistance,clear)
     # Rejected refinements retain the already selected feasible discrete action.
@@ -76,7 +76,7 @@ function steer_local_descent!(plan,target,obstacles,w,a,yaw,resistance_at)
     v=local_descent(target,obstacles);v===nothing && return false
     p=w.positions[a];s,c=sincos(deg2rad(yaw[a]+v.angle))
     span=min(v.span,.5*(1-w.bodies[a].damage));q=(p[1]+s*span,p[2]+c*span)
-    clear=!any(o->segment_hit(p,q,o,.2),w.obstacles)
+    clear=movement_clear(w,p,q,resistance_at)
     resistance=resistance_at(((p[1]+q[1])/2,(p[2]+q[2])/2))
     _,status,_,_=step(w.bodies[a],"walk",w.inventory[a],resistance,clear)
     status=="performed" || return false

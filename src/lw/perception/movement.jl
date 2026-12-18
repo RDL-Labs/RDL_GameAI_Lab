@@ -25,7 +25,7 @@ function perceive_movement(w,actor,yaw,food,stock;resistance_at=p->1.5,run_resis
     b=w.bodies[actor];surface=Any[];walks=NamedTuple[];runs=NamedTuple[]
     for (j,angle) in enumerate(ANGLES)
         theta=deg2rad(yaw[actor]+angle);endpoint=(origin[1]+sin(theta),origin[2]+cos(theta))
-        clear=!any(o->segment_hit(origin,endpoint,o,.2),w.obstacles)
+        clear=movement_clear(w,origin,endpoint,resistance_at)
         push!(surface,D("direction_deg"=>angle,"status"=>clear ? "sampled" : "blocked",
             "height_delta"=>clear ? 0. : nothing))
         midpoint=(origin[1]+sin(theta)*.25*(1-b.damage),origin[2]+cos(theta)*.25*(1-b.damage))
@@ -36,7 +36,7 @@ function perceive_movement(w,actor,yaw,food,stock;resistance_at=p->1.5,run_resis
             theta=deg2rad(yaw[actor]+angle);distance=1.5*(1-b.damage)
             endpoint=(origin[1]+sin(theta)*distance,origin[2]+cos(theta)*distance)
             midpoint=((origin[1]+endpoint[1])/2,(origin[2]+endpoint[2])/2)
-            clear=!any(o->segment_hit(origin,endpoint,o,.2),w.obstacles)
+            clear=movement_clear(w,origin,endpoint,run_resistance_at)
             push!(runs,(ref=string(j-1),clear=clear,resistance=run_resistance_at(midpoint)))
         end
     end

@@ -37,6 +37,7 @@ include(joinpath(@__DIR__, "../world/ground.jl"))
 include(joinpath(@__DIR__, "../decision/reposition.jl"))
 include(joinpath(@__DIR__, "../perception/skyline.jl"))
 include(joinpath(@__DIR__, "../world/landscape.jl"))
+include(joinpath(@__DIR__, "../world/island_district.jl"))
 include(joinpath(@__DIR__, "../world/ground_wear.jl"))
 include(joinpath(@__DIR__, "../perception/ground_pattern.jl"))
 include(joinpath(@__DIR__, "../perception/local_structures.jl"))
@@ -237,6 +238,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     breadth_stats=Dict(a=>D("decisions"=>0,"offered"=>0,"admitted"=>0,"restricted"=>0,"levels"=>[0,0,0]) for a in IDS)
     lateral_stats=Dict(a=>D("evaluations"=>0,"applied"=>0,"records"=>Any[]) for a in IDS)
     # Visual-only markers (e.g. flames) are perceived but do not block movement or home sightlines.
+    land=get(spec,:landscape,nothing)
+    district=is_island_district(land)
+    district && validate_district(spec,renewable_food,regrowth_days,regrowth_capacity)
     visual_objects=hasproperty(spec,:visual_landmarks) ? vcat(collect(spec.obstacles),collect(spec.visual_landmarks)) : spec.obstacles
     facilities=food_facilities(spec)
     houses=personal_houses(spec,IDS)
@@ -399,13 +403,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     inherited_ground===nothing && place_roads!(wear,artificial_roads)
     wear_offset=wear.now
     ground_views=Dict(a=>D("observations"=>0,"counts"=>D(),"records"=>Any[]) for a in IDS)
-    land=get(spec,:landscape,nothing)
-    if land!==nothing
+    if land!==nothing && !district
         check(land.rule=="lw-riparian-base-v1" && isfinite(land.phase) && -.4<=land.phase<=.4,"landscape_rule")
     end
-    dry=p->land===nothing || landscape_material(land,p)!="water"
-    base_resistance_at=p->land===nothing ? ground_resistance(p,patches) : landscape_resistance(land,p)
-    resistance_at=p->1+(base_resistance_at(p)-1)*(ground_wear && dry(p) ? wear_factor(wear,p) : 1.)
+    dry=p->land===nothing || !(landscape_material(land,p) in ("water","outside"))
+    base_ground=p->land===nothing ? ground_resistance(p,patches) : landscape_resistance(land,p)
+    worn_ground=p->1+(base_ground(p)-1)*(ground_wear && dry(p) ? wear_factor(wear,p) : 1.)
+    base_resistance_at=district ? DistrictGround(base_ground,Tuple(land.extent)) : base_ground
+    resistance_at=district ? DistrictGround(worn_ground,Tuple(land.extent)) : worn_ground
     ground_stats=Dict(a=>D("walks"=>0,"high_resistance_walks"=>0,"projection_decisions"=>0,"delta_mismatches"=>0,"records"=>Any[]) for a in IDS)
     food=Any[f for f in spec.food];dropped=cargo_ground()
     observation_states=Dict(a=>configured_observation_state(w.positions[a]) for a in IDS)
@@ -962,7 +967,8 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 day>0 && (learning=Dict(a=>sleeper(day) for a in IDS))
                 if renewable_food && mod(div(world_offset,clock.day_us)+day,regrowth_days)==0
                     old_stock=foods===nothing ? nothing : copy(stock)
-                    added=food_season===nothing ? replenish_food!(stock,spec.food;capacity=regrowth_capacity) :
+                    added=district ? district_replenish!(stock,spec.food,land,div(world_offset,clock.day_us)+day) :
+                        food_season===nothing ? replenish_food!(stock,spec.food;capacity=regrowth_capacity) :
                         seasonal_replenish_food!(stock,spec.food,food_season,div(world_offset,clock.day_us)+day;capacity=regrowth_capacity)
                     replenished+=added
                     if foods!==nothing
@@ -1959,7 +1965,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 s,c=sincos(deg2rad(yaw[a]))
                 span=get(plan,"approach_span",action=="run" ? 1.5*(1-w.bodies[a].damage) : .5)
                 q=(p[1]+s*span,p[2]+c*span)
-                clear=!any(o->segment_hit(p,q,o,.2),w.obstacles)
+                clear=movement_clear(w,p,q,base_resistance_at)
                 sample_span=get(plan,"approach_span",(action=="run" ? 1.5 : .5)*(1-w.bodies[a].damage))
                 midpoint=(p[1]+s*sample_span/2,p[2]+c*sample_span/2)
                 resistance=(action=="run" ? base_resistance_at : resistance_at)(midpoint)

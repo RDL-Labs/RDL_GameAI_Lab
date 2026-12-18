@@ -7,3 +7,22 @@ function moving_world(spec)
     w.obstacles=[RDLMigrationProbe.Circle(o.x,o.z,o.radius) for o in spec.obstacles]
     w
 end
+
+# A loaded district is a convex rectangle, with no implicit land outside it.
+# Carry its bounds alongside the ground sampler, not in ContactWorld/checkpoints.
+struct DistrictGround{F}
+    resistance::F
+    extent::NTuple{4,Float64}
+end
+DistrictGround(f,extent::NTuple{4,Real})=DistrictGround{typeof(f)}(f,Float64.(extent))
+(ground::DistrictGround)(point)=ground.resistance(point)
+ground_clear(ground,point,margin)=true
+function ground_clear(ground::DistrictGround,point,margin)
+    west,east,south,north=ground.extent
+    west+margin<=point[1]<=east-margin && south+margin<=point[2]<=north-margin
+end
+function movement_clear(w,origin,endpoint,ground)
+    margin=.2 # Existing human collision radius in LW units.
+    ground_clear(ground,endpoint,margin) &&
+        !any(o->segment_hit(origin,endpoint,o,margin),w.obstacles)
+end
