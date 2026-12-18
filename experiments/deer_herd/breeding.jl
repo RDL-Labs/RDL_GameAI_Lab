@@ -100,7 +100,7 @@ function save_breeding(out,run,initial,layout,comparison,record_family;metabolis
     flush(stdout)
 end
 
-function restore_breeding(source,out,layout,comparison,days;resume_day=nothing)
+function restore_breeding(source,out,layout,comparison,days;resume_day=nothing,copy_history=true)
     path=resume_day===nothing ? joinpath(source,"state.jls") : breeding_archive(source,resume_day)
     isfile(path) || error("checkpoint not found: $path")
     saved=deserialize(path)
@@ -116,6 +116,12 @@ function restore_breeding(source,out,layout,comparison,days;resume_day=nothing)
     (metabolism isa Deer.AutumnMetabolism)==uses_autumn_forage(comparison) || error("checkpoint forage mode mismatch")
     breeding_balance(run,metabolism)
     metabolism===nothing || Deer.deer_body_balance(run,metabolism)
+    # Each cloud segment owns only its new observations. The state already
+    # contains the full event history, pedigree, clocks and random streams.
+    # Keep next_event past all saved events, including the next year's calendar.
+    if !copy_history
+        return run,saved.initial,length(run.events)+1,metabolism
+    end
     # The old run can have continued or crashed after this save. Copy just
     # the matching log prefixes in bounded chunks into a fresh directory.
     for (name,n) in saved.lengths
@@ -133,7 +139,8 @@ function restore_breeding(source,out,layout,comparison,days;resume_day=nothing)
 end
 
 function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:off,
-                      checkpoint=false,resume=nothing,resume_day=nothing)
+                      checkpoint=false,resume=nothing,resume_day=nothing,copy_history=true,
+                      final_only=false)
     days>0 || throw(ArgumentError("positive duration required"))
     if resume_day!==nothing
         resume===nothing && throw(ArgumentError("resume_day needs a previous output directory"))
@@ -162,7 +169,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         " | mature stag fat lead (days) ",early_stag ? Deer.STAG_FAT_LEAD_DAYS : 0,
         " | stag drive for movement ",seasonal ? Deer.configured_deer_breeding_window() : "all year",
         " | family samples (LW seconds) ",record_family ? FAMILY_SAMPLE : "off",
-        " | checkpoint interval (days) ",checkpoint ? BREEDING_CHECKPOINT_DAYS : "off",
+        " | checkpoint interval (days) ",checkpoint && !final_only ? BREEDING_CHECKPOINT_DAYS : "off",
         " | final save ",checkpoint," | resume ",resume," | resume day ",resume_day,
         " | no guide, milk, calls, forced encounters, predators, humans or ageing deaths")
     flush(stdout)
@@ -172,7 +179,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         body_model=autumn ? Deer.autumn_metabolism(fresh) : use_macro ? Deer.deer_metabolism(fresh) : nothing
         (fresh,length(fresh.life),1,body_model)
     else
-        restore_breeding(resume,out,layout,comparison,days;resume_day)
+        restore_breeding(resume,out,layout,comparison,days;resume_day,copy_history)
     end
     herd=run.trial.island_run.herd
     from_day=run.elapsed
@@ -196,7 +203,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
                 end
                 next_event=length(run.events)+1
                 flush(events)
-                if checkpoint && breeding_checkpoint_due(day)
+                if checkpoint && breeding_checkpoint_due(day) && (!final_only || day==days)
                     save_breeding(out,run,initial,layout,comparison,record_family;metabolism)
                 end
                 if day==1 || day%RUT_YEARS.report_days==0 || !isempty(row.deaths)
@@ -207,7 +214,8 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
             end
         end
     end
-    if checkpoint && run.elapsed>0 && (!breeding_checkpoint_due(run.elapsed) || run.elapsed==from_day)
+    if checkpoint && run.elapsed>0 && (!breeding_checkpoint_due(run.elapsed) ||
+                                      run.elapsed==from_day || (final_only && run.elapsed<days))
         save_breeding(out,run,initial,layout,comparison,record_family;metabolism)
     end
     conceptions=count(e->e.kind==:peak && e.father>0,run.events)
@@ -224,6 +232,9 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         alive=count(herd.alive),deaths=count(!,herd.alive),conceptions,births,losses,pending,mature,
         paid=run.paid,delivered=run.delivered,lost=run.lost,invested=sum(d->d.invested,run.life),
         balance,seconds=(time_ns()-started)/1e9)
+    if !copy_history
+        summary=(;summary...,observations_from_day=from_day+1)
+    end
     if use_macro
         summary=(;summary...,settings=Deer.DEER_NUTRITION,nutrition=Deer.deer_body_balance(run,metabolism))
     end

@@ -1,0 +1,173 @@
+name: Deer island continuation
+run-name: "Deer · reproduce through day 3960 then continue to day 5400"
+on:
+  workflow_dispatch:
+    inputs:
+      state_180:
+        description: Local simulation fingerprint for the pilot (day 180)
+        type: string
+        required: true
+      state_3600:
+        description: Local simulation fingerprint at the original restart
+        type: string
+        required: true
+      state_3960:
+        description: Local simulation fingerprint at the handoff
+        type: string
+        required: true
+      pilot_only:
+        description: Check the first half-year only
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  JULIA_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+
+jobs:
+  # Run an independent short check before committing hours to the replay.
+  # Reproduce the PC's original restart boundary at 3600 exactly.
+  pilot:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      FROM_DAY: '0'
+      END_DAY: '180'
+      EXPECTED_STATE_SHA256: ${{ inputs.state_180 }}
+    steps: &segment
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check reference fingerprints
+        if: github.job == 'pilot'
+        shell: bash
+        env:
+          REF10: ${{ inputs.state_3600 }}
+          REF11: ${{ inputs.state_3960 }}
+        run: |
+          for hash in "$EXPECTED_STATE_SHA256" "$REF10" "$REF11"; do
+            [[ "$hash" =~ ^[a-fA-F0-9]{64}$ ]] || exit 1
+          done
+      - uses: actions/download-artifact@v4
+        if: env.FROM_DAY != '0'
+        with:
+          name: deer-${{ env.FROM_DAY }}-state
+          path: incoming/checkpoints
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.13.1'
+      - name: Instantiate pinned project
+        run: julia --startup-file=no --project=. -e 'using Pkg; Pkg.instantiate()'
+      - name: Run island segment and check reference state when supplied
+        shell: bash
+        run: julia --startup-file=no --project=. experiments/deer_herd/shore_segment.jl incoming segment "$FROM_DAY" "$END_DAY"
+      - uses: actions/upload-artifact@v4
+        if: github.job != 'pilot'
+        with:
+          name: deer-${{ env.END_DAY }}-state
+          path: segment/checkpoints/*.jls
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deer-${{ env.END_DAY }}-summary
+          path: segment/completed.json
+          retention-days: 14
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: always() && env.END_DAY != '180' && env.END_DAY != '3600' && env.END_DAY != '3960'
+        with:
+          name: deer-${{ env.END_DAY }}-records
+          path: |
+            segment/*.jsonl
+            segment/family.bin
+          retention-days: 14
+          overwrite: true
+  day3600:
+    needs: pilot
+    if: ${{ !inputs.pilot_only }}
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '0'
+      END_DAY: '3600'
+      EXPECTED_STATE_SHA256: ${{ inputs.state_3600 }}
+    steps: *segment
+  day3960:
+    needs: day3600
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '3600'
+      END_DAY: '3960'
+      EXPECTED_STATE_SHA256: ${{ inputs.state_3960 }}
+    steps: *segment
+  day4140:
+    needs: day3960
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '3960'
+      END_DAY: '4140'
+    steps: *segment
+  day4320:
+    needs: day4140
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '4140'
+      END_DAY: '4320'
+    steps: *segment
+  day4500:
+    needs: day4320
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '4320'
+      END_DAY: '4500'
+    steps: *segment
+  day4680:
+    needs: day4500
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '4500'
+      END_DAY: '4680'
+    steps: *segment
+  day4860:
+    needs: day4680
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '4680'
+      END_DAY: '4860'
+    steps: *segment
+  day5040:
+    needs: day4860
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '4860'
+      END_DAY: '5040'
+    steps: *segment
+  day5220:
+    needs: day5040
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '5040'
+      END_DAY: '5220'
+    steps: *segment
+  day5400:
+    needs: day5220
+    runs-on: windows-2025
+    timeout-minutes: 355
+    env:
+      FROM_DAY: '5220'
+      END_DAY: '5400'
+    steps: *segment

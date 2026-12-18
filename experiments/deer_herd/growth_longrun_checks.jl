@@ -47,6 +47,24 @@ end
         @test saved.trial.island_run.herd.rng==direct.trial.island_run.herd.rng
         @test saved.rng==direct.rng && saved.calendar_rng==direct.calendar_rng
         @test saved.trial.island_run.herd.profiles==direct.trial.island_run.herd.profiles
+        # A state-only handoff need not transfer any of the earlier log files.
+        handoff=mkpath(joinpath(root,"only-state"))
+        cp(joinpath(previous,"state.jls"),joinpath(handoff,"state.jls"))
+        segment=joinpath(root,"segment")
+        part=run_breeding(segment;days=2,comparison=:growth,checkpoint=true,
+                          resume=handoff,copy_history=false)
+        @test part.observations_from_day==2 && part.from_day==1 && part.complete
+        @test countlines(joinpath(segment,"days.jsonl"))==1
+        @test JSON3.read(only(readlines(joinpath(segment,"days.jsonl")))).energy==JSON3.read(rows[2]).energy
+        lengths=Dict(deserialize(joinpath(handoff,"state.jls")).lengths)
+        for name in ("family.bin","events.jsonl")
+            prefix=lengths[name]
+            @test prefix+filesize(joinpath(segment,name))==filesize(joinpath(resumed,name))
+            @test read(joinpath(resumed,name))[prefix+1:end]==read(joinpath(segment,name))
+        end
+        part_state=deserialize(joinpath(segment,"state.jls")).run
+        @test part_state.trial.island_run.herd.rng==saved.trial.island_run.herd.rng
+        @test part_state.rng==saved.rng && part_state.calendar_rng==saved.calendar_rng
         @test island_stag_balance(saved)==island_stag_balance(direct)
         save_breeding(resumed,saved,4,:family,:growth,true)
         @test !isfile(joinpath(resumed,"state.tmp"))
