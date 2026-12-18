@@ -121,6 +121,7 @@ function feeding_condition(m::AutumnMetabolism,i,normal,stag_appetite=nothing)
     params.fat_reference==DEER_MACRO.fat_reference ? normal : deer_condition(m.bodies[i],params)
 end
 
+deer_food(grass,forage,k,i)=deer_food(grass,forage,k)
 deer_food(grass,::Nothing,k)=(amount=grass,value=grass,quality=1.)
 function deer_food(grass,forage,k)
     patch=get(forage.patches,k,nothing)
@@ -154,8 +155,8 @@ function allocate_forage!(herd,forage)
     end
 end
 
-record_acorn_intake!(::Nothing,i,k,taken)=taken
-function record_acorn_intake!(forage,i,k,taken)
+record_forage_intake!(::Nothing,i,k,taken)=taken
+function record_forage_intake!(forage::AutumnForage,i,k,taken)
     patch=get(forage.patches,k,nothing)
     patch===nothing && return taken
     intake=forage.intake[i]
@@ -166,8 +167,8 @@ function record_acorn_intake!(forage,i,k,taken)
     taken+nuts*(DEER_AUTUMN.relative_energy-1)
 end
 
-chew_acorn_share!(::Nothing,i,coarse)=nothing
-function chew_acorn_share!(forage,i,coarse)
+chew_forage_share!(::Nothing,i,coarse)=nothing
+function chew_forage_share!(forage::AutumnForage,i,coarse)
     coarse>0 || return
     intake=forage.intake[i]
     nut_coarse=max(0.,intake.gut-intake.rumen.fine)

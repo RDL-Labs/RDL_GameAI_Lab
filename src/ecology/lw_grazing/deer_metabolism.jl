@@ -23,8 +23,8 @@ function deer_condition(body,params=DEER_MACRO)
     BODY.energy_limit*(1-sqrt(demand))
 end
 
-function deer_metabolism(run)
-    herd=run.trial.island_run.herd
+deer_metabolism(run)=initial_deer_metabolism(run.trial.island_run.herd)
+function initial_deer_metabolism(herd)
     iszero(herd.tick) || throw(ArgumentError("restore deer metabolism with the original run"))
     bodies=[Macronutrients.MacroBody() for _ in herd.alive]
     herd.animals.energy.=deer_condition.(bodies)

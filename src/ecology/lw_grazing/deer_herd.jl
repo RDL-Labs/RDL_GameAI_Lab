@@ -58,10 +58,10 @@ end
 
 # Fermentation continues during every activity. Fine particles can also leave
 # the store. Neither passage nor chewing by itself delivers energy.
-function digest_rumen!(gut,rumen)
+function digest_rumen!(gut,rumen,fermentation=1.)
     coarse=max(0.,gut-rumen.fine)
-    fermented_coarse=coarse*RUMEN.coarse_fermentation
-    fermented_fine=rumen.fine*RUMEN.fine_fermentation
+    fermented_coarse=coarse*RUMEN.coarse_fermentation*fermentation
+    fermented_fine=rumen.fine*RUMEN.fine_fermentation*fermentation
     passed=rumen.fine*RUMEN.passage
     absorbed=rumen.downstream*RUMEN.absorption
     rumen.downstream+=passed-absorbed
@@ -372,7 +372,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_re
     end
     feeding=feeding_pressure(condition,a.gut[i])
     # Ground food is sampled only underfoot and in the same visible neighbours.
-    local_food=deer_food(obs.grass,forage,a.current_cell[i])
+    local_food=deer_food(obs.grass,forage,a.current_cell[i],i)
     coarse=max(0.,a.gut[i]-herd.rumens[i].fine)
     crowd=hypot(obs.pushaway...)
     flight=flight_response(att,obs,herd.synchrony)
@@ -419,7 +419,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_re
         for patch in H.observe_neighbors!(herd.world,a,i,herd.tick;obstacle_grid=herd.obstacle_grid)
             patch===nothing && continue
             P.field_factor(patch.direction-herd.gaze[i],true)>0 || continue
-            patch_value=deer_food(patch.grass,forage,patch.cell).value
+            patch_value=deer_food(patch.grass,forage,patch.cell,i).value
             weight=max(0.,patch_value-local_food.value)/(1+patch_value)
             forage_pull=forage_pull.+(cos(patch.direction),sin(patch.direction)).*weight
         end
@@ -478,7 +478,7 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
         taken=plan.request*herd.ratio[k]
         a.gut[i]+=taken
         a.consumed[i]+=taken
-        bite_value=record_acorn_intake!(forage,i,k,taken)
+        bite_value=record_forage_intake!(forage,i,k,taken)
         if migration!==nothing
             record_bite!(migration.memory[i],migration.displacement[i],bite_value)
         end
@@ -487,7 +487,7 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
         att.grazing_H=CHOICE.empty_patch_H*(1-taken/plan.request)
     elseif plan.state==RUMINATE
         rumen=herd.rumens[i]
-        chew_acorn_share!(forage,i,max(0.,a.gut[i]-rumen.fine))
+        chew_forage_share!(forage,i,max(0.,a.gut[i]-rumen.fine))
         rumen.fine=min(a.gut[i],rumen.fine+RUMEN.chew)
     elseif plan.state in (H.SEARCH,H.FLEE)
         speed=plan.state==H.FLEE ? BODY.flee_speed : BODY.walk_speed
@@ -605,4 +605,5 @@ include("deer_encounters.jl")
 include("deer_breeding.jl")
 include("deer_metabolism.jl")
 include("deer_autumn.jl")
+include("deer_greenup.jl")
 end
