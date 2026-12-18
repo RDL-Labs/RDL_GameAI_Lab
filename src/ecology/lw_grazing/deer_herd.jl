@@ -167,6 +167,8 @@ position(a,i)=(a.x[i],a.z[i])
 distance(p,q)=hypot(p[1]-q[1],p[2]-q[2])
 unit(x,z)=(x,z)./max(hypot(x,z),eps())
 
+include("deer_shore.jl")
+
 # Include still silhouettes in the denominator. Opposing headings cancel.
 # Smooth over one routine choice interval (12 LW seconds); stale motion
 # alone cannot initiate a walk when nobody is seen moving now.
@@ -335,7 +337,7 @@ function flight_response(att,obs,synchrony)
 end
 
 function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=nothing,
-               forage=nothing,condition=herd.animals.energy[i])
+               forage=nothing,condition=herd.animals.energy[i],island=nothing,shore=SHORE_RESPONSE)
     a=herd.animals
     att=herd.attention[i]
     obs.motion===nothing || (att.walk_trend=obs.motion.trend)
@@ -376,6 +378,7 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=
     flight=flight_response(att,obs,herd.synchrony)
     rut_interest=rut_cue===nothing ? 0. : rut_cue.signal*(1-att.risk)
     reconsider=mod(herd.tick+i,CHOICE.interval)==0 || herd.tick==0 ||
+        (shore.recheck && herd.moved[i] && a.next_sense[i]==herd.tick) ||
         (acoustic!==nothing && calls.matched_at[i]==herd.tick) ||
         obs.direct || echo>0 || flight.watch>0 ||
         (herd.synchrony && obs.flight_mode==:sync && obs.runner_weight>0) ||
@@ -429,6 +432,9 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,rut_cue=
         end
         if rut_interest>0
             direction=direction.+(DEER_SCENT.pull*rut_interest).*rut_cue.direction
+        end
+        if shore.gradient
+            direction=direction.+shore_gradient(herd,i,island)
         end
         heading=atan(direction[2],direction[1])+HERD.turn_noise*turn
     end
@@ -489,14 +495,21 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
         origin=position(a,i)
         direction=(cos(plan.heading),sin(plan.heading))
         next_point=origin.+speed.*direction
-        if island===nothing ? H.configured_rabbit_terrain_wet(w,origin,next_point) :
-                             island_wet(w,origin,next_point)
+        wet=island===nothing ? H.configured_rabbit_terrain_wet(w,origin,next_point) :
+                               island_wet(w,origin,next_point)
+        if wet
             next_point=origin.+min(speed,H.RABBIT_TERRAIN.water_speed).*direction
             cost*=H.RABBIT_TERRAIN.water_cost_multiplier
         elseif island!==nothing
             cost*=island_land_cost(island,a.current_cell[i])
         end
         herd.moved[i]=H.rabbit_land_step!(w,a,i,next_point,herd.obstacle_grid)
+        # Schedule once from the committed transition. A projected wet step
+        # may stay dry, and previous_cell persists until another cell change.
+        if wet && herd.moved[i] && deer_in_water(w,origin,island) &&
+                !deer_in_water(w,position(a,i),island)
+            a.next_sense[i]=herd.tick+1
+        end
         if migration!==nothing && herd.moved[i]
             migration.displacement[i]=migration.displacement[i].+(position(a,i).-origin)
         end
@@ -537,7 +550,8 @@ Pass the same configured_deer_rut state each step for scent and/or
 configured_deer_encounters state for visual encounter memory."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
                silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing,
-               encounters=nothing,stag_drive_active=true,metabolism=nothing,stag_appetite=nothing)
+               encounters=nothing,stag_drive_active=true,metabolism=nothing,stag_appetite=nothing,
+               shore_response=default_shore_response)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -563,7 +577,8 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         end
         # Keep the same scent and encounter observations even outside the rut.
         condition=feeding_condition(metabolism,i,a.energy[i],stag_appetite)
-        plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,forage,condition,
+        plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,forage,condition,island,
+                   shore=shore_response(i),
                    rut_cue=stag_drive_active ? rut_cue : NO_RUT_CUE)
         if plan.request>0
             k=a.current_cell[i]

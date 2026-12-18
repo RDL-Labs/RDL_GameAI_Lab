@@ -155,6 +155,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
         " | calendar ",BREEDING_TRIAL.calendar_seed," ",Deer.DEER_BREEDING_CALENDAR,
         " | ",Deer.DEER_LIFE," | peak-day contacts, exclude parent/child & siblings, ",
         "maternal bonds, independent grazing from birth, collective movement, place H, scent ON",
+        " | shore ",Deer.SHORE_RESPONSE," ",Deer.DEER_SHORE,
         " | comparison ",comparison," | growth ",growth ? Deer.DEER_GROWTH : "off",
         " | post-rumen macros ",use_macro ? Deer.DEER_NUTRITION : "off",
         " | autumn forage ",autumn ? Deer.DEER_AUTUMN : "off",
@@ -218,6 +219,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     @assert initial+births==length(herd.alive)
     balance=breeding_balance(run,metabolism)
     summary=(;layout,comparison,sample=record_family ? FAMILY_SAMPLE : nothing,
+        shore=(;Deer.SHORE_RESPONSE...,Deer.DEER_SHORE...),
         initial,from_day,requested=days,days=run.elapsed,complete=days==run.elapsed,
         alive=count(herd.alive),deaths=count(!,herd.alive),conceptions,births,losses,pending,mature,
         paid=run.paid,delivered=run.delivered,lost=run.lost,invested=sum(d->d.invested,run.life),
