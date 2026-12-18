@@ -1,12 +1,13 @@
 # Seasonal deer only. Reuse both starting layouts without altering frozen trials.
 include("rut_patrol.jl")
+include("river_banks.jl")
 using Serialization
 
 const BREEDING_TRIAL=(seed=20261218,calendar_seed=PATROL.calendar_seed,days=3Deer.ISLAND_YEAR.days)
 
 function breeding_state(layout;growth=false)
-    layout in (:family,:patrol) || throw(ArgumentError("layout must be family or patrol"))
-    state=layout==:family ? island_stag() : patrol_state()
+    layout in (:family,:patrol,:banks) || throw(ArgumentError("unknown deer layout: $layout"))
+    state=layout==:banks ? river_bank_state() : layout==:family ? island_stag() : patrol_state()
     Deer.breeding_run(;state...,seed=BREEDING_TRIAL.seed,calendar_seed=BREEDING_TRIAL.calendar_seed,growth)
 end
 
@@ -153,7 +154,7 @@ function run_breeding(out;layout=:family,days=BREEDING_TRIAL.days,comparison=:of
     use_macro=autumn || comparison==:seasonal_macro
     seasonal=comparison==:seasonal_growth || use_macro
     growth=comparison==:growth || seasonal
-    record_family=layout==:family && comparison!=:off
+    record_family=layout in (:family,:banks) && comparison!=:off
     mkpath(out)
     any(name->ispath(joinpath(out,name)),("days.jsonl","events.jsonl","completed.json","family.bin","STOP","state.jls","state.tmp","checkpoints")) &&
         error("use a fresh output directory")
