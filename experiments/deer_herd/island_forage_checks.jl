@@ -309,6 +309,24 @@ end
     end
 end
 
+@testset "One release group in every island climate zone" begin
+    founders=zone_founders()
+    @test keys(ZONE_CENTRES)==Deer.ISLAND_ZONES
+    @test length(founders)==length(bank_founders())
+    @test allunique(f.point for f in founders)
+    for zone in Deer.ISLAND_ZONES
+        group=filter(f->f.reach==zone,founders)
+        @test length(group)==4 && count(f->f.female,group)==3
+    end
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    mktempdir() do out
+        snapshot_climate(out,run,model;layout=:zones)
+        source=joinpath(out,"day-0.jls")
+        @test deserialize(source).layout==:zones
+        @test_throws ErrorException climate_herd(joinpath(out,"mismatch");resume=source,layout=:banks)
+    end
+end
+
 @testset "All regions get individual checks, including later births" begin
     founders=bank_founders()
     @test length(founders)==24

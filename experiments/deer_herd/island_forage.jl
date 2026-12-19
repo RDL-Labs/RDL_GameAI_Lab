@@ -97,9 +97,9 @@ function herd_site_observations(run,model,place_checks)
     end
 end
 
-function snapshot_climate(out,run,model,acorn_decay=nothing;place_checks=nothing,whole_herd=false)
+function snapshot_climate(out,run,model,acorn_decay=nothing;place_checks=nothing,whole_herd=false,layout=:banks)
     tmp=joinpath(out,"state.tmp")
-    state=(;run,model,version=VERSION)
+    state=(;run,model,version=VERSION,layout)
     if place_checks!==nothing
         state=(;state...,place_checks,search_config=Deer.DEER_PLACE_SEARCH,whole_herd)
     end
@@ -135,13 +135,22 @@ function import_acorn_decay(ground,resume)
     decay
 end
 
-function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,decay=false,whole_herd=false)
+function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,decay=false,
+                      whole_herd=false,layout=nothing)
     decay && !plant && error("acorn ageing requires plant digestion")
     days>0 || error("positive target day required")
     ispath(out) && error("use a fresh output directory")
     mkpath(out)
     started=time_ns()
-    founders=bank_founders()
+    saved=isnothing(resume) ? nothing : deserialize(resume)
+    if !isnothing(saved)
+        saved_layout=hasproperty(saved,:layout) ? saved.layout : :banks
+        isnothing(layout) || layout==saved_layout || error("release layout mismatch")
+        layout=saved_layout
+    end
+    layout=something(layout,:banks)
+    layout in (:banks,:zones) || error("unknown release layout")
+    founders=layout==:zones ? zone_founders() : bank_founders()
     println("Acorns ",decay ? ("daily weather ageing",Deer.ACORN_DECAY) : "calendar loss")
     plant && println("Finite sasa, twigs, bark | plant digestion | supply ",Deer.DEER_BROWSE,
         " | plant traits ",Deer.PlantTraits.FORAGE," | north founders ",
@@ -156,11 +165,10 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
     flush(stdout)
     place_checks=nothing
     run,model,acorn_decay=if isnothing(resume)
-        fresh=breeding_state(:banks;growth=true)
+        fresh=breeding_state(layout;growth=true)
         fresh_model=plant ? Deer.browse_metabolism(fresh) : Deer.island_metabolism(fresh)
         (fresh,fresh_model,decay ? Deer.AcornDecay(Deer.ground_forage(fresh_model.forage).acorns) : nothing)
     else
-        saved=deserialize(resume)
         saved.version==VERSION || error("restore with original Julia")
         if hasproperty(saved,:place_checks)
             saved.search_config==Deer.DEER_PLACE_SEARCH || error("feeding search settings mismatch")
@@ -214,10 +222,10 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
                     " runtime ",round((time_ns()-started)/1e9;digits=1))
                 flush(stdout)
             end
-            breeding_checkpoint_due(day) && snapshot_climate(out,run,model,acorn_decay;place_checks,whole_herd)
+            breeding_checkpoint_due(day) && snapshot_climate(out,run,model,acorn_decay;place_checks,whole_herd,layout)
         end
     end
-    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model,acorn_decay;place_checks,whole_herd)
+    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model,acorn_decay;place_checks,whole_herd,layout)
     summary=(;from_day,target=days,day=run.elapsed,alive=count(run.trial.island_run.herd.alive),
         daily_seconds,runtime=(time_ns()-started)/1e9,events=run.events)
     if plant
@@ -225,18 +233,20 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
         summary=(;summary...,plant,north_alive)
     end
     decay && (summary=(;summary...,decay_config=Deer.ACORN_DECAY))
-    whole_herd && (summary=(;summary...,whole_herd,founders,search_config=Deer.DEER_PLACE_SEARCH))
+    whole_herd && (summary=(;summary...,whole_herd,layout,founders,search_config=Deer.DEER_PLACE_SEARCH))
     write(joinpath(out,run.elapsed==days ? "completed.json" : "stopped.json"),JSON3.write(summary))
     println("Finished day ",run.elapsed," in ",summary.runtime," seconds")
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    search_mode=!isempty(ARGS) && first(ARGS)=="--plant-decay-search"
+    zones_mode=!isempty(ARGS) && first(ARGS)=="--zones"
+    search_mode=zones_mode || (!isempty(ARGS) && first(ARGS)=="--plant-decay-search")
     decay_mode=search_mode || (!isempty(ARGS) && first(ARGS)=="--plant-decay")
     plant_mode=decay_mode || (!isempty(ARGS) && first(ARGS)=="--plant")
     positional=plant_mode ? ARGS[2:end] : ARGS
-    1<=length(positional)<=3 || error("island_forage.jl [--plant|--plant-decay|--plant-decay-search] NEW_OUTPUT [target_day [snapshot]]")
+    1<=length(positional)<=3 || error("island_forage.jl [--plant|--plant-decay|--plant-decay-search|--zones] NEW_OUTPUT [target_day [snapshot]]")
     climate_herd(positional[1];plant=plant_mode,decay=decay_mode,whole_herd=search_mode,
+        layout=zones_mode ? :zones : nothing,
         days=length(positional)>1 ? parse(Int,positional[2]) : Deer.ISLAND_YEAR.days,
         resume=length(positional)>2 ? positional[3] : nothing)
 end
