@@ -126,9 +126,15 @@ function chew_forage_share!(forage::IslandForage,i,coarse)
     chew_forage_share!(forage.acorns,i,coarse)
 end
 
+island_portions(forage::IslandForage,i)=forage.intake[i]
+island_profiles(::IslandForage)=GRASS_STAGE
+ground_forage(forage::IslandForage)=forage
 function digest!(animals,i,rumen,m::IslandMetabolism)
-    grass=digest_grasses!(m.forage.intake[i],true)
-    nuts=m.forage.acorns.intake[i]
+    digest_island!(animals,i,rumen,m)
+end
+function digest_island!(animals,i,rumen,m)
+    grass=digest_grasses!(island_portions(m.forage,i),true,island_profiles(m.forage))
+    nuts=ground_forage(m.forage).acorns.intake[i]
     nuts.gut,portion=digest_rumen!(nuts.gut,nuts.rumen)
     nuts.digested+=portion
     animals.gut[i]=grass.gut+nuts.gut
@@ -139,20 +145,26 @@ function digest!(animals,i,rumen,m::IslandMetabolism)
 end
 
 function deer_ration_energy(animals,forage::IslandForage)
-    @assert length(animals.gut)==length(forage.intake)==length(forage.acorns.intake)
+    island_ration_energy(animals,forage,0.)
+end
+function island_ration_energy(animals,forage,extra_eaten)
+    ground=ground_forage(forage)
+    profiles=island_profiles(forage)
+    @assert length(animals.gut)==length(ground.intake)==length(ground.acorns.intake)
     total=0.
-    for (i,portions) in pairs(forage.intake)
-        nuts=forage.acorns.intake[i]
+    for i in eachindex(ground.intake)
+        portions=island_portions(forage,i)
+        nuts=ground.acorns.intake[i]
         @assert animals.consumed[i]≈sum(p->p.consumed,portions)+nuts.consumed
         @assert animals.digested[i]≈sum(p->p.digested,portions)+nuts.digested
         @assert animals.gut[i]≈sum(p->p.gut,portions)+nuts.gut
         for p in (portions...,nuts)
             @assert p.consumed≈p.gut+p.rumen.downstream+p.digested
         end
-        total+=sum(j->portions[j].digested*GRASS_STAGE[j].yield,eachindex(portions))
+        total+=sum(j->portions[j].digested*profiles[j].yield,eachindex(portions))
         total+=nuts.digested*DEER_AUTUMN.relative_energy
     end
-    @assert sum(p->p.consumed,forage.acorns.intake)≈forage.acorns.eaten
-    @assert sum(animals.consumed)≈forage.world.eaten+forage.acorns.eaten
+    @assert sum(p->p.consumed,ground.acorns.intake)≈ground.acorns.eaten
+    @assert sum(animals.consumed)≈ground.world.eaten+ground.acorns.eaten+extra_eaten
     total*BODY.yield*DEER_NUTRITION.yield_multiplier
 end

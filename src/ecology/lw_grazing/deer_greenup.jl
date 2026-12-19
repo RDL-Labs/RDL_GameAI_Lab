@@ -65,10 +65,10 @@ function record_forage_intake!(forage::GreenForage,i,k,taken)
     stage=forage.stage[k]
     record_grass_intake!(forage.intake[i][stage],stage,taken,forage.taste)
 end
-function record_grass_intake!(memory,stage,taken,taste)
+function record_grass_intake!(memory,stage,taken,taste,profiles=GRASS_STAGE)
     memory.gut+=taken
     memory.consumed+=taken
-    memory.tasted+=taken*(taste ? GRASS_STAGE[stage].taste : 1.)
+    memory.tasted+=taken*(taste ? profiles[stage].taste : 1.)
     # Place memory receives this bite once. Later digestion updates the cue,
     # never the place the animal happens to occupy while ruminating.
     taken*grass_expectation(memory)
@@ -94,10 +94,10 @@ function digest!(animals,i,rumen,model::GreenMetabolism)
     rumen.downstream=grass.downstream
     feed_deer_body!(model.bodies[i],grass.equivalent)
 end
-function digest_grasses!(portions,nutrition)
+function digest_grasses!(portions,nutrition,profiles=GRASS_STAGE)
     gut=fine=downstream=digested=equivalent=0.
     for (stage,memory) in pairs(portions)
-        profile=GRASS_STAGE[nutrition ? stage : MATURE_GRASS]
+        profile=profiles[nutrition ? stage : MATURE_GRASS]
         memory.gut,portion=digest_rumen!(memory.gut,memory.rumen,profile.fermentation)
         memory.digested+=portion
         recovered=portion*profile.yield

@@ -443,7 +443,17 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_re
         heading=atan(direction[2],direction[1])+HERD.turn_noise*turn
     end
     request=state==H.GRAZE ? min(BODY.bite,max(0.,BODY.gut_limit-a.gut[i])) : 0.
-    (;state,heading,request,calling=obs.direct && state in (H.ALERT,H.FLEE))
+    plan=(;state,heading,request,calling=obs.direct && state in (H.ALERT,H.FLEE))
+    forage_plan(forage,plan,local_food)
+end
+
+# Legacy mixtures share a single supply. Distinct food sources can instead
+# divide each animal's request before the simultaneous allocation.
+forage_plan(forage,plan,food)=plan
+request_portions!(forage,k,plan)=nothing
+function take_forage!(forage,i,k,plan,ratio)
+    taken=plan.request*ratio
+    taken,record_forage_intake!(forage,i,k,taken)
 end
 
 # Only the mother's own memories can bend the next scan. Already identified
@@ -479,10 +489,9 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
     forage=deer_forage(metabolism)
     if plan.request>0
         k=a.current_cell[i]
-        taken=plan.request*herd.ratio[k]
+        taken,bite_value=take_forage!(forage,i,k,plan,herd.ratio[k])
         a.gut[i]+=taken
         a.consumed[i]+=taken
-        bite_value=record_forage_intake!(forage,i,k,taken)
         if migration!==nothing
             record_bite!(migration.memory[i],migration.displacement[i],bite_value)
         end
@@ -590,6 +599,7 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
             k=a.current_cell[i]
             herd.demand[k]==0 && push!(herd.active,k)
             herd.demand[k]+=plan.request
+            request_portions!(forage,k,plan)
         end
         plan
     end
@@ -613,4 +623,5 @@ include("deer_autumn.jl")
 include("deer_greenup.jl")
 include("island_vegetation.jl")
 include("deer_island_forage.jl")
+include("deer_browse.jl")
 end

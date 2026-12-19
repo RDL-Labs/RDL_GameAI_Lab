@@ -57,7 +57,7 @@ function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,earl
     detail=(;row...,nutrition,bodies)
     forage=Deer.deer_forage(metabolism)
     forage===nothing && return detail
-    forage isa Deer.IslandForage && (forage=forage.acorns)
+    forage isa Union{Deer.IslandForage,Deer.BrowseForage} && (forage=Deer.ground_forage(forage).acorns)
     @assert forage.day==run.elapsed
     if early_stag
         detail=(;detail...,stag_fat_reference=stag_appetite.params.fat_reference,

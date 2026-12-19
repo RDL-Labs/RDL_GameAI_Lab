@@ -135,24 +135,28 @@ allocate_forage!(herd,::Nothing)=H.allocate_grass!(herd.world,herd.demand,herd.r
 function allocate_forage!(herd,forage)
     # Allocate a mixed bite in proportion to visible mass. All animals here
     # get the same composition. Stop at their combined single-bite demand.
-    w=herd.world
     for k in herd.active
-        patch=get(forage.patches,k,nothing)
-        available=patch===nothing ? 0. : patch.remaining
-        supply=w.grass[k]+available
-        taken=min(herd.demand[k],supply)
-        fraction=supply>0 ? available/supply : 0.
-        nuts=min(available,taken*fraction)
-        grass=min(w.grass[k],taken-nuts)
-        if patch!==nothing
-            patch.fraction=fraction
-            patch.remaining-=nuts
-            forage.eaten+=nuts
-        end
-        w.grass[k]-=grass
-        w.eaten+=grass
+        taken=allocate_ground_food!(herd.world,forage,k,herd.demand[k])
         herd.ratio[k]=taken/herd.demand[k]
     end
+end
+
+function allocate_ground_food!(w,forage,k,demand)
+    patch=get(forage.patches,k,nothing)
+    available=patch===nothing ? 0. : patch.remaining
+    supply=w.grass[k]+available
+    taken=min(demand,supply)
+    fraction=supply>0 ? available/supply : 0.
+    nuts=min(available,taken*fraction)
+    grass=min(w.grass[k],taken-nuts)
+    if patch!==nothing
+        patch.fraction=fraction
+        patch.remaining-=nuts
+        forage.eaten+=nuts
+    end
+    w.grass[k]-=grass
+    w.eaten+=grass
+    taken
 end
 
 record_forage_intake!(::Nothing,i,k,taken)=taken

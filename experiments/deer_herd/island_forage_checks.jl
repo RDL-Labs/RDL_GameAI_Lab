@@ -1,7 +1,7 @@
 using Test
 include("island_forage.jl")
 
-function small_climate_trial()
+function small_climate_trial(build=Deer.island_metabolism)
     side=Deer.ISLAND_TERRAIN.min_side
     _,world=Deer.island_base_world(side,RUT_YEARS.terrain)
     k=argmax(world.capacity)
@@ -11,7 +11,7 @@ function small_climate_trial()
     encounters=Deer.configured_deer_encounters(rut;search_H=true,fade_expansion=true)
     run=Deer.breeding_run(;trial=Deer.migration_run(island),rut,encounters,
         seed=BREEDING_TRIAL.seed,calendar_seed=BREEDING_TRIAL.calendar_seed,growth=true)
-    run,Deer.island_metabolism(run)
+    run,build(run)
 end
 
 @testset "Snow, finite mixed bites and counterfactual observation" begin
@@ -75,5 +75,87 @@ end
         @test run.trial.island_run.herd.rng==saved.run.trial.island_run.herd.rng
         @test forage.vegetation.cells==saved.model.forage.vegetation.cells
         @test forage.vegetation.clouds.spell_rng==saved.model.forage.vegetation.clouds.spell_rng
+    end
+end
+
+@testset "Snow hides finite sasa and leaves reachable wood" begin
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    herd=run.trial.island_run.herd
+    forage=model.forage
+    ground=forage.ground
+    k=herd.animals.current_cell[1]
+    Deer.prepare_forage_day!(forage,1)
+    cfg=Deer.DEER_BROWSE
+    ground.world.grass[k]=0.
+    forage.sasa[k]=1.
+    ground.acorns.patches[k]=Deer.AcornPatch(Deer.DEER_AUTUMN.crop,0.,0.)
+    ground.vegetation.cells[k]=Deer.MeadowCell(cfg.buried_mm,0.,0.,0.,0.)
+    @test Deer.exposed_browse(forage,k)==(0.,cfg.twigs_per_tree,cfg.bark_per_tree)
+    @test Deer.deer_food(0.,forage,k,1).quality==1.
+    @test isempty(forage.patches)
+    @test all(p->p.consumed==0,forage.intake[1])
+    ground.vegetation.cells[k]=Deer.MeadowCell(cfg.buried_mm/2,0.,0.,0.,0.)
+    @test Deer.exposed_browse(forage,k)[1]==.5
+    # Give one animal a taste of bark. The other still has its neutral estimate.
+    Deer.record_grass_intake!(forage.intake[1][3],3,Deer.BODY.bite,true,Deer.BROWSE_PROFILE)
+    @test Deer.deer_food(0.,forage,k,1).shares[4]<Deer.deer_food(0.,forage,k,2).shares[4]
+    @test Deer.grass_expectation(forage.intake[2][3])==1.
+    Deer.add_forager!(forage)
+    @test all(p->p.consumed==0,Deer.island_portions(forage,3))
+    @test length(ground.acorns.intake)==3
+end
+
+@testset "Two simultaneous mixed bites, exposed stock exhausted only once" begin
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    herd=run.trial.island_run.herd
+    forage=model.forage
+    ground=forage.ground
+    k=herd.animals.current_cell[1]
+    Deer.prepare_forage_day!(forage,1)
+    unit=Deer.BODY.bite/8
+    ground.world.grass[k]=unit
+    ground.vegetation.cells[k]=Deer.MeadowCell(Deer.DEER_BROWSE.buried_mm/2,0.,0.,1.,0.)
+    forage.sasa[k]=2unit
+    ground.acorns.patches[k]=Deer.AcornPatch(unit,unit,0.)
+    supply=Deer.exposed_browse(forage,k)
+    push!(herd.active,k)
+    plans=map(1:2) do i
+        plan=Deer.forage_plan(forage,(request=Deer.BODY.bite,),Deer.deer_food(unit,forage,k,i))
+        herd.demand[k]+=plan.request
+        Deer.request_portions!(forage,k,plan)
+        plan
+    end
+    Deer.allocate_forage!(herd,forage)
+    @test ground.world.grass[k]==0 && ground.acorns.patches[k].remaining==0
+    @test all(iszero,Deer.exposed_browse(forage,k))
+    for i in 1:2
+        taken,_=Deer.take_forage!(forage,i,k,plans[i],herd.ratio[k])
+        @test taken≈unit+sum(supply)/2
+        @test collect(day_intake(ground,i))≈[0.,unit/2,0.,unit/2]
+        @test [p.consumed for p in forage.intake[i]]≈collect(supply)./2
+    end
+    Deer.prepare_forage_day!(forage,1)
+    @test Deer.deer_food(0.,forage,k,1).amount==0.
+    ground.vegetation.cells[k]=Deer.MeadowCell(0.,0.,0.,1.,0.)
+    @test Deer.exposed_browse(forage,k)==(supply[1],0.,0.)
+end
+
+@testset "Browse shares the rumen and persists across a restart" begin
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    herd=run.trial.island_run.herd
+    forage=model.forage
+    forage.sasa[herd.animals.current_cell[1]]=1.
+    advance!(trial,body)=breeding_day!(trial;seasonal=true,metabolism=body,early_stag=true)
+    advance!(run,model)
+    @test sum(p->p[1].digested,forage.intake)>0
+    @test maximum(herd.animals.gut)<=Deer.BODY.gut_limit+eps(Deer.BODY.gut_limit)
+    mktempdir() do out
+        snapshot_climate(out,run,model)
+        saved=deserialize(joinpath(out,"day-1.jls"))
+        @test saved.model.forage.ground.world===saved.run.trial.island_run.herd.world
+        @test advance!(run,model)==advance!(saved.run,saved.model)
+        @test herd.rng==saved.run.trial.island_run.herd.rng
+        @test keys(forage.patches)==keys(saved.model.forage.patches)
+        @test all(k->forage.patches[k].eaten==saved.model.forage.patches[k].eaten,keys(forage.patches))
     end
 end
