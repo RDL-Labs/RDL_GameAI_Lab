@@ -18,7 +18,18 @@ function check_thaw(base,out,report)
     @assert all(i->prev.bodies[i].alive && a.model.bodies[i].fat==prev.bodies[i].fat,ids)
     @assert all(i->rows[end].bodies[i].alive==herd.alive[i] && rows[end].bodies[i].spent==b.model.bodies[i].spent,eachindex(herd.alive))
     @assert all(i->all(isapprox.(day_intake(a.model.forage,i).+ntuple(j->sum(r->r.locations[i].diet[j],rows),7),day_intake(b.model.forage,i))),eachindex(herd.alive))
-    @assert prev.acorns.remaining≈rows[1].acorns.lost-prev.acorns.lost && rows[1].acorns.remaining==0
+    if hasproperty(done,:decay_config)
+        @assert b.decay_config==Deer.ACORN_DECAY
+        @assert rows[1].acorns.remaining>0
+        @assert all(r->sum(f->f.remaining,r.falls)≈r.acorns.remaining,rows)
+        @assert prev.acorns.remaining≈rows[end].acorns.remaining+
+            (rows[end].acorns.lost-prev.acorns.lost)+(rows[end].acorns.eaten-prev.acorns.eaten)
+        for (j,k) in pairs(b.acorn_decay.cells)
+            @assert sum(f->f.quantity[j],b.acorn_decay.falls)≈b.model.forage.ground.acorns.patches[k].remaining
+        end
+    else
+        @assert prev.acorns.remaining≈rows[1].acorns.lost-prev.acorns.lost && rows[1].acorns.remaining==0
+    end
     println("acorn stock ",prev.acorns.remaining," lost ",rows[1].acorns.lost-prev.acorns.lost)
     mig=a.run.trial.migration
     @assert mig.use_memory && mig.season==1
@@ -26,6 +37,14 @@ function check_thaw(base,out,report)
         origin=Tuple(prev.locations[i].point).-mig.displacement[i]
         dest=origin.+mig.memory[i].previous[1].centre
         println(i," destination ",dest," gap360-362 ",[Deer.distance(dest,Tuple(r.locations[i].point)) for r in (prev,rows[1],rows[2])])
+        # Offline inventory around last spring's remembered centre. The
+        # memory radius is not a claim about visibility or reachability.
+        patches=a.model.forage.ground.acorns.patches
+        distance_to_cell(k)=Deer.distance(dest,H.center(herd.world,k))
+        nearby=[k for k in keys(patches) if distance_to_cell(k)<=Deer.DEER_PLACE.radius]
+        println("day 360 cells within memory radius ",length(nearby),
+            " remaining ",sum(k->patches[k].remaining,nearby;init=0.),
+            " nearest stocked cell ",minimum(distance_to_cell(k) for k in keys(patches) if patches[k].remaining>0))
         dest
     end
     weather=a.model.forage.ground.vegetation
