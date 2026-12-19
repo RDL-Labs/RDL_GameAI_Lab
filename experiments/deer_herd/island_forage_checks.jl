@@ -205,6 +205,84 @@ end
     @test Deer.acorn_balance(ground.acorns).eaten≈nuts.consumed
 end
 
+@testset "Local acorn ageing, mixed falls and both calendar boundaries" begin
+    cfg=Deer.ACORN_DECAY
+    wet=Deer.ISLAND_WATER.soil_limit
+    @test Deer.acorn_age_step(cfg.warm_c,wet)==1
+    @test 0<Deer.acorn_age_step(cfg.cold_c,0.)<Deer.acorn_age_step(cfg.cold_c,wet)<1
+    @test Deer.acorn_age_step(cfg.warm_c,0.)==cfg.dry_rate
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    ground=model.forage.ground
+    veg=ground.vegetation
+    acorns=ground.acorns
+    empty!(acorns.patches)
+    first_cell,second_cell=veg.land[1:2]
+    for k in (first_cell,second_cell)
+        acorns.patches[k]=Deer.AcornPatch(annual=Deer.DEER_AUTUMN.crop)
+    end
+    decay=Deer.AcornDecay(acorns)
+    # Synthetic pre-autumn date. Simulate two cells with the same crop.
+    acorns.day=veg.day=first(Deer.DEER_AUTUMN.fall_days)-1
+    advance!(day)=Deer.prepare_forage_day!(ground,day;acorn_decay=decay)
+    advance!(181)
+    drop=Deer.DEER_AUTUMN.crop/length(Deer.DEER_AUTUMN.fall_days)
+    @test only(decay.falls).quantity==[drop,drop]
+    @test only(decay.falls).life[1]!=only(decay.falls).life[2]
+    @test all(x->cfg.min_days<=x<=cfg.max_days,only(decay.falls).life)
+    advance!(181)
+    @test acorns.fallen==2drop && acorns.lost==0
+    for day in 182:241
+        advance!(day)
+    end
+    @test Tuple(f.day for f in decay.falls)==Deer.DEER_AUTUMN.fall_days
+    @test acorns.fallen≈2Deer.DEER_AUTUMN.crop
+    patch=acorns.patches[first_cell]
+    quantities=[f.quantity[1] for f in decay.falls]
+    lives=[f.life[1] for f in decay.falls]
+    ground.world.grass[first_cell]=0.
+    Deer.allocate_ground_food!(ground.world,acorns,first_cell,patch.remaining/2)
+    Deer.reconcile_acorn_falls!(acorns,decay)
+    @test [f.quantity[1] for f in decay.falls]≈quantities./2
+    @test [f.life[1] for f in decay.falls]==lives
+    @test_throws ArgumentError Deer.AcornDecay(acorns)
+    for day in 242:361
+        previous=patch.remaining
+        advance!(day)
+        if day in (271,361)
+            @test previous/2<patch.remaining<previous
+        end
+    end
+    @test Deer.acorn_balance(acorns).lost>0
+    for fall in decay.falls
+        fill!(fall.life,Deer.acorn_age_step(cfg.cold_c,0.))
+    end
+    advance!(362)
+    @test isempty(decay.falls)
+    @test Deer.acorn_balance(acorns).remaining==0
+end
+
+@testset "Ageing is independent of the weather and animal RNG, including restart" begin
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    ground=model.forage.ground
+    decay=Deer.AcornDecay(ground.acorns)
+    control,baseline=deepcopy((run,model))
+    row=climate_herd_day!(run,model,decay)
+    @test isempty(row.falls)
+    @test Base.structdiff(row,(;falls=nothing))==climate_herd_day!(control,baseline)
+    @test run.trial.island_run.herd.rng==control.trial.island_run.herd.rng
+    @test ground.vegetation.rng==baseline.forage.ground.vegetation.rng
+    # Synthetic stock to exercise persistence without running half a year.
+    Deer.add_acorn_fall!(ground.acorns,decay,run.elapsed)
+    mktempdir() do out
+        snapshot_climate(out,run,model,decay)
+        saved=deserialize(joinpath(out,"day-1.jls"))
+        @test saved.acorn_decay.cells==decay.cells
+        @test saved.decay_config==Deer.ACORN_DECAY
+        @test climate_herd_day!(run,model,decay)==climate_herd_day!(saved.run,saved.model,saved.acorn_decay)
+        @test run.trial.island_run.herd.rng==saved.run.trial.island_run.herd.rng
+    end
+end
+
 @testset "Browse shares the rumen and persists across a restart" begin
     run,model=small_climate_trial(Deer.browse_metabolism)
     herd=run.trial.island_run.herd

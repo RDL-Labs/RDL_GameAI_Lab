@@ -44,19 +44,22 @@ deer_forage(m::IslandMetabolism)=m.forage
 exposed_stock(world,k,tick)=world.grass[k]
 grass_reader(::IslandForage)=exposed_stock
 
-function prepare_forage_day!(forage::IslandForage,day)
+function prepare_forage_day!(forage::IslandForage,day;acorn_decay=nothing)
     vegetation=forage.vegetation
     day==vegetation.day && return
     day==vegetation.day+1 || throw(ArgumentError("skipped a climate day"))
-    prepare_forage_day!(forage.acorns,day)
+    acorn_decay===nothing && prepare_forage_day!(forage.acorns,day)
     forage.exposed=(0.,0.,0.)
-    advance_vegetation!(vegetation;observe=function(k,weather,update)
+    # Draw the same sky once for grass, soil and any ageing acorns.
+    sky=vegetation_sky!(vegetation.clouds,vegetation.map,day,vegetation.rng)
+    apply_sky!(vegetation,sky,vegetation.clouds,function(k,weather,update)
         stock=available_grass(update.cell)
         forage.world.grass[k]=sum(stock)
         forage.exposed=forage.exposed.+Tuple(stock)
         forage.grown+=update.growth
         forage.decayed+=update.decayed
     end)
+    acorn_decay===nothing || age_acorns!(forage.acorns,acorn_decay,vegetation,sky)
     forage.world.grown=forage.grown
 end
 

@@ -11,7 +11,7 @@ function day_intake(forage::Deer.BrowseForage,i)
     (day_intake(forage.ground,i)...,map(p->p.consumed,forage.intake[i])...)
 end
 
-function climate_herd_day!(run,model)
+function climate_herd_day!(run,model,acorn_decay=nothing)
     forage=model.forage
     ground=Deer.ground_forage(forage)
     vegetation=ground.vegetation
@@ -46,7 +46,11 @@ function climate_herd_day!(run,model)
             changes[i,destination>origin ? 1 : destination<origin ? 2 : 3]+=1
         end
     end
+    # Prepare once before the first bite. The ordinary first-tick call is
+    # idempotent for this day and must not apply the calendar loss as well.
+    acorn_decay===nothing || Deer.prepare_forage_day!(ground,run.elapsed+1;acorn_decay)
     row=breeding_day!(run;seasonal=true,metabolism=model,early_stag=true,after_tick=track!)
+    acorn_decay===nothing || Deer.reconcile_acorn_falls!(ground.acorns,acorn_decay)
     @assert row.day==vegetation.day
     @assert iszero(maximum(herd.world.updated)) # no lazy grass regeneration
     acorns=Deer.acorn_balance(ground.acorns)
@@ -65,21 +69,56 @@ function climate_herd_day!(run,model)
     end
     biomass=(initial=herd.world.initial,grown=ground.grown,decayed=ground.decayed,
         eaten=herd.world.eaten,remaining=ground.remaining,exposed=ground.exposed)
-    (;row...,locations,acorns,biomass)
+    detail=(;row...,locations,acorns,biomass)
+    acorn_decay===nothing && return detail
+    falls=[(;day=f.day,remaining=sum(f.quantity)) for f in acorn_decay.falls]
+    @assert sum(f->f.remaining,falls;init=0.)≈acorns.remaining
+    (;detail...,falls)
 end
 
-function snapshot_climate(out,run,model)
+function snapshot_climate(out,run,model,acorn_decay=nothing)
     tmp=joinpath(out,"state.tmp")
-    serialize(tmp,(;run,model,version=VERSION))
+    state=(;run,model,version=VERSION)
+    serialize(tmp,acorn_decay===nothing ? state : (;state...,acorn_decay,decay_config=Deer.ACORN_DECAY))
     Base.rename(tmp,joinpath(out,"day-$(run.elapsed).jls"))
 end
 
-function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false)
+# The old checkpoint contains no individual fall dates. Only the weather
+# history is recoverable. Keep every actual cell total (including past losses);
+# estimate its split from the three surviving shares without re-running deer.
+function import_acorn_decay(ground,resume)
+    target=ground.vegetation
+    target.day==Deer.ISLAND_YEAR.days || error("import requires the first year-end checkpoint")
+    prior=deserialize(joinpath(dirname(resume),"day-$BREEDING_CHECKPOINT_DAYS.jls"))
+    prior.version==VERSION && prior.run.elapsed==BREEDING_CHECKPOINT_DAYS ||
+        error("expected a matching pre-fall checkpoint")
+    replay=Deer.ground_forage(prior.model.forage)
+    decay=Deer.AcornDecay(replay.acorns)
+    keys(replay.acorns.patches)==keys(ground.acorns.patches) || error("acorn cells differ")
+    for day in prior.run.elapsed+1:target.day
+        Deer.prepare_forage_day!(replay,day;acorn_decay=decay)
+    end
+    weather=replay.vegetation
+    @assert weather.rng==target.rng && weather.clouds.spell_rng==target.clouds.spell_rng
+    @assert weather.clouds.storms.motion_rng==target.clouds.storms.motion_rng
+    @assert all(k->weather.cells[k].snow==target.cells[k].snow &&
+                   weather.cells[k].soil==target.cells[k].soil,target.land)
+    Deer.reconcile_acorn_falls!(ground.acorns,decay;import_stock=true)
+    @assert sum(f->sum(f.quantity),decay.falls)≈Deer.acorn_balance(ground.acorns).remaining
+    println("Replayed pre-fall weather, retained day ",target.day," cell stocks. Estimated shares ",
+        [(f.day,sum(f.quantity)) for f in decay.falls])
+    flush(stdout)
+    decay
+end
+
+function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,decay=false)
+    decay && !plant && error("acorn ageing requires plant digestion")
     days>0 || error("positive target day required")
     ispath(out) && error("use a fresh output directory")
     mkpath(out)
     started=time_ns()
     founders=bank_founders()
+    println("Acorns ",decay ? ("daily weather ageing",Deer.ACORN_DECAY) : "calendar loss")
     plant && println("Finite sasa, twigs, bark | plant digestion | supply ",Deer.DEER_BROWSE,
         " | plant traits ",Deer.PlantTraits.FORAGE," | north founders ",
         findall(f->f.reach==:north,founders))
@@ -91,9 +130,10 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false)
         " | no guide, seeded memories, humans, predators, milk or ageing deaths",
         " | half-year snapshots | initial releases ",JSON3.write(founders))
     flush(stdout)
-    run,model=if isnothing(resume)
+    run,model,acorn_decay=if isnothing(resume)
         fresh=breeding_state(:banks;growth=true)
-        (fresh,plant ? Deer.browse_metabolism(fresh) : Deer.island_metabolism(fresh))
+        fresh_model=plant ? Deer.browse_metabolism(fresh) : Deer.island_metabolism(fresh)
+        (fresh,fresh_model,decay ? Deer.AcornDecay(Deer.ground_forage(fresh_model.forage).acorns) : nothing)
     else
         saved=deserialize(resume)
         saved.version==VERSION || error("restore with original Julia")
@@ -103,9 +143,16 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false)
             saved_forage.digestion==Deer.plant_diet(Deer.PlantTraits.FORAGE) &&
                 saved_forage.supply==Deer.DEER_BROWSE || error("plant settings mismatch")
         end
-        Deer.ground_forage(saved_forage).world===saved.run.trial.island_run.herd.world || error("world mismatch")
+        ground=Deer.ground_forage(saved_forage)
+        ground.world===saved.run.trial.island_run.herd.world || error("world mismatch")
         Deer.deer_body_balance(saved.run,saved.model)
-        (saved.run,saved.model)
+        history=if hasproperty(saved,:acorn_decay)
+            decay && saved.decay_config==Deer.ACORN_DECAY || error("acorn ageing mode/config mismatch")
+            saved.acorn_decay
+        elseif decay
+            import_acorn_decay(ground,resume)
+        end
+        (saved.run,saved.model,history)
     end
     from_day=run.elapsed
     from_day<days || error("target already reached")
@@ -113,7 +160,7 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false)
     open(joinpath(out,"days.jsonl"),"w") do io
         for day in from_day+1:days
             isfile(joinpath(out,"STOP")) && break
-            timing=@timed climate_herd_day!(run,model)
+            timing=@timed climate_herd_day!(run,model,acorn_decay)
             row=timing.value
             daily_seconds+=timing.time
             println(io,JSON3.write((;row...,seconds=timing.time)))
@@ -123,25 +170,27 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false)
                     " runtime ",round((time_ns()-started)/1e9;digits=1))
                 flush(stdout)
             end
-            breeding_checkpoint_due(day) && snapshot_climate(out,run,model)
+            breeding_checkpoint_due(day) && snapshot_climate(out,run,model,acorn_decay)
         end
     end
-    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model)
+    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model,acorn_decay)
     summary=(;from_day,target=days,day=run.elapsed,alive=count(run.trial.island_run.herd.alive),
         daily_seconds,runtime=(time_ns()-started)/1e9,events=run.events)
     if plant
         north_alive=findall(i->founders[i].reach==:north && run.trial.island_run.herd.alive[i],eachindex(founders))
         summary=(;summary...,plant,north_alive)
     end
+    decay && (summary=(;summary...,decay_config=Deer.ACORN_DECAY))
     write(joinpath(out,run.elapsed==days ? "completed.json" : "stopped.json"),JSON3.write(summary))
     println("Finished day ",run.elapsed," in ",summary.runtime," seconds")
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    plant_mode=!isempty(ARGS) && first(ARGS)=="--plant"
+    decay_mode=!isempty(ARGS) && first(ARGS)=="--plant-decay"
+    plant_mode=decay_mode || (!isempty(ARGS) && first(ARGS)=="--plant")
     positional=plant_mode ? ARGS[2:end] : ARGS
-    1<=length(positional)<=3 || error("island_forage.jl [--plant] NEW_OUTPUT [target_day [snapshot]]")
-    climate_herd(positional[1];plant=plant_mode,
+    1<=length(positional)<=3 || error("island_forage.jl [--plant|--plant-decay] NEW_OUTPUT [target_day [snapshot]]")
+    climate_herd(positional[1];plant=plant_mode,decay=decay_mode,
         days=length(positional)>1 ? parse(Int,positional[2]) : Deer.ISLAND_YEAR.days,
         resume=length(positional)>2 ? positional[3] : nothing)
 end
