@@ -11,7 +11,7 @@ function day_intake(forage::Deer.BrowseForage,i)
     (day_intake(forage.ground,i)...,map(p->p.consumed,forage.intake[i])...)
 end
 
-function climate_herd_day!(run,model,acorn_decay=nothing)
+function climate_herd_day!(run,model,acorn_decay=nothing;place_checks=nothing)
     forage=model.forage
     ground=Deer.ground_forage(forage)
     vegetation=ground.vegetation
@@ -49,7 +49,7 @@ function climate_herd_day!(run,model,acorn_decay=nothing)
     # Prepare once before the first bite. The ordinary first-tick call is
     # idempotent for this day and must not apply the calendar loss as well.
     acorn_decay===nothing || Deer.prepare_forage_day!(ground,run.elapsed+1;acorn_decay)
-    row=breeding_day!(run;seasonal=true,metabolism=model,early_stag=true,after_tick=track!)
+    row=breeding_day!(run;seasonal=true,metabolism=model,early_stag=true,after_tick=track!,place_checks)
     acorn_decay===nothing || Deer.reconcile_acorn_falls!(ground.acorns,acorn_decay)
     @assert row.day==vegetation.day
     @assert iszero(maximum(herd.world.updated)) # no lazy grass regeneration
@@ -76,9 +76,12 @@ function climate_herd_day!(run,model,acorn_decay=nothing)
     (;detail...,falls)
 end
 
-function snapshot_climate(out,run,model,acorn_decay=nothing)
+function snapshot_climate(out,run,model,acorn_decay=nothing;place_checks=nothing)
     tmp=joinpath(out,"state.tmp")
     state=(;run,model,version=VERSION)
+    if place_checks!==nothing
+        state=(;state...,place_checks,search_config=Deer.DEER_PLACE_SEARCH)
+    end
     serialize(tmp,acorn_decay===nothing ? state : (;state...,acorn_decay,decay_config=Deer.ACORN_DECAY))
     Base.rename(tmp,joinpath(out,"day-$(run.elapsed).jls"))
 end
@@ -130,6 +133,7 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
         " | no guide, seeded memories, humans, predators, milk or ageing deaths",
         " | half-year snapshots | initial releases ",JSON3.write(founders))
     flush(stdout)
+    place_checks=nothing
     run,model,acorn_decay=if isnothing(resume)
         fresh=breeding_state(:banks;growth=true)
         fresh_model=plant ? Deer.browse_metabolism(fresh) : Deer.island_metabolism(fresh)
@@ -137,6 +141,11 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
     else
         saved=deserialize(resume)
         saved.version==VERSION || error("restore with original Julia")
+        if hasproperty(saved,:place_checks)
+            saved.search_config==Deer.DEER_PLACE_SEARCH || error("feeding search settings mismatch")
+            place_checks=saved.place_checks
+            println("Continuing feeding site H for IDs ",sort!(collect(keys(place_checks))))
+        end
         saved_forage=saved.model.forage
         (saved_forage isa Deer.BrowseForage)==plant || error("forage mode mismatch")
         if plant
@@ -160,7 +169,7 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
     open(joinpath(out,"days.jsonl"),"w") do io
         for day in from_day+1:days
             isfile(joinpath(out,"STOP")) && break
-            timing=@timed climate_herd_day!(run,model,acorn_decay)
+            timing=@timed climate_herd_day!(run,model,acorn_decay;place_checks)
             row=timing.value
             daily_seconds+=timing.time
             println(io,JSON3.write((;row...,seconds=timing.time)))
@@ -170,10 +179,10 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
                     " runtime ",round((time_ns()-started)/1e9;digits=1))
                 flush(stdout)
             end
-            breeding_checkpoint_due(day) && snapshot_climate(out,run,model,acorn_decay)
+            breeding_checkpoint_due(day) && snapshot_climate(out,run,model,acorn_decay;place_checks)
         end
     end
-    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model,acorn_decay)
+    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model,acorn_decay;place_checks)
     summary=(;from_day,target=days,day=run.elapsed,alive=count(run.trial.island_run.herd.alive),
         daily_seconds,runtime=(time_ns()-started)/1e9,events=run.events)
     if plant

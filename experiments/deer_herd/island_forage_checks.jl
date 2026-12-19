@@ -308,3 +308,24 @@ end
         @test all(k->forage.patches[k].eaten==saved.model.forage.patches[k].eaten,keys(forage.patches))
     end
 end
+
+@testset "Feeding site H resumes with its original remembered place" begin
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    decay=Deer.AcornDecay(model.forage.ground.acorns)
+    migration=run.trial.migration
+    site=Deer.FeedingPlace(migration.displacement[1],Deer.DEER_PLACE.support_food)
+    migration.memory[1].previous[migration.season]=site
+    place_checks=Dict(1=>Deer.FeedingCheck(season=migration.season,place=site,H=.5))
+    mktempdir() do out
+        snapshot_climate(out,run,model,decay;place_checks)
+        saved=deserialize(joinpath(out,"day-0.jls"))
+        @test saved.search_config==Deer.DEER_PLACE_SEARCH
+        restored=saved.run.trial.migration
+        @test saved.place_checks[1].place===restored.memory[1].previous[restored.season]
+        @test Deer.feeding_check!(saved.place_checks,restored,1,false).H==.5
+        @test climate_herd_day!(run,model,decay;place_checks)==
+            climate_herd_day!(saved.run,saved.model,saved.acorn_decay;place_checks=saved.place_checks)
+        @test saved.place_checks[1].H==place_checks[1].H
+        @test saved.run.trial.island_run.herd.rng==run.trial.island_run.herd.rng
+    end
+end

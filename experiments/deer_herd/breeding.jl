@@ -23,7 +23,7 @@ function family_frame!(buffer,herd)
 end
 
 function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,early_stag=false,
-                       stop_winter_pull=false,after_tick=nothing)
+                       stop_winter_pull=false,after_tick=nothing,place_checks=nothing)
     herd=run.trial.island_run.herd
     a=herd.animals
     before=copy(herd.alive)
@@ -33,7 +33,7 @@ function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,earl
     for tick in 0:DAY-1
         frames===nothing || !iszero(tick%FAMILY_SAMPLE) || family_frame!(frames,herd)
         place_arrivals===nothing || configured_check_winter_arrivals!(run,place_arrivals,tick)
-        Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism,stag_appetite,place_arrivals)
+        Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism,stag_appetite,place_arrivals,place_checks)
         after_tick===nothing || after_tick(herd)
     end
     n=length(run.life)
