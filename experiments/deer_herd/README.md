@@ -23,9 +23,17 @@
 <a id="regional-feeding"></a>
 ## 餌場Hを東部・西部・北部の両岸で使う（2026-12-19）
 
+**390日目は東部6頭、西部7頭、北部2頭が生存した。** [初期24頭の記録](seasons/forage/banks-390-deer.csv)と[実際の所在区別の日末頭数](seasons/forage/banks-390-occupancy.csv)。冬入り前は19頭、360日末は18頭。受胎・出生はともに0件。
+
+- [以前の物性版](#plant-year)とドングリ残量に差が出たのは181日、日末の身体と位置を含む記録は182日から。北部西岸の17〜19番は316〜319日、1頭1日平均のドングリ摂取が1.42から18.90に増え、歩行は704.22から160.25 LWに減った。3頭とも前回の死亡日を越えた。東岸の22番は335日に死亡した。
+- 西岸の3頭は359日末に脂肪が尽き、360日末には組織が85.10、70.58、59.41 Eまで落ちた。361日目に全頭が死亡し、北部では21番と23番が残った。前回の試験は初年度のドングリ劣化方式やHの対象が異なるため、結果の差はHの効果に換算できない。
+- **同じ360日末の保存**から、季節記憶を維持して餌場Hだけを外した比較でも、361日に同じ3頭が死亡し、390日の生存個体は一致。翌春30日の合計歩行はHあり97,856.9 LW、なし92,808.8 LW。Hありで生き残った15頭全てで日末Hが正になる日があった。
+- 実行版 `6259526d`、Julia 1.13.1、1スレッド。390日分の処理合計892.83秒、実験内計測922.56秒。別試験との同時実行を含む。
+
 [川沿いの6か所](river_banks.jl)に各4頭（雌3・雄1）、計24頭を放す。地域と川岸は初期配置を表し、鹿の判断には使わない。4096四方の季節島、気象・植生の準備180日、繁殖と成長あり。人、捕食者、誘導、初期の越冬地記憶なし。[植物の消化](#plant-year)とドングリの気象劣化を初日から有効化する。
 
-    julia --startup-file=no --project=. -t1 experiments/deer_herd/island_forage.jl --plant-decay-search outputs/regional 390
+julia --startup-file=no --project=. -t1 experiments/deer_herd/island_forage.jl --plant-decay-search outputs/regional 390
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/regional_feeding_summary.jl outputs/regional outputs/regional-report
 
 `--plant-decay-search` は初期個体と出生個体に個別の[餌場H](#feeding-search-362)を用意する。前年同季の記憶ができるまで餌場Hは働かない。日末の生存個体について `days.jsonl` の `sites` にH、記憶地点からの距離（LW、記憶なしは null）、足元の積雪水量（mm）を記録する。死亡個体の行は null。日中のHの極値は記録しない。
 
