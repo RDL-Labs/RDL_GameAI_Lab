@@ -47,7 +47,9 @@ function census_grid(pasture)
     (;side,raster,area,pixels,amount=zeros(side^2))
 end
 
-function daily_census!(pasture,grid,stream)
+vegetation_day!(pasture,grid;observe=nothing)=Deer.advance_vegetation!(pasture;observe)
+
+function daily_census!(pasture,grid,stream;step! = vegetation_day!)
     cfg=VEGETATION_TRIAL
     regions=[DailyPasture() for _ in Deer.ISLAND_ZONES]
     fill!(grid.amount,0.)
@@ -75,7 +77,7 @@ function daily_census!(pasture,grid,stream)
         grid.amount[grid.raster[k]]+=amount
         nothing
     end
-    Deer.advance_vegetation!(pasture;observe)
+    step!(pasture,grid;observe)
     for px in eachindex(grid.pixels)
         area=grid.area[px]
         area>0 || continue
@@ -95,15 +97,16 @@ function pasture_stock(pasture)
     (;grass,water)
 end
 
-function run_vegetation(out;side=Deer.ISLAND_TERRAIN.side)
+function run_vegetation(out;side=Deer.ISLAND_TERRAIN.side,moving_clouds=false,
+                        step! = vegetation_day!,metadata=(;))
     cfg=VEGETATION_TRIAL
     mkpath(out)
     println((;side,terrain_seed=Deer.ISLAND_TERRAIN.seed,weather_seed=Deer.ISLAND_WATER.seed,
-        deer=0,trial=cfg))
-    pasture=Deer.island_vegetation(;side,first_day=1-cfg.warmup)
+        deer=0,trial=cfg,moving_clouds,metadata))
+    pasture=Deer.island_vegetation(;side,first_day=1-cfg.warmup,moving_clouds)
     grid=census_grid(pasture)
     for _ in 1:cfg.warmup
-        Deer.advance_vegetation!(pasture)
+        step!(pasture,grid)
     end
     @assert pasture.day==0
     initial=pasture_stock(pasture)
@@ -111,7 +114,7 @@ function run_vegetation(out;side=Deer.ISLAND_TERRAIN.side)
     history=Vector{DailyPasture}[]
     open(joinpath(out,"young.u8"),"w") do stream
         for day in 1:cfg.days
-            regions=daily_census!(pasture,grid,stream)
+            regions=daily_census!(pasture,grid,stream;step!)
             @assert pasture.day==day
             push!(history,regions)
             if iszero(day%30)
@@ -152,7 +155,7 @@ function run_vegetation(out;side=Deer.ISLAND_TERRAIN.side)
             midpoints=daily[collect(Deer.ISLAND_YEAR.midpoints)])
     end
     report=(;side,pixels=grid.side,trial=cfg,land=length(pasture.land),terrain_seed=Deer.ISLAND_TERRAIN.seed,
-        water=Deer.ISLAND_WATER,grass=Deer.ISLAND_GRASS,deer=0,peaks,balance)
+        water=Deer.ISLAND_WATER,grass=Deer.ISLAND_GRASS,deer=0,peaks,balance,metadata...)
     write(joinpath(out,"year.json"),JSON3.write(report))
     foreach(println,peaks)
     println("Grass and water balanced, day ",pasture.day)

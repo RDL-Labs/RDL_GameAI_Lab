@@ -93,34 +93,48 @@ end
     (;cell,growth,decayed)
 end
 
-mutable struct IslandVegetation
+include("island_rainclouds.jl")
+
+mutable struct IslandVegetation{Sky}
     map::IslandMap
     land::Vector{Int32}
     capacity::Vector{Float64}
     cells::Vector{MeadowCell}
     rng::Xoshiro
     day::Int # last completed day, winter initialization may start before day 1
+    clouds::Sky
 end
 
 function island_vegetation(;side=ISLAND_TERRAIN.side,seed=ISLAND_TERRAIN.seed,
-                           weather_seed=ISLAND_WATER.seed,first_day=1)
+                           weather_seed=ISLAND_WATER.seed,first_day=1,moving_clouds=false)
     island,world=island_base_world(side,seed)
     land=Int32[k for k in eachindex(world.material) if world.material[k] ∉ (H.WATER,H.OCEAN)]
     cells=fill(MeadowCell(0.,0.,0.,0.,0.),length(world.grass))
     cells[land].=Ref(MeadowCell(0.,ISLAND_WATER.initial_fill*ISLAND_WATER.soil_limit,0.,0.,0.))
     # Retain only the original capacity. H.grass! would grow a second crop.
-    IslandVegetation(island,land,world.capacity,cells,Xoshiro(weather_seed),first_day-1)
+    clouds=moving_clouds ? MovingClouds(weather_seed) : nothing
+    IslandVegetation(island,land,world.capacity,cells,Xoshiro(weather_seed),first_day-1,clouds)
+end
+
+@inline function local_sky(::Nothing,sky,island,k)
+    cfg=ISLAND_WATER
+    east=(mod(k-1,island.n)+.5)/island.n
+    precipitation=island_mix(sky.west.rain*cfg.west_rain,sky.east.rain*cfg.east_rain,east)
+    light=sky.sunlight*(1-cfg.cloud_loss*island_mix(sky.west.cloud,sky.east.cloud,east))
+    precipitation,light
 end
 
 function advance_vegetation!(pasture::IslandVegetation;observe=nothing)
-    cfg=ISLAND_WATER
-    island=pasture.map
     sky=island_sky(pasture.day+1,pasture.rng)
+    pasture.clouds===nothing || advance_clouds!(pasture.clouds,pasture.map,sky)
+    apply_sky!(pasture,sky,pasture.clouds,observe)
+end
+
+function apply_sky!(pasture,sky,field,observe)
+    island=pasture.map
     for index in pasture.land
         k=Int(index)
-        east=(mod(k-1,island.n)+.5)/island.n
-        precipitation=island_mix(sky.west.rain*cfg.west_rain,sky.east.rain*cfg.east_rain,east)
-        light=sky.sunlight*(1-cfg.cloud_loss*island_mix(sky.west.cloud,sky.east.cloud,east))
+        precipitation,light=local_sky(field,sky,island,k)
         temperature=island_temperature(island,k,sky.date)
         previous=pasture.cells[k]
         weather=meadow_weather(temperature,precipitation,light,island.surface[k]==H.BANK,previous)
