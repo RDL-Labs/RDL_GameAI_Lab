@@ -35,6 +35,8 @@ function life_actor_report(state,a)
             if r["event"]=="practice_result"],
         processing_finished_s=lesson["completed_us"]===nothing ? nothing : lesson["completed_us"]/1e6,
         processing_reason=get(lesson,"reason",nothing),
+        practice_reviews=[(;sec=r["us"]/1e6,event=r["event"],reason=r["reason"])
+            for r in lesson["records"] if r["event"] in ("practice_held","practice_reconsidered")],
         practiced=[r["status"] for r in lesson["records"] if r["event"]=="practice_result"],
         observed_seconds=observation["valid_views"],memory=observation["map_at_end"],
         tour_completed=observation["camp_landmark"]["tour_completed"],
@@ -64,12 +66,17 @@ function life_report(dir)
     matches=baseline.alive==island.alive && all(k->isapprox(baseline.acorns[k],island.acorns[k]),
         (:fallen,:lost,:eaten,:remaining))
     teacher=only(state[:daily])["processing_teacher"]
+    # The event log records action transitions. Keep the action counts above
+    # separate from this trace, including unsuccessful replies.
+    food_messages=[(;sec=e["us"]/1e6,actor=e["actor"],target=get(e,"target",nothing),
+        action=e["action"],status=e["status"]) for e in state[:events]
+        if get(e,"action",nothing) in ("request","give","refuse","assist_feed")]
     population=[life_actor_report(state,a) for a in LW.IDS]
     (;input_sha,timing,day=island.day,tick=island.tick,deer=island.alive,deer_seconds,
         matches_deer_only_totals=matches,acorns=island.acorns,local_food,
         supplied=foods.added,processed_inputs=foods.processed,consumed=foods.consumed,
         food_labels=LW.RDLBody.FOOD_KIND_LABELS,teacher=teacher["status"],
-        teacher_position=teacher["position"],population)
+        teacher_position=teacher["position"],food_messages,population)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__

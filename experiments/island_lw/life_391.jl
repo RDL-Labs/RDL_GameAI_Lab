@@ -20,7 +20,8 @@ function island_first_life(source,output)
     println("Day 390 end -> 391. Roster ",LW.IDS," positions ",LIFE_STARTS)
     println("Settings ",LIFE_CONFIG," fixed first-day course ",LIFE_COURSE)
     println("No initial supplies except lesson samples. Existing sleep/collapse gates. ",
-        "No private renewal, trade, assistance course, daily delivery, scripted walking or API.")
+        "Basic food requests and replies enabled. No private renewal, negotiated trade, ",
+        "assistance course, daily delivery, scripted walking or API.")
     flush(stdout)
     input_sha=bytes2hex(open(sha256,source))
     saved=deserialize(source)
