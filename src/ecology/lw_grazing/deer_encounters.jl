@@ -7,8 +7,6 @@ const DEER_ENCOUNTER=(radius=SENSE.detail_range,apart=DEER_SCENT.recovery,
     recovery=ISLAND_YEAR.seconds,half_support=1.,slots=DEER_PLACE.slots,
     strength=DEER_PLACE.strength)
 
-include("../../common/relational_expansion.jl")
-
 # Local provisional scales. Require one ordinary decision interval of usable
 # observations. One full predicted encounter of shortfall saturates expansion
 # at the scale of a remembered feeding area. H itself is not capped here.

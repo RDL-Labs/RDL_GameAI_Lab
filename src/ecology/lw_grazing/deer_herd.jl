@@ -338,7 +338,7 @@ function flight_response(att,obs,synchrony)
     (;bearing,watch=watch*(1-att.risk),urge)
 end
 
-function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_reached=false,rut_cue=nothing,
+function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_reached=false,site_check=nothing,rut_cue=nothing,
                forage=nothing,condition=herd.animals.energy[i],island=nothing,shore=SHORE_RESPONSE)
     a=herd.animals
     att=herd.attention[i]
@@ -432,7 +432,8 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_re
             HERD.forage_pull.*feeding.drive.*forage_pull
         if migration!==nothing
             direction=direction.+migration_pull(migration,i,position(a,i),obs,feeding,att,a.current_cell[i];
-                                                food=local_food.amount,place_reached)
+                                                food=local_food.amount,place_reached,
+                                                site_H=site_check===nothing ? 0. : site_check.H)
         end
         if rut_interest>0
             direction=direction.+(DEER_SCENT.pull*rut_interest).*rut_cue.direction
@@ -444,7 +445,11 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_re
     end
     request=state==H.GRAZE ? min(BODY.bite,max(0.,BODY.gut_limit-a.gut[i])) : 0.
     plan=(;state,heading,request,calling=obs.direct && state in (H.ALERT,H.FLEE))
-    forage_plan(forage,plan,local_food)
+    planned=forage_plan(forage,plan,local_food)
+    site_check===nothing && return planned
+    site_expected=site_forecast(site_check,migration.displacement[i],plan,feeding.drive,
+                                herd.profiles[i].cost_factor,rut_interest)
+    (;planned...,site_check,site_expected)
 end
 
 # Legacy mixtures share a single supply. Distinct food sources can instead
@@ -487,6 +492,7 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
     a.heading[i]=plan.heading
     cost=BODY.quiet_cost
     forage=deer_forage(metabolism)
+    bite_value=0.
     if plan.request>0
         k=a.current_cell[i]
         taken,bite_value=take_forage!(forage,i,k,plan,herd.ratio[k])
@@ -535,6 +541,9 @@ function execute!(herd,i,plan,island=nothing,migration=nothing,encounters=nothin
             a.heading[i]+=HERD.obstruction_turn
         end
     end
+    if hasproperty(plan,:site_check)
+        settle_site!(plan.site_check,plan.site_expected,bite_value)
+    end
     if metabolism===nothing
         a.energy[i]=max(0.,a.energy[i]-cost*herd.profiles[i].cost_factor)
         starved=a.energy[i]==0
@@ -560,11 +569,12 @@ end
 
 """Advance one LW second. Optional flight_mode: :legacy, :ready or :sync.
 Pass the same configured_deer_rut state each step for scent and/or
-configured_deer_encounters state for visual encounter memory."""
+configured_deer_encounters state for visual encounter memory. Optional
+place_checks maps participating animal IDs to individual FeedingCheck states."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
                silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing,
                encounters=nothing,stag_drive_active=true,metabolism=nothing,stag_appetite=nothing,
-               shore_response=default_shore_response,place_arrivals=nothing)
+               shore_response=default_shore_response,place_arrivals=nothing,place_checks=nothing)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -591,8 +601,10 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         end
         # Keep the same scent and encounter observations even outside the rut.
         condition=feeding_condition(metabolism,i,a.energy[i],stag_appetite)
+        place_reached=place_arrivals!==nothing && place_arrivals[i]
+        site_check=feeding_check!(place_checks,migration,i,place_reached)
         plan=plan!(herd,i,observations[i],draw,turn;on_choice,migration,forage,condition,island,
-                   place_reached=place_arrivals!==nothing && place_arrivals[i],
+                   place_reached,site_check,
                    shore=shore_response(i),
                    rut_cue=stag_drive_active ? rut_cue : NO_RUT_CUE)
         if plan.request>0

@@ -34,7 +34,7 @@ function check_reference(run,model,before,expected)
     end
 end
 
-function replay_north(snapshot,expected,mute)
+function replay_north(snapshot,expected,mute;place_checks=nothing,after_step=nothing)
     (;run,model,acorn_decay)=deserialize(snapshot)
     mig=run.trial.migration
     herd=run.trial.island_run.herd
@@ -77,8 +77,9 @@ function replay_north(snapshot,expected,mute)
         # Evaluate the same directional term, without a new observation.
         t.walk_choices+=1
         food=Deer.deer_food(herd.world.grass[k],model.forage,k,i).amount
+        site_H=place_checks===nothing ? 0. : place_checks[i].H
         pull(x)=hypot(Deer.migration_pull(mig,i,Deer.position(a,i),nothing,(;drive),x,k;
-            food,place_reached=mute)...)
+            food,place_reached=mute,site_H)...)
         value=pull(att)
         t.total_pull+=value
         t.peak_pull=max(t.peak_pull,value)
@@ -94,10 +95,11 @@ function replay_north(snapshot,expected,mute)
             push!(t.cells,a.current_cell[i])
         end
         Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism=model,stag_appetite,
-                   place_arrivals,on_choice=choice!)
+                   place_arrivals,place_checks,on_choice=choice!)
         for (j,i) in pairs(ids)
             t=traces[j]
             t.ticks==tick || continue
+            after_step===nothing || after_step(i,tick,mig,ground.acorns.intake[i].consumed-before[i][4])
             t.walking+=a.state[i]==H.SEARCH
             a.state[i]==H.GRAZE || continue
             # Full rumens can keep the eating posture without requesting a bite.
@@ -115,7 +117,7 @@ function replay_north(snapshot,expected,mute)
     Deer.reconcile_acorn_falls!(ground.acorns,acorn_decay)
     Deer.deer_body_balance(run,model)
     Deer.acorn_balance(ground.acorns)
-    mute || check_reference(run,model,before,expected)
+    mute || place_checks!==nothing || check_reference(run,model,before,expected)
     rows=map(eachindex(ids)) do j
         i=ids[j]
         t=traces[j]
@@ -133,7 +135,8 @@ function replay_north(snapshot,expected,mute)
     end
     rng=copy(herd.rng)
     weather=copy(ground.vegetation.rng)
-    (;rows,rng,weather,run,model,acorn_decay)
+    diets=[day_intake(model.forage,i).-before[i] for i in ids]
+    (;rows,rng,weather,run,model,acorn_decay,diets)
 end
 
 # Branch from the same day-end state. In the second branch keep suppressing
@@ -183,7 +186,7 @@ function write_north(path,rows)
     end
 end
 
-function compare_north(base,out,report,followup)
+function with_north_snapshot(compare,base,out)
     expected=open(joinpath(out,"days.jsonl")) do io
         [JSON3.read(readline(io)) for _ in 1:2]
     end
@@ -198,9 +201,15 @@ function compare_north(base,out,report,followup)
             snapshot_climate(tmp,run,model,decay)
             base=joinpath(tmp,"day-361.jls")
         end
+        compare(base,expected[2],tmp)
+    end
+end
+
+function compare_north(base,out,report,followup)
+    with_north_snapshot(base,out) do snapshot,reference,tmp
         println("21:23 | baseline vs recall muted on day 362 | then restore or keep muted through death or 390")
-        active=replay_north(base,expected[2],false)
-        muted=replay_north(base,expected[2],true)
+        active=replay_north(snapshot,reference,false)
+        muted=replay_north(snapshot,reference,true)
         @assert active.rng==muted.rng && active.weather==muted.weather
         snapshot_climate(tmp,muted.run,muted.model,muted.acorn_decay)
         branch=joinpath(tmp,"day-362.jls")

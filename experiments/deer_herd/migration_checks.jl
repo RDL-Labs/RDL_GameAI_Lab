@@ -94,3 +94,70 @@ end
     @test trial.migration.displacement==replay.migration.displacement
     @test trial.island_run.herd.rng==replay.island_run.herd.rng
 end
+
+@testset "A feeding site's deficit changes direction, not visibility" begin
+    place=Deer.FeedingPlace((0.,0.),Deer.DEER_PLACE.support_food)
+    near=(10.,0.)
+    @test Deer.site_pull(place,near,0.)==Deer.recall_pull(place,near)
+    @test Deer.site_pull(nothing,near,1.)==(0.,0.)
+    @test Deer.site_pull(place,place.centre,1.)==(0.,0.)
+    @test Deer.site_pull(place,near,0.)[1]<0<Deer.site_pull(place,near,1.)[1]
+    response=Deer.site_response.((0.,.25,.5,.75,1.,2.))
+    @test issorted([s.retention for s in response];rev=true)
+    @test response[1].radius==Deer.DEER_PLACE.radius
+    @test response[5].radius==response[6].radius==Deer.DEER_PLACE_SEARCH.outer
+    growth=diff([s.radius for s in response[1:5]])
+    @test all(diff(growth).>0)
+    # Outside the original radius the widening field still acts, then tapers out.
+    mid=(sum((response[1].radius,response[5].radius))/2,0.)
+    edge=(response[5].radius,0.)
+    @test Deer.site_pull(place,mid,1.)[1]>Deer.recall_pull(place,mid)[1]*response[5].retention
+    @test Deer.site_pull(place,edge,1.)==response[5].retention.*Deer.recall_pull(place,edge)
+end
+
+@testset "Only active foraging at the recalled site supplies evidence" begin
+    memory=Deer.SeasonalMemory()
+    mig=(;season=1,use_memory=true,memory=[memory])
+    checks=Dict(1=>Deer.FeedingCheck())
+    @test Deer.feeding_check!(checks,mig,1,false)===nothing
+    site=Deer.FeedingPlace((0.,0.),Deer.DEER_PLACE.support_food)
+    memory.previous[1]=site
+    check=Deer.feeding_check!(checks,mig,1,false)
+    @test check.place===site
+    @test Deer.feeding_check!(checks,mig,2,false)===nothing
+    walk=(state=H.SEARCH,request=0.)
+    bite=(state=H.GRAZE,request=Deer.BODY.bite)
+    predict(plan)=Deer.site_forecast(check,site.centre,plan,1.,1.,0.)
+    @test predict(walk)≈Deer.BODY.walk_cost/Deer.BODY.yield/2
+    @test predict(bite)≈Deer.BODY.quiet_cost/Deer.BODY.yield/2
+    @test Deer.site_forecast(check,site.centre,walk,0.,1.,0.)==0
+    @test Deer.site_forecast(check,site.centre,walk,1.,1.,1.)===nothing
+    @test Deer.site_forecast(check,(Deer.DEER_PLACE.radius+1,0.),bite,1.,1.,0.)===nothing
+    for state in (H.GRAZE,H.REST,H.FLEE,H.ALERT,Deer.RUMINATE)
+        @test predict((;state,request=0.))===nothing
+    end
+    for _ in 1:Deer.CHOICE.interval
+        Deer.settle_site!(check,predict(walk),0.)
+    end
+    before=check.H
+    @test before≈Deer.CHOICE.interval*predict(walk)/Deer.BODY.gut_limit
+    Deer.settle_site!(check,nothing,1.)
+    @test check.H==before
+    Deer.settle_site!(check,predict(bite),bite.request)
+    @test 0<check.H<before
+    @test Deer.feeding_check!(checks,mig,1,true)===nothing
+    @test Deer.feeding_check!(checks,mig,1,false).H==check.H>0
+    @test site.food==Deer.DEER_PLACE.support_food
+    buffer=IOBuffer()
+    serialize(buffer,(mig,checks))
+    replay,restored=deserialize(seekstart(buffer))
+    @test Deer.feeding_check!(restored,replay,1,false).H==check.H
+    Deer.settle_site!(check,predict(bite),1.)
+    @test check.H==0.
+    memory.previous[1]=Deer.FeedingPlace(site.centre,site.food)
+    check.H=1.
+    @test Deer.feeding_check!(checks,mig,1,false).H==0.
+    memory.previous[2]=memory.previous[1]
+    check.H=1.
+    @test Deer.feeding_check!(checks,merge(mig,(season=2,)),1,false).H==0.
+end
