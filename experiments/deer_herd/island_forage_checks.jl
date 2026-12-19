@@ -210,8 +210,13 @@ end
     herd=run.trial.island_run.herd
     forage=model.forage
     forage.sasa[herd.animals.current_cell[1]]=1.
-    advance!(trial,body)=breeding_day!(trial;seasonal=true,metabolism=body,early_stag=true)
-    advance!(run,model)
+    first_day=climate_herd_day!(run,model)
+    for (i,location) in pairs(first_day.locations)
+        @test location.ticks==DAY
+        @test 0<=location.covered_ticks<=location.snow_ticks<=location.ticks
+        @test length(location.diet)==7
+        @test location.diet==day_intake(forage,i)
+    end
     @test sum(p->p[1].digested,forage.intake)>0
     @test maximum(herd.animals.gut)<=Deer.BODY.gut_limit+eps(Deer.BODY.gut_limit)
     mktempdir() do out
@@ -219,7 +224,7 @@ end
         saved=deserialize(joinpath(out,"day-1.jls"))
         @test saved.model.forage.ground.world===saved.run.trial.island_run.herd.world
         @test saved.model.forage.digestion==Deer.plant_diet(Deer.PlantTraits.FORAGE)
-        @test advance!(run,model)==advance!(saved.run,saved.model)
+        @test climate_herd_day!(run,model)==climate_herd_day!(saved.run,saved.model)
         @test herd.rng==saved.run.trial.island_run.herd.rng
         @test keys(forage.patches)==keys(saved.model.forage.patches)
         @test all(k->forage.patches[k].eaten==saved.model.forage.patches[k].eaten,keys(forage.patches))

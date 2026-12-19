@@ -3,11 +3,8 @@
 include("island_forage.jl")
 const OPENING_FIELDS="arm,day,id,bank,alive,seconds,full_cover,walked,young,mature,dry,acorns,sasa,twigs,bark,absorbed,spent,sugar,fat,tissue,gut"
 
-function opening_diet(forage,i)
-    ground=day_intake(Deer.ground_forage(forage),i)
-    extra=forage isa Deer.BrowseForage ? map(p->p.consumed,forage.intake[i]) : (0.,0.,0.)
-    (ground...,extra...)
-end
+opening_diet(forage::Deer.BrowseForage,i)=day_intake(forage,i)
+opening_diet(forage,i)=(day_intake(forage,i)...,0.,0.,0.)
 
 function opening_arm!(io,run,model,arm,reference;after_day=nothing)
     founders=bank_founders()
