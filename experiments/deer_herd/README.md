@@ -5,6 +5,20 @@
 <a id="zone-feeding"></a>
 ## 島の全6気候区に4頭ずつ配置（2026-12-19）
 
+**24頭中12頭が390日目まで生存した。** [初期個体の記録](seasons/forage/zones-390-deer.csv)では西部・東部・南部・沿岸から出発した雌が各3頭。沿岸の3頭は最後に西部にいたため、[日末の実際の所在地](seasons/forage/zones-390-occupancy.csv)では西部6頭、東部3頭、南部3頭。
+
+![鹿24頭の日末の居場所と死亡日](seasons/forage/zones-390.png)
+
+- 北部の1〜4番は5〜6日目に死亡。最初の4日間、1頭1日あたり歩行1,073.6 LW、吸収63.4 E、消費121.1 E。比較用の川沿い北部8頭は183.3 LW、65.2 E、89.9 E。両群とも足元の積雪被覆が上限だったが、6区版では初日末の積雪水量がササの完全埋没値120 mm以上で、初日のササ摂取は0だった。4日末には4頭とも脂肪が尽きた。
+- 雄は5、120、162、188、197、199日目に死亡。雌の最初の発情ピークは217日目。受胎・出生とも0件。冬の271〜360日は15頭のまま推移した。
+- 高山出発の雌5〜7番が翌春に西部で死亡した。7番は376日、5・6番は377日。[全生存tickの再現集計](seasons/forage/alpine-spring.csv)では361日目から死亡までに記憶地点へ最も接近した距離は順に141.53、140.94、140.95 LW。合計832,120回の行動開始時点で64 LW以内に入った回数は0、餌場Hの最大値も0。再現した各日の死亡IDと3頭の生存tick数、日末位置、身体の記録を本試験と照合した。到着前に距離が縮まらない場合は現行の餌場Hの更新対象外。接近できなかった原因は未確定。
+- 同じ360日末から餌場Hを外しても死亡日と生存個体は一致。翌春の島全体の歩行はHあり86,618.5 LW、なし88,782.4 LW。初年度は前年同季の記憶がなく、餌場Hの影響は翌春から。1シード・各区1群の結果で、地域別の生存率やHの一般的な効果は未確定。
+
+実行版 `4fd78557`、Julia 1.13.1、1スレッド。390日分の処理合計720.25秒、初期化と保存を含む実験内計測751.41秒。比較用試験と並行した時間があり、速度の優劣は評価しない。日次収支、保存の復元、餌場の記憶参照、個体別H、日末の生存頭数を検査した。
+
+### 6気候区の再現条件
+
+
 [川沿い3地域の両岸](#regional-feeding)と同じ24頭、同じ種・気象・身体・繁殖・餌場Hの条件で、出発地点を[島の気候区](../../src/ecology/lw_grazing/deer_island.jl)ごとに分散させる。各区で歩行可能なセルの重心に近く、雌3頭と雄1頭の全員が同じ区内に収まり障害物に重ならないセルを[初期配置](river_banks.jl)に選んだ。地形シード20261216専用。餌の量や積雪による選別、初期記憶、移動先の指定はない。
 
 | 出発区 | 個体ID | 群れの中心 (x, z) LW |
@@ -16,7 +30,10 @@
 | 南部 | 17〜20 | (−1359, −1251) |
 | 沿岸 | 21〜24 | (−209, −427) |
 
-    julia --startup-file=no --project=. -t1 experiments/deer_herd/island_forage.jl --zones outputs/deer-zones 390
+julia --startup-file=no --project=. -t1 experiments/deer_herd/island_forage.jl --zones outputs/deer-zones 390
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/regional_feeding_summary.jl outputs/deer-zones outputs/zone-report
+    julia --startup-file=no --project=. -t1 experiments/deer_herd/alpine_spring.jl outputs/deer-zones outputs/zone-report/alpine-spring.csv
+    pwsh -File experiments/deer_herd/regional_zone_chart.ps1 -Run outputs/deer-zones -OutputPng outputs/zone-report/zones-390.png
 
 出発区は初期個体の追跡用。現在地は日末の `locations[i].zone` で別に集計し、死亡後は含めない。出発区ごとの成績をその地域に留まり続けた場合の生存率としては扱えない。保存を `--zones` で再開する場合は同じ配置を要求し、旧版の配置指定のない保存は川沿いとして扱う。
 
