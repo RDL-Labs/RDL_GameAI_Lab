@@ -18,7 +18,7 @@
 | 取引・援助・相手との関係 | [個体から見た他者との関係](design/LW_Social_Relationships.md) / [複合勾配による取引](design/LW_Compound_Trade_Gradient.md) / [援助応答の動機](design/LW_Aid_Response_Motivation_20261130.md) / [取引が止まる段階の監査](design/LW_Trade_Funnel_Audit_20261201.md) |
 | 発話・言語・教える／習う | [交渉への学習語彙接続](design/LW_Negotiation_Learned_Language_20261205.md) / [教える・教わる研修の接続](design/LW_Teaching_Course_Runtime_20261205.md) / [「習う」親MB](design/LW_Learning_Parent_Day5_20261205.md) / [本人語彙の日記](design/LW_Symbol_Diary_Runtime_20261203.md) |
 | 睡眠・休息・記憶 | [睡眠・覚醒のMB探索](design/LW_MB_Shared_Sleep.md) / [睡眠中の外界入力停止](design/LW_Sleep_External_Gate.md) / [語彙の忘却緩和](design/LW_Slower_Lexical_Forgetting_20261205.md) |
-| 世界・生態系 | [世界特徴](design/World_Color_Size_Patches.md) / [物品と移転](design/LW_Portable_Items.md) / [LWへの放牧接続](design/LW_Wildlife_Grazing.md) / [個人宅の世界側基盤](design/LW_Personal_Houses_20261126.md) |
+| 世界・生態系 | [季節島をLW本体にする計画](design/LW_Seasonal_Island_Integration_Plan_20261219.md) / [世界特徴](design/World_Color_Size_Patches.md) / [物品と移転](design/LW_Portable_Items.md) / [LWへの放牧接続](design/LW_Wildlife_Grazing.md) / [個人宅の世界側基盤](design/LW_Personal_Houses_20261126.md) |
 | 性能・調査方法 | [速度調査の問題と再発防止](design/LW_Performance_Investigation_Lessons_20261104.md) / [記号処理と生活行動の費用分離](design/LW_Symbol_Performance_Audit_20261203.md) / [行動経路の重複監査](design/LW_Action_Path_Duplicate_Audit_20261126.md) |
 | 固定設定・数値設定 | [設定経路・埋め込みMB・学習の区別](design/RDL_Configured_Paths.md) / [数値設定の配置と意味](design/LW_Parameter_Catalog.md) |
 | 実装構造・外部連携 | [リポジトリ案内](REPOSITORY_GUIDE.md) / [Juliaの責務分割](JULIA_LAYERS.md) / [Julia移行の判定範囲](design/RDL_Julia_LW_Backend_Decision.md) / [外部連携ロードマップ](design/RDL_GameAI_Runtime_p5_Godot_実装ロードマップ.md) |
@@ -339,6 +339,7 @@
 
 世界の資源・物品・住宅、兎・捕食者、痕跡と世界履歴を扱う。共通身体組成は[身体・食生活](#body)、生態系の実行費用は[性能・監査](#audit)に置く。
 
+- [季節島をLW本体にして、人間を途中参加させる計画](design/LW_Seasonal_Island_Integration_Plan_20261219.md)
 - [個人宅の世界側の土台](design/LW_Personal_Houses_20261126.md)
 - [LW：汎用的な落ち物と移転操作](design/LW_Portable_Items.md)
 - [拠点に一本の共有釣り竿・所有と取得返却](design/LW_Shared_Fishing_Rod_20261207.md)

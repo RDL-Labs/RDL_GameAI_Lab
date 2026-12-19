@@ -5,6 +5,8 @@
 <a id="zone-feeding"></a>
 ## 島の全6気候区に4頭ずつ配置（2026-12-19）
 
+この試験の390日末保存を使う[人間LWの接続計画](../../docs/design/LW_Seasonal_Island_Integration_Plan_20261219.md)で、時計、地表、採取位置の対応を事前確認した。以下は人がいない状態の記録。
+
 **24頭中12頭が390日目まで生存した。** [初期個体の記録](seasons/forage/zones-390-deer.csv)では西部・東部・南部・沿岸から出発した雌が各3頭。沿岸の3頭は最後に西部にいたため、[日末の実際の所在地](seasons/forage/zones-390-occupancy.csv)では西部6頭、東部3頭、南部3頭。
 
 ![鹿24頭の日末の居場所と死亡日](seasons/forage/zones-390.png)
