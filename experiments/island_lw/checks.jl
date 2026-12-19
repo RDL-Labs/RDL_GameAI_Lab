@@ -3,6 +3,40 @@ include("../../src/lw/LW.jl")
 const deer=LW.LWGrazing.DeerHerd
 const H=LW.LWGrazing.H
 
+@testset "Passive island window without a saved run" begin
+    # A 16 LW square centred at (2,6). East and north edges are exclusive.
+    n=12
+    terrain=(;n,surface=fill(H.GRASSLAND,n,n),zone=ones(UInt8,n^2),elevation=zeros(Float32,n^2))
+    world=(grass=ones(n^2),obstacles=[(x=4.,z=6.,radius=.5)])
+    animals=(x=[-6.,3.,10.,4.,3.],z=[-2.,6.,6.,14.,7.])
+    alive=Bool[true,false,true,true,true]
+    herd=(;world,animals,alive,tick=LW.native_clock().day_us÷1_000_000)
+    pasture=(;world,map=terrain,elapsed_days=1)
+    island=(;herd,pasture)
+    cells=fill(deer.MeadowCell(0.,1.,.5,.25,.25),n^2)
+    vegetation=(map=terrain,day=1,cells=cells)
+    patches=Dict(28=>deer.AcornPatch(remaining=0.),29=>deer.AcornPatch(remaining=.25))
+    ground=(;world,vegetation,acorns=(;patches))
+    forage=(;ground,sasa=zeros(n^2),patches=Dict(),supply=deer.DEER_BROWSE)
+    project(a,b)=LW.island_observation_window(a,b;anchor=(2,6),side=16)
+    snap=project(island,forage)
+    @test [d.id for d in snap.deer]==[1,5]
+    @test (snap.deer[1].x,snap.deer[1].z)==(-8.,-2.)
+    @test snap.cells[1].world_id==28
+    @test snap.cells[1].plants.has_patch && snap.cells[1].plants.acorns==0.
+    @test !snap.cells[3].plants.has_patch
+    @test only(snap.obstacles)==LW.RDLMigrationProbe.Circle(2.,6.,.5)
+    @test_throws DimensionMismatch LW.district_deer(snap.landscape,animals,alive[1:4])
+    @test_throws ArgumentError project(merge(island,(herd=merge(herd,(tick=1,)),)),forage)
+    @test_throws ArgumentError project(island,deepcopy(forage))
+    snap.landscape.surface[1]=H.WATER
+    @test terrain.surface[28]==H.GRASSLAND
+    patches[29].remaining=0.
+    animals.x[5]=12.
+    @test snap.cells[2].plants.acorns==.25 && snap.deer[2].x==1.
+    @test length(project(island,forage).deer)==1
+end
+
 @testset "Island settlement / native LW geometry" begin
     scene=LW.island_settlement()
     land=scene.landscape

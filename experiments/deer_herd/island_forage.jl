@@ -11,7 +11,7 @@ function day_intake(forage::Deer.BrowseForage,i)
     (day_intake(forage.ground,i)...,map(p->p.consumed,forage.intake[i])...)
 end
 
-function climate_herd_day!(run,model,acorn_decay=nothing;place_checks=nothing)
+function climate_herd_day!(run,model,acorn_decay=nothing;place_checks=nothing,after_tick=nothing)
     forage=model.forage
     ground=Deer.ground_forage(forage)
     vegetation=ground.vegetation
@@ -45,6 +45,7 @@ function climate_herd_day!(run,model,acorn_decay=nothing;place_checks=nothing)
             destination=herd.world.grass[to]*Deer.grass_shares(vegetation.cells[to])[1]
             changes[i,destination>origin ? 1 : destination<origin ? 2 : 3]+=1
         end
+        after_tick===nothing || after_tick(herd)
     end
     # Prepare once before the first bite. The ordinary first-tick call is
     # idempotent for this day and must not apply the calendar loss as well.

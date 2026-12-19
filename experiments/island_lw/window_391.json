@@ -1,0 +1,71 @@
+{
+  "input_sha": "f7b43bc4e478c08688c6846e793cd0f58295520a344fa614a6aaff07a383cf54",
+  "baseline": "c8dbd8e115bb10a56c1e112279136976e56fa13be5425b4e98d157066a6a754f",
+  "observed": "c8dbd8e115bb10a56c1e112279136976e56fa13be5425b4e98d157066a6a754f",
+  "alive": 12,
+  "deaths": [],
+  "life_ids": 24,
+  "initial": {
+    "day": 390,
+    "tick": 6739200,
+    "geometry": 44,
+    "terrain": {
+      "grassland": 3046,
+      "bank": 189,
+      "forest": 767,
+      "water": 94
+    },
+    "deer": [],
+    "grass": 11265.946782518611,
+    "snowy": 0,
+    "patches": 273,
+    "positive": 235,
+    "acorns": 268.076184853934
+  },
+  "final": {
+    "day": 391,
+    "tick": 6756480,
+    "geometry": 44,
+    "terrain": {
+      "grassland": 3046,
+      "bank": 189,
+      "forest": 767,
+      "water": 94
+    },
+    "deer": [],
+    "grass": 11464.709110402153,
+    "snowy": 0,
+    "patches": 273,
+    "positive": 235,
+    "acorns": 265.1790407687763
+  },
+  "reference": {
+    "day": 354,
+    "nearby": [
+      {
+        "species": "deer",
+        "id": 13,
+        "x": 11.410806654016255,
+        "z": 10.09308676047769
+      },
+      {
+        "species": "deer",
+        "id": 14,
+        "x": 10.416829342660094,
+        "z": 8.829969873413148
+      },
+      {
+        "species": "deer",
+        "id": 15,
+        "x": 13.610464641769,
+        "z": 12.675696234460219
+      }
+    ],
+    "range": 8.0,
+    "distance": 10.794399614546904,
+    "near_distance": 7.0131610773779895
+  },
+  "samples": 17280,
+  "occupied": 0,
+  "seen": []
+}

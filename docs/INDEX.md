@@ -39,7 +39,7 @@
 
 | 分野 | 実験資料の入口 |
 | --- | --- |
-| 季節島の人間LW | [東部の川辺の居住区、地形と人間4体の初日](../experiments/island_lw/README.md) |
+| 季節島の人間LW | [390日末の観測範囲と391日目の比較](../experiments/island_lw/README.md#window-390) / [東部の川辺の居住区、地形と人間4体の初日](../experiments/island_lw/README.md) |
 | 探索・帰還 | [岩囲い・狭い入口と後続比較](../experiments/rock_gate/README.md)、[30日帰還調査](../experiments/return_30d/README.md) |
 | 身体・消化 | [三栄養素身体の局所実験](../experiments/body_macronutrients/README.md)、[味・満腹・消化](../experiments/digestion_taste/README.md)、[食料供給条件](../experiments/food_supply/README.md) |
 | 社会関係・取引 | [有限備蓄での取引生活](../experiments/trade_living/README.md)、[社会関係の統合報告](../experiments/social_relationships/unified_report.md) |
