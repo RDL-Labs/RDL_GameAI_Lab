@@ -83,7 +83,7 @@ function food_remaining!(r,stock)
     end
     r.scratch
 end
-function food_audit!(r,w,stock,shared,stores)
+function food_audit!(r,w,stock,shared,stores;unavailable_acorns=0)
     food_quality_audit!(r)
     all(>=(0),r.waste["counts"]) || error("negative waste count")
     for k in RDLBody.FOOD_KIND_IDS
@@ -97,7 +97,8 @@ function food_audit!(r,w,stock,shared,stores)
         produced=sum(r.processed[j] for j in RDLBody.FOOD_KIND_IDS if RDLBody.FOOD_PROCESS_OUTPUT[j]==k;init=0)
         k==RDLBody.COOKED_FISH && (produced-=r.game.salted_fish)
         k==RDLBody.SALTED_FISH && (produced+=r.game.salted_fish)
-        r.initial[k]+r.added[k]+produced+(k==RDLBody.SPOILED_FOOD ? sum(values(r.game.expired_by_kind)) : 0)==r.scratch[k]+r.consumed[k]+r.processed[k]+get(r.game.expired_by_kind,k,0)+r.waste["counts"][k] || error("food kind conservation: $k")
+        unavailable=k==RDLBody.RAW_ACORN ? unavailable_acorns : 0
+        r.initial[k]+r.added[k]+produced+(k==RDLBody.SPOILED_FOOD ? sum(values(r.game.expired_by_kind)) : 0)==r.scratch[k]+r.consumed[k]+r.processed[k]+get(r.game.expired_by_kind,k,0)+r.waste["counts"][k]+unavailable || error("food kind conservation: $k")
     end
     nothing
 end

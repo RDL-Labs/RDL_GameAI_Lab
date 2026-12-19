@@ -1,0 +1,160 @@
+# First full human day. The heavy state and absolute cell keys stay outside
+# JSON input and actor memory. No independent district crop is generated.
+island_portions(patch)=floor(Int,patch.remaining/ISLAND_ACORN_PICKUP.portion)
+
+function island_life_scene(window,ground,ecology,positions,lessons)
+    land=window.landscape
+    obstacles=district_obstacles(land,window;origin=(0.,0.))
+    sites=NamedTuple[]
+    cells=Int[]
+    for i in eachindex(window.cells)
+        k=window.cells[i].world_id
+        patch=get(ground.acorns.patches,k,nothing)
+        patch===nothing && continue
+        stock=island_portions(patch)
+        stock>0 && ecology.snow_cover(ground.vegetation.cells[k].snow)<1 || continue
+        x,z=district_center(land,i)
+        district_free(land,obstacles,sites,x,z,0.,ISLAND_DISTRICT.clearance) || continue
+        push!(sites,(;x,z,stock,renewable=false,food_kind=RDLBody.RAW_ACORN,
+            appearance="brown_capped_ovoid"))
+        push!(cells,k)
+    end
+    @assert allunique(cells)
+    (;facilities,fire)=district_camp_features()
+    length(positions)==length(IDS) || throw(ArgumentError("one position per person"))
+    placed=NamedTuple[]
+    for (x,z) in positions
+        district_free(land,obstacles,placed,x,z,2HUMAN_COLLISION_RADIUS,HUMAN_COLLISION_RADIUS) &&
+            all(d->hypot(d.x-x,d.z-z)>HUMAN_COLLISION_RADIUS+ecology.H.WILDLIFE_BOUNDARY.body_margin,window.deer) ||
+            throw(ArgumentError("occupied island spawn"))
+        push!(placed,(;x,z))
+    end
+    # The ordinary finite district contract requires a calendar per site.
+    # Zero production, including on entry. Only the island can change stock.
+    calendar=zeros(Int,ecology.ISLAND_YEAR.days)
+    scene=(;lessons...,name="lw_seasonal_island_life",landscape=merge(land,(production=fill(calendar,length(cells)),)),
+        home=collect(ISLAND_DISTRICT.local_home),positions,hearing=true,personal_houses=true,
+        visual_landmarks=[fire],obstacles,low_obstacles=NamedTuple[],ground_patches=NamedTuple[],
+        hazards=NamedTuple[],tree_visual_seed=land.seed,food=sites,typed_food=true,
+        food_processing=true,food_facilities=facilities,food_batch_expiry=true,
+        initial_inventory=zeros(Int,length(IDS)),reserve=fill(ISLAND_DISTRICT.initial_energy,length(IDS)))
+    (;scene,cells)
+end
+
+function island_life_motion!(samples,life,land,stamp)
+    herd=life.run.trial.island_run.herd
+    @assert stamp.world_us==herd.tick*1_000_000
+    if life.progress!==nothing && (stamp.opens_day || stamp.local_us in life.phase_boundaries)
+        life.progress(stamp.phase,stamp.world_us)
+    end
+    for d in district_deer(land,herd.animals,herd.alive)
+        p=(d.x,d.z)
+        prior=get(life.previous,d.id,nothing)
+        vx,vz=prior!==nothing && prior.tick+1==herd.tick ? p.-prior.point : (0.,0.)
+        life.previous[d.id]=(tick=herd.tick,point=p)
+        push!(samples,(;actor="",d.x,d.z,vx,vz,visibility=1.,ISLAND_SILHOUETTES.deer...))
+    end
+    life.nearby[]+=length(samples)
+end
+
+# At ordinary LW reach a person can pick up from an adjacent cell. Resolve
+# the selected site's world key, never the cell underneath the person.
+function island_life_claims(life,w,food,plans)
+    claims=nothing
+    for a in IDS
+        plan=get(plans,a,nothing)
+        plan!==nothing && plan["action"]=="pickup" || continue
+        j=plan["food_ref"]+1
+        p=w.positions[a]
+        site=food[j]
+        q=(Float64(site.x),Float64(site.z))
+        hypot((q.-p)...)<=1.25 && !any(o->segment_hit(p,q,o,0.),w.obstacles) || continue
+        claims===nothing && (claims=Dict{Int,Vector{String}}())
+        push!(get!(Vector{String},claims,life.cells[j]),a)
+    end
+    claims
+end
+
+function island_life_step!(life,stamp,w,food,stock,plans)
+    (;ecology,run,settings,receipts)=life
+    herd=run.trial.island_run.herd
+    tick=herd.tick
+    @assert stamp.world_us==tick*1_000_000
+    claims=island_life_claims(life,w,food,plans)
+    empty!(receipts)
+    if claims===nothing
+        ecology.breeding_second!(run;settings...,light=stamp.illumination)
+    else
+        batch=(;tick,claims)
+        settle=(h,f)->allocate_island_acorns!(receipts,batch,h,f,ecology)
+        ecology.breeding_second!(run;settings...,light=stamp.illumination,allocate_meal! = settle)
+    end
+    @assert herd.tick==tick+1
+    island_life_refresh!(life,stock)
+end
+
+function island_life_refresh!(life,stock)
+    # A fractional deer bite can make a whole portion unavailable. This
+    # integer is used only for the human ledger, never for deer consumption.
+    removed=0
+    for j in eachindex(stock,life.patches)
+        current=island_portions(life.patches[j])
+        @assert 0<=current<=stock[j]
+        removed+=stock[j]-current
+        stock[j]=current
+    end
+    for r in life.receipts
+        r.status=="picked_up" || continue
+        life.pending[r.actor]=r.cell
+        removed-=1
+    end
+    @assert removed>=0
+    life.unavailable[]+=removed
+end
+
+function island_life_receive!(life,actor,index)
+    get(life.pending,actor,nothing)==life.cells[index] || return false
+    delete!(life.pending,actor)
+    life.picked[]+=1
+    true
+end
+
+function island_life_audit!(life,stock)
+    @assert isempty(life.pending)
+    @assert sum(stock)+life.unavailable[]+life.picked[]==life.opening
+    life.unavailable[]
+end
+
+"""Join a fresh cohort for one native day, with training flags supplied by
+the caller. The returned human state belongs with this advanced island."""
+function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazing.DeerHerd,
+        acorn_decay,whole_herd=false,place_checks=nothing,progress=nothing)
+    config.days==1 && config.food=="finite" || throw(ArgumentError("one finite entry day"))
+    day=run.elapsed+1
+    window=island_observation_window(run.trial.island_run,model.forage)
+    progress===nothing || progress("window",window.tick*1_000_000)
+    ground=ecology.ground_forage(model.forage)
+    result=Ref{Any}()
+    function human_day(settings,clock,joined_us)
+        (;scene,cells)=island_life_scene(window,ground,ecology,positions,lessons)
+        patches=[ground.acorns.patches[k] for k in cells]
+        opening=sum(island_portions,patches;init=0)
+        island_life=(;run,ecology,settings,joined_us,cells,patches,opening,progress,
+            phase_boundaries=clock.phase_boundaries_us,
+            picked=Ref(0),unavailable=Ref(0),pending=Dict{String,Int}(),receipts=NamedTuple[],
+            previous=Dict{Int,NamedTuple}(),nearby=Ref(0),humans=Ref{Any}())
+        input=JSON3.read(JSON3.write((;config,clock,scene)))
+        progress===nothing || progress("before_lw",joined_us)
+        simulation,summary=run_integrated(input;island_life)
+        progress===nothing || progress("after_lw",run.trial.island_run.herd.tick*1_000_000)
+        state=island_life.humans[]
+        remaining=sum(island_portions,patches;init=0)
+        @assert remaining==sum(state[:stock])
+        local_food=(;sites=length(cells),opening,remaining,
+            picked=island_life.picked[],unavailable=island_life.unavailable[])
+        result[]=(;input,simulation,summary,state,cells,local_food,deer_seconds=island_life.nearby[])
+        island_life.picked[]*ISLAND_ACORN_PICKUP.portion
+    end
+    island=island_day!(run,model;day,ecology,acorn_decay,whole_herd,place_checks,joined_day=day,human_day)
+    (;island,result[]...)
+end

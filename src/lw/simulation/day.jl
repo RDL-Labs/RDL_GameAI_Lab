@@ -187,7 +187,7 @@ function replenish_food!(stock,food;capacity=0)
     added
 end
 
-function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest_sleep=false,model_field=false,model_review=false,model_relearn=false,renewable_food=false,hazard_mode=false,ground_mode="flat",running=false,climbing=false,low_obstacles=false,dropping=false,social_response=false,general_sleep=false,sleep_actions=false,sleep_retention=false,sleep_maintenance=false,ground_wear=false,ground_perception=false,ground_continuity=false,food_body=false,dynamic_hazard_mode="off",continuous_safety=false,orientation=false,relation_field=false,body_field=false,movement_inertia=false,exploration_horizon=false,experience_bundles=false,bundle_credit=false,selection_trails=false,reposition=false,skyline_mode="off",shared_stores=false,regrowth_days=1,regrowth_capacity=0,goal_switch_threshold=2,lateral_side="off",parent_breadth=false,repetition_pressure=false,adaptive_approach=false,continuous_descent=false,rho_profile="off",rho_opening_candidates_enabled=true,digestion_mode="off",choice_seed=0,general_landmarks=false,body_purpose=false,mb_simulation=false,mb_chunks=false,mb_sleep=false,configured_observation_enabled=false,configured_home_rest_enabled=false,embedded_rest_enabled=false,night_fear_enabled=false,daily_delivery_enabled=false,camp_safe_zone=false,mb_sensitivities=D(),mb_similarity_learning=true,checkpoint_dir=nothing,resume_from=nothing,checkpoint_identity="")
+function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_routes=false,harvest_sleep=false,model_field=false,model_review=false,model_relearn=false,renewable_food=false,hazard_mode=false,ground_mode="flat",running=false,climbing=false,low_obstacles=false,dropping=false,social_response=false,general_sleep=false,sleep_actions=false,sleep_retention=false,sleep_maintenance=false,ground_wear=false,ground_perception=false,ground_continuity=false,food_body=false,dynamic_hazard_mode="off",continuous_safety=false,orientation=false,relation_field=false,body_field=false,movement_inertia=false,exploration_horizon=false,experience_bundles=false,bundle_credit=false,selection_trails=false,reposition=false,skyline_mode="off",shared_stores=false,regrowth_days=1,regrowth_capacity=0,goal_switch_threshold=2,lateral_side="off",parent_breadth=false,repetition_pressure=false,adaptive_approach=false,continuous_descent=false,rho_profile="off",rho_opening_candidates_enabled=true,digestion_mode="off",choice_seed=0,general_landmarks=false,body_purpose=false,mb_simulation=false,mb_chunks=false,mb_sleep=false,configured_observation_enabled=false,configured_home_rest_enabled=false,embedded_rest_enabled=false,night_fear_enabled=false,daily_delivery_enabled=false,camp_safe_zone=false,mb_sensitivities=D(),mb_similarity_learning=true,checkpoint_dir=nothing,resume_from=nothing,checkpoint_identity="")
     # Compatibility only: the former night-fear intervention has been removed.
     night_fear_enabled === false || throw(ArgumentError("night_fear_enabled is retired; only false is supported. Use frozen source to reproduce historical night-fear runs."))
     check(goal_switch_threshold isa Integer && !(goal_switch_threshold isa Bool) && 1<=goal_switch_threshold<=30,"goal_switch_threshold")
@@ -264,6 +264,12 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     history!==nothing && get(history,:wildlife,nothing)!==nothing && error("grazing world transfer requires daily checkpoints")
     wildlife=LWGrazing.build(spec,clock;low_obstacles)
     world_offset=history===nothing ? 0 : Int(history.next_us)
+    if island_life!==nothing
+        check(district && days==1 && history===nothing && wildlife===nothing &&
+            checkpoint_dir===nothing && resume_from===nothing && !renewable_food && !dropping &&
+            get(spec,:typed_food,false),"island_first_day_requires_fresh_district")
+        world_offset=island_life.joined_us
+    end
     if history!==nothing
         check(history.rule=="native-cohort-world-v1" && history.day_us==clock.day_us,"world_history_rule")
         check(history.renewable==renewable_food && history.hazard_mode==dynamic_hazard_mode && history.dropping==dropping && history.wear_enabled==ground_wear,"world_history_modes")
@@ -881,6 +887,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         focused_ids=String[]
         motion_objects=Any[]
         wildlife_motion_samples=wildlife_motion_objects(wildlife,wildlife_previous_positions)
+        island_life!==nothing && island_life_motion!(wildlife_motion_samples,island_life,land,tick_time)
         if focus_enabled
             append!(motion_objects,wildlife_motion_samples)
             for b in IDS
@@ -1028,7 +1035,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             for a in thinking_ids;observe_sky!(sky[a],sky_sample(a,"ob:$now:$a",now,yaw[a],clock));end
         end
         obs=Dict(a=>observe(w,a) for a in thinking_ids)
-        if wildlife!==nothing
+        if wildlife!==nothing || island_life!==nothing
             for a in thinking_ids
                 wildlife_observed_features=wildlife_view(w.positions[a],yaw[a],wildlife_motion_samples;occluders=w.obstacles,illumination=visual_illumination,lighting=local_lighting)
                 obs[a]["wildlife"]=wildlife_observed_features
@@ -1880,6 +1887,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             symbol_peer_meeting_enabled ? configured_symbol_meeting_frame(incidental_items,mb_maps,w,foods,plans,yaw,now;
                 visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) : nothing
         meeting_receipts=symbol_meeting_enabled ? Dict{String,Any}() : nothing
+        # Both species planned from the opening frame. Settle the common
+        # ground before issuing the ordinary pickup receipts, even in sleep.
+        island_life!==nothing && island_life_step!(island_life,tick_time,w,food,stock,plans)
         w.seconds=sec+1
         processing_teaching_receipts=processing_teaching ? Dict{String,Any}() : nothing
         for a in IDS
@@ -1931,7 +1941,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 attending=peer->!(peer in sleeping_ids || peer in collapsed_ids),
                 observation_context=negotiation_observation_context)
             get(plan,"purpose_family",nothing)!="food" && acquisition_finish!(mb_maps[a],"interrupted","parent_purpose_changed")
-            if wildlife!==nothing && !(a in focused_ids)
+            if (wildlife!==nothing || island_life!==nothing) && !(a in focused_ids)
                 wildlife_focus_state=mb_maps[a]["task_focus"];task_interrupt_record=get(wildlife_focus_state,"last_interrupt",nothing)
                 if task_interrupt_record!==nothing && task_interrupt_record["us"]==now && task_interrupt_record["wake"] && !isempty(get(obs[a],"wildlife",Any[]))
                     wildlife_inspection_action_counts=get!(() -> D(),wildlife_focus_state,"motion_inspection_with_wildlife_actions")
@@ -2145,8 +2155,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     get(plan,"home_distance_confirm",false) && (mb_maps[a]["home_distance"]["scan_selected"]+=1)
                 elseif action=="pickup"
                     j=plan["food_ref"]+1;f=food[j]
-                    legal=!fishing_site(f) && stock[j]>0 && hypot(f.x-p[1],f.z-p[2])<=1.25 && !any(o->segment_hit(p,(Float64(f.x),Float64(f.z)),o,0.),w.obstacles)
-                    if legal;stock[j]-=1;w.inventory[a]+=1;push!(cargo[a],op);end
+                    legal=island_life===nothing ?
+                        (!fishing_site(f) && stock[j]>0 && hypot(f.x-p[1],f.z-p[2])<=1.25 && !any(o->segment_hit(p,(Float64(f.x),Float64(f.z)),o,0.),w.obstacles)) :
+                        island_life_receive!(island_life,a,j)
+                    if legal
+                        island_life===nothing && (stock[j]-=1)
+                        w.inventory[a]+=1
+                        push!(cargo[a],op)
+                    end
                     legal && foods!==nothing && food_push!(foods,a,foods.site_kinds[j],get(foods.game.sites,j,2);deadline=food_acquisition_deadline(foods,j),prepared_us=get(get(foods.game.freshness,"sites",Dict()),j,-1)<0 ? nothing : foods.game.freshness["sites"][j])
                     status=legal ? "picked_up" : "not_found"
                 elseif action in ("deposit","retrieve")
@@ -2362,8 +2378,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                     teaching_receipt.before_energy-body_energy(w.bodies[a]),now+1_000_000)
             end
         end
-        @assert shared+sum(stock)+sum(values(w.inventory))+sum(values(stores))+w.consumed+food_waste_total(foods)==initial+replenished
-        foods!==nothing && food_audit!(foods,w,stock,shared,stores)
+        unavailable_acorns=island_life===nothing ? 0 : island_life_audit!(island_life,stock)
+        @assert shared+sum(stock)+sum(values(w.inventory))+sum(values(stores))+w.consumed+food_waste_total(foods)+unavailable_acorns==initial+replenished
+        foods!==nothing && food_audit!(foods,w,stock,shared,stores;unavailable_acorns)
         items!==nothing && item_audit!(items,w)
         for observer_actor in IDS
             home_activity_position!(storage_stats["home_activity"],observer_actor,w.positions[observer_actor],spec.home,w.inventory[observer_actor],now+1_000_000,clock.day_us)
@@ -2444,6 +2461,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             incidental_items!==nothing && (daily[end]["incidental_items"]=incidental_snapshot())
             relations!==nothing && (daily[end]["social_relationships"]=relation_snapshot())
             predictability_checkpoint_started=time_ns()
+            island_life!==nothing && (island_life.humans[]=@lw_capture())
             checkpoint_dir!==nothing && checkpoint_save(checkpoint_dir,length(daily),@lw_capture(),checkpoint_identity,checkpoint_code)
             if predictability_diagnostics
                 checkpoint_seconds=checkpoint_dir===nothing ? 0. : (time_ns()-predictability_checkpoint_started)/1e9

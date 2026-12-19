@@ -1,6 +1,6 @@
 # 季節島をLW本体にして、人間を途中参加させる計画
 
-2026-12-19。基準 `2d10553f`、Julia 1.13.1。**設計案。通常LWへの接続、10年運転は未実施。** [現在の人間居住区](../../experiments/island_lw/README.md)と[鹿の6気候区実験](../../experiments/deer_herd/README.md#zone-feeding)は比較用に残す。
+2026-12-19。基準 `2d10553f`、Julia 1.13.1。**通常LWの参加初日まで接続。交流と10年運転は未実施。** [現在の人間居住区](../../experiments/island_lw/README.md)と[鹿の6気候区実験](../../experiments/deer_herd/README.md#zone-feeding)は比較用に残す。
 
 ## 目指す遊び方
 
@@ -9,6 +9,8 @@
 島で起きたこと、本人が見聞きしたこと、本人の解釈を分ける。食べ跡を見た人が犯人を特定できる保証はない。会話や狩猟の発生回数を接続成功の条件にしない。[共通方針 R1・R2](../policy/CURRENT.md)に沿う。
 
 **2026-12-20、[段階0](../../experiments/island_lw/README.md#window-390)・[段階1](../../experiments/island_lw/README.md#clock-391)・[段階2](../../experiments/island_lw/README.md#encounters)・[段階3](../../experiments/island_lw/README.md#shared-acorns)の局所試験を通過。** 東部の4人と鹿を同じ時計で観測し、364日目には2人が3頭と互いに視認。別試験で同じ日の鹿14番の採食に人2人の要求を重ね、同一区画の落果を配分した。人の位置と採取要求は試験用。[段階4の局所試験](../../experiments/island_lw/README.md#journey)ではCが元の範囲外まで2往復し、採取後の残量と不在中の鹿の採食を確認した。道・設置物・目印の再認識は別途検証する。
+
+**2026-12-20、[段階5の初日](../../experiments/island_lw/README.md#life-391)を実行。** 390日末から島を1日進め、東部に参加した4人の身体・観測・判断・食事・睡眠整理を接続した。新しい[生活の入口](../../src/lw/simulation/island_life.jl)は人用の在庫を独立生成せず、島の落果残量を参照する。統合保存は別プロセスで読み直して検査した。実演が見えたのは2人。全員が教材で食事し、自力採取と鹿との遭遇はなかった。翌日への継続、取引、援助、発話、観察学習の接続は次段階に残る。
 
 ## どこまでできているか
 

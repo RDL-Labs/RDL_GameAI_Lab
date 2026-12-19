@@ -1,0 +1,516 @@
+{
+    "input_sha": "f7b43bc4e478c08688c6846e793cd0f58295520a344fa614a6aaff07a383cf54",
+    "timing": {
+        "elapsed_s": 1033.8408082,
+        "gc_s": 150.5839713,
+        "bytes": 1664797566621
+    },
+    "day": 391,
+    "tick": 6756480,
+    "deer": 12,
+    "deer_seconds": 0,
+    "matches_deer_only_totals": true,
+    "acorns": {
+        "fallen": 641375.9999995015,
+        "lost": 332846.6438376538,
+        "eaten": 13392.842732320129,
+        "remaining": 295136.5134301803,
+        "picked": 0
+    },
+    "local_food": {
+        "sites": 118,
+        "opening": 148,
+        "remaining": 148,
+        "picked": 0,
+        "unavailable": 0
+    },
+    "supplied": [
+        4,
+        0,
+        6,
+        4,
+        4,
+        0,
+        4,
+        4
+    ],
+    "processed_inputs": [
+        0,
+        0,
+        2,
+        0,
+        4,
+        0,
+        0,
+        0
+    ],
+    "consumed": [
+        4,
+        0,
+        4,
+        6,
+        0,
+        0,
+        8,
+        4
+    ],
+    "food_labels": [
+        "fruit",
+        "meat",
+        "raw_acorn",
+        "acorn_meal",
+        "raw_fish",
+        "spoiled_food",
+        "cooked_fish",
+        "salt_grilled_fish"
+    ],
+    "teacher": "complete",
+    "teacher_position": [
+        -0.4,
+        6.0
+    ],
+    "population": [
+        {
+            "actor": "npc_a",
+            "actions": {
+                "rest": 6074,
+                "eat": 6,
+                "walk": 164,
+                "process_food": 120,
+                "retrieve": 5,
+                "scan": 10911
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 340.25549323275106,
+                "amino": 10.242687243725321,
+                "burst": 10,
+                "body_demand": 0.009889701812431661,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 425.33076382078025,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 24.8325833443039
+            },
+            "start": [
+                0.65,
+                6.85
+            ],
+            "finish": [
+                0.7196699141100894,
+                6.319669914110089
+            ],
+            "distance": 39.67055487183595,
+            "max_radius": 1.7734147850968194,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "fruit",
+                "raw_acorn",
+                "acorn_meal",
+                "cooked_fish",
+                "salt_grilled_fish",
+                "cooked_fish"
+            ],
+            "tasting_finished_s": 3460,
+            "processing_stage": "hold",
+            "processing_seen": [
+            ],
+            "teacher_start_range": 1.3509256086106294,
+            "teacher_visible_ticks": 0,
+            "teacher_missing_ticks": 257,
+            "processing_events": [
+                {
+                    "sec": 8402,
+                    "method": "meal:5:true",
+                    "status": "processing"
+                },
+                {
+                    "sec": 8521,
+                    "method": "meal:5:true",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+            ],
+            "processing_finished_s": null,
+            "processing_reason": "day_ended",
+            "practiced": [
+            ],
+            "observed_seconds": 14003,
+            "memory": {
+                "home_nodes": 1,
+                "nodes": 13,
+                "chunks": 0,
+                "edges": 30
+            },
+            "tour_completed": false,
+            "tour_stage": 1,
+            "home_end_range": 0.7874729450986715,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 2879,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": 14401000000,
+            "sleep_gate_home": true
+        },
+        {
+            "actor": "npc_b",
+            "actions": {
+                "rest": 5833,
+                "eat": 7,
+                "walk": 166,
+                "process_food": 240,
+                "retrieve": 3,
+                "scan": 11031
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 372.5370523095165,
+                "amino": 11.549925165621032,
+                "burst": 10,
+                "body_demand": 0.0027087236781960684,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 461.38261915362585,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 27.295641678488337
+            },
+            "start": [
+                -0.65,
+                6.85
+            ],
+            "finish": [
+                -0.5803300858899106,
+                6.319669914110089
+            ],
+            "distance": 40.04165533103529,
+            "max_radius": 1.7734147850968194,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "acorn_meal",
+                "cooked_fish",
+                "fruit",
+                "raw_acorn",
+                "salt_grilled_fish",
+                "cooked_fish",
+                "acorn_meal"
+            ],
+            "tasting_finished_s": 3457,
+            "processing_stage": "complete",
+            "processing_seen": [
+                "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+            ],
+            "teacher_start_range": 0.8860022573334672,
+            "teacher_visible_ticks": 247,
+            "teacher_missing_ticks": 10,
+            "processing_events": [
+                {
+                    "sec": 257,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processing"
+                },
+                {
+                    "sec": 376,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processed"
+                },
+                {
+                    "sec": 378,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processing"
+                },
+                {
+                    "sec": 497,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+                "raw_acorn",
+                "raw_fish"
+            ],
+            "processing_finished_s": 498,
+            "processing_reason": null,
+            "practiced": [
+                "processed",
+                "processed"
+            ],
+            "observed_seconds": 13982,
+            "memory": {
+                "home_nodes": 1,
+                "nodes": 20,
+                "chunks": 0,
+                "edges": 37
+            },
+            "tour_completed": false,
+            "tour_stage": 1,
+            "home_end_range": 0.6625495170748695,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 2879,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": 14401000000,
+            "sleep_gate_home": true
+        },
+        {
+            "actor": "npc_c",
+            "actions": {
+                "rest": 5833,
+                "eat": 7,
+                "walk": 166,
+                "process_food": 240,
+                "retrieve": 3,
+                "scan": 11031
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 0.9994840293320039,
+                "strain": 0,
+                "damage": 0,
+                "fat": 372.48413257226196,
+                "amino": 11.59407659201243,
+                "burst": 10,
+                "body_demand": 0.002592483943521246,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 461.40676004087777,
+                "incapacitated": false,
+                "tissue": 99.97420146660019,
+                "sugar": 27.35434941000325
+            },
+            "start": [
+                -0.65,
+                5.15
+            ],
+            "finish": [
+                -0.5803300858899106,
+                4.61966991411009
+            ],
+            "distance": 40.04165533103529,
+            "max_radius": 1.511621645783097,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "acorn_meal",
+                "cooked_fish",
+                "fruit",
+                "raw_acorn",
+                "salt_grilled_fish",
+                "cooked_fish",
+                "acorn_meal"
+            ],
+            "tasting_finished_s": 3457,
+            "processing_stage": "complete",
+            "processing_seen": [
+                "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+            ],
+            "teacher_start_range": 0.8860022573334672,
+            "teacher_visible_ticks": 247,
+            "teacher_missing_ticks": 10,
+            "processing_events": [
+                {
+                    "sec": 257,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processing"
+                },
+                {
+                    "sec": 376,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processed"
+                },
+                {
+                    "sec": 378,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processing"
+                },
+                {
+                    "sec": 497,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+                "raw_acorn",
+                "raw_fish"
+            ],
+            "processing_finished_s": 498,
+            "processing_reason": null,
+            "practiced": [
+                "processed",
+                "processed"
+            ],
+            "observed_seconds": 11325,
+            "memory": {
+                "home_nodes": 0,
+                "nodes": 10,
+                "chunks": 0,
+                "edges": 17
+            },
+            "tour_completed": false,
+            "tour_stage": 1,
+            "home_end_range": 1.4973623992213234,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 0,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": null,
+            "sleep_gate_home": false
+        },
+        {
+            "actor": "npc_d",
+            "actions": {
+                "rest": 6074,
+                "eat": 6,
+                "walk": 165,
+                "process_food": 120,
+                "retrieve": 5,
+                "scan": 10910
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 0.9996210199902541,
+                "strain": 0,
+                "damage": 0,
+                "fat": 340.2533757114145,
+                "amino": 10.263389424359596,
+                "burst": 10,
+                "body_demand": 0.009867520055095533,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 425.33621029160844,
+                "incapacitated": false,
+                "tissue": 99.9810509995127,
+                "sugar": 24.838394156321606
+            },
+            "start": [
+                0.65,
+                5.15
+            ],
+            "finish": [
+                0.7196699141100894,
+                4.61966991411009
+            ],
+            "distance": 39.85474372874694,
+            "max_radius": 1.5566746388658326,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "fruit",
+                "raw_acorn",
+                "acorn_meal",
+                "cooked_fish",
+                "salt_grilled_fish",
+                "cooked_fish"
+            ],
+            "tasting_finished_s": 3460,
+            "processing_stage": "hold",
+            "processing_seen": [
+            ],
+            "teacher_start_range": 1.3509256086106294,
+            "teacher_visible_ticks": 0,
+            "teacher_missing_ticks": 257,
+            "processing_events": [
+                {
+                    "sec": 8403,
+                    "method": "meal:5:true",
+                    "status": "processing"
+                },
+                {
+                    "sec": 8522,
+                    "method": "meal:5:true",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+            ],
+            "processing_finished_s": null,
+            "processing_reason": "day_ended",
+            "practiced": [
+            ],
+            "observed_seconds": 10313,
+            "memory": {
+                "home_nodes": 0,
+                "nodes": 1,
+                "chunks": 0,
+                "edges": 0
+            },
+            "tour_completed": false,
+            "tour_stage": 1,
+            "home_end_range": 1.5566746388658326,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 0,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": null,
+            "sleep_gate_home": false
+        }
+    ]
+}

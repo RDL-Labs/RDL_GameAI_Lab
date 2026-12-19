@@ -74,8 +74,24 @@ function settle_island_pickups!(gathering,batch,herd,forage,ecology)
         throw(ArgumentError("stale or repeated pickup tick"))
     ground===ecology.ground_forage(forage) && ground.world===herd.world ||
         throw(ArgumentError("unrelated island food ledger"))
-    awards=Dict{Int,Float64}()
     empty!(gathering.receipts)
+    allocate_island_acorns!(gathering.receipts,batch,herd,forage,ecology)
+    for receipt in gathering.receipts
+        receipt.status=="picked_up" || continue
+        food_push!(foods,receipt.actor,RDLBody.RAW_ACORN)
+        people.inventory[receipt.actor]+=1
+        push!(gathering.cargo[receipt.actor],"island:$(batch.tick):$(receipt.actor)")
+        foods.added[RDLBody.RAW_ACORN]+=1
+    end
+    gathering.last_tick[]=batch.tick
+    nothing
+end
+
+# Both the contact probe and the full human executor use the same ground
+# debits. Only the caller issues food, using its own inventory/operation IDs.
+function allocate_island_acorns!(receipts,batch,herd,forage,ecology)
+    ground=ecology.ground_forage(forage)
+    awards=Dict{Int,Float64}()
     for (k,actors) in batch.claims
         patch=get(ground.acorns.patches,k,nothing)
         stock=patch===nothing ? 0. : patch.remaining
@@ -90,7 +106,7 @@ function settle_island_pickups!(gathering,batch,herd,forage,ecology)
         end
         for actor in actors
             status=actor in winners ? "picked_up" : "not_found"
-            push!(gathering.receipts,(;actor,cell=k,status,stock,covered,deer_request=requested))
+            push!(receipts,(;actor,cell=k,status,stock,covered,deer_request=requested))
         end
     end
     # Only the nut component is contested. The species' own allocator still
@@ -101,13 +117,5 @@ function settle_island_pickups!(gathering,batch,herd,forage,ecology)
         @assert patch.remaining>=quantity
         patch.remaining-=quantity
     end
-    for receipt in gathering.receipts
-        receipt.status=="picked_up" || continue
-        food_push!(foods,receipt.actor,RDLBody.RAW_ACORN)
-        people.inventory[receipt.actor]+=1
-        push!(gathering.cargo[receipt.actor],"island:$(batch.tick):$(receipt.actor)")
-        foods.added[RDLBody.RAW_ACORN]+=1
-    end
-    gathering.last_tick[]=batch.tick
     nothing
 end

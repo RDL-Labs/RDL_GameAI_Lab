@@ -11,7 +11,7 @@ the same gathering, acorn_decay and place_checks. No district replenishment.
 """
 function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=false,
         clock=native_clock(),joined_day=nothing,observe=nothing,ecology=LWGrazing.DeerHerd,
-        gathering=nothing,request_pickups=nothing,request_walks=nothing)
+        gathering=nothing,request_pickups=nothing,request_walks=nothing,human_day=nothing)
     run isa ecology.BreedingRun && model isa Union{ecology.IslandMetabolism,ecology.BrowseMetabolism} ||
         throw(ArgumentError("load the seasonal run and metabolism with their original module"))
     island=run.trial.island_run
@@ -35,7 +35,10 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
         !isnothing(place_checks) && issetequal(keys(place_checks),eachindex(run.life)) ||
             throw(ArgumentError("missing feeding-site state"))
     end
-    if observe!==nothing || gathering!==nothing
+    if human_day!==nothing && (observe!==nothing || gathering!==nothing || joined_day!=day)
+        throw(ArgumentError("first human day owns the tick loop and food ledger"))
+    end
+    if observe!==nothing || gathering!==nothing || human_day!==nothing
         joined_day isa Int && 1<=joined_day<=day || throw(ArgumentError("specify the original entry day"))
     end
     if request_walks!==nothing && (gathering===nothing || !get(gathering,:mobile,false))
@@ -48,13 +51,18 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
     elseif request_pickups!==nothing
         throw(ArgumentError("pickup requests require a shared food ledger"))
     end
-    joined_us=observe===nothing && gathering===nothing ? 0 : (joined_day-1)*clock.day_us
+    joined_us=joined_day===nothing ? 0 : (joined_day-1)*clock.day_us
     ecology.prepare_forage_day!(ground,day;acorn_decay)
     settings=(;flight_mode=:sync,metabolism=model,place_checks,
         stag_drive_active=ecology.configured_deer_stag_drive_active(run.elapsed;seasonal=true),
         stag_appetite=ecology.early_stag_appetite(run))
-    island_seconds!(ecology.breeding_second!,run,settings,clock,joined_us,observe,seconds,
-        gathering,request_pickups,ecology,request_walks)
+    if human_day===nothing
+        island_seconds!(ecology.breeding_second!,run,settings,clock,joined_us,observe,seconds,
+            gathering,request_pickups,ecology,request_walks)
+    else
+        picked=human_day(settings,clock,joined_us)
+        @assert island.herd.tick==day*seconds
+    end
     ecology.finish_breeding_day!(run,model)
     acorn_decay===nothing || ecology.reconcile_acorn_falls!(ground.acorns,acorn_decay)
     if whole_herd
@@ -63,7 +71,13 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
         end
     end
     @assert day==run.elapsed==island.pasture.elapsed_days==vegetation.day==ground.acorns.day
-    acorns=gathering===nothing ? ecology.acorn_balance(ground.acorns) : island_pickup_balance(gathering,ecology)
+    acorns=if human_day!==nothing
+        (;ecology.acorn_balance(ground.acorns;picked)...,picked)
+    elseif gathering===nothing
+        ecology.acorn_balance(ground.acorns)
+    else
+        island_pickup_balance(gathering,ecology)
+    end
     (;day,tick=island.herd.tick,alive=count(island.herd.alive),
         nutrition=ecology.deer_body_balance(run,model),acorns)
 end
