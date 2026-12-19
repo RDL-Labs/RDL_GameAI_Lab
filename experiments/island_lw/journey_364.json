@@ -1,0 +1,239 @@
+{
+    "input_sha": "3b8529e8d39acec92fefc17a4f59420ea37b64c8af9d93e5ca1a80efec915936",
+    "day": 364,
+    "actor": "npc_c",
+    "original": [
+        -64,
+        64,
+        -58,
+        70
+    ],
+    "origin": [
+        888,
+        128
+    ],
+    "steps": 840,
+    "distance": 417.20442527308086,
+    "crossings": [
+        {
+            "s": 7584,
+            "p": [
+                -64.45071257168323,
+                21.02198597910655
+            ],
+            "inside": false
+        },
+        {
+            "s": 8583,
+            "p": [
+                -63.54928742831735,
+                20.97801402089345
+            ],
+            "inside": true
+        },
+        {
+            "s": 8943,
+            "p": [
+                -64.45071257168323,
+                21.02198597910655
+            ],
+            "inside": false
+        },
+        {
+            "s": 9193,
+            "p": [
+                -63.54928742831735,
+                20.97801402089345
+            ],
+            "inside": true
+        }
+    ],
+    "samples": [
+        {
+            "s": 7400,
+            "p": [
+                -5,
+                6
+            ],
+            "local_near": {
+                "cell": 2241969,
+                "stock": 1.2912652235156026
+            },
+            "local_far": null,
+            "inventory": 0
+        },
+        {
+            "s": 7500,
+            "p": [
+                -23,
+                19
+            ],
+            "local_near": {
+                "cell": 2241969,
+                "stock": 1.2912652235156026
+            },
+            "local_far": null,
+            "inventory": 0
+        },
+        {
+            "s": 7501,
+            "p": [
+                -23,
+                19
+            ],
+            "local_near": {
+                "cell": 2241969,
+                "stock": 0.2912652235156026
+            },
+            "local_far": null,
+            "inventory": 1
+        },
+        {
+            "s": 7700,
+            "p": [
+                -105,
+                23
+            ],
+            "local_near": null,
+            "local_far": {
+                "cell": 2246024,
+                "stock": 1.4239559885430144
+            },
+            "inventory": 1
+        },
+        {
+            "s": 7701,
+            "p": [
+                -105,
+                23
+            ],
+            "local_near": null,
+            "local_far": {
+                "cell": 2246024,
+                "stock": 0.4239559885430144
+            },
+            "inventory": 2
+        },
+        {
+            "s": 8500,
+            "p": [
+                -105,
+                23
+            ],
+            "local_near": null,
+            "local_far": {
+                "cell": 2246024,
+                "stock": 0.4239559885430144
+            },
+            "inventory": 2
+        },
+        {
+            "s": 8700,
+            "p": [
+                -23,
+                19
+            ],
+            "local_near": {
+                "cell": 2241969,
+                "stock": 0.2667057131418495
+            },
+            "local_far": null,
+            "inventory": 2
+        },
+        {
+            "s": 8800,
+            "p": [
+                -5,
+                6
+            ],
+            "local_near": {
+                "cell": 2241969,
+                "stock": 0.2667057131418495
+            },
+            "local_far": null,
+            "inventory": 2
+        },
+        {
+            "s": 9100,
+            "p": [
+                -105,
+                23
+            ],
+            "local_near": null,
+            "local_far": {
+                "cell": 2246024,
+                "stock": 0.4239559885430144
+            },
+            "inventory": 2
+        },
+        {
+            "s": 9101,
+            "p": [
+                -105,
+                23
+            ],
+            "local_near": null,
+            "local_far": {
+                "cell": 2246024,
+                "stock": 0.4239559885430144
+            },
+            "inventory": 2
+        },
+        {
+            "s": 9400,
+            "p": [
+                -5,
+                6
+            ],
+            "local_near": {
+                "cell": 2241969,
+                "stock": 0.2667057131418495
+            },
+            "local_far": null,
+            "inventory": 2
+        }
+    ],
+    "receipts": [
+        {
+            "second": 7500,
+            "actor": "npc_c",
+            "cell": 2241969,
+            "status": "picked_up",
+            "stock": 1.2912652235156026,
+            "covered": false,
+            "deer_request": 0
+        },
+        {
+            "second": 7700,
+            "actor": "npc_c",
+            "cell": 2246024,
+            "status": "picked_up",
+            "stock": 1.4239559885430144,
+            "covered": false,
+            "deer_request": 0
+        },
+        {
+            "second": 9100,
+            "actor": "npc_c",
+            "cell": 2246024,
+            "status": "not_found",
+            "stock": 0.4239559885430144,
+            "covered": false,
+            "deer_request": 0
+        }
+    ],
+    "deer14": {
+        "taken": 0.024559510374047022,
+        "seconds": 36,
+        "first": 8146,
+        "last": 8181
+    },
+    "acorns": {
+        "fallen": 641375.9999995015,
+        "lost": 266869.3861162548,
+        "eaten": 13170.40899049158,
+        "remaining": 361334.20489330404,
+        "picked": 2
+    },
+    "alive": 15
+}

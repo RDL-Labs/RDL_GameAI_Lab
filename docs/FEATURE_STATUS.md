@@ -65,9 +65,10 @@
 
 | 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
 |---|---|---|
+| 季節島での遠出と再訪 | 2026-12-20、`island_gathering(...; mobile=true)` と `island_day!` の `request_walks` で[人ごとの地形範囲と歩行](../src/lw/world/island_travel.jl)を有効にできる。拠点基準の座標と島の落果台帳を維持。既定は固定範囲。 | [段階4の局所試験](../experiments/island_lw/README.md#journey)でCが西へ2往復。再採取の不成立と不在中の鹿の採食を確認。経路は試験入力。自律移動、遠方の相互視認、道・設置物の持ち越しは未検証。 |
 | 季節島のドングリ共有 | 2026-12-20、[島の1日](../src/lw/simulation/island_day.jl)に `gathering` と `request_pickups` を渡すと、同じ地面の落果を鹿の採食と人の手拾いに[配分](../src/lw/world/island_acorns.jl)。既定は無効。 | [段階3](../experiments/island_lw/README.md#shared-acorns)で364日目の鹿の採食に人2人の要求を重ねて確認。人の要求は試験入力。自律探索・採取判断、果実と魚の共有は未接続。 |
 | 季節島の人と鹿の視覚 | 2026-12-20、[LW.island_encounters](../src/lw/perception/island_encounters.jl)で同じ秒の開始位置と注視方向を使い、遮蔽、昼夜、焚火・松明を両方向に適用。 | [段階2の局所試験](../experiments/island_lw/README.md#encounters)で東部に静止した人4人を配置。364日目に2人と鹿3頭で相互視認、391日目に進入なし。通常の生活ループ、注意・種の認識、鹿の反応、資源移転は未接続。 |
-| 季節島の時計と日境界 | 2026-12-20、[共通時計](../src/lw/simulation/clock.jl)は通常の人間LWと[季節島の1日](../src/lw/simulation/island_day.jl)で使用。島の通算日と参加後の日数を分け、日初に気象・植生・落果、各秒に鹿の行動、日末に草・季節記憶・繁殖・落果残量を更新する。 | [段階1](../experiments/island_lw/README.md#clock-391)で同じ391日末を再現。島上での人の身体・研修の実行、採取や取引は未接続。 |
+| 季節島の時計と日境界 | 2026-12-20、[共通時計](../src/lw/simulation/clock.jl)は通常の人間LWと[季節島の1日](../src/lw/simulation/island_day.jl)で使用。島の通算日と参加後の日数を分け、日初に気象・植生・落果、各秒に鹿の行動、日末に草・季節記憶・繁殖・落果残量を更新する。 | [段階1](../experiments/island_lw/README.md#clock-391)で同じ391日末を再現。人の採取・歩行は別途、段階3・4で試験。人間の生活・研修・取引を含む日進行は未接続。 |
 | 季節島の人間用観測範囲 | 2026-12-20、[LW.island_observation_window](../src/lw/world/island_window.jl) が継続中の島の日末状態から東部の地形・障害物・植生・落果・鹿を読み出す。日中は `district_deer` で生きた鹿の位置を取り直せる。 | [段階0の局所試験](../experiments/island_lw/README.md#window-390)で、観測の有無による391日末の保存内容と乱数の一致を確認。 |
 | 季節島の人間居住区 | 2026-12-18、[LW.island_settlement](../src/lw/world/island_settlement.jl) で選択。鹿と同じ島から内陸128四方を一度切り出し、地表・木・岩・家・松明・食料を通常の人間LWへ渡す。再生ありでは日境界に地域の生産暦を使う。既存地図の既定値は維持。 | [4人の初日と検査](../experiments/island_lw/README.md)。範囲外への移動、鹿との同時実行・資源競合は未接続。粘土は世界側の局所操作まで。 |
 | 季節島の気候と草の成長 | 2026-12-19、[island_vegetation](../src/ecology/lw_grazing/island_vegetation.jl) を作成する独立実験。降水・融雪・土壌水分・日照と草の3段階を毎日更新し、雪に隠れる量も区別する。 | [4096四方の360日分布](../experiments/deer_herd/README.md#island-greenup)。鹿なし。従来の季節島の草量計算は維持。鹿との接続は下記の専用試験のみ。通常LWには未接続。 |

@@ -8,7 +8,7 @@
 
 島で起きたこと、本人が見聞きしたこと、本人の解釈を分ける。食べ跡を見た人が犯人を特定できる保証はない。会話や狩猟の発生回数を接続成功の条件にしない。[共通方針 R1・R2](../policy/CURRENT.md)に沿う。
 
-**2026-12-20、[段階0](../../experiments/island_lw/README.md#window-390)・[段階1](../../experiments/island_lw/README.md#clock-391)・[段階2](../../experiments/island_lw/README.md#encounters)・[段階3](../../experiments/island_lw/README.md#shared-acorns)の局所試験を通過。** 東部の4人と鹿を同じ時計で観測し、364日目には2人が3頭と互いに視認。別試験で同じ日の鹿14番の採食に人2人の要求を重ね、同一区画の落果を配分した。人の位置と採取要求は試験用。次は段階4で移動に伴う読込範囲の更新と範囲外の変更の保持を扱う。
+**2026-12-20、[段階0](../../experiments/island_lw/README.md#window-390)・[段階1](../../experiments/island_lw/README.md#clock-391)・[段階2](../../experiments/island_lw/README.md#encounters)・[段階3](../../experiments/island_lw/README.md#shared-acorns)の局所試験を通過。** 東部の4人と鹿を同じ時計で観測し、364日目には2人が3頭と互いに視認。別試験で同じ日の鹿14番の採食に人2人の要求を重ね、同一区画の落果を配分した。人の位置と採取要求は試験用。[段階4の局所試験](../../experiments/island_lw/README.md#journey)ではCが元の範囲外まで2往復し、採取後の残量と不在中の鹿の採食を確認した。道・設置物・目印の再認識は別途検証する。
 
 ## どこまでできているか
 

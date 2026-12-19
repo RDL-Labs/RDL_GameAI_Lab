@@ -4,8 +4,9 @@
 const ISLAND_ACORN_PICKUP=(portion=1.,seed=20261220)
 
 """Join an empty camp to the existing island. Save this WITH the run so the
-ground reference, last settlement and human food ledger survive together."""
-function island_gathering(camp,ground)
+ground reference, last settlement and human food ledger survive together.
+With mobile=true, derive a separate terrain view at each participant's feet."""
+function island_gathering(camp,ground;mobile=false)
     all(iszero,values(camp.people.inventory)) || throw(ArgumentError("expected empty camp"))
     stores=Dict(a=>0 for a in IDS)
     cargo=Dict(a=>Union{Nothing,String}[] for a in IDS)
@@ -13,7 +14,7 @@ function island_gathering(camp,ground)
     # to this food ledger is an award from an island cell.
     foods=food_resources((typed_food=true,food_batch_expiry=true),camp.people,
         NamedTuple[],Int[],0,stores)
-    (;camp.land,camp.people,ground,foods,stores,cargo,last_tick=Ref(-1),receipts=NamedTuple[])
+    (;camp.land,camp.people,ground,foods,stores,cargo,mobile,last_tick=Ref(-1),receipts=NamedTuple[])
 end
 
 function island_pickup_balance(gathering,ecology)
@@ -44,7 +45,7 @@ function island_pickup_requests(gathering,tick,actors)
     for actor in sort!(unique(collect(actors)))
         actor in IDS || throw(ArgumentError("unknown gatherer"))
         point=gathering.people.positions[actor]
-        k=island_cell_from_district(gathering.land,point)
+        k=island_cell_from_district(island_actor_land(gathering,actor),point)
         push!(get!(Vector{String},claims,k),actor)
     end
     (;tick,claims)
