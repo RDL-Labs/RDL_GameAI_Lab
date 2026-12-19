@@ -309,6 +309,35 @@ end
     end
 end
 
+@testset "All regions get individual checks, including later births" begin
+    founders=bank_founders()
+    @test length(founders)==24
+    for reach in RIVER_REACHES, bank in BANK_SIDES
+        group=filter(f->f.reach==reach.name && f.side==bank,founders)
+        @test length(group)==4 && count(f->f.female,group)==3
+    end
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    decay=Deer.AcornDecay(model.forage.ground.acorns)
+    place_checks=register_herd_sites!(Dict{Int,Deer.FeedingCheck}(),run.life)
+    @test place_checks[1]!==place_checks[2]
+    @test all(p->isnothing(p.gap) && iszero(p.H),herd_site_observations(run,model,place_checks))
+    mktempdir() do out
+        snapshot_climate(out,run,model,decay;place_checks,whole_herd=true)
+        saved=deserialize(joinpath(out,"day-0.jls"))
+        @test saved.whole_herd && issetequal(keys(saved.place_checks),eachindex(run.life))
+        @test climate_herd_day!(run,model,decay;place_checks)==
+            climate_herd_day!(saved.run,saved.model,saved.acorn_decay;place_checks=saved.place_checks)
+        @test herd_site_observations(run,model,place_checks)==
+            herd_site_observations(saved.run,saved.model,saved.place_checks)
+        @test run.trial.island_run.herd.rng==saved.run.trial.island_run.herd.rng
+    end
+    original=place_checks[2]
+    original.H=.5
+    register_herd_sites!(place_checks,1:3)
+    @test place_checks[2]===original && place_checks[2].H==.5
+    @test isnothing(place_checks[3].place) && place_checks[3].H==0
+end
+
 @testset "Feeding site H resumes with its original remembered place" begin
     run,model=small_climate_trial(Deer.browse_metabolism)
     decay=Deer.AcornDecay(model.forage.ground.acorns)
@@ -320,6 +349,7 @@ end
         snapshot_climate(out,run,model,decay;place_checks)
         saved=deserialize(joinpath(out,"day-0.jls"))
         @test saved.search_config==Deer.DEER_PLACE_SEARCH
+        @test !saved.whole_herd && collect(keys(saved.place_checks))==[1]
         restored=saved.run.trial.migration
         @test saved.place_checks[1].place===restored.memory[1].previous[restored.season]
         @test Deer.feeding_check!(saved.place_checks,restored,1,false).H==.5

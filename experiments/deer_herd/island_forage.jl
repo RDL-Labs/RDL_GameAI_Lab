@@ -76,11 +76,32 @@ function climate_herd_day!(run,model,acorn_decay=nothing;place_checks=nothing)
     (;detail...,falls)
 end
 
-function snapshot_climate(out,run,model,acorn_decay=nothing;place_checks=nothing)
+# Life IDs are append-only. A calf born at day end gets its own empty
+# check before the snapshot and before taking its first step tomorrow.
+function register_herd_sites!(place_checks,life)
+    for i in eachindex(life)
+        get!(Deer.FeedingCheck,place_checks,i)
+    end
+    place_checks
+end
+
+function herd_site_observations(run,model,place_checks)
+    herd=run.trial.island_run.herd
+    migration=run.trial.migration
+    cells=Deer.ground_forage(model.forage).vegetation.cells
+    map(eachindex(run.life)) do i
+        herd.alive[i] || return nothing
+        check=place_checks[i]
+        gap=isnothing(check.place) ? nothing : Deer.distance(check.place.centre,migration.displacement[i])
+        (;H=check.H,gap,snow_water_mm=cells[herd.animals.current_cell[i]].snow)
+    end
+end
+
+function snapshot_climate(out,run,model,acorn_decay=nothing;place_checks=nothing,whole_herd=false)
     tmp=joinpath(out,"state.tmp")
     state=(;run,model,version=VERSION)
     if place_checks!==nothing
-        state=(;state...,place_checks,search_config=Deer.DEER_PLACE_SEARCH)
+        state=(;state...,place_checks,search_config=Deer.DEER_PLACE_SEARCH,whole_herd)
     end
     serialize(tmp,acorn_decay===nothing ? state : (;state...,acorn_decay,decay_config=Deer.ACORN_DECAY))
     Base.rename(tmp,joinpath(out,"day-$(run.elapsed).jls"))
@@ -114,7 +135,7 @@ function import_acorn_decay(ground,resume)
     decay
 end
 
-function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,decay=false)
+function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,decay=false,whole_herd=false)
     decay && !plant && error("acorn ageing requires plant digestion")
     days>0 || error("positive target day required")
     ispath(out) && error("use a fresh output directory")
@@ -146,6 +167,10 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
             place_checks=saved.place_checks
             println("Continuing feeding site H for IDs ",sort!(collect(keys(place_checks))))
         end
+        # Older snapshots can intentionally target a subset (e.g. IDs 21–23).
+        saved_whole_herd=hasproperty(saved,:whole_herd) && saved.whole_herd
+        whole_herd && !saved_whole_herd && error("whole-herd search needs a new or matching run")
+        whole_herd=saved_whole_herd
         saved_forage=saved.model.forage
         (saved_forage isa Deer.BrowseForage)==plant || error("forage mode mismatch")
         if plant
@@ -163,6 +188,12 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
         end
         (saved.run,saved.model,history)
     end
+    if whole_herd
+        isnothing(resume) && (place_checks=register_herd_sites!(Dict{Int,Deer.FeedingCheck}(),run.life))
+        issetequal(keys(place_checks),eachindex(run.life)) || error("incomplete feeding checks")
+        println("Feeding site H for all releases and newborns ",Deer.DEER_PLACE_SEARCH)
+        flush(stdout)
+    end
     from_day=run.elapsed
     from_day<days || error("target already reached")
     daily_seconds=0.
@@ -171,6 +202,10 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
             isfile(joinpath(out,"STOP")) && break
             timing=@timed climate_herd_day!(run,model,acorn_decay;place_checks)
             row=timing.value
+            if whole_herd
+                register_herd_sites!(place_checks,run.life)
+                row=(;row...,sites=herd_site_observations(run,model,place_checks))
+            end
             daily_seconds+=timing.time
             println(io,JSON3.write((;row...,seconds=timing.time)))
             flush(io)
@@ -179,10 +214,10 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
                     " runtime ",round((time_ns()-started)/1e9;digits=1))
                 flush(stdout)
             end
-            breeding_checkpoint_due(day) && snapshot_climate(out,run,model,acorn_decay;place_checks)
+            breeding_checkpoint_due(day) && snapshot_climate(out,run,model,acorn_decay;place_checks,whole_herd)
         end
     end
-    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model,acorn_decay;place_checks)
+    breeding_checkpoint_due(run.elapsed) || snapshot_climate(out,run,model,acorn_decay;place_checks,whole_herd)
     summary=(;from_day,target=days,day=run.elapsed,alive=count(run.trial.island_run.herd.alive),
         daily_seconds,runtime=(time_ns()-started)/1e9,events=run.events)
     if plant
@@ -190,16 +225,18 @@ function climate_herd(out;days=Deer.ISLAND_YEAR.days,resume=nothing,plant=false,
         summary=(;summary...,plant,north_alive)
     end
     decay && (summary=(;summary...,decay_config=Deer.ACORN_DECAY))
+    whole_herd && (summary=(;summary...,whole_herd,founders,search_config=Deer.DEER_PLACE_SEARCH))
     write(joinpath(out,run.elapsed==days ? "completed.json" : "stopped.json"),JSON3.write(summary))
     println("Finished day ",run.elapsed," in ",summary.runtime," seconds")
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    decay_mode=!isempty(ARGS) && first(ARGS)=="--plant-decay"
+    search_mode=!isempty(ARGS) && first(ARGS)=="--plant-decay-search"
+    decay_mode=search_mode || (!isempty(ARGS) && first(ARGS)=="--plant-decay")
     plant_mode=decay_mode || (!isempty(ARGS) && first(ARGS)=="--plant")
     positional=plant_mode ? ARGS[2:end] : ARGS
-    1<=length(positional)<=3 || error("island_forage.jl [--plant|--plant-decay] NEW_OUTPUT [target_day [snapshot]]")
-    climate_herd(positional[1];plant=plant_mode,decay=decay_mode,
+    1<=length(positional)<=3 || error("island_forage.jl [--plant|--plant-decay|--plant-decay-search] NEW_OUTPUT [target_day [snapshot]]")
+    climate_herd(positional[1];plant=plant_mode,decay=decay_mode,whole_herd=search_mode,
         days=length(positional)>1 ? parse(Int,positional[2]) : Deer.ISLAND_YEAR.days,
         resume=length(positional)>2 ? positional[3] : nothing)
 end
