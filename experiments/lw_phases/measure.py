@@ -1,11 +1,11 @@
 """Run from repo root. Instrument only a temporary copy, single Julia thread."""
 from pathlib import Path
-import hashlib, tempfile, shutil, subprocess, json
+import sys, hashlib, tempfile, shutil, subprocess, json
 
 # First line inclusive. Keep mixed execution/learning separate.
-cuts = [(740,'setup'),(912,'sense'),(935,'world'),(939,'sense'),
+cuts = [(740,'world'),(742,'setup'),(746,'world'),(747,'setup'),(912,'sense'),(935,'world'),(939,'sense'),
         (957,'world'),(981,'sense'),(1012,'feedback'),(1021,'world'),
-        (1025,'sense'),(1120,'plan'),(1865,'execute_feedback'),
+        (1025,'sense'),(1120,'plan'),(1865,'mixed'),(1949,'action'),(2178,'outcome'),(2329,'mixed'),
         (2353,'world'),(2354,'physiology'),(2355,'feedback'),
         (2363,'audit'),(2371,'day_end'),(2457,None)]
 names = list(dict.fromkeys(name for _,name in cuts[:-1]))
@@ -28,7 +28,8 @@ include("integrations/lightweight_julia/run.jl")
 for trial in 0:3
     GC.gc()
     println("TRIAL ",trial)
-    native_main(["trial$trial","--days","1","--seed","20261005"])
+    native_main(["trial$trial","--days","1","--seed","20261005",ARGS...])
+    flush(stdout)
     info = JSON3.read(read("trial$trial/summary.json",String)).measurement
     println("CALL ",info.call_seconds," GC ",info.gc_seconds," RSS ",info.process_peak_rss_bytes)
 end
@@ -44,7 +45,7 @@ with tempfile.TemporaryDirectory() as directory:
     (root/source).write_text(''.join(lines))
     (root/'measure.jl').write_text(runner)
     print('PHASE_ORDER',','.join(names),'thinking,total',flush=True)
-    proc = subprocess.Popen(['julia','--threads=1','--startup-file=no','--project='+str(Path.cwd()),'measure.jl'],cwd=root,stdout=subprocess.PIPE,text=True)
+    proc = subprocess.Popen(['julia','--threads=1','--startup-file=no','--project='+str(Path.cwd()),'measure.jl',*sys.argv[1:]],cwd=root,stdout=subprocess.PIPE,text=True)
     rows=[]
     for line in proc.stdout:
         if line.startswith('PHASE_NS '):
