@@ -109,7 +109,7 @@ function deer_food(grass,forage::IslandForage,k,i)
     (amount=food.amount,value=food_value,quality=food_value/food.amount)
 end
 
-allocate_forage!(herd,forage::IslandForage)=allocate_forage!(herd,forage.acorns)
+allocate_forage!(herd,forage::IslandForage,pickups=nothing)=allocate_forage!(herd,forage.acorns,pickups)
 function record_forage_intake!(forage::IslandForage,i,k,taken)
     taken>0 || return 0.
     patch=get(forage.acorns.patches,k,nothing)

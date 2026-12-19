@@ -65,6 +65,7 @@
 
 | 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
 |---|---|---|
+| 季節島のドングリ共有 | 2026-12-20、[島の1日](../src/lw/simulation/island_day.jl)に `gathering` と `request_pickups` を渡すと、同じ地面の落果を鹿の採食と人の手拾いに[配分](../src/lw/world/island_acorns.jl)。既定は無効。 | [段階3](../experiments/island_lw/README.md#shared-acorns)で364日目の鹿の採食に人2人の要求を重ねて確認。人の要求は試験入力。自律探索・採取判断、果実と魚の共有は未接続。 |
 | 季節島の人と鹿の視覚 | 2026-12-20、[LW.island_encounters](../src/lw/perception/island_encounters.jl)で同じ秒の開始位置と注視方向を使い、遮蔽、昼夜、焚火・松明を両方向に適用。 | [段階2の局所試験](../experiments/island_lw/README.md#encounters)で東部に静止した人4人を配置。364日目に2人と鹿3頭で相互視認、391日目に進入なし。通常の生活ループ、注意・種の認識、鹿の反応、資源移転は未接続。 |
 | 季節島の時計と日境界 | 2026-12-20、[共通時計](../src/lw/simulation/clock.jl)は通常の人間LWと[季節島の1日](../src/lw/simulation/island_day.jl)で使用。島の通算日と参加後の日数を分け、日初に気象・植生・落果、各秒に鹿の行動、日末に草・季節記憶・繁殖・落果残量を更新する。 | [段階1](../experiments/island_lw/README.md#clock-391)で同じ391日末を再現。島上での人の身体・研修の実行、採取や取引は未接続。 |
 | 季節島の人間用観測範囲 | 2026-12-20、[LW.island_observation_window](../src/lw/world/island_window.jl) が継続中の島の日末状態から東部の地形・障害物・植生・落果・鹿を読み出す。日中は `district_deer` で生きた鹿の位置を取り直せる。 | [段階0の局所試験](../experiments/island_lw/README.md#window-390)で、観測の有無による391日末の保存内容と乱数の一致を確認。 |

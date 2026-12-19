@@ -574,7 +574,8 @@ place_checks maps participating animal IDs to individual FeedingCheck states."""
 function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick),on_choice=nothing,
                silhouette_scale=1.,flight_mode=:legacy,island=nothing,migration=nothing,rut=nothing,
                encounters=nothing,stag_drive_active=true,metabolism=nothing,stag_appetite=nothing,
-               shore_response=default_shore_response,place_arrivals=nothing,place_checks=nothing)
+               shore_response=default_shore_response,place_arrivals=nothing,place_checks=nothing,
+               allocate_meal! = allocate_forage!)
     isfinite(silhouette_scale) && silhouette_scale>0 || throw(ArgumentError("invalid silhouette scale"))
     flight_mode in (:legacy,:ready,:sync) || throw(ArgumentError("invalid flight mode"))
     a=herd.animals
@@ -615,7 +616,9 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
         end
         plan
     end
-    allocate_forage!(herd,forage)
+    # All plans used the same stocks. A joined island can settle simultaneous
+    # ground claims here, before any animal records its actual intake.
+    allocate_meal!(herd,forage)
     for i in eachindex(plans)
         plans[i]===nothing || execute!(herd,i,plans[i],island,migration,encounters,metabolism)
     end

@@ -132,23 +132,33 @@ function deer_food(grass,forage,k)
 end
 
 allocate_forage!(herd,::Nothing)=H.allocate_grass!(herd.world,herd.demand,herd.ratio,herd.active)
-function allocate_forage!(herd,forage)
+function allocate_forage!(herd,forage,pickups=nothing)
     # Allocate a mixed bite in proportion to visible mass. All animals here
     # get the same composition. Stop at their combined single-bite demand.
     for k in herd.active
-        taken=allocate_ground_food!(herd.world,forage,k,herd.demand[k])
+        taken=allocate_ground_food!(herd.world,forage,k,herd.demand[k],pickups)
         herd.ratio[k]=taken/herd.demand[k]
     end
 end
 
-function allocate_ground_food!(w,forage,k,demand)
+ground_demand(herd,forage,k)=herd.demand[k]
+acorn_fraction(grass,nuts)=grass+nuts>0 ? nuts/(grass+nuts) : 0.
+
+function allocate_ground_food!(w,forage,k,demand,pickups=nothing)
     patch=get(forage.patches,k,nothing)
     available=patch===nothing ? 0. : patch.remaining
     supply=w.grass[k]+available
     taken=min(demand,supply)
-    fraction=supply>0 ? available/supply : 0.
+    fraction=acorn_fraction(w.grass[k],available)
     nuts=min(available,taken*fraction)
     grass=min(w.grass[k],taken-nuts)
+    if pickups!==nothing && haskey(pickups,k)
+        # The human share is debited separately. Keep the planned grass
+        # component, and trace only the nuts that actually entered a bite.
+        nuts=min(nuts,available-pickups[k])
+        taken=grass+nuts
+        fraction=acorn_fraction(grass,nuts)
+    end
     if patch!==nothing
         patch.fraction=fraction
         patch.remaining-=nuts
@@ -209,8 +219,8 @@ function deer_ration_energy(a,forage)
     (sum(a.digested)+nuts*(DEER_AUTUMN.relative_energy-1))*BODY.yield*DEER_NUTRITION.yield_multiplier
 end
 
-function acorn_balance(forage)
+function acorn_balance(forage;picked=0.)
     remaining=sum(p->p.remaining,values(forage.patches);init=0.)
-    @assert forage.fallen≈forage.lost+forage.eaten+remaining
+    @assert picked>=0 && forage.fallen≈forage.lost+forage.eaten+remaining+picked
     (;fallen=forage.fallen,lost=forage.lost,eaten=forage.eaten,remaining)
 end

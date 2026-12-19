@@ -107,11 +107,12 @@ function request_portions!(forage::BrowseForage,k,plan)
     ledger=get!(BrowsePatch,forage.patches,k)
     ledger.demand=ledger.demand.+plan.portions
 end
-function allocate_forage!(herd,forage::BrowseForage)
+ground_demand(herd,forage::BrowseForage,k)=herd.demand[k]>0 ? forage.patches[k].demand[1] : 0.
+function allocate_forage!(herd,forage::BrowseForage,pickups=nothing)
     for k in herd.active
         ledger=forage.patches[k]
         demand=ledger.demand
-        ground=allocate_ground_food!(herd.world,forage.ground.acorns,k,demand[1])
+        ground=allocate_ground_food!(herd.world,forage.ground.acorns,k,demand[1],pickups)
         extras=min.(exposed_browse(forage,k),Base.tail(demand))
         ledger.eaten=ledger.eaten.+extras
         taken=(ground,extras...)
