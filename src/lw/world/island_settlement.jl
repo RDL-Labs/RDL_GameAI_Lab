@@ -32,14 +32,14 @@ function island_cell_from_district(land,p)
     i+(j-1)*land.island_n
 end
 
-function district_obstacles(land,source)
+function district_obstacles(land,source;origin=land.origin)
     cfg=ISLAND_DISTRICT
     rng=Random.Xoshiro(land.seed)
     home_x,home_z=cfg.local_home
     obstacles=[(x=home_x,z=home_z+cfg.tower_offset,radius=cfg.tower_radius,height=cfg.tower_height,
         color="ochre",solid=true,kind=WorldFeatures.OTHER,world_id=0,food_index=0)]
     for circle in source.obstacles
-        x,z=circle.x-land.origin[1],circle.z-land.origin[2]
+        x,z=circle.x-origin[1],circle.z-origin[2]
         k=district_cell(land,(x,z))
         k==0 && continue
         hypot(x-home_x,z-home_z)>cfg.clearing+circle.radius ||
@@ -103,6 +103,18 @@ function district_clay_sites(scene)
     sites
 end
 
+function district_camp_features()
+    cfg=ISLAND_DISTRICT
+    x,z=cfg.local_home
+    facilities=[(id=1,x=x-cfg.equipment_offset,z=z,radius=.5,height=1.,work_radius=cfg.work_radius,
+        color="brown",processing_kinds=[RDLBody.RAW_ACORN,RDLBody.FISH_FOOD]),
+        (id=2,x=x+cfg.equipment_offset,z=z,radius=.4,height=.6,work_radius=cfg.work_radius,
+        color="grey",processing_kinds=Int[],accepts_waste=true)]
+    fire=(x=x,z=z,radius=cfg.fire_radius,height=cfg.fire_height,color="orange",solid=false,
+        light_source=cfg.fire_light)
+    (;facilities,fire)
+end
+
 """Build a JSON-compatible inland human scene on the seasonal deer island."""
 function island_settlement(;seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed,
         anchor=ISLAND_DISTRICT.anchor,side=ISLAND_DISTRICT.side,first_day=1)
@@ -115,12 +127,7 @@ function island_settlement(;seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed,
     production=[district_production(island,island_cell_from_district(land,(f.x,f.z)),f,i)
                 for (i,f) in enumerate(food)]
     x,z=cfg.local_home
-    facilities=[(id=1,x=x-cfg.equipment_offset,z=z,radius=.5,height=1.,work_radius=cfg.work_radius,
-        color="brown",processing_kinds=[RDLBody.RAW_ACORN,RDLBody.FISH_FOOD]),
-        (id=2,x=x+cfg.equipment_offset,z=z,radius=.4,height=.6,work_radius=cfg.work_radius,
-        color="grey",processing_kinds=Int[],accepts_waste=true)]
-    fire=(x=x,z=z,radius=cfg.fire_radius,height=cfg.fire_height,color="orange",solid=false,
-        light_source=cfg.fire_light)
+    (;facilities,fire)=district_camp_features()
     positions=[[x+cfg.spawn_radius*cospi(2i/length(IDS)),z+cfg.spawn_radius*sinpi(2i/length(IDS))]
                for i in 0:length(IDS)-1]
     scene=(name="lw_island_settlement",landscape=merge(land,(production=production,)),

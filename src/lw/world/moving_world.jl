@@ -21,8 +21,9 @@ function ground_clear(ground::DistrictGround,point,margin)
     west,east,south,north=ground.extent
     west+margin<=point[1]<=east-margin && south+margin<=point[2]<=north-margin
 end
+const HUMAN_COLLISION_RADIUS=.2 # LW units, also used at placement.
 function movement_clear(w,origin,endpoint,ground)
-    margin=.2 # Existing human collision radius in LW units.
+    margin=HUMAN_COLLISION_RADIUS
     ground_clear(ground,endpoint,margin) &&
         !any(o->segment_hit(origin,endpoint,o,margin),w.obstacles)
 end

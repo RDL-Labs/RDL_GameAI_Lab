@@ -1,7 +1,7 @@
 # Run only with a trusted, matching six-zone checkpoint and its days.jsonl.
 using Test, SHA
 include("../deer_herd/island_forage.jl")
-include("../../src/lw/LW.jl")
+isdefined(@__MODULE__,:LW) || include("../../src/lw/LW.jl")
 
 # Compare fresh serialisations in THIS Julia process. The original file may
 # have been written with different dictionary layouts in another process.

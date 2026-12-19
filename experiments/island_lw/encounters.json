@@ -1,0 +1,443 @@
+{
+    "layout": {
+        "origin": [
+            888,
+            128
+        ],
+        "positions": {
+            "npc_b": [
+                0,
+                11
+            ],
+            "npc_a": [
+                5,
+                6
+            ],
+            "npc_d": [
+                0,
+                1
+            ],
+            "npc_c": [
+                -5,
+                6
+            ]
+        },
+        "yaw": {
+            "npc_b": 0,
+            "npc_a": 90,
+            "npc_d": 180,
+            "npc_c": -90
+        },
+        "fire": {
+            "x": 0,
+            "z": 6,
+            "radius": 1.2,
+            "height": 6,
+            "color": "orange",
+            "solid": false,
+            "light_source": 16
+        },
+        "houses": [
+            {
+                "id": "house:npc_a",
+                "owner": "npc_a",
+                "x": -4,
+                "z": 2,
+                "radius": 0.6,
+                "height": 0.4,
+                "entrance": [
+                    -3.5757359312880714,
+                    2.4242640687119286
+                ],
+                "rest_position": [
+                    -4,
+                    2
+                ],
+                "storage_owner": "npc_a"
+            },
+            {
+                "id": "house:npc_b",
+                "owner": "npc_b",
+                "x": -2,
+                "z": 2,
+                "radius": 0.6,
+                "height": 0.4,
+                "entrance": [
+                    -1.7316718427000253,
+                    2.5366563145999494
+                ],
+                "rest_position": [
+                    -2,
+                    2
+                ],
+                "storage_owner": "npc_b"
+            },
+            {
+                "id": "house:npc_c",
+                "owner": "npc_c",
+                "x": 0,
+                "z": 2,
+                "radius": 0.6,
+                "height": 0.4,
+                "entrance": [
+                    0,
+                    2.6
+                ],
+                "rest_position": [
+                    0,
+                    2
+                ],
+                "storage_owner": "npc_c"
+            },
+            {
+                "id": "house:npc_d",
+                "owner": "npc_d",
+                "x": 2,
+                "z": 2,
+                "radius": 0.6,
+                "height": 0.4,
+                "entrance": [
+                    1.7316718427000253,
+                    2.5366563145999494
+                ],
+                "rest_position": [
+                    2,
+                    2
+                ],
+                "storage_owner": "npc_d"
+            }
+        ],
+        "torches": [
+            {
+                "id": "camp_torch:common:1",
+                "x": 2.5,
+                "z": 6,
+                "radius": 0.08,
+                "height": 1.4,
+                "color": "orange",
+                "solid": false,
+                "light_source": 0.04
+            },
+            {
+                "id": "camp_torch:common:3",
+                "x": -2.5,
+                "z": 6,
+                "radius": 0.08,
+                "height": 1.4,
+                "color": "orange",
+                "solid": false,
+                "light_source": 0.04
+            },
+            {
+                "id": "camp_torch:common:4",
+                "x": 0,
+                "z": 3.5,
+                "radius": 0.08,
+                "height": 1.4,
+                "color": "orange",
+                "solid": false,
+                "light_source": 0.04
+            },
+            {
+                "id": "camp_torch:npc_a",
+                "x": -3.5757359312880714,
+                "z": 2.9192388155425117,
+                "radius": 0.08,
+                "height": 1.4,
+                "color": "orange",
+                "solid": false,
+                "light_source": 0.04
+            },
+            {
+                "id": "camp_torch:npc_b",
+                "x": -1.8881966011250106,
+                "z": 3.006230589874905,
+                "radius": 0.08,
+                "height": 1.4,
+                "color": "orange",
+                "solid": false,
+                "light_source": 0.04
+            },
+            {
+                "id": "camp_torch:npc_c",
+                "x": -0.35,
+                "z": 2.95,
+                "radius": 0.08,
+                "height": 1.4,
+                "color": "orange",
+                "solid": false,
+                "light_source": 0.04
+            },
+            {
+                "id": "camp_torch:npc_d",
+                "x": 1.2620975674250696,
+                "z": 2.6931810730249346,
+                "radius": 0.08,
+                "height": 1.4,
+                "color": "orange",
+                "solid": false,
+                "light_source": 0.04
+            }
+        ],
+        "facilities": [
+            {
+                "id": 1,
+                "x": -0.8,
+                "z": 6,
+                "radius": 0.5,
+                "height": 1,
+                "work_radius": 2.1,
+                "color": "brown",
+                "processing_kinds": [
+                    3,
+                    5
+                ]
+            },
+            {
+                "id": 2,
+                "x": 0.8,
+                "z": 6,
+                "radius": 0.4,
+                "height": 0.6,
+                "work_radius": 2.1,
+                "color": "grey",
+                "processing_kinds": [
+                ],
+                "accepts_waste": true
+            }
+        ],
+        "tower": {
+            "x": 0,
+            "z": 8,
+            "radius": 0.3,
+            "height": 12,
+            "color": "ochre",
+            "solid": true,
+            "kind": 3,
+            "world_id": 0,
+            "food_index": 0
+        },
+        "original_solids": 44
+    },
+    "static_probe": {
+        "day": 354,
+        "deer": 14,
+        "point": [
+            10.416829342660094,
+            8.829969873413148
+        ],
+        "actor": "npc_a",
+        "assumed_deer_gaze": "west",
+        "assumed_light": 1,
+        "human_view": {
+            "right": -2.8299698734131478,
+            "moving": null,
+            "distance": 6.1115276005209545,
+            "height": 0.12,
+            "forward": 5.416829342660094,
+            "appearance": "long_legged_four_footed_body"
+        },
+        "deer_view": {
+            "height": 0.17,
+            "appearance": "upright_two_legged_body",
+            "forward": 5.416829342660094,
+            "right": -2.829969873413148,
+            "distance": 6.1115276005209545,
+            "moving": null
+        }
+    },
+    "attention_run": false,
+    "species_recognition_run": false,
+    "runs": [
+        {
+            "input_sha": "3b8529e8d39acec92fefc17a4f59420ea37b64c8af9d93e5ca1a80efec915936",
+            "digest": null,
+            "day": 364,
+            "alive": 15,
+            "ticks": 17280,
+            "occupied": 15224,
+            "near": 11681,
+            "human_sees": 10379,
+            "deer_sees": 8155,
+            "mutual": 8151,
+            "mutual_seconds": 4198,
+            "peak_pairs": 3,
+            "visible_motion": 404,
+            "by_pair": [
+                {
+                    "actor": "npc_d",
+                    "deer": 13,
+                    "near": 809,
+                    "human_sees": 809,
+                    "deer_sees": 8,
+                    "visible_motion": 17,
+                    "mutual": 8,
+                    "first_mutual": 1165,
+                    "last_mutual": 1173,
+                    "nearest": {
+                        "sec": 1169,
+                        "actor": "npc_d",
+                        "deer": 13,
+                        "gap": 6.752125141037516,
+                        "human_sees": true,
+                        "deer_sees": true,
+                        "visible_motion": true,
+                        "point": [
+                            -3.6142633146421304,
+                            -4.703358187301845
+                        ],
+                        "gaze": 3.061542425177777,
+                        "illumination": 1
+                    }
+                },
+                {
+                    "actor": "npc_d",
+                    "deer": 14,
+                    "near": 101,
+                    "human_sees": 32,
+                    "deer_sees": 25,
+                    "visible_motion": 20,
+                    "mutual": 25,
+                    "first_mutual": 1854,
+                    "last_mutual": 1878,
+                    "nearest": {
+                        "sec": 1872,
+                        "actor": "npc_d",
+                        "deer": 14,
+                        "gap": 7.045093904545798,
+                        "human_sees": true,
+                        "deer_sees": true,
+                        "visible_motion": true,
+                        "point": [
+                            -5.70007299276142,
+                            -3.140352159063312
+                        ],
+                        "gaze": 1.543957327071377,
+                        "illumination": 1
+                    }
+                },
+                {
+                    "actor": "npc_d",
+                    "deer": 15,
+                    "near": 1799,
+                    "human_sees": 566,
+                    "deer_sees": 290,
+                    "visible_motion": 41,
+                    "mutual": 286,
+                    "first_mutual": 1892,
+                    "last_mutual": 2242,
+                    "nearest": {
+                        "sec": 1982,
+                        "actor": "npc_d",
+                        "deer": 15,
+                        "gap": 6.552297675354647,
+                        "human_sees": true,
+                        "deer_sees": true,
+                        "visible_motion": true,
+                        "point": [
+                            -4.883399430861914,
+                            -3.3686399285264343
+                        ],
+                        "gaze": 2.390250455041415,
+                        "illumination": 1
+                    }
+                },
+                {
+                    "actor": "npc_c",
+                    "deer": 14,
+                    "near": 4077,
+                    "human_sees": 4077,
+                    "deer_sees": 3521,
+                    "visible_motion": 122,
+                    "mutual": 3521,
+                    "first_mutual": 2098,
+                    "last_mutual": 6168,
+                    "nearest": {
+                        "sec": 3030,
+                        "actor": "npc_c",
+                        "deer": 14,
+                        "gap": 2.6250454742620786,
+                        "human_sees": true,
+                        "deer_sees": true,
+                        "visible_motion": true,
+                        "point": [
+                            -7.203731015772746,
+                            4.573664362057428
+                        ],
+                        "gaze": 2.5724227690783352,
+                        "illumination": 1
+                    }
+                },
+                {
+                    "actor": "npc_c",
+                    "deer": 15,
+                    "near": 2241,
+                    "human_sees": 2241,
+                    "deer_sees": 1852,
+                    "visible_motion": 75,
+                    "mutual": 1852,
+                    "first_mutual": 2252,
+                    "last_mutual": 4446,
+                    "nearest": {
+                        "sec": 3080,
+                        "actor": "npc_c",
+                        "deer": 15,
+                        "gap": 4.319235247056055,
+                        "human_sees": true,
+                        "deer_sees": true,
+                        "visible_motion": true,
+                        "point": [
+                            -7.484990661678125,
+                            2.4672086771528825
+                        ],
+                        "gaze": 2.6856279479800182,
+                        "illumination": 1
+                    }
+                },
+                {
+                    "actor": "npc_c",
+                    "deer": 13,
+                    "near": 2654,
+                    "human_sees": 2654,
+                    "deer_sees": 2459,
+                    "visible_motion": 129,
+                    "mutual": 2459,
+                    "first_mutual": 3021,
+                    "last_mutual": 5669,
+                    "nearest": {
+                        "sec": 5225,
+                        "actor": "npc_c",
+                        "deer": 13,
+                        "gap": 2.8430387338729974,
+                        "human_sees": true,
+                        "deer_sees": true,
+                        "visible_motion": true,
+                        "point": [
+                            -7.7837148226906265,
+                            6.577755162880152
+                        ],
+                        "gaze": -1.0281136811955545,
+                        "illumination": 1
+                    }
+                }
+            ]
+        },
+        {
+            "input_sha": "f7b43bc4e478c08688c6846e793cd0f58295520a344fa614a6aaff07a383cf54",
+            "digest": "c8dbd8e115bb10a56c1e112279136976e56fa13be5425b4e98d157066a6a754f",
+            "day": 391,
+            "alive": 12,
+            "ticks": 17280,
+            "occupied": 0,
+            "near": 0,
+            "human_sees": 0,
+            "deer_sees": 0,
+            "mutual": 0,
+            "mutual_seconds": 0,
+            "peak_pairs": 0,
+            "visible_motion": 0,
+            "by_pair": [
+            ]
+        }
+    ]
+}
