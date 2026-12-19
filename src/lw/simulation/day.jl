@@ -12,6 +12,7 @@ include("../configured_paths/sleep_repair_local.jl")
 include("../configured_paths/body_appraisal_local.jl")
 include("../configured_paths/activity_capacity_lw.jl")
 include("checkpoint.jl")
+include("clock.jl")
 include("../observation/home_activity.jl")
 include("../observation/predictability_activity.jl")
 include("physiology.jl")
@@ -737,9 +738,10 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
     focus_positions=copy(w.positions)
     wildlife_previous_positions=wildlife===nothing ? Tuple{Float64,Float64}[] : collect(zip(wildlife.animals.x,wildlife.animals.z))
     for sec in start_sec:days*div(clock.day_us,1_000_000)-1
-        now=sec*1_000_000;w.seconds=sec
-        visual_illumination=AmbientVision.illumination(sec;day_seconds=clock.day_us/1e6,night_start=clock.phase_boundaries_us[3]/1e6)
-        if processing_teaching && now<clock.day_us && any(a->configured_processing_teaching_active(mb_maps[a]),IDS)
+        tick_time=lw_tick_time(clock,world_offset+sec*1_000_000,world_offset)
+        now=tick_time.now_us;w.seconds=sec
+        visual_illumination=tick_time.illumination
+        if processing_teaching && tick_time.first_day && any(a->configured_processing_teaching_active(mb_maps[a]),IDS)
             now>=PROCESSING_TEACHING_RULES.attention_seconds*1_000_000 && configured_processing_teacher_start!(processing_teacher,now)
             configured_processing_teacher_tick!(processing_teacher,now)
         end
@@ -751,7 +753,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 mb_maps[a]["collapse_gate"]["active"]=false
             end
         end
-        paused_ids=post_return_idle ? Set(a for a in IDS if !(a in collapsed_ids) && !tasting_pending(a) && (!trade_idle || configured_trade_idle_ready!(mb_maps[a],incidental_items[a],items,w,a,now,clock.day_us;social_notice=relations!==nothing && (get(relations[a],"aid_delivery",nothing)!==nothing || configured_social_notice(w,a,answered[a])))) && configured_post_return_idle!(mb_maps[a],now,clock.day_us,bounds[3];pending=haskey(pending,a),observing=configured_observation_enabled && now<clock.day_us,require_meal=post_return_meal)) : ()
+        paused_ids=post_return_idle ? Set(a for a in IDS if !(a in collapsed_ids) && !tasting_pending(a) && (!trade_idle || configured_trade_idle_ready!(mb_maps[a],incidental_items[a],items,w,a,now,clock.day_us;social_notice=relations!==nothing && (get(relations[a],"aid_delivery",nothing)!==nothing || configured_social_notice(w,a,answered[a])))) && configured_post_return_idle!(mb_maps[a],now,clock.day_us,bounds[3];pending=haskey(pending,a),observing=configured_observation_enabled && tick_time.first_day,require_meal=post_return_meal)) : ()
         if fishing_rod_item_id!==nothing && post_return_idle
             # Returning the borrowed tool is an outstanding home chore, even
             # when an older input enables immediate post-return suspension.
@@ -875,7 +877,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         sleeping_ids=get(spec,:sleep_external_gate,true) ? Tuple(a for a in IDS if !haskey(pending,a) && configured_sleep_gate_active(learning[a],now,clock.day_us)) : ()
         sleeping_ids=Tuple(a for a in IDS if a in sleeping_ids || a in capacity_sleep_ids)
-        focus_phase=mod(now,clock.day_us)<bounds[1] ? "orientation" : mod(now,clock.day_us)<bounds[2] ? "exploration" : mod(now,clock.day_us)<bounds[3] ? "return" : "night"
+        focus_phase=tick_time.phase
         focused_ids=String[]
         motion_objects=Any[]
         wildlife_motion_samples=wildlife_motion_objects(wildlife,wildlife_previous_positions)
@@ -954,22 +956,22 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 ground_continuity && !goal_arrival_enabled && update_structures!(ground_models[a]["structures"],(rho_profile=="off" ? local_structures(view,lateral_views[a]) : rho_map(view,lateral_views[a],rho_profile=="home-distance" ? home_distance_profile!(mb_maps[a]["home_distance"],get(ground_receipts,a,nothing)) : rho_profile)),get(ground_receipts,a,nothing))
             end
         end
-        day=div(now,clock.day_us);local_us=mod(now,clock.day_us)
-        if local_us==0
-            one_day_tasting && !processing_teaching && day==0 && (replenished+=configured_one_day_tasting_supply!(mb_maps,foods,stores,replenishments,now;shared_stores))
-            processing_teaching && day==0 && (replenished+=configured_processing_teaching_supply!(foods,w,cargo,replenishments,now))
+        day=tick_time.participant_days;local_us=tick_time.local_us
+        if tick_time.opens_day
+            one_day_tasting && !processing_teaching && tick_time.first_day && (replenished+=configured_one_day_tasting_supply!(mb_maps,foods,stores,replenishments,now;shared_stores))
+            processing_teaching && tick_time.first_day && (replenished+=configured_processing_teaching_supply!(foods,w,cargo,replenishments,now))
             get(spec,:configured_tasting_training,false) && configured_tasting_ready!(mb_maps,day,now)
             personal_supply=get(spec,:personal_food_supply,nothing)
             get(spec,:configured_tasting_training,false) && (personal_supply=configured_tasting_supply(personal_supply,day))
             replenished+=configured_personal_food_supply!(foods,stores,replenishments,personal_supply,day,now;shared_stores)
             push!(day_starts,physical())
-            if day>0 || world_offset>0
+            if tick_time.world_day>1
                 day>0 && (learning=Dict(a=>sleeper(day) for a in IDS))
-                if renewable_food && mod(div(world_offset,clock.day_us)+day,regrowth_days)==0
+                if renewable_food && mod(tick_time.world_day-1,regrowth_days)==0
                     old_stock=foods===nothing ? nothing : copy(stock)
-                    added=district ? district_replenish!(stock,spec.food,land,div(world_offset,clock.day_us)+day) :
+                    added=district ? district_replenish!(stock,spec.food,land,tick_time.world_day-1) :
                         food_season===nothing ? replenish_food!(stock,spec.food;capacity=regrowth_capacity) :
-                        seasonal_replenish_food!(stock,spec.food,food_season,div(world_offset,clock.day_us)+day;capacity=regrowth_capacity)
+                        seasonal_replenish_food!(stock,spec.food,food_season,tick_time.world_day-1;capacity=regrowth_capacity)
                     replenished+=added
                     if foods!==nothing
                         for i in eachindex(stock);foods.added[foods.site_kinds[i]]+=stock[i]-old_stock[i];end
@@ -979,14 +981,14 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
             end
         end
         # 暫定固定の初日展示。通常の認知対象だけが近接視認し、行動は上書きしない。
-        if spoilage_teaching && day==0
+        if spoilage_teaching && tick_time.first_day
             for a in thinking_ids
                 configured_food_spoilage_tick!(mb_maps[a],processing_teacher["food_spoilage_display"],
                     w,a,yaw,now;visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
             end
         end
         teaching_views=processing_teaching ? Dict{String,Any}() : nothing
-        if processing_teaching && day==0
+        if processing_teaching && tick_time.first_day
             teaching_speech=alphabet_trade_language ? configured_alphabet_teacher_emit!(processing_teacher,now) : nothing
             for a in IDS
                 if configured_processing_teaching_active(mb_maps[a]) && a in thinking_ids
@@ -1008,7 +1010,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 end
             end
         end
-        phase=local_us<bounds[1] ? "orientation" : local_us<bounds[2] ? "exploration" : local_us<bounds[3] ? "return" : "night"
+        phase=tick_time.phase
         if food_body
             for a in (thinking_ids...,focused_ids...)
                 physical_body_demand=guts!==nothing && guts[a].macro_body!==nothing ?
@@ -1154,7 +1156,7 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 processing_teacher,social_training_frame,yaw[a],now;participating=a in social_training_participants,
                 camp_inside=camp_inside(a),visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
             mb_simulation && mb_search_resistance_observe!(mb_maps[a],moves[a],landmarks[a],search_receipt,now;rho=get(rho_baselines,a,rho_profile))
-            observing=configured_observation_enabled && now<clock.day_us
+            observing=configured_observation_enabled && tick_time.first_day
             food_targets=acorn_quest ? configured_acorn_quest_food_targets(mb_maps[a]["training_quest"],moves[a]["visible"]) : moves[a]["visible"]
             if mb_simulation && !acorn_quest && !fishing_lesson_active
                 cast=foods===nothing ? nothing : get(get(foods.game.fishing,a,D()),"active",nothing)
@@ -2259,9 +2261,9 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
                 bt=get(plan,"bundle_trace",nothing);refs=bt===nothing ? String[] : bt["contributors"]
                 use_trail!(trails[a],a,op,get(plan,"trail_trace",nothing),get(plan,"method",nothing),status,plan["trail_parent"].energy,plan["trail_parent"].H,refs)
             end
-            configured_observation_enabled && now<clock.day_us && configured_observation_record!(observation_states[a],mb_maps[a],w.positions[a],action,now,clock.day_us)
+            configured_observation_enabled && tick_time.first_day && configured_observation_record!(observation_states[a],mb_maps[a],w.positions[a],action,now,clock.day_us)
             goal_arrival_enabled && action in ("pickup","recover","fish") && status in ("picked_up","recovered") && goal_arrival_update!(mb_maps[a]["goal_arrival"]["food"],nothing,nothing,0.,now+1_000_000;completed=true)
-            configured_camp_experience && now<clock.day_us && configured_camp_place_rest!(mb_maps[a]["place_mb"],observation_states[a]["camp_landmark"],loops[a]["home"],plan,status,homes[a]!==nothing && homes[a]["distance"]<=1.25,now)
+            configured_camp_experience && tick_time.first_day && configured_camp_place_rest!(mb_maps[a]["place_mb"],observation_states[a]["camp_landmark"],loops[a]["home"],plan,status,homes[a]!==nothing && homes[a]["distance"]<=1.25,now)
             counts[a][action]=get(counts[a],action,0)+1
             if symbol_requested_enabled && get(plan,"configured_rule",nothing)=="symbol_requested_meeting"
                 configured_symbol_requested_runtime_receipt!(incidental_items[a],plan,status,now)
@@ -2368,16 +2370,16 @@ function lw_day(spec,clock;days=1,basic_loop=false,landmark_routes=false,harvest
         end
         predictability_diagnostics && predictability_activity_tick!(storage_stats["predictability_activity"],w.positions,spec.home,camp_radius,
             w.inventory,plans,phase,now,clock.day_us;collapsed=collapsed_ids,sleeping=sleeping_ids,paused=paused_ids,house_paused=house_paused_ids,focused=focused_ids)
-        if mod(now+1_000_000,clock.day_us)==0
-            if processing_teaching && now+1_000_000==clock.day_us
+        if tick_time.closes_day
+            if processing_teaching && tick_time.first_day
                 configured_processing_teacher_close!(processing_teacher,now+1_000_000)
                 foreach(a->configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now+1_000_000,"day_ended";close=true),IDS)
             end
-            one_day_tasting && now+1_000_000==clock.day_us && foreach(m->configured_one_day_tasting_close!(m,now+1_000_000),values(mb_maps))
+            one_day_tasting && tick_time.first_day && foreach(m->configured_one_day_tasting_close!(m,now+1_000_000),values(mb_maps))
             foods!==nothing && (shared=food_expire_fish!(foods,w,cargo,food,stock,stores,shared,div(now+1_000_000,clock.day_us)))
             for a in IDS
                 (a in collapsed_ids || configured_collapse_active(w.bodies[a];enabled=get(spec,:collapse_cognition_gate,true))) && continue
-                configured_observation_enabled && now+1_000_000==clock.day_us && configured_observation_finish!(observation_states[a],mb_maps[a])
+                configured_observation_enabled && tick_time.first_day && configured_observation_finish!(observation_states[a],mb_maps[a])
                 !(a in sleeping_ids) && integrate(a,now+1_000_000,observe(w,a))
                 cycle=learning[a]["sleep"]["cycle"]
                 relations===nothing && (states[a]=consolidate_social(states[a],merge(copy(cycle),D("formation_us"=>now+1_000_000)),a))

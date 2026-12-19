@@ -179,22 +179,25 @@ function migration_pull(migration,i,origin,obs,feeding,att,current_cell;food=obs
     gain.*(lesson.+recalled)
 end
 
+function finish_migration_day!(trial::MigrationRun)
+    pasture=trial.island_run.pasture
+    migration=trial.migration
+    season=configured_deer_season(pasture.first_day+pasture.elapsed_days)
+    if season!=migration.season
+        for memory in migration.memory
+            finish_season!(memory,migration.season)
+        end
+        migration.season=season
+    end
+    migration.lesson=configured_deer_guide(migration.guide,pasture.elapsed_days,season)
+    # Once training ends, even the coordinates disappear from the run.
+    migration.lesson===nothing && (migration.guide=nothing)
+    nothing
+end
+
 function step!(trial::MigrationRun;kwargs...)
     run=trial.island_run
-    migration=trial.migration
-    observations=step!(run;migration,kwargs...)
-    if iszero(mod(run.herd.tick,ISLAND_YEAR.seconds))
-        pasture=run.pasture
-        season=configured_deer_season(pasture.first_day+pasture.elapsed_days)
-        if season!=migration.season
-            for memory in migration.memory
-                finish_season!(memory,migration.season)
-            end
-            migration.season=season
-        end
-        migration.lesson=configured_deer_guide(migration.guide,pasture.elapsed_days,season)
-        # Once training ends, even the coordinates disappear from the run.
-        migration.lesson===nothing && (migration.guide=nothing)
-    end
+    observations=step!(run;migration=trial.migration,kwargs...)
+    iszero(mod(run.herd.tick,ISLAND_YEAR.seconds)) && finish_migration_day!(trial)
     observations
 end

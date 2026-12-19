@@ -1,0 +1,92 @@
+{
+  "input_sha": "f7b43bc4e478c08688c6846e793cd0f58295520a344fa614a6aaff07a383cf54",
+  "baseline": "c8dbd8e115bb10a56c1e112279136976e56fa13be5425b4e98d157066a6a754f",
+  "shared": "c8dbd8e115bb10a56c1e112279136976e56fa13be5425b4e98d157066a6a754f",
+  "passive": {
+    "digest": "c8dbd8e115bb10a56c1e112279136976e56fa13be5425b4e98d157066a6a754f",
+    "seconds": 17280,
+    "samples": [
+      {
+        "sec": 0,
+        "phase": "orientation",
+        "illumination": 1.0,
+        "sampled": 15
+      },
+      {
+        "sec": 1,
+        "phase": "orientation",
+        "illumination": 1.0,
+        "sampled": 15
+      },
+      {
+        "sec": 59,
+        "phase": "orientation",
+        "illumination": 1.0,
+        "sampled": 15
+      },
+      {
+        "sec": 60,
+        "phase": "exploration",
+        "illumination": 1.0,
+        "sampled": 15
+      },
+      {
+        "sec": 8639,
+        "phase": "exploration",
+        "illumination": 1.0,
+        "sampled": 15
+      },
+      {
+        "sec": 8640,
+        "phase": "return",
+        "illumination": 1.0,
+        "sampled": 15
+      },
+      {
+        "sec": 11519,
+        "phase": "return",
+        "illumination": 1.0,
+        "sampled": 15
+      },
+      {
+        "sec": 11520,
+        "phase": "night",
+        "illumination": 0.0,
+        "sampled": 0
+      },
+      {
+        "sec": 17278,
+        "phase": "night",
+        "illumination": 0.0,
+        "sampled": 0
+      },
+      {
+        "sec": 17279,
+        "phase": "night",
+        "illumination": 0.0,
+        "sampled": 0
+      }
+    ],
+    "next_clock_only": {
+      "world_us": 6756480000000,
+      "world_day": 392,
+      "now_us": 17280000000,
+      "participant_days": 1,
+      "local_us": 0,
+      "opens_day": true,
+      "closes_day": false,
+      "first_day": false,
+      "phase": "orientation",
+      "illumination": 1.0
+    }
+  },
+  "day": 391,
+  "alive": 12,
+  "deaths": [],
+  "acorns": {
+    "fallen": 641375.9999995015,
+    "lost": 332846.6438376538,
+    "eaten": 13392.842732320129,
+    "remaining": 295136.5134301803
+  }
+}

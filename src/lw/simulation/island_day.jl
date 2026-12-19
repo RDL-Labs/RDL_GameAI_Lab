@@ -1,0 +1,67 @@
+# World time owns the boundaries. Old experimental saves were written under
+# Main.LWGrazing; pass their DeerHerd module explicitly, keeping all object
+# identities intact. The island advances even if nobody is observing.
+"""Run the next complete seasonal day with the six-zone ecology settings.
+
+Pass the original joined_day for passive human sampling at the start of
+each second. Supply the saved acorn_decay and place_checks on every resume.
+No human actions, facilities or district replenishment are applied.
+"""
+function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=false,
+        clock=native_clock(),joined_day=nothing,observe=nothing,ecology=LWGrazing.DeerHerd)
+    run isa ecology.BreedingRun && model isa Union{ecology.IslandMetabolism,ecology.BrowseMetabolism} ||
+        throw(ArgumentError("load the seasonal run and metabolism with their original module"))
+    island=run.trial.island_run
+    ground=ecology.ground_forage(model.forage)
+    vegetation=ground.vegetation
+    island.herd.world===island.pasture.world && ground.world===island.herd.world &&
+        vegetation.map===island.pasture.map || throw(ArgumentError("mixed island states"))
+    acorn_decay===nothing || acorn_decay isa ecology.AcornDecay ||
+        throw(ArgumentError("acorn history belongs to another module"))
+    seconds=ecology.ISLAND_YEAR.seconds
+    clock.day_us==seconds*1_000_000 &&
+        length(clock.phase_boundaries_us)==4 && issorted(clock.phase_boundaries_us) &&
+        first(clock.phase_boundaries_us)>=0 && last(clock.phase_boundaries_us)==clock.day_us &&
+        clock.phase_boundaries_us[3]==clock.day_us*AmbientVision.RULE.night_fraction ||
+        throw(ArgumentError("human and seasonal clocks disagree"))
+    day isa Int && day>0 && island.pasture.first_day==1 &&
+        day-1==run.elapsed==island.pasture.elapsed_days==vegetation.day==ground.acorns.day &&
+        island.herd.tick==run.elapsed*seconds ||
+        throw(ArgumentError("expected the preceding completed island day"))
+    if whole_herd
+        !isnothing(place_checks) && issetequal(keys(place_checks),eachindex(run.life)) ||
+            throw(ArgumentError("missing feeding-site state"))
+    end
+    if observe!==nothing
+        joined_day isa Int && 1<=joined_day<=day || throw(ArgumentError("specify the original entry day"))
+    end
+    joined_us=observe===nothing ? 0 : (joined_day-1)*clock.day_us
+    ecology.prepare_forage_day!(ground,day;acorn_decay)
+    settings=(;flight_mode=:sync,metabolism=model,place_checks,
+        stag_drive_active=ecology.configured_deer_stag_drive_active(run.elapsed;seasonal=true),
+        stag_appetite=ecology.early_stag_appetite(run))
+    island_seconds!(ecology.breeding_second!,run,settings,clock,joined_us,observe,seconds)
+    ecology.finish_breeding_day!(run,model)
+    acorn_decay===nothing || ecology.reconcile_acorn_falls!(ground.acorns,acorn_decay)
+    if whole_herd
+        for i in eachindex(run.life)
+            get!(ecology.FeedingCheck,place_checks,i)
+        end
+    end
+    @assert day==run.elapsed==island.pasture.elapsed_days==vegetation.day==ground.acorns.day
+    (;day,tick=island.herd.tick,alive=count(island.herd.alive),
+        nutrition=ecology.deer_body_balance(run,model),acorns=ecology.acorn_balance(ground.acorns))
+end
+
+# The observer receives only the time at the start of the second. Its result
+# is ignored. A single shared tick advances all animals, even with no observer.
+function island_seconds!(step_second!::F,run,settings,clock,joined_us,observe,seconds) where F
+    herd=run.trial.island_run.herd
+    first_tick=herd.tick
+    for tick in first_tick:first_tick+seconds-1
+        @assert herd.tick==tick
+        stamp=lw_tick_time(clock,tick*1_000_000,joined_us)
+        observe===nothing || observe(stamp)
+        step_second!(run;settings...,light=stamp.illumination)
+    end
+end

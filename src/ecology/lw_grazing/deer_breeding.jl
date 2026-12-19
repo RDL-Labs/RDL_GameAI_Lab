@@ -254,17 +254,35 @@ function finish_deer_day!(run,metabolism=nothing)
     run
 end
 
+# A shared world owns both day boundaries. Only this part runs once per
+# second, including the original pre-movement contact sample and digestion.
+function breeding_second!(run::BreedingRun;metabolism=nothing,kwargs...)
+    island=run.trial.island_run
+    if !isempty(run.receptive) && iszero(island.herd.tick%DEER_LIFE.sample_seconds)
+        sample_deer_contacts!(run)
+    end
+    step!(island.herd;island=island.pasture.map,migration=run.trial.migration,
+        rut=run.rut,encounters=run.encounters,metabolism,kwargs...)
+end
+
+function finish_breeding_day!(run::BreedingRun,metabolism)
+    island=run.trial.island_run
+    island.herd.tick==(run.elapsed+1)*ISLAND_YEAR.seconds && island.pasture.elapsed_days==run.elapsed ||
+        throw(ArgumentError("island day already closed or incomplete"))
+    finish_pasture_day!(island.pasture,deer_forage(metabolism))
+    finish_migration_day!(run.trial)
+    finish_deer_day!(run,metabolism)
+end
+
+# Compatibility entry for the original single-second deer experiments.
 function step!(run::BreedingRun;metabolism=nothing,kwargs...)
     herd=run.trial.island_run.herd
     if iszero(herd.tick%ISLAND_YEAR.seconds)
         prepare_forage_day!(deer_forage(metabolism),run.elapsed+1)
     end
-    if !isempty(run.receptive) && iszero(herd.tick%DEER_LIFE.sample_seconds)
-        sample_deer_contacts!(run)
-    end
-    observations=step!(run.trial;rut=run.rut,encounters=run.encounters,metabolism,kwargs...)
+    observations=breeding_second!(run;metabolism,kwargs...)
     if iszero(herd.tick%ISLAND_YEAR.seconds)
-        finish_deer_day!(run,metabolism)
+        finish_breeding_day!(run,metabolism)
     end
     observations
 end
