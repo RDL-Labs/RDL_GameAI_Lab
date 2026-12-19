@@ -10,8 +10,9 @@ const LIFE_CONFIG=(days=1,seed=20261007,learning="full",food="finite",hazards="o
 const LIFE_COURSE=(configured_tasting_one_day=true,configured_processing_teaching=true,
     configured_camp_landmark=true,configured_camp_experience=true,
     food_aroma=true,macronutrient_body=true,sleep_external_gate=true)
-# Around the non-solid fire landmark, within normal personal storage reach.
-const LIFE_STARTS=((.65,6.85),(-.65,6.85),(-.65,5.15),(.65,5.15))
+# Local LW coordinates around the non-solid fire. Keep B/C in place and
+# move A/D west so both the teacher and the workshop fit in near vision.
+const LIFE_STARTS=((0.,6.85),(-.65,6.85),(-.65,5.15),(0.,5.15))
 
 function island_first_life(source,output)
     ispath(output) && error("choose a new directory")
