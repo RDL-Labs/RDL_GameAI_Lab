@@ -114,6 +114,10 @@ function island_vegetation(;side=ISLAND_TERRAIN.side,seed=ISLAND_TERRAIN.seed,
                            weather_seed=ISLAND_WATER.seed,first_day=1,moving_clouds=false,
                            seasonal_weather=false)
     island,world=island_base_world(side,seed)
+    island_vegetation(island,world;weather_seed,first_day,moving_clouds,seasonal_weather)
+end
+
+function island_vegetation(island,world;weather_seed,first_day,moving_clouds=false,seasonal_weather=false)
     land=Int32[k for k in eachindex(world.material) if world.material[k] ∉ (H.WATER,H.OCEAN)]
     cells=fill(MeadowCell(0.,0.,0.,0.,0.),length(world.grass))
     cells[land].=Ref(MeadowCell(0.,ISLAND_WATER.initial_fill*ISLAND_WATER.soil_limit,0.,0.,0.))

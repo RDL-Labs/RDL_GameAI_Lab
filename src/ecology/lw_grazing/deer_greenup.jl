@@ -63,28 +63,41 @@ end
 function record_forage_intake!(forage::GreenForage,i,k,taken)
     taken>0 || return 0.
     stage=forage.stage[k]
-    memory=forage.intake[i][stage]
+    record_grass_intake!(forage.intake[i][stage],stage,taken,forage.taste)
+end
+function record_grass_intake!(memory,stage,taken,taste)
     memory.gut+=taken
     memory.consumed+=taken
-    memory.tasted+=taken*(forage.taste ? GRASS_STAGE[stage].taste : 1.)
+    memory.tasted+=taken*(taste ? GRASS_STAGE[stage].taste : 1.)
     # Place memory receives this bite once. Later digestion updates the cue,
     # never the place the animal happens to occupy while ruminating.
     taken*grass_expectation(memory)
 end
 
 function chew_forage_share!(forage::GreenForage,i,coarse)
+    chew_grasses!(forage.intake[i],coarse)
+end
+function chew_grasses!(portions,coarse)
     coarse>0 || return
     fraction=min(1.,RUMEN.chew/coarse)
-    for memory in forage.intake[i]
+    for memory in portions
         memory.rumen.fine+=fraction*max(0.,memory.gut-memory.rumen.fine)
     end
 end
 
 function digest!(animals,i,rumen,model::GreenMetabolism)
     forage=model.forage
+    grass=digest_grasses!(forage.intake[i],forage.nutrition)
+    animals.gut[i]=grass.gut
+    animals.digested[i]+=grass.digested
+    rumen.fine=grass.fine
+    rumen.downstream=grass.downstream
+    feed_deer_body!(model.bodies[i],grass.equivalent)
+end
+function digest_grasses!(portions,nutrition)
     gut=fine=downstream=digested=equivalent=0.
-    for (stage,memory) in pairs(forage.intake[i])
-        profile=GRASS_STAGE[forage.nutrition ? stage : MATURE_GRASS]
+    for (stage,memory) in pairs(portions)
+        profile=GRASS_STAGE[nutrition ? stage : MATURE_GRASS]
         memory.gut,portion=digest_rumen!(memory.gut,memory.rumen,profile.fermentation)
         memory.digested+=portion
         recovered=portion*profile.yield
@@ -95,11 +108,7 @@ function digest!(animals,i,rumen,model::GreenMetabolism)
         fine+=memory.rumen.fine
         downstream+=memory.rumen.downstream
     end
-    animals.gut[i]=gut
-    animals.digested[i]+=digested
-    rumen.fine=fine
-    rumen.downstream=downstream
-    feed_deer_body!(model.bodies[i],equivalent)
+    (;gut,fine,downstream,digested,equivalent)
 end
 
 function deer_ration_energy(animals,forage::GreenForage)

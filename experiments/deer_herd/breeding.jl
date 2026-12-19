@@ -23,7 +23,7 @@ function family_frame!(buffer,herd)
 end
 
 function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,early_stag=false,
-                       stop_winter_pull=false)
+                       stop_winter_pull=false,after_tick=nothing)
     herd=run.trial.island_run.herd
     a=herd.animals
     before=copy(herd.alive)
@@ -34,6 +34,7 @@ function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,earl
         frames===nothing || !iszero(tick%FAMILY_SAMPLE) || family_frame!(frames,herd)
         place_arrivals===nothing || configured_check_winter_arrivals!(run,place_arrivals,tick)
         Deer.step!(run;flight_mode=:sync,stag_drive_active,metabolism,stag_appetite,place_arrivals)
+        after_tick===nothing || after_tick(herd)
     end
     n=length(run.life)
     @assert run.trial.island_run.pasture.elapsed_days==run.elapsed
@@ -56,6 +57,7 @@ function breeding_day!(run,frames=nothing;seasonal=false,metabolism=nothing,earl
     detail=(;row...,nutrition,bodies)
     forage=Deer.deer_forage(metabolism)
     forage===nothing && return detail
+    forage isa Deer.IslandForage && (forage=forage.acorns)
     @assert forage.day==run.elapsed
     if early_stag
         detail=(;detail...,stag_fat_reference=stag_appetite.params.fat_reference,

@@ -337,10 +337,11 @@ function seasonal_herd(positions,mothers;seed,habitat_seed=ISLAND_TERRAIN.seed,
     SeasonalHerd(herd,start_pasture(island,herd.world,first_day))
 end
 
-function step!(run::SeasonalHerd;kwargs...)
-    observations=step!(run.herd;island=run.pasture.map,kwargs...)
+finish_pasture_day!(pasture,forage)=advance_pasture!(pasture)
+function step!(run::SeasonalHerd;metabolism=nothing,kwargs...)
+    observations=step!(run.herd;island=run.pasture.map,metabolism,kwargs...)
     if iszero(mod(run.herd.tick,ISLAND_YEAR.seconds))
-        advance_pasture!(run.pasture)
+        finish_pasture_day!(run.pasture,deer_forage(metabolism))
     end
     observations
 end

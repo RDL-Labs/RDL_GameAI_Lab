@@ -180,12 +180,14 @@ function feed_deer_ration!(m::AutumnMetabolism,i,digested)
     intake=m.forage.intake[i]
     intake.gut,nuts=digest_rumen!(intake.gut,intake.rumen)
     intake.digested+=nuts
-    body=m.bodies[i]
+    feed_mixed_ration!(m.bodies[i],max(0.,digested-nuts),nuts)
+end
+function feed_mixed_ration!(body,digested,nuts)
     iszero(nuts) && return feed_deer_body!(body,digested)
     cfg=DEER_AUTUMN
     grass=DEER_NUTRITION
     yield_E=BODY.yield*grass.yield_multiplier
-    grass_E=max(0.,digested-nuts)*yield_E
+    grass_E=digested*yield_E
     nut_E=nuts*yield_E*cfg.relative_energy
     Macronutrients.feed!(body,(grass_E*grass.fast+nut_E*cfg.fast,
         grass_E*grass.amino+nut_E*cfg.amino,grass_E*grass.fat+nut_E*cfg.fat),DEER_MACRO)

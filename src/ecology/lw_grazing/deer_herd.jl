@@ -188,7 +188,9 @@ end
 
 # World -> observations. No access to another animal's destination, hunger,
 # threat memory or perception. Calls reveal neither the source of danger nor ID.
-function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,doe_cues=nothing)
+grass_reader(forage)=H.grass!
+function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,doe_cues=nothing,
+                 read_grass=H.grass!)
     a=herd.animals
     origin=position(a,i)
     factor=AmbientVision.range_factor(:rabbit,light)
@@ -283,7 +285,7 @@ function observe(herd,i,stimulus,light;silhouette_scale=1.,flight_mode=:legacy,d
         end
     end
     scale=1/max(peer_weight,eps())
-    grass=H.grass!(herd.world,a.current_cell[i],herd.tick)
+    grass=read_grass(herd.world,a.current_cell[i],herd.tick)
     runners=runner_sum./(CHOICE.half_support+runner_weight)
     motion=collective ? collective_motion(herd.attention[i].walk_trend,alignment,peer_weight) : nothing
     observed_alignment=motion===nothing ? alignment.*scale : motion.alignment
@@ -416,7 +418,9 @@ function plan!(herd,i,obs,draw,turn;on_choice=nothing,migration=nothing,place_re
     elseif state==H.SEARCH
         # Local traversable grass cells only, using the rabbit observer.
         forage_pull=(0.,0.)
-        for patch in H.observe_neighbors!(herd.world,a,i,herd.tick;obstacle_grid=herd.obstacle_grid)
+        read_grass=grass_reader(forage)
+        for patch in H.observe_neighbors!(herd.world,a,i,herd.tick;obstacle_grid=herd.obstacle_grid,
+                                          read_grass,grass_only=read_grass!==H.grass!)
             patch===nothing && continue
             P.field_factor(patch.direction-herd.gaze[i],true)>0 || continue
             patch_value=deer_food(patch.grass,forage,patch.cell,i).value
@@ -560,7 +564,8 @@ function step!(herd;stimulus=nothing,light=AmbientVision.illumination(herd.tick)
     empty!(herd.active)
     forage=deer_forage(metabolism)
     rut===nothing || sense_rut!(rut,herd)
-    observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale,flight_mode,doe_cues) : nothing for i in eachindex(a.x)]
+    read_grass=grass_reader(forage)
+    observations=[herd.alive[i] ? observe(herd,i,stimulus,light;silhouette_scale,flight_mode,doe_cues,read_grass) : nothing for i in eachindex(a.x)]
     plans=map(eachindex(a.x)) do i
         draw=rand(herd.rng)
         turn=2rand(herd.rng)-1
@@ -607,4 +612,5 @@ include("deer_metabolism.jl")
 include("deer_autumn.jl")
 include("deer_greenup.jl")
 include("island_vegetation.jl")
+include("deer_island_forage.jl")
 end

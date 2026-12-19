@@ -622,6 +622,8 @@ BasicLoopの既定h_mode=:forecast_differenceでは温度1、H減点は既存Met
 
 ### 鹿の若草と食経験（2026-12-19、局所）
 
+[気象連動の鹿](../../experiments/deer_herd/README.md#climate-herd)でも以下の味・学習・発酵を共用する。気象の初期化は従来同様に半年（180日）。混在する草は一口に占める質量比で評価し、食べる。積雪の被覆率が最大のときは従来の `ISLAND_YEAR.snow_loss` により全段階とも4%が当日の供給になる。区画の容量と雪に隠れた在庫は保つ。
+
 [green_metabolism](../../src/ecology/lw_grazing/deer_greenup.jl) を作った場合のみ。[草地比較](../../experiments/deer_herd/README.md#greenup) 用の仮値で、気温から成長段階を決める処理や季節島の既定値は変更しない。
 
 - `GRASS_STAGE` の若草・成熟草・枯草の順に味は1.50・1・0.65、消化済みの単位量あたりの栄養と粗粒・細粒の発酵速度は各1.25・1・0.75倍。短い比較でも区別できるよう成熟草を中心に仮の差を置いた。三栄養素の比、反芻量と通過速度は共通。味の倍率は身体に加算しない。
