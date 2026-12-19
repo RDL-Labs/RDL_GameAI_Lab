@@ -1,6 +1,7 @@
 # Keep the other reaches and their RNG slots in both arms. Only IDs from the
 # north release contribute to the report. Optionally audit the previous run.
 include("island_forage.jl")
+const OPENING_FIELDS="arm,day,id,bank,alive,seconds,full_cover,walked,young,mature,dry,acorns,sasa,twigs,bark,absorbed,spent,sugar,fat,tissue,gut"
 
 function opening_diet(forage,i)
     ground=day_intake(Deer.ground_forage(forage),i)
@@ -8,7 +9,7 @@ function opening_diet(forage,i)
     (ground...,extra...)
 end
 
-function opening_arm!(io,run,model,arm,reference)
+function opening_arm!(io,run,model,arm,reference;after_day=nothing)
     founders=bank_founders()
     ids=findall(f->f.reach==:north,founders)
     herd=run.trial.island_run.herd
@@ -37,6 +38,7 @@ function opening_arm!(io,run,model,arm,reference)
             after_tick=h->mod(h.tick,DAY)==0 || sample!(h))
         @assert row.day==day==ground.vegetation.day && all(iszero,herd.world.updated)
         Deer.acorn_balance(ground.acorns)
+        after_day===nothing || after_day(day,model,ids)
         diet=[opening_diet(model.forage,i).-before[i] for i in eachindex(founders)]
         if reference!==nothing
             expected=reference[day]
@@ -82,7 +84,7 @@ function opening_comparison(path,archive=nothing)
         " | control, all browse, sasa only, wood only ",Deer.DEER_BROWSE," | archive ",archive)
     flush(stdout)
     open(path,"w") do io
-        println(io,"arm,day,id,bank,alive,seconds,full_cover,walked,young,mature,dry,acorns,sasa,twigs,bark,absorbed,spent,sugar,fat,tissue,gut")
+        println(io,OPENING_FIELDS)
         function arm!(arm,build,expected)
             run=breeding_state(:banks;growth=true)
             opening_arm!(io,run,build(run),arm,expected)
@@ -92,7 +94,7 @@ function opening_comparison(path,archive=nothing)
         for (arm,supply) in ((:browse,cfg),(:sasa,merge(cfg,(twigs_per_tree=0.,bark_per_tree=0.))),
                              (:wood,merge(cfg,(sasa_capacity=0.,))))
             GC.gc()
-            treatment=arm!(arm,run->Deer.browse_metabolism(run;supply),nothing)
+            treatment=arm!(arm,run->Deer.browse_metabolism(run;supply,plant_traits=nothing),nothing)
             @assert control==treatment
         end
     end

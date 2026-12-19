@@ -623,5 +623,6 @@ include("deer_autumn.jl")
 include("deer_greenup.jl")
 include("island_vegetation.jl")
 include("deer_island_forage.jl")
+include("deer_plant_digestion.jl")
 include("deer_browse.jl")
 end

@@ -128,6 +128,7 @@ end
 
 island_portions(forage::IslandForage,i)=forage.intake[i]
 island_profiles(::IslandForage)=GRASS_STAGE
+acorn_profile(::IslandForage)=(yield=DEER_AUTUMN.relative_energy,fermentation=1.)
 ground_forage(forage::IslandForage)=forage
 function digest!(animals,i,rumen,m::IslandMetabolism)
     digest_island!(animals,i,rumen,m)
@@ -135,13 +136,14 @@ end
 function digest_island!(animals,i,rumen,m)
     grass=digest_grasses!(island_portions(m.forage,i),true,island_profiles(m.forage))
     nuts=ground_forage(m.forage).acorns.intake[i]
-    nuts.gut,portion=digest_rumen!(nuts.gut,nuts.rumen)
+    nut_profile=acorn_profile(m.forage)
+    nuts.gut,portion=digest_rumen!(nuts.gut,nuts.rumen,nut_profile.fermentation)
     nuts.digested+=portion
     animals.gut[i]=grass.gut+nuts.gut
     animals.digested[i]+=grass.digested+portion
     rumen.fine=grass.fine+nuts.rumen.fine
     rumen.downstream=grass.downstream+nuts.rumen.downstream
-    feed_mixed_ration!(m.bodies[i],grass.equivalent,portion)
+    feed_mixed_ration!(m.bodies[i],grass.equivalent,portion,nut_profile.yield)
 end
 
 function deer_ration_energy(animals,forage::IslandForage)
@@ -162,7 +164,7 @@ function island_ration_energy(animals,forage,extra_eaten)
             @assert p.consumed≈p.gut+p.rumen.downstream+p.digested
         end
         total+=sum(j->portions[j].digested*profiles[j].yield,eachindex(portions))
-        total+=nuts.digested*DEER_AUTUMN.relative_energy
+        total+=nuts.digested*acorn_profile(forage).yield
     end
     @assert sum(p->p.consumed,ground.acorns.intake)≈ground.acorns.eaten
     @assert sum(animals.consumed)≈ground.world.eaten+ground.acorns.eaten+extra_eaten

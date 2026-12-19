@@ -4,11 +4,16 @@
 # above grass until four grass-cover thresholds (mm water equivalent).
 const DEER_BROWSE=(clump_lw=16.,forest_bias=.35,open_bias=-.25,sasa_capacity=1.5,
     buried_mm=4ISLAND_WATER.snow_cover_mm,twigs_per_tree=8.,bark_per_tree=6.)
-# Game contrasts relative to mature grass. These are outcomes, not priors.
+# Taste is unchanged. The old yield and fermentation are only for replay.
 const BROWSE_PROFILE=(
     (taste=1.05,yield=1.00,fermentation=.95), # sasa
     (taste=.85,yield=.90,fermentation=.85),   # twigs
     (taste=.40,yield=.55,fermentation=.55))  # bark
+
+function plant_diet(::Nothing)
+    leaves=map(p->(;p.yield,p.fermentation),(GRASS_STAGE...,BROWSE_PROFILE...))
+    (leaves=leaves,acorns=(yield=DEER_AUTUMN.relative_energy,fermentation=1.))
+end
 
 # Only materialise a ledger when the first grazing request arrives. A thaw
 # exposes more of the original stock. A second snowy day cannot respawn it.
@@ -20,6 +25,7 @@ end
 struct BrowseForage
     ground::IslandForage
     supply::typeof(DEER_BROWSE)
+    digestion::typeof(plant_diet(PlantTraits.FORAGE))
     sasa::Vector{Float32}
     patches::Dict{Int,BrowsePatch}
     intake::Vector{NTuple{3,GrassExperience}}
@@ -31,11 +37,12 @@ struct BrowseMetabolism
 end
 
 function browse_metabolism(run;weather_seed=ISLAND_WATER.seed,clump_seed=ISLAND_TERRAIN.seed,
-                           supply=DEER_BROWSE)
+                           supply=DEER_BROWSE,plant_traits=PlantTraits.FORAGE)
     cfg=supply
     cfg.clump_lw>0 && cfg.buried_mm>0 &&
         min(cfg.sasa_capacity,cfg.twigs_per_tree,cfg.bark_per_tree)>=0 ||
         throw(ArgumentError("invalid deer browse supply"))
+    digestion=plant_diet(plant_traits)
     base=island_metabolism(run;weather_seed)
     ground=base.forage
     world=ground.world
@@ -49,7 +56,8 @@ function browse_metabolism(run;weather_seed=ISLAND_WATER.seed,clump_seed=ISLAND_
         z=div(k-1,world.nx)/span
         sasa[k]=cfg.sasa_capacity*clamp(island_noise(noise,x,z)+bias,0.,1.)
     end
-    forage=BrowseForage(ground,cfg,sasa,Dict{Int,BrowsePatch}(),[grass_experiences() for _ in base.bodies])
+    forage=BrowseForage(ground,cfg,digestion,sasa,Dict{Int,BrowsePatch}(),
+                        [grass_experiences() for _ in base.bodies])
     BrowseMetabolism(base.bodies,base.initial,forage)
 end
 
@@ -121,7 +129,8 @@ function take_forage!(forage::BrowseForage,i,k,plan,ratio)
     sum(portions),bite_value
 end
 
-island_profiles(::BrowseForage)=(GRASS_STAGE...,BROWSE_PROFILE...)
+island_profiles(forage::BrowseForage)=forage.digestion.leaves
+acorn_profile(forage::BrowseForage)=forage.digestion.acorns
 island_portions(forage::BrowseForage,i)=(forage.ground.intake[i]...,forage.intake[i]...)
 function chew_forage_share!(forage::BrowseForage,i,coarse)
     chew_forage_share!(forage.ground,i,coarse)

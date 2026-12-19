@@ -140,6 +140,71 @@ end
     @test Deer.exposed_browse(forage,k)==(supply[1],0.,0.)
 end
 
+@testset "Composition, rather than food label, sets yield and fermentation" begin
+    traits=Deer.PlantTraits.FORAGE
+    mature=traits.mature
+    @test_throws ArgumentError Deer.PlantTraits.matter(;mature...,cellulose=.95)
+    @test_throws ArgumentError Deer.PlantTraits.matter(;mature...,nitrogen=-.1)
+    @test_throws ArgumentError Deer.PlantTraits.matter(;mature...,resistance=NaN)
+    @test_throws ArgumentError Deer.plant_diet(merge(traits,(sasa=merge(mature,(woodiness=.9,)),)))
+    profile(;kwargs...)=Deer.plant_digestion(Deer.PlantTraits.matter(;mature...,kwargs...))
+    @test profile()==(yield=1.,fermentation=1.)
+    @test profile(woodiness=.25).yield<1
+    @test profile(woodiness=.25).fermentation<1
+    @test profile(cellulose=.60).yield<1
+    @test profile(cellulose=.60).fermentation<1
+    @test profile(nitrogen=.95).yield>1
+    @test profile(nitrogen=.95).fermentation>1
+    @test profile(resistance=.80).yield==1
+    @test profile(resistance=.80).fermentation<1
+    @test profile(cellulose=0.,woodiness=1.).yield==0
+    @test profile(cellulose=1.,woodiness=0.).yield>0
+    @test Deer.plant_digestion(traits.young).yield>1>Deer.plant_digestion(traits.bark).yield
+    shared=Deer.plant_diet(merge(traits,(bark=traits.sasa,acorns=traits.sasa)))
+    @test shared.leaves[4]==shared.leaves[6]==shared.acorns
+end
+
+@testset "Independent sources in one stomach, including a synthetic acorn meal" begin
+    run,model=small_climate_trial(Deer.browse_metabolism)
+    herd=run.trial.island_run.herd
+    animals=herd.animals
+    forage=model.forage
+    ground=forage.ground
+    k=animals.current_cell[1]
+    Deer.prepare_forage_day!(forage,1)
+    dose=Deer.BODY.bite
+    ground.world.grass[k]=0.
+    ground.vegetation.cells[k]=Deer.MeadowCell(0.,0.,0.,0.,0.)
+    forage.sasa[k]=1.
+    ground.acorns.patches[k]=Deer.AcornPatch(0.,1.,0.)
+    ground.acorns.fallen=1.
+    food=Deer.deer_food(0.,forage,k,1)
+    @test food.shares[2]≈1/(1+Deer.DEER_AUTUMN.relative_energy)
+    plan=Deer.forage_plan(forage,(;request=dose),food)
+    herd.demand[k]=dose
+    push!(herd.active,k)
+    Deer.request_portions!(forage,k,plan)
+    Deer.allocate_forage!(herd,forage)
+    taken,_=Deer.take_forage!(forage,1,k,plan,herd.ratio[k])
+    animals.consumed[1]=animals.gut[1]=taken
+    @test taken≈dose
+    @test model.bodies[1].ingested==0
+    sasa=forage.intake[1][1]
+    nuts=ground.acorns.intake[1]
+    @test iszero(sasa.yield_difference)
+    Deer.digest!(animals,1,herd.rumens[1],model)
+    profile=Deer.plant_digestion(Deer.PlantTraits.FORAGE.sasa)
+    nut_profile=Deer.plant_digestion(Deer.PlantTraits.FORAGE.acorns)
+    @test sasa.digested≈sasa.consumed*Deer.RUMEN.coarse_fermentation*profile.fermentation
+    @test nuts.digested≈nuts.consumed*Deer.RUMEN.coarse_fermentation*nut_profile.fermentation
+    @test sasa.yield_difference≈sasa.digested*(profile.yield-1)
+    @test all(p->p.digested==0,forage.intake[2])
+    credit=(sasa.digested*profile.yield+nuts.digested*nut_profile.yield)*Deer.BODY.yield
+    @test model.bodies[1].ingested≈credit*Deer.DEER_NUTRITION.yield_multiplier
+    @test Deer.deer_ration_energy(animals,forage)≈model.bodies[1].ingested
+    @test Deer.acorn_balance(ground.acorns).eaten≈nuts.consumed
+end
+
 @testset "Browse shares the rumen and persists across a restart" begin
     run,model=small_climate_trial(Deer.browse_metabolism)
     herd=run.trial.island_run.herd
@@ -153,6 +218,7 @@ end
         snapshot_climate(out,run,model)
         saved=deserialize(joinpath(out,"day-1.jls"))
         @test saved.model.forage.ground.world===saved.run.trial.island_run.herd.world
+        @test saved.model.forage.digestion==Deer.plant_diet(Deer.PlantTraits.FORAGE)
         @test advance!(run,model)==advance!(saved.run,saved.model)
         @test herd.rng==saved.run.trial.island_run.herd.rng
         @test keys(forage.patches)==keys(saved.model.forage.patches)
