@@ -1,12 +1,14 @@
 # Windows PowerShell 7. Plot the actual north-up rasters and the full-grid means.
-param([Parameter(Mandatory)][string]$Directory,[string]$BaselineDirectory)
+param([Parameter(Mandatory)][string]$Directory,[string]$BaselineDirectory,[switch]$ThreeYears)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $root = (Resolve-Path -LiteralPath $Directory).Path
-$year = Get-Content -LiteralPath (Join-Path $root 'year.json') -Raw -Encoding utf8 | ConvertFrom-Json
-$rows = @(Import-Csv -LiteralPath (Join-Path $root 'daily.csv') | Where-Object region -eq 'island')
+if ($ThreeYears -and $BaselineDirectory) { throw 'Choose one comparison' }
+$first = if ($ThreeYears) { Join-Path $root 'year1' } else { $root }
+$year = Get-Content -LiteralPath (Join-Path $first 'year.json') -Raw -Encoding utf8 | ConvertFrom-Json
+$rows = @(Import-Csv -LiteralPath (Join-Path $first 'daily.csv') | Where-Object region -eq 'island')
 $size = [int]$year.pixels
-$stream = [IO.File]::OpenRead((Join-Path $root 'young.u8'))
+$stream = [IO.File]::OpenRead((Join-Path $first 'young.u8'))
 if ($stream.Length -ne $size*$size*$year.trial.days -or $rows.Count -ne 360 -or $size%4) {
     $stream.Dispose()
     throw 'Expected a complete 360 day square raster'
@@ -21,7 +23,7 @@ function Write-MeadowText($text,$x,$y,$em,$ink,$family='Yu Gothic',$bold=$true) 
     $font.Dispose()
 }
 
-$sheet = [Drawing.Bitmap]::new(1616,1280)
+$sheet = [Drawing.Bitmap]::new(1616,(1280+392*[int]$ThreeYears.IsPresent))
 $g = [Drawing.Graphics]::FromImage($sheet)
 $g.Clear((Get-MeadowColor '#F7F6F0'))
 $g.TextRenderingHint = 'AntiAliasGridFit'
@@ -48,8 +50,24 @@ $labels = @('南部の春','東部の春','北部の春','山地の春','夏の�
 $heading = '季節島を移る若草'
 $filename = 'greenup.png'
 $baseline = $null
+$years = @()
 $bytes = [byte[]]::new($size*$size)
 try {
+    if ($ThreeYears) {
+        $heading = '季節島の若草　3年間の比較'
+        $filename = 'weather-years.png'
+        $days = @(46,136,226,316)*3
+        $labels = @(foreach ($id in 1..3) { foreach ($name in '春','夏','秋','冬') { "${id}年目　$name" } })
+        $years += [PSCustomObject]@{Read=$stream; Rows=$rows; Ink='#13735C'; Style='Solid'}
+        foreach ($id in 2..3) {
+            $folder = Join-Path $root "year$id"
+            $daily = @(Import-Csv -LiteralPath (Join-Path $folder 'daily.csv') | Where-Object region -eq 'island')
+            $rasters = Get-Item -LiteralPath (Join-Path $folder 'young.u8')
+            if ($rasters.Length -ne $stream.Length -or $daily.Count -ne $rows.Count) { throw 'Incomplete year' }
+            $years += [PSCustomObject]@{Read=$rasters.OpenRead(); Rows=$daily
+                Ink=@('#B95820','#425FA6')[$id-2]; Style=@('Dash','Dot')[$id-2]}
+        }
+    }
     if ($BaselineDirectory) {
         $before = Get-Content -LiteralPath (Join-Path $BaselineDirectory 'year.json') -Raw | ConvertFrom-Json
         $previous = @(Import-Csv -LiteralPath (Join-Path $BaselineDirectory 'daily.csv') | Where-Object region -eq 'island')
@@ -87,6 +105,11 @@ try {
             $source = $baseline
             $amount = $previous[$day-1].exposed
         }
+        if ($ThreeYears) {
+            $record = $years[[math]::Floor($j/4)]
+            $source = $record.Read
+            $amount = $record.Rows[$day-1].exposed
+        }
         $source.Position = ($day-1)*$bytes.Length
         $source.ReadExactly($bytes)
         $lock = $surface.LockBits([Drawing.Rectangle]::new(0,0,$size,$size),'WriteOnly',$surface.PixelFormat)
@@ -97,6 +120,7 @@ try {
         Write-MeadowText $labels[$j] ($x+10) ($y+36) 23 '#FCF8ED'
         Write-MeadowText ('全島 {0:F3}' -f [double]$amount) ($x+232) ($y+334) 21 '#ECF3E9'
     }
+    if ($ThreeYears) { $g.TranslateTransform(0,392) }
     Write-MeadowText '全島平均の推移' 32 931 28 '#163A37'
     Write-MeadowText ('{0:N0} 区画　　{1} × {1} LW' -f $year.land,$year.side) 1132 936 22 '#4B625D'
     $g.SmoothingMode = 'AntiAlias'
@@ -129,17 +153,33 @@ try {
         Write-MeadowText '移動雲' 676 935 22 '#13735C'
         $oldLine.Dispose()
     }
-    $g.DrawLines($line,$points)
-    foreach ($day in @($year.peaks[0].first_day,$year.peaks[0].second_day)) {
-        $p = $points[$day-1]
-        $g.FillEllipse($pointBrush,($p.X-6),($p.Y-6),12,12)
-        Write-MeadowText ('{0}日　{1:F3}' -f $day,[double]$rows[$day-1].exposed) ($p.X-51) ($p.Y-40) 21 '#134C3D'
+    if ($ThreeYears) {
+        for ($j=0; $j -lt 3; $j++) {
+            $record = $years[$j]
+            $pen = [Drawing.Pen]::new((Get-MeadowColor $record.Ink),4)
+            $pen.DashStyle = $record.Style
+            $x = 404+190*$j
+            $g.DrawLine($pen,$x,951,($x+59),951)
+            Write-MeadowText "$($j+1)年目" ($x+74) 935 22 $record.Ink
+            $g.DrawLines($pen,[Drawing.PointF[]]@(foreach ($row in $record.Rows) {
+                [Drawing.PointF]::new((92+1468*([int]$row.day-1)/359),(1210-234*[double]$row.exposed))
+            }))
+            $pen.Dispose()
+        }
+    } else {
+        $g.DrawLines($line,$points)
+        foreach ($day in @($year.peaks[0].first_day,$year.peaks[0].second_day)) {
+            $p = $points[$day-1]
+            $g.FillEllipse($pointBrush,($p.X-6),($p.Y-6),12,12)
+            Write-MeadowText ('{0}日　{1:F3}' -f $day,[double]$rows[$day-1].exposed) ($p.X-51) ($p.Y-40) 21 '#134C3D'
+        }
     }
     $sheet.Save((Join-Path $root $filename),[Drawing.Imaging.ImageFormat]::Png)
     $grid.Dispose()
     $line.Dispose()
     $pointBrush.Dispose()
 } finally {
+    foreach ($record in $years) { if ($record.Read -ne $stream) { $record.Read.Dispose() } }
     if ($baseline) { $baseline.Dispose() }
     $surface.Dispose()
     $g.Dispose()

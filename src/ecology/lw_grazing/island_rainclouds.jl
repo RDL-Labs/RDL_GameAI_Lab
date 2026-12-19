@@ -56,7 +56,7 @@ function drift_cloud(cloud,island)
               cloud.rain,cloud.shade,ridge,cloud.remaining-1)
 end
 
-function advance_clouds!(field,island,sky)
+function move_clouds!(field,island)
     active=field.active
     kept=0
     for cloud in active
@@ -67,6 +67,11 @@ function advance_clouds!(field,island,sky)
         active[kept]=moved
     end
     resize!(active,kept)
+    field
+end
+
+function advance_clouds!(field,island,sky)
+    move_clouds!(field,island)
     enter_cloud!(field,sky.west,true)
     enter_cloud!(field,sky.east,false)
     field

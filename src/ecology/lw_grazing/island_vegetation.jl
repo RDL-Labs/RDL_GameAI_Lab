@@ -34,6 +34,11 @@ function available_grass(cell::MeadowCell)
     (;young=cell.young*exposed,mature=cell.mature*exposed,dry=cell.dry*exposed)
 end
 
+function island_sunlight(day)
+    season_light=(1+cospi(2*(day-ISLAND_YEAR.midpoints[2])/ISLAND_YEAR.days))/2
+    island_mix(ISLAND_WATER.winter_light,1.,season_light)
+end
+
 # One cloud/rain event across the island. The two edges have their own
 # intensity, interpolated continuously. Two random draws per day, even if dry.
 function island_sky(day,rng)
@@ -46,8 +51,7 @@ function island_sky(day,rng)
         cloud=max(0.,1-draw/cfg.wet_probability)
         (;rain=rain_mean*2cloud/cfg.wet_probability,cloud)
     end
-    season_light=(1+cospi(2*(day-ISLAND_YEAR.midpoints[2])/ISLAND_YEAR.days))/2
-    sunlight=island_mix(cfg.winter_light,1.,season_light)
+    sunlight=island_sunlight(day)
     (;date,sunlight,west,east)
 end
 
@@ -94,6 +98,7 @@ end
 end
 
 include("island_rainclouds.jl")
+include("island_seasonal_weather.jl")
 
 mutable struct IslandVegetation{Sky}
     map::IslandMap
@@ -106,13 +111,15 @@ mutable struct IslandVegetation{Sky}
 end
 
 function island_vegetation(;side=ISLAND_TERRAIN.side,seed=ISLAND_TERRAIN.seed,
-                           weather_seed=ISLAND_WATER.seed,first_day=1,moving_clouds=false)
+                           weather_seed=ISLAND_WATER.seed,first_day=1,moving_clouds=false,
+                           seasonal_weather=false)
     island,world=island_base_world(side,seed)
     land=Int32[k for k in eachindex(world.material) if world.material[k] ∉ (H.WATER,H.OCEAN)]
     cells=fill(MeadowCell(0.,0.,0.,0.,0.),length(world.grass))
     cells[land].=Ref(MeadowCell(0.,ISLAND_WATER.initial_fill*ISLAND_WATER.soil_limit,0.,0.,0.))
     # Retain only the original capacity. H.grass! would grow a second crop.
-    clouds=moving_clouds ? MovingClouds(weather_seed) : nothing
+    clouds=seasonal_weather ? SeasonalClouds(weather_seed) :
+           moving_clouds ? MovingClouds(weather_seed) : nothing
     IslandVegetation(island,land,world.capacity,cells,Xoshiro(weather_seed),first_day-1,clouds)
 end
 
@@ -124,9 +131,14 @@ end
     precipitation,light
 end
 
+function vegetation_sky!(field,island,day,rng)
+    sky=island_sky(day,rng)
+    field===nothing || advance_clouds!(field,island,sky)
+    sky
+end
+
 function advance_vegetation!(pasture::IslandVegetation;observe=nothing)
-    sky=island_sky(pasture.day+1,pasture.rng)
-    pasture.clouds===nothing || advance_clouds!(pasture.clouds,pasture.map,sky)
+    sky=vegetation_sky!(pasture.clouds,pasture.map,pasture.day+1,pasture.rng)
     apply_sky!(pasture,sky,pasture.clouds,observe)
 end
 
@@ -135,7 +147,7 @@ function apply_sky!(pasture,sky,field,observe)
     for index in pasture.land
         k=Int(index)
         precipitation,light=local_sky(field,sky,island,k)
-        temperature=island_temperature(island,k,sky.date)
+        temperature=island_temperature(island,k,sky.date)+get(sky,:temperature_delta,0.)
         previous=pasture.cells[k]
         weather=meadow_weather(temperature,precipitation,light,island.surface[k]==H.BANK,previous)
         update=meadow_growth(previous,pasture.capacity[k],weather)

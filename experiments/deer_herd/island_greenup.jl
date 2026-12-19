@@ -123,6 +123,13 @@ function run_vegetation(out;side=Deer.ISLAND_TERRAIN.side,moving_clouds=false,
             end
         end
     end
+    vegetation_report(out,pasture,grid,initial,history,metadata)
+end
+
+function vegetation_report(out,pasture,grid,initial,history,metadata)
+    cfg=VEGETATION_TRIAL
+    side=pasture.map.n*Deer.ISLAND_TERRAIN.cell
+    @assert length(history)==cfg.days
     @assert filesize(joinpath(out,"young.u8"))==cfg.days*grid.side^2
     final=pasture_stock(pasture)
     growth=sum(row->row[1].growth,history)
