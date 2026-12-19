@@ -224,10 +224,13 @@ function island_date(day)
     autumn=island_mix(Float64(i==3),Float64(next==3),weight)
     (;i,next,weight,autumn)
 end
+@inline function island_temperature(island,k,date)
+    temps=island.climate[k]
+    island_mix(temps[date.i],temps[date.next],date.weight)
+end
 @inline function island_weather(island,k,date)
     cfg=ISLAND_YEAR
-    temps=island.climate[k]
-    temperature=island_mix(temps[date.i],temps[date.next],date.weight)
+    temperature=island_temperature(island,k,date)
     snow=1-island_ramp(cfg.snow_full,cfg.snow_free,temperature)
     moisture=island.surface[k]==H.BANK ? cfg.bank_buffer : 0.
     dry=island_ramp(cfg.dry_start,cfg.dry_full,temperature)*(1-moisture)
@@ -307,9 +310,14 @@ function advance_pasture!(pasture)
     pasture
 end
 
-function island_pasture(;side=ISLAND_TERRAIN.side,seed=ISLAND_TERRAIN.seed,first_day=1)
+function island_base_world(side,seed)
     island=island_map(;side,seed)
     w,_=build_habitat(island_scene(island,seed),Point[];seed,obstacle_grid=H.ObstacleGrid())
+    island,w
+end
+
+function island_pasture(;side=ISLAND_TERRAIN.side,seed=ISLAND_TERRAIN.seed,first_day=1)
+    island,w=island_base_world(side,seed)
     start_pasture(island,w,first_day)
 end
 
