@@ -1,0 +1,1103 @@
+{
+    "input_sha": "f7b43bc4e478c08688c6846e793cd0f58295520a344fa614a6aaff07a383cf54",
+    "timing": {
+        "elapsed_s": 1018.5015556,
+        "gc_s": 151.0503967,
+        "bytes": 1677668581339
+    },
+    "day": 391,
+    "tick": 6756480,
+    "deer": 12,
+    "deer_seconds": 0,
+    "matches_deer_only_totals": true,
+    "acorns": {
+        "fallen": 641375.9999995015,
+        "lost": 332846.6438376538,
+        "eaten": 13392.842732320129,
+        "remaining": 295136.5134301803,
+        "picked": 0
+    },
+    "local_food": {
+        "sites": 118,
+        "opening": 148,
+        "remaining": 148,
+        "picked": 0,
+        "unavailable": 0
+    },
+    "supplied": [
+        4,
+        0,
+        8,
+        4,
+        4,
+        0,
+        4,
+        4
+    ],
+    "processed_inputs": [
+        0,
+        0,
+        4,
+        0,
+        4,
+        0,
+        0,
+        0
+    ],
+    "consumed": [
+        4,
+        0,
+        4,
+        8,
+        0,
+        0,
+        8,
+        4
+    ],
+    "food_labels": [
+        "fruit",
+        "meat",
+        "raw_acorn",
+        "acorn_meal",
+        "raw_fish",
+        "spoiled_food",
+        "cooked_fish",
+        "salt_grilled_fish"
+    ],
+    "teacher": "complete",
+    "teacher_position": [
+        -0.4,
+        6.0
+    ],
+    "guide": {
+        "walking_ticks": 76,
+        "reason": null,
+        "stage": 7,
+        "ended_us": 876000000,
+        "ready_us": {
+            "npc_b": 498000000,
+            "npc_a": 498000000,
+            "npc_d": 754000000,
+            "npc_c": 498000000
+        },
+        "regroup_ticks": 4,
+        "departed_us": 755000000,
+        "stops_us": [
+            771000000,
+            792000000,
+            812000000,
+            828000000,
+            848000000,
+            862000000,
+            875000000
+        ],
+        "blocked_ticks": 0,
+        "phase": "returned",
+        "stops": [
+            [
+                2.121320343559643,
+                3.878679656440357
+            ],
+            [
+                3.8890872965260117,
+                2.1109127034739883
+            ],
+            [
+                2.121320343559643,
+                3.878679656440357
+            ],
+            [
+                2.121320343559643,
+                6.707106781186548
+            ],
+            [
+                -0.7071067811865476,
+                3.878679656440357
+            ],
+            [
+                0.7071067811865476,
+                5.292893218813452
+            ],
+            [
+                -0.4,
+                6.0
+            ]
+        ]
+    },
+    "food_messages": [
+        {
+            "sec": 8256,
+            "actor": "npc_c",
+            "target": "npc_d",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 8256,
+            "actor": "npc_d",
+            "target": "npc_c",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 8257,
+            "actor": "npc_c",
+            "target": "npc_d",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 8257,
+            "actor": "npc_d",
+            "target": "npc_c",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 8258,
+            "actor": "npc_c",
+            "target": "npc_d",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 8258,
+            "actor": "npc_d",
+            "target": "npc_c",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 8259,
+            "actor": "npc_c",
+            "target": "npc_d",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 8259,
+            "actor": "npc_d",
+            "target": "npc_c",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 8260,
+            "actor": "npc_c",
+            "target": "npc_d",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 8260,
+            "actor": "npc_d",
+            "target": "npc_c",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 8261,
+            "actor": "npc_c",
+            "target": "npc_d",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 8261,
+            "actor": "npc_d",
+            "target": "npc_c",
+            "action": "give",
+            "status": "transferred"
+        },
+        {
+            "sec": 8262,
+            "actor": "npc_c",
+            "target": "npc_d",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 8263,
+            "actor": "npc_d",
+            "target": "npc_c",
+            "action": "give",
+            "status": "transferred"
+        },
+        {
+            "sec": 9856,
+            "actor": "npc_a",
+            "target": "npc_b",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 9856,
+            "actor": "npc_b",
+            "target": "npc_a",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 9857,
+            "actor": "npc_a",
+            "target": "npc_b",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 9857,
+            "actor": "npc_b",
+            "target": "npc_a",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 9858,
+            "actor": "npc_a",
+            "target": "npc_b",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 9858,
+            "actor": "npc_b",
+            "target": "npc_a",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 9859,
+            "actor": "npc_a",
+            "target": "npc_b",
+            "action": "give",
+            "status": "transferred"
+        },
+        {
+            "sec": 9859,
+            "actor": "npc_b",
+            "target": "npc_a",
+            "action": "refuse",
+            "status": "expressed"
+        },
+        {
+            "sec": 9860,
+            "actor": "npc_a",
+            "target": "npc_b",
+            "action": "request",
+            "status": "expressed"
+        },
+        {
+            "sec": 9861,
+            "actor": "npc_b",
+            "target": "npc_a",
+            "action": "refuse",
+            "status": "expressed"
+        }
+    ],
+    "population": [
+        {
+            "actor": "npc_a",
+            "actions": {
+                "request": 3,
+                "rest": 2942,
+                "eat": 6,
+                "walk": 412,
+                "process_food": 240,
+                "retrieve": 3,
+                "give": 1,
+                "refuse": 1,
+                "scan": 13672
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 339.09407877461103,
+                "amino": 10.23616892574347,
+                "burst": 10,
+                "body_demand": 0.009865687968030659,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 424.16910853213955,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 24.838860831785023
+            },
+            "start": [
+                0,
+                6.85
+            ],
+            "finish": [
+                0.06966991411008938,
+                6.319669914110089
+            ],
+            "distance": 58.24248054674433,
+            "max_radius": 4.303363703808476,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "acorn_meal",
+                "cooked_fish",
+                "fruit",
+                "raw_acorn",
+                "salt_grilled_fish",
+                "cooked_fish"
+            ],
+            "tasting_finished_s": 3457,
+            "processing_stage": "complete",
+            "processing_seen": [
+                "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+            ],
+            "teacher_start_range": 0.9394147114027965,
+            "teacher_visible_ticks": 247,
+            "teacher_missing_ticks": 10,
+            "processing_events": [
+                {
+                    "sec": 257,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processing"
+                },
+                {
+                    "sec": 376,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processed"
+                },
+                {
+                    "sec": 378,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processing"
+                },
+                {
+                    "sec": 497,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+                "raw_acorn",
+                "raw_fish"
+            ],
+            "processing_finished_s": 498,
+            "processing_reason": null,
+            "practice_reviews": [
+            ],
+            "practiced": [
+                "processed",
+                "processed"
+            ],
+            "observed_seconds": 14342,
+            "memory": {
+                "home_nodes": 1,
+                "nodes": 8,
+                "chunks": 0,
+                "edges": 16
+            },
+            "course": {
+                "assembly_seconds": 256,
+                "tour_start_s": 755,
+                "tour_actions": {
+                    "walk": 43,
+                    "scan": 78
+                },
+                "walk_status": {
+                    "performed": 43
+                },
+                "first_blocked_s": null,
+                "views": [
+                    {
+                        "stage": 1,
+                        "sec": 778
+                    },
+                    {
+                        "stage": 2,
+                        "sec": 800
+                    },
+                    {
+                        "stage": 3,
+                        "sec": 814
+                    },
+                    {
+                        "stage": 4,
+                        "sec": 831
+                    },
+                    {
+                        "stage": 5,
+                        "sec": 853
+                    },
+                    {
+                        "stage": 6,
+                        "sec": 868
+                    }
+                ],
+                "guide_unseen_ticks": 151,
+                "tasting_rest_s": 0,
+                "tastings": [
+                    {
+                        "kind": "acorn_meal",
+                        "finished_s": 257
+                    },
+                    {
+                        "kind": "cooked_fish",
+                        "finished_s": 378
+                    },
+                    {
+                        "kind": "fruit",
+                        "finished_s": 878
+                    },
+                    {
+                        "kind": "raw_acorn",
+                        "finished_s": 1857
+                    },
+                    {
+                        "kind": "salt_grilled_fish",
+                        "finished_s": 3457
+                    }
+                ],
+                "place_rest_s": 60,
+                "place_complete": true,
+                "place_members": 5,
+                "place_links": 6,
+                "place_rewards": 1,
+                "place_reward_s": [
+                    939
+                ]
+            },
+            "tour_completed": true,
+            "tour_stage": 6,
+            "home_end_range": 0.3271738848368846,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 2879,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": 14401000000,
+            "sleep_gate_home": true
+        },
+        {
+            "actor": "npc_b",
+            "actions": {
+                "request": 2,
+                "rest": 2941,
+                "eat": 8,
+                "walk": 261,
+                "process_food": 240,
+                "retrieve": 3,
+                "refuse": 3,
+                "scan": 13822
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 397.7528743329559,
+                "amino": 11.871799803113907,
+                "burst": 10,
+                "body_demand": 0.0004891864107269392,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 488.475412064581,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.850737928511197
+            },
+            "start": [
+                -0.65,
+                6.85
+            ],
+            "finish": [
+                -0.5803300858899106,
+                6.319669914110089
+            ],
+            "distance": 63.32234399942316,
+            "max_radius": 4.4112743274155095,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "acorn_meal",
+                "cooked_fish",
+                "fruit",
+                "raw_acorn",
+                "salt_grilled_fish",
+                "cooked_fish",
+                "acorn_meal",
+                "acorn_meal"
+            ],
+            "tasting_finished_s": 3457,
+            "processing_stage": "complete",
+            "processing_seen": [
+                "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+            ],
+            "teacher_start_range": 0.8860022573334672,
+            "teacher_visible_ticks": 247,
+            "teacher_missing_ticks": 10,
+            "processing_events": [
+                {
+                    "sec": 257,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processing"
+                },
+                {
+                    "sec": 376,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processed"
+                },
+                {
+                    "sec": 378,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processing"
+                },
+                {
+                    "sec": 497,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+                "raw_acorn",
+                "raw_fish"
+            ],
+            "processing_finished_s": 498,
+            "processing_reason": null,
+            "practice_reviews": [
+            ],
+            "practiced": [
+                "processed",
+                "processed"
+            ],
+            "observed_seconds": 13844,
+            "memory": {
+                "home_nodes": 1,
+                "nodes": 21,
+                "chunks": 0,
+                "edges": 39
+            },
+            "course": {
+                "assembly_seconds": 256,
+                "tour_start_s": 755,
+                "tour_actions": {
+                    "walk": 46,
+                    "scan": 75
+                },
+                "walk_status": {
+                    "performed": 46
+                },
+                "first_blocked_s": null,
+                "views": [
+                    {
+                        "stage": 1,
+                        "sec": 779
+                    },
+                    {
+                        "stage": 2,
+                        "sec": 801
+                    },
+                    {
+                        "stage": 3,
+                        "sec": 815
+                    },
+                    {
+                        "stage": 4,
+                        "sec": 831
+                    },
+                    {
+                        "stage": 5,
+                        "sec": 853
+                    },
+                    {
+                        "stage": 6,
+                        "sec": 868
+                    }
+                ],
+                "guide_unseen_ticks": 134,
+                "tasting_rest_s": 0,
+                "tastings": [
+                    {
+                        "kind": "acorn_meal",
+                        "finished_s": 257
+                    },
+                    {
+                        "kind": "cooked_fish",
+                        "finished_s": 378
+                    },
+                    {
+                        "kind": "fruit",
+                        "finished_s": 878
+                    },
+                    {
+                        "kind": "raw_acorn",
+                        "finished_s": 1857
+                    },
+                    {
+                        "kind": "salt_grilled_fish",
+                        "finished_s": 3457
+                    }
+                ],
+                "place_rest_s": 60,
+                "place_complete": true,
+                "place_members": 7,
+                "place_links": 6,
+                "place_rewards": 1,
+                "place_reward_s": [
+                    939
+                ]
+            },
+            "tour_completed": true,
+            "tour_stage": 6,
+            "home_end_range": 0.6625495170748695,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 2879,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": 14401000000,
+            "sleep_gate_home": true
+        },
+        {
+            "actor": "npc_c",
+            "actions": {
+                "request": 4,
+                "rest": 2942,
+                "eat": 9,
+                "walk": 252,
+                "process_food": 240,
+                "retrieve": 3,
+                "refuse": 3,
+                "scan": 13827
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 0.9993302085169333,
+                "strain": 0,
+                "damage": 0,
+                "fat": 400,
+                "amino": 11.981657986109877,
+                "burst": 10,
+                "body_demand": 1.4954021026290423e-7,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 495.8586556838819,
+                "incapacitated": false,
+                "tissue": 99.96651042584666,
+                "sugar": 33.91048727192536
+            },
+            "start": [
+                -0.65,
+                5.15
+            ],
+            "finish": [
+                -0.5803300858899106,
+                4.61966991411009
+            ],
+            "distance": 61.05889986228139,
+            "max_radius": 4.482912481799987,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "acorn_meal",
+                "cooked_fish",
+                "fruit",
+                "raw_acorn",
+                "salt_grilled_fish",
+                "cooked_fish",
+                "cooked_fish",
+                "acorn_meal",
+                "acorn_meal"
+            ],
+            "tasting_finished_s": 3458,
+            "processing_stage": "complete",
+            "processing_seen": [
+                "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+            ],
+            "teacher_start_range": 0.8860022573334672,
+            "teacher_visible_ticks": 247,
+            "teacher_missing_ticks": 10,
+            "processing_events": [
+                {
+                    "sec": 257,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processing"
+                },
+                {
+                    "sec": 376,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processed"
+                },
+                {
+                    "sec": 378,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processing"
+                },
+                {
+                    "sec": 497,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+                "raw_acorn",
+                "raw_fish"
+            ],
+            "processing_finished_s": 498,
+            "processing_reason": null,
+            "practice_reviews": [
+            ],
+            "practiced": [
+                "processed",
+                "processed"
+            ],
+            "observed_seconds": 10436,
+            "memory": {
+                "home_nodes": 0,
+                "nodes": 14,
+                "chunks": 0,
+                "edges": 26
+            },
+            "course": {
+                "assembly_seconds": 256,
+                "tour_start_s": 755,
+                "tour_actions": {
+                    "walk": 41,
+                    "scan": 80
+                },
+                "walk_status": {
+                    "performed": 41
+                },
+                "first_blocked_s": null,
+                "views": [
+                    {
+                        "stage": 1,
+                        "sec": 779
+                    },
+                    {
+                        "stage": 2,
+                        "sec": 801
+                    },
+                    {
+                        "stage": 3,
+                        "sec": 814
+                    },
+                    {
+                        "stage": 4,
+                        "sec": 831
+                    },
+                    {
+                        "stage": 5,
+                        "sec": 852
+                    },
+                    {
+                        "stage": 6,
+                        "sec": 867
+                    }
+                ],
+                "guide_unseen_ticks": 130,
+                "tasting_rest_s": 0,
+                "tastings": [
+                    {
+                        "kind": "acorn_meal",
+                        "finished_s": 257
+                    },
+                    {
+                        "kind": "cooked_fish",
+                        "finished_s": 378
+                    },
+                    {
+                        "kind": "fruit",
+                        "finished_s": 878
+                    },
+                    {
+                        "kind": "raw_acorn",
+                        "finished_s": 2164
+                    },
+                    {
+                        "kind": "salt_grilled_fish",
+                        "finished_s": 3458
+                    }
+                ],
+                "place_rest_s": 60,
+                "place_complete": true,
+                "place_members": 9,
+                "place_links": 14,
+                "place_rewards": 1,
+                "place_reward_s": [
+                    939
+                ]
+            },
+            "tour_completed": true,
+            "tour_stage": 6,
+            "home_end_range": 1.4973623992213234,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 0,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": null,
+            "sleep_gate_home": false
+        },
+        {
+            "actor": "npc_d",
+            "actions": {
+                "request": 3,
+                "rest": 2944,
+                "eat": 5,
+                "walk": 246,
+                "process_food": 240,
+                "retrieve": 3,
+                "give": 2,
+                "refuse": 2,
+                "scan": 13835
+            },
+            "body_start": {
+                "mobility": 1,
+                "strain": 0,
+                "damage": 0,
+                "fat": 180,
+                "amino": 8,
+                "burst": 10,
+                "body_demand": 0.003866666666666663,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 266.8,
+                "incapacitated": false,
+                "tissue": 100,
+                "sugar": 28.8
+            },
+            "body_end": {
+                "mobility": 0.9993613458333783,
+                "strain": 0,
+                "damage": 0,
+                "fat": 304.37272313877304,
+                "amino": 10.28518535831279,
+                "burst": 10,
+                "body_demand": 0.009689729536707284,
+                "alive": true,
+                "rule": "three-nutrient-human-v2",
+                "energy": 389.5111050515924,
+                "incapacitated": false,
+                "tissue": 99.96806729166892,
+                "sugar": 24.885129262837665
+            },
+            "start": [
+                0,
+                5.15
+            ],
+            "finish": [
+                0.06966991411008938,
+                4.61966991411009
+            ],
+            "distance": 59.523261418325795,
+            "max_radius": 4.30279364341537,
+            "inventory": 0,
+            "stored": 0,
+            "meals": [
+                "acorn_meal",
+                "cooked_fish",
+                "fruit",
+                "raw_acorn",
+                "salt_grilled_fish"
+            ],
+            "tasting_finished_s": 3457,
+            "processing_stage": "complete",
+            "processing_seen": [
+                "b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                "4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce"
+            ],
+            "teacher_start_range": 0.9394147114027965,
+            "teacher_visible_ticks": 247,
+            "teacher_missing_ticks": 10,
+            "processing_events": [
+                {
+                    "sec": 257,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processing"
+                },
+                {
+                    "sec": 376,
+                    "method": "observed_processing:b46022c427dd7ffd57eee1dd8329d23ce2cf8e47c4578082885974655b121540",
+                    "status": "processed"
+                },
+                {
+                    "sec": 634,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processing"
+                },
+                {
+                    "sec": 753,
+                    "method": "observed_processing:4309512a90409d023c94a95117ddcc14b0f904c1429bcd3550bd988946cafdce",
+                    "status": "processed"
+                }
+            ],
+            "practice_inputs": [
+                "raw_acorn",
+                "raw_fish"
+            ],
+            "processing_finished_s": 754,
+            "processing_reason": null,
+            "practice_reviews": [
+                {
+                    "sec": 378,
+                    "event": "practice_held",
+                    "reason": "deferred"
+                },
+                {
+                    "sec": 442,
+                    "event": "practice_reconsidered",
+                    "reason": "evidence_changed"
+                },
+                {
+                    "sec": 442,
+                    "event": "practice_held",
+                    "reason": "deferred"
+                },
+                {
+                    "sec": 506,
+                    "event": "practice_reconsidered",
+                    "reason": "evidence_changed"
+                },
+                {
+                    "sec": 506,
+                    "event": "practice_held",
+                    "reason": "deferred"
+                },
+                {
+                    "sec": 634,
+                    "event": "practice_reconsidered",
+                    "reason": "evidence_changed"
+                }
+            ],
+            "practiced": [
+                "processed",
+                "processed"
+            ],
+            "observed_seconds": 12154,
+            "memory": {
+                "home_nodes": 0,
+                "nodes": 7,
+                "chunks": 0,
+                "edges": 11
+            },
+            "course": {
+                "assembly_seconds": 253,
+                "tour_start_s": 755,
+                "tour_actions": {
+                    "walk": 37,
+                    "scan": 84
+                },
+                "walk_status": {
+                    "performed": 37
+                },
+                "first_blocked_s": null,
+                "views": [
+                    {
+                        "stage": 1,
+                        "sec": 778
+                    },
+                    {
+                        "stage": 2,
+                        "sec": 800
+                    },
+                    {
+                        "stage": 3,
+                        "sec": 814
+                    },
+                    {
+                        "stage": 4,
+                        "sec": 831
+                    },
+                    {
+                        "stage": 5,
+                        "sec": 852
+                    },
+                    {
+                        "stage": 6,
+                        "sec": 867
+                    }
+                ],
+                "guide_unseen_ticks": 17,
+                "tasting_rest_s": 0,
+                "tastings": [
+                    {
+                        "kind": "acorn_meal",
+                        "finished_s": 257
+                    },
+                    {
+                        "kind": "cooked_fish",
+                        "finished_s": 378
+                    },
+                    {
+                        "kind": "fruit",
+                        "finished_s": 878
+                    },
+                    {
+                        "kind": "raw_acorn",
+                        "finished_s": 1924
+                    },
+                    {
+                        "kind": "salt_grilled_fish",
+                        "finished_s": 3457
+                    }
+                ],
+                "place_rest_s": 60,
+                "place_complete": true,
+                "place_members": 6,
+                "place_links": 9,
+                "place_rewards": 1,
+                "place_reward_s": [
+                    939
+                ]
+            },
+            "tour_completed": true,
+            "tour_stage": 6,
+            "home_end_range": 1.382087205260563,
+            "camp_recognized": true,
+            "status": "completed",
+            "sleep_gate_seconds": 0,
+            "sleep_completed_us": 17280000000,
+            "sleep_enter_us": null,
+            "sleep_gate_home": false
+        }
+    ]
+}
