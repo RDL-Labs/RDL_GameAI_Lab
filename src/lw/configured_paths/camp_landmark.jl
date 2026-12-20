@@ -1,13 +1,14 @@
 include("../../perception/load.jl")
 isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
+isdefined(@__MODULE__, :landmark_shape_candidates) || include("../perception/landmark_shapes.jl")
 # Removable experiment shortcut: learn a coarse visual signature with observed home.
 configured_camp_landmark_state()=D("learned"=>false,"signature"=>nothing,"observations"=>0,
     "paired_home"=>0,"stage"=>1,"stage_views"=>0,"inside_checked"=>false,"outside_checked"=>false,
     "tour_completed"=>false,"offered"=>0,"selected"=>0,"records"=>Any[])
-function configured_camp_landmark_view(objects,position,yaw;night=false,lighting=nothing)
+function configured_camp_landmark_view(objects,position,yaw;night=false,lighting=nothing,shapes=nothing)
     ambient=night ? 0. : 1.
-    ambient_range=48*AmbientVision.range_factor(:human,ambient)
-    cast_range=lighting===nothing ? ambient_range : 48.
+    ambient_range=LANDMARK_SHAPE_RANGE*AmbientVision.range_factor(:human,ambient)
+    cast_range=lighting===nothing ? ambient_range : LANDMARK_SHAPE_RANGE
     views=Any[]
     for (i,o) in enumerate(objects)
         # Explicit test signature, not an object ID or a privileged home coordinate.
@@ -21,18 +22,16 @@ function configured_camp_landmark_view(objects,position,yaw;night=false,lighting
             hit!==nothing && hit<max(0.,d-o.radius)
         end && continue
         # A visible shape ray is required too: brightness alone cannot identify it.
+        shapes===nothing && (shapes=landmark_shape_candidates(objects,position,cast_range))
         shape=false
         for ray in -90:15:90
-            sn,cs=sincosd(yaw+ray);best=Inf;idx=0
-            for (j,b) in enumerate(objects)
-                hit=RDLMigrationProbe.ray_hit(position,(sn,cs),RDLMigrationProbe.Circle(b.x,b.z,b.radius))
-                if hit!==nothing && hit<=cast_range && b.height>=1 && hit<best;best=hit;idx=j;end
-            end
+            sn,cs=sincosd(yaw+ray)
+            idx,best=landmark_shape_hit(shapes,position,(sn,cs),cast_range)
             # Select the nearest physical surface before applying illumination:
             # a dark foreground shape must still hide a lit landmark behind it.
             if idx==i
                 surface=(position[1]+best*sn,position[2]+best*cs)
-                best<=local_visual_range(lighting,surface,ambient,48.) || continue
+                best<=local_visual_range(lighting,surface,ambient,LANDMARK_SHAPE_RANGE) || continue
                 shape=true;break
             end
         end

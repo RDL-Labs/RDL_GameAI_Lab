@@ -256,6 +256,41 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_ground_compare.jl BASELINE_DIR PREPARED_DIR NEW_COMPARISON_JSON
 ```
 
+<a id="life-landmark-circle"></a>
+### 393日目　視線を調べる前に目印を円形範囲で絞る
+
+2026-12-20、[地形索引の再利用](#life-ground)を両方で有効にし、変更前 `b51d771f` と比較した。新しい[形状候補の抽出](../../src/lw/perception/landmark_shapes.jl)は個体・観測ごとに物体を一巡する。高さ1 LW以上で、物体表面が最長48 LWの視認範囲に入り得るものを元の順で残す。13方向の視線に共通の円の配列を使う。同じ物体一覧を見ているときは拠点の焚火にもこれを使う。世界の添字は観測結果に含めない。
+
+- 最前面の交点、同距離の優先順、暗い障害物による遮蔽、表面の照度判定は維持した。遠くまで見える点光源の検出と遮蔽は従来どおり全物体が対象。食料の視認、左右の障害物観測、遠景、ρや選択の規則は変更していない。
+- 同じ392日末の保存から、393日目の最初の180秒を進めて240秒間を計測した。Windows、Julia 1.13.1、1スレッド、`-O0 --inline=no`。各回別プロセスで変更前→円形→円形→変更前の順に実行。保存、復元、見え方の再検査は計測区間外。
+
+| 計測区間 | 変更前の2回（秒） | 円形の2回（秒） | 平均の変化 |
+|---|---:|---:|---:|
+| 目印観測 | 0.637、0.757 | 0.345、0.345 | 0.697 → 0.345秒（50.5%短縮） |
+| 生活処理全体 | 6.980、6.905 | 6.620、6.656 | 6.943 → 6.638秒（4.4%短縮） |
+
+目印区間には候補の抽出と点光源の計算を含む。別途、焚火の識別は行動計画区間で行う。全体の平均累積割当は5.92 GBから5.42 GBへ、GC時間は0.496秒から0.454秒へ減った。左右の観測など、変更していない区間の時間も変動した。各2回、日中の一場面で、1日全体の改善率は未測定。
+
+[別の再生検査](life_landmark_checks.jl)では4人×240秒の全960視点を、距離で絞らず全方向を判定した場合と照合した。各視点の形状・光・焚火認識が一致。形状の特徴4,968件、光の観測2,610件、拠点の焚火を識別した視点679件。個々の物体の識別数とは異なる。
+
+- 1視点あたり59物体から高さで54物体に絞り、さらに円形範囲で平均29.92物体になった。候補数×13方向で計算した通常の形状の交差判定は736,320回から373,425回へ49.3%減った。光源の遮蔽判定と焚火の追加確認はこの数に含めていない。
+- 4回とも冒頭420秒の行動変化897件が元の保存と一致。計測間で操作数・位置・向き・身体・地上残量・手持ち・個人保管・荷物の参照・行動選択ループの乱数状態も一致した。記憶全体の照合はしていない。
+- [境界検査](../lw_wildlife/local_lighting_shape_checks.jl)は半径を含めた視距離ちょうど、わずかな範囲外、同距離、移動後の再観測、視距離の外にある光とそれを隠す物体を含む。
+
+#### 同じ392日末から比較を再現する
+
+`$before` に変更前（`b51d771f`）の作業コピー、`$inputDir` に392・393日末の統合保存と `input.json` があるディレクトリ、`$bench` に空の出力ディレクトリを指定する。適用後のリポジトリ直下で各回を順番に実行する。時刻の違う実験の保存や、信頼できない保存は使わない。
+
+```powershell
+$probe = 'experiments/island_lw/life_perception_probe.jl'
+foreach ($name in 'base1','circle1','circle2','base2') {
+    $file = if ($name.StartsWith('base')) { Join-Path $before $probe } else { Join-Path (Get-Location).Path $probe }
+    julia --startup-file=no -t1 --project=. -O0 --inline=no -e 'include(ARGS[1]); s=profile_life(ARGS[2],ARGS[3],true); serialize(ARGS[4],s)' $file $inputDir "$bench/$name" "$bench/$name.jls"
+    if ($LASTEXITCODE -ne 0) { throw "Failed $name" }
+}
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_landmark_checks.jl $inputDir $bench
+```
+
 <a id="journey"></a>
 ## 段階4　人が元の範囲を越えて再訪する
 

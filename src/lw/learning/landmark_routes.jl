@@ -1,5 +1,6 @@
 include("../../perception/load.jl")
 isdefined(@__MODULE__, :LocalLightingField) || include("../perception/local_lighting.jl")
+isdefined(@__MODULE__, :landmark_shape_candidates) || include("../perception/landmark_shapes.jl")
 # Prebuilt scenes can enter through integrated.jl without running world generation.
 isdefined(@__MODULE__, :TreeResources) || include("../world/tree_resources.jl")
 # Static World geometry prepared once; observations retain the existing bounded output.
@@ -38,25 +39,22 @@ end
 
 # Port of the finite LW horizontal fan / directional color route roles.
 # World geometry is consumed only here; policy receives color/angle/band/source.
-function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.,lighting=nothing,rho="coarse")
+function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.,lighting=nothing,rho="coarse",shapes=nothing)
     features=Any[]
-    shape_ambient_range=48*AmbientVision.range_factor(:human,illumination)
+    shape_ambient_range=LANDMARK_SHAPE_RANGE*AmbientVision.range_factor(:human,illumination)
     shape_local_lighting=lighting!==nothing && illumination<1.
-    shape_cast_range=shape_local_lighting ? 48. : shape_ambient_range
+    shape_cast_range=shape_local_lighting ? LANDMARK_SHAPE_RANGE : shape_ambient_range
+    shapes===nothing && (shapes=landmark_shape_candidates(objects,position,shape_cast_range))
     for angle in -90:15:90
-        s,c=sincos(deg2rad(yaw+angle));best=Inf;hit=nothing
-        for o in objects
-            d=RDLMigrationProbe.ray_hit(position,(s,c),RDLMigrationProbe.Circle(o.x,o.z,o.radius))
-            if d!==nothing && d<=shape_cast_range && o.height>=1 && d<best
-                best=d;hit=o
-            end
-        end
+        s,c=sincos(deg2rad(yaw+angle))
+        idx,best=landmark_shape_hit(shapes,position,(s,c),shape_cast_range)
+        hit=idx==0 ? nothing : objects[idx]
         # Occlusion precedes illumination: an unseen foreground surface must
         # not expose a lit object behind it. Illumination belongs to the sampled
         # surface, not to the observer's position.
         if hit!==nothing && shape_local_lighting
             shape_point=(position[1]+s*best,position[2]+c*best)
-            best<=local_visual_range(lighting,shape_point,illumination,48.) || (hit=nothing)
+            best<=local_visual_range(lighting,shape_point,illumination,LANDMARK_SHAPE_RANGE) || (hit=nothing)
         end
         color=hit===nothing ? nothing : hasproperty(hit,:color) ? String(hit.color) : "ochre"
         if color!==nothing && (all_colors || color!="ochre")

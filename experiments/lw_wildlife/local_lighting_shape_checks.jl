@@ -1,6 +1,31 @@
 using Test
 include("../../src/lw/LW.jl")
 
+@testset "Landmark surface radius, ties and independent light paths" begin
+    origin=(0.,0.)
+    edge=(x=0.,z=49.,height=1.,radius=1.,color="blue",light_source=0.)
+    low=merge(edge,(z=2.,height=.99,))
+    outside=merge(edge,(z=49.01,))
+    objects=[low,outside,edge,merge(edge,(color="red",))]
+    shapes=LW.landmark_shape_candidates(objects,origin)
+    @test first.(shapes)==[3,4]
+    view=LW.landmark_fan(objects,origin,0.,"edge")
+    @test only(view["features"])["distance"]==48.
+    @test only(view["features"])["color"]=="blue"
+    @test isempty(LW.landmark_fan([outside],origin,0.,"far")["features"])
+    @test isempty(LW.landmark_fan(objects,origin,0.,"dark";night=true,shapes)["features"])
+    @test !isempty(LW.landmark_fan([outside],(0.,1.),0.,"moved")["features"])
+    # Keep the original final comparison inside the numerical guard band.
+    barely_outside=merge(edge,(z=nextfloat(49.),))
+    @test isempty(LW.landmark_fan([barely_outside],origin,0.,"edge")["features"])
+    beacon=merge(edge,(z=100.,height=5.,color="orange",light_source=4.))
+    wall=merge(edge,(z=80.,))
+    @test isempty(LW.landmark_shape_candidates([beacon,wall],origin))
+    @test length(LW.landmark_fan([beacon],origin,0.,"far";night=true)["lights"])==1
+    @test isempty(LW.landmark_fan([beacon,wall],origin,0.,"far";night=true)["lights"])
+    @test LW.configured_camp_landmark_view([beacon],origin,0.;night=true)===nothing
+end
+
 @testset "local light reveals surfaces, not an observer-wide range" begin
     object(x,z;radius=.5,height=8.,color="red",light=0.,solid=true)=
         (x=Float64(x),z=Float64(z),radius=radius,height=height,color=color,solid=solid,light_source=light)

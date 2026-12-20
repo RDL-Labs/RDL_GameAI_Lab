@@ -1135,7 +1135,14 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         end
         # Carried emitters follow the observed body; stored objects are hidden.
         current_landmarks=landmark_routes && items!==nothing ? vcat(landmark_objects,item_light_objects(items,w)) : landmark_objects
-        landmarks=landmark_routes ? Dict(a=>landmark_fan(current_landmarks,w.positions[a],yaw[a],"ob:$now:$a";night=phase=="night",all_colors=general_landmarks,illumination=visual_illumination,lighting=local_lighting,rho=get(rho_baselines,a,"coarse")) for a in thinking_ids) : nothing
+        # Only share geometry when both observations use the very same scene.
+        # Each fan still checks its own range, lighting and ray directions.
+        shared_shapes=configured_camp_landmark && current_landmarks===landmark_objects ?
+            Dict(a=>landmark_shape_candidates(current_landmarks,w.positions[a]) for a in thinking_ids) : nothing
+        landmarks=landmark_routes ? Dict(a=>landmark_fan(current_landmarks,w.positions[a],yaw[a],"ob:$now:$a";
+            night=phase=="night",all_colors=general_landmarks,illumination=visual_illumination,
+            lighting=local_lighting,rho=get(rho_baselines,a,"coarse"),
+            shapes=shared_shapes===nothing ? nothing : shared_shapes[a]) for a in thinking_ids) : nothing
         skyline_views=skyline_mode=="off" ? nothing : Dict(a=>(!get(spec,:predictive_skyline,false) ? skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting) : interval_skyline!(() -> skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting),skyline_states[a],get(ground_receipts,a,nothing),now,"ob:$now:$a";skyline_schedule_inputs(mb_maps[a],landmarks===nothing ? nothing : landmarks[a],moves[a],homes[a])...,fine=get(rho_baselines,a,"fine")=="fine",enabled=true,illumination=visual_illumination,lighting=local_lighting)) for a in thinking_ids)
         if skyline_views!==nothing
             for a in thinking_ids;record_skyline!(skyline_states[a],skyline_views[a]);end
@@ -1192,7 +1199,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,
                     body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],own_stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],held=foods===nothing ? () : foods.inventory[a],fishing_available=!tool_blocked)
             end
-            camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];night=phase=="night",lighting=local_lighting) : nothing
+            camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];
+                night=phase=="night",lighting=local_lighting,shapes=shared_shapes===nothing ? nothing : shared_shapes[a]) : nothing
             configured_camp_landmark && configured_camp_landmark_observe!(observation_states[a]["camp_landmark"],camp_view,home,observing,now)
             if configured_camp_experience
                 observing && mb_place_collect!(mb_maps[a]["place_mb"],mb_maps[a],now)
