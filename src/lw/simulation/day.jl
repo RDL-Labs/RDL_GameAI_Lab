@@ -754,6 +754,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     focus_enabled=get(spec,:task_focus,true)
     focus_positions=copy(w.positions)
     wildlife_previous_positions=wildlife===nothing ? Tuple{Float64,Float64}[] : collect(zip(wildlife.animals.x,wildlife.animals.z))
+    # Rebuild after restore. Dropped cargo can append or reuse a site at a
+    # different position. Stock and food condition always come from this tick.
+    food_points=dropping ? nothing : prepare_food_points(food)
     for sec in start_sec:days*div(clock.day_us,1_000_000)-1
         tick_time=lw_tick_time(clock,world_offset+sec*1_000_000,world_offset)
         now=tick_time.now_us;w.seconds=sec
@@ -1075,7 +1078,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     relation=relations===nothing ? nothing : relations[a])
             end
         end
-        moves=Dict(a=>movement_observation(w,a,yaw,food,stock;resistance_at=resistance_at,run_resistance_at=base_resistance_at,running=running,visual_obstacles=high,
+        moves=Dict(a=>movement_observation(w,a,yaw,food,stock;food_points,resistance_at=resistance_at,run_resistance_at=base_resistance_at,running=running,visual_obstacles=high,
             illumination=visual_illumination,lighting=local_lighting,known_food_sites=daily_delivery_enabled ? mb_maps[a]["daily_plan"]["known_sites"] : ()) for a in thinking_ids)
         fishing_enabled && foreach(a->fishing_observation!(foods,a,moves[a]["visible"]),thinking_ids)
         if foods!==nothing && ((relations!==nothing && !shared_stores) || provision_enabled)

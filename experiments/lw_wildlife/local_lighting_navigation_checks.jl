@@ -4,6 +4,42 @@ include("../../src/lw/LW.jl")
 light(x,z;intensity=.04)=(x=Float64(x),z=Float64(z),radius=.08,height=1.4,
     color="orange",solid=false,light_source=intensity)
 
+@testset "Food sight circle retains world references and live stock" begin
+    food=Any[(x=0.,z=nextfloat(12.)),(x=0.,z=12.),(x=0.,z=-1.),
+        (x=0.,z=1.25),(x=0.,z=nextfloat(1.25)),(x=1.,z=1.,acquisition="fishing")]
+    points=LW.prepare_food_points(food)
+    stock=[1,1,1,0,0,0]
+    function see(sites;obstacles=[],known=(3,4),ambient=1.,lighting=nothing)
+        LW.visible_food_sites((0.,0.),0.,food,stock,obstacles,known,ambient,lighting,sites)
+    end
+    visible,empty_sites,coverage=see(points)
+    @test [f["ref"] for f in visible]==[5,1]
+    @test visible[1]["acquisition"]=="fishing" && visible[2]["distance"]==12.
+    @test empty_sites==[3] && coverage=="complete"
+    @test isempty(see(points;known=())[2])
+    @test see(nothing)==see(points)
+    wall=LW.RDLMigrationProbe.Circle(0.,.6,.1)
+    blocked=see(points;obstacles=[wall])
+    @test isempty(blocked[2]) && only(blocked[1])["ref"]==5
+    @test isempty(see(points;ambient=0.)[1])
+    lit=LW.prepare_local_lighting([light(0.,12.)])
+    @test only(see(points;ambient=0.,lighting=lit)[1])["ref"]==1
+    # The point stays put while the observed condition and quantity change.
+    food[4]=merge(food[4],(condition=2,appearance="spoiled"))
+    stock[4]=1
+    changed=see(points)
+    @test isempty(changed[2]) && first(changed[1])["condition"]==2
+    @test first(changed[1])["appearance"]=="spoiled"
+    # Dropping uses the uncached path for appended and recycled slots.
+    push!(food,(x=0.,z=.5));push!(stock,1)
+    @test first(see(nothing)[1])["ref"]==6
+    food[7]=(x=0.,z=18.)
+    @test first(see(nothing)[1])["ref"]==3
+    tied=fill((x=0.,z=1.),6)
+    limited=LW.visible_food_sites((0.,0.),0.,tied,ones(Int,6),[],(),1.,nothing,LW.prepare_food_points(tied))
+    @test limited[3]=="partial" && [f["ref"] for f in limited[1]]==collect(0:4)
+end
+
 @testset "target lighting for ground, food, home and obstacle evidence" begin
     world=LW.world(true);empty!(world.obstacles)
     actor=first(LW.IDS);world.positions[actor]=(0.,0.)
