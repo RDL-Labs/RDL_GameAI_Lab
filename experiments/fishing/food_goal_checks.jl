@@ -21,11 +21,14 @@ include("../../src/lw/LW.jl")
  mixed=[LW.D("mb_chunk"=>"a"),LW.D("action"=>"walk"),LW.D("mb_control"=>"abandon")]
  @test length(LW.food_goal_navigation_filter!(m,copy(mixed),"food"))==2
  @test LW.food_goal_navigation_filter!(m,copy(mixed),"home")==mixed
- LW.mb_food_site_observe!(m,7,0,1,"visible_empty")
- m["acquisition"]["next_us"]=0
- LW.acquisition_targets!(m,Any[],loop,2)
- after=only(filter(r->r["ref"]==7,last(m["acquisition"]["records"])["candidates"]))
+ # The ref-only stub above is for filtering. Review a real remembered
+ # candidate when the newer observation contradicts its selected site.
  before=only(filter(r->r["ref"]==7,rows))
+ m["acquisition"]["choice"]=merge(copy(before),LW.D("selected_us"=>0))
+ LW.mb_food_site_observe!(m,7,0,1,"visible_empty")
+ LW.acquisition_targets!(m,Any[],loop,2)
+ @test last(m["acquisition"]["records"])["review_reason"]=="contradicted"
+ after=only(filter(r->r["ref"]==7,last(m["acquisition"]["records"])["candidates"]))
  @test after["priority"]<before["priority"]
  @test after["food_availability"]==.25
  m["acquisition"]["choice"]=copy(after);m["acquisition"]["next_us"]=100
