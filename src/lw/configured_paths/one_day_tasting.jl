@@ -1,7 +1,7 @@
 # 暫定固定: scene.configured_tasting_one_day=false (既定)。初日の実食研修。
 # 既存世界の可食5形態を順に試し、通常のretrieve/eat/can_ingestと味学習を使う。
 # 順序と不足分の試供品は作者の設定であり、自律的な選好・学習済み知識ではない。
-# 完了まで通常の用事より研修を優先するが、安全・身体の停止条件は維持する。
+# 実行可能な試食を優先する。消化待ちの間は研修を未完のまま見学等へ譲る。
 # 将来は教える相手・試食への関心・教材の受渡へ置換。旧3日研修とは排他。
 # 暫定固定: begin!のany_quality=falseが既定。加工実演研修との併用時だけtrueにし、
 # 自分で作ったQ1等の実食も同じ食品形態の試食として数える。品質別味記憶は統合しない。
@@ -84,7 +84,8 @@ function configured_one_day_tasting_plan(map,foods,actor,can_eat,at_home,now)
     index=findfirst(k->!configured_one_day_tasting_tasted(map,k),ONE_DAY_TASTING_RULES.kinds)
     kind=ONE_DAY_TASTING_RULES.kinds[index]
     material=configured_one_day_tasting_available(map,foods,actor,kind)
-    action=material.held ? (can_eat ? "eat" : "rest") : "retrieve"
+    material.held && !can_eat && return nothing
+    action=material.held ? "eat" : "retrieve"
     D("action"=>action,"food_kind"=>kind,"food_quality"=>material.quality,
         "method"=>"one_day_tasting:$kind","configured_rule"=>"one_day_tasting","configured_observation"=>true)
 end

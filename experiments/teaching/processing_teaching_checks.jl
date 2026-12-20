@@ -65,6 +65,13 @@ function course_check_taste_current!(fixture,started_us)
     for second in 0:17_279
         now=started_us+second*1_000_000
         plan=course_check_plan!(fixture,now)
+        if plan===nothing
+            LW.can_ingest(fixture.gut) && error("missing teaching taste plan")
+            # The body step for a stationary scan is the same as in lw_day.
+            fixture.world.bodies[actor],_,_,_=LW.step(fixture.world.bodies[actor],"rest",fixture.world.inventory[actor])
+            fixture.world.bodies[actor]=LW.digest!(fixture.gut,fixture.world.bodies[actor],1.;action="scan")
+            continue
+        end
         if plan["action"]=="eat"
             premeal=fixture.world.bodies[actor]
             meal_index=LW.food_meal_index(fixture.foods,actor,fixture.gut,LW.body_energy(premeal),
@@ -88,6 +95,21 @@ function course_check_taste_current!(fixture,started_us)
         fixture.world.bodies[actor]=LW.digest!(fixture.gut,fixture.world.bodies[actor],1.;action="rest")
     end
     error("course check could not ingest the teaching sample")
+end
+
+@testset "A full learner can leave the teacher's sample pending" begin
+    fixture=course_check_fixture(;taste_first=false)
+    actor=COURSE_CHECK_ACTOR
+    now=COURSE_CHECK_START_US
+    @test LW.configured_processing_teaching_taste_supply!(fixture.map,fixture.foods,fixture.world,
+        fixture.cargo,fixture.ledger,fixture.teacher,actor,now)==1
+    held=copy(fixture.foods.inventory[actor])
+    @test LW.configured_processing_teaching_plan!(fixture.map,fixture.loop,fixture.foods,
+        actor,fixture.packet,fixture.world.positions[actor],0.,fixture.teacher["position"],now;
+        gut=fixture.gut,can_eat=false)===nothing
+    @test fixture.map["processing_teaching"]["stage"]=="taste"
+    @test fixture.foods.inventory[actor]==held
+    @test course_check_plan!(fixture,now+1_000_000)["action"]=="eat"
 end
 
 # Independent seeded worlds identify a requested branch. Retain all prior loop

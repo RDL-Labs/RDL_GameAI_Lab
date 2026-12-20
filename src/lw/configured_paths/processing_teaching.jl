@@ -174,8 +174,10 @@ function configured_processing_teaching_plan!(map,loop,foods,actor,packet,positi
             return merge(scaffold,D("method"=>"processing_teaching:await_sample","action"=>"rest"))
         end
         held=food_held_quality(foods,actor,sample["kind"],sample["quality"])
+        # Keep this lesson and sample pending while other actions can run.
+        held && !can_eat && return nothing
         return merge(scaffold,D("method"=>"processing_teaching:taste:$key",
-            "configured_rule"=>"processing_teaching_taste","action"=>held && can_eat ? "eat" : "rest",
+            "configured_rule"=>"processing_teaching_taste","action"=>held ? "eat" : "rest",
             "food_kind"=>sample["kind"],"food_quality"=>sample["quality"],"teaching_relation"=>key))
     end
     value=food_experienced_product_value(map,relation["output"],gut,energy)

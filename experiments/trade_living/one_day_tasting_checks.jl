@@ -32,10 +32,19 @@ end
     @test !haskey(map,"food_taste_experiences")
     LW.food_retrieve!(fixture.food,actor,false,nothing,70.;kind=1,quality=2)
     fixture.stores[actor]-=1;fixture.world.inventory[actor]+=1
-    @test LW.configured_one_day_tasting_plan(map,fixture.food,actor,false,true,1_000_000)["action"]=="rest"
-    meal=LW.configured_one_day_tasting_plan(map,fixture.food,actor,true,true,1_000_000)
-    @test meal["action"]=="eat" && meal["food_quality"]==2
-    LW.configured_one_day_tasting_result!(map,meal,"gut_full",1,2_000_000)
+    @test LW.configured_one_day_tasting_plan(map,fixture.food,actor,false,true,1_000_000)===nothing
+    @test LW.configured_one_day_tasting_active(map)
+    # At the previous island run's first blocked taste, the normal tour can
+    # use the turn. The lesson survives leaving storage reach and returning.
+    camp=LW.configured_camp_landmark_state()
+    tour=LW.configured_camp_landmark_tour!(camp,(0.,6.),(0.,6.85),0.,502,nothing,
+        90.,0.,502_000_000,(quiet_night_us=14_400_000_000,);experience=true)
+    @test tour["action"]=="walk"
+    @test LW.configured_one_day_tasting_plan(map,fixture.food,actor,true,false,503_000_000)===nothing
+    @test isempty(map["one_day_tasting"]["records"])
+    meal=LW.configured_one_day_tasting_plan(map,fixture.food,actor,true,true,504_000_000)
+    @test meal["action"]=="eat" && meal["food_kind"]==1 && meal["food_quality"]==2
+    LW.configured_one_day_tasting_result!(map,meal,"gut_full",1,505_000_000)
     @test isempty(map["one_day_tasting"]["records"])
     @test !haskey(map,"food_taste_experiences")
     @test LW.food_audit!(fixture.food,fixture.world,Int[],0,fixture.stores)===nothing
@@ -98,8 +107,16 @@ function one_day_check_physical_trial(macronutrients;any_quality=false,qualities
         now=second*1_000_000
         plan=LW.configured_one_day_tasting_plan(map,fixture.food,actor,LW.can_ingest(gut),true,now)
         if plan===nothing
-            finished_us=now
-            break
+            if !LW.configured_one_day_tasting_active(map)
+                finished_us=now
+                break
+            end
+            LW.can_ingest(gut) && error("tasting unexpectedly skipped an available turn")
+            waited_ticks+=1
+            # As in lw_day, a scan turns in place with the stationary body step.
+            fixture.world.bodies[actor],_,_,_=LW.step(fixture.world.bodies[actor],"rest",fixture.world.inventory[actor])
+            fixture.world.bodies[actor]=LW.digest!(gut,fixture.world.bodies[actor],1.;action="scan")
+            continue
         end
         action=plan["action"];status="performed";meal_kind=0;meal_liking=nothing
         if action=="retrieve"
@@ -122,9 +139,6 @@ function one_day_check_physical_trial(macronutrients;any_quality=false,qualities
             LW.food_remove!(fixture.food,actor,meal_index)
             LW.food_record_meal!(fixture.food,actor,meal_kind,meal_liking,now;quality)
             push!(meal_kinds,meal_kind)
-        elseif action=="rest"
-            waited_ticks+=1
-            fixture.world.bodies[actor],_,_,_=LW.step(fixture.world.bodies[actor],"rest",fixture.world.inventory[actor])
         else
             error("unexpected configured tasting action: $action")
         end
@@ -152,7 +166,7 @@ end
     @test !LW.configured_one_day_tasting_tasted(map,1)
     meal=LW.configured_one_day_tasting_plan(map,food,actor,true,true,0)
     @test meal["action"]=="eat" && meal["food_quality"]==1
-    @test LW.configured_one_day_tasting_plan(map,food,actor,false,true,0)["action"]=="rest"
+    @test LW.configured_one_day_tasting_plan(map,food,actor,false,true,0)===nothing
     LW.configured_one_day_tasting_result!(map,meal,"ate",1,1_000_000)
     @test isempty(map["one_day_tasting"]["records"])
     @test !haskey(map,"food_taste_experiences")
