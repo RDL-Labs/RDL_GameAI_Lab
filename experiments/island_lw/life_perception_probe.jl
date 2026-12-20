@@ -23,12 +23,6 @@ const last_index=Ref(0)
 const prior_ns=Ref(UInt64(0))
 const counts=zeros(Int,7)
 const cache_grid=Ref(false)
-# Shadow only the terrain read by dry and base_ground. Keep the world,
-# checkpoint, scene, food list, visual objects and actor observations intact.
-function probe_grid(land)
-    cache_grid[] || return land
-    (;land.rule,extent=Tuple(land.extent),land.n,land.cell,land.surface)
-end
 function phase_mark(i)
     now=time_ns()
     last_index[]>0 && (durations[last_index[]]+=now-prior_ns[])
@@ -47,7 +41,9 @@ end
 const hooks=[anchor=>("Main.phase_mark($i)"*(name=="other_views" ?
     "\nMain.view_counts(thinking_ids,current_landmarks,food,w.obstacles,moves,landmarks)" : ""))
     for (i,(anchor,name)) in enumerate(cuts)]
-push!(hooks,"dry=p->land===nothing"=>"local dry,base_ground\nlet land=Main.probe_grid(land)",
+# In the disposable build only, switch the two ground queries back to
+# the raw scene when measuring the pre-optimization path.
+push!(hooks,"dry=p->ground_land===nothing"=>"local dry,base_ground\nlet ground_land=Main.cache_grid[] ? ground_land : land",
     "worn_ground=p->1+"=>"end")
 load_life_probe(hooks)
 include("window_391.jl")

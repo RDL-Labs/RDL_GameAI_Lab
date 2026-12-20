@@ -416,8 +416,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     if land!==nothing && !district
         check(land.rule=="lw-riparian-base-v1" && isfinite(land.phase) && -.4<=land.phase<=.4,"landscape_rule")
     end
-    dry=p->land===nothing || !(landscape_material(land,p) in ("water","outside"))
-    base_ground=p->land===nothing ? ground_resistance(p,patches) : landscape_resistance(land,p)
+    ground_land=prepare_ground_lookup(land)
+    dry=p->ground_land===nothing || !(landscape_material(ground_land,p) in ("water","outside"))
+    base_ground=p->ground_land===nothing ? ground_resistance(p,patches) : landscape_resistance(ground_land,p)
     worn_ground=p->1+(base_ground(p)-1)*(ground_wear && dry(p) ? wear_factor(wear,p) : 1.)
     base_resistance_at=district ? DistrictGround(base_ground,Tuple(land.extent)) : base_ground
     resistance_at=district ? DistrictGround(worn_ground,Tuple(land.extent)) : worn_ground

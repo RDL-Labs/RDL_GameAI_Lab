@@ -75,6 +75,23 @@ end
     legacy=LW.native_landscape_scene(97).landscape
     @test LW.landscape_material(legacy,(LW.river_x(legacy.phase,6.),6.))=="water"
 
+    @testset "Repeated ground queries" begin
+        @test LW.prepare_ground_lookup(nothing)===nothing
+        @test LW.prepare_ground_lookup(legacy)===legacy
+        @test LW.prepare_ground_lookup(land).surface===land.surface
+        grid=LW.prepare_ground_lookup(input.landscape)
+        @test all(eachindex(land.surface)) do k
+            p=LW.district_center(land,k)
+            LW.district_cell(grid,p)==k &&
+                LW.landscape_material(grid,p)==LW.landscape_material(land,p) &&
+                LW.landscape_resistance(grid,p)==LW.landscape_resistance(land,p)
+        end
+        west,east,south,north=land.extent
+        for p in ((west,south),(east,0.),(0.,north),water)
+            @test LW.landscape_material(grid,p)==LW.landscape_material(input.landscape,p)
+        end
+    end
+
     sites=LW.clay_sites(input)
     @test !isempty(sites) && all(s->LW.district_river_bank(land,LW.district_cell(land,s.position)),sites)
     resources=LW.scene_tree_resources(input,input.tree_visual_seed)

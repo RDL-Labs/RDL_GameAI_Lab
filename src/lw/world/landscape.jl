@@ -21,6 +21,13 @@ end
 const ISLAND_DISTRICT_RULE="lw-island-district-v1"
 is_island_district(land)=land!==nothing && get(land,:rule,nothing)==ISLAND_DISTRICT_RULE
 
+# Keep the district's JSON3 array view for repeated ground queries. Reading
+# land.surface again would rebuild its index. Never cache wear or cell values.
+function prepare_ground_lookup(land)
+    is_island_district(land) || return land
+    (;land.rule,extent=Tuple(land.extent),land.n,land.cell,land.surface)
+end
+
 # x varies fastest. Both LW coordinate frames use +z north. No wrapping at edges.
 function district_cell(land,p)
     west,east,south,north=land.extent
