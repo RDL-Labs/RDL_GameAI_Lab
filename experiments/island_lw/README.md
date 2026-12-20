@@ -159,6 +159,18 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_return_probe.jl NEW_OUTPUT 393 180
 ```
 
+### 395日目　Dが手の届く落果を拾わない
+
+[視認・手段・対象を追う検査](life_reach_probe.jl)で393日末を別プロセスへ読み込み、394日目から395日目の3,310秒までを再生。本実行の行動変化4,557件と一致した。通常コードの一時コピーで、親目的の記録直前に視野内の落果と手段の決定を読み取った。
+
+- 395日目の456〜3,292秒の間に、Dが1.25 LW以内の落果を視認したのは延べ240秒。採取点の参照番号は9、11、13、14、22、29。連続して見た秒も数えるため、240個の落果や240回の独立した選択を表さない。
+- 全240秒が帰還前で、当日0秒に選んだ `explore` を維持し、`food_targets` はすべて空。実行したのは歩行125秒、見回し115秒。最も近い1,505秒には参照22が0.110 LW先に見えたが、周囲の形の配置を見回した。
+- [手段の選択](../../src/lw/decision/acquisition.jl)は見えている採取点を記録する一方、再検討の条件に届かず、現在の手段に対象番号がなければ空の対象一覧を返す。探索には対象番号がない。[至近の採取操作](../../src/lw/configured_paths/routine_actions.jl)は対象を必要とする。したがってこの場面は、食料が見えた後、探索から採取への切り替えで止まっている。393日目の移動候補の偏りとは別に扱う。
+
+```powershell
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_reach_probe.jl NEW_OUTPUT 393 395 3310
+```
+
 <a id="journey"></a>
 ## 段階4　人が元の範囲を越えて再訪する
 

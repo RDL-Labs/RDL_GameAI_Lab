@@ -1,16 +1,8 @@
 # Inspect one exploration prefix. Only the temporary four-person copy is
 # instrumented. A separate saved day checks that we replayed the same actions.
-function instrument_life_choices(root)
-    file=joinpath(root,"src/lw/simulation/day.jl")
-    code=read(file,String)
-    anchor="plan=choose_method!(s,candidates,source)"
-    @assert length(findall(anchor,code))==1
-    hook="family==\"food\" && Main.life_choice(a,now,s,candidates,mb_maps[a])"
-    write(file,replace(code,anchor=>hook*"\n                            "*anchor))
-end
-roster=joinpath(@__DIR__,"four_actors.jl")
-include_string(Main,replace(read(roster,String),"include(joinpath(trial_root,"=>
-    "instrument_life_choices(trial_root)\ninclude(joinpath(trial_root,"),roster)
+include("life_probe_copy.jl")
+load_life_probe("plan=choose_method!(s,candidates,source)",
+    "family==\"food\" && Main.life_choice(a,now,s,candidates,mb_maps[a])")
 include("window_391.jl")
 
 const link_examples=Dict{String,Any}()
