@@ -1,0 +1,766 @@
+{
+    "start": {
+        "source_sha": "c8b6bf7170fd73c42e85708469defb301ccc672f45f9fb436dfb52cc6c8c4e10",
+        "input_sha": "84f498cc6819b70fe82bb0ee628fb2174709326722ee971334037e9d23c8aeab",
+        "firstday": 392,
+        "days": 10
+    },
+    "lastday": 401,
+    "local_food": {
+        "sites": 118,
+        "opening": 148,
+        "remaining": 138,
+        "picked": 0,
+        "unavailable": 10
+    },
+    "days": [
+        {
+            "day": 392,
+            "seconds": 1180.2,
+            "ground": 146,
+            "removed": 2,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 393,
+            "seconds": 1091.89,
+            "ground": 145,
+            "removed": 1,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 394,
+            "seconds": 1068.07,
+            "ground": 144,
+            "removed": 1,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 395,
+            "seconds": 1081.65,
+            "ground": 143,
+            "removed": 1,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 396,
+            "seconds": 1089.12,
+            "ground": 143,
+            "removed": 0,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 397,
+            "seconds": 1141.54,
+            "ground": 141,
+            "removed": 2,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 398,
+            "seconds": 1085.84,
+            "ground": 141,
+            "removed": 0,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 399,
+            "seconds": 816.96,
+            "ground": 140,
+            "removed": 1,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 400,
+            "seconds": 570.86,
+            "ground": 140,
+            "removed": 0,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        },
+        {
+            "day": 401,
+            "seconds": 59.63,
+            "ground": 138,
+            "removed": 2,
+            "added": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "picked": 0,
+            "meals": 0
+        }
+    ],
+    "people": [
+        {
+            "actor": "npc_a",
+            "totals": {
+                "food_returns": 6,
+                "home_blocked_s": 0,
+                "attempts": 0,
+                "food_walk_s": 473,
+                "food_trips": 6,
+                "picked": 0,
+                "after_pickup": 0,
+                "unloaded_units": 0,
+                "carried_back": 0,
+                "home_walk_s": 165
+            },
+            "meals": 0,
+            "trace": {
+                "food_moves": 4229,
+                "food_scans": 64891,
+                "worn_ground_scans": 1954,
+                "link_scans": [
+                    44,
+                    8060,
+                    8276,
+                    8394,
+                    8509,
+                    8572,
+                    8434,
+                    8341,
+                    0,
+                    0
+                ],
+                "all_reentries_by_purpose": {
+                    "food": 68,
+                    "home": 8
+                }
+            },
+            "daily": [
+                {
+                    "max_radius": 5.94,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.05,
+                    "energy": 354.19,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 16.02,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.12,
+                    "energy": 299.27,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 11.78,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 0.77,
+                    "energy": 245.38,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 9.05,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 0.93,
+                    "energy": 191.79,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 8.29,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.23,
+                    "energy": 138.47,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 3.15,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.06,
+                    "energy": 85.46,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 7.74,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1,
+                    "energy": 32.17,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 6.07,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.21,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.21,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.21,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.21,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.21,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                }
+            ]
+        },
+        {
+            "actor": "npc_b",
+            "totals": {
+                "food_returns": 5,
+                "home_blocked_s": 0,
+                "attempts": 0,
+                "food_walk_s": 1341,
+                "food_trips": 5,
+                "picked": 0,
+                "after_pickup": 0,
+                "unloaded_units": 0,
+                "carried_back": 0,
+                "home_walk_s": 248
+            },
+            "meals": 0,
+            "trace": {
+                "food_moves": 5041,
+                "food_scans": 72719,
+                "worn_ground_scans": 2223,
+                "link_scans": [
+                    39,
+                    8025,
+                    8444,
+                    8502,
+                    8493,
+                    8579,
+                    8558,
+                    8574,
+                    6189,
+                    0
+                ],
+                "all_reentries_by_purpose": {
+                    "food": 78,
+                    "home": 9
+                }
+            },
+            "daily": [
+                {
+                    "max_radius": 10.92,
+                    "food_trips": 2,
+                    "food_returns": 2,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.13,
+                    "energy": 418.5,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 10.83,
+                    "food_trips": 2,
+                    "food_returns": 2,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.24,
+                    "energy": 363.85,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 5.49,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.05,
+                    "energy": 310.3,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 4.23,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1,
+                    "energy": 257.12,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 3.6,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.08,
+                    "energy": 203.79,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.38,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 0.91,
+                    "energy": 150.83,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 2.4,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1,
+                    "energy": 97.82,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 3.85,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.19,
+                    "energy": 44.83,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 32.69,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.22,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.22,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.22,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                }
+            ]
+        },
+        {
+            "actor": "npc_c",
+            "totals": {
+                "food_returns": 2,
+                "home_blocked_s": 0,
+                "attempts": 0,
+                "food_walk_s": 9,
+                "food_trips": 2,
+                "picked": 0,
+                "after_pickup": 0,
+                "unloaded_units": 0,
+                "carried_back": 0,
+                "home_walk_s": 40
+            },
+            "meals": 0,
+            "trace": {
+                "food_moves": 3657,
+                "food_scans": 74120,
+                "worn_ground_scans": 1813,
+                "link_scans": [
+                    91,
+                    8532,
+                    8443,
+                    8580,
+                    8346,
+                    8498,
+                    8576,
+                    8509,
+                    8580,
+                    0
+                ],
+                "all_reentries_by_purpose": {
+                    "food": 68,
+                    "home": 9
+                }
+            },
+            "daily": [
+                {
+                    "max_radius": 7.14,
+                    "food_trips": 2,
+                    "food_returns": 2,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.12,
+                    "energy": 424.5,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 4.01,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.06,
+                    "energy": 371.31,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 4.72,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.16,
+                    "energy": 317.84,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 4.93,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1,
+                    "energy": 264.73,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 3.78,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.09,
+                    "energy": 211.25,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 3.93,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.22,
+                    "energy": 158.07,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 2.96,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 0.84,
+                    "energy": 105.04,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 2.66,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.06,
+                    "energy": 52.03,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 2.89,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1,
+                    "energy": 0.06,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.01,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.01,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                }
+            ]
+        },
+        {
+            "actor": "npc_d",
+            "totals": {
+                "food_returns": 4,
+                "home_blocked_s": 0,
+                "attempts": 0,
+                "food_walk_s": 1852,
+                "food_trips": 4,
+                "picked": 0,
+                "after_pickup": 0,
+                "unloaded_units": 0,
+                "carried_back": 0,
+                "home_walk_s": 112
+            },
+            "meals": 0,
+            "trace": {
+                "food_moves": 5467,
+                "food_scans": 55013,
+                "worn_ground_scans": 2117,
+                "link_scans": [
+                    89,
+                    8557,
+                    8491,
+                    5502,
+                    8477,
+                    8246,
+                    8410,
+                    0,
+                    0,
+                    0
+                ],
+                "all_reentries_by_purpose": {
+                    "food": 86,
+                    "home": 6
+                }
+            },
+            "daily": [
+                {
+                    "max_radius": 7.65,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.1,
+                    "energy": 319.52,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 3.5,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.2,
+                    "energy": 266.37,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 4.38,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 0.82,
+                    "energy": 212.94,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 32.72,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.18,
+                    "energy": 150.25,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 4.03,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.09,
+                    "energy": 97.03,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 14.34,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.07,
+                    "energy": 43.05,
+                    "incapacitated": false,
+                    "alive": true
+                },
+                {
+                    "max_radius": 7.09,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.17,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.17,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.17,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.17,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.17,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                },
+                {
+                    "max_radius": 1.17,
+                    "food_trips": 0,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "unloaded_units": 0,
+                    "end_distance": 1.17,
+                    "energy": 0,
+                    "incapacitated": true,
+                    "alive": true
+                }
+            ]
+        }
+    ]
+}

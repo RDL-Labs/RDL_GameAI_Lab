@@ -16,9 +16,11 @@ function life_crossings(state,a,first_us)
     for i in eachindex(events)
         stop=i==length(events) ? length(state[:daily])*DAY*1_000_000 : times[i+1]
         stop==times[i] && continue
-        action=events[i]["action"]
-        ticks[action]=get(ticks,action,0)+(stop-times[i])÷1_000_000
         e=events[i]
+        # The physical gate steps the body with rest but counts its status.
+        action=e["action"]
+        counter=action=="rest" && e["status"] in ("collapsed","dead") ? e["status"] : action
+        ticks[counter]=get(ticks,counter,0)+(stop-times[i])÷1_000_000
         get(e,"purpose_family",nothing)=="food" && e["status"]=="performed" || continue
         duration=max(0,stop-max(first_us,times[i]))÷1_000_000
         if action in ("walk","run")
@@ -80,6 +82,7 @@ function life_continue_report(dir,lastday)
             @test p.bag==physical["inventory"] && p.store==physical["personal_stock"]
             @test p.body.energy==physical["body"]["energy"]
             @test p.body.incapacitated==physical["body"]["incapacitated"]
+            @test p.body.alive==physical["body"]["alive"]
             @test p.end_distance≈hypot((physical["position"].-LW.ISLAND_DISTRICT.local_home)...)
             @test p.picked==length(p.pickups)<=p.attempts
             @test sum(values(p.actions))==DAY
@@ -108,7 +111,7 @@ function life_continue_report(dir,lastday)
         (;actor=a,totals,meals,trace,
           daily=[(;max_radius=round(p.max_radius;digits=2),p.food_trips,p.food_returns,
               p.picked,p.carried_back,p.unloaded_units,end_distance=round(p.end_distance;digits=2),
-              energy=round(p.body.energy;digits=2),p.body.incapacitated) for p in records])
+              energy=round(p.body.energy;digits=2),p.body.incapacitated,p.body.alive) for p in records])
     end
     @test sum(p.meals for p in people)==sum(d.meals for d in days)==state[:w].consumed-before["consumed"]
     (;start,lastday,local_food,days,people)
