@@ -76,9 +76,18 @@ A・Dの東西座標を0.65から0へ変更。B・Cの位置、全員の南北�
 
 別途、同じ地図と開始位置で見学経路の向きだけを15度刻みで変えた。真南は第1地点へ移動できたが、`(0, 3.5)` の松明が中央の火への視線を遮った。北を0度、東を90度として105・120・135・150・165・225・240度で全員が6地点の確認を完了。例えば135度はAが612秒、Bが613秒、Cが611秒、Dが489秒。これは昼間の幾何・視認に限定し、向きは教官への正対から、歩幅は見学指示どおりに再現した。生活判断や身体負荷、割り込み、場所MB完成はこの局所検査に含めていない。通常の経路に回転は適用していない。
 
+<a id="life-guide"></a>
+### 全員が準備を終えてから教官が引率する
+
+[初日実験](life_391.jl)で `configured_camp_guide=true` を指定。通常のLWでは既定OFF。[教官引率の適用条件と介入範囲](../../src/lw/configured_paths/README.md#初日の教官引率)を参照。前回と同じ塔と4人の配置で、教官の6地点の順路を北から時計回りに135度回す。引率とコースの向きの両方を変えるため、それぞれの効果を分離する試験にはならない。
+
+教官の実演2件を見て試食し、自分でも実習して確認した人から集合する。実習を保留した人がいる間は先に出発しない。期限は出発後1,200秒で夜には中断する。各自は見える教官に追従し、各地点で焚火を正面に捉えた観測を3回得る。教官は各人の確認を待つ。帰着は教官が元の位置へ戻り、全員が教官と拠点中心の両方の近接範囲に入った時点。残りの試食は消化の制約に従って再開する。初日終了、見学完了、場所MBの成立を分けて記録する。
+
+[局所検査](life_guide_checks.jl) は保存状態なしでも拠点の塔・設備・松明を使って実行可能。任意で前回の入力も使う。実習完了を遅らせ、最後の人が不在または集合範囲外では出発できないことを確認した。どちらの地図でも1,304秒に出発し、1,422秒に帰着した。視界外では見回し、塔の直前では横へ進み、夜と時間切れで完了を付けないことも検査した。履修記録は検査用に設定し、食事・身体・実習の判断は以下の通日実験で調べる。
+
 ### 再実行と計測
 
-信頼できる同版の6地域保存と未使用の出力先を指定する。大きな統合保存 `joined-391.jls` は手元に残し、再読込した集計だけをここに置く。新配置の出力 `life_391.json` は `life_391_seating.json`、試食保留版は `life_391_tour.json` として収録した。最後の見学検査は試食保留版の出力フォルダーを使う。
+信頼できる同版の6地域保存と未使用の出力先を指定する。大きな統合保存 `joined-391.jls` は手元に残し、再読込した集計だけをここに置く。新配置の出力 `life_391.json` は `life_391_seating.json`、試食保留版は `life_391_tour.json` として収録した。`PREVIOUS_TOUR_OUTPUT` は試食保留版の出力フォルダー。
 
 ```powershell
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_seating_checks.jl
@@ -86,7 +95,9 @@ julia --startup-file=no -t1 --project=. -O1 experiments/island_lw/life_checks.jl
 julia --startup-file=no -t1 --project=. -O1 experiments/island_lw/checks.jl
 julia --startup-file=no -t1 --project=. -O0 --inline=no --trace-compile=trace-391.jl experiments/island_lw/life_391.jl DAY_390_JLS NEW_OUTPUT
 julia --startup-file=no -t1 --project=. -O1 experiments/island_lw/life_report.jl NEW_OUTPUT
-julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_tour_probe.jl NEW_OUTPUT
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_tour_probe.jl PREVIOUS_TOUR_OUTPUT
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_guide_checks.jl
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_guide_checks.jl PREVIOUS_TOUR_OUTPUT
 ```
 
 初回配置では局所184件、既存509件、実行時21件、別プロセスでの再読込28件が通過。入力保存のSHA-256は前後で一致した。初回の `-O1` は約19分で進捗を判別できず手動停止。経過を出す診断実行は `island_life_day!` 内で1,033.84秒（GC 150.58秒、累積割当1.66 TB）。呼出し内のコンパイルを含み、保存ファイルの入出力を除く。他の検査との並走区間があり、通常運転の速度や複数日への外挿には使わない。

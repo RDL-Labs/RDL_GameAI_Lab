@@ -210,10 +210,7 @@ function configured_processing_teacher_view(station,w,observer,yaw,now;
     public_actor=station["actor"];internal_actor=station["internal_actor"]
     # Copy only the scene dictionaries used by vision. No real human slot,
     # inventory, action history or RNG is mutated by this projection.
-    projected_positions=copy(w.positions);projected_positions[public_actor]=station["position"]
-    projected_bodies=copy(w.bodies);projected_bodies[public_actor]=station["world"].bodies[internal_actor]
-    projected_world=(positions=projected_positions,bodies=projected_bodies,
-        seconds=w.seconds,obstacles=w.obstacles)
+    projected_world=configured_teacher_projection(station,w)
     displayed_kind=station["foods"].inventory[internal_actor][station["lesson_index"]]
     projected_foods=(inventory=Dict(public_actor=>[displayed_kind]),)
     activity=station["status"]=="working" ?
@@ -222,6 +219,13 @@ function configured_processing_teacher_view(station,w,observer,yaw,now;
     configured_processing_demonstration_view(projected_world,projected_foods,observer,public_actor,
         yaw,now,station["facilities"];activities=Dict(public_actor=>activity),
         visual_obstacles,illumination,lighting,peer_ids=(public_actor,))
+end
+
+function configured_teacher_projection(station,w)
+    teacher=station["actor"]
+    positions=copy(w.positions);positions[teacher]=station["position"]
+    bodies=copy(w.bodies);bodies[teacher]=station["world"].bodies[station["internal_actor"]]
+    (;positions,bodies,seconds=w.seconds,obstacles=w.obstacles)
 end
 
 function configured_processing_teacher_audit!(station)

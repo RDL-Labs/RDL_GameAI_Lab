@@ -50,10 +50,11 @@ function configured_camp_landmark_observe!(s,view,home,observing,now)
         isempty(s["records"]) && push!(s["records"],D("us"=>now,"kind"=>"observed_home_pair","signature"=>view["signature"]))
     end
 end
+const CONFIGURED_CAMP_STOPS=((0.,3.),(0.,5.5),(0.,3.),(-2.,1.),(2.,1.),(0.,1.))
 function configured_camp_landmark_tour!(s,home,position,yaw,sec,view,reserve,strain,local_us,clock;experience=false,exterior=false,landmark_view=nothing,skyline_view=nothing)
     (s["tour_completed"] || sec>=(exterior ? 3600 : 1200) || reserve<=0 || strain>=.8 || local_us>=clock.quiet_night_us) && return nothing
     # Explicit scaffolding visits both sides of the known test entrance; never used after day one.
-    offsets=experience ? ((0.,3.),(0.,5.5),(0.,3.),(-2.,1.),(2.,1.),(0.,1.)) : ((0.,3.),(0.,5.5),(0.,3.))
+    offsets=experience ? CONFIGURED_CAMP_STOPS : ((0.,3.),(0.,5.5),(0.,3.))
     exterior && (offsets=((0.,3.),(0.,5.5),(0.,3.),(-2.,1.),(2.,1.),(0.,3.),(0.,16.),(0.,10.),(0.,3.),(0.,1.)))
     stage=s["stage"];offset=offsets[stage];target=(Float64(home[1])+offset[1],Float64(home[2])+offset[2])
     dx=target[1]-position[1];dz=target[2]-position[2];d=hypot(dx,dz)
@@ -78,6 +79,9 @@ function configured_camp_landmark_tour!(s,home,position,yaw,sec,view,reserve,str
         end
         return merge(p,D("action"=>"scan","scan_angle"=>0.))
     end
+    configured_camp_stop_view!(s,stage,sec,view,p;last_stop=stage==length(offsets))
+end
+function configured_camp_stop_view!(s,stage,sec,view,p;last_stop=false)
     if view===nothing || abs(view["angle"])>15
         return merge(p,D("action"=>"scan","scan_angle"=>view===nothing ? 30. : view["angle"]))
     end
@@ -86,7 +90,7 @@ function configured_camp_landmark_tour!(s,home,position,yaw,sec,view,reserve,str
         s[stage==2 ? "outside_checked" : "inside_checked"]=true
         push!(s["records"],D("sec"=>sec,"kind"=>"entrance_view","stage"=>stage,"signature"=>view["signature"],"angle"=>view["angle"],"distance"=>view["distance"]))
         s["stage_views"]=0
-        stage==length(offsets) ? (s["tour_completed"]=true) : (s["stage"]+=1)
+        last_stop ? (s["tour_completed"]=true) : (s["stage"]+=1)
     end
     merge(p,D("action"=>"scan","scan_angle"=>0.))
 end

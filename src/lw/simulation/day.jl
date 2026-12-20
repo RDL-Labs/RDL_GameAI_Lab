@@ -155,6 +155,7 @@ include(joinpath(@__DIR__, "../decision/observed_processing.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_demonstration.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teacher_station.jl"))
 include(joinpath(@__DIR__, "../configured_paths/processing_teaching.jl"))
+include(joinpath(@__DIR__, "../configured_paths/camp_guide.jl"))
 include(joinpath(@__DIR__, "../configured_paths/food_spoilage_training.jl"))
 include(joinpath(@__DIR__, "../configured_paths/social_vocabulary_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/learning_parent.jl"))
@@ -465,6 +466,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     loops=Dict(a=>Dict(f=>BasicLoop(a*":"*f;parent=a*(body_purpose ? ":energy-maintenance" : ":food-security"),threshold=Int(goal_switch_threshold),probabilistic=true,seed=choice_seed) for f in ("food","home")) for a in IDS)
     processing_teaching && foreach(a->(loops[a]["observed_processing"]=BasicLoop(a*":observed_processing";probabilistic=true,seed=choice_seed)),IDS)
     processing_teacher=processing_teaching ? configured_processing_teacher_for_camp(spec,facilities;day_us=clock.day_us) : nothing
+    configured_camp_guide_setup!(processing_teacher,spec,configured_camp_experience)
+    guided_course=get(spec,:configured_camp_guide,false)
     if inherited_mb!==nothing
         for a in keys(inherited_mb["maps"]),f in ("food","home");mb_transfer_methods!(loops[a][f],inherited_mb["methods"][a][f]);end
     end
@@ -1018,6 +1021,16 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
         end
         phase=tick_time.phase
+        guide_frame=guided_course && tick_time.first_day ?
+            configured_camp_guide_tick!(processing_teacher,mb_maps,observation_states,w,spec,base_resistance_at,
+                thinking_ids,now,phase=="night" || tick_time.local_us>=clock.quiet_night_us;
+                illumination=visual_illumination,lighting=local_lighting) : nothing
+        if guided_course && tick_time.first_day && island_life!==nothing && island_life.progress!==nothing
+            guide_log=processing_teacher["camp_guide"]
+            if now==guide_log["departed_us"] || now==guide_log["ended_us"]
+                island_life.progress("guide_"*guide_log["phase"],tick_time.world_us)
+            end
+        end
         if food_body
             for a in (thinking_ids...,focused_ids...)
                 physical_body_demand=guts!==nothing && guts[a].macro_body!==nothing ?
@@ -1343,7 +1356,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             elseif processing_teaching && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (processing_lesson=configured_processing_teaching_plan!(mb_maps[a],loops[a]["observed_processing"],foods,a,get(teaching_views,a,nothing),w.positions[a],yaw[a],processing_teacher["position"],now;gut=guts===nothing ? nothing : guts[a],energy=body_energy(w.bodies[a]),can_eat=guts===nothing || can_ingest(guts[a]),rest_value=capacity_enabled ? configured_body_appraisal(w.bodies[a].activity_capacity) : 0.))!==nothing
                 configured_processing_teaching_displace_meal!(mb_maps[a],now)
                 plan=processing_lesson
-            elseif one_day_tasting && (!processing_teaching || !configured_processing_teaching_engaged(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
+            elseif guide_frame===nothing && one_day_tasting && (!processing_teaching || !configured_processing_teaching_engaged(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
                 plan=taste_lesson
             elseif camp_calls && item_exchange_enabled && !observing && at_home && !(a in sleeping_ids) && (processing_reply=configured_processing_reply(incidental_items[a],items,w,foods,spec.home,a,yaw[a],now;
                     map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,open_stores,illumination=visual_illumination,lighting=local_lighting))!==nothing
@@ -1407,6 +1420,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 end
             elseif capacity_mode in ("sleep_then_home","sleep_here")
                 plan=D("action"=>"rest","method"=>"capacity_sleep_start","configured_rule"=>"activity_capacity","configured_observation"=>true)
+            elseif guide_frame!==nothing && configured_guide_fit(w.bodies[a])
+                plan=configured_camp_guide_plan!(guide_frame,observation_states[a]["camp_landmark"],a,yaw[a],now,
+                    camp_view,at_home,lateral_views===nothing ? nothing : lateral_views[a];
+                    illumination=visual_illumination,lighting=local_lighting)
             elseif (routine=configured_routine_priority(!food_desire && (food_body ? hunger_select(hunger[a]) : body_demand(w.bodies[a])>0),
                     edible_on_hand,guts===nothing || can_ingest(guts[a]),at_home,shared_stores ? shared : stores[a],
                     phase,local_us,clock.quiet_night_us,states[a]["pending"]!==nothing,configured_overrides;
@@ -1539,7 +1556,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
             if observing && plan===nothing
                 plan=configured_observation_food(moves[a],replenishing,w.inventory[a])
-                plan===nothing && configured_camp_landmark && (plan=configured_camp_landmark_tour!(observation_states[a]["camp_landmark"],spec.home,w.positions[a],yaw[a],sec,camp_view,body_energy(w.bodies[a]),w.bodies[a].strain,local_us,clock;experience=configured_camp_experience,exterior=get(spec,:configured_camp_exterior,false),landmark_view=landmarks===nothing ? nothing : landmarks[a],skyline_view=skyline_views===nothing ? nothing : skyline_views[a]))
+                plan===nothing && configured_camp_landmark && !guided_course && (plan=configured_camp_landmark_tour!(observation_states[a]["camp_landmark"],spec.home,w.positions[a],yaw[a],sec,camp_view,body_energy(w.bodies[a]),w.bodies[a].strain,local_us,clock;experience=configured_camp_experience,exterior=get(spec,:configured_camp_exterior,false),landmark_view=landmarks===nothing ? nothing : landmarks[a],skyline_view=skyline_views===nothing ? nothing : skyline_views[a]))
                 # Disabled camp training has no landmark/place state to read.
                 plan===nothing && configured_camp_experience && (plan=configured_camp_learning_rest(configured_camp_experience,observation_states[a]["camp_landmark"]["tour_completed"],mb_maps[a]["place_mb"]["complete"],at_home))
                 plan===nothing && (plan=configured_observation_plan(observation_states[a],w.positions[a],yaw[a],sec,local_us,clock,body_energy(w.bodies[a]),w.bodies[a].strain))
@@ -2445,6 +2462,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
             predictability_enabled && (daily[end]["predictability"]=D(a=>predictability_snapshot(mb_maps[a]) for a in IDS))
             processing_teaching && (daily[end]["processing_teacher"]=configured_processing_teacher_snapshot(processing_teacher))
+            guided_course && tick_time.first_day && (daily[end]["camp_guide"]=deepcopy(processing_teacher["camp_guide"]))
             spoilage_teaching && (daily[end]["food_spoilage_training"]=D(a=>configured_food_spoilage_snapshot(mb_maps[a]) for a in IDS))
             social_vocabulary_training && (daily[end]["social_vocabulary_training"]=D(
                 a=>configured_social_runtime_snapshot(incidental_items[a],length(daily)) for a in IDS))

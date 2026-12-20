@@ -9,6 +9,7 @@ const LIFE_CONFIG=(days=1,seed=20261007,learning="full",food="finite",hazards="o
     food_body="on",body_purpose="on",digestion="ordinary",stores="personal",home_observation="on")
 const LIFE_COURSE=(configured_tasting_one_day=true,configured_processing_teaching=true,
     configured_camp_landmark=true,configured_camp_experience=true,
+    configured_camp_guide=true,configured_camp_guide_heading=135.,
     food_aroma=true,macronutrient_body=true,sleep_external_gate=true)
 # Local LW coordinates around the non-solid fire. Keep B/C in place and
 # move A/D west so both the teacher and the workshop fit in near vision.
@@ -21,7 +22,8 @@ function island_first_life(source,output)
     println("Settings ",LIFE_CONFIG," fixed first-day course ",LIFE_COURSE)
     println("No initial supplies except lesson samples. Existing sleep/collapse gates. ",
         "Basic food requests and replies enabled. No private renewal, negotiated trade, ",
-        "assistance course, daily delivery, scripted walking or API.")
+        "assistance course, daily delivery or API. Fixed first-day robot guide: both practices, ",
+        "assembly, six stops, return, remaining samples. Budget from departure: 1200s.")
     flush(stdout)
     input_sha=bytes2hex(open(sha256,source))
     saved=deserialize(source)
