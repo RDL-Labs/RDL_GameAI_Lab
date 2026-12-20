@@ -1,6 +1,50 @@
 # Reopen a trusted combined archive separately from the measured run.
 include("life_391.jl")
 
+function life_course_report(state,a,observation,mb)
+    # Transition timestamps describe [start, next). Validate reconstructed
+    # durations against the actual tick counters before reporting any totals.
+    events=filter(e->get(e,"actor",nothing)==a,state[:events])
+    totals=Dict{String,Int}()
+    tasting_rest=0
+    place_rest=0
+    tour_actions=Dict{String,Int}()
+    walk_status=Dict{String,Int}()
+    first_blocked=nothing
+    tour_start=nothing
+    for (i,e) in pairs(events)
+        sec=e["us"]÷1_000_000
+        stop=i==length(events) ? DAY : events[i+1]["us"]÷1_000_000
+        action=e["action"]
+        totals[action]=get(totals,action,0)+stop-sec
+        if get(e,"method",nothing)=="configured_camp_landmark_tour"
+            tour_start===nothing && (tour_start=sec)
+            tour_actions[action]=get(tour_actions,action,0)+stop-sec
+            if action=="walk"
+                status=e["status"]
+                walk_status[status]=get(walk_status,status,0)+stop-sec
+                status=="blocked" && first_blocked===nothing && (first_blocked=sec)
+            end
+        elseif action=="rest" && get(e,"configured_rule",nothing) in ("one_day_tasting","processing_teaching_taste")
+            tasting_rest+=stop-sec
+        elseif action=="rest" && get(e,"method",nothing)=="configured_camp_place_rest"
+            place_rest+=stop-sec
+        end
+    end
+    @test totals==state[:counts][a]
+    landmark=observation["camp_landmark"]
+    place=mb["place_mb"]
+    views=[(;stage=r["stage"],sec=r["sec"]) for r in landmark["records"]
+        if r["kind"] in ("entrance_view","exterior_camp_view")]
+    tastings=[(;kind=LW.RDLBody.FOOD_KIND_LABELS[r["kind"]],finished_s=r["us"]/1e6)
+        for r in mb["one_day_tasting"]["records"]]
+    (;tour_start_s=tour_start,tour_actions,walk_status,first_blocked_s=first_blocked,
+        views,tasting_rest_s=tasting_rest,tastings,
+        place_rest_s=place_rest,place_complete=place["complete"],place_members=length(place["members"]),
+        place_links=length(place["links"]),place_rewards=place["reward_count"],
+        place_reward_s=[r["us"]/1e6 for r in place["records"] if r["kind"]=="configured_episode_reward"])
+end
+
 function life_actor_report(state,a)
     day=only(state[:daily])
     start=only(state[:day_starts])[a]
@@ -39,6 +83,7 @@ function life_actor_report(state,a)
             for r in lesson["records"] if r["event"] in ("practice_held","practice_reconsidered")],
         practiced=[r["status"] for r in lesson["records"] if r["event"]=="practice_result"],
         observed_seconds=observation["valid_views"],memory=observation["map_at_end"],
+        course=life_course_report(state,a,observation,mb),
         tour_completed=observation["camp_landmark"]["tour_completed"],
         tour_stage=observation["camp_landmark"]["stage"],home_end_range=hypot((finish["position"].-home)...),
         camp_recognized=observation["camp_landmark"]["learned"],
