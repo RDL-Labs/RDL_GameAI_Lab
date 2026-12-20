@@ -135,7 +135,10 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 ```powershell
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_continue_checks.jl GUIDE_OUTPUT
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_continue.jl GUIDE_OUTPUT/joined-391.jls GUIDE_OUTPUT/input.json NEW_OUTPUT 10
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_continue_report.jl NEW_OUTPUT NEW_REPORT.json
 ```
+
+[継続結果の再検査](life_continue_report.jl)は最終保存と日別記録を照合する。行動が変わった時刻から復元した操作数を実カウンタと比較し、拠点に再進入した操作の親目的も集計する。`trace.food_moves` は拠点内を含む食料目的の歩行・走行秒数、`food_walk_s` はそのうち移動後の位置が6 LWを越えた秒数。`all_reentries_by_purpose` は全再進入の内訳であり、6 LWを越えた探索だけの内訳には使えない。
 
 <a id="journey"></a>
 ## 段階4　人が元の範囲を越えて再訪する
