@@ -54,7 +54,15 @@ end
  input["clock"]["quiet_night_us"]=400_000_000
  r,summary=run_integrated(JSON3.read(JSON3.write(input)))
  @test r["mb_map"]==summary["mb_map"]
- @test all(m["observations"]==600 && length(m["nodes"])<=1280 && length(m["edges"])<=5120 && length(m["records"])<=32 for m in values(r["mb_map"]))
+ # Only thinking actors receive mb_observe!. Account for every tick,
+ # including focused work/rest and the external sleep gate in this scenario.
+ for (actor,m) in r["mb_map"]
+  focused=m["task_focus"]["skipped"]
+  sleeping=get(get(r["final_agents"][actor]["sleep"]["sleep"],"external_gate",D()),"blocked_ticks",0)
+  @test m["observations"]>0
+  @test m["observations"]+focused+sleeping==600
+  @test length(m["nodes"])<=1280 && length(m["edges"])<=5120 && length(m["records"])<=32
+ end
  @test sum(length(m["edges"]) for m in values(r["mb_map"]))>0
  @test all(m["expanded"]<=64*m["searches"] for m in values(r["mb_map"]))
  @test r["initial_food"]+r["replenished_food"]==r["ground"]+r["shared_stock"]+r["consumed"]+sum(s["inventory"]+s["personal_stock"] for s in values(r["final_agents"]))

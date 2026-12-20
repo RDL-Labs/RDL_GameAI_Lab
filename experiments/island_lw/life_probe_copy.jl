@@ -7,6 +7,12 @@ function instrument_life_copy(root,anchor,hook)
     write(file,replace(code,anchor=>hook*"\n"*anchor))
 end
 load_life_probe(anchor,hook)=load_life_probe((anchor=>hook,))
+# Load only trusted local snapshots. The waking driver is the last function
+# in mb_map.jl in both reference revisions.
+function wake_source(root)
+    code=read(joinpath(root,"src/lw/learning/mb_map.jl"),String)
+    code[first(only(findall("function mb_simulate!(",code))):end]
+end
 function load_life_probe(hooks;before_load="")
     roster=joinpath(@__DIR__,"four_actors.jl")
     source=read(roster,String)

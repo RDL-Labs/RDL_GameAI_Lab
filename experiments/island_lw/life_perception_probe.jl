@@ -47,6 +47,7 @@ push!(hooks,"dry=p->ground_land===nothing"=>"local dry,base_ground\nlet ground_l
     "worn_ground=p->1+"=>"end")
 const probe_plans=abspath(PROGRAM_FILE)==(@__FILE__) && !isempty(ARGS) && first(ARGS)=="--plans"
 const probe_edges=abspath(PROGRAM_FILE)==(@__FILE__) && !isempty(ARGS) && first(ARGS)=="--edges"
+const probe_goals=abspath(PROGRAM_FILE)==(@__FILE__) && !isempty(ARGS) && first(ARGS) in ("--goals","--goals-reverse")
 if probe_plans
     include("life_plan_probe.jl")
     load_life_probe(hooks;before_load="instrument_plans!(trial_root)\n")
@@ -54,13 +55,17 @@ elseif probe_edges
     length(ARGS)==5 || error("--edges BEFORE CONTINUATION_DIR NEW_OUTPUT REFERENCE_JLS")
     include("life_edge_checks.jl")
     load_life_probe(hooks;before_load="install_search_comparison(trial_root,ARGS[2])\n")
+elseif probe_goals
+    length(ARGS)==5 || error("--goals BEFORE CONTINUATION_DIR NEW_OUTPUT REFERENCE_JLS")
+    include("life_goal_comparison.jl")
+    load_life_probe(hooks;before_load="install_goal_comparison(trial_root,ARGS[2])\n")
 else
     load_life_probe(hooks)
 end
 include("window_391.jl")
 
 struct PerceptionEnd <: Exception end
-function profile_life(dir,out,cached;warm=180,measure=240,sample=false)
+function profile_life(dir,out,cached;warm=180,measure=240,sample=false,check_saved=true)
     cache_grid[]=cached
     ispath(out) && error("use an unused output path")
     input=JSON3.read(read(joinpath(dir,"input.json"),String))
@@ -77,6 +82,7 @@ function profile_life(dir,out,cached;warm=180,measure=240,sample=false)
         if sec==warm
             fill!(durations,0);fill!(counts,0)
             probe_plans && reset_plan_stats!()
+            probe_goals && reset_goal_stats!()
             GC.gc()
             sample && Profile.clear()
             sample && Profile.start_timer()
@@ -96,7 +102,10 @@ function profile_life(dir,out,cached;warm=180,measure=240,sample=false)
     stop=(2DAY+warm+measure)*1_000_000
     prefix(s)=[e for e in s[:events] if 2DAY*1_000_000<=e["us"]<stop]
     actual=prefix(joined.state)
-    @test !isempty(actual) && actual==prefix(deserialize(joinpath(dir,"joined-393.jls")).state)
+    @test !isempty(actual)
+    if check_saved
+        @test actual==prefix(deserialize(joinpath(dir,"joined-393.jls")).state)
+    end
     @test counts[1]==measure*length(LW.IDS)
     gc=Base.GC_Diff(gc_end[],gc_start[])
     report=(;warm,measure,cached,sample,elapsed_s=elapsed[],allocated=gc.allocd,gc_s=gc.total_time/1e9,
@@ -122,6 +131,8 @@ if probe_plans
     @testset "Day 393 / navigation cost and recorded behavior" run_plan_probe(ARGS[2:end]...)
 elseif probe_edges
     @testset "Day 393 / edge costs, search order and recorded behavior" compare_edge_runs(ARGS[3:end]...)
+elseif probe_goals
+    @testset "Day 393 / goal-directed waking recall" compare_goal_runs(ARGS[3:end]...;reverse_order=ARGS[1]=="--goals-reverse")
 elseif abspath(PROGRAM_FILE)==@__FILE__
     length(ARGS)==2 || error("life_perception_probe.jl CONTINUATION_DIR NEW_OUTPUT")
     dir,out=ARGS

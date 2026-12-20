@@ -1,0 +1,353 @@
+{
+  "baseline": "13f7d2004da396bfe77ffadb07bca1ec5008fc6c",
+  "day": 393,
+  "options": "Windows Julia 1.13.1 --startup-file=no -t1 --project=. -O0 --inline=no",
+  "warm_s": 180,
+  "measure_s": 240,
+  "first": {
+    "order": [
+      "before1",
+      "after1",
+      "after2",
+      "before2"
+    ],
+    "before_detail": {
+      "attempts": 16,
+      "H_range": [
+        134,
+        137.328125
+      ],
+      "goals": [
+        "food"
+      ],
+      "wake_s": 0.2081764,
+      "searches": 16,
+      "expanded": 1024,
+      "costs": 9317,
+      "no_link": 0,
+      "actions": {
+        "npc_b": {
+          "walk": 98,
+          "scan": 142
+        },
+        "npc_a": {
+          "walk": 143,
+          "scan": 97
+        },
+        "npc_d": {
+          "scan": 240
+        },
+        "npc_c": {
+          "scan": 240
+        }
+      }
+    },
+    "action_status_changes": 0,
+    "after2": {
+      "elapsed_s": 6.3996313,
+      "allocated": 4726325989,
+      "gc_s": 0.3772555,
+      "plans_s": 3.0559328,
+      "transitions": 897,
+      "actors": 960
+    },
+    "equal": {
+      "bodies": true,
+      "actual": true,
+      "cargo": true,
+      "stock": true,
+      "yaw": true,
+      "inventory": true,
+      "views": true,
+      "positions": true,
+      "stores": true,
+      "rng": true,
+      "operations": true
+    },
+    "before1": {
+      "elapsed_s": 6.0401342,
+      "allocated": 4982845620,
+      "gc_s": 0.3655663,
+      "plans_s": 2.9790467,
+      "transitions": 897,
+      "actors": 960
+    },
+    "after1": {
+      "elapsed_s": 5.9251949,
+      "allocated": 4726340228,
+      "gc_s": 0.3558064,
+      "plans_s": 2.6850874,
+      "transitions": 897,
+      "actors": 960
+    },
+    "before2": {
+      "elapsed_s": 6.2125593,
+      "allocated": 4981727713,
+      "gc_s": 0.3758583,
+      "plans_s": 2.9636351,
+      "transitions": 897,
+      "actors": 960
+    },
+    "after_detail": {
+      "attempts": 16,
+      "H_range": [
+        134,
+        137.328125
+      ],
+      "goals": [
+        "food"
+      ],
+      "wake_s": 0.0006306,
+      "searches": 0,
+      "expanded": 0,
+      "costs": 0,
+      "no_link": 16,
+      "actions": {
+        "npc_b": {
+          "walk": 98,
+          "scan": 142
+        },
+        "npc_a": {
+          "walk": 143,
+          "scan": 97
+        },
+        "npc_d": {
+          "scan": 240
+        },
+        "npc_c": {
+          "scan": 240
+        }
+      }
+    }
+  },
+  "reverse": {
+    "order": [
+      "after1",
+      "before1",
+      "before2",
+      "after2"
+    ],
+    "before_detail": {
+      "attempts": 16,
+      "H_range": [
+        134,
+        137.328125
+      ],
+      "goals": [
+        "food"
+      ],
+      "wake_s": 0.2076897,
+      "searches": 16,
+      "expanded": 1024,
+      "costs": 9317,
+      "no_link": 0,
+      "actions": {
+        "npc_b": {
+          "walk": 98,
+          "scan": 142
+        },
+        "npc_a": {
+          "walk": 143,
+          "scan": 97
+        },
+        "npc_d": {
+          "scan": 240
+        },
+        "npc_c": {
+          "scan": 240
+        }
+      }
+    },
+    "action_status_changes": 0,
+    "after2": {
+      "elapsed_s": 5.9249995,
+      "allocated": 4726306836,
+      "gc_s": 0.3692605,
+      "plans_s": 2.8235102,
+      "transitions": 897,
+      "actors": 960
+    },
+    "equal": {
+      "bodies": true,
+      "actual": true,
+      "cargo": true,
+      "stock": true,
+      "yaw": true,
+      "inventory": true,
+      "views": true,
+      "positions": true,
+      "stores": true,
+      "rng": true,
+      "operations": true
+    },
+    "before1": {
+      "elapsed_s": 6.3060468,
+      "allocated": 4981692807,
+      "gc_s": 0.4243754,
+      "plans_s": 3.0068115,
+      "transitions": 897,
+      "actors": 960
+    },
+    "after1": {
+      "elapsed_s": 5.79527,
+      "allocated": 4727500310,
+      "gc_s": 0.3580922,
+      "plans_s": 2.707149,
+      "transitions": 897,
+      "actors": 960
+    },
+    "before2": {
+      "elapsed_s": 6.1363699,
+      "allocated": 4981684882,
+      "gc_s": 0.3615676,
+      "plans_s": 3.0673555,
+      "transitions": 897,
+      "actors": 960
+    },
+    "after_detail": {
+      "attempts": 16,
+      "H_range": [
+        134,
+        137.328125
+      ],
+      "goals": [
+        "food"
+      ],
+      "wake_s": 0.0007252,
+      "searches": 0,
+      "expanded": 0,
+      "costs": 0,
+      "no_link": 16,
+      "actions": {
+        "npc_b": {
+          "walk": 98,
+          "scan": 142
+        },
+        "npc_a": {
+          "walk": 143,
+          "scan": 97
+        },
+        "npc_d": {
+          "scan": 240
+        },
+        "npc_c": {
+          "scan": 240
+        }
+      }
+    }
+  },
+  "home_from_saved_day_end": {
+    "npc_b": {
+      "linked": 131,
+      "before": {
+        "proposed": 131,
+        "expanded": 886,
+        "no_path_at_limit": 0,
+        "different": 0
+      },
+      "H2": {
+        "proposed": 131,
+        "expanded": 389,
+        "no_path_at_limit": 0,
+        "different": 49
+      },
+      "H3": {
+        "proposed": 131,
+        "expanded": 541,
+        "no_path_at_limit": 0,
+        "different": 20
+      },
+      "H7": {
+        "proposed": 131,
+        "expanded": 721,
+        "no_path_at_limit": 0,
+        "different": 11
+      },
+      "changed_H2_H7": 54
+    },
+    "npc_a": {
+      "linked": 147,
+      "before": {
+        "proposed": 147,
+        "expanded": 441,
+        "no_path_at_limit": 0,
+        "different": 0
+      },
+      "H2": {
+        "proposed": 147,
+        "expanded": 355,
+        "no_path_at_limit": 0,
+        "different": 38
+      },
+      "H3": {
+        "proposed": 147,
+        "expanded": 398,
+        "no_path_at_limit": 0,
+        "different": 17
+      },
+      "H7": {
+        "proposed": 147,
+        "expanded": 435,
+        "no_path_at_limit": 0,
+        "different": 1
+      },
+      "changed_H2_H7": 37
+    },
+    "npc_d": {
+      "linked": 99,
+      "before": {
+        "proposed": 22,
+        "expanded": 5513,
+        "no_path_at_limit": 77,
+        "different": 0
+      },
+      "H2": {
+        "proposed": 99,
+        "expanded": 333,
+        "no_path_at_limit": 0,
+        "different": 86
+      },
+      "H3": {
+        "proposed": 99,
+        "expanded": 537,
+        "no_path_at_limit": 0,
+        "different": 86
+      },
+      "H7": {
+        "proposed": 97,
+        "expanded": 2840,
+        "no_path_at_limit": 2,
+        "different": 84
+      },
+      "changed_H2_H7": 9
+    },
+    "npc_c": {
+      "linked": 91,
+      "before": {
+        "proposed": 91,
+        "expanded": 555,
+        "no_path_at_limit": 0,
+        "different": 0
+      },
+      "H2": {
+        "proposed": 91,
+        "expanded": 262,
+        "no_path_at_limit": 0,
+        "different": 20
+      },
+      "H3": {
+        "proposed": 91,
+        "expanded": 319,
+        "no_path_at_limit": 0,
+        "different": 4
+      },
+      "H7": {
+        "proposed": 91,
+        "expanded": 505,
+        "no_path_at_limit": 0,
+        "different": 4
+      },
+      "changed_H2_H7": 24
+    }
+  }
+}

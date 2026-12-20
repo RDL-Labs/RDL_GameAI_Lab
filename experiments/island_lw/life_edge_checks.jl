@@ -29,6 +29,8 @@ function install_search_comparison(root,before)
     # observed movement without draws, learning or other mutations.
     file=joinpath(root,"src/lw/learning/mb_map.jl")
     code=read(file,String)
+    # Isolate edge costs from subsequent changes to waking retrieval.
+    code=replace(code,wake_source(root)=>wake_source(before))
     @assert count("search=mb_search(",code)==1
     write(file,replace(code,"search=mb_search("=>"search=Main.compare_search(")*"\n"*extra)
 end

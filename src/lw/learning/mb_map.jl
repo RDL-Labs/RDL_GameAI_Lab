@@ -118,10 +118,14 @@ function mb_first_action(e,frame,move)
     sort!(rows,by=r->(abs(ANGLES[parse(Int,r["ref"])+1]-angle),r["ref"]))
     D("action"=>"walk","direction"=>parse(Int,first(rows)["ref"]),"steering_angle"=>angle,"approach_angle"=>angle,"approach_span"=>e["distance"])
 end
-function mb_search(s,start,goal,now;max_depth=4,max_expansions=64,first_allowed=e->true,terminals=nothing,outgoing=nothing)
+# Existing maximum number of outgoing transitions per expansion, also
+# the ceiling for H-dependent recall in the waking search.
+const MB_SEARCH_BRANCH_LIMIT=8
+include("mb_goal_activation.jl")
+function mb_search(s,start,goal,now;max_depth=4,max_expansions=64,first_allowed=e->true,terminals=nothing,outgoing=nothing,activation=nothing)
     goal in ("home","food") || error("mb_goal")
     1<=max_depth<=4 && 1<=max_expansions<=64 || error("mb_search_budget")
-    if outgoing===nothing
+    if activation===nothing && outgoing===nothing
         outgoing=mb_outgoing(s)
     end
     # Evidence is stable within this search only. Paths reaching the same
@@ -134,8 +138,7 @@ function mb_search(s,start,goal,now;max_depth=4,max_expansions=64,first_allowed=
     while !isempty(queue) && expanded<max_expansions
         # Initially one item; subsequent insertions are sorted at the loop tail.
         item=popfirst!(queue);expanded+=1
-        n=get(s["nodes"],item.node,nothing)
-        if !isempty(item.path) && n!==nothing && n[goal] && (goal!="food" || food_goal_node_matches(s,item.node))
+        if !isempty(item.path) && mb_observed_goal(s,item.node,goal)
             solution=(node=item.node,path=item.path,cost=item.cost,visited=item.visited);break
         end
         channel=terminals===nothing ? nothing : get(terminals,item.node,nothing)
@@ -147,18 +150,28 @@ function mb_search(s,start,goal,now;max_depth=4,max_expansions=64,first_allowed=
         end
         length(item.path)>=max_depth && continue
         empty!(ranked_edges)
-        for key in get(outgoing,item.node,String[])
+        if activation===nothing
+            keys_to_check=get(outgoing,item.node,String[])
+        else
+            links=get(activation.layers[max_depth-length(item.path)],item.node,nothing)
+            links===nothing && continue
+            keys_to_check=(key for (_,key) in sort!(links))
+        end
+        for key in keys_to_check
             e=edges_by_id[key]
             e["to"] in item.visited && continue
+            # An impossible first step must not exhaust a narrow recall budget.
+            activation!==nothing && isempty(item.path) && !first_allowed(e) && continue
             cost=get!(edge_costs,key) do
                 mb_edge_cost(e)
             end
             push!(ranked_edges,(cost,key))
+            activation!==nothing && length(ranked_edges)>=activation.width && break
         end
         sort!(ranked_edges) # Same (cost, edge ID) order, including ties.
-        for (cost,key) in Iterators.take(ranked_edges,8)
+        for (cost,key) in Iterators.take(ranked_edges,MB_SEARCH_BRANCH_LIMIT)
             e=edges_by_id[key]
-            isempty(item.path) && !first_allowed(e) && continue
+            activation===nothing && isempty(item.path) && !first_allowed(e) && continue
             next_path=vcat(item.path,[key])
             push!(queue,(node=e["to"],path=next_path,cost=item.cost+cost,visited=union(item.visited,Set([e["to"]])),path_key=join(next_path,"/")))
         end
@@ -184,12 +197,14 @@ function mb_simulate!(s,move,goal,H,threshold,reserve,strain,now;max_depth=4,max
     terminals=get(s,"navigation_mode","explicit_join")=="goal_cues" ? Dict{String,Any}() : mb_channel_terminals(s,goal)
     (H<threshold && isempty(terminals)) && (mb_reject!(s,"wake","H_or_body_gate");return Any[])
     s["next_search_us"]=now+64_000_000;s["searches"]+=1
-    matches=mb_correspondences(s,keys(s["nodes"]),now;scope="wake",H=H)
-    out=Any[];expanded=0;outgoing=mb_outgoing(s)
+    activation=mb_goal_activation(s,goal,terminals,H,max_depth)
+    activation===nothing && (mb_reject!(s,"wake","no_goal_link");return Any[])
+    matches=mb_correspondences(s,keys(activation.origins),now;scope="wake",H=H,retrieval_strength=activation.origins)
+    out=Any[];expanded=0
     for match in matches
         aligned=(key=match["key"],anchor=match["anchor"],signature=frame.signature)
         search=mb_search(s,match["key"],goal,now;max_depth=max_depth,max_expansions=max(1,max_expansions-expanded),
-            first_allowed=e->mb_first_action(e,aligned,move)!==nothing,terminals=terminals,outgoing=outgoing)
+            first_allowed=e->mb_first_action(e,aligned,move)!==nothing,terminals=terminals,activation=activation)
         expanded+=search.expanded;solution=search.solution
         if solution!==nothing
             key=first(solution.path);p=mb_first_action(s["edges"][key],aligned,move)
