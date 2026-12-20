@@ -46,9 +46,14 @@ const hooks=[anchor=>("Main.phase_mark($i)"*(name=="other_views" ?
 push!(hooks,"dry=p->ground_land===nothing"=>"local dry,base_ground\nlet ground_land=Main.cache_grid[] ? ground_land : land",
     "worn_ground=p->1+"=>"end")
 const probe_plans=abspath(PROGRAM_FILE)==(@__FILE__) && !isempty(ARGS) && first(ARGS)=="--plans"
+const probe_edges=abspath(PROGRAM_FILE)==(@__FILE__) && !isempty(ARGS) && first(ARGS)=="--edges"
 if probe_plans
     include("life_plan_probe.jl")
     load_life_probe(hooks;before_load="instrument_plans!(trial_root)\n")
+elseif probe_edges
+    length(ARGS)==5 || error("--edges BEFORE CONTINUATION_DIR NEW_OUTPUT REFERENCE_JLS")
+    include("life_edge_checks.jl")
+    load_life_probe(hooks;before_load="install_search_comparison(trial_root,ARGS[2])\n")
 else
     load_life_probe(hooks)
 end
@@ -115,6 +120,8 @@ end
 if probe_plans
     length(ARGS)==4 || error("--plans CONTINUATION_DIR NEW_OUTPUT REFERENCE_JLS")
     @testset "Day 393 / navigation cost and recorded behavior" run_plan_probe(ARGS[2:end]...)
+elseif probe_edges
+    @testset "Day 393 / edge costs, search order and recorded behavior" compare_edge_runs(ARGS[3:end]...)
 elseif abspath(PROGRAM_FILE)==@__FILE__
     length(ARGS)==2 || error("life_perception_probe.jl CONTINUATION_DIR NEW_OUTPUT")
     dir,out=ARGS

@@ -59,7 +59,8 @@ const alloc_buffer=Ref{Int64}(0)
 const previous_cut=Ref(0)
 const previous_clock=Ref((0,0,0))
 Base.@kwdef mutable struct SearchWork
-    edge_keys::Int=0
+    edge_cost_calls::Int=0
+    enqueued::Int=0
     expanded::Int=0
     searches::Int=0
     builds::Int=0
@@ -137,15 +138,20 @@ function instrument_plans!(root)
         write(path,code)
     end
     # The first timer covers filtering and sorting. Each queue timer stops
-    # before truncation. Count comparison keys only in a separate replay.
+    # before truncation. Count edge evaluations and return keys only in a separate replay.
     n=length(detail_calls)
     change!("mb_map.jl",
         "expanded=0;solution=nothing"=>"expanded=0;solution=nothing;Main.count_keys[] && empty!(Main.search_edges)",
-        "edges=sort([k for k in get(outgoing"=>"sort_start=Main.plan_clock()\n        edges=sort([k for k in get(outgoing",
-        "by=k->(mb_edge_cost(s[\"edges\"][k]),k))" =>
-            "by=Main.count_keys[] ? (k->(Main.work[].edge_keys+=1;(mb_edge_cost(s[\"edges\"][k]),k))) : (k->(mb_edge_cost(s[\"edges\"][k]),k)))\n"*
-            "        Main.finish_detail!($(n+1),sort_start,length(edges))\n"*
-            "        Main.count_keys[] && Main.note_edges!(edges)",
+        "empty!(ranked_edges)"=>"sort_start=Main.plan_clock()\n        empty!(ranked_edges)",
+        "                mb_edge_cost(e)"=>
+            "                Main.count_keys[] && (Main.work[].edge_cost_calls+=1)\n"*
+            "                mb_edge_cost(e)",
+        "sort!(ranked_edges)"=>
+            "sort!(ranked_edges)\n"*
+            "        Main.finish_detail!($(n+1),sort_start,length(ranked_edges))\n"*
+            "        Main.count_keys[] && Main.note_edges!(last.(ranked_edges))",
+        "next_path=vcat(item.path,[key])"=>
+            "Main.count_keys[] && (Main.work[].enqueued+=1)\n            next_path=vcat(item.path,[key])",
         "sort!(queue,by=x->(x.cost,x.path_key));"=>
             "sort_start=Main.plan_clock()\n"*
             "        sort!(queue,by=x->(x.cost,x.path_key));"*
@@ -186,6 +192,9 @@ function run_plan_probe(dir,out,reference)
         end
         @test previous_cut[]==0
         @test spans[4,1]==240 && spans[4,2]==960
+        if count_keys[]
+            @test work[].edge_cost_calls==work[].distinct_edges
+        end
         report=(;spans=plan_rows(spans,first.(plan_cuts)),details=plan_rows(details,detail_labels),work=work[])
         write(joinpath(path,"plans.json"),JSON3.write(report))
     end

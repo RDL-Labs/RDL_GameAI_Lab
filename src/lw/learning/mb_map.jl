@@ -124,6 +124,11 @@ function mb_search(s,start,goal,now;max_depth=4,max_expansions=64,first_allowed=
     if outgoing===nothing
         outgoing=mb_outgoing(s)
     end
+    # Evidence is stable within this search only. Paths reaching the same
+    # node can have different visited sets, so filter each expansion afresh.
+    edge_costs=Dict{String,Float64}()
+    ranked_edges=Tuple{Float64,String}[]
+    edges_by_id=s["edges"]
     queue=[(node=start,path=String[],cost=0.,visited=Set([start]),path_key="")]
     expanded=0;solution=nothing
     while !isempty(queue) && expanded<max_expansions
@@ -141,13 +146,21 @@ function mb_search(s,start,goal,now;max_depth=4,max_expansions=64,first_allowed=
                 channel=channel,join_node=item.node,bridge_length=length(item.path));break
         end
         length(item.path)>=max_depth && continue
-        edges=sort([k for k in get(outgoing,item.node,String[]) if !(s["edges"][k]["to"] in item.visited)],
-            by=k->(mb_edge_cost(s["edges"][k]),k))
-        for key in Iterators.take(edges,8)
-            e=s["edges"][key]
+        empty!(ranked_edges)
+        for key in get(outgoing,item.node,String[])
+            e=edges_by_id[key]
+            e["to"] in item.visited && continue
+            cost=get!(edge_costs,key) do
+                mb_edge_cost(e)
+            end
+            push!(ranked_edges,(cost,key))
+        end
+        sort!(ranked_edges) # Same (cost, edge ID) order, including ties.
+        for (cost,key) in Iterators.take(ranked_edges,8)
+            e=edges_by_id[key]
             isempty(item.path) && !first_allowed(e) && continue
             next_path=vcat(item.path,[key])
-            push!(queue,(node=e["to"],path=next_path,cost=item.cost+mb_edge_cost(e),visited=union(item.visited,Set([e["to"]])),path_key=join(next_path,"/")))
+            push!(queue,(node=e["to"],path=next_path,cost=item.cost+cost,visited=union(item.visited,Set([e["to"]])),path_key=join(next_path,"/")))
         end
         sort!(queue,by=x->(x.cost,x.path_key));length(queue)>64 && resize!(queue,64)
     end

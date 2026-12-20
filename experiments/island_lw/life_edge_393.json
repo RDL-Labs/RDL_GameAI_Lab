@@ -1,0 +1,116 @@
+{
+  "baseline": "9a3622110935017c26e3a3b0eb34eb35ec03ba17",
+  "day": 393,
+  "options": "Windows Julia 1.13.1 --startup-file=no -t1 --project=. -O0 --inline=no",
+  "warm_s": 180,
+  "measure_s": 240,
+  "judgments": 960,
+  "detailed": {
+    "before": {
+      "timing1": {
+        "elapsed_s": 6.583943,
+        "allocated": 5274474699,
+        "gc_s": 0.4454827,
+        "plans": 3.2592455,
+        "simulate": {"elapsed": 0.5574465, "gc": 0, "bytes": 535656082, "calls": 960, "units": 0},
+        "search": {"elapsed": 0.5183398, "gc": 0, "bytes": 507149580, "calls": 16, "units": 0},
+        "sort": {"elapsed": 0.4482946, "gc": 0, "bytes": 415044298, "calls": 1004, "units": 71488},
+        "queue": {"elapsed": 0.0506438, "gc": 0, "bytes": 72545106, "calls": 1004, "units": 63817}
+      },
+      "timing2": {
+        "elapsed_s": 6.5735559,
+        "allocated": 5273278698,
+        "gc_s": 0.4089255,
+        "plans": 3.4588274,
+        "simulate": {"elapsed": 0.6101338, "gc": 0.0691365, "bytes": 535656034, "calls": 960, "units": 0},
+        "search": {"elapsed": 0.5720543, "gc": 0.0691365, "bytes": 507149644, "calls": 16, "units": 0},
+        "sort": {"elapsed": 0.5045992, "gc": 0.0691365, "bytes": 415044234, "calls": 1004, "units": 71488},
+        "queue": {"elapsed": 0.0488167, "gc": 0, "bytes": 72545122, "calls": 1004, "units": 63817}
+      },
+      "keys": {
+        "edge_keys": 1101420,
+        "expanded": 1024,
+        "searches": 16,
+        "builds": 16,
+        "return_keys": 1996628,
+        "return_expanded": 1578,
+        "distinct_edges": 9317,
+        "unchanged_queues": 760,
+        "unchanged_keys": 160044
+      }
+    },
+    "cached": {
+      "timing1": {
+        "elapsed_s": 6.2987785,
+        "allocated": 4996144369,
+        "gc_s": 0.3986201,
+        "plans": 3.2385476,
+        "simulate": {"elapsed": 0.22677, "gc": 0, "bytes": 257390614, "calls": 960, "units": 0},
+        "search": {"elapsed": 0.1869951, "gc": 0, "bytes": 228883856, "calls": 16, "units": 0},
+        "sort": {"elapsed": 0.1204364, "gc": 0, "bytes": 136892510, "calls": 1004, "units": 71488},
+        "queue": {"elapsed": 0.0493674, "gc": 0, "bytes": 72545522, "calls": 1004, "units": 63817}
+      },
+      "timing2": {
+        "elapsed_s": 6.5121813,
+        "allocated": 4994988260,
+        "gc_s": 0.3843441,
+        "plans": 3.1756473,
+        "simulate": {"elapsed": 0.2220679, "gc": 0, "bytes": 257390598, "calls": 960, "units": 0},
+        "search": {"elapsed": 0.1816881, "gc": 0, "bytes": 228883600, "calls": 16, "units": 0},
+        "sort": {"elapsed": 0.1173601, "gc": 0, "bytes": 136892270, "calls": 1004, "units": 71488},
+        "queue": {"elapsed": 0.0480192, "gc": 0, "bytes": 72545266, "calls": 1004, "units": 63817}
+      },
+      "keys": {
+        "edge_cost_calls": 9317,
+        "enqueued": 7258,
+        "expanded": 1024,
+        "searches": 16,
+        "builds": 16,
+        "return_keys": 1996628,
+        "return_expanded": 1578,
+        "distinct_edges": 9317,
+        "unchanged_queues": 760,
+        "unchanged_keys": 160044
+      }
+    }
+  },
+  "whole": [
+    {
+      "cached": true,
+      "elapsed_s": 6.2058379,
+      "allocated": 4982882817,
+      "gc_s": 0.4273602,
+      "plan_s": 3.0404591,
+      "transitions": 897
+    },
+    {
+      "cached": false,
+      "elapsed_s": 6.7050261,
+      "allocated": 5259898434,
+      "gc_s": 0.411762,
+      "plan_s": 3.3001497,
+      "transitions": 897
+    },
+    {
+      "cached": false,
+      "elapsed_s": 6.7615556,
+      "allocated": 5259904610,
+      "gc_s": 0.4203389,
+      "plan_s": 3.4561695,
+      "transitions": 897
+    },
+    {
+      "cached": true,
+      "elapsed_s": 6.3075428,
+      "allocated": 4981654732,
+      "gc_s": 0.4168395,
+      "plan_s": 3.0832053,
+      "transitions": 897
+    }
+  ],
+  "trace_including_warmup": {
+    "searches": 29,
+    "expanded": 1792,
+    "order_and_results_matched": true
+  }
+}
