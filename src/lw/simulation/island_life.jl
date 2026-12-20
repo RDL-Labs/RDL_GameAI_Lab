@@ -98,7 +98,7 @@ function island_life_refresh!(life,stock)
     # integer is used only for the human ledger, never for deer consumption.
     removed=0
     for j in eachindex(stock,life.patches)
-        current=island_portions(life.patches[j])
+        current=haskey(life,:exposed) && !life.exposed[j] ? 0 : island_portions(life.patches[j])
         @assert 0<=current<=stock[j]
         removed+=stock[j]-current
         stock[j]=current
@@ -157,4 +157,83 @@ function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazi
     end
     island=island_day!(run,model;day,ecology,acorn_decay,whole_herd,place_checks,joined_day=day,human_day)
     (;island,result[]...)
+end
+
+# Keep site indices stable for the human map. Dawn ageing, snow and later
+# exposure change the count of accessible whole portions, never the physical
+# stock. The island's fractional ledger is charged only for actual pickups.
+function island_life_dawn!(state,prior,patches,exposed)
+    stock=state[:stock]
+    @assert length(stock)==length(patches)==length(exposed)==prior.sites
+    @assert sum(stock)==prior.remaining==prior.opening-prior.picked-prior.unavailable
+    gained=lost=0
+    for j in eachindex(stock)
+        visible=exposed[j] ? island_portions(patches[j]) : 0
+        gained+=max(0,visible-stock[j])
+        lost+=max(0,stock[j]-visible)
+        stock[j]=visible
+    end
+    state[:foods].added[RDLBody.RAW_ACORN]+=gained
+    state[:replenished]+=gained
+    (;opening=prior.opening+gained,unavailable=prior.unavailable+lost,gained,lost)
+end
+
+function island_life_check_resume(joined,input,ecology)
+    (;saved,state,cells,island,local_food)=joined
+    elapsed=length(state[:daily])
+    saved.version==VERSION && Set(keys(state))==Set(LW_CHECKPOINT_FIELDS) ||
+        throw(ArgumentError("incompatible island cohort checkpoint"))
+    input.config.food=="finite" && input.clock.day_us==ecology.ISLAND_YEAR.seconds*1_000_000 &&
+        0<elapsed==length(state[:day_starts])<180 &&
+        input.scene.landscape.first_day+elapsed-1==saved.run.elapsed==island.day &&
+        island.tick==saved.run.trial.island_run.herd.tick==island.day*ecology.ISLAND_YEAR.seconds ||
+        throw(ArgumentError("island, cohort and calendar disagree"))
+    w=state[:w]
+    issetequal(keys(w.positions),IDS) && all(a->sum(values(state[:counts][a]))==elapsed*ecology.ISLAND_YEAR.seconds,IDS) ||
+        throw(ArgumentError("cohort roster or operation count mismatch"))
+    n=length(cells)
+    n==length(state[:food])==length(input.scene.food)==length(state[:stock]) && allunique(cells) &&
+        all(eachindex(cells)) do j
+            f=state[:food][j];p=(f.x,f.z)
+            f.food_kind==RDLBody.RAW_ACORN && p==(input.scene.food[j].x,input.scene.food[j].z) &&
+                island_cell_from_district(input.scene.landscape,p)==cells[j]
+        end || throw(ArgumentError("island food sites changed"))
+    sum(state[:stock])==local_food.remaining &&
+        local_food.picked*ISLAND_ACORN_PICKUP.portion==island.acorns.picked ||
+        throw(ArgumentError("ground ledger mismatch"))
+    food_audit!(state[:foods],w,state[:stock],state[:shared],state[:stores];unavailable_acorns=local_food.unavailable)
+    elapsed
+end
+
+"""Advance a trusted joint archive by one day in place. Keep the original
+input and cell mapping alongside each successor. Pickup totals are cumulative."""
+function island_life_continue!(joined,input;ecology=LWGrazing.DeerHerd,progress=nothing,observe_tick=nothing)
+    elapsed=island_life_check_resume(joined,input,ecology)
+    (;saved,cells,local_food)=joined
+    (;run,model,acorn_decay,whole_herd,place_checks)=saved
+    day=run.elapsed+1
+    ground=ecology.ground_forage(model.forage)
+    previous=get(joined,:previous,Dict{Int,NamedTuple}())
+    updated=Ref{Any}()
+    function human_day(settings,clock,joined_us)
+        patches=[ground.acorns.patches[k] for k in cells]
+        exposed=[ecology.snow_cover(ground.vegetation.cells[k].snow)<1 for k in cells]
+        dawn=island_life_dawn!(joined.state,local_food,patches,exposed)
+        life=(;run,ecology,settings,joined_us,cells,patches,exposed,opening=dawn.opening,
+            progress,observe_tick,phase_boundaries=clock.phase_boundaries_us,previous,
+            picked=Ref(local_food.picked),unavailable=Ref(dawn.unavailable),
+            pending=Dict{String,Int}(),receipts=NamedTuple[],nearby=Ref(0),
+            prior=joined.state,humans=Ref{Any}())
+        config=merge(NamedTuple(input.config),(days=elapsed+1,))
+        state=run_integrated((;config,clock=input.clock,scene=input.scene);island_life=life)
+        @assert length(state[:daily])==elapsed+1 && state[:w]===joined.state[:w]
+        island_life_audit!(life,state[:stock])
+        totals=(;sites=length(cells),opening=dawn.opening,remaining=sum(state[:stock]),
+            picked=life.picked[],unavailable=life.unavailable[])
+        updated[]=(;state,local_food=totals,deer_seconds=life.nearby[],dawn)
+        totals.picked*ISLAND_ACORN_PICKUP.portion
+    end
+    island=island_day!(run,model;day,ecology,acorn_decay,whole_herd,place_checks,
+        joined_day=day-elapsed,human_day)
+    (;saved,cells,island,previous,input_sha=joined.input_sha,updated[]...)
 end

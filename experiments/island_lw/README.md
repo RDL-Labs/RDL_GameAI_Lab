@@ -119,6 +119,24 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 
 初回配置では局所184件、既存509件、実行時21件、別プロセスでの再読込28件が通過。入力保存のSHA-256は前後で一致した。初回の `-O1` は約19分で進捗を判別できず手動停止。経過を出す診断実行は `island_life_day!` 内で1,033.84秒（GC 150.58秒、累積割当1.66 TB）。呼出し内のコンパイルを含み、保存ファイルの入出力を除く。他の検査との並走区間があり、通常運転の速度や複数日への外挿には使わない。
 
+<a id="life-continue"></a>
+### 391日末から同じ4人の食料探索と帰還を追う
+
+[継続実験](life_continue.jl)は教官引率版の `joined-391.jls` と同じ実行の `input.json` から始める。初日の保存には終端処理まで反映された状態が入っている。以後の各日は通常のチェックポイントと同じ日末で区切り、最終集計用の追加観測を挟まない。本人の位置・身体・所持品・MB・乱数・睡眠と、島の鹿・天候・植物・落果履歴をまとめて引き継ぐ。教官引率、実習と教材の追加は参加初日だけ。初日と同じ個人倉庫、通常の食料要求・応答、睡眠時の外界遮断を使用。危険、交渉、外部API、個人食料の自動補充は無効。
+
+採取対象は当初の東部居住区128 LW四方の118地点。採取点の参照番号を変えず、翌朝の島の更新を反映して手拾い可能な整数分を取り直す。積雪による非表示、経年劣化、鹿の採食で手拾い可能数が減っても、人間の採取には数えない。新規の採取点や範囲の拡張は含まない。人間と鹿が同時に採食する場合は既存の配分を共用する。
+
+- `food_trips` は拠点中心から6 LW（開けた区画の半径）を越えて、食料目的の歩行・走行が実行された外出。移動の親目的を使った観察指標で、未知の場所の発見を意味しない。`food_returns` はその後1.25 LW以内に再進入した回数。日をまたぐ外出は出発日と帰還日に分ける。短距離を含む全出入りは `departures` と `returns` にも残す。
+- `attempts` は採取操作数、`picked` は島から受領した個数。`after_pickup` は採取後の帰還回数、`carried_back` は帰還時に採取元の記録付きで持っていた個数。`unloaded_units` は実際に下ろした全品目の個数で、倉庫の出し入れも含み得る。
+- `progress.jsonl` は各段階と600秒おきの途中経過。`day-N.json` は日別集計。`joined-N.jls` は継続初日と以降の偶数日数、最終日、停止時に保存する。出力先に `STOP` を置くと当日末で停止する。再開時には最後の統合保存、同じ入力、未使用の出力先、残り日数を指定する。
+
+同じJulia版と信頼できるローカル保存を使用する。Windowsで長時間バックグラウンド実行するときは [起動スクリプト](../../scripts/run_julia_scheduled.ps1) から実行する。
+
+```powershell
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_continue_checks.jl GUIDE_OUTPUT
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_continue.jl GUIDE_OUTPUT/joined-391.jls GUIDE_OUTPUT/input.json NEW_OUTPUT 10
+```
+
 <a id="journey"></a>
 ## 段階4　人が元の範囲を越えて再訪する
 

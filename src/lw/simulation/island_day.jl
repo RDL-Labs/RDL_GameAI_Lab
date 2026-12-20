@@ -35,8 +35,8 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
         !isnothing(place_checks) && issetequal(keys(place_checks),eachindex(run.life)) ||
             throw(ArgumentError("missing feeding-site state"))
     end
-    if human_day!==nothing && (observe!==nothing || gathering!==nothing || joined_day!=day)
-        throw(ArgumentError("first human day owns the tick loop and food ledger"))
+    if human_day!==nothing && (observe!==nothing || gathering!==nothing)
+        throw(ArgumentError("human life owns the tick loop and food ledger"))
     end
     if observe!==nothing || gathering!==nothing || human_day!==nothing
         joined_day isa Int && 1<=joined_day<=day || throw(ArgumentError("specify the original entry day"))

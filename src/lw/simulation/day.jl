@@ -266,9 +266,11 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     wildlife=LWGrazing.build(spec,clock;low_obstacles)
     world_offset=history===nothing ? 0 : Int(history.next_us)
     if island_life!==nothing
-        check(district && days==1 && history===nothing && wildlife===nothing &&
+        check(district && history===nothing && wildlife===nothing &&
             checkpoint_dir===nothing && resume_from===nothing && !renewable_food && !dropping &&
-            get(spec,:typed_food,false),"island_first_day_requires_fresh_district")
+            get(spec,:typed_food,false),"island_life_requires_joint_district")
+        previous_days=haskey(island_life,:prior) ? length(island_life.prior[:daily]) : 0
+        check(days==1+previous_days,"island_life_day_sequence")
         world_offset=island_life.joined_us
     end
     if history!==nothing
@@ -602,7 +604,12 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     # Tick phases: world/clock -> observations -> learning/decision -> actions -> physiology -> daily consolidation.
     checkpoint_code=(checkpoint_dir!==nothing || resume_from!==nothing) ? checkpoint_code_hash() : ""
     start_sec=0
-    if resume_from!==nothing
+    if island_life!==nothing && haskey(island_life,:prior)
+        # Same state graph as a native daily checkpoint. Keep participant time
+        # relative to the original entry, including sleep, expiry and training.
+        @lw_restore island_life.prior
+        start_sec=(days-1)*div(clock.day_us,1_000_000)
+    elseif resume_from!==nothing
         saved=checkpoint_load(resume_from,checkpoint_identity,checkpoint_code,days)
         @lw_restore saved.state
         check(trades===nothing,"legacy_food_trade_checkpoint_requires_frozen_source")
@@ -2402,6 +2409,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         for observer_actor in IDS
             home_activity_position!(storage_stats["home_activity"],observer_actor,w.positions[observer_actor],spec.home,w.inventory[observer_actor],now+1_000_000,clock.day_us)
         end
+        if island_life!==nothing && get(island_life,:observe_tick,nothing)!==nothing
+            island_life.observe_tick(tick_time,w,previous,island_life.receipts,storage_stats["home_activity"],cargo)
+        end
         predictability_diagnostics && predictability_activity_tick!(storage_stats["predictability_activity"],w.positions,spec.home,camp_radius,
             w.inventory,plans,phase,now,clock.day_us;collapsed=collapsed_ids,sleeping=sleeping_ids,paused=paused_ids,house_paused=house_paused_ids,focused=focused_ids)
         if tick_time.closes_day
@@ -2493,6 +2503,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             predictability_day_started=time_ns();predictability_day_gc=Base.gc_num()
         end
     end
+    # The joint runner checkpoints at the native day boundary. Do not feed a
+    # second, terminal observation into a cohort that will continue tomorrow.
+    island_life!==nothing && haskey(island_life,:prior) && return nothing
     ground_wear && advance_wear!(wear,wear_offset+Int(days*clock.day_us))
     terminal=D()
     for a in IDS
