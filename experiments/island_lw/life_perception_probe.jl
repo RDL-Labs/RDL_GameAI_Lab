@@ -45,7 +45,13 @@ const hooks=[anchor=>("Main.phase_mark($i)"*(name=="other_views" ?
 # the raw scene when measuring the pre-optimization path.
 push!(hooks,"dry=p->ground_land===nothing"=>"local dry,base_ground\nlet ground_land=Main.cache_grid[] ? ground_land : land",
     "worn_ground=p->1+"=>"end")
-load_life_probe(hooks)
+const probe_plans=abspath(PROGRAM_FILE)==(@__FILE__) && !isempty(ARGS) && first(ARGS)=="--plans"
+if probe_plans
+    include("life_plan_probe.jl")
+    load_life_probe(hooks;before_load="instrument_plans!(trial_root)\n")
+else
+    load_life_probe(hooks)
+end
 include("window_391.jl")
 
 struct PerceptionEnd <: Exception end
@@ -65,6 +71,7 @@ function profile_life(dir,out,cached;warm=180,measure=240,sample=false)
         sec=stamp.local_us÷1_000_000+1
         if sec==warm
             fill!(durations,0);fill!(counts,0)
+            probe_plans && reset_plan_stats!()
             GC.gc()
             sample && Profile.clear()
             sample && Profile.start_timer()
@@ -105,7 +112,10 @@ function profile_life(dir,out,cached;warm=180,measure=240,sample=false)
         inventory=s[:w].inventory,stores=s[:stores],cargo=s[:cargo],
         rng=Dict((a,k)=>copy(v.rng) for a in LW.IDS for (k,v) in s[:loops][a]))
 end
-if abspath(PROGRAM_FILE)==@__FILE__
+if probe_plans
+    length(ARGS)==4 || error("--plans CONTINUATION_DIR NEW_OUTPUT REFERENCE_JLS")
+    @testset "Day 393 / navigation cost and recorded behavior" run_plan_probe(ARGS[2:end]...)
+elseif abspath(PROGRAM_FILE)==@__FILE__
     length(ARGS)==2 || error("life_perception_probe.jl CONTINUATION_DIR NEW_OUTPUT")
     dir,out=ARGS
     ispath(out) && error("choose a fresh directory")
