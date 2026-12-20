@@ -11,6 +11,8 @@ function life_crossings(state,a,first_us)
     food_moves=0
     food_scans=0
     worn_ground_scans=0
+    day_us=DAY*1_000_000
+    link_scans=zeros(Int,length(state[:daily])-first_us÷day_us)
     for i in eachindex(events)
         stop=i==length(events) ? length(state[:daily])*DAY*1_000_000 : times[i+1]
         stop==times[i] && continue
@@ -25,6 +27,14 @@ function life_crossings(state,a,first_us)
             food_scans+=duration
             if startswith(something(get(e,"method",nothing),""),"cue:surface:worn_ground:")
                 worn_ground_scans+=duration
+            elseif get(e,"method",nothing)=="mb_return_link"
+                t=max(times[i],first_us)
+                while t<stop
+                    day=(t-first_us)÷day_us+1
+                    until=min(stop,first_us+day*day_us)
+                    link_scans[day]+=(until-t)÷1_000_000
+                    t=until
+                end
             end
         end
     end
@@ -36,7 +46,8 @@ function life_crossings(state,a,first_us)
         family=something(get(step,"purpose_family",nothing),"other")
         counts[family]=get(counts,family,0)+1
     end
-    (;food_moves,food_scans,worn_ground_scans,all_reentries_by_purpose=counts)
+    @test sum(link_scans)+worn_ground_scans<=food_scans
+    (;food_moves,food_scans,worn_ground_scans,link_scans,all_reentries_by_purpose=counts)
 end
 
 function life_continue_report(dir,lastday)
