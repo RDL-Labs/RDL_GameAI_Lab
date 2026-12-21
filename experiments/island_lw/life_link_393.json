@@ -1,0 +1,643 @@
+{
+    "day": 393,
+    "origin": 34560000000,
+    "from": 60,
+    "until_exclusive": 8640,
+    "total": {
+        "choices": 34320,
+        "has_target": 0,
+        "scan_offers": 33174,
+        "scan_picks": 33174,
+        "feedback": 33174,
+        "link_walk_offers": 319,
+        "link_walk_picks": 319,
+        "no_link": 827,
+        "moves_without_link": 352,
+        "with_moves": 33174,
+        "with_forward": 33166,
+        "move_count": [
+            4,
+            14
+        ],
+        "candidate_count": [
+            13,
+            29
+        ],
+        "charged_others": 33174,
+        "scan_seconds": [
+            60,
+            8639
+        ],
+        "parent_H": [
+            131.9375,
+            265.984375
+        ],
+        "scan_H": [
+            0,
+            0
+        ],
+        "scan_H_penalty": [
+            0,
+            0
+        ],
+        "scan_learned": [
+            0,
+            0
+        ],
+        "parent_started_s": [
+            -17280,
+            -17280
+        ],
+        "deadline_s": [
+            0,
+            0
+        ],
+        "available_s": [
+            1,
+            1
+        ],
+        "expected": [
+            4384,
+            4384
+        ],
+        "upper": [
+            10800,
+            10800
+        ],
+        "budget": [
+            16.771433657255702,
+            16.771433657255702
+        ],
+        "effort": [
+            0.9287394001418474,
+            0.9287394001418474
+        ],
+        "scan_score": [
+            1,
+            1
+        ],
+        "scan_prob": [
+            0.9999972109089389,
+            0.9999995006282723
+        ],
+        "mean_scan": 0.9999990770947352,
+        "mean_move": 4.322417188681867e-7,
+        "mean_forward": 2.860650793371227e-8,
+        "shadow_scan_budget": 0.05618567670005995,
+        "shadow_move_budget": 0.43521793350216575,
+        "shadow_scan_both": 0.023023447844244652,
+        "shadow_move_both": 0.450271466681081,
+        "shadow_link_top": 0,
+        "missed": 33174,
+        "method_error": 33170,
+        "method_forecast": 0,
+        "method_H_changed": 0,
+        "parent_increment": [
+            0.015625,
+            0.015625
+        ],
+        "parent_delay": [
+            131.953125,
+            266.0
+        ],
+        "parent_budget_pressure": [
+            0.0035300925925925925,
+            0.5
+        ]
+    },
+    "actors": [
+        {
+            "actor": "npc_a",
+            "stats": {
+                "choices": 8580,
+                "has_target": 0,
+                "scan_offers": 8060,
+                "scan_picks": 8060,
+                "feedback": 8060,
+                "link_walk_offers": 144,
+                "link_walk_picks": 144,
+                "no_link": 376,
+                "moves_without_link": 187,
+                "with_moves": 8060,
+                "with_forward": 8059,
+                "move_count": [
+                    5,
+                    11
+                ],
+                "candidate_count": [
+                    13,
+                    25
+                ],
+                "charged_others": 8060,
+                "scan_seconds": [
+                    60,
+                    8639
+                ],
+                "parent_H": [
+                    131.9375,
+                    265.984375
+                ],
+                "scan_H": [
+                    0,
+                    0
+                ],
+                "scan_H_penalty": [
+                    0,
+                    0
+                ],
+                "scan_learned": [
+                    0,
+                    0
+                ],
+                "parent_started_s": [
+                    -17280,
+                    -17280
+                ],
+                "deadline_s": [
+                    0,
+                    0
+                ],
+                "available_s": [
+                    1,
+                    1
+                ],
+                "expected": [
+                    4384,
+                    4384
+                ],
+                "upper": [
+                    10800,
+                    10800
+                ],
+                "budget": [
+                    16.771433657255702,
+                    16.771433657255702
+                ],
+                "effort": [
+                    0.9287394001418474,
+                    0.9287394001418474
+                ],
+                "scan_score": [
+                    1,
+                    1
+                ],
+                "scan_prob": [
+                    0.9999972109089389,
+                    0.9999995006282723
+                ],
+                "mean_scan": 0.9999992799383542,
+                "mean_move": 3.5751975557877237e-7,
+                "mean_forward": 2.803100469481989e-8,
+                "shadow_scan_budget": 0.06762872337769862,
+                "shadow_move_budget": 0.46025503315514166,
+                "shadow_scan_both": 0.027860623608800043,
+                "shadow_move_both": 0.4797707593128691,
+                "shadow_link_top": 0,
+                "missed": 8060,
+                "method_error": 8059,
+                "method_forecast": 0,
+                "method_H_changed": 0,
+                "parent_increment": [
+                    0.015625,
+                    0.015625
+                ],
+                "parent_delay": [
+                    131.953125,
+                    266.0
+                ],
+                "parent_budget_pressure": [
+                    0.0035300925925925925,
+                    0.5
+                ]
+            },
+            "repeat_at_end": {
+                "start": 671,
+                "period": 2,
+                "pattern": [
+                    1,
+                    2
+                ],
+                "length_s": 7969
+            },
+            "longest": {
+                "first": 652,
+                "last": 8639,
+                "seconds": 7988,
+                "distinct_edges": 3
+            },
+            "first": {
+                "sec": 60,
+                "n": 16,
+                "moves": 9,
+                "score": 1,
+                "best_move": "cue:shape:brown:3",
+                "move_score": -15.38767305739755,
+                "step_score": -16.38767305739755,
+                "probability": 0.9999993240114284,
+                "if_budget": 0.0714686888912361,
+                "if_both": 0.029509651841435742
+            }
+        },
+        {
+            "actor": "npc_b",
+            "stats": {
+                "choices": 8580,
+                "has_target": 0,
+                "scan_offers": 8025,
+                "scan_picks": 8025,
+                "feedback": 8025,
+                "link_walk_offers": 166,
+                "link_walk_picks": 166,
+                "no_link": 389,
+                "moves_without_link": 148,
+                "with_moves": 8025,
+                "with_forward": 8018,
+                "move_count": [
+                    4,
+                    14
+                ],
+                "candidate_count": [
+                    14,
+                    29
+                ],
+                "charged_others": 8025,
+                "scan_seconds": [
+                    129,
+                    8639
+                ],
+                "parent_H": [
+                    133.015625,
+                    265.984375
+                ],
+                "scan_H": [
+                    0,
+                    0
+                ],
+                "scan_H_penalty": [
+                    0,
+                    0
+                ],
+                "scan_learned": [
+                    0,
+                    0
+                ],
+                "parent_started_s": [
+                    -17280,
+                    -17280
+                ],
+                "deadline_s": [
+                    0,
+                    0
+                ],
+                "available_s": [
+                    1,
+                    1
+                ],
+                "expected": [
+                    4384,
+                    4384
+                ],
+                "upper": [
+                    10800,
+                    10800
+                ],
+                "budget": [
+                    16.771433657255702,
+                    16.771433657255702
+                ],
+                "effort": [
+                    0.9287394001418474,
+                    0.9287394001418474
+                ],
+                "scan_score": [
+                    1,
+                    1
+                ],
+                "scan_prob": [
+                    0.9999986059811432,
+                    0.9999994559705885
+                ],
+                "mean_scan": 0.9999988337094161,
+                "mean_move": 7.036567232659201e-7,
+                "mean_forward": 2.8142368829563882e-8,
+                "shadow_scan_budget": 0.04301958210410871,
+                "shadow_move_budget": 0.5758153691428696,
+                "shadow_scan_both": 0.017453548610108394,
+                "shadow_move_both": 0.5911355601167153,
+                "shadow_link_top": 0,
+                "missed": 8025,
+                "method_error": 8024,
+                "method_forecast": 0,
+                "method_H_changed": 0,
+                "parent_increment": [
+                    0.015625,
+                    0.015625
+                ],
+                "parent_delay": [
+                    133.03125,
+                    266.0
+                ],
+                "parent_budget_pressure": [
+                    0.007523148148148148,
+                    0.5
+                ]
+            },
+            "repeat_at_end": {
+                "start": 880,
+                "period": 4,
+                "pattern": [
+                    1,
+                    2,
+                    1,
+                    1
+                ],
+                "length_s": 7760
+            },
+            "longest": {
+                "first": 879,
+                "last": 8639,
+                "seconds": 7761,
+                "distinct_edges": 2
+            },
+            "first": {
+                "sec": 129,
+                "n": 22,
+                "moves": 8,
+                "score": 1,
+                "best_move": "cue:shape:ochre:0",
+                "move_score": -15.38767305739755,
+                "step_score": -16.38767305739755,
+                "probability": 0.9999990425131302,
+                "if_budget": 0.05154003058324753,
+                "if_both": 0.02101622757151554
+            }
+        },
+        {
+            "actor": "npc_c",
+            "stats": {
+                "choices": 8580,
+                "has_target": 0,
+                "scan_offers": 8532,
+                "scan_picks": 8532,
+                "feedback": 8532,
+                "link_walk_offers": 2,
+                "link_walk_picks": 2,
+                "no_link": 46,
+                "moves_without_link": 13,
+                "with_moves": 8532,
+                "with_forward": 8532,
+                "move_count": [
+                    6,
+                    9
+                ],
+                "candidate_count": [
+                    15,
+                    28
+                ],
+                "charged_others": 8532,
+                "scan_seconds": [
+                    66,
+                    8639
+                ],
+                "parent_H": [
+                    132.03125,
+                    265.984375
+                ],
+                "scan_H": [
+                    0,
+                    0
+                ],
+                "scan_H_penalty": [
+                    0,
+                    0
+                ],
+                "scan_learned": [
+                    0,
+                    0
+                ],
+                "parent_started_s": [
+                    -17280,
+                    -17280
+                ],
+                "deadline_s": [
+                    0,
+                    0
+                ],
+                "available_s": [
+                    1,
+                    1
+                ],
+                "expected": [
+                    4384,
+                    4384
+                ],
+                "upper": [
+                    10800,
+                    10800
+                ],
+                "budget": [
+                    16.771433657255702,
+                    16.771433657255702
+                ],
+                "effort": [
+                    0.9287394001418474,
+                    0.9287394001418474
+                ],
+                "scan_score": [
+                    1,
+                    1
+                ],
+                "scan_prob": [
+                    0.9999988184066861,
+                    0.9999994239323092
+                ],
+                "mean_scan": 0.9999992479199842,
+                "mean_move": 3.255308856170518e-7,
+                "mean_forward": 2.809875238709083e-8,
+                "shadow_scan_budget": 0.06698410485785479,
+                "shadow_move_budget": 0.3952751400277213,
+                "shadow_scan_both": 0.027621588924483534,
+                "shadow_move_both": 0.4115911517122118,
+                "shadow_link_top": 0,
+                "missed": 8532,
+                "method_error": 8531,
+                "method_forecast": 0,
+                "method_H_changed": 0,
+                "parent_increment": [
+                    0.015625,
+                    0.015625
+                ],
+                "parent_delay": [
+                    132.046875,
+                    266.0
+                ],
+                "parent_budget_pressure": [
+                    0.0038773148148148148,
+                    0.5
+                ]
+            },
+            "repeat_at_end": {
+                "start": 136,
+                "period": 3,
+                "pattern": [
+                    1,
+                    2,
+                    1
+                ],
+                "length_s": 8504
+            },
+            "longest": {
+                "first": 136,
+                "last": 8639,
+                "seconds": 8504,
+                "distinct_edges": 2
+            },
+            "first": {
+                "sec": 66,
+                "n": 24,
+                "moves": 9,
+                "score": 1,
+                "best_move": "cue:shape:brown:-2",
+                "move_score": -15.38767305739755,
+                "step_score": -16.38767305739755,
+                "probability": 0.9999989568718418,
+                "if_budget": 0.04750960212279586,
+                "if_both": 0.01932412692255503
+            }
+        },
+        {
+            "actor": "npc_d",
+            "stats": {
+                "choices": 8580,
+                "has_target": 0,
+                "scan_offers": 8557,
+                "scan_picks": 8557,
+                "feedback": 8557,
+                "link_walk_offers": 7,
+                "link_walk_picks": 7,
+                "no_link": 16,
+                "moves_without_link": 4,
+                "with_moves": 8557,
+                "with_forward": 8557,
+                "move_count": [
+                    5,
+                    11
+                ],
+                "candidate_count": [
+                    18,
+                    26
+                ],
+                "charged_others": 8557,
+                "scan_seconds": [
+                    61,
+                    8639
+                ],
+                "parent_H": [
+                    131.953125,
+                    265.984375
+                ],
+                "scan_H": [
+                    0,
+                    0
+                ],
+                "scan_H_penalty": [
+                    0,
+                    0
+                ],
+                "scan_learned": [
+                    0,
+                    0
+                ],
+                "parent_started_s": [
+                    -17280,
+                    -17280
+                ],
+                "deadline_s": [
+                    0,
+                    0
+                ],
+                "available_s": [
+                    1,
+                    1
+                ],
+                "expected": [
+                    4384,
+                    4384
+                ],
+                "upper": [
+                    10800,
+                    10800
+                ],
+                "budget": [
+                    16.771433657255702,
+                    16.771433657255702
+                ],
+                "effort": [
+                    0.9287394001418474,
+                    0.9287394001418474
+                ],
+                "scan_score": [
+                    1,
+                    1
+                ],
+                "scan_prob": [
+                    0.9999988988977188,
+                    0.9999992632040846
+                ],
+                "mean_scan": 0.9999989439596016,
+                "mean_move": 3.5448204177579703e-7,
+                "mean_forward": 3.008969342664031e-8,
+                "shadow_scan_budget": 0.04698791625462536,
+                "shadow_move_budget": 0.31960480620291054,
+                "shadow_scan_both": 0.019106124599526708,
+                "shadow_move_both": 0.32894644609883705,
+                "shadow_link_top": 0,
+                "missed": 8557,
+                "method_error": 8556,
+                "method_forecast": 0,
+                "method_H_changed": 0,
+                "parent_increment": [
+                    0.015625,
+                    0.015625
+                ],
+                "parent_delay": [
+                    131.96875,
+                    266.0
+                ],
+                "parent_budget_pressure": [
+                    0.003587962962962963,
+                    0.5
+                ]
+            },
+            "repeat_at_end": {
+                "start": 93,
+                "period": 4,
+                "pattern": [
+                    1,
+                    1,
+                    1,
+                    2
+                ],
+                "length_s": 8547
+            },
+            "longest": {
+                "first": 91,
+                "last": 8639,
+                "seconds": 8549,
+                "distinct_edges": 3
+            },
+            "first": {
+                "sec": 61,
+                "n": 19,
+                "moves": 9,
+                "score": 1,
+                "best_move": "cue:light:dim:3",
+                "move_score": -15.38767305739755,
+                "step_score": -16.38767305739755,
+                "probability": 0.9999992285277607,
+                "if_budget": 0.06318201751083231,
+                "if_both": 0.0259520815364853
+            }
+        }
+    ]
+}
