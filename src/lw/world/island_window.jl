@@ -1,8 +1,9 @@
 # A world-side projection for an inland LW district. This is NOT a person's
 # perceived features: neither the cell ledger nor stable IDs go into an MB.
 # Keep the full life-array index even when siblings have died or left the area.
-function district_deer(land,animals,alive)
+function district_deer(land,animals,alive;deer_enabled=true)
     nearby=NamedTuple{(:species,:id,:x,:z),Tuple{Symbol,Int,Float64,Float64}}[]
+    deer_enabled || return nearby
     for i in eachindex(animals.x,animals.z,alive)
         alive[i] || continue
         x=animals.x[i]-land.origin[1]
@@ -31,7 +32,7 @@ Use the existing island and its browse forage. The terrain seed is metadata
 only. Refresh only district_deer for positions between day boundaries.
 """
 function island_observation_window(island,forage;anchor=ISLAND_DISTRICT.anchor,
-        side=ISLAND_DISTRICT.side,seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed)
+        side=ISLAND_DISTRICT.side,seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed,deer_enabled=true)
     herd=island.herd
     pasture=island.pasture
     world=herd.world
@@ -52,5 +53,5 @@ function island_observation_window(island,forage;anchor=ISLAND_DISTRICT.anchor,
     obstacles=[RDLMigrationProbe.Circle(o.x-land.origin[1],o.z-land.origin[2],o.radius)
         for o in world.obstacles if district_cell(land,(o.x-land.origin[1],o.z-land.origin[2]))>0]
     (day=day,tick=herd.tick,landscape=land,cells=cells,obstacles=obstacles,
-        deer=district_deer(land,herd.animals,herd.alive))
+        deer=district_deer(land,herd.animals,herd.alive;deer_enabled))
 end

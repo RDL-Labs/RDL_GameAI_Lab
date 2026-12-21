@@ -34,6 +34,19 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 
 [再集計](life_summer_report.jl)は入力と全日分の記録から、結実予定・採取元・残量・帰還時の所持記録を照合する。今回は334項目が通った。集計の `completed_file` と `checkpoint_file` はファイルの有無を示す。再開状態の読込検証は含まない。
 
+<a id="life-summer-no-deer"></a>
+### 鹿の処理を外した夏の比較
+
+同じ495日末の島から、496日目以降の鹿の参加だけを切り替える。通常は鹿あり。実行先は既存の記録と分ける。
+
+```sh
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_summer.jl deer-summer/day-495.jls summer-no-deer --no-deer
+```
+
+鹿なしでは人の観測範囲への投影、鹿の移動・採食・身体更新・繁殖を止める。495日目までの採食の影響は残る。島の時計、天候、植生、地面のドングリの劣化、果実の結実、人間同士の採取競合は両条件で進む。行動・研修・学習の設定は同じ。
+
+`started.json` と `completed.json` の `deer_enabled` が条件を示す。鹿なしの保存状態には開始時の群れが残り、共有時計だけが進む。`island_life_continue!` は保存済みの `island.deer_enabled` を引き継ぐ。フラグのない従来の保存状態は鹿あり。鹿なしで進めた保存状態は鹿の単独実験や鹿の途中再投入には使えない。[局所検査](life_checks.jl)では鹿を止めた日の時計と落果、出産と乱数の停止、人同士で最後の1食を争う場合を検査する。
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 

@@ -8,10 +8,13 @@ returns actor IDs at the start of a second, before deer plan. For a mobile
 gathering, request_walks returns actor => target pairs in home coordinates.
 Walking and picking up are exclusive for each actor in a second. Resume with
 the same gathering, acorn_decay and place_checks. No district replenishment.
+For a human-only comparison, deer_enabled=false keeps the island clock and
+plant ledger running. Deer state is dormant and must stay off on continuation.
 """
 function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=false,
         clock=native_clock(),joined_day=nothing,observe=nothing,ecology=LWGrazing.DeerHerd,
-        gathering=nothing,request_pickups=nothing,request_walks=nothing,human_day=nothing)
+        gathering=nothing,request_pickups=nothing,request_walks=nothing,human_day=nothing,
+        deer_enabled::Bool=true)
     run isa ecology.BreedingRun && model isa Union{ecology.IslandMetabolism,ecology.BrowseMetabolism} ||
         throw(ArgumentError("load the seasonal run and metabolism with their original module"))
     island=run.trial.island_run
@@ -31,7 +34,8 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
         day-1==run.elapsed==island.pasture.elapsed_days==vegetation.day==ground.acorns.day &&
         island.herd.tick==run.elapsed*seconds ||
         throw(ArgumentError("expected the preceding completed island day"))
-    if whole_herd
+    !deer_enabled && human_day===nothing && throw(ArgumentError("deer-free mode requires the human clock"))
+    if whole_herd && deer_enabled
         !isnothing(place_checks) && issetequal(keys(place_checks),eachindex(run.life)) ||
             throw(ArgumentError("missing feeding-site state"))
     end
@@ -53,9 +57,9 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
     end
     joined_us=joined_day===nothing ? 0 : (joined_day-1)*clock.day_us
     ecology.prepare_forage_day!(ground,day;acorn_decay)
-    settings=(;flight_mode=:sync,metabolism=model,place_checks,
+    settings=deer_enabled ? (;flight_mode=:sync,metabolism=model,place_checks,
         stag_drive_active=ecology.configured_deer_stag_drive_active(run.elapsed;seasonal=true),
-        stag_appetite=ecology.early_stag_appetite(run))
+        stag_appetite=ecology.early_stag_appetite(run)) : (;metabolism=model)
     if human_day===nothing
         island_seconds!(ecology.breeding_second!,run,settings,clock,joined_us,observe,seconds,
             gathering,request_pickups,ecology,request_walks)
@@ -63,9 +67,14 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
         picked=human_day(settings,clock,joined_us)
         @assert island.herd.tick==day*seconds
     end
-    ecology.finish_breeding_day!(run,model)
+    if deer_enabled
+        ecology.finish_breeding_day!(run,model)
+    else
+        ecology.finish_pasture_day!(island.pasture,ground)
+        run.elapsed+=1
+    end
     acorn_decay===nothing || ecology.reconcile_acorn_falls!(ground.acorns,acorn_decay)
-    if whole_herd
+    if whole_herd && deer_enabled
         for i in eachindex(run.life)
             get!(ecology.FeedingCheck,place_checks,i)
         end
@@ -78,6 +87,7 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
     else
         island_pickup_balance(gathering,ecology)
     end
+    deer_enabled || return (;day,tick=island.herd.tick,alive=0,nutrition=nothing,acorns,deer_enabled)
     (;day,tick=island.herd.tick,alive=count(island.herd.alive),
         nutrition=ecology.deer_body_balance(run,model),acorns)
 end

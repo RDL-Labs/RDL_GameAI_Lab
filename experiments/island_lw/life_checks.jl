@@ -31,6 +31,13 @@ include("journey_checks.jl")
     plans=LW.D(actor=>LW.D("action"=>"pickup","food_ref"=>0) for actor in LW.IDS)
     claims=LW.island_life_claims(life,w,food,plans)
     @test claims==Dict(k=>[a,b])
+    # The human lottery and the debit still run with the animal allocator off.
+    plants=deepcopy(forage)
+    awards=NamedTuple[]
+    LW.allocate_island_acorns!(awards,(tick=herd.tick,claims=claims),nothing,plants,Deer)
+    @test count(r->r.status=="picked_up",awards)==1
+    @test all(r->iszero(r.deer_request),awards)
+    @test plants.ground.acorns.patches[k].remaining==.25
     LW.allocate_island_acorns!(life.receipts,(tick=herd.tick,claims=claims),herd,forage,Deer)
     LW.island_life_refresh!(life,stock)
     @test stock==[0] && patch.remaining==.25
@@ -56,4 +63,30 @@ include("journey_checks.jl")
     @test_throws ErrorException LW.food_audit!(foods,w,stock,0,stores;unavailable_acorns=1)
     w.inventory[actor]=0
     @test LW.food_audit!(no_pickup,w,stock,0,stores;unavailable_acorns=1)===nothing
+end
+
+@testset "Human-only island day keeps the clock and autumn crop, skips the herd" begin
+    (;run,model,acorn_decay)=autumn_fixture()
+    herd=run.trial.island_run.herd
+    day=run.elapsed+1
+    rng=copy(herd.rng)
+    counts=copy(herd.animals.counts)
+    @test_throws ArgumentError LW.island_day!(run,model;day,acorn_decay,deer_enabled=false)
+    function people(settings,clock,joined_us)
+        life=(;run,settings,ecology=Deer,deer_enabled=false,progress=nothing,
+            receipts=NamedTuple[],patches=Deer.AcornPatch[],unavailable=Ref(0))
+        plans=LW.D()
+        stock=Int[]
+        for _ in 1:Deer.ISLAND_YEAR.seconds
+            stamp=LW.lw_tick_time(clock,herd.tick*1_000_000,joined_us)
+            LW.island_life_motion!(nothing,life,nothing,stamp)
+            LW.island_life_step!(life,stamp,nothing,nothing,stock,plans)
+        end
+        0.
+    end
+    result=LW.island_day!(run,model;day,acorn_decay,deer_enabled=false,joined_day=day,human_day=people)
+    @test !result.deer_enabled && result.alive==0 && isnothing(result.nutrition)
+    @test result.tick==day*Deer.ISLAND_YEAR.seconds && run.elapsed==day
+    @test result.acorns.fallen>0 && model.forage.ground.vegetation.day==day
+    @test counts==herd.animals.counts && rng==herd.rng && length(run.life)==2
 end

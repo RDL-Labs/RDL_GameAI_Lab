@@ -98,8 +98,8 @@ function allocate_island_acorns!(receipts,batch,herd,forage,ecology)
         # Bare-hand pickup needs a visible surface. No digging action.
         # Deer retain their existing access, including under snow.
         covered=ecology.snow_cover(ground.vegetation.cells[k].snow)>=1
-        demand=ecology.ground_demand(herd,forage,k)
-        requested=demand*ecology.acorn_fraction(herd.world.grass[k],stock)
+        requested=herd===nothing ? 0. :
+            ecology.ground_demand(herd,forage,k)*ecology.acorn_fraction(herd.world.grass[k],stock)
         winners=island_pickup_winners(batch.tick,k,actors,covered ? 0. : stock,requested)
         if !isempty(winners)
             awards[k]=length(winners)*ISLAND_ACORN_PICKUP.portion
@@ -111,7 +111,7 @@ function allocate_island_acorns!(receipts,batch,herd,forage,ecology)
     end
     # Only the nut component is contested. The species' own allocator still
     # distributes grass, browse and the actual nut mass among the animals.
-    ecology.allocate_forage!(herd,forage,awards)
+    herd===nothing || ecology.allocate_forage!(herd,forage,awards)
     for (k,quantity) in awards
         patch=ground.acorns.patches[k]
         @assert patch.remaining>=quantity

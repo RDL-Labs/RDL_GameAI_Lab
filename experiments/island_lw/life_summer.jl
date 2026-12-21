@@ -2,10 +2,10 @@
 # instruction counts toward the ten days. No changes to policy or supply.
 include("life_continue.jl")
 
-function summer_entry(saved,source_sha,output,progress,observe_tick)
+function summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled=true)
     (;run,model,acorn_decay,whole_herd,place_checks)=saved
     result=LW.island_life_day!(run,model;config=LIFE_CONFIG,positions=LIFE_STARTS,
-        lessons=LIFE_COURSE,ecology=Deer,acorn_decay,whole_herd,place_checks,progress,observe_tick)
+        lessons=LIFE_COURSE,ecology=Deer,acorn_decay,whole_herd,place_checks,progress,observe_tick,deer_enabled)
     (;island,input,state,cells,local_food,deer_seconds)=result
     path=joinpath(output,"input.json")
     life_write(path,input)
@@ -35,7 +35,7 @@ function summer_receipts!(fruit,returned,stamp,receipts,activity,cargo)
     end
 end
 
-function summer_life(source,output)
+function summer_life(source,output;deer_enabled=true)
     source_sha=bytes2hex(open(sha256,source))
     saved=deserialize(source)
     @assert saved.version==VERSION && saved.layout==:zones && saved.whole_herd
@@ -44,7 +44,7 @@ function summer_life(source,output)
     days=10
     ispath(output) && error("choose a new output directory")
     mkpath(output)
-    life_write(joinpath(output,"started.json"),(;source_sha,firstday,days,actors=LW.IDS,
+    life_write(joinpath(output,"started.json"),(;source_sha,firstday,days,deer_enabled,actors=LW.IDS,
         config=LIFE_CONFIG,lessons=LIFE_COURSE,positions=LIFE_STARTS))
     trips=Dict(a=>life_trip() for a in LW.IDS)
     fruit=Dict{String,NamedTuple}()
@@ -71,7 +71,7 @@ function summer_life(source,output)
         end
         progress=(stage,us)->record(stage,us÷1_000_000-(day-1)*DAY)
         if day==firstday
-            entry=summer_entry(saved,source_sha,output,progress,observe_tick)
+            entry=summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled)
             joined,input=entry.joined,entry.input
         else
             next=LW.island_life_continue!(joined,input;ecology=Deer,progress,observe_tick)
@@ -80,6 +80,8 @@ function summer_life(source,output)
         seconds=(time_ns()-started)/1e9
         elapsed+=seconds
         @assert joined.island.day==day && length(fruit)==joined.local_food.fruit_picked
+        @assert get(joined.island,:deer_enabled,true)==deer_enabled
+        @assert deer_enabled || (joined.island.alive==0 && joined.deer_seconds==0)
         LW.island_life_check_resume(joined,input,Deer)
         row=life_row(joined,stats,trips,before,seconds)
         sites=findall(f->f.food_kind==LW.RDLBody.FRUIT_FOOD,input.scene.food)
@@ -98,7 +100,7 @@ function summer_life(source,output)
             @assert source_sha==bytes2hex(open(sha256,source))
             finished=day==firstday+days-1
             life_write(joinpath(output,finished ? "completed.json" : "stopped.json"),
-                (;source_sha,input_sha=joined.scene_sha,firstday,lastday=day,days=day-firstday+1,
+                (;source_sha,input_sha=joined.scene_sha,firstday,lastday=day,days=day-firstday+1,deer_enabled,
                     elapsed_s=elapsed,picked=joined.local_food.picked,fruit_picked=length(fruit),
                     fruit_returned=length(returned),fruit_stock=stock))
             break
@@ -107,6 +109,7 @@ function summer_life(source,output)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    length(ARGS)==2 || error("life_summer.jl MIDSUMMER_EVE_JLS NEW_OUTPUT")
-    summer_life(ARGS...)
+    (length(ARGS)==2 || (length(ARGS)==3 && ARGS[3]=="--no-deer")) ||
+        error("life_summer.jl MIDSUMMER_EVE_JLS NEW_OUTPUT [--no-deer]")
+    summer_life(ARGS[1],ARGS[2];deer_enabled=length(ARGS)==2)
 end

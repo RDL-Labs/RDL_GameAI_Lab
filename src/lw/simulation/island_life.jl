@@ -50,6 +50,7 @@ function island_life_motion!(samples,life,land,stamp)
     if life.progress!==nothing && (stamp.opens_day || stamp.local_us in life.phase_boundaries)
         life.progress(stamp.phase,stamp.world_us)
     end
+    life.deer_enabled || return
     for d in district_deer(land,herd.animals,herd.alive)
         p=(d.x,d.z)
         prior=get(life.previous,d.id,nothing)
@@ -88,7 +89,13 @@ function island_life_step!(life,stamp,w,food,stock,plans)
     if claims!==nothing && !isempty(life.fruit_sites)
         island_pick_fruit!(life,claims,stock,tick)
     end
-    if claims===nothing || isempty(claims)
+    if !life.deer_enabled
+        # The island clock lives on the herd even when no deer participate.
+        if claims!==nothing && !isempty(claims)
+            allocate_island_acorns!(receipts,(;tick,claims),nothing,settings.metabolism.forage,ecology)
+        end
+        herd.tick+=1
+    elseif claims===nothing || isempty(claims)
         ecology.breeding_second!(run;settings...,light=stamp.illumination)
     else
         batch=(;tick,claims)
@@ -137,7 +144,8 @@ end
 """Join a fresh cohort for one native day, with training flags supplied by
 the caller. The returned human state belongs with this advanced island."""
 function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazing.DeerHerd,
-        acorn_decay,whole_herd=false,place_checks=nothing,progress=nothing,observe_tick=nothing)
+        acorn_decay,whole_herd=false,place_checks=nothing,progress=nothing,observe_tick=nothing,
+        deer_enabled::Bool=true)
     config.days==1 && config.food=="finite" || throw(ArgumentError("one finite entry day"))
     day=run.elapsed+1
     ground=ecology.ground_forage(model.forage)
@@ -149,14 +157,14 @@ function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazi
         err isa AssertionError || rethrow()
         throw(ArgumentError("acorns unbalanced before entry; use island_life_continue! for a previously joined cohort"))
     end
-    window=island_observation_window(run.trial.island_run,model.forage)
+    window=island_observation_window(run.trial.island_run,model.forage;deer_enabled)
     progress===nothing || progress("window",window.tick*1_000_000)
     result=Ref{Any}()
     function human_day(settings,clock,joined_us)
         (;scene,cells)=island_life_scene(window,ground,ecology,positions,lessons)
         sites=island_life_sites(ground,cells,scene.food,ecology)
         opening=sum(f->f.stock,scene.food;init=0)
-        island_life=(;run,ecology,settings,joined_us,cells,sites...,opening,progress,observe_tick,
+        island_life=(;run,ecology,settings,deer_enabled,joined_us,cells,sites...,opening,progress,observe_tick,
             fruit_picked=Ref(0),fruit_lost=0,
             phase_boundaries=clock.phase_boundaries_us,
             picked=Ref(0),unavailable=Ref(0),pending=Dict{String,Int}(),receipts=NamedTuple[],
@@ -174,7 +182,7 @@ function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazi
         result[]=(;input,simulation,summary,state,cells,local_food,deer_seconds=island_life.nearby[])
         island_acorns_picked(local_food)
     end
-    island=island_day!(run,model;day,ecology,acorn_decay,whole_herd,place_checks,joined_day=day,human_day)
+    island=island_day!(run,model;day,ecology,acorn_decay,whole_herd,place_checks,joined_day=day,human_day,deer_enabled)
     (;island,result[]...)
 end
 
@@ -247,6 +255,7 @@ function island_life_continue!(joined,input;ecology=LWGrazing.DeerHerd,progress=
     elapsed=island_life_check_resume(joined,input,ecology)
     (;saved,cells,local_food)=joined
     (;run,model,acorn_decay,whole_herd,place_checks)=saved
+    deer_enabled=get(joined.island,:deer_enabled,true)
     day=run.elapsed+1
     ground=ecology.ground_forage(model.forage)
     previous=get(joined,:previous,Dict{Int,NamedTuple}())
@@ -254,7 +263,7 @@ function island_life_continue!(joined,input;ecology=LWGrazing.DeerHerd,progress=
     function human_day(settings,clock,joined_us)
         sites=island_life_sites(ground,cells,input.scene.food,ecology)
         dawn=island_life_dawn!(joined.state,local_food,sites.patches,sites.exposed;land=input.scene.landscape,day)
-        life=(;run,ecology,settings,joined_us,cells,sites...,opening=dawn.opening,
+        life=(;run,ecology,settings,deer_enabled,joined_us,cells,sites...,opening=dawn.opening,
             fruit_picked=Ref(get(local_food,:fruit_picked,0)),fruit_lost=dawn.fruit_lost,
             progress,observe_tick,phase_boundaries=clock.phase_boundaries_us,previous,
             picked=Ref(local_food.picked),unavailable=Ref(dawn.unavailable),
@@ -271,6 +280,6 @@ function island_life_continue!(joined,input;ecology=LWGrazing.DeerHerd,progress=
         island_acorns_picked(totals)
     end
     island=island_day!(run,model;day,ecology,acorn_decay,whole_herd,place_checks,
-        joined_day=day-elapsed,human_day)
+        joined_day=day-elapsed,human_day,deer_enabled)
     (;saved,cells,island,previous,input_sha=joined.input_sha,updated[]...)
 end
