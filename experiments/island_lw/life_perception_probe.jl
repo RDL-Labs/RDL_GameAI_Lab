@@ -17,7 +17,7 @@ const cuts=(
     "plans=D()"=>"plans",
     "island_life!==nothing && island_life_step!"=>"island",
     "w.seconds=sec+1"=>"execution",
-    "unavailable_acorns=island_life===nothing"=>"audit")
+    "unavailable=island_life===nothing"=>"audit")
 const durations=zeros(UInt64,length(cuts))
 const last_index=Ref(0)
 const prior_ns=Ref(UInt64(0))
