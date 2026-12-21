@@ -3,6 +3,8 @@
 # Provisional LW days relative to the spring and autumn climate midpoints.
 const TREE_FOLIAGE = (
     bud_lead_days=16, bud_days=8, opening_days=16, fresh_days=24,
+    # Provisional length of the pale flush at conifer branch tips, in LW days.
+    conifer_shoot_days=24,
     tint_lead_days=10, mixed_days=12, colored_days=18, shedding_days=16,
     # Warmer spring advances budding, warmer autumn delays tinting. Use the
     # cell's seasonal climate, so a single cold day cannot reverse leaf fall.
@@ -17,7 +19,7 @@ function island_tree_season(land,life,stamp)
 end
 
 function tree_foliage(tree,season,appearance_rng)
-    tree.kind in (:conifer,:bamboo) && return (density="full",tone="green",tips="leaves")
+    tree.kind==:bamboo && return (density="full",tone="green",tips="leaves")
     cfg=TREE_FOLIAGE
     deer=LWGrazing.DeerHerd
     reference=deer.ISLAND_TEMPERATURE.east
@@ -31,7 +33,15 @@ function tree_foliage(tree,season,appearance_rng)
     spring,_,autumn,_=deer.ISLAND_YEAR.midpoints
     opening=season.day-(spring-cfg.bud_lead_days-climate_shift(1)+offset)
     tint=season.day-(autumn-cfg.tint_lead_days+climate_shift(3)+offset)
-    if opening<0 || tint>=cfg.mixed_days+cfg.colored_days+cfg.shedding_days
+    winter=opening<0 || tint>=cfg.mixed_days+cfg.colored_days+cfg.shedding_days
+    if tree.kind==:conifer
+        # Evergreen needles stay on the tree. Only a close view can resolve
+        # the pale tips against the older needles, even during the flush.
+        tips=winter ? "leaves" : opening<cfg.bud_days ? "buds" :
+            opening<cfg.bud_days+cfg.conifer_shoot_days ? "pale_shoots" : "leaves"
+        return (density="full",tone=winter ? "blue_green" : "deep_green",tips=tips)
+    end
+    if winter
         return (density="bare",tone=nothing,tips="twigs")
     elseif opening<cfg.bud_days
         return (density="bare",tone=nothing,tips="buds")

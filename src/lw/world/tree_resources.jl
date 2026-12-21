@@ -55,7 +55,7 @@ function visible_tree_foliage(foliage,distance,rho,light)
     detail=distance<=(fine ? TREE_DETAIL_RANGE.focused : TREE_DETAIL_RANGE.near)
     tone=foliage.tone
     if !detail && tone!==nothing
-        tone=tone in ("green","pale_green") ? "green" : "warm"
+        tone=tone in ("green","pale_green","deep_green","blue_green") ? "green" : "warm"
     end
     observed=tone===nothing ? silhouette : merge(silhouette,(;tone))
     fine && distance<=TREE_DETAIL_RANGE.near ? merge(observed,(tips=foliage.tips,)) : observed

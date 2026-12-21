@@ -50,7 +50,7 @@ end
     for kind in (:nut,:fruit,:broadleaf,:conifer,:bamboo)
         other=LW.ResourceTree(1,kind,0,tree.seed,.7)
         observe(d)=only(foliage_probe(other,d)["features"])["foliage"]
-        @test (observe(summer)==observe(winter))==(kind in (:conifer,:bamboo))
+        @test (observe(summer)==observe(winter))==(kind==:bamboo)
     end
     memory=LW.mb_map_state(first(LW.IDS))
     for (i,d) in enumerate((summer,red,winter))
@@ -69,6 +69,32 @@ end
     @test LW.island_tree_season(land,nothing,stamp).day==1
     life=(run=(trial=(island_run=(pasture=(map=(climate=east,),),),),),)
     @test LW.island_tree_season(land,life,stamp)==(day=31,climate=east)
+end
+
+@testset "Evergreen silhouette, new shoots and distance" begin
+    fir=LW.ResourceTree(1,:conifer,0,UInt64(67),.55)
+    observed(d;kw...)=only(foliage_probe(fir,d;kw...)["features"])
+    canopy(d;kw...)=observed(d;kw...)["foliage"]
+    year=LW.LWGrazing.DeerHerd.ISLAND_YEAR
+    summer,winter=year.midpoints[2],year.midpoints[4]
+    cycle=canopy.(1:year.days)
+    @test all(f->f.density=="full",cycle)
+    @test cycle[summer].tone=="deep_green" && cycle[winter].tone=="blue_green"
+    @test first(cycle)==last(cycle)
+    buds=findfirst(f->f.tips=="buds",cycle)
+    shoots=findall(f->f.tips=="pale_shoots",cycle)
+    @test first(shoots)==buds+LW.TREE_FOLIAGE.bud_days
+    @test length(shoots)==LW.TREE_FOLIAGE.conifer_shoot_days
+    @test canopy(first(shoots);climate=[LW.LWGrazing.DeerHerd.ISLAND_TEMPERATURE.alpine]).tone=="blue_green"
+    @test canopy(first(shoots);distance=8.).tips=="pale_shoots"
+    @test canopy(first(shoots);distance=8.01)==canopy(summer;rho="coarse")
+    @test canopy(winter;distance=24.).tone=="blue_green"
+    @test all(d->canopy(d;distance=32.)==(density="full",tone="green"),1:year.days)
+    @test canopy(winter;light=0.,distance=2.)==(density="full",)
+    @test observed(winter)["tree_view"].leaf=="needle"
+    @test observed(winter;distance=32.)["tree_view"].crown=="tapered"
+    @test !hasproperty(observed(winter;distance=32.)["tree_view"],:leaf)
+    @test all(f->!haskey(f,"foliage"),foliage_probe(fir,winter;blocked=true)["features"])
 end
 
 # Keep the actual eastern tree's geometry and traits. Isolate its ray so a
