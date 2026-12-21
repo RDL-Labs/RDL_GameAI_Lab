@@ -16,7 +16,8 @@ end
 
 function continued_work(dir,start,initial)
     header=JSON3.read(read(joinpath(dir,"completed.json"),String))
-    @test all(header[k]==v for (k,v) in pairs(start))
+    # Intermediate save days are an I/O option, not a simulation input.
+    @test all(header[k]==start[k] for k in (:source_sha,:input_sha,:firstday,:days))
     @test header.lastday==start.firstday+start.days-1
     @test bytes2hex(open(sha256,joinpath(dir,"input.json")))==start.input_sha
     final=wake_counters(joinpath(dir,"joined-$(header.lastday).jls"),header.lastday)

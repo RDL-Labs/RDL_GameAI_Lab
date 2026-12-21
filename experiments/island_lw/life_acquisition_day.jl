@@ -9,14 +9,14 @@ const acquire_shadow=Ref(false)
 const isolate_fishing_gate=length(ARGS)==3 && ARGS[3]=="without_fishing_gate"
 
 function instrument_acquisition(root)
-    if isolate_fishing_gate
-        # Experimental copy only. Keep fishing sites/lessons, choice rules,
-        # first-sighting rewards and actual action checks as in the original.
+    if !isolate_fishing_gate
+        # Reproduce the historical baseline in the disposable copy only.
+        # The without_fishing_gate arm now runs the production condition.
         day=joinpath(root,"src/lw/simulation/day.jl")
         source=read(day,String)
-        gate="if mb_simulation && fishing_enabled && !(fishing_training &&"
+        gate="if acquisition_enabled && !(fishing_training &&"
         @assert length(findall(gate,source))==1
-        write(day,replace(source,gate=>"if mb_simulation && !(fishing_training &&"))
+        write(day,replace(source,gate=>"if acquisition_enabled && fishing_enabled && !(fishing_training &&"))
     end
     path=joinpath(root,"src/lw/decision/acquisition.jl")
     code=read(path,String)
@@ -44,7 +44,7 @@ load_life_probe([
     "food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a][\"food\"],now;" =>
         "Main.acquire_draw[]=nothing; Main.acquire_review[]=nothing; Main.acquire_seen[]=nothing",
     "camp_view=configured_camp_landmark ? configured_camp_landmark_view(" =>
-        """if mb_simulation && !acorn_quest && !fishing_lesson_active && phase in ("orientation","exploration")
+        """if acquisition_enabled && !fishing_lesson_active && phase in ("orientation","exploration")
             Main.acquisition_row(a,now,phase,mb_maps[a],moves[a]["visible"],food_targets,loops[a]["food"],
                 dropped["origins"],get(spec,:configured_routine_actions,true);home=home,
                 anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,

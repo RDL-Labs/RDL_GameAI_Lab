@@ -799,6 +799,29 @@ julia @opts experiments/island_lw/life_acquisition_day.jl $newDir "$acq-gate" wi
 julia @opts experiments/island_lw/life_acquisition_report.jl $newDir $prev $acq "$acq-gate"
 ```
 
+<a id="life-acquisition-392-401"></a>
+### 392〜401日目　釣り場のない島で探索と採取の結果を記録
+
+2026-12-21。前節の[393日目の診断](#life-acquisition-393)で切り分けた修正を
+[通常LW](../../src/lw/simulation/day.jl)に適用。調達の選択と結果記録で
+`acquisition_enabled`（MB有効・設定ドングリ課題外）を共有し、釣り実習中は引き続き除外する。
+釣り場の有無は釣り用の処理にだけ使う。食料目的・行動種別・対象の照合と同一秒の重複防止、
+初見の証拠による引継ぎ、既知の場所の再認識には探索報酬を出さない条件を維持した。
+前節の追跡スクリプトは、引数省略時だけ実験コピーに旧条件を復元する。
+
+[釣り場のない短い実行検査](../fishing/acquisition_runtime_checks.jl)で
+食料探索の実行秒とMBの経過、地面の減少と採取成功件数を照合して11項目通過。
+調達・試行終了・既知資源・釣り研修・島の集計の既存検査124項目通過。
+391日末の統合保存から10日間の通常実行を開始した。途中の保存日を任意指定できるようにし、
+今回は393日末と最終日に保存する。停止指定時は当日末も保存し、指定省略時は従来の頻度を使う。
+
+```powershell
+$opts = @('--startup-file=no','-t1','--project=.','-O0','--inline=no')
+julia @opts experiments/fishing/acquisition_runtime_checks.jl
+julia @opts experiments/island_lw/life_continue.jl "$course/joined-391.jls" "$course/input.json" $out 10 '393,401'
+julia @opts experiments/island_lw/life_continue_report.jl $out "$out/report.json"
+```
+
 <a id="journey"></a>
 ## 段階4　人が元の範囲を越えて再訪する
 

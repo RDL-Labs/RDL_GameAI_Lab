@@ -97,7 +97,7 @@ function life_write(path,data)
     mv(path*".tmp",path)
 end
 
-function continue_life(archive,input_file,output,days)
+function continue_life(archive,input_file,output,days;save_days=nothing)
     days>0 || error("positive continuation length required")
     ispath(output) && error("choose an unused directory")
     mkpath(output)
@@ -122,7 +122,9 @@ function continue_life(archive,input_file,output,days)
     firstday=joined.island.day+1
     trips=get(joined,:trips,Dict(a=>life_trip() for a in LW.IDS))
     rows=Any[]
-    life_write(joinpath(output,"started.json"),(;source_sha,input_sha,firstday,days))
+    save_days===nothing || all(d->firstday<=d<firstday+days,save_days) || error("checkpoint day outside run")
+    header=(;source_sha,input_sha,firstday,days)
+    life_write(joinpath(output,"started.json"),save_days===nothing ? header : (;header...,save_days))
     for day in firstday:firstday+days-1
         stats=Dict(a=>life_day_metrics() for a in LW.IDS)
         before=joined.local_food
@@ -151,7 +153,8 @@ function continue_life(archive,input_file,output,days)
         println("Day ",day," in ",timed.time,"s. ",[(a,m["picked"],m["food_returns"],m["carried_back"]) for (a,m) in stats])
         flush(stdout)
         stop=isfile(joinpath(output,"STOP"))
-        if day==firstday || iseven(day-firstday+1) || day==firstday+days-1 || stop
+        scheduled_save=save_days===nothing ? (day==firstday || iseven(day-firstday+1)) : day in save_days
+        if scheduled_save || day==firstday+days-1 || stop
             path=joinpath(output,"joined-$day.jls")
             serialize(path*".tmp",joined)
             mv(path*".tmp",path)
@@ -167,6 +170,7 @@ function continue_life(archive,input_file,output,days)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    length(ARGS)==4 || error("life_continue.jl ARCHIVE INPUT_JSON NEW_OUTPUT DAYS")
-    continue_life(ARGS[1],ARGS[2],ARGS[3],parse(Int,ARGS[4]))
+    length(ARGS) in (4,5) || error("life_continue.jl ARCHIVE INPUT_JSON NEW_OUTPUT DAYS [CHECKPOINT_DAYS_CSV]")
+    save_days=length(ARGS)==5 ? parse.(Int,split(ARGS[5],',')) : nothing
+    continue_life(ARGS[1],ARGS[2],ARGS[3],parse(Int,ARGS[4]);save_days)
 end

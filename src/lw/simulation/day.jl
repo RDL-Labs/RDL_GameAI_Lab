@@ -506,6 +506,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     check(fishing_training isa Bool,"fishing_training_flag")
     validate_river_fishing(food)
     fishing_enabled=any(fishing_site,food)
+    # Exploration and gathering also produce acquisition evidence on maps
+    # without fishing sites. Use the same scope for selection and feedback.
+    acquisition_enabled=mb_simulation && !acorn_quest
     check(!fishing_training || (fishing_enabled && !acorn_quest && !shared_stores),"fishing_training_requires_site_and_separate_personal_training")
     if fishing_training
         for a in IDS
@@ -1196,7 +1199,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             mb_simulation && mb_search_resistance_observe!(mb_maps[a],moves[a],landmarks[a],search_receipt,now;rho=get(rho_baselines,a,rho_profile))
             observing=configured_observation_enabled && tick_time.first_day
             food_targets=acorn_quest ? configured_acorn_quest_food_targets(mb_maps[a]["training_quest"],moves[a]["visible"]) : moves[a]["visible"]
-            if mb_simulation && !acorn_quest && !fishing_lesson_active
+            if acquisition_enabled && !fishing_lesson_active
                 cast=foods===nothing ? nothing : get(get(foods.game.fishing,a,D()),"active",nothing)
                 committed=cast!==nothing && cast["last_us"]+1_000_000==now ? cast["site"]-1 : nothing
                 food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,
@@ -2359,7 +2362,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             acorn_quest && configured_acorn_quest_result!(mb_maps[a]["training_quest"],action,status,now+1_000_000;
                 kind=action=="pickup" && status=="picked_up" ? foods.site_kinds[plan["food_ref"]+1] : eaten_kind,
                 source=action=="pickup" && status=="picked_up" ? op : nothing,delivered=delivered,liking=meal_liking)
-            if mb_simulation && fishing_enabled && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]) && !configured_fishing_tool_blocked(mb_maps[a]))
+            if acquisition_enabled && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]) && !configured_fishing_tool_blocked(mb_maps[a]))
                 acquisition=get(get(mb_maps[a],"acquisition",D()),"choice",nothing)
                 if acquisition!==nothing && get(plan,"purpose_family",nothing)=="food" && (!(action in ("fish","pickup")) || get(plan,"food_ref",nothing)==acquisition["ref"]) && action in ("fish","pickup","walk","run","scan") && status!="fishing_tool_missing"
                     acquisition_result!(mb_maps[a],acquisition["technique"],acquisition["ref"],get(acquisition,"acquire_seconds",acquisition["seconds"]),1.,status=="picked_up";sensitivity=mb_maps[a]["sensitivity"]["delay"],now,
