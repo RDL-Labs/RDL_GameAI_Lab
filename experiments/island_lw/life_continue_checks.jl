@@ -1,4 +1,28 @@
-include("life_continue.jl")
+include("life_summer.jl")
+
+@testset "Wild fruit follows a pickup, not a sample or a repeated crossing" begin
+    a,b=LW.IDS
+    fruit=Dict{String,NamedTuple}()
+    returned=Dict{String,NamedTuple}()
+    stamp=(now_us=(DAY-1)*1_000_000,local_us=(DAY-1)*1_000_000,world_day=496)
+    id="op:$(stamp.now_us):$a"
+    cargo=Dict(a=>[nothing,id],b=>["op:$(stamp.now_us):$b"])
+    receipts=[(actor=a,cell=10,status="picked_up",food_kind=LW.RDLBody.FRUIT_FOOD),
+              (actor=b,cell=11,status="picked_up"),
+              (actor=last(LW.IDS),cell=10,status="not_found",food_kind=LW.RDLBody.FRUIT_FOOD)]
+    activity=LW.D("events"=>Any[])
+    summer_receipts!(fruit,returned,stamp,receipts,activity,cargo)
+    @test only(keys(fruit))==id && isempty(returned)
+    for sec in (1,3)
+        now_us=(DAY+sec)*1_000_000
+        arrival=(;now_us,local_us=sec*1_000_000,world_day=497)
+        for actor in (a,b)
+            push!(activity["events"],LW.D("kind"=>"returns","actor"=>actor,"us"=>now_us+1_000_000))
+        end
+        summer_receipts!(fruit,returned,arrival,[],activity,cargo)
+    end
+    @test only(values(returned))==(source=(day=496,actor=a,cell=10),actor=a,day=497,sec=2)
+end
 
 @testset "Daily projection keeps the pickup and hidden portions separate" begin
     stock=[2,0]

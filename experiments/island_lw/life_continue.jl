@@ -67,7 +67,8 @@ end
 function life_row(joined,stats,trips,prior_food,elapsed)
     s=joined.state
     daily=last(s[:daily])
-    @assert !haskey(daily,"camp_guide")
+    entry=length(s[:daily])==1
+    @assert entry || !haskey(daily,"camp_guide")
     @assert sum(m["picked"] for m in values(stats))==joined.local_food.picked-prior_food.picked
     @assert sum(count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD,m["pickups"]) for m in values(stats))==
         joined.local_food.fruit_picked-get(prior_food,:fruit_picked,0)
@@ -75,7 +76,7 @@ function life_row(joined,stats,trips,prior_food,elapsed)
     @assert sum(f->sum(f.quantity),joined.saved.acorn_decay.falls;init=0.)≈joined.island.acorns.remaining
     people=Dict{String,Any}()
     for a in LW.IDS
-        prev=s[:daily][end-1]["counts"][a]
+        prev=entry ? LW.D() : s[:daily][end-1]["counts"][a]
         counts=Dict(k=>v-get(prev,k,0) for (k,v) in daily["counts"][a] if v>get(prev,k,0))
         @assert sum(values(counts))==DAY && get(counts,"pickup",0)==stats[a]["attempts"]
         body=daily["physical"][a]["body"]

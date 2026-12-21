@@ -2,6 +2,20 @@
 
 [季節島をLW本体にして人間を途中参加させる計画](../../docs/design/LW_Seasonal_Island_Integration_Plan_20261219.md)の[段階5](#life-391)、[段階4](#journey)、[段階3](#shared-acorns)、[段階2](#encounters)、[段階1](#clock-391)、[段階0](#window-390)、比較用の[独立した居住区](#standalone)を記録する。
 
+<a id="life-summer"></a>
+## 夏の東部に人間4人が参加する10日間
+
+[夏のランナー](life_summer.jl)は人がまだ参加していない島を使用する。6地域版の390日末から495日末まで鹿と気候を進め、翌日の年内136日目に4人を配置する。初日研修も含めた10日間。地形、個人倉庫、身体設定、初期位置、研修と種は [391日目の初日](life_391.jl) と共通。自動補充と誘導採取は使わない。採取できる実の規則は[枝の実と人が採れる食料](../../docs/design/LW_Island_Tree_Foliage_20261221.md#tree-crops)を参照。
+
+```sh
+julia --startup-file=no -t1 --project=. experiments/deer_herd/island_forage.jl --zones deer-summer 495 deer-zones/day-390.jls
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_summer.jl deer-summer/day-495.jls summer-10
+```
+
+開始前の初期化と研修中も同じ観測器を使う。毎日の `day-*.json` には採取に成功した品目・区画・時刻、個体別の果実取得数と拠点到着時に持っていた果実の元の採取記録を残す。帰還の判定は従来の拠点半径を使用し、再入場では同じ物を重複計上しない。日をまたいだ場合も採取日と帰還日を区別する。到着後の荷下ろし数は全品目の合計。採取実績には試食、倉庫からの取り出し、受け取りを含めない。
+
+`progress.jsonl` は600秒ごとと採取の判定時に追記する。終了日か、出力先に `STOP` を置いた日の日末にだけ再開状態を保存する。日別計測は状態ファイルの入出力を除き、初日は初期化・入力JSON作成を含む。単体検査は `experiments/island_lw/life_continue_checks.jl`。
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 

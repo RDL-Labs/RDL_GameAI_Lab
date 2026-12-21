@@ -137,7 +137,7 @@ end
 """Join a fresh cohort for one native day, with training flags supplied by
 the caller. The returned human state belongs with this advanced island."""
 function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazing.DeerHerd,
-        acorn_decay,whole_herd=false,place_checks=nothing,progress=nothing)
+        acorn_decay,whole_herd=false,place_checks=nothing,progress=nothing,observe_tick=nothing)
     config.days==1 && config.food=="finite" || throw(ArgumentError("one finite entry day"))
     day=run.elapsed+1
     ground=ecology.ground_forage(model.forage)
@@ -156,7 +156,7 @@ function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazi
         (;scene,cells)=island_life_scene(window,ground,ecology,positions,lessons)
         sites=island_life_sites(ground,cells,scene.food,ecology)
         opening=sum(f->f.stock,scene.food;init=0)
-        island_life=(;run,ecology,settings,joined_us,cells,sites...,opening,progress,
+        island_life=(;run,ecology,settings,joined_us,cells,sites...,opening,progress,observe_tick,
             fruit_picked=Ref(0),fruit_lost=0,
             phase_boundaries=clock.phase_boundaries_us,
             picked=Ref(0),unavailable=Ref(0),pending=Dict{String,Int}(),receipts=NamedTuple[],
