@@ -340,6 +340,7 @@
 世界の資源・物品・住宅、兎・捕食者、痕跡と世界履歴を扱う。共通身体組成は[身体・食生活](#body)、生態系の実行費用は[性能・監査](#audit)に置く。
 
 - [季節島をLW本体にして、人間を途中参加させる計画](design/LW_Seasonal_Island_Integration_Plan_20261219.md)
+- [季節島の樹木の芽吹き・紅葉・落葉と人間の観測](design/LW_Island_Tree_Foliage_20261221.md)
 - [個人宅の世界側の土台](design/LW_Personal_Houses_20261126.md)
 - [LW：汎用的な落ち物と移転操作](design/LW_Portable_Items.md)
 - [拠点に一本の共有釣り竿・所有と取得返却](design/LW_Shared_Fishing_Rod_20261207.md)

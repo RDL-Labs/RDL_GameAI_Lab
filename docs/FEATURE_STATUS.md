@@ -129,6 +129,8 @@
 
 ### 樹木外見の観測
 
+季節島の人間参加版と独立地区では、樹木情報と `landmark_routes` があれば毎朝、木の葉の色と量、枝先を更新する。統合版は島の通算日と木の区画の気候、独立地区は開始日と東部基準を使用。視線に当たれば距離・ρ・照明に応じた `foliage` を返す。`mb_simulation` では最近の見え方を場面の `tree_foliage` に保持する。季節名、採取予測、教官の授業は追加しない。[局所検査と東部の観測](design/LW_Island_Tree_Foliage_20261221.md)
+
 `tree_landscape_scene(seed)` の tree_resources を含む入力で landmark_routes が有効なら、採取目的なしでも既存の視線に当たった木の外見を観測する。mb_simulation 有効時は成立した場面ノードの tree_views に色・距離帯・相対方向ごとに保持。照合キーと経路選択は従来通り。世界ID、分類名、在庫、硬さは渡さない。枝ぶりは静的な外見で、採取残量を示さない。通常の資源情報なしの地図には追加されない。検査は experiments/world_features/tree_checks.jl。
 
 既存の地図JSONでは scene.tree_visual_seed を指定すると、既存の world_id・kind・food_index から樹木情報を復元する。MBの tree_visible_ticks は木が視線に入った観測tick数（複数本でも1）。`julia --project=. experiments/world_features/prepare_tree_run.jl 新規出力先` で共有竿版4人10日の入力とソースを準備する。準備成功は本実験の完了を意味しない。

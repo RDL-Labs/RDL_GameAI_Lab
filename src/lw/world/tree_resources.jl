@@ -18,8 +18,10 @@ struct ResourceTree
     hardness::Float64
 end
 
-# Static visible traits only. No inventory, latent material quality or world key.
-function tree_appearance(o, resources)
+include("tree_foliage.jl")
+
+# No inventory, latent material quality or world key in the prepared view.
+function tree_appearance(o, resources, season=nothing)
     resources === nothing && return nothing
     tree = get(resources.trees, get(o, :world_id, 0), nothing)
     tree === nothing && return nothing
@@ -27,17 +29,36 @@ function tree_appearance(o, resources)
     crown, leaf = tree.kind == :conifer ? ("tapered","needle") :
         tree.kind == :bamboo ? ("upright","narrow") :
         (rand(rng, ("rounded","spreading")), "broad")
-    (crown=crown, size=o.height >= 7 ? "tall" : "low",
+    form=(crown=crown, size=o.height >= 7 ? "tall" : "low",
      branches=rand(rng, ("sparse","dense")), leaf=leaf,
      bark=rand(rng, ("smooth","ridged")))
+    season===nothing ? form : merge(form,(foliage=tree_foliage(tree,season,rng),))
 end
 
+const TREE_DETAIL_RANGE=(near=8.,focused=24.)
 function visible_tree_traits(v, distance, rho)
     coarse = (crown=v.crown, size=v.size)
     fine = rho == "fine"
-    distance > (fine ? 24 : 8) && return coarse
-    medium = merge(coarse, (branches=v.branches, leaf=v.leaf))
-    fine && distance <= 8 ? merge(medium, (bark=v.bark,)) : medium
+    distance > (fine ? TREE_DETAIL_RANGE.focused : TREE_DETAIL_RANGE.near) && return coarse
+    medium = merge(coarse, (branches=v.branches,))
+    if !hasproperty(v,:foliage) || v.foliage.density!="bare"
+        medium=merge(medium,(leaf=v.leaf,))
+    end
+    fine && distance <= TREE_DETAIL_RANGE.near ? merge(medium, (bark=v.bark,)) : medium
+end
+
+function visible_tree_foliage(foliage,distance,rho,light)
+    # Silhouette is visible with the tree. Colour and tiny tips require light.
+    silhouette=(density=foliage.density,)
+    light>0 || return silhouette
+    fine=rho=="fine"
+    detail=distance<=(fine ? TREE_DETAIL_RANGE.focused : TREE_DETAIL_RANGE.near)
+    tone=foliage.tone
+    if !detail && tone!==nothing
+        tone=tone in ("green","pale_green") ? "green" : "warm"
+    end
+    observed=tone===nothing ? silhouette : merge(silhouette,(;tone))
+    fine && distance<=TREE_DETAIL_RANGE.near ? merge(observed,(tips=foliage.tips,)) : observed
 end
 
 mutable struct TreeResources

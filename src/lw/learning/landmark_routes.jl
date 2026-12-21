@@ -4,8 +4,8 @@ isdefined(@__MODULE__, :landmark_shape_candidates) || include("../perception/lan
 # Prebuilt scenes can enter through integrated.jl without running world generation.
 isdefined(@__MODULE__, :TreeResources) || include("../world/tree_resources.jl")
 # Static World geometry prepared once; observations retain the existing bounded output.
-prepare_landmark_objects(objects, resources=nothing) = [(x=Float64(o.x),z=Float64(o.z),
-    tree_view=tree_appearance(o, resources),
+prepare_landmark_objects(objects, resources=nothing;tree_season=nothing) = [(x=Float64(o.x),z=Float64(o.z),
+    tree_view=tree_appearance(o,resources,tree_season),
     radius=Float64(o.radius),height=Float64(o.height),
     color=hasproperty(o,:color) ? String(o.color) : "ochre",
     light_source=hasproperty(o,:light_source) ? Float64(o.light_source) : 0.) for o in objects]
@@ -52,9 +52,11 @@ function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,i
         # Occlusion precedes illumination: an unseen foreground surface must
         # not expose a lit object behind it. Illumination belongs to the sampled
         # surface, not to the observer's position.
+        surface_light=illumination
         if hit!==nothing && shape_local_lighting
             shape_point=(position[1]+s*best,position[2]+c*best)
-            best<=local_visual_range(lighting,shape_point,illumination,LANDMARK_SHAPE_RANGE) || (hit=nothing)
+            surface_light=local_illumination(lighting,shape_point,illumination)
+            best<=LANDMARK_SHAPE_RANGE*AmbientVision.range_factor(:human,surface_light) || (hit=nothing)
         end
         color=hit===nothing ? nothing : hasproperty(hit,:color) ? String(hit.color) : "ochre"
         if color!==nothing && (all_colors || color!="ochre")
@@ -62,6 +64,9 @@ function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,i
                 "range_band"=>best<=8 ? "near" : best<=24 ? "mid" : "far","distance"=>best))
             if hasproperty(hit,:tree_view) && hit.tree_view !== nothing
                 features[end]["tree_view"] = visible_tree_traits(hit.tree_view,best,rho)
+                if hasproperty(hit.tree_view,:foliage)
+                    features[end]["foliage"]=visible_tree_foliage(hit.tree_view.foliage,best,rho,surface_light)
+                end
             end
         end
     end

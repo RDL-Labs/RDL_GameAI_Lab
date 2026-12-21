@@ -256,7 +256,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     if landmark_routes && tree_resources===nothing && hasproperty(spec,:tree_visual_seed)
         tree_resources=scene_tree_resources(spec,spec.tree_visual_seed)
     end
-    landmark_objects=landmark_routes ? prepare_landmark_objects(visual_objects,tree_resources) : nothing
+    seasonal_trees=landmark_routes && district && tree_resources!==nothing
+    landmark_objects=landmark_routes && !seasonal_trees ? prepare_landmark_objects(visual_objects,tree_resources) : nothing
     skyline_objects=skyline_mode=="off" ? nothing : prepare_skyline_objects(visual_objects)
     history=get(spec,:world_history,nothing)
     history!==nothing && (get(history,:portable_items,nothing)!==nothing || !isempty(get(spec,:portable_items,Any[])) || !isempty(get(spec,:loose_items,Any[]))) && error("portable item world transfer requires daily checkpoints")
@@ -762,6 +763,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     food_points=dropping ? nothing : prepare_food_points(food)
     for sec in start_sec:days*div(clock.day_us,1_000_000)-1
         tick_time=lw_tick_time(clock,world_offset+sec*1_000_000,world_offset)
+        if seasonal_trees && tick_time.opens_day
+            tree_season=island_tree_season(land,island_life,tick_time)
+            landmark_objects=prepare_landmark_objects(visual_objects,tree_resources;tree_season)
+        end
         now=tick_time.now_us;w.seconds=sec
         visual_illumination=tick_time.illumination
         if processing_teaching && tick_time.first_day && any(a->configured_processing_teaching_active(mb_maps[a]),IDS)

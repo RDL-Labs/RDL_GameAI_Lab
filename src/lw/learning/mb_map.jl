@@ -52,6 +52,11 @@ function mb_observe!(s,obs,now;home=false,food=false)
                 if !haskey(views,slot) || length(view)>=length(views[slot])
                     views[slot]=view
                 end
+                # Historical form can keep fine detail. Replace the seasonal
+                # observation even when fewer details are visible this time.
+                if haskey(f,"foliage")
+                    get!(D,n,"tree_foliage")[slot]=f["foliage"]
+                end
             end
         end
     end
