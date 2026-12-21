@@ -1,5 +1,5 @@
 # Offline comparison of two trusted life_continue runs, without rerunning ticks.
-include("life_continue.jl")
+isdefined(@__MODULE__, :life_measure!) || include("life_continue.jl")
 
 function check_ground_save(before,after,day)
     readsave(dir)=deserialize(joinpath(dir,"joined-$day.jls"))
