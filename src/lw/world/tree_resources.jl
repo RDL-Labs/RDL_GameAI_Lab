@@ -32,7 +32,10 @@ function tree_appearance(o, resources, season=nothing)
     form=(crown=crown, size=o.height >= 7 ? "tall" : "low",
      branches=rand(rng, ("sparse","dense")), leaf=leaf,
      bark=rand(rng, ("smooth","ridged")))
-    season===nothing ? form : merge(form,(foliage=tree_foliage(tree,season,rng),))
+    season===nothing && return form
+    canopy=merge(form,(foliage=tree_foliage(tree,season,rng),))
+    hasproperty(season,:crops) && tree.kind in (:broadleaf,:fruit,:nut) ?
+        merge(canopy,(crop=tree_crop(tree,season),)) : canopy
 end
 
 const TREE_DETAIL_RANGE=(near=8.,focused=24.)

@@ -57,6 +57,9 @@ function mb_observe!(s,obs,now;home=false,food=false)
                 if haskey(f,"foliage")
                     get!(D,n,"tree_foliage")[slot]=f["foliage"]
                 end
+                if haskey(f,"tree_crop")
+                    get!(D,n,"tree_crop")[slot]=f["tree_crop"]
+                end
             end
         end
     end

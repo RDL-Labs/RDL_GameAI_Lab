@@ -67,6 +67,10 @@ function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,i
                 if hasproperty(hit.tree_view,:foliage)
                     features[end]["foliage"]=visible_tree_foliage(hit.tree_view.foliage,best,rho,surface_light)
                 end
+                if hasproperty(hit.tree_view,:crop)
+                    crop=visible_tree_crop(hit.tree_view.crop,best,rho,surface_light)
+                    crop===nothing || (features[end]["tree_crop"]=crop)
+                end
             end
         end
     end

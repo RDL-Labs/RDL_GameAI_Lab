@@ -21,7 +21,7 @@ function island_first_life(source,output)
     mkpath(output)
     println("Day 390 end -> 391. Roster ",LW.IDS," positions ",LIFE_STARTS)
     println("Settings ",LIFE_CONFIG," fixed first-day course ",LIFE_COURSE)
-    println("No initial supplies except lesson samples. Existing sleep/collapse gates. ",
+    println("No initial supplies except lesson samples. Shared acorns and summer fruit. Existing sleep/collapse gates. ",
         "Basic food requests and replies enabled. No private renewal, negotiated trade, ",
         "assistance course, daily delivery or API. Fixed first-day robot guide: both practices, ",
         "assembly, six stops, return, remaining samples. Budget from departure: 1200s.")
@@ -53,7 +53,7 @@ function island_first_life(source,output)
         @test simulation["world_checkpoint"]["next_us"]==391input.clock.day_us
         @test length(state[:daily])==length(state[:day_starts])==1
         @test sum(state[:stock])+local_food.unavailable+local_food.picked==local_food.opening
-        @test island.acorns.picked==local_food.picked
+        @test island.acorns.picked==LW.island_acorns_picked(local_food)
         @test sum(f->sum(f.quantity),acorn_decay.falls)≈island.acorns.remaining
         @test allunique(cells)
         @test input_sha==bytes2hex(open(sha256,source))

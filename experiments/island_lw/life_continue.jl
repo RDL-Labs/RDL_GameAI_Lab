@@ -46,7 +46,8 @@ function life_measure!(stats,trips,stamp,w,signatures,receipts,activity,cargo)
         r.status=="picked_up" || continue
         a=r.actor
         stats[a]["picked"]+=1;trips[a]["picked"]+=1
-        push!(stats[a]["pickups"],(;sec=stamp.local_us÷1_000_000,cell=r.cell,position=w.positions[a]))
+        push!(stats[a]["pickups"],(;sec=stamp.local_us÷1_000_000,cell=r.cell,position=w.positions[a],
+            food_kind=get(r,:food_kind,LW.RDLBody.RAW_ACORN)))
     end
     for e in Iterators.reverse(activity["events"])
         e["us"]==done || break
@@ -55,7 +56,7 @@ function life_measure!(stats,trips,stamp,w,signatures,receipts,activity,cargo)
         m["food_returns"]+=trip["search"]
         m["after_pickup"]+=trip["picked"]>0
         # Non-null cargo references denote locally acquired portions in this
-        # finite, acorn-only trial. Workshop samples and withdrawals have none.
+        # finite island trial. Workshop samples and withdrawals have none.
         if trip["picked"]>0
             m["carried_back"]+=count(!isnothing,cargo[a])
         end
@@ -68,6 +69,8 @@ function life_row(joined,stats,trips,prior_food,elapsed)
     daily=last(s[:daily])
     @assert !haskey(daily,"camp_guide")
     @assert sum(m["picked"] for m in values(stats))==joined.local_food.picked-prior_food.picked
+    @assert sum(count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD,m["pickups"]) for m in values(stats))==
+        joined.local_food.fruit_picked-get(prior_food,:fruit_picked,0)
     @assert daily["ground"]==joined.local_food.remaining
     @assert sum(f->sum(f.quantity),joined.saved.acorn_decay.falls;init=0.)≈joined.island.acorns.remaining
     people=Dict{String,Any}()
@@ -107,7 +110,8 @@ function continue_life(archive,input_file,output,days;save_days=nothing)
     input=JSON3.read(read(input_file,String))
     println("Continuing ",archive," for ",days," days. ",LW.IDS," ",input.config)
     println("No re-entry, repeated training, private supply, scripted gathering or API. ",
-        "Finite shared acorns in the original district. Home sleep gate and body rules unchanged.")
+        "Shared acorns, summer fruit trees=",count(f->f.food_kind==LW.RDLBody.FRUIT_FOOD,input.scene.food),
+        ". Home sleep gate and body rules unchanged.")
     println("Outside > ",LW.ISLAND_DISTRICT.clearing," LW; returns <= ",LW.HOME_ACTIVITY_RADIUS," LW.")
     flush(stdout)
     joined=deserialize(archive)

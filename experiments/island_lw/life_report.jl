@@ -130,7 +130,9 @@ function life_report(dir)
     @test run.elapsed==island.day==391 && island.tick==herd.tick==391DAY
     @test ground.world===herd.world && ground.acorns.day==ground.vegetation.day==391
     @test length(foods.meals)==sum(foods.consumed)==state[:w].consumed
-    @test all(i->state[:stock][i]==LW.island_portions(ground.acorns.patches[cells[i]]),eachindex(cells))
+    sites=LW.island_life_sites(ground,cells,state[:food],Deer)
+    @test all(i->state[:stock][i]==(sites.exposed[i] ? LW.island_portions(sites.patches[i]) : 0),eachindex(sites.patches))
+    @test all(i->state[:stock][i]==0,values(sites.fruit_sites)) # day 391, before summer
     @test allunique(cells) && sum(state[:stock])==local_food.remaining
     @test LW.food_audit!(foods,state[:w],state[:stock],state[:shared],state[:stores];
         unavailable_acorns=local_food.unavailable)===nothing

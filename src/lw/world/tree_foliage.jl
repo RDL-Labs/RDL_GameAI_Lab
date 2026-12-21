@@ -10,12 +10,64 @@ const TREE_FOLIAGE = (
     # cell's seasonal climate, so a single cold day cannot reverse leaf fall.
     days_per_degree=2., climate_limit_days=24, individual_days=6)
 
-function island_tree_season(land,life,stamp)
+# Provisional LW calendar. A green fruit is visible before a serving can be
+# picked. Nuts ripen shortly before the first of the existing three falls.
+const TREE_CROP=(fruit_green_day=75,fruit_start_day=91,fruit_end_day=180,
+    nut_green_days=45,nut_brown_days=10)
+
+function island_tree_season(land,life,stamp,stock=nothing)
     deer=LWGrazing.DeerHerd
     # Standalone districts only carry their entry date, not the climate grid.
     day=life===nothing ? land.first_day+stamp.participant_days : stamp.world_day
     climate=life===nothing ? nothing : life.run.trial.island_run.pasture.map.climate
-    (;day=mod1(day,deer.ISLAND_YEAR.days),climate)
+    season=(;day=mod1(day,deer.ISLAND_YEAR.days),climate)
+    stock===nothing && return season
+    # World-side lookup only. Zero denotes a tree contributing to the
+    # existing ground crop, never an extra supply on the branches.
+    crops=Dict{Int,Int}(c.tree=>c.fruit_site for c in get(land,:tree_crops,()))
+    (;season...,crops,stock,production=land.production)
+end
+
+function tree_crop(tree,season)
+    cfg=TREE_CROP
+    d=season.day
+    if tree.kind==:broadleaf
+        site=get(season.crops,tree.id,-1)
+        site<0 && return nothing
+    elseif tree.kind in (:fruit,:nut)
+        site=tree.kind==:nut ? 0 : tree.food_index
+    else
+        return nothing
+    end
+    if site==0
+        falls=LWGrazing.DeerHerd.DEER_AUTUMN.fall_days
+        first(falls)-cfg.nut_green_days<=d<last(falls) || return nothing
+        tone=d<first(falls)-cfg.nut_brown_days ? "green" : "brown"
+        return (;tone,shape="capped_ovoid")
+    end
+    cfg.fruit_green_day<=d<=cfg.fruit_end_day || return nothing
+    # A cold or dry site may not produce its first serving on day 91.
+    # Keep the green stage until that first yield, not after picking.
+    if d<cfg.fruit_start_day || (season.stock[site]==0 &&
+            !any(>(0),@view season.production[site][cfg.fruit_start_day:d]))
+        return (tone="green",shape="round")
+    end
+    season.stock[site]>0 ? (tone="red",shape="round") : nothing
+end
+
+# An unresolved branch is not evidence of an empty one. Only a lit close
+# inspection can confirm absence or distinguish the cap from a round fruit.
+function visible_tree_crop(crop,distance,rho,light)
+    light>0 || return nothing
+    fine=rho=="fine"
+    if fine && distance<=TREE_DETAIL_RANGE.near
+        return crop===nothing ? (seen=false,) : (;seen=true,crop...)
+    end
+    if crop!==nothing && crop.tone!="green" &&
+            distance<=(fine ? TREE_DETAIL_RANGE.focused : TREE_DETAIL_RANGE.near)
+        return (seen=true,tone=crop.tone)
+    end
+    nothing
 end
 
 function tree_foliage(tree,season,appearance_rng)

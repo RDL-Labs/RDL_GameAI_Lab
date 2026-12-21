@@ -257,6 +257,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         tree_resources=scene_tree_resources(spec,spec.tree_visual_seed)
     end
     seasonal_trees=landmark_routes && district && tree_resources!==nothing
+    refresh_crowns=seasonal_trees
     landmark_objects=landmark_routes && !seasonal_trees ? prepare_landmark_objects(visual_objects,tree_resources) : nothing
     skyline_objects=skyline_mode=="off" ? nothing : prepare_skyline_objects(visual_objects)
     history=get(spec,:world_history,nothing)
@@ -763,10 +764,6 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     food_points=dropping ? nothing : prepare_food_points(food)
     for sec in start_sec:days*div(clock.day_us,1_000_000)-1
         tick_time=lw_tick_time(clock,world_offset+sec*1_000_000,world_offset)
-        if seasonal_trees && tick_time.opens_day
-            tree_season=island_tree_season(land,island_life,tick_time)
-            landmark_objects=prepare_landmark_objects(visual_objects,tree_resources;tree_season)
-        end
         now=tick_time.now_us;w.seconds=sec
         visual_illumination=tick_time.illumination
         if processing_teaching && tick_time.first_day && any(a->configured_processing_teaching_active(mb_maps[a]),IDS)
@@ -1143,6 +1140,13 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     harvest[a]["first_known"]=merge(prediction,D("capture_us"=>now))
                 end
             end
+        end
+        # After dawn production, or after the last fruit was picked. No live
+        # stock reference is retained in a visual feature or an actor's MB.
+        if seasonal_trees && (tick_time.opens_day || refresh_crowns)
+            tree_season=island_tree_season(land,island_life,tick_time,stock)
+            landmark_objects=prepare_landmark_objects(visual_objects,tree_resources;tree_season)
+            refresh_crowns=false
         end
         # Carried emitters follow the observed body; stored objects are hidden.
         current_landmarks=landmark_routes && items!==nothing ? vcat(landmark_objects,item_light_objects(items,w)) : landmark_objects
@@ -2211,6 +2215,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                         island_life_receive!(island_life,a,j)
                     if legal
                         island_life===nothing && (stock[j]-=1)
+                        if seasonal_trees && stock[j]==0 && site_food_kind(f)==RDLBody.FRUIT_FOOD
+                            refresh_crowns=true
+                        end
                         w.inventory[a]+=1
                         push!(cargo[a],op)
                     end
@@ -2430,9 +2437,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     teaching_receipt.before_energy-body_energy(w.bodies[a]),now+1_000_000)
             end
         end
-        unavailable_acorns=island_life===nothing ? 0 : island_life_audit!(island_life,stock)
-        @assert shared+sum(stock)+sum(values(w.inventory))+sum(values(stores))+w.consumed+food_waste_total(foods)+unavailable_acorns==initial+replenished
-        foods!==nothing && food_audit!(foods,w,stock,shared,stores;unavailable_acorns)
+        unavailable=island_life===nothing ? 0 : island_life_audit!(island_life,stock)
+        unavailable_fruit=island_life===nothing ? 0 : island_life.fruit_lost
+        @assert shared+sum(stock)+sum(values(w.inventory))+sum(values(stores))+w.consumed+food_waste_total(foods)+unavailable==initial+replenished
+        foods!==nothing && food_audit!(foods,w,stock,shared,stores;unavailable_acorns=unavailable-unavailable_fruit,unavailable_fruit)
         items!==nothing && item_audit!(items,w)
         for observer_actor in IDS
             home_activity_position!(storage_stats["home_activity"],observer_actor,w.positions[observer_actor],spec.home,w.inventory[observer_actor],now+1_000_000,clock.day_us)
