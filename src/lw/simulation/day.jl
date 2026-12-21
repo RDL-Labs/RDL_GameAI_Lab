@@ -1760,10 +1760,13 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             goal_arrival_enabled && mb_parent_arrival_sync!(mb_maps[a],s,family,now)
                             mb_simulation && (candidates=mb_parent_candidates!(mb_maps[a],candidates,family,target))
                             mb_simulation && phase=="exploration" && (candidates=mb_project_return!(mb_maps[a],candidates,return_context,body_energy(w.bodies[a]),now))
+                            # Free exploration only. The source-level empty-site H is
+                            # already priced by acquisition_targets! before navigation.
+                            mb_simulation && ground_continuity && phase=="exploration" &&
+                                mb_search_frontier_project!(mb_maps[a],candidates,family,target,moves[a],now)
                             mb_simulation && mb_route_decision!(mb_maps[a],candidates,s,now)
-                            # Food-source absence is evaluated before navigation in
-                            # acquisition_targets!; do not penalize mere passage here.
                             plan=choose_method!(s,candidates,source)
+                            mb_simulation && mb_search_resistance_selected!(mb_maps[a],plan,now)
                             if haskey(plan,"social_peer")
                                 stats=relations[a]["approach"];stats["selected"]+=1
                                 push!(stats["records"],D("us"=>now,"peer"=>plan["social_peer"],"method"=>plan["method"],
@@ -2255,6 +2258,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 ground_receipts[a]=D("actor"=>a,"source"=>"ob:$now:$a","operation"=>op,
                     "action"=>action,"status"=>status,
                     "before_us"=>now,"after_us"=>now+1_000_000,"forward"=>dx*sn+dz*cs,"right"=>dx*cs-dz*sn,"yaw"=>yaw[a]-before_yaw)
+                mb_simulation && mb_search_frontier_step!(mb_maps[a],ground_receipts[a],plan)
             end
             if continuous_safety && get(plan,"safety",false)
                 safety[a]["accepted"]=true

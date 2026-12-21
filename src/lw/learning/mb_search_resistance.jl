@@ -31,8 +31,15 @@ function mb_search_place_H(r,key)
  end
  h
 end
+function mb_search_quality(move,obs,rho,action)
+ quality=(get(obs,"coverage","partial")=="complete" && move["food_coverage"]=="complete" ? 1. : SEARCH_PLACE_RULES.partial)
+ quality*=rho=="fine" ? 1. : rho=="coarse" ? SEARCH_PLACE_RULES.coarse : SEARCH_PLACE_RULES.normal
+ quality*(action=="scan" ? 1. : SEARCH_PLACE_RULES.pass)
+end
+include("mb_search_frontier.jl")
 function mb_search_resistance_observe!(s,move,obs,receipt,now;rho="off")
  mb_search_resistance_enabled(s) || return
+ mb_search_frontier_observe!(s,move,obs,now,rho)
  f=s["current"];(f===nothing || s["current_us"]!=now || !haskey(s["nodes"],f.key)) && return
  r=mb_search_resistance_state!(s);effort=r["effort"]
  found=any(v->get(v,"acquisition","pickup")!="fishing",get(move,"visible",Any[]))
@@ -63,9 +70,7 @@ function mb_search_resistance_observe!(s,move,obs,receipt,now;rho="off")
  place=mb_search_place!(r,f.key)
  place["last_us"]==now && return
  place["last_us"]=now
- quality=(get(obs,"coverage","partial")=="complete" && move["food_coverage"]=="complete" ? 1. : SEARCH_PLACE_RULES.partial)
- quality*=rho=="fine" ? 1. : rho=="coarse" ? SEARCH_PLACE_RULES.coarse : SEARCH_PLACE_RULES.normal
- quality*=action=="scan" ? 1. : SEARCH_PLACE_RULES.pass
+ quality=mb_search_quality(move,obs,rho,action)
  expected=(SEARCH_PLACE_RULES.prior+place["found"])/(1+place["seen"])
  # Freeze the expectation before learning from this observation.
  forecast_difference!(place["balance"],quality*expected,quality*(found ? 1. : 0.))

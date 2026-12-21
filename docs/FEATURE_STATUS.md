@@ -22,6 +22,7 @@
 
 | 機能 | 現行の接続・設定 | 確認記録と残る範囲 |
 |---|---|---|
+| 目印の先の食料探索 | 2026-12-21、通常LWの探索時間帯で手段が `explore`、具体的な食料目標なしのときに[本人の区画記憶と場所H](../src/lw/learning/mb_search_frontier.jl)を候補評価に接続。`mb_simulation`、`ground_continuity`、`mb_food_search_resistance`（既定true）が必要。 | [局所検査](../experiments/rock_gate/search_frontier_checks.jl)と[季節島393日目](../experiments/island_lw/README.md#life-frontier-393)。区画は自己移動からの推定。採取手段の選び直しは別の判断。 |
 | Hと候補選択 | [BasicLoop](../src/lw/decision/basic_loop.jl) と[共通確率変換](../src/common/relational_selection.jl)。候補自身のHを減点し、親Hによる温度上昇を使わない。H更新の互換modeと選択作用は別。 | [11/30の選択作用変更](design/LW_Selection_H_Penalty_20261130.md)。人・捕食者・兎の対象経路を修正。[合成勾配監査](design/LW_Composite_Gradient_Audit_20261129.md)の候補前の足切り・領域間優先などは全撤去していない。 |
 | 共通試行・時間見込み | [action_trial](../src/lw/learning/action_trial.jl)、[time_forecast](../src/lw/learning/time_forecast.jl) を実行継続・調達・親/日次計画へ接続。予測の幅外の差を扱い、予測時刻の満了だけで強制終了しない。 | [9日目局所比較](design/LW_Time_Forecast_Margin_20261205.md)と[12/6の初期状態から10日](design/LW_Time_Forecast_Margin_10Day_20261206.md)。新規10日では採取・荷下ろしを保ち、日内時間19.8%減。ただし1回比較・行動差込みで、帰還目的の歩行/見回しは増加。加工待機・身体対処・動物設定経路等の専用時間式は残る。 |
 | 探索・帰還・経路MB | [navigation_forecast](../src/lw/decision/navigation_forecast.jl)、[mb_routes](../src/lw/learning/mb_routes.jl)、[mb_daily_plan](../src/lw/learning/mb_daily_plan.jl)。通常入口に経路があり、MB地図等は `config.mb_simulation`、`general_landmarks` 等の有効化を要する。 | [共通予測の移動10日](design/LW_Common_Forecast_Navigation10_20261123.md)。経路の選択・実行・結果接続を確認した範囲。未知地形の一般的な帰還保証や、全目的の自律生成ではない。 |

@@ -50,3 +50,8 @@ if !isdefined(@__MODULE__, :SEARCH_PLACE_RULES)
     # Fine scan is one evidence unit; passing/coarse/incomplete views count less.
     const SEARCH_PLACE_RULES=(prior=.5,partial=.25,coarse=.25,normal=.5,pass=.02,confirmed_empty=1.)
 end
+if !isdefined(@__MODULE__, :SEARCH_FRONTIER_RULES)
+    # 暫定の本人用探索地図。2 LW四方は数歩をまとめる。目印の先へ一区画分を見込む。
+    # 未調査で最大3倍の相対重み。区画上限は個人ごとの保存量を制限する。
+    const SEARCH_FRONTIER_RULES=(cell_lw=2.,unknown_gain=2.,max_cells=1280)
+end

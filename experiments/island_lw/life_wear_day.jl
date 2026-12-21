@@ -1,6 +1,6 @@
 # Isolate a visual cue from the other uses of worn ground, on disposable source only.
 include("life_probe_copy.jl")
-const WEAR_ARMS=("normal","no_scan","plain","no_dim_walk")
+const WEAR_ARMS=("normal","no_scan","plain","no_dim_walk","frontier")
 const wear_arm=Ref("normal")
 const wear_rows=Dict{String,Any}()
 const wear_trace=Ref{IO}()
@@ -15,10 +15,13 @@ function install_wear_mask(root)
     write(path,replace(code,anchor=>"Main.wear_arm[]==\"plain\" ? \"grass\" : "*anchor))
 end
 load_life_probe([
+    # Keep the four historical diagnostic arms on pre-frontier scoring.
+    "mb_search_frontier_project!(mb_maps[a],candidates,family,target,moves[a],now)" =>
+        "Main.wear_arm[]==\"frontier\" &&",
     "mb_simulation && mb_route_decision!(mb_maps[a],candidates,s,now)" =>
         "phase==\"exploration\" && family==\"food\" && Main.wear_filter!(candidates)",
     "if haskey(plan,\"social_peer\")" =>
-        "phase==\"exploration\" && family==\"food\" && Main.wear_choice(a,now,s,candidates,plan,w.positions[a],yaw[a],target)",
+        "phase==\"exploration\" && family==\"food\" && Main.wear_choice(a,now,s,candidates,plan,w.positions[a],yaw[a],target,moves[a],mb_maps[a])",
     "island_life.observe_tick(tick_time,w,previous," =>
         "Main.wear_outcome(w,yaw,previous)"
 ];before_load="Main.install_wear_mask(trial_root)\n")
@@ -35,7 +38,7 @@ function wear_filter!(options)
     wear_removed[]+=n-length(options)
 end
 
-function wear_choice(a,now,loop,options,plan,position,yaw,target)
+function wear_choice(a,now,loop,options,plan,position,yaw,target,move,map)
     @assert !haskey(wear_rows,a) && loop.probabilistic
     probs=LW.method_distribution(loop,options)
     idx=only(findall(p->p["method"]==plan["method"],options))
@@ -58,6 +61,19 @@ function wear_choice(a,now,loop,options,plan,position,yaw,target)
         learned=parts.learned,penalty=parts.penalty,score=parts.score,p=probs[idx],
         offered=length(options),worn=n,worn_mass=mass,peak,move_mass,band_mass,
         cue_angle=get(plan,"cue_angle",NaN),cue_distance=get(plan,"cue_distance",NaN))
+    if wear_arm[]=="frontier"
+        chosen=get(plan,"mb_search_resistance",LW.D())
+        choice=get(map["acquisition"],"choice",nothing)
+        terms=[p["mb_search_resistance"] for p in options if haskey(p,"mb_search_resistance")]
+        adjusted=LW.relational_score_distribution([LW.method_score_parts(loop,p).score-
+            (haskey(p,"mb_search_resistance") ? p["mb_search_resistance"]["bonus"]-p["mb_search_resistance"]["penalty"] : 0.) for p in options])
+        wear_rows[a]=merge(wear_rows[a],(;priced=length(terms),penalized=count(t->t["effort"]>0,terms),
+            visible=length(move["visible"]),near=count(v->v["distance"]<=1.25,move["visible"]),
+            technique=choice===nothing ? "-" : choice["technique"],
+            unknown=get(chosen,"unknown",0.),place_H=get(chosen,"effort",0.),
+            bonus=get(chosen,"bonus",0.),loss=get(chosen,"penalty",0.),
+            walk_prior=sum((q for (p,q) in zip(options,adjusted) if p["action"] in ("walk","run"));init=0.)))
+    end
 end
 function wear_outcome(w,yaw,previous)
     for a in LW.IDS
@@ -76,6 +92,8 @@ function wear_day(dir,day,output,arm)
     arm in WEAR_ARMS || error("unknown arm")
     ispath(output) && error("new directory required")
     wear_arm[]=arm;wear_removed[]=0
+    arm=="frontier" && println("Unmasked LW, personal 2 LW search cells, live scene H. No extra draw.")
+    arm!="frontier" && println("Historical wear experiment, frontier scoring disabled in the trial copy.")
     println("Diagnostic arm ",arm,". Food exploration only for no_scan (remove worn scans) ",
         "or no_dim_walk (remove dim light walks). Plain masks worn ground appearance only.")
     mkpath(dirname(output))
