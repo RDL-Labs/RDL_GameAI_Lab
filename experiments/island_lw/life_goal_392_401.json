@@ -1,0 +1,498 @@
+{
+    "start": {
+        "source_sha": "c8b6bf7170fd73c42e85708469defb301ccc672f45f9fb436dfb52cc6c8c4e10",
+        "input_sha": "84f498cc6819b70fe82bb0ee628fb2174709326722ee971334037e9d23c8aeab",
+        "firstday": 392,
+        "days": 10
+    },
+    "old": {
+        "seconds": 3900.1565681,
+        "total": {
+            "observations": 287662,
+            "attempts": 4288,
+            "no_link": 0,
+            "expanded": 274124,
+            "proposals": 4
+        },
+        "people": {
+            "npc_b": {
+                "wake": {
+                    "observations": 78546,
+                    "attempts": 1166,
+                    "no_link": 0,
+                    "expanded": 74378,
+                    "proposals": 3
+                },
+                "trips": 5,
+                "returned": 5,
+                "reentries": 87,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            },
+            "npc_a": {
+                "wake": {
+                    "observations": 69663,
+                    "attempts": 998,
+                    "no_link": 0,
+                    "expanded": 63810,
+                    "proposals": 1
+                },
+                "trips": 6,
+                "returned": 6,
+                "reentries": 76,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            },
+            "npc_d": {
+                "wake": {
+                    "observations": 61051,
+                    "attempts": 917,
+                    "no_link": 0,
+                    "expanded": 58688,
+                    "proposals": 0
+                },
+                "trips": 4,
+                "returned": 4,
+                "reentries": 92,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            },
+            "npc_c": {
+                "wake": {
+                    "observations": 78402,
+                    "attempts": 1207,
+                    "no_link": 0,
+                    "expanded": 77248,
+                    "proposals": 0
+                },
+                "trips": 2,
+                "returned": 2,
+                "reentries": 77,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            }
+        }
+    },
+    "new": {
+        "seconds": 3533.2070912,
+        "total": {
+            "observations": 287662,
+            "attempts": 4288,
+            "no_link": 4284,
+            "expanded": 16,
+            "proposals": 7
+        },
+        "people": {
+            "npc_b": {
+                "wake": {
+                    "observations": 78546,
+                    "attempts": 1166,
+                    "no_link": 1163,
+                    "expanded": 14,
+                    "proposals": 6
+                },
+                "trips": 5,
+                "returned": 5,
+                "reentries": 87,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            },
+            "npc_a": {
+                "wake": {
+                    "observations": 69663,
+                    "attempts": 998,
+                    "no_link": 997,
+                    "expanded": 2,
+                    "proposals": 1
+                },
+                "trips": 6,
+                "returned": 6,
+                "reentries": 76,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            },
+            "npc_d": {
+                "wake": {
+                    "observations": 61051,
+                    "attempts": 917,
+                    "no_link": 917,
+                    "expanded": 0,
+                    "proposals": 0
+                },
+                "trips": 4,
+                "returned": 4,
+                "reentries": 92,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            },
+            "npc_c": {
+                "wake": {
+                    "observations": 78402,
+                    "attempts": 1207,
+                    "no_link": 1207,
+                    "expanded": 0,
+                    "proposals": 0
+                },
+                "trips": 2,
+                "returned": 2,
+                "reentries": 77,
+                "pickup_attempts": 0,
+                "picked": 0,
+                "carried_back": 0,
+                "unloaded": 0
+            }
+        }
+    },
+    "history": {
+        "events_equal": true,
+        "rng_equal": true,
+        "mb_sim_event_starts": [
+            0,
+            0
+        ],
+        "times": [
+            {
+                "day": 392,
+                "old_s": 480.8167686,
+                "new_s": 446.2762515,
+                "row_equal": true,
+                "physical_equal": true,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 393,
+                "old_s": 474.1499188,
+                "new_s": 412.0239011,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 394,
+                "old_s": 451.3128035,
+                "new_s": 402.5375152,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 395,
+                "old_s": 467.2552875,
+                "new_s": 403.4777554,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 396,
+                "old_s": 460.5437136,
+                "new_s": 405.0925339,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 397,
+                "old_s": 477.8028733,
+                "new_s": 416.3031301,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 398,
+                "old_s": 461.9971588,
+                "new_s": 414.009019,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 399,
+                "old_s": 352.8896649,
+                "new_s": 342.7580843,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 400,
+                "old_s": 223.4305079,
+                "new_s": 235.2199516,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            },
+            {
+                "day": 401,
+                "old_s": 49.9578712,
+                "new_s": 55.5089491,
+                "row_equal": true,
+                "physical_equal": false,
+                "home_equal": true,
+                "counts_equal": true
+            }
+        ],
+        "differences": [
+            {
+                "day": 393,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 394,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 395,
+                "actor": "npc_a",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:022adc71aff8a6d5:walk:1:5:b546cb648b92fc7f"
+                ],
+                "after_only": [
+                    "mb_sim:e4bbb7a162d2772a:scan:-3:0:6593c18643088faf"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 395,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 396,
+                "actor": "npc_a",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:022adc71aff8a6d5:walk:1:5:b546cb648b92fc7f"
+                ],
+                "after_only": [
+                    "mb_sim:e4bbb7a162d2772a:scan:-3:0:6593c18643088faf"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 396,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 397,
+                "actor": "npc_a",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:022adc71aff8a6d5:walk:1:5:b546cb648b92fc7f"
+                ],
+                "after_only": [
+                    "mb_sim:e4bbb7a162d2772a:scan:-3:0:6593c18643088faf"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 397,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 398,
+                "actor": "npc_a",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:022adc71aff8a6d5:walk:1:5:b546cb648b92fc7f"
+                ],
+                "after_only": [
+                    "mb_sim:e4bbb7a162d2772a:scan:-3:0:6593c18643088faf"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 398,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 399,
+                "actor": "npc_a",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:022adc71aff8a6d5:walk:1:5:b546cb648b92fc7f"
+                ],
+                "after_only": [
+                    "mb_sim:e4bbb7a162d2772a:scan:-3:0:6593c18643088faf"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 399,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:2b3c04d322aec89c:walk:-4:3:e4bbb7a162d2772a",
+                    "mb_sim:4a6634aeacd7659c:scan:-3:0:e4bbb7a162d2772a",
+                    "mb_sim:a65f737ac1c70e07:scan:-3:0:e4bbb7a162d2772a",
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2",
+                    "mb_sim:b97a96e8884f1630:walk:0:5:205315d3cd5c4eb8"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 400,
+                "actor": "npc_a",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:022adc71aff8a6d5:walk:1:5:b546cb648b92fc7f"
+                ],
+                "after_only": [
+                    "mb_sim:e4bbb7a162d2772a:scan:-3:0:6593c18643088faf"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 400,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:2b3c04d322aec89c:walk:-4:3:e4bbb7a162d2772a",
+                    "mb_sim:4a6634aeacd7659c:scan:-3:0:e4bbb7a162d2772a",
+                    "mb_sim:a65f737ac1c70e07:scan:-3:0:e4bbb7a162d2772a",
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2",
+                    "mb_sim:b97a96e8884f1630:walk:0:5:205315d3cd5c4eb8"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 401,
+                "actor": "npc_a",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:022adc71aff8a6d5:walk:1:5:b546cb648b92fc7f"
+                ],
+                "after_only": [
+                    "mb_sim:e4bbb7a162d2772a:scan:-3:0:6593c18643088faf"
+                ],
+                "modified": [
+                ]
+            },
+            {
+                "day": 401,
+                "actor": "npc_b",
+                "body_equal": true,
+                "outside_home_methods_equal": true,
+                "before_only": [
+                    "mb_sim:08bbda8fd8bff235:scan:-3:0:b2b47ebf9ce86379"
+                ],
+                "after_only": [
+                    "mb_sim:2b3c04d322aec89c:walk:-4:3:e4bbb7a162d2772a",
+                    "mb_sim:4a6634aeacd7659c:scan:-3:0:e4bbb7a162d2772a",
+                    "mb_sim:a65f737ac1c70e07:scan:-3:0:e4bbb7a162d2772a",
+                    "mb_sim:b97a96e8884f1630:scan:3:0:283ac638711b9af2",
+                    "mb_sim:b97a96e8884f1630:walk:0:5:205315d3cd5c4eb8"
+                ],
+                "modified": [
+                ]
+            }
+        ]
+    }
+}
