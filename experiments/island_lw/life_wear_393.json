@@ -1,0 +1,737 @@
+{
+  "basis": "d7d3848c",
+  "seed": 20261007,
+  "day": 393,
+  "interval_s": [
+    60,
+    8640
+  ],
+  "interval_end": "exclusive",
+  "normal_match_checks": 44,
+  "arms": {
+    "normal": {
+      "input_sha": "84f498cc6819b70fe82bb0ee628fb2174709326722ee971334037e9d23c8aeab",
+      "source_sha": "78bbed4896247222537255d406b922821e8828d0a425e61a4b63a0b11cd0edd6",
+      "day": 393,
+      "removed": 0,
+      "people": {
+        "npc_b": {
+          "decisions": 8580,
+          "walk": 3135,
+          "outside_walk": 18,
+          "radius_max": 7.952229917516037,
+          "crossings": 25,
+          "worn": 1988,
+          "grass": 507,
+          "with_target": 0,
+          "food_cue_walk": 20,
+          "outer_dim": 41,
+          "outer_dim_inward": 40,
+          "trips": 1,
+          "returns": 1,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [14, 1988, 0]
+        },
+        "npc_a": {
+          "decisions": 8580,
+          "walk": 3139,
+          "outside_walk": 10,
+          "radius_max": 7.62408826979353,
+          "crossings": 30,
+          "worn": 2004,
+          "grass": 493,
+          "with_target": 0,
+          "food_cue_walk": 16,
+          "outer_dim": 51,
+          "outer_dim_inward": 50,
+          "trips": 2,
+          "returns": 2,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [14, 2004, 0]
+        },
+        "npc_d": {
+          "decisions": 8580,
+          "walk": 3095,
+          "outside_walk": 39,
+          "radius_max": 9.32539364081174,
+          "crossings": 24,
+          "worn": 1995,
+          "grass": 538,
+          "with_target": 0,
+          "food_cue_walk": 22,
+          "outer_dim": 49,
+          "outer_dim_inward": 49,
+          "trips": 2,
+          "returns": 2,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [23, 1995, 0]
+        },
+        "npc_c": {
+          "decisions": 8580,
+          "walk": 3251,
+          "outside_walk": 2,
+          "radius_max": 6.064792011921545,
+          "crossings": 32,
+          "worn": 1820,
+          "grass": 598,
+          "with_target": 0,
+          "food_cue_walk": 16,
+          "outer_dim": 56,
+          "outer_dim_inward": 55,
+          "trips": 2,
+          "returns": 2,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [20, 1820, 0]
+        }
+      },
+      "totals": {
+        "decisions": 34320,
+        "moved": 12620,
+        "outside_walk": 69,
+        "crossings": 111,
+        "with_food_target": 0,
+        "reach_s": 0,
+        "picked": 0,
+        "attempts": 0,
+        "trips": 7,
+        "returns": 7,
+        "worn_scans": 7807,
+        "grass_scans": 2136,
+        "worn_options": 140784,
+        "mean_worn_p": 0.2276461555511298,
+        "mean_walk_p": 0.36794224103756007,
+        "mean_worn_grouped_p": 0.06882940855056517,
+        "mean_walk_grouped_p": 0.44472441431854953,
+        "mean_walk_without_worn_p": 0.4777396933899207,
+        "outer_dim": 197,
+        "outer_dim_inward": 194,
+        "by_method": {
+          "food": {
+            "steps": 74,
+            "inward": 0
+          },
+          "step": {
+            "steps": 6076,
+            "inward": 2742
+          },
+          "shape": {
+            "steps": 1928,
+            "inward": 1130
+          },
+          "ground": {
+            "steps": 117,
+            "inward": 12
+          },
+          "light": {
+            "steps": 4262,
+            "inward": 2571
+          },
+          "return_link": {
+            "steps": 163,
+            "inward": 99
+          },
+          "other": {
+            "steps": 0,
+            "inward": 0
+          }
+        },
+        "worn": {
+          "n": 7807,
+          "moved": 0,
+          "facing_in_before": 4107,
+          "facing_in_after": 4440,
+          "left": 2928,
+          "right": 4879,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 933,
+          "immediate_walk": 2897,
+          "immediate_inward": 1525
+        },
+        "other_scans": {
+          "n": 13893,
+          "moved": 0,
+          "facing_in_before": 7291,
+          "facing_in_after": 7407,
+          "left": 4917,
+          "right": 8976,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 1739,
+          "immediate_walk": 4964,
+          "immediate_inward": 2697
+        }
+      },
+      "end_of_day_stocked_sites": 116
+    },
+    "no_scan": {
+      "input_sha": "84f498cc6819b70fe82bb0ee628fb2174709326722ee971334037e9d23c8aeab",
+      "source_sha": "78bbed4896247222537255d406b922821e8828d0a425e61a4b63a0b11cd0edd6",
+      "day": 393,
+      "removed": 101181,
+      "people": {
+        "npc_b": {
+          "decisions": 8580,
+          "walk": 4636,
+          "outside_walk": 2074,
+          "radius_max": 45.9013544347421,
+          "crossings": 30,
+          "worn": 0,
+          "grass": 750,
+          "with_target": 0,
+          "food_cue_walk": 561,
+          "outer_dim": 83,
+          "outer_dim_inward": 79,
+          "trips": 6,
+          "returns": 6,
+          "picked": 0,
+          "reachable": 841,
+          "first_reach": 5491,
+          "worn_by_phase": [14, 0, 0]
+        },
+        "npc_a": {
+          "decisions": 8580,
+          "walk": 4135,
+          "outside_walk": 98,
+          "radius_max": 10.561724283641079,
+          "crossings": 45,
+          "worn": 0,
+          "grass": 656,
+          "with_target": 0,
+          "food_cue_walk": 32,
+          "outer_dim": 91,
+          "outer_dim_inward": 89,
+          "trips": 6,
+          "returns": 6,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [14, 0, 0]
+        },
+        "npc_d": {
+          "decisions": 8580,
+          "walk": 4849,
+          "outside_walk": 3497,
+          "radius_max": 45.03940834767896,
+          "crossings": 14,
+          "worn": 0,
+          "grass": 969,
+          "with_target": 0,
+          "food_cue_walk": 949,
+          "outer_dim": 71,
+          "outer_dim_inward": 70,
+          "trips": 1,
+          "returns": 1,
+          "picked": 0,
+          "reachable": 1312,
+          "first_reach": 3140,
+          "worn_by_phase": [23, 0, 0]
+        },
+        "npc_c": {
+          "decisions": 8580,
+          "walk": 4955,
+          "outside_walk": 3492,
+          "radius_max": 39.235148287801024,
+          "crossings": 11,
+          "worn": 0,
+          "grass": 780,
+          "with_target": 0,
+          "food_cue_walk": 927,
+          "outer_dim": 67,
+          "outer_dim_inward": 67,
+          "trips": 4,
+          "returns": 4,
+          "picked": 0,
+          "reachable": 1212,
+          "first_reach": 3308,
+          "worn_by_phase": [20, 0, 0]
+        }
+      },
+      "totals": {
+        "decisions": 34320,
+        "moved": 18575,
+        "outside_walk": 9161,
+        "crossings": 100,
+        "with_food_target": 0,
+        "reach_s": 3365,
+        "picked": 0,
+        "attempts": 0,
+        "trips": 17,
+        "returns": 17,
+        "worn_scans": 0,
+        "grass_scans": 3155,
+        "worn_options": 0,
+        "mean_worn_p": 0,
+        "mean_walk_p": 0.5464010905361919,
+        "mean_worn_grouped_p": 0,
+        "mean_walk_grouped_p": 0.5464010905361919,
+        "mean_walk_without_worn_p": 0.5464010905361919,
+        "outer_dim": 312,
+        "outer_dim_inward": 305,
+        "by_method": {
+          "food": {
+            "steps": 2469,
+            "inward": 1122
+          },
+          "step": {
+            "steps": 7171,
+            "inward": 3252
+          },
+          "shape": {
+            "steps": 3523,
+            "inward": 1807
+          },
+          "ground": {
+            "steps": 706,
+            "inward": 344
+          },
+          "light": {
+            "steps": 3185,
+            "inward": 2027
+          },
+          "return_link": {
+            "steps": 207,
+            "inward": 124
+          },
+          "other": {
+            "steps": 1314,
+            "inward": 631
+          }
+        },
+        "worn": {
+          "n": 0,
+          "moved": 0,
+          "facing_in_before": 0,
+          "facing_in_after": 0,
+          "left": 0,
+          "right": 0,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 0,
+          "immediate_walk": 0,
+          "immediate_inward": 0
+        },
+        "other_scans": {
+          "n": 15745,
+          "moved": 0,
+          "facing_in_before": 7955,
+          "facing_in_after": 8148,
+          "left": 5435,
+          "right": 10310,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 1620,
+          "immediate_walk": 7971,
+          "immediate_inward": 4153
+        }
+      },
+      "end_of_day_stocked_sites": 116
+    },
+    "plain": {
+      "input_sha": "84f498cc6819b70fe82bb0ee628fb2174709326722ee971334037e9d23c8aeab",
+      "source_sha": "78bbed4896247222537255d406b922821e8828d0a425e61a4b63a0b11cd0edd6",
+      "day": 393,
+      "removed": 0,
+      "people": {
+        "npc_b": {
+          "decisions": 8580,
+          "walk": 3051,
+          "outside_walk": 0,
+          "radius_max": 5.61984587056752,
+          "crossings": 16,
+          "worn": 0,
+          "grass": 2445,
+          "with_target": 0,
+          "food_cue_walk": 11,
+          "outer_dim": 22,
+          "outer_dim_inward": 22,
+          "trips": 0,
+          "returns": 0,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [0, 0, 0]
+        },
+        "npc_a": {
+          "decisions": 8580,
+          "walk": 3206,
+          "outside_walk": 40,
+          "radius_max": 7.97720569437096,
+          "crossings": 32,
+          "worn": 0,
+          "grass": 2338,
+          "with_target": 0,
+          "food_cue_walk": 17,
+          "outer_dim": 71,
+          "outer_dim_inward": 70,
+          "trips": 6,
+          "returns": 6,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [0, 0, 0]
+        },
+        "npc_d": {
+          "decisions": 8580,
+          "walk": 3143,
+          "outside_walk": 12,
+          "radius_max": 8.33468497428212,
+          "crossings": 26,
+          "worn": 0,
+          "grass": 2434,
+          "with_target": 0,
+          "food_cue_walk": 15,
+          "outer_dim": 45,
+          "outer_dim_inward": 42,
+          "trips": 2,
+          "returns": 2,
+          "picked": 0,
+          "reachable": 0,
+          "first_reach": null,
+          "worn_by_phase": [0, 0, 0]
+        },
+        "npc_c": {
+          "decisions": 8580,
+          "walk": 5312,
+          "outside_walk": 4964,
+          "radius_max": 46.73279313228238,
+          "crossings": 2,
+          "worn": 0,
+          "grass": 771,
+          "with_target": 0,
+          "food_cue_walk": 1374,
+          "outer_dim": 124,
+          "outer_dim_inward": 124,
+          "trips": 1,
+          "returns": 1,
+          "picked": 0,
+          "reachable": 2146,
+          "first_reach": 1146,
+          "worn_by_phase": [0, 0, 0]
+        }
+      },
+      "totals": {
+        "decisions": 34320,
+        "moved": 14712,
+        "outside_walk": 5016,
+        "crossings": 76,
+        "with_food_target": 0,
+        "reach_s": 2146,
+        "picked": 0,
+        "attempts": 0,
+        "trips": 9,
+        "returns": 9,
+        "worn_scans": 0,
+        "grass_scans": 7988,
+        "worn_options": 0,
+        "mean_worn_p": 0,
+        "mean_walk_p": 0.4304933483267231,
+        "mean_worn_grouped_p": 0,
+        "mean_walk_grouped_p": 0.43049334832672304,
+        "mean_walk_without_worn_p": 0.4304933483267231,
+        "outer_dim": 262,
+        "outer_dim_inward": 258,
+        "by_method": {
+          "food": {
+            "steps": 1417,
+            "inward": 594
+          },
+          "step": {
+            "steps": 6255,
+            "inward": 2817
+          },
+          "shape": {
+            "steps": 2600,
+            "inward": 1461
+          },
+          "ground": {
+            "steps": 0,
+            "inward": 0
+          },
+          "light": {
+            "steps": 3453,
+            "inward": 2122
+          },
+          "return_link": {
+            "steps": 174,
+            "inward": 100
+          },
+          "other": {
+            "steps": 813,
+            "inward": 363
+          }
+        },
+        "worn": {
+          "n": 0,
+          "moved": 0,
+          "facing_in_before": 0,
+          "facing_in_after": 0,
+          "left": 0,
+          "right": 0,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 0,
+          "immediate_walk": 0,
+          "immediate_inward": 0
+        },
+        "other_scans": {
+          "n": 19608,
+          "moved": 0,
+          "facing_in_before": 10476,
+          "facing_in_after": 10848,
+          "left": 6806,
+          "right": 12802,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 2067,
+          "immediate_walk": 7615,
+          "immediate_inward": 4056
+        }
+      },
+      "end_of_day_stocked_sites": 116
+    },
+    "no_dim_walk": {
+      "input_sha": "84f498cc6819b70fe82bb0ee628fb2174709326722ee971334037e9d23c8aeab",
+      "source_sha": "78bbed4896247222537255d406b922821e8828d0a425e61a4b63a0b11cd0edd6",
+      "day": 393,
+      "removed": 11270,
+      "people": {
+        "npc_b": {
+          "decisions": 8580,
+          "walk": 4971,
+          "outside_walk": 4850,
+          "radius_max": 52.052589819898216,
+          "crossings": 1,
+          "worn": 768,
+          "grass": 651,
+          "with_target": 0,
+          "food_cue_walk": 1338,
+          "outer_dim": 0,
+          "outer_dim_inward": 0,
+          "trips": 1,
+          "returns": 1,
+          "picked": 0,
+          "reachable": 2984,
+          "first_reach": 663,
+          "worn_by_phase": [14, 768, 0]
+        },
+        "npc_a": {
+          "decisions": 8580,
+          "walk": 5007,
+          "outside_walk": 4958,
+          "radius_max": 52.29404177400198,
+          "crossings": 0,
+          "worn": 684,
+          "grass": 835,
+          "with_target": 0,
+          "food_cue_walk": 1441,
+          "outer_dim": 0,
+          "outer_dim_inward": 0,
+          "trips": 1,
+          "returns": 1,
+          "picked": 0,
+          "reachable": 4858,
+          "first_reach": 487,
+          "worn_by_phase": [14, 684, 0]
+        },
+        "npc_d": {
+          "decisions": 8580,
+          "walk": 4938,
+          "outside_walk": 4829,
+          "radius_max": 52.54415863198728,
+          "crossings": 0,
+          "worn": 754,
+          "grass": 739,
+          "with_target": 0,
+          "food_cue_walk": 1405,
+          "outer_dim": 0,
+          "outer_dim_inward": 0,
+          "trips": 1,
+          "returns": 1,
+          "picked": 0,
+          "reachable": 3336,
+          "first_reach": 583,
+          "worn_by_phase": [23, 754, 0]
+        },
+        "npc_c": {
+          "decisions": 8580,
+          "walk": 4671,
+          "outside_walk": 4148,
+          "radius_max": 51.98223596967554,
+          "crossings": 5,
+          "worn": 1060,
+          "grass": 602,
+          "with_target": 0,
+          "food_cue_walk": 1245,
+          "outer_dim": 0,
+          "outer_dim_inward": 0,
+          "trips": 3,
+          "returns": 3,
+          "picked": 0,
+          "reachable": 4460,
+          "first_reach": 1996,
+          "worn_by_phase": [20, 1060, 0]
+        }
+      },
+      "totals": {
+        "decisions": 34320,
+        "moved": 19587,
+        "outside_walk": 18785,
+        "crossings": 6,
+        "with_food_target": 0,
+        "reach_s": 15638,
+        "picked": 0,
+        "attempts": 0,
+        "trips": 6,
+        "returns": 6,
+        "worn_scans": 3266,
+        "grass_scans": 2827,
+        "worn_options": 54819,
+        "mean_worn_p": 0.09245262782245244,
+        "mean_walk_p": 0.574871029821992,
+        "mean_worn_grouped_p": 0.05921249268103471,
+        "mean_walk_grouped_p": 0.5910770400555623,
+        "mean_walk_without_worn_p": 0.6252090260799897,
+        "outer_dim": 0,
+        "outer_dim_inward": 0,
+        "by_method": {
+          "food": {
+            "steps": 5429,
+            "inward": 2578
+          },
+          "step": {
+            "steps": 5804,
+            "inward": 2802
+          },
+          "shape": {
+            "steps": 4063,
+            "inward": 1897
+          },
+          "ground": {
+            "steps": 1242,
+            "inward": 650
+          },
+          "light": {
+            "steps": 0,
+            "inward": 0
+          },
+          "return_link": {
+            "steps": 77,
+            "inward": 54
+          },
+          "other": {
+            "steps": 2972,
+            "inward": 1441
+          }
+        },
+        "worn": {
+          "n": 3266,
+          "moved": 0,
+          "facing_in_before": 1706,
+          "facing_in_after": 1794,
+          "left": 1092,
+          "right": 2174,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 0,
+          "immediate_walk": 1604,
+          "immediate_inward": 789
+        },
+        "other_scans": {
+          "n": 11467,
+          "moved": 0,
+          "facing_in_before": 5981,
+          "facing_in_after": 6035,
+          "left": 3997,
+          "right": 7470,
+          "with_method_H": 0,
+          "with_learned_reward": 0,
+          "immediate_light": 0,
+          "immediate_walk": 6063,
+          "immediate_inward": 2949
+        }
+      },
+      "end_of_day_stocked_sites": 116
+    }
+  },
+  "torches": [
+    {
+      "id": "camp_torch:common:1",
+      "x": 2.5,
+      "z": 6,
+      "radius": 0.08,
+      "height": 1.4,
+      "color": "orange",
+      "solid": false,
+      "light_source": 0.04
+    },
+    {
+      "id": "camp_torch:common:3",
+      "x": -2.5,
+      "z": 6,
+      "radius": 0.08,
+      "height": 1.4,
+      "color": "orange",
+      "solid": false,
+      "light_source": 0.04
+    },
+    {
+      "id": "camp_torch:common:4",
+      "x": 0,
+      "z": 3.5,
+      "radius": 0.08,
+      "height": 1.4,
+      "color": "orange",
+      "solid": false,
+      "light_source": 0.04
+    },
+    {
+      "id": "camp_torch:npc_a",
+      "x": -3.5757359312880714,
+      "z": 2.9192388155425117,
+      "radius": 0.08,
+      "height": 1.4,
+      "color": "orange",
+      "solid": false,
+      "light_source": 0.04
+    },
+    {
+      "id": "camp_torch:npc_b",
+      "x": -1.8881966011250106,
+      "z": 3.006230589874905,
+      "radius": 0.08,
+      "height": 1.4,
+      "color": "orange",
+      "solid": false,
+      "light_source": 0.04
+    },
+    {
+      "id": "camp_torch:npc_c",
+      "x": -0.35,
+      "z": 2.95,
+      "radius": 0.08,
+      "height": 1.4,
+      "color": "orange",
+      "solid": false,
+      "light_source": 0.04
+    },
+    {
+      "id": "camp_torch:npc_d",
+      "x": 1.2620975674250696,
+      "z": 2.6931810730249346,
+      "radius": 0.08,
+      "height": 1.4,
+      "color": "orange",
+      "solid": false,
+      "light_source": 0.04
+    }
+  ]
+}
