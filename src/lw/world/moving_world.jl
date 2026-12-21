@@ -22,8 +22,8 @@ function ground_clear(ground::DistrictGround,point,margin)
     west+margin<=point[1]<=east-margin && south+margin<=point[2]<=north-margin
 end
 const HUMAN_COLLISION_RADIUS=.2 # LW units, also used at placement.
-function movement_clear(w,origin,endpoint,ground)
+function movement_clear(w,origin,endpoint,ground,obstacles=w.obstacles)
     margin=HUMAN_COLLISION_RADIUS
     ground_clear(ground,endpoint,margin) &&
-        !any(o->segment_hit(origin,endpoint,o,margin),w.obstacles)
+        !any(o->segment_hit(origin,endpoint,o,margin),obstacles)
 end

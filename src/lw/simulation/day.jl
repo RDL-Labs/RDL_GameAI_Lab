@@ -163,6 +163,7 @@ include(joinpath(@__DIR__, "../configured_paths/social_teaching_runtime.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_success_runtime.jl"))
 include(joinpath(@__DIR__, "../configured_paths/facial_communication_runtime.jl"))
 include(joinpath(@__DIR__, "../decision/lateral_bias.jl"))
+include(joinpath(@__DIR__, "../perception/district_windows.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_learning.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_field.jl"))
 include(joinpath(@__DIR__, "../learning/harvest_review.jl"))
@@ -295,6 +296,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     w=moving_world(spec);w.capacity=100_000
     high=copy(w.obstacles);low=low_obstacles ? spec.low_obstacles : Any[]
     append!(w.obstacles,[RDLMigrationProbe.Circle(o.x,o.z,o.radius) for o in low])
+    # Only static district geometry. Never narrow the authoritative world,
+    # social sight, actual movement or the mobile light list.
+    district_windows=district && get(spec,:district_windows,true) ?
+        prepare_district_windows(land,spec.obstacles,w.obstacles,landmark_routes ? visual_objects : ()) : nothing
     climb_stats=Dict(a=>D("attempts"=>0,"performed"=>0,"distance"=>0.,"delta_mismatches"=>0,"records"=>Any[]) for a in IDS)
     hazard_world=dynamic_hazards()
     if history!==nothing && dynamic_hazard_mode!="off"
@@ -964,11 +969,17 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         # frozen perception after human actions, before the common day boundary.
         wildlife!==nothing && LWGrazing.prepare!(wildlife,[w.positions[a] for a in IDS],sec;illumination=visual_illumination)
         (ground_wear || ground_perception) && advance_wear!(wear,wear_offset+now)
-        lateral_views=lateral_side!="off" || continuous_descent || ground_continuity || house_idle_enabled ? Dict(a=>lateral_obstacles(spec.obstacles,w.positions[a],yaw[a],"ob:$now:$a";illumination=visual_illumination,lighting=local_lighting) for a in thinking_ids) : nothing
+        local_windows=district_windows===nothing ? nothing :
+            Dict(a=>district_window(district_windows,w.positions[a]) for a in thinking_ids)
+        lateral_views=lateral_side!="off" || continuous_descent || ground_continuity || house_idle_enabled ? Dict(
+            a=>lateral_obstacles(spec.obstacles,w.positions[a],yaw[a],"ob:$now:$a";illumination=visual_illumination,
+                lighting=local_lighting,circles=local_windows===nothing ? lateral_circles(spec.obstacles) : local_windows[a].lateral)
+            for a in thinking_ids) : nothing
         rho_baselines=D()
         if ground_perception
             for a in thinking_ids
-                view=ground_appearance(w,a,yaw,wear,now;dry=dry,illumination=visual_illumination,lighting=local_lighting)
+                view=ground_appearance(w,a,yaw,wear,now;dry=dry,illumination=visual_illumination,lighting=local_lighting,
+                    occluders=local_windows===nothing ? w.obstacles : local_windows[a].physical)
                 patterns=ground_patterns(view)
                 record_ground_patterns!(ground_views[a],view,patterns)
                 ground_continuity && update_ground!(ground_models[a],view,get(ground_receipts,a,nothing),patterns)
@@ -1083,7 +1094,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     relation=relations===nothing ? nothing : relations[a])
             end
         end
-        moves=Dict(a=>movement_observation(w,a,yaw,food,stock;food_points,resistance_at=resistance_at,run_resistance_at=base_resistance_at,running=running,visual_obstacles=high,
+        moves=Dict(a=>movement_observation(w,a,yaw,food,stock;food_points,resistance_at=resistance_at,run_resistance_at=base_resistance_at,running=running,
+            visual_obstacles=local_windows===nothing ? high : local_windows[a].high,
+            physical_obstacles=local_windows===nothing ? w.obstacles : local_windows[a].physical,
             illumination=visual_illumination,lighting=local_lighting,known_food_sites=daily_delivery_enabled ? mb_maps[a]["daily_plan"]["known_sites"] : ()) for a in thinking_ids)
         fishing_enabled && foreach(a->fishing_observation!(foods,a,moves[a]["visible"]),thinking_ids)
         if foods!==nothing && ((relations!==nothing && !shared_stores) || provision_enabled)
@@ -1152,12 +1165,17 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         current_landmarks=landmark_routes && items!==nothing ? vcat(landmark_objects,item_light_objects(items,w)) : landmark_objects
         # Only share geometry when both observations use the very same scene.
         # Each fan still checks its own range, lighting and ray directions.
-        shared_shapes=configured_camp_landmark && current_landmarks===landmark_objects ?
-            Dict(a=>landmark_shape_candidates(current_landmarks,w.positions[a]) for a in thinking_ids) : nothing
+        static_windows=local_windows!==nothing && current_landmarks===landmark_objects
+        shared_shapes=if static_windows && landmark_routes
+            Dict(a=>local_windows[a].shapes for a in thinking_ids)
+        elseif configured_camp_landmark && current_landmarks===landmark_objects
+            Dict(a=>landmark_shape_candidates(current_landmarks,w.positions[a]) for a in thinking_ids)
+        end
         landmarks=landmark_routes ? Dict(a=>landmark_fan(current_landmarks,w.positions[a],yaw[a],"ob:$now:$a";
             night=phase=="night",all_colors=general_landmarks,illumination=visual_illumination,
             lighting=local_lighting,rho=get(rho_baselines,a,"coarse"),
-            shapes=shared_shapes===nothing ? nothing : shared_shapes[a]) for a in thinking_ids) : nothing
+            shapes=shared_shapes===nothing ? nothing : shared_shapes[a],
+            light_index=static_windows ? district_windows.lights : nothing) for a in thinking_ids) : nothing
         skyline_views=skyline_mode=="off" ? nothing : Dict(a=>(!get(spec,:predictive_skyline,false) ? skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting) : interval_skyline!(() -> skyline_fan(skyline_objects,w.positions[a],yaw[a],"ob:$now:$a";subrays=skyline_mode=="subrays",illumination=visual_illumination,lighting=local_lighting),skyline_states[a],get(ground_receipts,a,nothing),now,"ob:$now:$a";skyline_schedule_inputs(mb_maps[a],landmarks===nothing ? nothing : landmarks[a],moves[a],homes[a])...,fine=get(rho_baselines,a,"fine")=="fine",enabled=true,illumination=visual_illumination,lighting=local_lighting)) for a in thinking_ids)
         if skyline_views!==nothing
             for a in thinking_ids;record_skyline!(skyline_states[a],skyline_views[a]);end
@@ -1215,7 +1233,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],own_stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],held=foods===nothing ? () : foods.inventory[a],fishing_available=!tool_blocked)
             end
             camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];
-                night=phase=="night",lighting=local_lighting,shapes=shared_shapes===nothing ? nothing : shared_shapes[a]) : nothing
+                night=phase=="night",lighting=local_lighting,
+                shapes=local_windows!==nothing ? local_windows[a].shapes : shared_shapes===nothing ? nothing : shared_shapes[a],
+                light_index=district_windows===nothing ? nothing : district_windows.lights) : nothing
             configured_camp_landmark && configured_camp_landmark_observe!(observation_states[a]["camp_landmark"],camp_view,home,observing,now)
             if configured_camp_experience
                 observing && mb_place_collect!(mb_maps[a]["place_mb"],mb_maps[a],now)

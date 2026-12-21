@@ -40,13 +40,13 @@ function visible_food_sites(origin,heading,food,stock,visual_obstacles,known_foo
     visible,empty_sites,coverage
 end
 
-function perceive_movement(w,actor,yaw,food,stock;resistance_at=p->1.5,run_resistance_at=resistance_at,running=false,visual_obstacles=w.obstacles,known_food_sites=(),illumination=AmbientVision.illumination(w.seconds),lighting=nothing,food_points=nothing)
+function perceive_movement(w,actor,yaw,food,stock;resistance_at=p->1.5,run_resistance_at=resistance_at,running=false,visual_obstacles=w.obstacles,known_food_sites=(),illumination=AmbientVision.illumination(w.seconds),lighting=nothing,food_points=nothing,physical_obstacles=w.obstacles)
     origin=w.positions[actor]
     visible,empty_sites,coverage=visible_food_sites(origin,yaw[actor],food,stock,visual_obstacles,known_food_sites,illumination,lighting,food_points)
     b=w.bodies[actor];surface=Any[];walks=NamedTuple[];runs=NamedTuple[]
     for (j,angle) in enumerate(ANGLES)
         theta=deg2rad(yaw[actor]+angle);endpoint=(origin[1]+sin(theta),origin[2]+cos(theta))
-        clear=movement_clear(w,origin,endpoint,resistance_at)
+        clear=movement_clear(w,origin,endpoint,resistance_at,physical_obstacles)
         push!(surface,D("direction_deg"=>angle,"status"=>clear ? "sampled" : "blocked",
             "height_delta"=>clear ? 0. : nothing))
         midpoint=(origin[1]+sin(theta)*.25*(1-b.damage),origin[2]+cos(theta)*.25*(1-b.damage))
@@ -57,7 +57,7 @@ function perceive_movement(w,actor,yaw,food,stock;resistance_at=p->1.5,run_resis
             theta=deg2rad(yaw[actor]+angle);distance=1.5*(1-b.damage)
             endpoint=(origin[1]+sin(theta)*distance,origin[2]+cos(theta)*distance)
             midpoint=((origin[1]+endpoint[1])/2,(origin[2]+endpoint[2])/2)
-            clear=movement_clear(w,origin,endpoint,run_resistance_at)
+            clear=movement_clear(w,origin,endpoint,run_resistance_at,physical_obstacles)
             push!(runs,(ref=string(j-1),clear=clear,resistance=run_resistance_at(midpoint)))
         end
     end

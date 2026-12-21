@@ -12,9 +12,10 @@ prepare_landmark_objects(objects, resources=nothing;tree_season=nothing) = [(x=F
 
 # Point-light visibility is independent of whether a sparse shape ray hits it.
 # Only bearing and coarse apparent brightness reach policy, never emitter IDs/positions.
-function light_fan(objects,position,yaw;night=false)
+function light_fan(objects,position,yaw;night=false,light_index=nothing,shapes=nothing)
     lights=Any[]
-    for (i,o) in enumerate(objects)
+    for i in landmark_emitters(objects,light_index)
+        o=objects[i]
         intensity=hasproperty(o,:light_source) ? Float64(o.light_source) : 0.
         check(isfinite(intensity) && intensity>=0,"light_source_intensity")
         intensity==0 && continue
@@ -22,14 +23,7 @@ function light_fan(objects,position,yaw;night=false)
         0<d<=min(512.,(night ? 144. : 48.)*sqrt(intensity)) || continue
         angle=mod(rad2deg(atan(dx,dz))-yaw+180,360)-180
         abs(angle)<=90 || continue
-        blocked=any(enumerate(objects)) do pair
-            j,b=pair
-            j==i && return false
-            b.height<1 && return false
-            hit=RDLMigrationProbe.ray_hit(position,(dx/d,dz/d),RDLMigrationProbe.Circle(b.x,b.z,b.radius))
-            hit!==nothing && hit<max(0.,d-o.radius)
-        end
-        blocked && continue
+        landmark_light_blocked(objects,i,position,(dx/d,dz/d),d,o.radius,light_index,shapes) && continue
         brightness=intensity/max(1.,d*d)
         push!(lights,D("azimuth"=>[max(-90.,angle-7.5),min(90.,angle+7.5)],
             "brightness"=>brightness>=1/64 ? "bright" : brightness>=1/2304 ? "dim" : "faint"))
@@ -39,12 +33,14 @@ end
 
 # Port of the finite LW horizontal fan / directional color route roles.
 # World geometry is consumed only here; policy receives color/angle/band/source.
-function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.,lighting=nothing,rho="coarse",shapes=nothing)
+function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,illumination=night ? 0. : 1.,lighting=nothing,rho="coarse",shapes=nothing,light_index=nothing)
     features=Any[]
     shape_ambient_range=LANDMARK_SHAPE_RANGE*AmbientVision.range_factor(:human,illumination)
     shape_local_lighting=lighting!==nothing && illumination<1.
     shape_cast_range=shape_local_lighting ? LANDMARK_SHAPE_RANGE : shape_ambient_range
-    shapes===nothing && (shapes=landmark_shape_candidates(objects,position,shape_cast_range))
+    # The light path may need occluders outside the dark shape cast.
+    shapes===nothing && (shapes=landmark_shape_candidates(objects,position,
+        light_index===nothing ? shape_cast_range : LANDMARK_SHAPE_RANGE))
     for angle in -90:15:90
         s,c=sincos(deg2rad(yaw+angle))
         idx,best=landmark_shape_hit(shapes,position,(s,c),shape_cast_range)
@@ -74,7 +70,7 @@ function landmark_fan(objects,position,yaw,source;night=false,all_colors=false,i
             end
         end
     end
-    D("coverage"=>"complete","features"=>features,"source"=>source,"lights"=>light_fan(objects,position,yaw;night=night))
+    D("coverage"=>"complete","features"=>features,"source"=>source,"lights"=>light_fan(objects,position,yaw;night,light_index,shapes))
 end
 
 function landmark_patches(observed,color)

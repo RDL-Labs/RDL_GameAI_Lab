@@ -5,24 +5,22 @@ isdefined(@__MODULE__, :landmark_shape_candidates) || include("../perception/lan
 configured_camp_landmark_state()=D("learned"=>false,"signature"=>nothing,"observations"=>0,
     "paired_home"=>0,"stage"=>1,"stage_views"=>0,"inside_checked"=>false,"outside_checked"=>false,
     "tour_completed"=>false,"offered"=>0,"selected"=>0,"records"=>Any[])
-function configured_camp_landmark_view(objects,position,yaw;night=false,lighting=nothing,shapes=nothing)
+function configured_camp_landmark_view(objects,position,yaw;night=false,lighting=nothing,shapes=nothing,light_index=nothing)
     ambient=night ? 0. : 1.
     ambient_range=LANDMARK_SHAPE_RANGE*AmbientVision.range_factor(:human,ambient)
     cast_range=lighting===nothing ? ambient_range : LANDMARK_SHAPE_RANGE
     views=Any[]
-    for (i,o) in enumerate(objects)
+    for i in landmark_emitters(objects,light_index)
+        o=objects[i]
         # Explicit test signature, not an object ID or a privileged home coordinate.
         o.color=="orange" && o.radius>=1 && o.height>=4 && o.light_source>0 || continue
         dx=o.x-position[1];dz=o.z-position[2];d=hypot(dx,dz)
         0<d<=min(512.,(night ? 144. : 48.)*sqrt(o.light_source)) || continue
         angle=wrap_angle(atand(dx,dz)-yaw);abs(angle)<=90 || continue
-        any(enumerate(objects)) do pair
-            j,b=pair;j==i && return false;b.height<1 && return false
-            hit=RDLMigrationProbe.ray_hit(position,(dx/d,dz/d),RDLMigrationProbe.Circle(b.x,b.z,b.radius))
-            hit!==nothing && hit<max(0.,d-o.radius)
-        end && continue
+        landmark_light_blocked(objects,i,position,(dx/d,dz/d),d,o.radius,light_index,shapes) && continue
         # A visible shape ray is required too: brightness alone cannot identify it.
-        shapes===nothing && (shapes=landmark_shape_candidates(objects,position,cast_range))
+        shapes===nothing && (shapes=landmark_shape_candidates(objects,position,
+            light_index===nothing ? cast_range : LANDMARK_SHAPE_RANGE))
         shape=false
         for ray in -90:15:90
             sn,cs=sincosd(yaw+ray)

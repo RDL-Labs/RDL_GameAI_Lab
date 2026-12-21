@@ -1,11 +1,12 @@
 include("../../perception/load.jl")
 isdefined(@__MODULE__, :LocalLightingField) || include("local_lighting.jl")
 # Fifteen actor-relative samples; no map, road identity or destination authority.
-function ground_appearance(w,a,yaw,g,now;dry=p->true,illumination=AmbientVision.illumination(w.seconds),lighting=nothing)
+const GROUND_SAMPLE_DISTANCES=(1,2,4)
+function ground_appearance(w,a,yaw,g,now;dry=p->true,illumination=AmbientVision.illumination(w.seconds),lighting=nothing,occluders=w.obstacles)
     p=w.positions[a];cells=Any[]
-    for angle in ANGLES, distance in (1,2,4)
+    for angle in ANGLES, distance in GROUND_SAMPLE_DISTANCES
         sn,cs=sincos(deg2rad(yaw[a]+angle));q=(p[1]+sn*distance,p[2]+cs*distance)
-        blocked=distance>local_visual_range(lighting,q,illumination,4.) || any(o->segment_hit(p,q,o,0.),w.obstacles)
+        blocked=distance>local_visual_range(lighting,q,illumination,4.) || any(o->segment_hit(p,q,o,0.),occluders)
         wear=blocked ? 0. : surface_wear(g,(floor(Int,q[1]),floor(Int,q[2])))
         push!(cells,D("angle"=>angle,"distance"=>distance,"status"=>blocked ? "occluded" : "sampled",
             "appearance"=>blocked ? nothing : !dry(q) ? "water" : wear>=10 ? "bare_ground" : wear>0 ? "trampled_grass" : "grass"))

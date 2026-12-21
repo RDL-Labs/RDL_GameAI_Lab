@@ -51,15 +51,18 @@ function lateral_clear_prefix(lighting,position,direction,illumination,ambient_r
     end
     clear_distance
 end
-function lateral_obstacles(objects,position,yaw,source;illumination=1.,lighting=nothing)
-    obstacle_visual_range=LATERAL_OBSERVATION_RULE.daylight_range*AmbientVision.range_factor(:human,illumination)
-    items=Any[];samples=Any[]
+function lateral_circles(objects)
     # Prepare concrete geometry once per observation, shared by the seven rays.
     circles=RDLMigrationProbe.Circle[]
     for o in objects
         o.height>=LATERAL_OBSERVATION_RULE.minimum_height || continue
         push!(circles,RDLMigrationProbe.Circle(o.x,o.z,o.radius))
     end
+    circles
+end
+function lateral_obstacles(objects,position,yaw,source;illumination=1.,lighting=nothing,circles=lateral_circles(objects))
+    obstacle_visual_range=LATERAL_OBSERVATION_RULE.daylight_range*AmbientVision.range_factor(:human,illumination)
+    items=Any[];samples=Any[]
     for (i,angle) in enumerate(-90:30:90)
         sn,cs=sincos(deg2rad(yaw+angle));best=Inf
         for circle in circles
