@@ -1,0 +1,277 @@
+{
+    "seed": 20261007,
+    "actors": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+    ],
+    "firstday": 496,
+    "lastday": 505,
+    "source_sha": "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+    "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+    "completed_file": false,
+    "checkpoint_file": false,
+    "elapsed_s": 4269.702518,
+    "local_food": {
+        "sites": 280,
+        "opening": 64,
+        "remaining": 0,
+        "fruit_picked": 63,
+        "fruit_lost": 0,
+        "picked": 64,
+        "unavailable": 0
+    },
+    "opening": 58,
+    "grown": 5,
+    "harvest": {
+        "npc_b": 15,
+        "npc_a": 15,
+        "npc_d": 13,
+        "npc_c": 20
+    },
+    "arrivals": {
+        "npc_b": 11,
+        "npc_a": 12,
+        "npc_d": 4,
+        "npc_c": 16
+    },
+    "people": [
+        {
+            "actor": "npc_a",
+            "first_incapacitated_at_day_end": null,
+            "alive": true,
+            "incapacitated": false,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 1.19
+        },
+        {
+            "actor": "npc_b",
+            "first_incapacitated_at_day_end": 10,
+            "alive": true,
+            "incapacitated": true,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 1.16
+        },
+        {
+            "actor": "npc_c",
+            "first_incapacitated_at_day_end": null,
+            "alive": true,
+            "incapacitated": false,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 1.08
+        },
+        {
+            "actor": "npc_d",
+            "first_incapacitated_at_day_end": 10,
+            "alive": true,
+            "incapacitated": true,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 53.1
+        }
+    ],
+    "trees": [
+        {
+            "cell": 2244024,
+            "radius": 17.78,
+            "opening": 8,
+            "grown": 1,
+            "picked": 9,
+            "remaining": 0
+        },
+        {
+            "cell": 2248115,
+            "radius": 26.89,
+            "opening": 8,
+            "grown": 1,
+            "picked": 9,
+            "remaining": 0
+        },
+        {
+            "cell": 2252209,
+            "radius": 32.54,
+            "opening": 8,
+            "grown": 1,
+            "picked": 9,
+            "remaining": 0
+        },
+        {
+            "cell": 2262436,
+            "radius": 58.88,
+            "opening": 8,
+            "grown": 1,
+            "picked": 9,
+            "remaining": 0
+        },
+        {
+            "cell": 2272692,
+            "radius": 46.67,
+            "opening": 9,
+            "grown": 0,
+            "picked": 9,
+            "remaining": 0
+        },
+        {
+            "cell": 2278818,
+            "radius": 72.15,
+            "opening": 9,
+            "grown": 0,
+            "picked": 9,
+            "remaining": 0
+        },
+        {
+            "cell": 2280890,
+            "radius": 51.92,
+            "opening": 8,
+            "grown": 1,
+            "picked": 9,
+            "remaining": 0
+        }
+    ],
+    "daily": [
+        {
+            "day": 496,
+            "new_fruit": 0,
+            "picked": 0,
+            "by_actor": [
+                0,
+                0,
+                0,
+                0
+            ],
+            "returned": 0,
+            "remaining": 58,
+            "elapsed_s": 457.528
+        },
+        {
+            "day": 497,
+            "new_fruit": 0,
+            "picked": 50,
+            "by_actor": [
+                14,
+                14,
+                12,
+                10
+            ],
+            "returned": 38,
+            "remaining": 8,
+            "elapsed_s": 411.253
+        },
+        {
+            "day": 498,
+            "new_fruit": 0,
+            "picked": 0,
+            "by_actor": [
+                0,
+                0,
+                0,
+                0
+            ],
+            "returned": 0,
+            "remaining": 8,
+            "elapsed_s": 360.123
+        },
+        {
+            "day": 499,
+            "new_fruit": 0,
+            "picked": 7,
+            "by_actor": [
+                0,
+                0,
+                7,
+                0
+            ],
+            "returned": 5,
+            "remaining": 1,
+            "elapsed_s": 481.184
+        },
+        {
+            "day": 500,
+            "new_fruit": 0,
+            "picked": 1,
+            "by_actor": [
+                0,
+                0,
+                0,
+                1
+            ],
+            "returned": 0,
+            "remaining": 0,
+            "elapsed_s": 439.122
+        },
+        {
+            "day": 501,
+            "new_fruit": 1,
+            "picked": 1,
+            "by_actor": [
+                0,
+                0,
+                0,
+                1
+            ],
+            "returned": 0,
+            "remaining": 0,
+            "elapsed_s": 436.378
+        },
+        {
+            "day": 502,
+            "new_fruit": 3,
+            "picked": 3,
+            "by_actor": [
+                1,
+                1,
+                1,
+                0
+            ],
+            "returned": 0,
+            "remaining": 0,
+            "elapsed_s": 422.646
+        },
+        {
+            "day": 503,
+            "new_fruit": 1,
+            "picked": 1,
+            "by_actor": [
+                0,
+                0,
+                0,
+                1
+            ],
+            "returned": 0,
+            "remaining": 0,
+            "elapsed_s": 480.113
+        },
+        {
+            "day": 504,
+            "new_fruit": 0,
+            "picked": 0,
+            "by_actor": [
+                0,
+                0,
+                0,
+                0
+            ],
+            "returned": 0,
+            "remaining": 0,
+            "elapsed_s": 411.142
+        },
+        {
+            "day": 505,
+            "new_fruit": 0,
+            "picked": 0,
+            "by_actor": [
+                0,
+                0,
+                0,
+                0
+            ],
+            "returned": 0,
+            "remaining": 0,
+            "elapsed_s": 370.213
+        }
+    ]
+}
