@@ -28,9 +28,10 @@ const plan_cuts=[
     "fields"=>"counterfactual=nothing;field_trace=nothing",
     "preview"=>"sleep_maintenance && wake_sleep_usage!(",
     "other_scores"=>"bundle_trace=experience_bundles ? project_bundles!(",
+    "return_offer"=>"return_context=mb_simulation && phase==\"exploration\"",
+    "route_arrival"=>"mb_simulation && (candidates=mb_route_control!(",
     "estimate"=>"mb_simulation && (candidates=mb_parent_candidates!(",
     "outlook"=>"mb_simulation && phase==\"exploration\" && (candidates=mb_project_return!(",
-    "route_arrival"=>"mb_simulation && (candidates=mb_route_control!(",
     "choose"=>"plan=choose_method!(s,candidates,source)",
     "selected"=>"if haskey(plan,\"social_peer\")",
     "work"=>"if fishing_rod_item_id!==nothing\n                tool_choice=",
@@ -110,7 +111,7 @@ function instrument_plans!(root)
     day=joinpath(root,"src/lw/simulation/day.jl")
     write(day,replace(read(day,String),"\r\n"=>"\n"))
     for (i,(label,anchor)) in enumerate(plan_cuts)
-        units=label in ("restrict","fields","estimate","outlook","route_arrival","choose") ?
+        units=label in ("restrict","fields","return_offer","estimate","outlook","route_arrival","choose") ?
             ",length(candidates)" : ""
         label=="clean_methods" && (units=",length(s.methods)")
         instrument_life_copy(root,anchor,"Main.plan_cut!($i$units)")

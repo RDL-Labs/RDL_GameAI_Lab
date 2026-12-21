@@ -1,23 +1,29 @@
 # Forecasts describe required effort; available resources do not grow with them.
 function mb_plan_context!(s,now,day_us,reserve,metabolic_loss)
-    s["parent_mb"]["resources"]=D("now"=>now,"deadline_us"=>(fld(now,day_us)+1)*day_us,
+    day_start_us=fld(now,day_us)*day_us
+    s["parent_mb"]["resources"]=D("now"=>now,"day_start_us"=>day_start_us,"deadline_us"=>day_start_us+day_us,
         "energy"=>max(0.,Float64(reserve)),"metabolic_rate"=>now>0 ? max(0.,metabolic_loss/(now/1e6)) : 0.)
 end
 function mb_plan_budget(s,e,goal)
     ctx=get(s["parent_mb"],"resources",nothing);ctx===nothing && return nothing
     deadline=ctx["deadline_us"]
+    day_start_us=get(ctx,"day_start_us",nothing)
     daily=get(s,"daily_plan",nothing)
-    if daily!==nothing && daily["active"]!==nothing && !daily["active"]["closed"]
+    if daily!==nothing && daily["active"]!==nothing && !daily["active"]["closed"] &&
+            (day_start_us===nothing || daily["active"]["deadline_us"]>day_start_us)
         deadline=min(deadline,daily["active"]["deadline_us"])
     end
-    # Neither replacing a method nor entering approach buys a new deadline.
+    # A budget can be queried before the previous day's last receipt is settled.
+    # Keep its frozen deadline for feedback, never for pricing today's options.
     parent=s["parent_mb"]
     mode=get(get(parent,"modes",D()),goal,nothing)
     suspended=mode===nothing ? nothing : get(mode,"suspended",nothing)
     for trial in (get(parent["active"],goal,nothing),suspended)
         trial===nothing && continue
         old=get(trial["estimate"],"planning",nothing)
-        old!==nothing && (deadline=min(deadline,old["deadline_us"]))
+        if old!==nothing && (day_start_us===nothing || old["deadline_us"]>day_start_us)
+            deadline=min(deadline,old["deadline_us"])
+        end
     end
     seconds=max(1.,(deadline-ctx["now"])/1e6)
     energy=e["expected_energy"]+e["expected_actions"]*ctx["metabolic_rate"]

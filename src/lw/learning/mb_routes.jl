@@ -85,7 +85,7 @@ function mb_route_record!(s,p,status,now;energy=0.)
         haskey(r["stats"],id) && (r["stats"][id]["starts"]+=1)
         a=D("id"=>id,"path"=>copy(path),"goal"=>p["mb_route_goal"],"kind"=>p["mb_route_kind"],
             "chunk"=>get(p,"mb_chunk",nothing),"chunk_start_index"=>get(p,"mb_chunk_start_index",1),"sleep"=>get(p,"mb_sleep",nothing),"cursor"=>1,"verified"=>0,
-            "started_us"=>now,"last_us"=>now,"priority"=>p["priority"],"food_availability"=>get(p,"food_availability",1.),"uncertain"=>false,"pending_edge"=>nothing,"H"=>get(p,"mb_control_H",0))
+            "started_us"=>now,"last_us"=>now,"priority"=>get(p,"mb_route_base_priority",p["priority"]),"food_availability"=>get(p,"food_availability",1.),"uncertain"=>false,"pending_edge"=>nothing,"H"=>get(p,"mb_control_H",0))
         a["estimate"]=mb_route_estimate(s,path,a["goal"])
         haskey(p,"mb_join") && (a["join"]=deepcopy(p["mb_join"]))
         a["effort"]=D("actions"=>0,"energy"=>0.,"contradictions"=>0,"charged"=>0,"last_evaluated"=>nothing)
@@ -196,8 +196,11 @@ function mb_route_reacquire!(s,now)
     # Recovery after a gap is tentative, not a verified transition or purpose success.
     r=s["routes"]["uncertainty"];r["reacquired"]=get(r,"reacquired",0)+1
 end
+# Overall change responds to this route's own residual, capped by parent H.
+mb_route_pressure(loop,route)=min(Float64(loop.H),Float64(route["effort"]["charged"]))/loop.threshold
+
 # Parent H gates whole-route alternatives. Group size must not multiply change votes.
-function mb_route_control!(s,candidates,loop,goal,now)
+function mb_route_control!(s,candidates,loop,goal,now;record=true)
     a=s["routes"]["active"];a===nothing && return candidates
     if a["goal"]!=goal
         a["reason"]="parent_purpose_changed";mb_route_finish!(s,"interrupted",now);return candidates
@@ -213,19 +216,27 @@ function mb_route_control!(s,candidates,loop,goal,now)
         haskey(p,"mb_route") || haskey(p,"mb_abandon") ? "change" : "repair"
     counts=D();for p in out;g=group(p);counts[g]=get(counts,g,0)+1;end
     h=max(1e-6,Float64(loop.H)/loop.threshold)
-    # Overall change responds to this route's residual, not pressure inherited before it began.
-    route_pressure=min(Float64(loop.H),Float64(a["effort"]["charged"]))/loop.threshold
+    route_pressure=mb_route_pressure(loop,a)
     gates=D("continue"=>1.,"recheck"=>(a["uncertain"] ? 1.0+h : h),"repair"=>1.0+h,"change"=>max(1e-6,route_pressure))
     for p in out
         g=group(p);p["mb_control"]=g;p["mb_control_H"]=loop.H
         g=="repair" && (p["mb_local_repair"]=a["id"])
         p["observation_log_prior"]=get(p,"observation_log_prior",0.)+log(gates[g]/counts[g])
     end
-    probs=method_distribution(loop,out);mass=D(g=>0. for g in keys(counts))
-    for (p,prob) in zip(out,probs);mass[group(p)]+=prob;end
+    record && mb_route_decision!(s,out,loop,now)
+    out
+end
+function mb_route_decision!(s,out,loop,now)
+    a=s["routes"]["active"];a===nothing && return
+    route_pressure=mb_route_pressure(loop,a)
+    probs=method_distribution(loop,out);mass=D()
+    for (p,prob) in zip(out,probs)
+        group=get(p,"mb_control","arrival")
+        mass[group]=get(mass,group,0.)+prob
+    end
     r=s["routes"];push!(r["decisions"],D("us"=>now,"id"=>a["id"],"H"=>loop.H,"uncertain"=>a["uncertain"],"route_pressure"=>route_pressure,"mass"=>mass))
     length(r["decisions"])>64 && popfirst!(r["decisions"])
-    out
+    nothing
 end
 
 # Freeze estimates before execution; later graph updates cannot move this attempt's goalposts.

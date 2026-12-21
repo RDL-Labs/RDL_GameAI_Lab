@@ -1,0 +1,352 @@
+{
+  "seed": 20261007,
+  "start": {
+    "source_sha": "78bbed4896247222537255d406b922821e8828d0a425e61a4b63a0b11cd0edd6",
+    "input_sha": "84f498cc6819b70fe82bb0ee628fb2174709326722ee971334037e9d23c8aeab",
+    "firstday": 393,
+    "days": 1
+  },
+  "baseline": {
+    "source_revision": "0fc6fc70",
+    "elapsed_s": 412.0239011,
+    "people": {
+      "npc_a": {
+        "actions": {
+          "rest": 8615,
+          "walk": 376,
+          "scan": 8289
+        },
+        "max_radius": 16.021979454610584,
+        "food_walk_s": 307,
+        "food_trips": 1,
+        "food_returns": 1,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      },
+      "npc_b": {
+        "actions": {
+          "rest": 8620,
+          "walk": 341,
+          "scan": 8319
+        },
+        "max_radius": 10.834447947508865,
+        "food_walk_s": 91,
+        "food_trips": 2,
+        "food_returns": 2,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      },
+      "npc_c": {
+        "actions": {
+          "rest": 8639,
+          "walk": 37,
+          "scan": 8604
+        },
+        "max_radius": 4.00685115436806,
+        "food_walk_s": 0,
+        "food_trips": 0,
+        "food_returns": 0,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      },
+      "npc_d": {
+        "actions": {
+          "rest": 8639,
+          "walk": 33,
+          "scan": 8608
+        },
+        "max_radius": 3.499099552936241,
+        "food_walk_s": 0,
+        "food_trips": 0,
+        "food_returns": 0,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      }
+    }
+  },
+  "instrumented": {
+    "elapsed_s": 292.3095366,
+    "people": {
+      "npc_a": {
+        "actions": {
+          "rest": 8638,
+          "walk": 3168,
+          "scan": 5474
+        },
+        "max_radius": 7.62408826979353,
+        "food_walk_s": 10,
+        "food_trips": 2,
+        "food_returns": 2,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      },
+      "npc_b": {
+        "actions": {
+          "rest": 8634,
+          "walk": 3161,
+          "scan": 5485
+        },
+        "max_radius": 7.952229917516037,
+        "food_walk_s": 18,
+        "food_trips": 1,
+        "food_returns": 1,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      },
+      "npc_c": {
+        "actions": {
+          "rest": 8639,
+          "walk": 3273,
+          "scan": 5368
+        },
+        "max_radius": 6.064792011921545,
+        "food_walk_s": 2,
+        "food_trips": 2,
+        "food_returns": 2,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      },
+      "npc_d": {
+        "actions": {
+          "rest": 8634,
+          "walk": 3121,
+          "scan": 5525
+        },
+        "max_radius": 9.32539364081174,
+        "food_walk_s": 39,
+        "food_trips": 2,
+        "food_returns": 2,
+        "attempts": 0,
+        "picked": 0,
+        "unloaded_units": 0
+      }
+    },
+    "navigation": {
+      "npc_b": {
+        "options": 170238,
+        "food": 8580,
+        "link_walk": 51,
+        "first": {
+          "sec": 126,
+          "parent_H": 131,
+          "link": {
+            "method": "mb_return_link",
+            "score": 0.07126059985815258,
+            "prob": 0.019575816759725268,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17154,
+            "penalty": 0,
+            "H": 0
+          },
+          "forward": {
+            "method": "step_0",
+            "score": 0.6337605998581526,
+            "prob": 0.0343566283679573,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17154,
+            "penalty": 0,
+            "H": 0
+          },
+          "chosen": "cue:surface:worn_ground:3"
+        },
+        "link_scan": 49,
+        "prob_sum": 49.29277840396656,
+        "previous_us": 43121000000,
+        "types": {
+          "mb_return_link": 3979
+        },
+        "offered": 2017,
+        "decisions": 8646,
+        "longest": 2,
+        "streak": 1
+      },
+      "npc_a": {
+        "options": 170298,
+        "food": 8580,
+        "link_walk": 41,
+        "first": {
+          "sec": 60,
+          "parent_H": 131,
+          "link": {
+            "method": "mb_return_link",
+            "score": 0.07126059985815258,
+            "prob": 0.029509651841435735,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17220,
+            "penalty": 0,
+            "H": 0
+          },
+          "forward": {
+            "method": "step_0",
+            "score": 0.3837605998581526,
+            "prob": 0.040334911767703555,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17220,
+            "penalty": 0,
+            "H": 0
+          },
+          "chosen": "cue:surface:worn_ground:-6"
+        },
+        "link_scan": 71,
+        "prob_sum": 62.30542961535118,
+        "previous_us": 43144000000,
+        "types": {
+          "mb_return_link": 3836
+        },
+        "offered": 2349,
+        "decisions": 8642,
+        "longest": 2,
+        "streak": 1
+      },
+      "npc_d": {
+        "options": 171288,
+        "food": 8580,
+        "link_walk": 21,
+        "first": {
+          "sec": 66,
+          "parent_H": 131,
+          "link": {
+            "method": "mb_return_link",
+            "score": 0.07126059985815258,
+            "prob": 0.02540239650370867,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17214,
+            "penalty": 0,
+            "H": 0
+          },
+          "forward": {
+            "method": "step_0",
+            "score": 0.3837605998581526,
+            "prob": 0.0347209593380096,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17214,
+            "penalty": 0,
+            "H": 0
+          },
+          "chosen": "cue:light:bright:5"
+        },
+        "link_scan": 80,
+        "prob_sum": 84.44663495443363,
+        "previous_us": 43170000000,
+        "types": {
+          "mb_return_link": 4012
+        },
+        "offered": 3156,
+        "decisions": 8646,
+        "longest": 1,
+        "streak": 1
+      },
+      "npc_c": {
+        "options": 175492,
+        "food": 8580,
+        "link_walk": 50,
+        "first": {
+          "sec": 65,
+          "parent_H": 131,
+          "link": {
+            "method": "mb_return_link",
+            "score": 0.07126059985815258,
+            "prob": 0.029626012470135403,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17215,
+            "penalty": 0,
+            "H": 0
+          },
+          "forward": {
+            "method": "step_0",
+            "score": 0.3837605998581526,
+            "prob": 0.0404939578898691,
+            "expected": 4384,
+            "upper": 10800,
+            "remaining": 17215,
+            "penalty": 0,
+            "H": 0
+          },
+          "chosen": "cue:surface:worn_ground:1"
+        },
+        "link_scan": 46,
+        "prob_sum": 46.01361752972635,
+        "previous_us": 43189000000,
+        "types": {
+          "mb_return_link": 4058
+        },
+        "offered": 1812,
+        "decisions": 8641,
+        "longest": 1,
+        "streak": 1
+      }
+    },
+    "food_trace": {
+      "npc_a": {
+        "food_moves": 3166,
+        "food_scans": 5474,
+        "worn_ground_scans": 2018,
+        "link_scans": [
+          71
+        ],
+        "all_reentries_by_purpose": {
+          "food": 74,
+          "home": 1
+        }
+      },
+      "npc_b": {
+        "food_moves": 3155,
+        "food_scans": 5485,
+        "worn_ground_scans": 2002,
+        "link_scans": [
+          49
+        ],
+        "all_reentries_by_purpose": {
+          "food": 76,
+          "home": 1
+        }
+      },
+      "npc_c": {
+        "food_moves": 3272,
+        "food_scans": 5368,
+        "worn_ground_scans": 1840,
+        "link_scans": [
+          46
+        ],
+        "all_reentries_by_purpose": {
+          "food": 43,
+          "home": 1
+        }
+      },
+      "npc_d": {
+        "food_moves": 3116,
+        "food_scans": 5524,
+        "worn_ground_scans": 2018,
+        "link_scans": [
+          80
+        ],
+        "all_reentries_by_purpose": {
+          "food": 68,
+          "home": 1
+        }
+      }
+    }
+  },
+  "normal": {
+    "elapsed_s": 294.2619577,
+    "paired_checks": 44,
+    "compared_with": "instrumented",
+    "compared_saves": [
+      393
+    ]
+  }
+}

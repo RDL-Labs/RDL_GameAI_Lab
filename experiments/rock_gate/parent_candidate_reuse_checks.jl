@@ -20,7 +20,7 @@ end
     for goal in ("food","home"), context in (false,true), approach in (false,true), learned in (false,true)
         s=D("parent_mb"=>mb_parent_state(),"goal_arrival"=>D())
         if context
-            s["parent_mb"]["resources"]=D("now"=>1000000,"deadline_us"=>20000000,"reserve"=>.1,"metabolic_rate"=>.01)
+            s["parent_mb"]["resources"]=D("now"=>1000000,"deadline_us"=>20000000,"energy"=>.1,"metabolic_rate"=>.01)
         end
         if approach
             s["goal_arrival"][goal]=D("mode"=>"approach","estimate"=>D("forward"=>3.,"right"=>4.))
@@ -41,7 +41,7 @@ end
             if context
                 pa[1]["mb_parent_estimate"]["planning"]["probe"]=true
                 @test !haskey(pa[2]["mb_parent_estimate"]["planning"],"probe")
-                a["parent_mb"]["resources"]["reserve"]=30.;b["parent_mb"]["resources"]["reserve"]=30.
+                a["parent_mb"]["resources"]["energy"]=30.;b["parent_mb"]["resources"]["energy"]=30.
             end
             # A later call must see new learned energy estimates/resources.
             for work in (a,b), model in values(work["parent_mb"]["models"])

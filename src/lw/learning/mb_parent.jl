@@ -157,19 +157,34 @@ function mb_parent_efficiency_reward(s,goal,source,now)
 end
 function mb_parent_daily_epoch!(s,goal)
     daily=get(s,"daily_plan",nothing)
-    (daily===nothing || daily["active"]===nothing) && return nothing
-    a=daily["active"];epoch=(a["started_us"],get(a,"plan_epoch",0));parent=s["parent_mb"]
+    plan=daily===nothing ? nothing : daily["active"]
+    epoch=plan===nothing ? nothing : (plan["started_us"],get(plan,"plan_epoch",0))
+    parent=s["parent_mb"]
+    resources=get(parent,"resources",nothing)
+    day_start_us=resources===nothing ? nothing : get(resources,"day_start_us",nothing)
+    epoch===nothing && day_start_us===nothing && return nothing
+    # Even without a daily delivery plan, the resource window ends at dawn.
+    # Close the old trial at the next decision, after its last operation was evaluated.
+    function end_reason(trial)
+        trial===nothing && return nothing
+        epoch!==nothing && get(trial,"daily_epoch",nothing)!=epoch && return "daily_plan_ended"
+        day_start_us!==nothing && trial["started_us"]<day_start_us && return "day_ended"
+        nothing
+    end
     active=get(parent["active"],goal,nothing)
-    if active!==nothing && get(active,"daily_epoch",nothing)!=epoch
-        mb_parent_learn!(s,goal,active,false,"daily_plan_ended")
+    active_reason=end_reason(active)
+    if active_reason!==nothing
+        mb_parent_learn!(s,goal,active,false,active_reason)
         delete!(parent["active"],goal)
     end
-    mode=get(get(parent,"modes",D()),goal,nothing)
+    modes=get(parent,"modes",nothing)
+    mode=modes===nothing ? nothing : get(modes,goal,nothing)
     suspended=mode===nothing ? nothing : get(mode,"suspended",nothing)
-    if suspended!==nothing && get(suspended,"daily_epoch",nothing)!=epoch
+    suspended_reason=end_reason(suspended)
+    if suspended_reason!==nothing
         suspended["actions"]+=get(mode,"local_actions",0)
         suspended["energy"]+=get(mode,"local_energy",0.)
-        mb_parent_learn!(s,goal,suspended,false,"daily_plan_ended")
+        mb_parent_learn!(s,goal,suspended,false,suspended_reason)
         mode["suspended"]=nothing;mode["local_actions"]=0;mode["local_energy"]=0.
     end
     epoch
@@ -182,6 +197,9 @@ function mb_parent_candidates!(s,candidates,goal,target)
     plain_estimate=nothing;plain_budget=nothing
     for p in candidates
         if haskey(p,"mb_path")
+            # A resumed route starts with the unpriced proposal, never yesterday's
+            # budget penalty or this tick's return pressure.
+            haskey(p,"mb_route") && (p["mb_route_base_priority"]=p["priority"])
             estimate=mb_parent_estimate!(s,p,goal,target)
             budget=mb_plan_budget(s,estimate,goal)
         else

@@ -1751,12 +1751,16 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 c=configured_camp_experience ? mb_place_candidate!(mb_maps[a]["place_mb"],moves[a]) : configured_camp_landmark_candidate!(observation_states[a]["camp_landmark"],camp_view,moves[a])
                                 c!==nothing && push!(candidates,c)
                             end
-                            mb_simulation && (candidates=mb_parent_candidates!(mb_maps[a],candidates,family,target))
-                            mb_simulation && phase=="exploration" && (candidates=mb_project_return!(mb_maps[a],candidates,moves[a],family,body_energy(w.bodies[a]),now))
-                            mb_simulation && (candidates=mb_route_control!(mb_maps[a],candidates,s,family,now))
+                            # Keep proposal order and group priors. Price the final list once,
+                            # including return links, route controls and arrival proposals.
+                            return_context=mb_simulation && phase=="exploration" ? mb_offer_return!(mb_maps[a],candidates,moves[a],family,now) : nothing
+                            mb_simulation && (candidates=mb_route_control!(mb_maps[a],candidates,s,family,now;record=false))
                             mb_simulation && food_goal_navigation_filter!(mb_maps[a],candidates,family)
                             goal_arrival_enabled && goal_arrival_project!(mb_maps[a]["goal_arrival"][family],candidates,moves[a],family,now;loop=s)
                             goal_arrival_enabled && mb_parent_arrival_sync!(mb_maps[a],s,family,now)
+                            mb_simulation && (candidates=mb_parent_candidates!(mb_maps[a],candidates,family,target))
+                            mb_simulation && phase=="exploration" && (candidates=mb_project_return!(mb_maps[a],candidates,return_context,body_energy(w.bodies[a]),now))
+                            mb_simulation && mb_route_decision!(mb_maps[a],candidates,s,now)
                             # Food-source absence is evaluated before navigation in
                             # acquisition_targets!; do not penalize mere passage here.
                             plan=choose_method!(s,candidates,source)

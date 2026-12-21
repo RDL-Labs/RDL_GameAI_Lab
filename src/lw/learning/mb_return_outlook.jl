@@ -52,10 +52,10 @@ function mb_return_estimate(s,state,key)
     n=get(s["nodes"],node,nothing)
     n!==nothing && n["home"] ? r : nothing
 end
-function mb_project_return!(s,candidates,move,goal,reserve,now)
-    goal=="food" || return candidates
+function mb_offer_return!(s,candidates,move,goal,now)
+    goal=="food" || return nothing
     frame=s["current"]
-    (frame===nothing || s["current_us"]!=now) && return candidates
+    (frame===nothing || s["current_us"]!=now) && return nothing
     state=mb_return_outlook!(s,now)
     current=mb_return_estimate(s,state,frame.key)
     # A known first step is available as a food-exploration option, not a forced home goal.
@@ -64,10 +64,23 @@ function mb_project_return!(s,candidates,move,goal,reserve,now)
         if p!==nothing && !any(get(c,"mb_edge",nothing)==id for c in candidates)
             merge!(p,D("method"=>"mb_return_link","question"=>"target_observed","priority"=>1.,
                 "mb_edge"=>id,"mb_expected"=>e["to"],"mb_return_link"=>true))
-            p["mb_parent_estimate"]=mb_parent_estimate!(s,p,goal,nothing)
             push!(candidates,p)
         end
     end
+    (;frame,state,current)
+end
+
+# Standalone callers may have already priced the original proposals.
+function mb_project_return!(s,candidates,move,goal,reserve,now;target=nothing)
+    context=mb_offer_return!(s,candidates,move,goal,now)
+    context===nothing && return candidates
+    unpriced=Iterators.filter(p->!haskey(p,"mb_parent_estimate"),candidates)
+    mb_parent_candidates!(s,unpriced,goal,target)
+    mb_project_return!(s,candidates,context,reserve,now)
+end
+function mb_project_return!(s,candidates,context,reserve,now)
+    context===nothing && return candidates
+    (;frame,state,current)=context
     known=0;unknown=0
     for p in candidates
         # Ordinary movements may match an observed transition; ambiguous endpoints stay unknown.

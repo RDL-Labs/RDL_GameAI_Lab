@@ -1,5 +1,6 @@
 # Trusted six-zone checkpoint, stage 5. No external language service.
-include("four_actors.jl")
+isdefined(@__MODULE__,:LW) || include("four_actors.jl")
+@assert LW.IDS==("npc_a","npc_b","npc_c","npc_d")
 include("window_391.jl")
 
 const LIFE_CONFIG=(days=1,seed=20261007,learning="full",food="finite",hazards="off",

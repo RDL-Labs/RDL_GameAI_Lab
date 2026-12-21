@@ -49,7 +49,7 @@ function link_choice(a,now,s,options,plan,mb,target)
         LW.relational_score_distribution(adjusted)
     end
     budget=haskey(e,"planning") || b===nothing ? 0. : b["penalty"]
-    effort=.1log1p(e["upper_actions"])
+    effort=haskey(e,"planning") ? 0. : .1log1p(e["upper_actions"])
     step=findfirst(c->c["method"]=="step_0",options)
     move=findall(c->c["action"] in ("walk","run"),options)
     rival=isempty(move) ? nothing : move[argmax(scores[move])]

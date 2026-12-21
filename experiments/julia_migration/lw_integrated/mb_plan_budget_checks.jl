@@ -19,13 +19,14 @@ include(joinpath(@__DIR__,"mb_parent_checks.jl"))
  @test last(s["parent_mb"]["records"])["delay"]==0 # still inside statistical estimate
  @test last(s["parent_mb"]["records"])["planning_pressure"]>0
  mb_plan_context!(s,101_000_000,100_000_000,5.,10.)
- @test mb_plan_budget(s,long,"home")["deadline_us"]==100_000_000
+ @test mb_plan_budget(s,long,"home")["deadline_us"]==200_000_000
  @test a["estimate"]==frozen
  @test mb_plan_pressure(s,a,101_000_000)>0
- # Approach inherits the suspended parent's resource deadline.
+ # Keep the suspended estimate for feedback, not the next day's budget.
  delete!(s["parent_mb"]["active"],"home")
  s["parent_mb"]["modes"]=D("home"=>D("suspended"=>a))
- @test mb_plan_budget(s,short,"home")["deadline_us"]==100_000_000
+ @test mb_plan_budget(s,short,"home")["deadline_us"]==200_000_000
+ @test a["estimate"]==frozen
  # Body depletion is separate from operation cost and time overrun.
  mb_plan_context!(s,20_000_000,100_000_000,.1,2.)
  @test mb_plan_budget(s,short,"food")["energy_gap"]>0
