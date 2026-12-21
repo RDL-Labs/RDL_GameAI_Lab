@@ -1,0 +1,351 @@
+{
+    "source_sha": "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+    "firstday": 496,
+    "days": 10,
+    "trials": [
+        {
+            "deer_enabled": true,
+            "elapsed_s": 147.0665012,
+            "rows": [
+                {
+                    "day": 496,
+                    "alive": 11,
+                    "deer_seconds": 0,
+                    "elapsed_s": 16.2679786,
+                    "gc_s": 1.4625705,
+                    "bytes": 26444058000
+                },
+                {
+                    "day": 497,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.3103794,
+                    "gc_s": 1.2571714,
+                    "bytes": 23838076016
+                },
+                {
+                    "day": 498,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 13.3378743,
+                    "gc_s": 1.1698523,
+                    "bytes": 23098987632
+                },
+                {
+                    "day": 499,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.7752705,
+                    "gc_s": 1.2648712,
+                    "bytes": 24154831264
+                },
+                {
+                    "day": 500,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.0681609,
+                    "gc_s": 1.2522767,
+                    "bytes": 25067347440
+                },
+                {
+                    "day": 501,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.2323132,
+                    "gc_s": 1.2723931,
+                    "bytes": 25951021328
+                },
+                {
+                    "day": 502,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 15.1898745,
+                    "gc_s": 1.3386843,
+                    "bytes": 26971059056
+                },
+                {
+                    "day": 503,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.7087472,
+                    "gc_s": 1.3080561,
+                    "bytes": 27066705424
+                },
+                {
+                    "day": 504,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.9830705,
+                    "gc_s": 1.3528075,
+                    "bytes": 27215445376
+                },
+                {
+                    "day": 505,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 15.1928321,
+                    "gc_s": 1.3604221,
+                    "bytes": 28140816096
+                }
+            ]
+        },
+        {
+            "deer_enabled": false,
+            "elapsed_s": 46.7020501,
+            "rows": [
+                {
+                    "day": 496,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.4859594,
+                    "gc_s": 0.5421295,
+                    "bytes": 7445573728
+                },
+                {
+                    "day": 497,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 3.6936985,
+                    "gc_s": 0.3807896,
+                    "bytes": 6487386832
+                },
+                {
+                    "day": 498,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.023315,
+                    "gc_s": 0.4183255,
+                    "bytes": 7442425216
+                },
+                {
+                    "day": 499,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.2880853,
+                    "gc_s": 0.4543364,
+                    "bytes": 8397852016
+                },
+                {
+                    "day": 500,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.5795769,
+                    "gc_s": 0.4756468,
+                    "bytes": 9353311936
+                },
+                {
+                    "day": 501,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.8341604,
+                    "gc_s": 0.5058078,
+                    "bytes": 10308775936
+                },
+                {
+                    "day": 502,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.1123151,
+                    "gc_s": 0.5220379,
+                    "bytes": 11264222080
+                },
+                {
+                    "day": 503,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.1196053,
+                    "gc_s": 0.5258176,
+                    "bytes": 11263055280
+                },
+                {
+                    "day": 504,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.1365035,
+                    "gc_s": 0.5238986,
+                    "bytes": 11261845904
+                },
+                {
+                    "day": 505,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.4288307,
+                    "gc_s": 0.5617457,
+                    "bytes": 12217235168
+                }
+            ]
+        },
+        {
+            "deer_enabled": false,
+            "elapsed_s": 46.4366283,
+            "rows": [
+                {
+                    "day": 496,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.1302759,
+                    "gc_s": 0.444076,
+                    "bytes": 7445573728
+                },
+                {
+                    "day": 497,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 3.7066174,
+                    "gc_s": 0.3789778,
+                    "bytes": 6487386832
+                },
+                {
+                    "day": 498,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.0303013,
+                    "gc_s": 0.4295114,
+                    "bytes": 7442425216
+                },
+                {
+                    "day": 499,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.3014267,
+                    "gc_s": 0.452891,
+                    "bytes": 8397852016
+                },
+                {
+                    "day": 500,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.6092656,
+                    "gc_s": 0.4901396,
+                    "bytes": 9353311936
+                },
+                {
+                    "day": 501,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 4.870265,
+                    "gc_s": 0.5129915,
+                    "bytes": 10308775936
+                },
+                {
+                    "day": 502,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.1403087,
+                    "gc_s": 0.5380351,
+                    "bytes": 11264222080
+                },
+                {
+                    "day": 503,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.1235739,
+                    "gc_s": 0.5265727,
+                    "bytes": 11263055280
+                },
+                {
+                    "day": 504,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.1303692,
+                    "gc_s": 0.5290009,
+                    "bytes": 11261845904
+                },
+                {
+                    "day": 505,
+                    "alive": 0,
+                    "deer_seconds": 0,
+                    "elapsed_s": 5.3942246,
+                    "gc_s": 0.5576898,
+                    "bytes": 12217235168
+                }
+            ]
+        },
+        {
+            "deer_enabled": true,
+            "elapsed_s": 145.0643262,
+            "rows": [
+                {
+                    "day": 496,
+                    "alive": 11,
+                    "deer_seconds": 0,
+                    "elapsed_s": 16.1537235,
+                    "gc_s": 1.3832296,
+                    "bytes": 26444058000
+                },
+                {
+                    "day": 497,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.222753,
+                    "gc_s": 1.2027867,
+                    "bytes": 23838072192
+                },
+                {
+                    "day": 498,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 13.4182834,
+                    "gc_s": 1.1545829,
+                    "bytes": 23098987632
+                },
+                {
+                    "day": 499,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 13.7770013,
+                    "gc_s": 1.1892539,
+                    "bytes": 24154831264
+                },
+                {
+                    "day": 500,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.039363,
+                    "gc_s": 1.215736,
+                    "bytes": 25067345936
+                },
+                {
+                    "day": 501,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.3659768,
+                    "gc_s": 1.2462961,
+                    "bytes": 25951020208
+                },
+                {
+                    "day": 502,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.5971608,
+                    "gc_s": 1.2669511,
+                    "bytes": 26971058640
+                },
+                {
+                    "day": 503,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.6694832,
+                    "gc_s": 1.2714892,
+                    "bytes": 27066705424
+                },
+                {
+                    "day": 504,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 14.8022671,
+                    "gc_s": 1.2842093,
+                    "bytes": 27215315760
+                },
+                {
+                    "day": 505,
+                    "alive": 9,
+                    "deer_seconds": 0,
+                    "elapsed_s": 15.0183141,
+                    "gc_s": 1.2994598,
+                    "bytes": 28140816096
+                }
+            ]
+        }
+    ]
+}

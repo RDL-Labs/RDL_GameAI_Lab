@@ -1,0 +1,246 @@
+{
+    "seed": 20261007,
+    "source_sha": "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+    "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+    "initial_deer": 12,
+    "all_days": {
+        "with_s": 4269.702518,
+        "without_s": 4014.4385981,
+        "saved_s": 255.26391990000002,
+        "reduction_pct": 5.978494258648491,
+        "faster_days": 9
+    },
+    "after_entry": {
+        "with_s": 3812.1741980000006,
+        "without_s": 3586.2200056,
+        "saved_s": 225.95419240000047,
+        "reduction_pct": 5.9271738557630425,
+        "faster_days": 8
+    },
+    "phases": {
+        "with_deer": {
+            "dawn": 122.46155289999999,
+            "exploration": 3180.35423,
+            "return_phase": 249.14448199999998,
+            "night_and_close": 260.21393309999996
+        },
+        "without_deer": {
+            "dawn": 122.47212439999998,
+            "exploration": 3052.2393859000003,
+            "return_phase": 228.1426429,
+            "night_and_close": 183.3658524
+        }
+    },
+    "daily": [
+        {
+            "day": 496,
+            "old_s": 457.52832,
+            "new_s": 428.2185925,
+            "active": 11,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 1171,
+            "scan": 55182,
+            "food_returns": 0,
+            "fruit_picked": 0,
+            "fruit_returned": 0
+        },
+        {
+            "day": 497,
+            "old_s": 411.252858,
+            "new_s": 369.3344156,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 26219,
+            "scan": 14222,
+            "food_returns": 39,
+            "fruit_picked": 50,
+            "fruit_returned": 38
+        },
+        {
+            "day": 498,
+            "old_s": 360.1233537,
+            "new_s": 325.5626194,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 24253,
+            "scan": 10104,
+            "food_returns": 32,
+            "fruit_picked": 0,
+            "fruit_returned": 0
+        },
+        {
+            "day": 499,
+            "old_s": 481.1844069,
+            "new_s": 497.8985524,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 25569,
+            "scan": 24549,
+            "food_returns": 11,
+            "fruit_picked": 7,
+            "fruit_returned": 5
+        },
+        {
+            "day": 500,
+            "old_s": 439.1223123,
+            "new_s": 413.3669451,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 21357,
+            "scan": 18970,
+            "food_returns": 18,
+            "fruit_picked": 1,
+            "fruit_returned": 0
+        },
+        {
+            "day": 501,
+            "old_s": 436.3775853,
+            "new_s": 401.3243753,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 19070,
+            "scan": 18168,
+            "food_returns": 20,
+            "fruit_picked": 1,
+            "fruit_returned": 0
+        },
+        {
+            "day": 502,
+            "old_s": 422.6464408,
+            "new_s": 383.2241887,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 19412,
+            "scan": 15425,
+            "food_returns": 15,
+            "fruit_picked": 3,
+            "fruit_returned": 0
+        },
+        {
+            "day": 503,
+            "old_s": 480.112952,
+            "new_s": 446.2999422,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 18426,
+            "scan": 22660,
+            "food_returns": 14,
+            "fruit_picked": 1,
+            "fruit_returned": 0
+        },
+        {
+            "day": 504,
+            "old_s": 411.1417163,
+            "new_s": 410.2457168,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 13897,
+            "scan": 20768,
+            "food_returns": 18,
+            "fruit_picked": 0,
+            "fruit_returned": 0
+        },
+        {
+            "day": 505,
+            "old_s": 370.2125727,
+            "new_s": 338.9632501,
+            "active": 9,
+            "nearby": 0,
+            "changed": [
+            ],
+            "fields": [
+            ],
+            "walk": 16374,
+            "scan": 17659,
+            "food_returns": 9,
+            "fruit_picked": 0,
+            "fruit_returned": 0
+        }
+    ],
+    "harvest": {
+        "npc_b": 15,
+        "npc_a": 15,
+        "npc_d": 13,
+        "npc_c": 20
+    },
+    "arrivals": {
+        "npc_b": 11,
+        "npc_a": 12,
+        "npc_d": 4,
+        "npc_c": 16
+    },
+    "people": [
+        {
+            "actor": "npc_a",
+            "first_incapacitated_at_day_end": null,
+            "alive": true,
+            "incapacitated": false,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 1.19
+        },
+        {
+            "actor": "npc_b",
+            "first_incapacitated_at_day_end": 10,
+            "alive": true,
+            "incapacitated": true,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 1.16
+        },
+        {
+            "actor": "npc_c",
+            "first_incapacitated_at_day_end": null,
+            "alive": true,
+            "incapacitated": false,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 1.08
+        },
+        {
+            "actor": "npc_d",
+            "first_incapacitated_at_day_end": 10,
+            "alive": true,
+            "incapacitated": true,
+            "bag": 0,
+            "store": 0,
+            "end_distance": 53.1
+        }
+    ]
+}
