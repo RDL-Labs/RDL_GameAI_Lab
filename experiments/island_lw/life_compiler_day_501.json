@@ -1,0 +1,86 @@
+{
+    "hashes": [
+        "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+        "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+    ],
+    "day": 501,
+    "julia": "1.13.1",
+    "cpu": 2,
+    "threads": 1,
+    "gc": 1,
+    "blas": 1,
+    "opt_level": 2,
+    "inline": true,
+    "deer": false,
+    "ready_s": 138.2182884,
+    "ticks": 17280,
+    "events": 34146,
+    "people": {
+        "npc_b": {
+            "rest": 8636,
+            "walk": 3412,
+            "scan": 5232
+        },
+        "npc_a": {
+            "rest": 8583,
+            "walk": 5375,
+            "scan": 3322
+        },
+        "npc_d": {
+            "rest": 8524,
+            "eat": 1,
+            "walk": 4907,
+            "pickup": 1,
+            "scan": 3847
+        },
+        "npc_c": {
+            "rest": 6131,
+            "eat": 3,
+            "walk": 5376,
+            "retrieve": 3,
+            "scan": 5767
+        }
+    },
+    "rows": [
+        {
+            "mode": "serial",
+            "human_cpu": 2,
+            "worker_cpu": null,
+            "total_s": 69.8622647,
+            "day501_s": 69.6140528,
+            "to_orientation_s": 0.1514845,
+            "start_worker_s": 0,
+            "from_orientation_s": 69.4625683,
+            "wait_s": 3e-7,
+            "report_s": 0.1975606,
+            "dawn502_s": 0.050651,
+            "human_thread_cpu_s": 68.53125,
+            "compile_s": 5.3521496,
+            "worker_s": 0,
+            "overlap_s": 0,
+            "worker_cpu_s": 0,
+            "gc_s": 2.2845757,
+            "bytes": 21172698822
+        },
+        {
+            "mode": "serial",
+            "human_cpu": 2,
+            "worker_cpu": null,
+            "total_s": 66.4230416,
+            "day501_s": 66.3726961,
+            "to_orientation_s": 0.1487284,
+            "start_worker_s": 0,
+            "from_orientation_s": 66.2239677,
+            "wait_s": 4e-7,
+            "report_s": 0.0003046,
+            "dawn502_s": 0.0500405,
+            "human_thread_cpu_s": 64.0625,
+            "compile_s": 0,
+            "worker_s": 0,
+            "overlap_s": 0,
+            "worker_cpu_s": 0,
+            "gc_s": 2.4110985,
+            "bytes": 20699719273
+        }
+    ]
+}
