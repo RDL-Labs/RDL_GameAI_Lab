@@ -4,6 +4,36 @@ structure_kind(appearance)=appearance in ("bare_ground","trampled_grass") ? "wor
 structure_memory(actor)=D("actor"=>actor,"source"=>nothing,"capture_us"=>-1,"sequence"=>0,
     "models"=>Any[],"events"=>Any[],"observation"=>nothing)
 
+# Preserve the original order (smallest sample first). A continuity join
+# always has two sampled endpoints of the same kind, including clear rays.
+function structure_components(sampled,kinds,joins)
+    owner=zeros(Int,length(joins))
+    components=Vector{Int}[]
+    todo=Int[]
+    for seed in eachindex(joins)
+        sampled[seed] && kinds[seed]!="clear_ray" && iszero(owner[seed]) || continue
+        component=Int[]
+        push!(components,component)
+        owner[seed]=length(components)
+        push!(todo,seed)
+        while !isempty(todo)
+            i=pop!(todo)
+            push!(component,i)
+            for j in joins[i]
+                iszero(owner[j]) || continue
+                owner[j]=owner[seed]
+                push!(todo,j)
+            end
+        end
+        sort!(component)
+    end
+    components,owner
+end
+
+# The original filtered comprehensions returned Any[] for empty selections
+# and Vector{D} otherwise. Keep both the types and the record aliases.
+structure_records(records)=isempty(records) ? Any[] : records
+
 function local_structures(ground,obstacles;max_link=2.5,compact=false)
     nodes=Any[];edges=Tuple{Int,Int}[]
     for (i,c) in enumerate(ground["cells"])
@@ -20,52 +50,61 @@ function local_structures(ground,obstacles;max_link=2.5,compact=false)
         i>1 && push!(edges,(offset+i-1,offset+i))
     end
     n=length(nodes);neighbors=[Int[] for _ in 1:n];joins=[Int[] for _ in 1:n]
-    boundaries=Any[];links=Any[]
+    sampled=Bool[node["status"]=="sampled" for node in nodes]
+    kinds=Any[node["kind"] for node in nodes]
+    boundaries=Any[];links=D[]
     for (i,j) in edges
         push!(neighbors[i],j);push!(neighbors[j],i)
-        a,b=nodes[i],nodes[j]
-        reason=if a["status"]!="sampled" || b["status"]!="sampled"
+        reason=if !sampled[i] || !sampled[j]
             "unobserved"
-        elseif a["kind"]!=b["kind"]
+        elseif kinds[i]!=kinds[j]
             "observed_transition"
-        elseif hypot(a["point"][1]-b["point"][1],a["point"][2]-b["point"][2])>max_link
-            "unresolved_interval"
         else
-            "sampled_continuity"
+            p,q=nodes[i]["point"],nodes[j]["point"]
+            hypot(p[1]-q[1],p[2]-q[2])>max_link ? "unresolved_interval" : "sampled_continuity"
         end
-        record=D("samples"=>[i,j],"status"=>reason)
         if reason=="sampled_continuity"
-            push!(joins[i],j);push!(joins[j],i);push!(links,record)
+            push!(joins[i],j);push!(joins[j],i)
+            compact || kinds[i]=="clear_ray" || push!(links,D("samples"=>[i,j],"status"=>reason))
         else
-            push!(boundaries,record)
+            push!(boundaries,D("samples"=>[i,j],"status"=>reason))
         end
     end
-    groups=Any[];remaining=Set(i for i in 1:n if nodes[i]["status"]=="sampled" && nodes[i]["kind"]!="clear_ray")
-    while !isempty(remaining)
-        seed=minimum(remaining);todo=[seed];component=Int[];delete!(remaining,seed)
-        while !isempty(todo)
-            i=pop!(todo);push!(component,i)
-            for j in joins[i]
-                if j in remaining;delete!(remaining,j);push!(todo,j);end
-            end
+    components,owner=structure_components(sampled,kinds,joins)
+    if !compact
+        group_links=[D[] for _ in components]
+        group_boundaries=[D[] for _ in components]
+        # Route each record in sensor order. A long interval can have both
+        # ends in the same component via another path. Attach it only once.
+        for link in links
+            i=first(link["samples"]::Vector{Int})
+            push!(group_links[owner[i]],link)
         end
-        sort!(component)
-        push!(groups,D("kind"=>nodes[seed]["kind"],"layer"=>nodes[seed]["layer"],"samples"=>component,
+        for boundary in boundaries
+            i,j=boundary["samples"]::Vector{Int}
+            left,right=owner[i],owner[j]
+            left!=0 && push!(group_boundaries[left],boundary)
+            right!=0 && right!=left && push!(group_boundaries[right],boundary)
+        end
+    end
+    groups=Any[]
+    for (id,component) in enumerate(components)
+        seed=first(component)
+        push!(groups,D("kind"=>kinds[seed],"layer"=>nodes[seed]["layer"],"samples"=>component,
             "points"=>[nodes[i]["point"] for i in component],
-            "links"=>compact ? nothing : [e for e in links if first(e["samples"]) in component],
-            "boundaries"=>compact ? nothing : [e for e in boundaries if any(i->i in component,e["samples"])],
+            "links"=>compact ? nothing : structure_records(group_links[id]),
+            "boundaries"=>compact ? nothing : structure_records(group_boundaries[id]),
             "outside_observation"=>"unknown","continuity"=>"between_samples_unverified"))
     end
     breaks=Any[]
     for middle in 1:n
-        nodes[middle]["status"]=="sampled" || continue
+        sampled[middle] || continue
         ns=neighbors[middle]
         for i in ns, j in ns
             i<j || continue
-            a,b,c=nodes[i],nodes[middle],nodes[j]
-            a["status"]==c["status"]=="sampled" || continue
-            a["kind"]==c["kind"] && a["kind"]!=b["kind"] && a["kind"]!="clear_ray" || continue
-            push!(breaks,D("samples"=>[i,middle,j],"kind"=>a["kind"],"status"=>"sampled_break","passability"=>"unverified"))
+            sampled[i] && sampled[j] || continue
+            kinds[i]==kinds[j] && kinds[i]!=kinds[middle] && kinds[i]!="clear_ray" || continue
+            push!(breaks,D("samples"=>[i,middle,j],"kind"=>kinds[i],"status"=>"sampled_break","passability"=>"unverified"))
         end
     end
     D("source"=>ground["source"],"nodes"=>nodes,"groups"=>groups,"breaks"=>breaks,

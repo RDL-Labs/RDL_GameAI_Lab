@@ -1,0 +1,441 @@
+{
+  "base_commit": "691fab2d",
+  "hashes": [
+    "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+    "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+  ],
+  "day": 501,
+  "julia": "1.13.1",
+  "cpu": 2,
+  "threads": 1,
+  "gc": 1,
+  "blas": 1,
+  "opt_level": 2,
+  "inline": true,
+  "deer": false,
+  "ticks": 17280,
+  "events": 34146,
+  "people": {
+    "npc_b": {
+      "rest": 8636,
+      "walk": 3412,
+      "scan": 5232
+    },
+    "npc_a": {
+      "rest": 8583,
+      "walk": 5375,
+      "scan": 3322
+    },
+    "npc_d": {
+      "rest": 8524,
+      "eat": 1,
+      "walk": 4907,
+      "pickup": 1,
+      "scan": 3847
+    },
+    "npc_c": {
+      "rest": 6131,
+      "eat": 3,
+      "walk": 5376,
+      "retrieve": 3,
+      "scan": 5767
+    }
+  },
+  "processes": [
+    {
+      "build": "before",
+      "ready_s": 148.0547266,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 65.0259786,
+          "day501_s": 64.7691438,
+          "to_orientation_s": 0.1698646,
+          "start_worker_s": 1e-7,
+          "from_orientation_s": 64.5992792,
+          "wait_s": 4e-7,
+          "report_s": 0.201732,
+          "dawn502_s": 0.0551024,
+          "human_thread_cpu_s": 63.0625,
+          "compile_s": 5.5881723,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.0849054,
+          "bytes": 17536403760
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 58.2673378,
+          "day501_s": 58.2103344,
+          "to_orientation_s": 0.1493177,
+          "start_worker_s": 1e-7,
+          "from_orientation_s": 58.0610167,
+          "wait_s": 4e-7,
+          "report_s": 0.0003236,
+          "dawn502_s": 0.0566794,
+          "human_thread_cpu_s": 56.4375,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.076424,
+          "bytes": 17059235926
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "ready_s": 146.9220842,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 59.7419954,
+          "day501_s": 59.4847019,
+          "to_orientation_s": 0.1520698,
+          "start_worker_s": 0,
+          "from_orientation_s": 59.3326321,
+          "wait_s": 5e-7,
+          "report_s": 0.205355,
+          "dawn502_s": 0.051938,
+          "human_thread_cpu_s": 57.28125,
+          "compile_s": 5.3692773,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.1664767,
+          "bytes": 17282567545
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 54.3936704,
+          "day501_s": 54.3433953,
+          "to_orientation_s": 0.1656889,
+          "start_worker_s": 0,
+          "from_orientation_s": 54.1777064,
+          "wait_s": 2e-7,
+          "report_s": 0.0011647,
+          "dawn502_s": 0.0491102,
+          "human_thread_cpu_s": 52.03125,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.2935871,
+          "bytes": 16805372943
+        }
+      ]
+    }
+  ],
+  "paired_maps": {
+    "day": 501,
+    "cpu": 2,
+    "rows": [
+      {
+        "order": "all",
+        "calls": 37434,
+        "compact": 0,
+        "edges": 1048152,
+        "groups": 176425,
+        "old_visits": 4939900,
+        "new_visits": 1048151,
+        "before": {
+          "seconds": 5.0130105,
+          "gc_s": 0.3531103,
+          "bytes": 2371912480
+        },
+        "after": {
+          "seconds": 3.4707309,
+          "gc_s": 0.2173262,
+          "bytes": 2118078160
+        }
+      },
+      {
+        "order": "before_first",
+        "calls": 18717,
+        "compact": 0,
+        "edges": 524076,
+        "groups": 74632,
+        "old_visits": 2089696,
+        "new_visits": 524075,
+        "before": {
+          "seconds": 2.5286905,
+          "gc_s": 0.22276790000000002,
+          "bytes": 1161735760
+        },
+        "after": {
+          "seconds": 1.7291114,
+          "gc_s": 0.1463671,
+          "bytes": 1051311872
+        }
+      },
+      {
+        "order": "after_first",
+        "calls": 18717,
+        "compact": 0,
+        "edges": 524076,
+        "groups": 101793,
+        "old_visits": 2850204,
+        "new_visits": 524076,
+        "before": {
+          "seconds": 2.4843200000000003,
+          "gc_s": 0.1303424,
+          "bytes": 1210176720
+        },
+        "after": {
+          "seconds": 1.7416195,
+          "gc_s": 0.0709591,
+          "bytes": 1066766288
+        }
+      }
+    ]
+  },
+  "focus": {
+    "processes": [
+      {
+        "build": "after",
+        "rows": [
+          {
+            "pass": 1,
+            "timing": {
+              "mode": "serial",
+              "human_cpu": 2,
+              "worker_cpu": null,
+              "total_s": 60.7148438,
+              "day501_s": 60.4648703,
+              "to_orientation_s": 0.1540211,
+              "start_worker_s": 1e-7,
+              "from_orientation_s": 60.3108492,
+              "wait_s": 4e-7,
+              "report_s": 0.1995746,
+              "dawn502_s": 0.0503985,
+              "human_thread_cpu_s": 58.03125,
+              "compile_s": 5.5711947,
+              "worker_s": 0,
+              "overlap_s": 0,
+              "worker_cpu_s": 0,
+              "gc_s": 2.1215842,
+              "bytes": 17311282785
+            },
+            "data": {
+              "calls": {
+                "ground_map": {
+                  "elapsed": 6.4791952,
+                  "calls": 37434
+                },
+                "frontier": {
+                  "elapsed": 3.3601479,
+                  "calls": 37238
+                },
+                "goal_map": {
+                  "elapsed": 0,
+                  "calls": 0
+                },
+                "cues": {
+                  "elapsed": 3.2938915,
+                  "calls": 36847
+                },
+                "observe_mb": {
+                  "elapsed": 2.5558681,
+                  "calls": 37434
+                },
+                "return_projection": {
+                  "elapsed": 2.8689449,
+                  "calls": 37238
+                }
+              },
+              "work": {
+                "batches": 14529,
+                "options": 256502,
+                "walks": 110887,
+                "queries": 71996,
+                "lookups": 20975194,
+                "unique_lookups": 14256489,
+                "edges_once": 2865322,
+                "walk_reads": 2865322
+              }
+            }
+          },
+          {
+            "pass": 2,
+            "timing": {
+              "mode": "serial",
+              "human_cpu": 2,
+              "worker_cpu": null,
+              "total_s": 54.3857832,
+              "day501_s": 54.3350654,
+              "to_orientation_s": 0.1504727,
+              "start_worker_s": 0,
+              "from_orientation_s": 54.1845927,
+              "wait_s": 2e-7,
+              "report_s": 0.0002981,
+              "dawn502_s": 0.0504195,
+              "human_thread_cpu_s": 52,
+              "compile_s": 0,
+              "worker_s": 0,
+              "overlap_s": 0,
+              "worker_cpu_s": 0,
+              "gc_s": 2.1333035,
+              "bytes": 16805409643
+            },
+            "data": {
+              "calls": {
+                "ground_map": {
+                  "elapsed": 6.2962978,
+                  "calls": 37434
+                },
+                "frontier": {
+                  "elapsed": 3.2077152,
+                  "calls": 37238
+                },
+                "goal_map": {
+                  "elapsed": 0,
+                  "calls": 0
+                },
+                "cues": {
+                  "elapsed": 3.1718385,
+                  "calls": 36847
+                },
+                "observe_mb": {
+                  "elapsed": 2.5201479,
+                  "calls": 37434
+                },
+                "return_projection": {
+                  "elapsed": 2.5299372,
+                  "calls": 37238
+                }
+              },
+              "work": null
+            }
+          }
+        ]
+      },
+      {
+        "build": "before",
+        "rows": [
+          {
+            "pass": 1,
+            "timing": {
+              "mode": "serial",
+              "human_cpu": 2,
+              "worker_cpu": null,
+              "total_s": 62.432342,
+              "day501_s": 62.1829034,
+              "to_orientation_s": 0.1533247,
+              "start_worker_s": 0,
+              "from_orientation_s": 62.0295787,
+              "wait_s": 4e-7,
+              "report_s": 0.1997447,
+              "dawn502_s": 0.0496935,
+              "human_thread_cpu_s": 60.171875,
+              "compile_s": 5.588077,
+              "worker_s": 0,
+              "overlap_s": 0,
+              "worker_cpu_s": 0,
+              "gc_s": 2.1928092,
+              "bytes": 17565113784
+            },
+            "data": {
+              "calls": {
+                "ground_map": {
+                  "elapsed": 7.8686452,
+                  "calls": 37434
+                },
+                "frontier": {
+                  "elapsed": 3.2326455,
+                  "calls": 37238
+                },
+                "goal_map": {
+                  "elapsed": 0,
+                  "calls": 0
+                },
+                "cues": {
+                  "elapsed": 3.6171277,
+                  "calls": 36847
+                },
+                "observe_mb": {
+                  "elapsed": 3.1943623,
+                  "calls": 37434
+                },
+                "return_projection": {
+                  "elapsed": 2.5393775,
+                  "calls": 37238
+                }
+              },
+              "work": {
+                "batches": 14529,
+                "options": 256502,
+                "walks": 110887,
+                "queries": 71996,
+                "lookups": 20975194,
+                "unique_lookups": 14256489,
+                "edges_once": 2865322,
+                "walk_reads": 2865322
+              }
+            }
+          },
+          {
+            "pass": 2,
+            "timing": {
+              "mode": "serial",
+              "human_cpu": 2,
+              "worker_cpu": null,
+              "total_s": 55.6196962,
+              "day501_s": 55.5688074,
+              "to_orientation_s": 0.1491091,
+              "start_worker_s": 1e-7,
+              "from_orientation_s": 55.4196983,
+              "wait_s": 4e-7,
+              "report_s": 0.0004774,
+              "dawn502_s": 0.050411,
+              "human_thread_cpu_s": 54.125,
+              "compile_s": 0,
+              "worker_s": 0,
+              "overlap_s": 0,
+              "worker_cpu_s": 0,
+              "gc_s": 2.1808367,
+              "bytes": 17059208466
+            },
+            "data": {
+              "calls": {
+                "ground_map": {
+                  "elapsed": 7.8285573,
+                  "calls": 37434
+                },
+                "frontier": {
+                  "elapsed": 3.3113197,
+                  "calls": 37238
+                },
+                "goal_map": {
+                  "elapsed": 0,
+                  "calls": 0
+                },
+                "cues": {
+                  "elapsed": 3.4415622,
+                  "calls": 36847
+                },
+                "observe_mb": {
+                  "elapsed": 2.5198235,
+                  "calls": 37434
+                },
+                "return_projection": {
+                  "elapsed": 2.5240975,
+                  "calls": 37238
+                }
+              },
+              "work": null
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
