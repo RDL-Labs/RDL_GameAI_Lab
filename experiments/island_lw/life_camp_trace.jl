@@ -16,7 +16,7 @@ const CAMP_ACTOR="npc_b"
 const camp_streams=Dict{String,IO}()
 const camp_stock=Ref{Any}(nothing)
 load_life_probe([
-    "mb_simulation && mb_route_decision!(mb_maps[a],candidates,s,now)" =>
+    "route_review=mb_simulation ? mb_route_observer(mb_maps[a],now) : nothing" =>
         """Main.camp_arm[]!==:normal && a==Main.CAMP_ACTOR && family=="food" &&
            phase=="exploration" && target===nothing && Main.configured_camp_contrast!(s,candidates)""",
     "if haskey(plan,\"social_peer\")" =>

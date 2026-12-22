@@ -56,7 +56,7 @@ end
 function install_actor_test(root)
     path=joinpath(root,"src/lw/simulation/day.jl")
     source=replace(read(path,String),"\r\n"=>"\n")
-    @assert bytes2hex(sha256(source))=="df4e03eca8c459443d1c695dfeafa8067a8ca0fd2b6e8db989a14d2c123c97e5"
+    @assert bytes2hex(sha256(source))=="d537ea084af4d5fa5dc8d24248fe587ad859419c6491a72e58012101920979af"
     lines=split(source,'\n')
     part(a,b)=join(lines[a:b],"\n")
     code=replace(part(192,2594),"function lw_day("=>"function actor_day(")

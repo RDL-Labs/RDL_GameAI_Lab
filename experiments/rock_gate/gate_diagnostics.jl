@@ -25,7 +25,7 @@ function gate_candidate_diag!(a,now,w,yaw,candidates,s,distance,structures,home)
     println(gate_diag_io);flush(gate_diag_io)
 end
 function instrument_gate_day(s)
-    anchor="                        plan=choose_method!(s,candidates,source)"
+    anchor="                        plan=choose_method!(s,candidates,source"
     @assert count(anchor,s)==1
     s=replace(s,anchor=>"                        Main.gate_candidate_diag!(a,now,w,yaw,candidates,s,get(mb_maps[a],\"home_distance\",nothing),ground_models[a][\"structures\"],home)\n"*anchor)
     anchor="            if continuous_descent && !get(plan,\"configured_observation\",false)"

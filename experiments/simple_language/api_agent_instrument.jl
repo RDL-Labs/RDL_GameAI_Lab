@@ -42,6 +42,13 @@ if API_EXPLORATION
     @assert length(findall(supply_marker,api_text))==1
     api_text=replace(api_text,supply_marker=>"            day>=3 && (personal_supply=nothing)\n"*supply_marker)
     nav_marker="                            plan=choose_method!(s,candidates,source)"
+    # This probe replaces the chooser, so keep the standalone route diagnostic
+    # when instrumenting a source that normally shares its draw distribution.
+    review="route_review=mb_simulation ? mb_route_observer(mb_maps[a],now) : nothing"
+    if occursin(review,api_text)
+        api_text=replace(api_text,review=>"mb_simulation && mb_route_decision!(mb_maps[a],candidates,s,now)",
+            ";observe_distribution=route_review)"=>")")
+    end
     @assert length(findall(nav_marker,api_text))==1
     api_text=replace(api_text,nav_marker=>"                            plan=configured_api_navigation!(a,s,candidates,source,w.bodies[a],foods.personal[a],now,yaw[a],landmarks===nothing ? nothing : landmarks[a];navigation_context=(purpose=family,phase=phase,observed_target=target,observed_moves=moves[a]),budget_capture=()->@lw_capture())")
     result_marker="            counts[a][action]=get(counts[a],action,0)+1"

@@ -32,7 +32,7 @@ const plan_cuts=[
     "route_arrival"=>"mb_simulation && (candidates=mb_route_control!(",
     "estimate"=>"mb_simulation && (candidates=mb_parent_candidates!(",
     "outlook"=>"mb_simulation && phase==\"exploration\" && (candidates=mb_project_return!(",
-    "choose"=>"plan=choose_method!(s,candidates,source)",
+    "choose"=>"plan=choose_method!(s,candidates,source;",
     "selected"=>"if haskey(plan,\"social_peer\")",
     "work"=>"if fishing_rod_item_id!==nothing\n                tool_choice=",
     "parent_begin"=>"if mb_simulation && haskey(pending,a) && !get(plan,\"configured_observation\"",

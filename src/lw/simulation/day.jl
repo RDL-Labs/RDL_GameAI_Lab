@@ -1742,12 +1742,12 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 bs["levels"][level+1]+=1
                             end
                             if ground_mode=="patches"
-                                candidates=ground_candidates(candidates,moves[a],w.inventory[a])
+                                ground_candidates!(candidates,moves[a],w.inventory[a])
                                 ground_stats[a]["projection_decisions"]+=1
                             end
                             counterfactual=nothing;field_trace=nothing
                             if model_field && family=="food"
-                                projected,field_trace=harvest_field(candidates,moves[a],harvest[a],a,now;enabled=true)
+                                projected,field_trace=harvest_field(candidates,moves[a],harvest[a],a,now;enabled=true,owned=true)
                                 if field_trace["applied"]
                                     counterfactual=method_choice(s,candidates)
                                     candidates=projected;field_stats[a]["applied"]+=1
@@ -1761,13 +1761,13 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 push!(ls["records"],merge(lateral_trace,D("source"=>source)));length(ls["records"])>32 && popfirst!(ls["records"])
                             end
                             sleep_maintenance && wake_sleep_usage!(action_models[a],contexts[a],phase)
-                            sleep_without=sleep_actions ? method_choice(s,candidates) : nothing
+                            sleep_without=(sleep_actions || counterfactual!==nothing || body_field) ? method_choice(s,candidates) : nothing
                             sleep_applied=sleep_actions && project_sleep_actions!(action_models[a],candidates,contexts[a],a,now)
-                            sleep_selected=sleep_actions ? method_choice(s,candidates) : nothing
-                            field_selected=sleep_actions ? sleep_without : method_choice(s,candidates)
-                            body_before=body_field ? method_choice(s,candidates)["method"] : nothing
+                            sleep_selected=sleep_applied ? method_choice(s,candidates) : sleep_without
+                            field_selected=sleep_without
+                            body_before=body_field ? sleep_selected["method"] : nothing
                             body_applied=body_field && project_body_methods!(candidates,hunger[a],w.bodies[a],phase)
-                            body_selected=body_field ? method_choice(s,candidates)["method"] : nothing
+                            body_selected=body_applied ? method_choice(s,candidates)["method"] : body_before
                             bundle_trace=experience_bundles ? project_bundles!(bundles[a],candidates,s,bundle_contexts[a],phase,now;credit=bundle_credit) : nothing
                             trail_trace=selection_trails ? project_trails!(trails[a],candidates,s,bundle_contexts[a],phase) : nothing
                             if repetition_pressure && !(a in focused_ids)
@@ -1796,8 +1796,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             # already priced by acquisition_targets! before navigation.
                             mb_simulation && ground_continuity && phase=="exploration" &&
                                 mb_search_frontier_project!(mb_maps[a],candidates,family,target,moves[a],now)
-                            mb_simulation && mb_route_decision!(mb_maps[a],candidates,s,now)
-                            plan=choose_method!(s,candidates,source)
+                            route_review=mb_simulation ? mb_route_observer(mb_maps[a],now) : nothing
+                            plan=choose_method!(s,candidates,source;observe_distribution=route_review)
                             mb_simulation && mb_search_resistance_selected!(mb_maps[a],plan,now)
                             if haskey(plan,"social_peer")
                                 stats=relations[a]["approach"];stats["selected"]+=1

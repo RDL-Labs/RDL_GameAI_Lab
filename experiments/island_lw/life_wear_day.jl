@@ -18,7 +18,7 @@ load_life_probe([
     # Keep the four historical diagnostic arms on pre-frontier scoring.
     "mb_search_frontier_project!(mb_maps[a],candidates,family,target,moves[a],now)" =>
         "Main.wear_arm[]==\"frontier\" &&",
-    "mb_simulation && mb_route_decision!(mb_maps[a],candidates,s,now)" =>
+    "route_review=mb_simulation ? mb_route_observer(mb_maps[a],now) : nothing" =>
         "phase==\"exploration\" && family==\"food\" && Main.wear_filter!(candidates)",
     "if haskey(plan,\"social_peer\")" =>
         "phase==\"exploration\" && family==\"food\" && Main.wear_choice(a,now,s,candidates,plan,w.positions[a],yaw[a],target,moves[a],mb_maps[a])",

@@ -10,8 +10,10 @@ function ground_resistance(p,patches)
     value
 end
 
-function ground_candidates(candidates,movement,load)
-    out=deepcopy(candidates)
+# Standalone callers own an independent tree. The tick builder already owns
+# its fresh proposal dictionaries and only changes their scalar priorities.
+ground_candidates(candidates,movement,load)=ground_candidates!(deepcopy(candidates),movement,load)
+function ground_candidates!(out,movement,load)
     for c in out
         c["action"]=="walk" || continue
         row=movement["energy"]["rows"][c["direction"]+1]

@@ -158,7 +158,7 @@ function mb_route_candidates!(s,move,goal,reserve,strain,now;H=0)
     availability=chunk===nothing ? 1. : mb_food_availability(s,chunk)
     merge!(p,D("method"=>"mb_route:"*a["id"],"priority"=>a["priority"]*availability/get(a,"food_availability",1.),"question"=>"target_observed",
         "mb_edge"=>edge,"mb_expected"=>e["to"],"mb_depth"=>length(a["path"])-i+1,
-        "mb_path"=>a["path"],"mb_route"=>a["id"],"mb_route_kind"=>a["kind"],"mb_route_index"=>i,"mb_route_goal"=>goal))
+        "mb_path"=>copy(a["path"]),"mb_route"=>a["id"],"mb_route_kind"=>a["kind"],"mb_route_index"=>i,"mb_route_goal"=>goal))
     a["chunk"]!==nothing && merge!(p,D("mb_chunk"=>a["chunk"],"mb_chunk_index"=>get(a,"chunk_start_index",1)+i-get(a,"chunk_path_offset",0)-1))
     a["sleep"]!==nothing && (p["mb_sleep"]=a["sleep"])
     mb_attach_correspondence!(p,s,match)
@@ -226,10 +226,16 @@ function mb_route_control!(s,candidates,loop,goal,now;record=true)
     record && mb_route_decision!(s,out,loop,now)
     out
 end
-function mb_route_decision!(s,out,loop,now)
+function mb_route_observer(s,now)
+    s["routes"]["active"]===nothing && return nothing
+    (loop,out,probs)->mb_route_decision!(s,out,loop,now,probs)
+end
+function mb_route_decision!(s,out,loop,now,probs=nothing)
     a=s["routes"]["active"];a===nothing && return
     route_pressure=mb_route_pressure(loop,a)
-    probs=method_distribution(loop,out);mass=D()
+    # Standalone probes and ranked selection still need a diagnostic distribution.
+    probs===nothing && (probs=method_distribution(loop,out))
+    mass=D()
     for (p,prob) in zip(out,probs)
         group=get(p,"mb_control","arrival")
         mass[group]=get(mass,group,0.)+prob

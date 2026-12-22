@@ -4,7 +4,7 @@ include(joinpath(@__DIR__,"checks.jl"))
     patches=[(x=0.,z=.25,radius=.1,resistance=4.)]
     @test ground_resistance((0.,.25),patches)==4.
     @test ground_resistance((2.,2.),patches)==1.5
-    w=(positions=Dict("a"=>(0.,0.)),obstacles=Any[],bodies=Dict("a"=>Body(10.,0.,90.,0.)),inventory=Dict("a"=>0))
+    w=(seconds=0,positions=Dict("a"=>(0.,0.)),obstacles=Any[],bodies=Dict("a"=>Body(10.,0.,90.,0.)),inventory=Dict("a"=>0))
     yaw=Dict("a"=>0.)
     m=movement_observation(w,"a",yaw,Any[],Int[];resistance_at=p->ground_resistance(p,patches))
     @test m["movement_surface"]["ground"]["coverage"]=="complete"
@@ -37,7 +37,7 @@ include(joinpath(@__DIR__,"checks.jl"))
     candidates=search_candidates(blocked,nothing,loop)
     @test length(candidates)==1 && candidates[1]["method"]=="survey"
     @test choose_method!(loop,candidates,"scan")["action"]=="scan"
-    resolve_method!(loop,"scan",false,false)
+    resolve_method!(loop,"scan",false,false;goal_forecast=(1.,0.))
     @test loop.H==4 && !haskey(loop.methods,"front")
 end
 

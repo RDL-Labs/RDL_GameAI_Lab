@@ -3,7 +3,8 @@
 const DAY_PROBE_START=time_ns()
 include("life_meadow_pipeline.jl")
 
-function compiler_day(dir,normal_dir)
+function compiler_day(dir,normal_dir;save_reference=nothing,compare_reference=nothing)
+    save_reference!==nothing && ispath(save_reference) && error("choose a new reference")
     baseline=JSON3.read(read(joinpath(@__DIR__,"life_meadow_pipeline_501.json"),String))
     cpu=baseline.human_cpu
     @assert Threads.nthreads()==1 && Threads.ngcthreads()==1 && VERSION==VersionNumber(baseline.julia)
@@ -27,7 +28,15 @@ function compiler_day(dir,normal_dir)
         ready_s=(time_ns()-DAY_PROBE_START)/1e9
         println("Warmup complete ",ready_s)
         flush(stdout)
-        reference=nothing
+        # Only use local, trusted evidence from the same Julia version. Keep
+        # comparison I/O outside the timing just like the ordinary checks.
+        reference=if compare_reference===nothing
+            nothing
+        else
+            control=deserialize(compare_reference)
+            @assert control.header==header
+            control.reference
+        end
         rows=NamedTuple[]
         for i in 1:2
             Base.cumulative_compile_timing(true)
@@ -50,23 +59,34 @@ function compiler_day(dir,normal_dir)
             else
                 check_pipeline_pair(reference,trial)
                 for key in (:mb_maps,:pending,:ground_models,:ground_views)
-                    @test isequal(reference.completed.state[key],trial.completed.state[key])
+                    same=isequal(reference.completed.state[key],trial.completed.state[key])
+                    @test same
+                end
+                for a in LW.IDS, (family,x) in reference.completed.state[:loops][a]
+                    y=trial.completed.state[:loops][a][family]
+                    same=isequal(LW.loop_snapshot(x),LW.loop_snapshot(y))
+                    @test same
+                    @test isequal(x.trial,y.trial) && isequal(x.receipt,y.receipt)
                 end
             end
             push!(rows,trial.row)
         end
         @assert map(digest,(archive,path))==hashes
+        save_reference!==nothing && serialize(save_reference,(;header,reference))
         (;header...,ready_s,ticks=length(reference.trace),events=reference.events,
             people=Dict(a=>reference.daily.people[a]["actions"] for a in LW.IDS),rows)
     end
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    length(ARGS)==3 || error("life_compiler_day_501.jl FIRST5_DIR NORMAL_DIR NEW_REPORT")
+    length(ARGS) in (3,5) || error("life_compiler_day_501.jl FIRST5_DIR NORMAL_DIR NEW_REPORT [save|compare REFERENCE]")
     ispath(ARGS[3]) && error("choose a new report")
     let result
         @testset "501 full day, serial" begin
-            result=compiler_day(ARGS[1],ARGS[2])
+            mode=length(ARGS)==3 ? "repeat" : ARGS[4]
+            mode in ("repeat","save","compare") || error("unknown reference mode")
+            result=compiler_day(ARGS[1],ARGS[2];save_reference=mode=="save" ? ARGS[5] : nothing,
+                compare_reference=mode=="compare" ? ARGS[5] : nothing)
         end
         life_write(ARGS[3],result)
     end

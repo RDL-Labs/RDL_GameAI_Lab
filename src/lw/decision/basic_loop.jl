@@ -80,7 +80,9 @@ end
 "Historical diagnostic only; cumulative failure is not a second selection penalty."
 failure_repulsion(n::MethodNode)=log1p(n.failure_H_total)
 function method_score_parts(s::BasicLoop,c)
-    n=get(s.methods,c["method"],MethodNode(0,s.threshold,0))
+    n=get(s.methods,c["method"]) do
+        MethodNode(0,s.threshold,0)
+    end
     learned=log1p(n.reward)
     # One unresolved difference belongs to this candidate. Legacy callers keep
     # their evidence updates, never parent-H flattening or a second failure sum.
@@ -119,9 +121,12 @@ function relational_candidate_distribution(s::BasicLoop,candidates,relation_keys
     adjusted./sum(adjusted)
 end
 
-function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing)
+function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing,observe_distribution=nothing)
     check(s.trial===nothing,"loop_active_trial")
-    isempty(candidates) && return nothing # Unknown/blocked is not made feasible here.
+    if isempty(candidates)
+        observe_distribution===nothing || observe_distribution(s,candidates,Float64[])
+        return nothing # Unknown/blocked is not made feasible here.
+    end
     names=[c["method"] for c in candidates]
     check(length(names)==length(unique(names)),"loop_duplicate_candidate")
     check(all(isfinite(c["priority"]) for c in candidates),"loop_score")
@@ -134,6 +139,8 @@ function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing)
         end
     end
     probabilities=s.probabilistic ? method_distribution(s,candidates) : nothing
+    # Read-only diagnostics on this exact list, before any draw or reconsideration.
+    observe_distribution===nothing || observe_distribution(s,candidates,probabilities)
     selected=if probabilities===nothing
         method_choice(s,candidates)
     else

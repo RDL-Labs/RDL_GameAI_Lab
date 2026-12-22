@@ -1,7 +1,7 @@
 # Inspect one exploration prefix. Only the temporary four-person copy is
 # instrumented. A separate saved day checks that we replayed the same actions.
 include("life_probe_copy.jl")
-load_life_probe("plan=choose_method!(s,candidates,source)",
+load_life_probe("plan=choose_method!(s,candidates,source;",
     "family==\"food\" && Main.life_choice(a,now,s,candidates,mb_maps[a])")
 include("window_391.jl")
 
