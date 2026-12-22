@@ -1,0 +1,1493 @@
+{
+    "completion": {
+        "day": 501,
+        "actor": "npc_b",
+        "events": 172836,
+        "source_sha": "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+        "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+        "reference_sha": "5ef92d4216a0685bf10c1d330e3135b6f564732efb8936741ad0319d02cd50bc",
+        "home": [
+            0,
+            6
+        ],
+        "inner": 1.25,
+        "outer": 6,
+        "beacons": [
+            {
+                "x": 0,
+                "z": 6,
+                "intensity": 16
+            },
+            {
+                "x": 2.5,
+                "z": 6,
+                "intensity": 0.04
+            },
+            {
+                "x": -2.5,
+                "z": 6,
+                "intensity": 0.04
+            },
+            {
+                "x": 0,
+                "z": 3.5,
+                "intensity": 0.04
+            },
+            {
+                "x": -3.5757359312880714,
+                "z": 2.9192388155425117,
+                "intensity": 0.04
+            },
+            {
+                "x": -1.8881966011250106,
+                "z": 3.006230589874905,
+                "intensity": 0.04
+            },
+            {
+                "x": -0.35,
+                "z": 2.95,
+                "intensity": 0.04
+            },
+            {
+                "x": 1.2620975674250696,
+                "z": 2.6931810730249346,
+                "intensity": 0.04
+            }
+        ]
+    },
+    "supply": [
+        {
+            "after": 1,
+            "sites": [
+                {
+                    "ref": 279,
+                    "n": 1,
+                    "x": -4.25,
+                    "z": 57.75
+                }
+            ]
+        },
+        {
+            "after": 5582,
+            "sites": [
+            ]
+        }
+    ],
+    "review_count": 135,
+    "review_options": [
+        1
+    ],
+    "review_reasons": {
+        "unselected": 1,
+        "pressure_increased": 134
+    },
+    "review_intervals": [
+        64
+    ],
+    "selected_H_max": 8.881784197001252e-15,
+    "parent_range": [
+        6.142502071254636,
+        6.142502071254636
+    ],
+    "parent_zero_debt": 8640,
+    "first_review": {
+        "sec": 0,
+        "reason": "unselected",
+        "choice": "explore",
+        "n": 1
+    },
+    "outside": [
+        4298,
+        4299,
+        4300,
+        4301
+    ],
+    "near_crossing": [
+        {
+            "sec": 4297,
+            "before": 5.125464115942054,
+            "after": 5.593128875124061,
+            "method": "step_-45",
+            "parent": 6.142502071254636,
+            "effort": null,
+            "technique_H": 200.18359375,
+            "dim_offers": 0,
+            "dim_cells": [
+            ],
+            "worn_offers": 5,
+            "worn_p": 0.47657686650045356,
+            "move_p": 0.4281077601994558,
+            "dim_p": 0,
+            "choices": [
+                {
+                    "method": "step_-45",
+                    "cell": "-3,1",
+                    "priority": -0.48677766453861704,
+                    "learned": 0.05739098781178862,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.4293866767268284,
+                    "prob": 0.06812593042426124,
+                    "place_H": 3.0277909791214057,
+                    "place_cost": 1.393218081534063,
+                    "bonus": 0.2726798171372932,
+                    "unknown": 0.15673981191222575
+                },
+                {
+                    "method": "cue:surface:worn_ground:0",
+                    "cell": "-2,0",
+                    "priority": -0.09355347477414822,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.09355347477414822,
+                    "prob": 0.09531537330009071,
+                    "place_H": 2.2053268762200657,
+                    "place_cost": 1.1648140746323008,
+                    "bonus": 0,
+                    "unknown": 0
+                },
+                {
+                    "method": "step_-90",
+                    "cell": "-3,0",
+                    "priority": -0.2266268674732581,
+                    "learned": 0.05739098781178862,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.1692358796614695,
+                    "prob": 0.08836789346364811,
+                    "place_H": 2.2221805182119843,
+                    "place_cost": 1.1700583099426312,
+                    "bonus": 0.3096708426112204,
+                    "unknown": 0.18148820326678777
+                }
+            ]
+        },
+        {
+            "sec": 4298,
+            "before": 5.593128875124061,
+            "after": 6.003569179702911,
+            "method": "step_-45",
+            "parent": 6.142502071254636,
+            "effort": 1.5338640702483182,
+            "technique_H": 200.1875,
+            "dim_offers": 0,
+            "dim_cells": [
+            ],
+            "worn_offers": 5,
+            "worn_p": 0.3837434018899711,
+            "move_p": 0.5395079177320345,
+            "dim_p": 0,
+            "choices": [
+                {
+                    "method": "step_-45",
+                    "cell": "-3,0",
+                    "priority": -0.4766268674732581,
+                    "learned": 0.05739098781178862,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.41923587966146947,
+                    "prob": 0.056248824951961915,
+                    "place_H": 2.2221805182119843,
+                    "place_cost": 1.1700583099426312,
+                    "bonus": 0.3096708426112204,
+                    "unknown": 0.18148820326678777
+                },
+                {
+                    "method": "cue:surface:worn_ground:0",
+                    "cell": "-2,1",
+                    "priority": -0.10848483823747634,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.10848483823747634,
+                    "prob": 0.07674868037799422,
+                    "place_H": 1.5338640702483182,
+                    "place_cost": 0.9297454380956289,
+                    "bonus": 0,
+                    "unknown": 0
+                },
+                {
+                    "method": "step_45",
+                    "cell": "-2,2",
+                    "priority": -0.37297016070076017,
+                    "learned": 0.03237173775858544,
+                    "H": 8.881784197001252e-15,
+                    "penalty": 4.440892098500626e-15,
+                    "prior": 0,
+                    "score": -0.3405984229421792,
+                    "prob": 0.06085065647824042,
+                    "place_H": 1.5055371502891912,
+                    "place_cost": 0.9185031428029031,
+                    "bonus": 0.1617723822439904,
+                    "unknown": 0.08779631255487272
+                }
+            ]
+        },
+        {
+            "sec": 4299,
+            "before": 6.003569179702911,
+            "after": 6.257719021144749,
+            "method": "step_90",
+            "parent": 6.142502071254636,
+            "effort": null,
+            "technique_H": 200.19140625,
+            "dim_offers": 0,
+            "dim_cells": [
+            ],
+            "worn_offers": 5,
+            "worn_p": 0.38870892561239223,
+            "move_p": 0.5335492892651293,
+            "dim_p": 0,
+            "choices": [
+                {
+                    "method": "step_90",
+                    "cell": "-3,2",
+                    "priority": -0.36999271491418706,
+                    "learned": 0.05739098781178862,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.3126017271023984,
+                    "prob": 0.07847253119445896,
+                    "place_H": 3.0277909791214057,
+                    "place_cost": 1.393218081534063,
+                    "bonus": 0.3894647667617233,
+                    "unknown": 0.23809523809523814
+                },
+                {
+                    "method": "cue:surface:worn_ground:0",
+                    "cell": "-3,1",
+                    "priority": -0.3219574816759103,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.3219574816759103,
+                    "prob": 0.07774178512247845,
+                    "place_H": 3.0277909791214057,
+                    "place_cost": 1.393218081534063,
+                    "bonus": 0,
+                    "unknown": 0
+                },
+                {
+                    "method": "step_-45",
+                    "cell": "-3,0",
+                    "priority": -0.2266268674732581,
+                    "learned": 0.05739098781178862,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.1692358796614695,
+                    "prob": 0.09056922631053503,
+                    "place_H": 2.2221805182119843,
+                    "place_cost": 1.1700583099426312,
+                    "bonus": 0.3096708426112204,
+                    "unknown": 0.18148820326678777
+                }
+            ]
+        },
+        {
+            "sec": 4300,
+            "before": 6.257719021144749,
+            "after": 6.1828294323499655,
+            "method": "step_45",
+            "parent": 6.142502071254636,
+            "effort": null,
+            "technique_H": 200.1953125,
+            "dim_offers": 0,
+            "dim_cells": [
+            ],
+            "worn_offers": 5,
+            "worn_p": 0.20094419003606995,
+            "move_p": 0.7344912095271162,
+            "dim_p": 0,
+            "choices": [
+                {
+                    "method": "step_45",
+                    "cell": "-2,2",
+                    "priority": -0.12297016070076017,
+                    "learned": 0.03237173775858544,
+                    "H": 8.881784197001252e-15,
+                    "penalty": 4.440892098500626e-15,
+                    "prior": 0,
+                    "score": -0.09059842294217917,
+                    "prob": 0.05065046211228749,
+                    "place_H": 1.5055371502891912,
+                    "place_cost": 0.9185031428029031,
+                    "bonus": 0.1617723822439904,
+                    "unknown": 0.08779631255487272
+                },
+                {
+                    "method": "cue:surface:worn_ground:0",
+                    "cell": "-3,1",
+                    "priority": -0.3219574816759103,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.3219574816759103,
+                    "prob": 0.04018883800721399,
+                    "place_H": 3.0277909791214057,
+                    "place_cost": 1.393218081534063,
+                    "bonus": 0,
+                    "unknown": 0
+                },
+                {
+                    "method": "step_-90",
+                    "cell": "-4,1",
+                    "priority": 0.9014910216069991,
+                    "learned": 0.05739098781178862,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": 0.9588820094187878,
+                    "prob": 0.14466616629738677,
+                    "place_H": 0.00995049504950495,
+                    "place_cost": 0.009901314849433053,
+                    "bonus": 0.27763173659827967,
+                    "unknown": 0.16000000000000011
+                }
+            ]
+        },
+        {
+            "sec": 4301,
+            "before": 6.1828294323499655,
+            "after": 6.1828294323499655,
+            "method": "cue:surface:worn_ground:3",
+            "parent": 6.142502071254636,
+            "effort": 2.0330300602664657,
+            "technique_H": 200.19921875,
+            "dim_offers": 0,
+            "dim_cells": [
+            ],
+            "worn_offers": 5,
+            "worn_p": 0.22166879277740592,
+            "move_p": 0.5687381108480245,
+            "dim_p": 0,
+            "choices": [
+                {
+                    "method": "cue:surface:worn_ground:3",
+                    "cell": "-2,1",
+                    "priority": -0.28830153986626117,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.28830153986626117,
+                    "prob": 0.04433375855548118,
+                    "place_H": 2.0330300602664657,
+                    "place_cost": 1.1095621397244138,
+                    "bonus": 0,
+                    "unknown": 0
+                },
+                {
+                    "method": "cue:surface:worn_ground:0",
+                    "cell": "-2,1",
+                    "priority": -0.28830153986626117,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.28830153986626117,
+                    "prob": 0.04433375855548118,
+                    "place_H": 2.0330300602664657,
+                    "place_cost": 1.1095621397244138,
+                    "bonus": 0,
+                    "unknown": 0
+                },
+                {
+                    "method": "step_0",
+                    "cell": "-2,2",
+                    "priority": -0.37297016070076017,
+                    "learned": 0.05739098781178862,
+                    "H": 7.105427357601002e-15,
+                    "penalty": 3.552713678800501e-15,
+                    "prior": 0,
+                    "score": -0.3155791728889751,
+                    "prob": 0.04314078330013177,
+                    "place_H": 1.5055371502891912,
+                    "place_cost": 0.9185031428029031,
+                    "bonus": 0.1617723822439904,
+                    "unknown": 0.08779631255487272
+                }
+            ]
+        },
+        {
+            "sec": 4302,
+            "before": 6.1828294323499655,
+            "after": 5.8504125297397,
+            "method": "cue:light:dim:6",
+            "parent": 6.142502071254636,
+            "effort": null,
+            "technique_H": 200.203125,
+            "dim_offers": 3,
+            "dim_cells": [
+                "-2,0"
+            ],
+            "worn_offers": 5,
+            "worn_p": 0.17362628254370155,
+            "move_p": 0.6290865282163967,
+            "dim_p": 0.1800447302210459,
+            "choices": [
+                {
+                    "method": "cue:light:dim:6",
+                    "cell": "-2,0",
+                    "priority": 0.5088242172386597,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": 0.5088242172386597,
+                    "prob": 0.06001491007368197,
+                    "place_H": 2.2053268762200657,
+                    "place_cost": 1.1648140746323008,
+                    "bonus": 0.039877692012807844,
+                    "unknown": 0.020341741253051247
+                },
+                {
+                    "method": "cue:surface:worn_ground:0",
+                    "cell": "-2,1",
+                    "priority": -0.03830153986626117,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.03830153986626117,
+                    "prob": 0.03472525650874031,
+                    "place_H": 2.0330300602664657,
+                    "place_cost": 1.1095621397244138,
+                    "bonus": 0,
+                    "unknown": 0
+                },
+                {
+                    "method": "cue:light:dim:4",
+                    "cell": "-2,0",
+                    "priority": 0.5088242172386597,
+                    "learned": 0,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": 0.5088242172386597,
+                    "prob": 0.06001491007368197,
+                    "place_H": 2.2053268762200657,
+                    "place_cost": 1.1648140746323008,
+                    "bonus": 0.039877692012807844,
+                    "unknown": 0.020341741253051247
+                },
+                {
+                    "method": "step_-45",
+                    "cell": "-2,2",
+                    "priority": -0.12297016070076017,
+                    "learned": 0.05739098781178862,
+                    "H": 0,
+                    "penalty": 0,
+                    "prior": 0,
+                    "score": -0.06557917288897155,
+                    "prob": 0.03379083603322974,
+                    "place_H": 1.5055371502891912,
+                    "place_cost": 0.9185031428029031,
+                    "bonus": 0.1617723822439904,
+                    "unknown": 0.08779631255487272
+                }
+            ]
+        }
+    ],
+    "full": {
+        "all": {
+            "start": 0,
+            "stop": 8639,
+            "n": 8640,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 183.3984375,
+            "technique_H_end": 217.14453125,
+            "radius_max": 6.257719021144749,
+            "move_p": 0.3929260775418769,
+            "dim_p": 0.12726623762206887,
+            "worn_p": 0.26394372051850473,
+            "walk": {
+                "n": 3409,
+                "inward": 1763,
+                "delta": 1.547015753299669,
+                "length_lw": 1636.565909549188
+            },
+            "dim": {
+                "n": 1111,
+                "inward": 651,
+                "delta": -27.562759305134577,
+                "length_lw": 533.3384015008339
+            },
+            "other": {
+                "n": 2298,
+                "inward": 1112,
+                "delta": 29.10977505843421,
+                "length_lw": 1103.2275080483537
+            }
+        },
+        "threshold": [
+            2
+        ],
+        "parent_levels": [
+            0,
+            0,
+            8640
+        ],
+        "technique": {
+            "explore": 8640
+        },
+        "acquisition_choices": 1,
+        "visible": 0,
+        "target": 0,
+        "parent_increase": {
+        },
+        "resolved": 8640,
+        "cycles": 37,
+        "outer": {
+            "start": 427,
+            "stop": 8483,
+            "n": 347,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 185.06640625,
+            "technique_H_end": 216.53515625,
+            "radius_max": 6.257719021144749,
+            "move_p": 0.4763611191860002,
+            "dim_p": 0.12182249470515084,
+            "worn_p": 0.2993294350599736,
+            "walk": {
+                "n": 171,
+                "inward": 115,
+                "delta": -19.373304559131398,
+                "length_lw": 82.04542375853688
+            },
+            "dim": {
+                "n": 47,
+                "inward": 46,
+                "delta": -15.98346641051059,
+                "length_lw": 22.556505213725295
+            },
+            "other": {
+                "n": 124,
+                "inward": 69,
+                "delta": -3.389838148620802,
+                "length_lw": 59.48891854481156
+            }
+        },
+        "shadow": {
+            "move_grouped": 0.49596823226190356,
+            "worn_grouped": 0.07028645272003131,
+            "move_unpriced": 0.3792185363801889,
+            "worn_unpriced": 0.26972588368263367,
+            "dim_unpriced": 0.1300096153046006
+        },
+        "groups": {
+            "link_walk": {
+                "offers": 1946,
+                "per_draw": 0.22523148148148148,
+                "prob": 0.005102282733339794,
+                "chosen": 51,
+                "mean_score": -1.0865615426849915,
+                "mean_priority": -1.0865615426849915,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 1946,
+                "chosen_with_place_H": 51,
+                "mean_place_cost": 1.1736674097630702,
+                "mean_bonus": 0.015845267219926785,
+                "mean_return_cost": 0,
+                "resolved": 51,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 51,
+                    "inward": 38,
+                    "delta": -8.9393860348044,
+                    "length_lw": 24.50454233977043
+                }
+            },
+            "bright_scan": {
+                "offers": 10382,
+                "per_draw": 1.2016203703703703,
+                "prob": 0.0969837102896863,
+                "chosen": 830,
+                "mean_score": 0.3319220415679157,
+                "mean_priority": 0.3319220415679157,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 10327,
+                "chosen_with_place_H": 825,
+                "mean_place_cost": 1.1276067147148188,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.1250481602774032,
+                "resolved": 830,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "dim_walk": {
+                "offers": 13808,
+                "per_draw": 1.598148148148148,
+                "prob": 0.12726623762206887,
+                "chosen": 1111,
+                "mean_score": 0.368152230462038,
+                "mean_priority": 0.36590573795053893,
+                "mean_learned": 0.0024288180994998937,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 13736,
+                "chosen_with_place_H": 1106,
+                "mean_place_cost": 1.1485061742222062,
+                "mean_bonus": 0.006611469578276369,
+                "mean_return_cost": 0.12595958864426418,
+                "resolved": 1111,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 1111,
+                    "inward": 651,
+                    "delta": -27.562759305134577,
+                    "length_lw": 533.3384015008339
+                }
+            },
+            "link_scan": {
+                "offers": 2300,
+                "per_draw": 0.2662037037037037,
+                "prob": 0.007551003095099408,
+                "chosen": 69,
+                "mean_score": -1.0055833333904038,
+                "mean_priority": -1.0055833333904038,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 2300,
+                "chosen_with_place_H": 69,
+                "mean_place_cost": 1.0768439332485562,
+                "mean_bonus": 0,
+                "mean_return_cost": 0,
+                "resolved": 69,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "other_scan": {
+                "offers": 27900,
+                "per_draw": 3.2291666666666665,
+                "prob": 0.09488067386994813,
+                "chosen": 854,
+                "mean_score": -0.6518008936055808,
+                "mean_priority": -0.6518008936055808,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 27772,
+                "chosen_with_place_H": 847,
+                "mean_place_cost": 1.1402478733920494,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.1339426523297491,
+                "resolved": 854,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "shape_scan": {
+                "offers": 13582,
+                "per_draw": 1.5719907407407407,
+                "prob": 0.0898578247193595,
+                "chosen": 793,
+                "mean_score": -0.068797197217842,
+                "mean_priority": -0.07843578560657118,
+                "mean_learned": 0.009638588388729141,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 13491,
+                "chosen_with_place_H": 789,
+                "mean_place_cost": 1.132081159430267,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.1339456633780003,
+                "resolved": 793,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "worn_scan": {
+                "offers": 42402,
+                "per_draw": 4.907638888888889,
+                "prob": 0.2639437205185047,
+                "chosen": 2229,
+                "mean_score": -0.1725867135106599,
+                "mean_priority": -0.1725867135106599,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 42105,
+                "chosen_with_place_H": 2203,
+                "mean_place_cost": 1.1121966836815336,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.14699188717513326,
+                "resolved": 2229,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "shape_walk": {
+                "offers": 7915,
+                "per_draw": 0.9160879629629629,
+                "prob": 0.07425443778114409,
+                "chosen": 625,
+                "mean_score": 0.1924724836073626,
+                "mean_priority": 0.18656041241032886,
+                "mean_learned": 0.006253491728727349,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 7902,
+                "chosen_with_place_H": 551,
+                "mean_place_cost": 1.2703561222712834,
+                "mean_bonus": 0.3036054422772701,
+                "mean_return_cost": 0.14962097283638662,
+                "resolved": 625,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 625,
+                    "inward": 370,
+                    "delta": -33.75821575242526,
+                    "length_lw": 300.01513055254617
+                }
+            },
+            "step": {
+                "offers": 43075,
+                "per_draw": 4.985532407407407,
+                "prob": 0.18626155123729854,
+                "chosen": 1622,
+                "mean_score": -0.5572305312081661,
+                "mean_priority": -0.6095397984096446,
+                "mean_learned": 0.05238307199150493,
+                "mean_H_cost": 1.5986180587196915e-15,
+                "mean_H": 3.197236117439383e-15,
+                "max_H": 8.881784197001252e-15,
+                "priced": 42775,
+                "chosen_with_place_H": 1612,
+                "mean_place_cost": 1.1318865527856397,
+                "mean_bonus": 0.026961180990174784,
+                "mean_return_cost": 0.13836912362159026,
+                "resolved": 1622,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 1622,
+                    "inward": 704,
+                    "delta": 71.80737684566411,
+                    "length_lw": 778.7078351560342
+                }
+            },
+            "other_walk": {
+                "offers": 3,
+                "per_draw": 0.00034722222222222224,
+                "prob": 4.156816802555324e-5,
+                "chosen": 0,
+                "mean_score": 0.6295953459694856,
+                "mean_priority": 0.6295953459694856,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 3,
+                "chosen_with_place_H": 0,
+                "mean_place_cost": 1.0138512653794132,
+                "mean_bonus": 0.4325819750544723,
+                "mean_return_cost": 0.16666666666666666,
+                "resolved": 0,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "survey": {
+                "offers": 8640,
+                "per_draw": 1,
+                "prob": 0.05385698996552519,
+                "chosen": 456,
+                "mean_score": -0.1725703813991569,
+                "mean_priority": -0.1725703813991569,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 8580,
+                "chosen_with_place_H": 453,
+                "mean_place_cost": 1.1118576016276798,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.14736689814814816,
+                "resolved": 456,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            }
+        }
+    },
+    "by_time": [
+        {
+            "start": 0,
+            "stop": 59,
+            "n": 60,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 183.3984375,
+            "technique_H_end": 183.62890625,
+            "radius_max": 2.3691032975517587,
+            "move_p": 0.3455451561789557,
+            "dim_p": 0.09701077054738763,
+            "worn_p": 0.33892128601623367,
+            "walk": {
+                "n": 15,
+                "inward": 8,
+                "delta": 0.8974734839146372,
+                "length_lw": 7.240698402283787
+            },
+            "dim": {
+                "n": 5,
+                "inward": 1,
+                "delta": 0.8029860187549462,
+                "length_lw": 2.4135276560853347
+            },
+            "other": {
+                "n": 10,
+                "inward": 7,
+                "delta": 0.09448746515969098,
+                "length_lw": 4.827170746198453
+            }
+        },
+        {
+            "start": 60,
+            "stop": 1799,
+            "n": 1740,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 183.6328125,
+            "technique_H_end": 190.42578125,
+            "radius_max": 4.747781866602597,
+            "move_p": 0.37781918293986294,
+            "dim_p": 0.12117089803052083,
+            "worn_p": 0.2678033432127098,
+            "walk": {
+                "n": 664,
+                "inward": 341,
+                "delta": 1.9689387771387428,
+                "length_lw": 320.1649736725645
+            },
+            "dim": {
+                "n": 213,
+                "inward": 121,
+                "delta": -3.94052511516449,
+                "length_lw": 102.70033107978671
+            },
+            "other": {
+                "n": 451,
+                "inward": 220,
+                "delta": 5.909463892303229,
+                "length_lw": 217.4646425927777
+            }
+        },
+        {
+            "start": 1800,
+            "stop": 3599,
+            "n": 1800,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 190.4296875,
+            "technique_H_end": 197.45703125,
+            "radius_max": 5.517074976112995,
+            "move_p": 0.4037395870502901,
+            "dim_p": 0.1310165768645416,
+            "worn_p": 0.2528100403803095,
+            "walk": {
+                "n": 738,
+                "inward": 385,
+                "delta": -2.637189833014718,
+                "length_lw": 355.04460300690306
+            },
+            "dim": {
+                "n": 231,
+                "inward": 142,
+                "delta": -8.394888462302713,
+                "length_lw": 111.12860977015698
+            },
+            "other": {
+                "n": 507,
+                "inward": 243,
+                "delta": 5.757698629287994,
+                "length_lw": 243.91599323674615
+            }
+        },
+        {
+            "start": 3600,
+            "stop": 5399,
+            "n": 1800,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 197.4609375,
+            "technique_H_end": 204.48828125,
+            "radius_max": 6.257719021144749,
+            "move_p": 0.396155243599503,
+            "dim_p": 0.12702113370555734,
+            "worn_p": 0.265436096151697,
+            "walk": {
+                "n": 711,
+                "inward": 380,
+                "delta": 2.004606805927052,
+                "length_lw": 341.2582551535991
+            },
+            "dim": {
+                "n": 233,
+                "inward": 140,
+                "delta": -5.397665215824951,
+                "length_lw": 111.82697284994278
+            },
+            "other": {
+                "n": 478,
+                "inward": 240,
+                "delta": 7.402272021752012,
+                "length_lw": 229.43128230365645
+            }
+        },
+        {
+            "start": 5400,
+            "stop": 7199,
+            "n": 1800,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 204.4921875,
+            "technique_H_end": 211.51953125,
+            "radius_max": 4.631674200587995,
+            "move_p": 0.38852276540311204,
+            "dim_p": 0.13210751520878858,
+            "worn_p": 0.2683225237458089,
+            "walk": {
+                "n": 704,
+                "inward": 359,
+                "delta": -1.202687400356391,
+                "length_lw": 337.1261309628311
+            },
+            "dim": {
+                "n": 254,
+                "inward": 147,
+                "delta": -7.672107321859817,
+                "length_lw": 121.64056002285085
+            },
+            "other": {
+                "n": 450,
+                "inward": 212,
+                "delta": 6.469419921503424,
+                "length_lw": 215.48557093998028
+            }
+        },
+        {
+            "start": 7200,
+            "stop": 8639,
+            "n": 1440,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 211.5234375,
+            "technique_H_end": 217.14453125,
+            "radius_max": 5.5019680122542045,
+            "move_p": 0.4011052426253381,
+            "dim_p": 0.12545894294911678,
+            "worn_p": 0.2627340711310576,
+            "walk": {
+                "n": 577,
+                "inward": 290,
+                "delta": 0.5158739196903448,
+                "length_lw": 275.73124835100316
+            },
+            "dim": {
+                "n": 175,
+                "inward": 100,
+                "delta": -2.96055920873758,
+                "length_lw": 83.62840012201123
+            },
+            "other": {
+                "n": 402,
+                "inward": 190,
+                "delta": 3.4764331284279226,
+                "length_lw": 192.10284822899163
+            }
+        },
+        null
+    ],
+    "exploration": {
+        "all": {
+            "start": 60,
+            "stop": 8639,
+            "n": 8580,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 183.6328125,
+            "technique_H_end": 217.14453125,
+            "radius_max": 6.257719021144749,
+            "move_p": 0.39325741265630293,
+            "dim_p": 0.1274778143148988,
+            "worn_p": 0.2634194018786604,
+            "walk": {
+                "n": 3394,
+                "inward": 1755,
+                "delta": 0.6495422693850306,
+                "length_lw": 1629.3252111469037
+            },
+            "dim": {
+                "n": 1106,
+                "inward": 650,
+                "delta": -28.36574532388952,
+                "length_lw": 530.9248738447487
+            },
+            "other": {
+                "n": 2288,
+                "inward": 1105,
+                "delta": 29.015287593274522,
+                "length_lw": 1098.4003373021546
+            }
+        },
+        "threshold": [
+            2
+        ],
+        "parent_levels": [
+            0,
+            0,
+            8580
+        ],
+        "technique": {
+            "explore": 8580
+        },
+        "acquisition_choices": 1,
+        "visible": 0,
+        "target": 0,
+        "parent_increase": {
+        },
+        "resolved": 8580,
+        "cycles": 37,
+        "outer": {
+            "start": 427,
+            "stop": 8483,
+            "n": 347,
+            "parent_start": 6.142502071254636,
+            "parent_end": 6.142502071254636,
+            "technique_H_start": 185.06640625,
+            "technique_H_end": 216.53515625,
+            "radius_max": 6.257719021144749,
+            "move_p": 0.4763611191860002,
+            "dim_p": 0.12182249470515084,
+            "worn_p": 0.2993294350599736,
+            "walk": {
+                "n": 171,
+                "inward": 115,
+                "delta": -19.373304559131398,
+                "length_lw": 82.04542375853688
+            },
+            "dim": {
+                "n": 47,
+                "inward": 46,
+                "delta": -15.98346641051059,
+                "length_lw": 22.556505213725295
+            },
+            "other": {
+                "n": 124,
+                "inward": 69,
+                "delta": -3.389838148620802,
+                "length_lw": 59.48891854481156
+            }
+        },
+        "shadow": {
+            "move_grouped": 0.4961208986795997,
+            "worn_grouped": 0.07008577694167263,
+            "move_unpriced": 0.3794540145634142,
+            "worn_unpriced": 0.269241999750231,
+            "dim_unpriced": 0.13024037645674896
+        },
+        "groups": {
+            "link_walk": {
+                "offers": 1946,
+                "per_draw": 0.2268065268065268,
+                "prob": 0.005137963032174338,
+                "chosen": 51,
+                "mean_score": -1.0865615426849915,
+                "mean_priority": -1.0865615426849915,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 1946,
+                "chosen_with_place_H": 51,
+                "mean_place_cost": 1.1736674097630702,
+                "mean_bonus": 0.015845267219926785,
+                "mean_return_cost": 0,
+                "resolved": 51,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 51,
+                    "inward": 38,
+                    "delta": -8.9393860348044,
+                    "length_lw": 24.50454233977043
+                }
+            },
+            "bright_scan": {
+                "offers": 10327,
+                "per_draw": 1.2036130536130536,
+                "prob": 0.09708772929884059,
+                "chosen": 825,
+                "mean_score": 0.32532151666175096,
+                "mean_priority": 0.32532151666175096,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 10327,
+                "chosen_with_place_H": 825,
+                "mean_place_cost": 1.133612173154764,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.12571414738065265,
+                "resolved": 825,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "dim_walk": {
+                "offers": 13736,
+                "per_draw": 1.6009324009324009,
+                "prob": 0.12747781431489885,
+                "chosen": 1106,
+                "mean_score": 0.36151357684584434,
+                "mean_priority": 0.3592600223086237,
+                "mean_learned": 0.002436835821372842,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 13736,
+                "chosen_with_place_H": 1106,
+                "mean_place_cost": 1.1545262997714192,
+                "mean_bonus": 0.006646124922600474,
+                "mean_return_cost": 0.12661983110075714,
+                "resolved": 1106,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 1106,
+                    "inward": 650,
+                    "delta": -28.36574532388952,
+                    "length_lw": 530.9248738447487
+                }
+            },
+            "link_scan": {
+                "offers": 2300,
+                "per_draw": 0.2680652680652681,
+                "prob": 0.007603807312547656,
+                "chosen": 69,
+                "mean_score": -1.0055833333904038,
+                "mean_priority": -1.0055833333904038,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 2300,
+                "chosen_with_place_H": 69,
+                "mean_place_cost": 1.0768439332485562,
+                "mean_bonus": 0,
+                "mean_return_cost": 0,
+                "resolved": 69,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "other_scan": {
+                "offers": 27772,
+                "per_draw": 3.2368298368298367,
+                "prob": 0.0950560467273332,
+                "chosen": 847,
+                "mean_score": -0.6576179709195432,
+                "mean_priority": -0.6576179709195432,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 27772,
+                "chosen_with_place_H": 847,
+                "mean_place_cost": 1.1455032287065452,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.13455998847760334,
+                "resolved": 847,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "shape_scan": {
+                "offers": 13491,
+                "per_draw": 1.5723776223776225,
+                "prob": 0.08982222744391095,
+                "chosen": 789,
+                "mean_score": -0.07665379297596808,
+                "mean_priority": -0.08622782259992155,
+                "mean_learned": 0.009574029623953418,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 13491,
+                "chosen_with_place_H": 789,
+                "mean_place_cost": 1.1397173157943734,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.1348491586983915,
+                "resolved": 789,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "worn_scan": {
+                "offers": 42105,
+                "per_draw": 4.9073426573426575,
+                "prob": 0.2634194018786605,
+                "chosen": 2203,
+                "mean_score": -0.18136055633385273,
+                "mean_priority": -0.18136055633385273,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 42105,
+                "chosen_with_place_H": 2203,
+                "mean_place_cost": 1.1200418900715923,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.1480287376796105,
+                "resolved": 2203,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "shape_walk": {
+                "offers": 7902,
+                "per_draw": 0.920979020979021,
+                "prob": 0.07466948376721583,
+                "chosen": 625,
+                "mean_score": 0.19034215448504718,
+                "mean_priority": 0.1844326469791947,
+                "mean_learned": 0.0062514897266010136,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 7902,
+                "chosen_with_place_H": 551,
+                "mean_place_cost": 1.2724460526167058,
+                "mean_bonus": 0.3041049197196397,
+                "mean_return_cost": 0.14986712224753226,
+                "resolved": 625,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 625,
+                    "inward": 370,
+                    "delta": -33.75821575242526,
+                    "length_lw": 300.01513055254617
+                }
+            },
+            "step": {
+                "offers": 42775,
+                "per_draw": 4.985431235431236,
+                "prob": 0.18593029268749867,
+                "chosen": 1612,
+                "mean_score": -0.5659508931172308,
+                "mean_priority": -0.6182596141777413,
+                "mean_learned": 0.05238304347618308,
+                "mean_H_cost": 1.5986173356566368e-15,
+                "mean_H": 3.1972346713132736e-15,
+                "max_H": 8.881784197001252e-15,
+                "priced": 42775,
+                "chosen_with_place_H": 1612,
+                "mean_place_cost": 1.139824973962394,
+                "mean_bonus": 0.02715027168092996,
+                "mean_return_cost": 0.1393395675043834,
+                "resolved": 1612,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 1612,
+                    "inward": 697,
+                    "delta": 71.71288938050442,
+                    "length_lw": 773.8806644098358
+                }
+            },
+            "other_walk": {
+                "offers": 3,
+                "per_draw": 0.00034965034965034965,
+                "prob": 4.1858854515242424e-5,
+                "chosen": 0,
+                "mean_score": 0.6295953459694856,
+                "mean_priority": 0.6295953459694856,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 3,
+                "chosen_with_place_H": 0,
+                "mean_place_cost": 1.0138512653794132,
+                "mean_bonus": 0.4325819750544723,
+                "mean_return_cost": 0.16666666666666666,
+                "resolved": 0,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            },
+            "survey": {
+                "offers": 8580,
+                "per_draw": 1,
+                "prob": 0.053753374682404355,
+                "chosen": 453,
+                "mean_score": -0.181268500149208,
+                "mean_priority": -0.181268500149208,
+                "mean_learned": 0,
+                "mean_H_cost": 0,
+                "mean_H": 0,
+                "max_H": 0,
+                "priced": 8580,
+                "chosen_with_place_H": 453,
+                "mean_place_cost": 1.1196328296110902,
+                "mean_bonus": 0,
+                "mean_return_cost": 0.1483974358974359,
+                "resolved": 453,
+                "forecast": 0,
+                "H_changed": 0,
+                "walk": {
+                    "n": 0,
+                    "inward": 0,
+                    "delta": 0,
+                    "length_lw": 0
+                }
+            }
+        }
+    },
+    "controls": {
+        "seconds": 1200,
+        "arms": {
+            "normal": {
+                "radius_max": 4.747781866602597,
+                "outside_s": 0,
+                "first_outside_after": null,
+                "worn": 321,
+                "dim_walk": 143,
+                "walk": 462,
+                "picked": 0,
+                "filtered": 0,
+                "grouped": 0
+            },
+            "group_worn": {
+                "radius_max": 13.55166959287672,
+                "outside_s": 83,
+                "first_outside_after": 343,
+                "worn": 105,
+                "dim_walk": 186,
+                "walk": 646,
+                "picked": 0,
+                "filtered": 0,
+                "grouped": 1129
+            },
+            "no_dim": {
+                "radius_max": 33.83273866482081,
+                "outside_s": 575,
+                "first_outside_after": 466,
+                "worn": 293,
+                "dim_walk": 5,
+                "walk": 589,
+                "picked": 0,
+                "filtered": 1020,
+                "grouped": 0
+            },
+            "both": {
+                "radius_max": 54.827705902976795,
+                "outside_s": 839,
+                "first_outside_after": 207,
+                "worn": 82,
+                "dim_walk": 5,
+                "walk": 783,
+                "picked": 0,
+                "filtered": 609,
+                "grouped": 657
+            }
+        }
+    }
+}
