@@ -49,18 +49,27 @@ function prepare_forage_day!(forage::IslandForage,day;acorn_decay=nothing)
     day==vegetation.day && return
     day==vegetation.day+1 || throw(ArgumentError("skipped a climate day"))
     acorn_decay===nothing && prepare_forage_day!(forage.acorns,day)
+    sky=advance_island_meadow!(forage,forage.world.grass,day)
+    acorn_decay===nothing || age_acorns!(forage.acorns,acorn_decay,vegetation,sky)
+    forage.world.grown=forage.grown
+end
+
+# The no-deer lookahead experiment supplies private vegetation, grass and
+# running totals. Keep the same draw order and per-cell accumulation here.
+function advance_island_meadow!(forage,grass,day)
+    vegetation=forage.vegetation
+    day==vegetation.day+1 || throw(ArgumentError("skipped a meadow day"))
     forage.exposed=(0.,0.,0.)
     # Draw the same sky once for grass, soil and any ageing acorns.
     sky=vegetation_sky!(vegetation.clouds,vegetation.map,day,vegetation.rng)
     apply_sky!(vegetation,sky,vegetation.clouds,function(k,weather,update)
         stock=available_grass(update.cell)
-        forage.world.grass[k]=sum(stock)
+        grass[k]=sum(stock)
         forage.exposed=forage.exposed.+Tuple(stock)
         forage.grown+=update.growth
         forage.decayed+=update.decayed
     end)
-    acorn_decay===nothing || age_acorns!(forage.acorns,acorn_decay,vegetation,sky)
-    forage.world.grown=forage.grown
+    sky
 end
 
 function remaining_meadow(cell,remaining_exposed)

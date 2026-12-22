@@ -1,0 +1,143 @@
+{
+    "hashes": [
+        "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+        "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+    ],
+    "day": 501,
+    "seed": 20261007,
+    "actors": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+    ],
+    "deer": false,
+    "human_cpu": 2,
+    "worker_cpu": 6,
+    "human_class": 1,
+    "worker_class": 0,
+    "julia": "1.13.1",
+    "gc_threads": 1,
+    "blas_threads": 1,
+    "ticks": 17280,
+    "events": 34146,
+    "cells": 4194304,
+    "world_fields": [
+        "grass",
+        "vegetation",
+        "growth",
+        "weather_rng",
+        "clouds",
+        "acorns",
+        "stock",
+        "herd_rng"
+    ],
+    "people": {
+        "npc_b": {
+            "rest": 8636,
+            "walk": 3412,
+            "scan": 5232
+        },
+        "npc_a": {
+            "rest": 8583,
+            "walk": 5375,
+            "scan": 3322
+        },
+        "npc_d": {
+            "rest": 8524,
+            "eat": 1,
+            "walk": 4907,
+            "pickup": 1,
+            "scan": 3847
+        },
+        "npc_c": {
+            "rest": 6131,
+            "eat": 3,
+            "walk": 5376,
+            "retrieve": 3,
+            "scan": 5767
+        }
+    },
+    "rows": [
+        {
+            "mode": "serial",
+            "human_cpu": 2,
+            "worker_cpu": null,
+            "total_s": 192.0109336,
+            "day501_s": 185.7348598,
+            "to_orientation_s": 6.6156634,
+            "start_worker_s": 2.0e-7,
+            "from_orientation_s": 179.1191964,
+            "wait_s": 1.1e-6,
+            "report_s": 0.1792011,
+            "dawn502_s": 6.0968716,
+            "human_thread_cpu_s": 187.59375,
+            "compile_s": 4.5816529,
+            "worker_s": 0,
+            "overlap_s": 0,
+            "worker_cpu_s": 0,
+            "gc_s": 12.1027678,
+            "bytes": 123279485956
+        },
+        {
+            "mode": "ahead",
+            "human_cpu": 2,
+            "worker_cpu": 6,
+            "total_s": 189.3100746,
+            "day501_s": 189.1389971,
+            "to_orientation_s": 7.2847585,
+            "start_worker_s": 0.154938,
+            "from_orientation_s": 181.8542386,
+            "wait_s": 9.6e-6,
+            "report_s": 0.0043234,
+            "dawn502_s": 0.1667445,
+            "human_thread_cpu_s": 182.203125,
+            "compile_s": 0.0040397,
+            "worker_s": 11.3547334,
+            "overlap_s": 11.3547334,
+            "worker_cpu_s": 8.953125,
+            "gc_s": 14.6320282,
+            "bytes": 123070714611
+        },
+        {
+            "mode": "ahead",
+            "human_cpu": 2,
+            "worker_cpu": 6,
+            "total_s": 188.6517631,
+            "day501_s": 188.5010128,
+            "to_orientation_s": 6.4479663,
+            "start_worker_s": 0.0856379,
+            "from_orientation_s": 182.0530465,
+            "wait_s": 2.2e-6,
+            "report_s": 0.004597,
+            "dawn502_s": 0.1461511,
+            "human_thread_cpu_s": 181.625,
+            "compile_s": 0,
+            "worker_s": 12.3198858,
+            "overlap_s": 12.3198858,
+            "worker_cpu_s": 9.609375,
+            "gc_s": 14.2639841,
+            "bytes": 123070421654
+        },
+        {
+            "mode": "serial",
+            "human_cpu": 2,
+            "worker_cpu": null,
+            "total_s": 190.5125084,
+            "day501_s": 184.1434261,
+            "to_orientation_s": 6.4561119,
+            "start_worker_s": 1.0e-7,
+            "from_orientation_s": 177.6873142,
+            "wait_s": 1.2e-6,
+            "report_s": 0.003935,
+            "dawn502_s": 6.3651461,
+            "human_thread_cpu_s": 184.578125,
+            "compile_s": 0,
+            "worker_s": 0,
+            "overlap_s": 0,
+            "worker_cpu_s": 0,
+            "gc_s": 13.2546878,
+            "bytes": 122869262696
+        }
+    ]
+}
