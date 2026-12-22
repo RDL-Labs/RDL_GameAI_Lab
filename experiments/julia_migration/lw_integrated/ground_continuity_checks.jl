@@ -31,7 +31,11 @@ link(before,after;forward=0.,yaw=0.)=D("actor"=>"a","source"=>"ob:$before:a","be
  for t in 6:80;update_ground!(s,band_view(t*1_000_000),link((t-1)*1_000_000,t*1_000_000));end
  @test all(length(m["links"])<=16 && length(m["points"])<=32 && length(m["sources"])<=16 for m in s["models"])
  loop=BasicLoop("food");plan=choose_method!(loop,ground_proposals(s,safe),"trial")
+ # Boolean evidence alone carries no forecast residual.
  resolve_method!(loop,"trial",false,false)
+ @test loop.methods[plan["method"]].H==0 && loop.H==0
+ choose_method!(loop,ground_proposals(s,safe),"forecast")
+ resolve_method!(loop,"forecast",false,false;method_forecast=(1.,0.),goal_forecast=(1.,0.))
  @test loop.methods[plan["method"]].H==1 && loop.H==1
 end
 @testset "unsupported ground is not failure" begin
@@ -50,13 +54,15 @@ end
  @test ground_extension_result(nothing,"ground_1","performed",true)===nothing
  loop=BasicLoop("food")
  candidate=D("method"=>"ground_1","priority"=>1.,"question"=>"ground_extension","action"=>"walk")
- choose_method!(loop,[candidate],"first");resolve_method!(loop,"first",false,false)
+ choose_method!(loop,[candidate],"first")
+ resolve_method!(loop,"first",false,false;method_forecast=(1.,0.),goal_forecast=(1.,0.))
  choose_method!(loop,[candidate],"second")
  value=ground_extension_result(state,"ground_1","performed",true)
- resolve_method!(loop,"second",value,false)
+ # The parent has a shortfall, but the band lost visual support.
+ resolve_method!(loop,"second",value,false;goal_forecast=(1.,0.))
  @test loop.methods["ground_1"].H==1 && loop.H==2
  @test last(loop.events).E===nothing && last(loop.events).goal_E==1
- @test !resolve_method!(loop,"second",value,false)
+ @test !resolve_method!(loop,"second",value,false;goal_forecast=(1.,0.))
 end
 @testset "paths compete for either movement purpose" begin
  s=ground_memory("a");update_ground!(s,band_view(0),nothing)
