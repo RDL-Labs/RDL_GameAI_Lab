@@ -1,0 +1,2199 @@
+{
+    "hashes": [
+        "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+        "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+    ],
+    "features": {
+        "daily_delivery_enabled": false,
+        "embedded_rest_enabled": false,
+        "body_purpose": true,
+        "hunger_forecast": true,
+        "acorn_quest": false,
+        "provision_enabled": false,
+        "camp_calls": false,
+        "fishing_enabled": false,
+        "capacity_enabled": false,
+        "relations": false
+    },
+    "home": [
+        0,
+        6
+    ],
+    "range": 60,
+    "original": {
+        "actions": {
+            "eat": 1,
+            "walk": 3117,
+            "retrieve": 1,
+            "thinking_wait": 12053,
+            "scan": 2108
+        },
+        "food_walk": 2902,
+        "max_home_walk": 215,
+        "min_wait": 6314,
+        "end_position": [
+            -56.01551280121545,
+            25.809090493680785
+        ],
+        "end_distance": 59.41496226179031,
+        "blockers": [
+            {
+                "circle": [
+                    -55,
+                    25,
+                    0.43
+                ],
+                "first_hit": 1.1569182035802443
+            }
+        ],
+        "side_blocked": [
+            true,
+            false
+        ]
+    },
+    "scan_control": {
+        "n": 6,
+        "method_H": 0,
+        "next_action": "scan",
+        "uncertainty": 4.1806
+    },
+    "runs": [
+        {
+            "i": 1,
+            "max_radius": 80.42655003162282,
+            "food_trips": 1,
+            "food_returns": 1,
+            "picked": 0,
+            "end_distance": 1.0000000000000002,
+            "first_home_sec": 8675,
+            "arrival_sec": 10974,
+            "last_walk_sec": 10974,
+            "first_home": {
+                "sec": 8675,
+                "observed_sec": 8641,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "range",
+                "H": 0,
+                "p_walk": 0.0719026849571131,
+                "camp": null
+            },
+            "first_seen": {
+                "sec": 10682,
+                "observed_sec": 10679,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0.4558823529412024,
+                "p_walk": 0.29362713658794887,
+                "camp": null
+            },
+            "first_fire": null,
+            "pre_sight": {
+                "from": 8675,
+                "until": 10682,
+                "origin": [
+                    -37.97366307352855,
+                    56.49266696991161
+                ],
+                "finish": [
+                    -37.93058634339006,
+                    51.99375507095761
+                ],
+                "start_distance": 63.17838637505922,
+                "end_distance": 59.61673327079074,
+                "toward": 30,
+                "min_distance": 59.61673327079074,
+                "path_length": 24.41202726603027,
+                "waits": 1523,
+                "walks": 49,
+                "continued": 20,
+                "scans": 435,
+                "blocked": 0,
+                "home_replies": 464,
+                "sight": {
+                    "range": 464
+                },
+                "camp_scans": 411,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 411
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 10
+                    },
+                    {
+                        "method": "survey",
+                        "n": 9
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 5
+                    }
+                ],
+                "delay_p95": 6,
+                "H": [
+                    0,
+                    0.4558823529412024,
+                    0.4558823529412024
+                ],
+                "samples": 464,
+                "walk_absent": 0,
+                "mean_p_walk": 0.07469770931196766
+            },
+            "after_fire": null,
+            "longest_still": {
+                "from": 10285,
+                "until": 10529,
+                "origin": [
+                    -37.45788953771605,
+                    54.27402452346616
+                ],
+                "finish": [
+                    -37.45788953771605,
+                    54.27402452346616
+                ],
+                "start_distance": 61.10216798372992,
+                "end_distance": 61.10216798372992,
+                "toward": 0,
+                "min_distance": 61.10216798372992,
+                "path_length": 0,
+                "waits": 183,
+                "walks": 0,
+                "continued": 0,
+                "scans": 61,
+                "blocked": 0,
+                "home_replies": 61,
+                "sight": {
+                    "range": 61
+                },
+                "camp_scans": 58,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 58
+                    },
+                    {
+                        "method": "survey",
+                        "n": 2
+                    },
+                    {
+                        "method": "mb_recheck:home:8ce413964b7f759b",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 4,
+                "H": [
+                    0.4558823529412024,
+                    0.4558823529412024,
+                    0.4558823529412024
+                ],
+                "samples": 61,
+                "walk_absent": 0,
+                "mean_p_walk": 0.06337939221734322
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 10975,
+                "origin": [
+                    -38.207507428838504,
+                    56.052729545605075
+                ],
+                "finish": [
+                    -0.6552471654277721,
+                    6.755414556517724
+                ],
+                "start_distance": 62.968955516907194,
+                "end_distance": 1.0000000000000002,
+                "toward": 149,
+                "min_distance": 1.0000000000000002,
+                "path_length": 83.99275881552997,
+                "waits": 1712,
+                "walks": 169,
+                "continued": 77,
+                "scans": 454,
+                "blocked": 0,
+                "home_replies": 545,
+                "sight": {
+                    "seen": 74,
+                    "behind": 7,
+                    "range": 464
+                },
+                "camp_scans": 424,
+                "camp_walks": 37,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 461
+                    },
+                    {
+                        "method": "survey",
+                        "n": 11
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 10
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 10
+                    }
+                ],
+                "delay_p95": 6,
+                "H": [
+                    0,
+                    0.4558823529412024,
+                    0.4558823529412024
+                ],
+                "samples": 545,
+                "walk_absent": 0,
+                "mean_p_walk": 0.17532040600545484
+            },
+            "night": null,
+            "others_asleep": null
+        },
+        {
+            "i": 2,
+            "max_radius": 80.22328270579335,
+            "food_trips": 2,
+            "food_returns": 2,
+            "picked": 0,
+            "end_distance": 1.094177859958992,
+            "first_home_sec": 8645,
+            "arrival_sec": 9102,
+            "last_walk_sec": 9102,
+            "first_home": {
+                "sec": 8645,
+                "observed_sec": 8643,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.30328922182437384,
+                "camp": null
+            },
+            "first_seen": {
+                "sec": 8645,
+                "observed_sec": 8643,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.30328922182437384,
+                "camp": null
+            },
+            "first_fire": null,
+            "pre_sight": null,
+            "after_fire": null,
+            "longest_still": {
+                "from": 8903,
+                "until": 8950,
+                "origin": [
+                    -27.003425595668205,
+                    17.807841543585486
+                ],
+                "finish": [
+                    -27.003425595668205,
+                    17.807841543585486
+                ],
+                "start_distance": 29.472192246577315,
+                "end_distance": 29.472192246577315,
+                "toward": 0,
+                "min_distance": 29.472192246577315,
+                "path_length": 0,
+                "waits": 47,
+                "walks": 0,
+                "continued": 0,
+                "scans": 0,
+                "blocked": 0,
+                "home_replies": 0,
+                "sight": {
+                },
+                "camp_scans": 0,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                ],
+                "delay_p95": null,
+                "H": null,
+                "samples": 0,
+                "walk_absent": 0,
+                "mean_p_walk": null
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 9103,
+                "origin": [
+                    -54.376191343552,
+                    29.785797095380993
+                ],
+                "finish": [
+                    -1.0025229946462977,
+                    6.438375221049113
+                ],
+                "start_distance": 59.35094210282777,
+                "end_distance": 1.094177859958992,
+                "toward": 118,
+                "min_distance": 1.094177859958992,
+                "path_length": 58.75035223739112,
+                "waits": 295,
+                "walks": 118,
+                "continued": 57,
+                "scans": 50,
+                "blocked": 0,
+                "home_replies": 110,
+                "sight": {
+                    "seen": 88,
+                    "behind": 22
+                },
+                "camp_scans": 36,
+                "camp_walks": 34,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 70
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 12
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 8
+                    },
+                    {
+                        "method": "step_45",
+                        "n": 8
+                    }
+                ],
+                "delay_p95": 5,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 110,
+                "walk_absent": 0,
+                "mean_p_walk": 0.5585943048757153
+            },
+            "night": null,
+            "others_asleep": null
+        },
+        {
+            "i": 3,
+            "max_radius": 71.43180307605279,
+            "food_trips": 1,
+            "food_returns": 1,
+            "picked": 0,
+            "end_distance": 0.5791838461877594,
+            "first_home_sec": 8643,
+            "arrival_sec": 8784,
+            "last_walk_sec": 8784,
+            "first_home": {
+                "sec": 8643,
+                "observed_sec": 8641,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "behind",
+                "H": 0,
+                "p_walk": 0.07191040889706081,
+                "camp": null
+            },
+            "first_seen": {
+                "sec": 8658,
+                "observed_sec": 8656,
+                "action": "walk",
+                "method": "step_0",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.9869569564437526,
+                "camp": null
+            },
+            "first_fire": null,
+            "pre_sight": {
+                "from": 8643,
+                "until": 8658,
+                "origin": [
+                    -25.478380908868033,
+                    32.19052328208709
+                ],
+                "finish": [
+                    -24.02660958563566,
+                    30.83748489987279
+                ],
+                "start_distance": 36.53890260430541,
+                "end_distance": 34.55688967965677,
+                "toward": 4,
+                "min_distance": 34.55688967965677,
+                "path_length": 1.991717006180564,
+                "waits": 10,
+                "walks": 4,
+                "continued": 0,
+                "scans": 1,
+                "blocked": 0,
+                "home_replies": 5,
+                "sight": {
+                    "behind": 1,
+                    "occluded": 4
+                },
+                "camp_scans": 1,
+                "camp_walks": 4,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 5
+                    }
+                ],
+                "delay_p95": 2,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 5,
+                "walk_absent": 0,
+                "mean_p_walk": 0.8002115501388521
+            },
+            "after_fire": null,
+            "longest_still": {
+                "from": 8640,
+                "until": 8646,
+                "origin": [
+                    -25.478380908868033,
+                    32.19052328208709
+                ],
+                "finish": [
+                    -25.478380908868033,
+                    32.19052328208709
+                ],
+                "start_distance": 36.53890260430541,
+                "end_distance": 36.53890260430541,
+                "toward": 0,
+                "min_distance": 36.53890260430541,
+                "path_length": 0,
+                "waits": 4,
+                "walks": 0,
+                "continued": 0,
+                "scans": 2,
+                "blocked": 0,
+                "home_replies": 1,
+                "sight": {
+                    "behind": 1
+                },
+                "camp_scans": 1,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 2,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 1,
+                "walk_absent": 0,
+                "mean_p_walk": 0.07191040889706081
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 8785,
+                "origin": [
+                    -25.478380908868033,
+                    32.19052328208709
+                ],
+                "finish": [
+                    -0.7016725995929978,
+                    6.817137354512742
+                ],
+                "start_distance": 36.53890260430541,
+                "end_distance": 1.0770598373162363,
+                "toward": 72,
+                "min_distance": 1.0770598373162363,
+                "path_length": 35.848973371666965,
+                "waits": 70,
+                "walks": 72,
+                "continued": 29,
+                "scans": 3,
+                "blocked": 0,
+                "home_replies": 45,
+                "sight": {
+                    "behind": 1,
+                    "seen": 40,
+                    "occluded": 4
+                },
+                "camp_scans": 1,
+                "camp_walks": 31,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 32
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 6
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 3
+                    },
+                    {
+                        "method": "step_90",
+                        "n": 3
+                    }
+                ],
+                "delay_p95": 3,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 45,
+                "walk_absent": 0,
+                "mean_p_walk": 0.9662869908967536
+            },
+            "night": null,
+            "others_asleep": null
+        },
+        {
+            "i": 4,
+            "max_radius": 40.10209593743638,
+            "food_trips": 4,
+            "food_returns": 4,
+            "picked": 0,
+            "end_distance": 0.9488997916387777,
+            "first_home_sec": 8645,
+            "arrival_sec": 8666,
+            "last_walk_sec": 8666,
+            "first_home": {
+                "sec": 8645,
+                "observed_sec": 8640,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "behind",
+                "H": 0,
+                "p_walk": 0.2312322755700034,
+                "camp": null
+            },
+            "first_seen": {
+                "sec": 8650,
+                "observed_sec": 8646,
+                "action": "walk",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.986915633235128,
+                "camp": null
+            },
+            "first_fire": null,
+            "pre_sight": {
+                "from": 8645,
+                "until": 8650,
+                "origin": [
+                    -1.3880561760556518,
+                    0.23018299612136173
+                ],
+                "finish": [
+                    -1.3880561760556518,
+                    0.23018299612136173
+                ],
+                "start_distance": 5.934432424936129,
+                "end_distance": 5.934432424936129,
+                "toward": 0,
+                "min_distance": 5.934432424936129,
+                "path_length": 0,
+                "waits": 4,
+                "walks": 0,
+                "continued": 0,
+                "scans": 1,
+                "blocked": 0,
+                "home_replies": 1,
+                "sight": {
+                    "behind": 1
+                },
+                "camp_scans": 1,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 5,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 1,
+                "walk_absent": 0,
+                "mean_p_walk": 0.2312322755700034
+            },
+            "after_fire": null,
+            "longest_still": {
+                "from": 8640,
+                "until": 8650,
+                "origin": [
+                    -1.3880561760556518,
+                    0.23018299612136173
+                ],
+                "finish": [
+                    -1.3880561760556518,
+                    0.23018299612136173
+                ],
+                "start_distance": 5.934432424936129,
+                "end_distance": 5.934432424936129,
+                "toward": 0,
+                "min_distance": 5.934432424936129,
+                "path_length": 0,
+                "waits": 9,
+                "walks": 0,
+                "continued": 0,
+                "scans": 1,
+                "blocked": 0,
+                "home_replies": 1,
+                "sight": {
+                    "behind": 1
+                },
+                "camp_scans": 1,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 5,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 1,
+                "walk_absent": 0,
+                "mean_p_walk": 0.2312322755700034
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 8667,
+                "origin": [
+                    -1.3880561760556518,
+                    0.23018299612136173
+                ],
+                "finish": [
+                    -0.22194645113956357,
+                    5.0774217716645005
+                ],
+                "start_distance": 5.934432424936129,
+                "end_distance": 0.9488997916387777,
+                "toward": 10,
+                "min_distance": 0.9488997916387777,
+                "path_length": 4.985532633297351,
+                "waits": 16,
+                "walks": 10,
+                "continued": 4,
+                "scans": 1,
+                "blocked": 0,
+                "home_replies": 7,
+                "sight": {
+                    "behind": 1,
+                    "seen": 6
+                },
+                "camp_scans": 1,
+                "camp_walks": 5,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 6
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 5,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 7,
+                "walk_absent": 0,
+                "mean_p_walk": 0.8791839852896357
+            },
+            "night": null,
+            "others_asleep": null
+        },
+        {
+            "i": 5,
+            "max_radius": 61.06925215445528,
+            "food_trips": 3,
+            "food_returns": 3,
+            "picked": 0,
+            "end_distance": 0.9145028060542257,
+            "first_home_sec": 8642,
+            "arrival_sec": 9021,
+            "last_walk_sec": 9021,
+            "first_home": {
+                "sec": 8642,
+                "observed_sec": 8640,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "behind",
+                "H": 0,
+                "p_walk": 0.05060286060266477,
+                "camp": null
+            },
+            "first_seen": {
+                "sec": 8649,
+                "observed_sec": 8647,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.2825549315775824,
+                "camp": null
+            },
+            "first_fire": null,
+            "pre_sight": {
+                "from": 8642,
+                "until": 8649,
+                "origin": [
+                    -54.02395175671498,
+                    31.318322638848237
+                ],
+                "finish": [
+                    -54.02395175671498,
+                    31.318322638848237
+                ],
+                "start_distance": 59.66242389189935,
+                "end_distance": 59.66242389189935,
+                "toward": 0,
+                "min_distance": 59.66242389189935,
+                "path_length": 0,
+                "waits": 5,
+                "walks": 0,
+                "continued": 0,
+                "scans": 2,
+                "blocked": 0,
+                "home_replies": 2,
+                "sight": {
+                    "behind": 2
+                },
+                "camp_scans": 2,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 2
+                    }
+                ],
+                "delay_p95": 3,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 2,
+                "walk_absent": 0,
+                "mean_p_walk": 0.059961247348126245
+            },
+            "after_fire": null,
+            "longest_still": {
+                "from": 8697,
+                "until": 8732,
+                "origin": [
+                    -52.217954029412354,
+                    30.471941882572096
+                ],
+                "finish": [
+                    -52.217954029412354,
+                    30.471941882572096
+                ],
+                "start_distance": 57.66793443952894,
+                "end_distance": 57.66793443952894,
+                "toward": 0,
+                "min_distance": 57.66793443952894,
+                "path_length": 0,
+                "waits": 24,
+                "walks": 0,
+                "continued": 0,
+                "scans": 11,
+                "blocked": 0,
+                "home_replies": 11,
+                "sight": {
+                    "seen": 5,
+                    "behind": 6
+                },
+                "camp_scans": 10,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 10
+                    },
+                    {
+                        "method": "survey",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 3,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 11,
+                "walk_absent": 0,
+                "mean_p_walk": 0.16373110088549117
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 9022,
+                "origin": [
+                    -54.02395175671498,
+                    31.318322638848237
+                ],
+                "finish": [
+                    -0.836001982824579,
+                    6.37069673183672
+                ],
+                "start_distance": 59.66242389189935,
+                "end_distance": 0.9145028060542257,
+                "toward": 123,
+                "min_distance": 0.9145028060542257,
+                "path_length": 64.31592497299249,
+                "waits": 213,
+                "walks": 129,
+                "continued": 59,
+                "scans": 40,
+                "blocked": 0,
+                "home_replies": 110,
+                "sight": {
+                    "behind": 23,
+                    "seen": 87
+                },
+                "camp_scans": 38,
+                "camp_walks": 40,
+                "detail": null,
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 78
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 10
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 9
+                    },
+                    {
+                        "method": "step_45",
+                        "n": 5
+                    }
+                ],
+                "delay_p95": 4,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 110,
+                "walk_absent": 0,
+                "mean_p_walk": 0.6177417208670682
+            },
+            "night": null,
+            "others_asleep": null
+        },
+        {
+            "i": 6,
+            "max_radius": 47.75594613208945,
+            "food_trips": 4,
+            "food_returns": 4,
+            "picked": 0,
+            "end_distance": 1.070754556230227,
+            "first_home_sec": 8677,
+            "arrival_sec": 9456,
+            "last_walk_sec": 9456,
+            "first_home": {
+                "sec": 8677,
+                "observed_sec": 8641,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "behind",
+                "H": 0,
+                "p_walk": 0.048625379682515804,
+                "camp": {
+                    "visible": false,
+                    "active": true,
+                    "uncertainty": 2.7018063320522976,
+                    "angle": 114.43330490884999,
+                    "scan_angle": 90
+                }
+            },
+            "first_seen": {
+                "sec": 9096,
+                "observed_sec": 9094,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.23570708663593032,
+                "camp": {
+                    "visible": false,
+                    "active": true,
+                    "uncertainty": 4.736813090302731,
+                    "angle": 31.01149054998637,
+                    "scan_angle": 60
+                }
+            },
+            "first_fire": {
+                "sec": 9249,
+                "observed_sec": 9237,
+                "action": "walk",
+                "method": "ground_5204",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.9864252636893213,
+                "camp": {
+                    "visible": true,
+                    "active": true,
+                    "uncertainty": 0.25,
+                    "angle": 45.46347109461843,
+                    "scan_angle": null
+                }
+            },
+            "pre_sight": {
+                "from": 8677,
+                "until": 9096,
+                "origin": [
+                    -23.57638088392339,
+                    47.530526789184854
+                ],
+                "finish": [
+                    -21.229932971196266,
+                    44.47570726067731
+                ],
+                "start_distance": 47.75594613208945,
+                "end_distance": 43.944170297899845,
+                "toward": 11,
+                "min_distance": 43.937878866490315,
+                "path_length": 6.4829859586923995,
+                "waits": 352,
+                "walks": 13,
+                "continued": 1,
+                "scans": 54,
+                "blocked": 0,
+                "home_replies": 66,
+                "sight": {
+                    "behind": 29,
+                    "occluded": 37
+                },
+                "camp_scans": 52,
+                "camp_walks": 7,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        2.7018063320522976,
+                        4.696739363443204
+                    ],
+                    "turns_60": 50,
+                    "uncertain_scans": 50
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 59
+                    },
+                    {
+                        "method": "step_90",
+                        "n": 2
+                    },
+                    {
+                        "method": "survey",
+                        "n": 2
+                    },
+                    {
+                        "method": "opening:-4",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 11,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 66,
+                "walk_absent": 0,
+                "mean_p_walk": 0.19118118182175184
+            },
+            "after_fire": {
+                "from": 9249,
+                "until": 9457,
+                "origin": [
+                    -20.750833314094248,
+                    44.33732092872507
+                ],
+                "finish": [
+                    -0.3631379528090175,
+                    7.007296454335796
+                ],
+                "start_distance": 43.592972589872616,
+                "end_distance": 1.070754556230227,
+                "toward": 86,
+                "min_distance": 1.070754556230227,
+                "path_length": 42.88393429120907,
+                "waits": 121,
+                "walks": 86,
+                "continued": 33,
+                "scans": 1,
+                "blocked": 0,
+                "home_replies": 54,
+                "sight": {
+                    "seen": 54
+                },
+                "camp_scans": 0,
+                "camp_walks": 37,
+                "detail": {
+                    "fire_seen": 48,
+                    "uncertainty": [
+                        0.25,
+                        0.25
+                    ],
+                    "turns_60": 0,
+                    "uncertain_scans": 0
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 37
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 6
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 5
+                    },
+                    {
+                        "method": "step_45",
+                        "n": 2
+                    }
+                ],
+                "delay_p95": 5,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 54,
+                "walk_absent": 0,
+                "mean_p_walk": 0.9869577775631043
+            },
+            "longest_still": {
+                "from": 8827,
+                "until": 9075,
+                "origin": [
+                    -22.09455016547216,
+                    43.97852093317761
+                ],
+                "finish": [
+                    -22.09455016547216,
+                    43.97852093317761
+                ],
+                "start_distance": 43.937878866490315,
+                "end_distance": 43.937878866490315,
+                "toward": 0,
+                "min_distance": 43.937878866490315,
+                "path_length": 0,
+                "waits": 197,
+                "walks": 0,
+                "continued": 0,
+                "scans": 51,
+                "blocked": 0,
+                "home_replies": 51,
+                "sight": {
+                    "behind": 25,
+                    "occluded": 26
+                },
+                "camp_scans": 50,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        2.9813180853646233,
+                        4.501318085364624
+                    ],
+                    "turns_60": 49,
+                    "uncertain_scans": 49
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 50
+                    },
+                    {
+                        "method": "survey",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 9,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 51,
+                "walk_absent": 0,
+                "mean_p_walk": 0.0475877378526062
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 9457,
+                "origin": [
+                    -23.57638088392339,
+                    47.530526789184854
+                ],
+                "finish": [
+                    -0.3631379528090175,
+                    7.007296454335796
+                ],
+                "start_distance": 47.75594613208945,
+                "end_distance": 1.070754556230227,
+                "toward": 98,
+                "min_distance": 1.070754556230227,
+                "path_length": 49.865605780377805,
+                "waits": 631,
+                "walks": 100,
+                "continued": 34,
+                "scans": 86,
+                "blocked": 0,
+                "home_replies": 151,
+                "sight": {
+                    "behind": 44,
+                    "seen": 70,
+                    "occluded": 37
+                },
+                "camp_scans": 82,
+                "camp_walks": 44,
+                "detail": {
+                    "fire_seen": 48,
+                    "uncertainty": [
+                        2.7018063320522976,
+                        0.25
+                    ],
+                    "turns_60": 80,
+                    "uncertain_scans": 80
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 126
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 6
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 6
+                    },
+                    {
+                        "method": "survey",
+                        "n": 3
+                    }
+                ],
+                "delay_p95": 10,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 151,
+                "walk_absent": 0,
+                "mean_p_walk": 0.4701154115476027
+            },
+            "night": null,
+            "others_asleep": null
+        },
+        {
+            "i": 7,
+            "max_radius": 57.253098783068225,
+            "food_trips": 3,
+            "food_returns": 3,
+            "picked": 0,
+            "end_distance": 0.4738909001566173,
+            "first_home_sec": 8645,
+            "arrival_sec": 8849,
+            "last_walk_sec": 8849,
+            "first_home": {
+                "sec": 8645,
+                "observed_sec": 8641,
+                "action": "walk",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.9869215558301507,
+                "camp": {
+                    "visible": false,
+                    "active": true,
+                    "uncertainty": 1.6731083628069967,
+                    "angle": -26.80489392705738,
+                    "scan_angle": null
+                }
+            },
+            "first_seen": {
+                "sec": 8645,
+                "observed_sec": 8641,
+                "action": "walk",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.9869215558301507,
+                "camp": {
+                    "visible": false,
+                    "active": true,
+                    "uncertainty": 1.6731083628069967,
+                    "angle": -26.80489392705738,
+                    "scan_angle": null
+                }
+            },
+            "first_fire": {
+                "sec": 8654,
+                "observed_sec": 8652,
+                "action": "walk",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 0,
+                "p_walk": 0.9869779891204274,
+                "camp": {
+                    "visible": true,
+                    "active": true,
+                    "uncertainty": 0.25,
+                    "angle": 0,
+                    "scan_angle": null
+                }
+            },
+            "pre_sight": null,
+            "after_fire": {
+                "from": 8654,
+                "until": 8850,
+                "origin": [
+                    -40.31995532227886,
+                    33.932834692748266
+                ],
+                "finish": [
+                    -0.7575320929367055,
+                    6.6090714756249325
+                ],
+                "start_distance": 49.05040317023872,
+                "end_distance": 0.9720200276995316,
+                "toward": 98,
+                "min_distance": 0.9720200276995316,
+                "path_length": 48.820252079588315,
+                "waits": 97,
+                "walks": 98,
+                "continued": 43,
+                "scans": 1,
+                "blocked": 0,
+                "home_replies": 56,
+                "sight": {
+                    "seen": 56
+                },
+                "camp_scans": 0,
+                "camp_walks": 36,
+                "detail": {
+                    "fire_seen": 51,
+                    "uncertainty": [
+                        0.25,
+                        0.25
+                    ],
+                    "turns_60": 0,
+                    "uncertain_scans": 0
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 36
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 9
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 5
+                    },
+                    {
+                        "method": "step_90",
+                        "n": 3
+                    }
+                ],
+                "delay_p95": 6,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 56,
+                "walk_absent": 0,
+                "mean_p_walk": 0.987027893149355
+            },
+            "longest_still": {
+                "from": 8816,
+                "until": 8823,
+                "origin": [
+                    -6.1925405421605015,
+                    10.978930716003402
+                ],
+                "finish": [
+                    -6.1925405421605015,
+                    10.978930716003402
+                ],
+                "start_distance": 7.9458989070503305,
+                "end_distance": 7.9458989070503305,
+                "toward": 0,
+                "min_distance": 7.9458989070503305,
+                "path_length": 0,
+                "waits": 7,
+                "walks": 0,
+                "continued": 0,
+                "scans": 0,
+                "blocked": 0,
+                "home_replies": 0,
+                "sight": {
+                },
+                "camp_scans": 0,
+                "camp_walks": 0,
+                "detail": null,
+                "methods": [
+                ],
+                "delay_p95": null,
+                "H": null,
+                "samples": 0,
+                "walk_absent": 0,
+                "mean_p_walk": null
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 8850,
+                "origin": [
+                    -42.19566471694215,
+                    35.50560403449492
+                ],
+                "finish": [
+                    -0.7575320929367055,
+                    6.6090714756249325
+                ],
+                "start_distance": 51.488394715168575,
+                "end_distance": 0.9720200276995316,
+                "toward": 103,
+                "min_distance": 0.9720200276995316,
+                "path_length": 51.31128731687146,
+                "waits": 106,
+                "walks": 103,
+                "continued": 44,
+                "scans": 1,
+                "blocked": 0,
+                "home_replies": 59,
+                "sight": {
+                    "seen": 59
+                },
+                "camp_scans": 0,
+                "camp_walks": 39,
+                "detail": {
+                    "fire_seen": 51,
+                    "uncertainty": [
+                        1.6731083628069967,
+                        0.25
+                    ],
+                    "turns_60": 0,
+                    "uncertain_scans": 0
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 39
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 9
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 5
+                    },
+                    {
+                        "method": "step_90",
+                        "n": 3
+                    }
+                ],
+                "delay_p95": 6,
+                "H": [
+                    0,
+                    0,
+                    0
+                ],
+                "samples": 59,
+                "walk_absent": 0,
+                "mean_p_walk": 0.9870243991599134
+            },
+            "night": null,
+            "others_asleep": null
+        },
+        {
+            "i": 8,
+            "max_radius": 76.94308086630795,
+            "food_trips": 2,
+            "food_returns": 2,
+            "picked": 0,
+            "end_distance": 0.87677127133426,
+            "first_home_sec": 8644,
+            "arrival_sec": 12355,
+            "last_walk_sec": 12355,
+            "first_home": {
+                "sec": 8644,
+                "observed_sec": 8642,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "range",
+                "H": 0,
+                "p_walk": 0.07725200224808113,
+                "camp": {
+                    "visible": false,
+                    "active": true,
+                    "uncertainty": 30.86289840392615,
+                    "angle": -74.19156505281957,
+                    "scan_angle": 60
+                }
+            },
+            "first_seen": {
+                "sec": 11482,
+                "observed_sec": 11478,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "seen",
+                "H": 2.0000000000001137,
+                "p_walk": 0.2461414869238484,
+                "camp": {
+                    "visible": false,
+                    "active": true,
+                    "uncertainty": 51.42491131108617,
+                    "angle": 89.03005668784527,
+                    "scan_angle": 60
+                }
+            },
+            "first_fire": {
+                "sec": 11798,
+                "observed_sec": 11793,
+                "action": "walk",
+                "method": "step_0",
+                "sight": "seen",
+                "H": 2.0000000000001137,
+                "p_walk": 0.9869779891204274,
+                "camp": {
+                    "visible": true,
+                    "active": true,
+                    "uncertainty": 0.25,
+                    "angle": 2.842170943040401e-14,
+                    "scan_angle": null
+                }
+            },
+            "pre_sight": {
+                "from": 8644,
+                "until": 11482,
+                "origin": [
+                    -53.35043391121945,
+                    51.20849622491766
+                ],
+                "finish": [
+                    -43.25409854989665,
+                    45.84262640844936
+                ],
+                "start_distance": 69.92908500355048,
+                "end_distance": 58.80775391466195,
+                "toward": 68,
+                "min_distance": 58.80775391466195,
+                "path_length": 58.24163101681735,
+                "waits": 2120,
+                "walks": 117,
+                "continued": 45,
+                "scans": 601,
+                "blocked": 0,
+                "home_replies": 673,
+                "sight": {
+                    "behind": 3,
+                    "range": 670
+                },
+                "camp_scans": 559,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        30.86289840392615,
+                        51.39481131108617
+                    ],
+                    "turns_60": 559,
+                    "uncertain_scans": 559
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 559
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 17
+                    },
+                    {
+                        "method": "survey",
+                        "n": 11
+                    },
+                    {
+                        "method": "opening:0",
+                        "n": 10
+                    }
+                ],
+                "delay_p95": 4,
+                "H": [
+                    0,
+                    2.0000000000001137,
+                    2.0000000000001137
+                ],
+                "samples": 673,
+                "walk_absent": 0,
+                "mean_p_walk": 0.1256856284510258
+            },
+            "after_fire": {
+                "from": 11798,
+                "until": 12356,
+                "origin": [
+                    -35.89318912450446,
+                    38.073707826376044
+                ],
+                "finish": [
+                    -0.6778983477507687,
+                    6.556041088728048
+                ],
+                "start_distance": 48.13568072915538,
+                "end_distance": 0.87677127133426,
+                "toward": 95,
+                "min_distance": 0.87677127133426,
+                "path_length": 47.28008748311888,
+                "waits": 463,
+                "walks": 95,
+                "continued": 0,
+                "scans": 0,
+                "blocked": 0,
+                "home_replies": 95,
+                "sight": {
+                    "seen": 95
+                },
+                "camp_scans": 0,
+                "camp_walks": 60,
+                "detail": {
+                    "fire_seen": 95,
+                    "uncertainty": [
+                        0.25,
+                        0.25
+                    ],
+                    "turns_60": 0,
+                    "uncertain_scans": 0
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 60
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 12
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 11
+                    },
+                    {
+                        "method": "step_45",
+                        "n": 6
+                    }
+                ],
+                "delay_p95": 6,
+                "H": [
+                    2.0000000000001137,
+                    2.125000000000121,
+                    2.125000000000121
+                ],
+                "samples": 95,
+                "walk_absent": 0,
+                "mean_p_walk": 0.9870578434403771
+            },
+            "longest_still": {
+                "from": 9306,
+                "until": 9438,
+                "origin": [
+                    -51.448383501342164,
+                    51.96007746256654
+                ],
+                "finish": [
+                    -51.448383501342164,
+                    51.96007746256654
+                ],
+                "start_distance": 68.987425559056,
+                "end_distance": 68.987425559056,
+                "toward": 0,
+                "min_distance": 68.987425559056,
+                "path_length": 0,
+                "waits": 105,
+                "walks": 0,
+                "continued": 0,
+                "scans": 27,
+                "blocked": 0,
+                "home_replies": 27,
+                "sight": {
+                    "range": 27
+                },
+                "camp_scans": 21,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        35.93671486456734,
+                        36.72927128434063
+                    ],
+                    "turns_60": 21,
+                    "uncertain_scans": 21
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 21
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 5
+                    },
+                    {
+                        "method": "mb_abandon:home:772d559c6e8eaab4",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 5,
+                "H": [
+                    0.2279411764706012,
+                    0.41911764705884735,
+                    0.41911764705884735
+                ],
+                "samples": 27,
+                "walk_absent": 0,
+                "mean_p_walk": 0.1631030155154097
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 11520,
+                "origin": [
+                    -53.35043391121945,
+                    51.20849622491766
+                ],
+                "finish": [
+                    -43.417257085803584,
+                    44.031926792028855
+                ],
+                "start_distance": 69.92908500355048,
+                "end_distance": 57.71902345300901,
+                "toward": 71,
+                "min_distance": 57.314525150855864,
+                "path_length": 61.228081231929536,
+                "waits": 2148,
+                "walks": 123,
+                "continued": 49,
+                "scans": 609,
+                "blocked": 0,
+                "home_replies": 682,
+                "sight": {
+                    "behind": 7,
+                    "seen": 5,
+                    "range": 670
+                },
+                "camp_scans": 566,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        30.86289840392615,
+                        51.68842528704448
+                    ],
+                    "turns_60": 566,
+                    "uncertain_scans": 566
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 566
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 17
+                    },
+                    {
+                        "method": "survey",
+                        "n": 11
+                    },
+                    {
+                        "method": "opening:0",
+                        "n": 10
+                    }
+                ],
+                "delay_p95": 4,
+                "H": [
+                    0,
+                    2.0000000000001137,
+                    2.0000000000001137
+                ],
+                "samples": 682,
+                "walk_absent": 0,
+                "mean_p_walk": 0.1267519946891988
+            },
+            "night": {
+                "from": 11520,
+                "until": 12356,
+                "origin": [
+                    -43.417257085803584,
+                    44.031926792028855
+                ],
+                "finish": [
+                    -0.6778983477507687,
+                    6.556041088728048
+                ],
+                "start_distance": 57.71902345300901,
+                "end_distance": 0.87677127133426,
+                "toward": 115,
+                "min_distance": 0.87677127133426,
+                "path_length": 57.23471028349285,
+                "waits": 687,
+                "walks": 115,
+                "continued": 0,
+                "scans": 34,
+                "blocked": 0,
+                "home_replies": 149,
+                "sight": {
+                    "seen": 134,
+                    "behind": 15
+                },
+                "camp_scans": 34,
+                "camp_walks": 60,
+                "detail": {
+                    "fire_seen": 95,
+                    "uncertainty": [
+                        51.71852528704448,
+                        0.25
+                    ],
+                    "turns_60": 34,
+                    "uncertain_scans": 34
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 94
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 17
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 16
+                    },
+                    {
+                        "method": "step_-90",
+                        "n": 10
+                    }
+                ],
+                "delay_p95": 6,
+                "H": [
+                    2.0000000000001137,
+                    2.125000000000121,
+                    2.125000000000121
+                ],
+                "samples": 149,
+                "walk_absent": 0,
+                "mean_p_walk": 0.7115204449732413
+            },
+            "others_asleep": {
+                "from": 11523,
+                "until": 12356,
+                "origin": [
+                    -43.417257085803584,
+                    44.031926792028855
+                ],
+                "finish": [
+                    -0.6778983477507687,
+                    6.556041088728048
+                ],
+                "start_distance": 57.71902345300901,
+                "end_distance": 0.87677127133426,
+                "toward": 115,
+                "min_distance": 0.87677127133426,
+                "path_length": 57.23471028349285,
+                "waits": 685,
+                "walks": 115,
+                "continued": 0,
+                "scans": 33,
+                "blocked": 0,
+                "home_replies": 148,
+                "sight": {
+                    "seen": 133,
+                    "behind": 15
+                },
+                "camp_scans": 33,
+                "camp_walks": 60,
+                "detail": {
+                    "fire_seen": 95,
+                    "uncertainty": [
+                        51.748625287044476,
+                        0.25
+                    ],
+                    "turns_60": 33,
+                    "uncertain_scans": 33
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 93
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 17
+                    },
+                    {
+                        "method": "step_0",
+                        "n": 16
+                    },
+                    {
+                        "method": "step_-90",
+                        "n": 10
+                    }
+                ],
+                "delay_p95": 6,
+                "H": [
+                    2.0000000000001137,
+                    2.125000000000121,
+                    2.125000000000121
+                ],
+                "samples": 148,
+                "walk_absent": 0,
+                "mean_p_walk": 0.714534824239279
+            }
+        },
+        {
+            "i": 9,
+            "max_radius": 74.0244727863699,
+            "food_trips": 2,
+            "food_returns": 1,
+            "picked": 0,
+            "end_distance": 73.91300400321789,
+            "first_home_sec": 8647,
+            "arrival_sec": null,
+            "last_walk_sec": 17279,
+            "first_home": {
+                "sec": 8647,
+                "observed_sec": 8645,
+                "action": "scan",
+                "method": "mb_place:camp",
+                "sight": "range",
+                "H": 0,
+                "p_walk": 0.052601251976880696,
+                "camp": {
+                    "visible": false,
+                    "active": true,
+                    "uncertainty": 25.061189630267787,
+                    "angle": -38.175897566456385,
+                    "scan_angle": 60
+                }
+            },
+            "first_seen": null,
+            "first_fire": null,
+            "pre_sight": null,
+            "after_fire": null,
+            "longest_still": {
+                "from": 13961,
+                "until": 15285,
+                "origin": [
+                    -59.456250802702435,
+                    48.192836292615866
+                ],
+                "finish": [
+                    -59.456250802702435,
+                    48.192836292615866
+                ],
+                "start_distance": 72.90597502214298,
+                "end_distance": 72.90597502214298,
+                "toward": 0,
+                "min_distance": 72.90597502214298,
+                "path_length": 0,
+                "waits": 1217,
+                "walks": 0,
+                "continued": 0,
+                "scans": 107,
+                "blocked": 0,
+                "home_replies": 107,
+                "sight": {
+                    "range": 107
+                },
+                "camp_scans": 101,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        53.30320978435899,
+                        56.48630978435871
+                    ],
+                    "turns_60": 101,
+                    "uncertain_scans": 101
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 101
+                    },
+                    {
+                        "method": "survey",
+                        "n": 2
+                    },
+                    {
+                        "method": "mb_abandon:home:8c47b7598997f62a",
+                        "n": 1
+                    },
+                    {
+                        "method": "mb_abandon:home:c6e9393194ff430a",
+                        "n": 1
+                    }
+                ],
+                "delay_p95": 43,
+                "H": [
+                    2.7867647058825114,
+                    3.566176470588438,
+                    3.566176470588438
+                ],
+                "samples": 107,
+                "walk_absent": 0,
+                "mean_p_walk": 0.02832480676568845
+            },
+            "return_window": {
+                "from": 8640,
+                "until": 11520,
+                "origin": [
+                    -54.568693962696734,
+                    42.18135541580756
+                ],
+                "finish": [
+                    -56.42358630557088,
+                    49.10970997650795
+                ],
+                "start_distance": 65.47390961688053,
+                "end_distance": 71.0075220370408,
+                "toward": 26,
+                "min_distance": 64.2975629736345,
+                "path_length": 34.3854524201346,
+                "waits": 2167,
+                "walks": 69,
+                "continued": 28,
+                "scans": 644,
+                "blocked": 0,
+                "home_replies": 684,
+                "sight": {
+                    "range": 684
+                },
+                "camp_scans": 612,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        25.061189630267787,
+                        46.07508612060457
+                    ],
+                    "turns_60": 612,
+                    "uncertain_scans": 612
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 612
+                    },
+                    {
+                        "method": "mb_recheck:home:8ce413964b7f759b",
+                        "n": 16
+                    },
+                    {
+                        "method": "survey",
+                        "n": 11
+                    },
+                    {
+                        "method": "step_-45",
+                        "n": 8
+                    }
+                ],
+                "delay_p95": 5,
+                "H": [
+                    0,
+                    1.0441176470588829,
+                    1.0441176470588829
+                ],
+                "samples": 684,
+                "walk_absent": 0,
+                "mean_p_walk": 0.09167426359242396
+            },
+            "night": {
+                "from": 11520,
+                "until": 17280,
+                "origin": [
+                    -56.42358630557088,
+                    49.10970997650795
+                ],
+                "finish": [
+                    -59.26850540062937,
+                    50.163066337781295
+                ],
+                "start_distance": 71.0075220370408,
+                "end_distance": 73.91300400321789,
+                "toward": 16,
+                "min_distance": 71.45548526976697,
+                "path_length": 19.43353599199641,
+                "waits": 5243,
+                "walks": 39,
+                "continued": 0,
+                "scans": 478,
+                "blocked": 0,
+                "home_replies": 517,
+                "sight": {
+                    "range": 517
+                },
+                "camp_scans": 418,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        46.105186120604564,
+                        61.781116239560575
+                    ],
+                    "turns_60": 418,
+                    "uncertain_scans": 418
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 418
+                    },
+                    {
+                        "method": "mb_recheck:home:8c47b7598997f62a",
+                        "n": 11
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 8
+                    },
+                    {
+                        "method": "mb_chunk:home:fdea6422faec2033",
+                        "n": 6
+                    }
+                ],
+                "delay_p95": 43,
+                "H": [
+                    1.0514705882353539,
+                    4.845588235294393,
+                    4.845588235294393
+                ],
+                "samples": 517,
+                "walk_absent": 0,
+                "mean_p_walk": 0.05713896524124592
+            },
+            "others_asleep": {
+                "from": 11522,
+                "until": 17280,
+                "origin": [
+                    -56.646343592215075,
+                    49.55546042427514
+                ],
+                "finish": [
+                    -59.26850540062937,
+                    50.163066337781295
+                ],
+                "start_distance": 71.45548526976697,
+                "end_distance": 73.91300400321789,
+                "toward": 16,
+                "min_distance": 71.45548526976697,
+                "path_length": 18.935224572864023,
+                "waits": 5242,
+                "walks": 38,
+                "continued": 0,
+                "scans": 478,
+                "blocked": 0,
+                "home_replies": 516,
+                "sight": {
+                    "range": 516
+                },
+                "camp_scans": 418,
+                "camp_walks": 0,
+                "detail": {
+                    "fire_seen": 0,
+                    "uncertainty": [
+                        46.17150234898721,
+                        61.781116239560575
+                    ],
+                    "turns_60": 418,
+                    "uncertain_scans": 418
+                },
+                "methods": [
+                    {
+                        "method": "mb_place:camp",
+                        "n": 418
+                    },
+                    {
+                        "method": "mb_recheck:home:8c47b7598997f62a",
+                        "n": 11
+                    },
+                    {
+                        "method": "mb_recheck:home:772d559c6e8eaab4",
+                        "n": 8
+                    },
+                    {
+                        "method": "mb_chunk:home:fdea6422faec2033",
+                        "n": 6
+                    }
+                ],
+                "delay_p95": 43,
+                "H": [
+                    1.058823529411825,
+                    4.845588235294393,
+                    4.845588235294393
+                ],
+                "samples": 516,
+                "walk_absent": 0,
+                "mean_p_walk": 0.05718298888824209
+            }
+        }
+    ]
+}

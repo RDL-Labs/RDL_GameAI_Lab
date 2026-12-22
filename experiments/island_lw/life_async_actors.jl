@@ -328,6 +328,10 @@ function install_async_test(root)
                 configured_stride_gap!(async_trial.strides[a],mb_maps[a],observed_at[a],now)
             end
     """
+    # Optional read-only tracing on the disposable copy, absent in timing runs.
+    if isdefined(Main,:install_async_return_probe!)
+        Main.install_async_return_probe!(root,lines)
+    end
     write(path,join(lines,"\n"))
 end
 
