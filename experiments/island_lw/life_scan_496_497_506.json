@@ -1,0 +1,467 @@
+{
+  "revision": "b56d0337ab4caeb95b330a747fe6997b9e2f8431",
+  "seed": 20261007,
+  "deer_enabled": false,
+  "source_sha": "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+  "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+  "measured_days": [
+    {
+      "day": 496,
+      "instrumented_s": 221.5649172,
+      "daily_except_elapsed_match": true,
+      "scans": {
+        "lighting_shadow": {
+          "calls": 1722091,
+          "entries": 79216186,
+          "visited": 78498616,
+          "timed_s": null
+        },
+        "social": {
+          "calls": 2860,
+          "entries": 128700,
+          "visited": 128700,
+          "timed_s": 0.043116
+        },
+        "beacon_local": {
+          "calls": 262589,
+          "entries": 7790671,
+          "visited": 6517285,
+          "timed_s": null
+        },
+        "outgoing": {
+          "calls": 62,
+          "entries": 1418,
+          "visited": 1418,
+          "timed_s": null
+        },
+        "home": {
+          "calls": 47525,
+          "entries": 2138625,
+          "visited": 2138625,
+          "timed_s": 1.541625
+        },
+        "food": {
+          "calls": 57692,
+          "entries": 16153760,
+          "visited": 6707,
+          "timed_s": 1.2454963
+        },
+        "actual_move": {
+          "calls": 1247,
+          "entries": 56115,
+          "visited": 48679,
+          "timed_s": 0.0174286
+        },
+        "lighting": {
+          "calls": 1095906,
+          "entries": 8767248,
+          "visited": 8685964,
+          "timed_s": 21.3787709
+        },
+        "district_validation": {
+          "calls": 1,
+          "entries": 4096,
+          "visited": 4096,
+          "timed_s": null
+        },
+        "forecast_move": {
+          "calls": 576920,
+          "entries": 576920,
+          "visited": 576920,
+          "timed_s": 0.3285505
+        },
+        "camp_learning": {
+          "calls": 3557,
+          "entries": 3317,
+          "visited": 3317,
+          "timed_s": null
+        },
+        "food_chunks": {
+          "calls": 860,
+          "entries": 0,
+          "visited": 0,
+          "timed_s": null
+        }
+      }
+    },
+    {
+      "day": 497,
+      "instrumented_s": 196.3702557,
+      "daily_except_elapsed_match": true,
+      "scans": {
+        "outlook_nodes": {
+          "calls": 474,
+          "entries": 71018,
+          "visited": 71018,
+          "timed_s": null
+        },
+        "food_shadow": {
+          "calls": 865,
+          "entries": 7712,
+          "visited": 7312,
+          "timed_s": 0.003032
+        },
+        "sleep_hypotheses": {
+          "calls": 4976,
+          "entries": 10864,
+          "visited": 10864,
+          "timed_s": null
+        },
+        "lighting_shadow": {
+          "calls": 2955,
+          "entries": 135930,
+          "visited": 131295,
+          "timed_s": null
+        },
+        "beacon_local": {
+          "calls": 76404,
+          "entries": 2641293,
+          "visited": 2417215,
+          "timed_s": null
+        },
+        "outlook_edges": {
+          "calls": 474,
+          "entries": 329882,
+          "visited": 329882,
+          "timed_s": null
+        },
+        "routes": {
+          "calls": 39382,
+          "entries": 26858,
+          "visited": 26858,
+          "timed_s": null
+        },
+        "outgoing": {
+          "calls": 48,
+          "entries": 55392,
+          "visited": 55392,
+          "timed_s": null
+        },
+        "home": {
+          "calls": 16412,
+          "entries": 738540,
+          "visited": 688542,
+          "timed_s": 0.7503114
+        },
+        "food": {
+          "calls": 40759,
+          "entries": 11412520,
+          "visited": 943483,
+          "timed_s": 1.1987987
+        },
+        "goal_nodes": {
+          "calls": 250,
+          "entries": 41975,
+          "visited": 41975,
+          "timed_s": null
+        },
+        "goal_edges": {
+          "calls": 76,
+          "entries": 97204,
+          "visited": 97204,
+          "timed_s": null
+        },
+        "actual_move": {
+          "calls": 52438,
+          "entries": 2359710,
+          "visited": 2359710,
+          "timed_s": 0.9104561
+        },
+        "lighting": {
+          "calls": 185987,
+          "entries": 1487896,
+          "visited": 1459350,
+          "timed_s": 0.2112121
+        },
+        "district_validation": {
+          "calls": 1,
+          "entries": 4096,
+          "visited": 4096,
+          "timed_s": null
+        },
+        "forecast_move": {
+          "calls": 407590,
+          "entries": 1090500,
+          "visited": 1075999,
+          "timed_s": 0.4414036
+        },
+        "chunks": {
+          "calls": 23472,
+          "entries": 16135,
+          "visited": 16135,
+          "timed_s": null
+        },
+        "food_chunks": {
+          "calls": 9412,
+          "entries": 1192,
+          "visited": 1192,
+          "timed_s": null
+        },
+        "beacon_full": {
+          "calls": 11070,
+          "entries": 597780,
+          "visited": 350660,
+          "timed_s": null
+        }
+      }
+    }
+  ],
+  "followup": {
+    "source_sha": "5ef92d4216a0685bf10c1d330e3135b6f564732efb8936741ad0319d02cd50bc",
+    "day": 506,
+    "warm": 180,
+    "measure": 600,
+    "elapsed_s": 7.4125207,
+    "warm_builds": 4,
+    "graph": [
+      {
+        "actor": "npc_a",
+        "nodes": 345,
+        "edges": 4377,
+        "chunks": 3,
+        "methods": {
+          "food": 839,
+          "observed_processing": 3,
+          "home": 168
+        }
+      },
+      {
+        "actor": "npc_b",
+        "nodes": 321,
+        "edges": 4650,
+        "chunks": 2,
+        "methods": {
+          "food": 817,
+          "observed_processing": 3,
+          "home": 40
+        }
+      },
+      {
+        "actor": "npc_c",
+        "nodes": 366,
+        "edges": 3840,
+        "chunks": 0,
+        "methods": {
+          "food": 831,
+          "observed_processing": 3,
+          "home": 180
+        }
+      },
+      {
+        "actor": "npc_d",
+        "nodes": 351,
+        "edges": 4181,
+        "chunks": 0,
+        "methods": {
+          "food": 630,
+          "observed_processing": 3,
+          "home": 167
+        }
+      }
+    ],
+    "light_ranges": [
+      {
+        "object_index": 46,
+        "radius": 12,
+        "occluders": 46,
+        "overlaps": 2
+      },
+      {
+        "object_index": 53,
+        "radius": 4,
+        "occluders": 46,
+        "overlaps": 2
+      },
+      {
+        "object_index": 54,
+        "radius": 4,
+        "occluders": 46,
+        "overlaps": 2
+      },
+      {
+        "object_index": 55,
+        "radius": 4,
+        "occluders": 46,
+        "overlaps": 1
+      },
+      {
+        "object_index": 56,
+        "radius": 4,
+        "occluders": 46,
+        "overlaps": 1
+      },
+      {
+        "object_index": 57,
+        "radius": 4,
+        "occluders": 46,
+        "overlaps": 1
+      },
+      {
+        "object_index": 58,
+        "radius": 4,
+        "occluders": 46,
+        "overlaps": 1
+      },
+      {
+        "object_index": 59,
+        "radius": 4,
+        "occluders": 46,
+        "overlaps": 1
+      }
+    ],
+    "summary": [
+      {
+        "section": "ground_methods",
+        "calls": 3600,
+        "entries": 1214400,
+        "removed": 0,
+        "seconds": 0.1076762
+      },
+      {
+        "section": "route_methods",
+        "calls": 1200,
+        "entries": 1002000,
+        "removed": 0,
+        "seconds": 0.0859089
+      },
+      {
+        "section": "chunk_methods",
+        "calls": 1200,
+        "entries": 1002000,
+        "removed": 0,
+        "seconds": 0.0741769
+      },
+      {
+        "section": "simulation_methods",
+        "calls": 1200,
+        "entries": 1002000,
+        "removed": 0,
+        "seconds": 0.0733046
+      },
+      {
+        "section": "island_and_world_balance",
+        "calls": 600,
+        "entries": 168000,
+        "removed": 0,
+        "seconds": 0.0108377
+      },
+      {
+        "section": "typed_food_audit",
+        "calls": 600,
+        "entries": 168000,
+        "removed": 0,
+        "seconds": 0.1069641
+      },
+      {
+        "section": "stock_by_kind",
+        "calls": 600,
+        "entries": 168000,
+        "removed": 0,
+        "seconds": 0.0081002
+      },
+      {
+        "section": "outlook_build",
+        "calls": 19,
+        "entries": 78415,
+        "removed": 0,
+        "seconds": 1.2037809
+      },
+      {
+        "section": "outlook_edge_index",
+        "calls": 19,
+        "entries": 78415,
+        "removed": 0,
+        "seconds": 0.0685281
+      },
+      {
+        "section": "outlook_home_nodes",
+        "calls": 19,
+        "entries": 6774,
+        "removed": 0,
+        "seconds": 0.0025325
+      },
+      {
+        "section": "outlook_search",
+        "calls": 19,
+        "entries": 3590,
+        "removed": 0,
+        "seconds": 1.1326139
+      },
+      {
+        "section": "queue_grew",
+        "calls": 1980,
+        "entries": 435684,
+        "removed": 27730,
+        "seconds": 0.9650404
+      },
+      {
+        "section": "queue_unchanged",
+        "calls": 1610,
+        "entries": 197301,
+        "removed": 0,
+        "seconds": 0.0607583
+      }
+    ]
+  },
+  "followup_before_timing_subsections": {
+    "elapsed_s": 7.4236232,
+    "summary": [
+      {
+        "section": "ground_methods",
+        "calls": 3600,
+        "entries": 1214400,
+        "removed": 0,
+        "seconds": 0.1053226
+      },
+      {
+        "section": "route_methods",
+        "calls": 1200,
+        "entries": 1002000,
+        "removed": 0,
+        "seconds": 0.0878984
+      },
+      {
+        "section": "chunk_methods",
+        "calls": 1200,
+        "entries": 1002000,
+        "removed": 0,
+        "seconds": 0.0765874
+      },
+      {
+        "section": "simulation_methods",
+        "calls": 1200,
+        "entries": 1002000,
+        "removed": 0,
+        "seconds": 0.075823
+      },
+      {
+        "section": "island_and_world_balance",
+        "calls": 600,
+        "entries": 168000,
+        "removed": 0,
+        "seconds": 0.011097
+      },
+      {
+        "section": "typed_food_audit",
+        "calls": 600,
+        "entries": 168000,
+        "removed": 0,
+        "seconds": 0.1057361
+      },
+      {
+        "section": "stock_by_kind",
+        "calls": 600,
+        "entries": 168000,
+        "removed": 0,
+        "seconds": 0.008004
+      },
+      {
+        "section": "outlook_build",
+        "calls": 19,
+        "entries": 78415,
+        "removed": 0,
+        "seconds": 1.2251949
+      }
+    ]
+  }
+}
