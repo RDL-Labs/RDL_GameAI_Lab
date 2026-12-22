@@ -981,6 +981,61 @@ julia @opts "$exp/life_compiler_day_501.jl" first5 summer-queue-light after.json
 julia @opts "$exp/life_ground_update_live_501.jl" $old first5 before.jls live.json
 ```
 
+<a id="life-pinned-district-10"></a>
+
+### 全島と東部だけの10日間を同じ高性能コアで比較
+
+2026-12-23、`74530243`。[日別・区間別の実測](life_pinned_district_496_505.json)と[完了後の照合](life_district_compare.jl)。夏の495日末から496〜505日目を全島→局所の順に別プロセスで各1回実行した。どちらも東部で人間4人、鹿なし、seed 20261007、初日研修、有限食料、動的な観測範囲を使用。局所版は同じ495日末から作成・照合済みの東部128 LW四方の保存と10日分の雲を使った。人間の視界と移動範囲は共通で、日境界に更新する地域と保存する世界の範囲が異なる。
+
+Windows版Julia 1.13.1、`-O2 --inline=yes`、Julia・GC・BLAS各1スレッド、論理CPU 2（効率クラス1）。直近の501日目の同期直列設定を使い、本番前の予熱は省いた。起動から終了まではプロセスの実時間。日別合計は初期ファイルの読み出しと最終保存を除き、初期化・日報用の計測・進捗記録・区間中のコンパイルを含む。局所用の初期保存の準備と実験後の照合は別。
+
+| 対象 | 全島 | 東部のみ |
+|---|---:|---:|
+| 起動〜最終保存・終了 | 771.14秒 | 752.01秒 |
+| 日別合計（496〜505日目） | 686.64秒 | 686.80秒 |
+| 2〜10日目 | 549.41秒 | 551.50秒 |
+| 3〜10日目 | 418.39秒 | 426.96秒 |
+| 同8日間の日開始〜orientation | 0.804秒 | 0.363秒 |
+| 同8日間の探索時間帯 | 378.98秒 | 388.02秒 |
+| 501日目 | 51.54秒 | 51.69秒 |
+| 505日末の保存容量 | 640.97 MB | 52.59 MB |
+
+**日別合計の差は0.16秒（0.024%）。** 局所版は最初の4日で短く、後の6日で長かった。初日と継続初日には初期化やコンパイルが入り得る。これらを除く8日間で、世界更新や人間側の準備を含む日開始区間は合計0.44秒短く、探索時間帯は合計9.04秒長かった。探索時間帯は時計上の区分で、全員が探索した時間を表すものではない。実行順やPC負荷による揺れを含む各1回なので、地図の広さによる日中の速度差は判定できない。プロセス全体の19.13秒差には起動・読込・保存も含む。局所保存は91.8%小さいが、地区外の状態を含まず全島への再開には使えない。
+
+**行動の照合**　746項目通過。時間を除く10日分の日報、イベント307,113件、身体・拠点活動、最終位置、所持品、倉庫、食事、判断ループの乱数状態、地区4,096セルの植生・土壌、273地点のドングリ残量などが一致した。[前回の全島版](#life-queue-light-ten-days)と今回の全島版の[比較](life_window_ten_days.jl)も760項目通過。全MB内部は比較していない。新旧の全島保存はバイト列が異なる。前回は `-O0 --inline=no` でコア固定もしていないので、今回との差から個別の軽量化の効果は算出しない。
+
+探索に出た177回のうち176回帰還。採取は果実63個と地面のドングリ1個。果実43個を持ち帰った。505日末は全員生存、BとDが行動不能。Bは拠点内、Dは探索から戻らず拠点から53.1 LW。4人とも手荷物と個人倉庫は空だった。実測JSONの `district_comparison` は `before` が全島、`after` が東部。
+
+[前回の局所比較](#life-district-cost)と同じ入力を使う。次の内容を作業用の `one.jl` に保存し、リポジトリ直下から実行する。このCPU番号は計測PC固有。
+
+```julia
+using LinearAlgebra
+include(joinpath(pwd(),"experiments/island_lw/life_district_field_cost.jl"))
+function run_one(label,source,output)
+    @assert label in ("full","district")
+    @assert VERSION==v"1.13.1" && Threads.nthreads()==Threads.ngcthreads()==1
+    BLAS.set_num_threads(1)
+    @assert BLAS.get_num_threads()==1 && Base.JLOptions().opt_level==2 && Bool(Base.JLOptions().can_inline)
+    cpu=2
+    classes=field_cpu_classes()
+    @assert classes[cpu]==maximum(values(classes))==1
+    on_test_cpu(cpu) do
+        println("Running ",label," on logical CPU ",test_cpu(),", efficiency class ",classes[cpu],", deer off, 496-505, O2, inline=yes")
+        flush(stdout)
+        summer_life(source,output;deer_enabled=false)
+        @assert test_cpu()==cpu
+    end
+end
+run_one(ARGS...)
+```
+
+```powershell
+$opts = @("--startup-file=no","--threads=1,0","--gcthreads=1,0","--project=.","-O2","--inline=yes")
+julia @opts one.jl full deer-summer/day-495.jls full
+julia @opts one.jl district local-495.jls district
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/life_district_compare.jl full district comparison.json
+```
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 

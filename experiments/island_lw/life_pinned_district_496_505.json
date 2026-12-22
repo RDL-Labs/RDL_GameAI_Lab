@@ -1,0 +1,314 @@
+{
+  "commit": "745302435e655c69e271a821aaaa376ed09713c7",
+  "julia": "1.13.1",
+  "os": "Windows",
+  "cpu": 2,
+  "efficiency_class": 1,
+  "threads": 1,
+  "blas": 1,
+  "gc_threads": 1,
+  "inline": true,
+  "opt_level": 2,
+  "deer": false,
+  "warmup": false,
+  "order": [
+    "full",
+    "district"
+  ],
+  "wall_s": {
+    "full": 771.1448327,
+    "district": 752.0099139
+  },
+  "final_save_bytes": {
+    "full": 640970401,
+    "district": 52591761
+  },
+  "days_498_505": {
+    "full": {
+      "elapsed_s": 418.3921697,
+      "to_orientation_s": 0.8038449999999999,
+      "exploration_period_s": 378.9840587
+    },
+    "district": {
+      "elapsed_s": 426.9619857,
+      "to_orientation_s": 0.3627376,
+      "exploration_period_s": 388.0208255
+    }
+  },
+  "district_comparison": {
+    "full_sha": "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+    "local_sha": "e3bcabfbd31ed2ff5dbcb4bb679b1c3a6003a80aecd74b0f348175d6e42c3ae0",
+    "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+    "seed": 20261007,
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "all_days": {
+      "before_s": 686.6394536,
+      "after_s": 686.8030298,
+      "saved_s": -0.16357619999996587,
+      "reduction_pct": -0.02382272080962977,
+      "faster_days": 4
+    },
+    "after_entry": {
+      "before_s": 549.4098844,
+      "after_s": 551.4990622,
+      "saved_s": -2.089177800000016,
+      "reduction_pct": -0.3802585026808414,
+      "faster_days": 3
+    },
+    "phases": {
+      "before": {
+        "dawn": 80.0795172,
+        "exploration": 424.54050359999997,
+        "return_phase": 25.905990400000015,
+        "night_and_close": 18.883873199999982
+      },
+      "after": {
+        "dawn": 77.3943819,
+        "exploration": 430.090677,
+        "return_phase": 25.504953900000004,
+        "night_and_close": 18.509049399999988
+      }
+    },
+    "daily": [
+      {
+        "day": 496,
+        "before_s": 137.2295692,
+        "after_s": 135.3039676,
+        "picked": 0,
+        "walk": 1171,
+        "scan": 55182,
+        "before_to_orientation_s": 83.1778944,
+        "after_to_orientation_s": 84.3479991,
+        "before_exploration_period_s": 25.947510899999997,
+        "after_exploration_period_s": 24.913049200000003
+      },
+      {
+        "day": 497,
+        "before_s": 131.0177147,
+        "after_s": 124.5370765,
+        "picked": 51,
+        "walk": 26219,
+        "scan": 14222,
+        "before_to_orientation_s": 72.3828891,
+        "after_to_orientation_s": 70.2455266,
+        "before_exploration_period_s": 45.5564449,
+        "after_exploration_period_s": 42.0698515
+      },
+      {
+        "day": 498,
+        "before_s": 42.7525034,
+        "after_s": 41.5211568,
+        "picked": 0,
+        "walk": 24253,
+        "scan": 10104,
+        "before_to_orientation_s": 0.2283049,
+        "after_to_orientation_s": 0.1288858,
+        "before_exploration_period_s": 40.8650418,
+        "after_exploration_period_s": 40.0136057
+      },
+      {
+        "day": 499,
+        "before_s": 57.4995437,
+        "after_s": 56.0039119,
+        "picked": 7,
+        "walk": 25569,
+        "scan": 24549,
+        "before_to_orientation_s": 0.0885201,
+        "after_to_orientation_s": 0.0332764,
+        "before_exploration_period_s": 41.8736866,
+        "after_exploration_period_s": 40.583791600000005
+      },
+      {
+        "day": 500,
+        "before_s": 51.5272192,
+        "after_s": 51.7267805,
+        "picked": 1,
+        "walk": 21357,
+        "scan": 18970,
+        "before_to_orientation_s": 0.0783722,
+        "after_to_orientation_s": 0.0340445,
+        "before_exploration_period_s": 45.248281,
+        "after_exploration_period_s": 45.6077847
+      },
+      {
+        "day": 501,
+        "before_s": 51.5362634,
+        "after_s": 51.6886406,
+        "picked": 1,
+        "walk": 19070,
+        "scan": 18168,
+        "before_to_orientation_s": 0.0800129,
+        "after_to_orientation_s": 0.0323124,
+        "before_exploration_period_s": 47.478980299999996,
+        "after_exploration_period_s": 47.759172400000004
+      },
+      {
+        "day": 502,
+        "before_s": 49.9838126,
+        "after_s": 51.3622124,
+        "picked": 3,
+        "walk": 19412,
+        "scan": 15425,
+        "before_to_orientation_s": 0.0818645,
+        "after_to_orientation_s": 0.0340325,
+        "before_exploration_period_s": 48.344773599999996,
+        "after_exploration_period_s": 49.7607217
+      },
+      {
+        "day": 503,
+        "before_s": 57.4208717,
+        "after_s": 59.7668635,
+        "picked": 1,
+        "walk": 18426,
+        "scan": 22660,
+        "before_to_orientation_s": 0.0812341,
+        "after_to_orientation_s": 0.0331345,
+        "before_exploration_period_s": 50.6343547,
+        "after_exploration_period_s": 52.7150484
+      },
+      {
+        "day": 504,
+        "before_s": 56.3863334,
+        "after_s": 60.4163897,
+        "picked": 0,
+        "walk": 13897,
+        "scan": 20768,
+        "before_to_orientation_s": 0.0823376,
+        "after_to_orientation_s": 0.0344725,
+        "before_exploration_period_s": 54.7223287,
+        "after_exploration_period_s": 58.586123099999995
+      },
+      {
+        "day": 505,
+        "before_s": 51.2856223,
+        "after_s": 54.4760303,
+        "picked": 0,
+        "walk": 16374,
+        "scan": 17659,
+        "before_to_orientation_s": 0.0831987,
+        "after_to_orientation_s": 0.032579,
+        "before_exploration_period_s": 49.816612,
+        "after_exploration_period_s": 52.994577899999996
+      }
+    ],
+    "harvest": {
+      "npc_b": 15,
+      "npc_a": 15,
+      "npc_d": 13,
+      "npc_c": 20
+    },
+    "arrivals": {
+      "npc_b": 11,
+      "npc_a": 12,
+      "npc_d": 4,
+      "npc_c": 16
+    },
+    "audited": {
+      "events": 307113,
+      "cells": 4096,
+      "patches": 273
+    }
+  },
+  "people": [
+    {
+      "actor": "npc_a",
+      "alive": true,
+      "incapacitated": false,
+      "searching": false,
+      "end_dist": 1.191494545779349,
+      "store": 0,
+      "bag": 0,
+      "food_trips": 39,
+      "food_returns": 39,
+      "after_pickup": 3,
+      "attempts": 15,
+      "picked": 15,
+      "unloaded_units": 12,
+      "outside_s": 55198,
+      "walk": 46489,
+      "scan": 54204
+    },
+    {
+      "actor": "npc_b",
+      "alive": true,
+      "incapacitated": true,
+      "searching": false,
+      "end_dist": 1.1555477384732804,
+      "store": 0,
+      "bag": 0,
+      "food_trips": 44,
+      "food_returns": 44,
+      "after_pickup": 4,
+      "attempts": 15,
+      "picked": 15,
+      "unloaded_units": 8,
+      "outside_s": 28912,
+      "walk": 44285,
+      "scan": 47955
+    },
+    {
+      "actor": "npc_c",
+      "alive": true,
+      "incapacitated": false,
+      "searching": false,
+      "end_dist": 1.0774196298130096,
+      "store": 0,
+      "bag": 0,
+      "food_trips": 50,
+      "food_returns": 50,
+      "after_pickup": 5,
+      "attempts": 21,
+      "picked": 21,
+      "unloaded_units": 17,
+      "outside_s": 38418,
+      "walk": 43668,
+      "scan": 51781
+    },
+    {
+      "actor": "npc_d",
+      "alive": true,
+      "incapacitated": true,
+      "searching": true,
+      "end_dist": 53.09995300441106,
+      "store": 0,
+      "bag": 0,
+      "food_trips": 44,
+      "food_returns": 43,
+      "after_pickup": 5,
+      "attempts": 13,
+      "picked": 13,
+      "unloaded_units": 1,
+      "outside_s": 82634,
+      "walk": 51306,
+      "scan": 63767
+    }
+  ],
+  "actions": {
+    "request": 12,
+    "rest": 273830,
+    "process_food": 1080,
+    "pickup": 64,
+    "deposit": 8,
+    "refuse": 8,
+    "scan": 217707,
+    "collapsed": 12598,
+    "eat": 92,
+    "walk": 185748,
+    "give": 3,
+    "retrieve": 50
+  },
+  "passed": 746,
+  "prior_island_check": {
+    "commit": "d44367f7",
+    "passed": 760,
+    "final_sha": {
+      "before": "5ef92d4216a0685bf10c1d330e3135b6f564732efb8936741ad0319d02cd50bc",
+      "after": "18712dcd3f8c1ee13223099ce5778a55ffb56e8f4cd4980162a4b421b0f66ee7"
+    }
+  }
+}
