@@ -23,6 +23,8 @@ mutable struct IslandClockTrial
     pace_ns::UInt64
     mixed_ticks::Int
     boundary_wait_ns::UInt64
+    continue_walk::Bool
+    strides::Dict{String,Any}
 end
 const clock_trial=Ref{IslandClockTrial}()
 inflight(lane)=lane.captured>=0
@@ -60,7 +62,7 @@ function pace_world!(trial)
     trial.deadline=stopped+PACED_NS
 end
 
-function with_actor_clock(f,mode)
+function with_actor_clock(f,mode;continue_walk=false)
     @assert mode in (:joined,:paced,:uncapped)
     @assert Threads.nthreads(:default)==5 && Threads.nthreads(:interactive)==0
     @assert Threads.threadid()==1
@@ -71,7 +73,8 @@ function with_actor_clock(f,mode)
     timer=@ccall "kernel32".CreateWaitableTimerExW(C_NULL::Ptr{Cvoid},C_NULL::Ptr{Cvoid},
         2::UInt32,0x00100002::UInt32)::Ptr{Cvoid}
     @assert timer!=C_NULL
-    trial=IslandClockTrial(mode,lanes,0,timer,0,0,0)
+    strides=Dict{String,Any}(a=>LW.configured_async_stride() for a in LW.IDS)
+    trial=IslandClockTrial(mode,lanes,0,timer,0,0,0,continue_walk,strides)
     clock_trial[]=trial
     output=Ref{Any}()
     try
@@ -181,6 +184,7 @@ function install_async_test(root)
                 @assert !Main.inflight(lane)
                 lane.captured=now
                 let active_id=actor_id, now=now, sec=sec, phase=phase, day=day, local_us=local_us,
+                    allow_stride=async_trial.continue_walk,
                     tick_time=tick_time, visual_illumination=visual_illumination, w=frame_world,
                     stores=frame_stores, stock=frame_stock, yaw=frame_yaw, foods=frame_food,
                     metabolism=frame_metabolism, guts=frame_guts, shared=shared,
@@ -202,7 +206,10 @@ function install_async_test(root)
                         local resistance_at=DistrictGround(lane_resistance,Tuple(land.extent))
                         $job
                         @assert isempty(harvest_pending)
+                        local stride_prediction=allow_stride ?
+                            configured_stride_forecast(plan,moves[a],homes[a],food_targets,phase,now) : nothing
                         (;plan,record=get(pending,a,nothing),captured=now,pose=(w.positions[a],yaw[a]),
+                            stride_prediction,
                             observed=obs[a],move=moves[a],home=homes[a],section=sections[a],
                             landmark=landmarks[a],context=contexts[a])
                     end
@@ -216,6 +223,7 @@ function install_async_test(root)
         contexts=D()
         completed_obs=D()
         observed_at=Dict{String,Int}()
+        stride_packets=Dict{String,Any}()
         Main.pace_world!(clock)
         waiting=Set{String}()
         # At the last tick drain any remaining decisions before closing the
@@ -233,12 +241,20 @@ function install_async_test(root)
             tick_time.closes_day && (clock.boundary_wait_ns+=time_ns()-drain_started)
             response isa CapturedException && throw(response)
             packet=response.packet
-            @assert packet.captured==lane.captured<=now && packet.pose==(w.positions[a],yaw[a])
+            @assert packet.captured==lane.captured<=now && packet.pose[2]==yaw[a]
+            if async_trial.continue_walk
+                stride_packets[a]=packet
+            else
+                @assert packet.pose[1]==w.positions[a]
+            end
             @assert !(a in collapsed_ids) && !(a in sleeping_ids) && !(a in focused_ids)
             lane.captured=-1
             lane.work_ns+=response.work_ns
             push!(lane.delays,div(now-packet.captured,1_000_000))
             Main.bind_execution!(packet,loops,pending,states,a,now)
+            if async_trial.strides[a].shifted_from!==nothing && haskey(pending,a)
+                pending[a]=merge(pending[a],(movement_forecast=nothing,))
+            end
             plans[a]=packet.plan
             observed_at[a]=packet.captured
             completed_obs[a]=packet.observed
@@ -282,12 +298,36 @@ function install_async_test(root)
     lines[1189:1948].=""
     lines[1970]*="""
     \n            if a in waiting
+                if async_trial.continue_walk && configured_stride_tick!(async_trial.strides[a],w,a,
+                        yaw[a],phase,now,base_resistance_at,resistance_at,ground_wear ? wear : nothing,
+                        wear_offset+now,dry,spec.home,distance,max_radius,plans,counts,previous,events)
+                    continue
+                end
                 Main.thinking_tick!(w,a,counts,previous,events,phase,now)
                 continue
             end
+            if async_trial.continue_walk && !haskey(stride_packets,a)
+                async_trial.strides[a].forecast=nothing
+            end
     """
+    lines[2292]="""
+                stride_origin=p
+                if haskey(stride_packets,a)
+                    stride_packet=stride_packets[a]
+                    stride_origin=stride_packet.pose[1]
+                    stride_state=async_trial.strides[a]
+                    stride_estimate=configured_stride_accept!(stride_state,stride_packet.stride_prediction,
+                        stride_origin,yaw[a],p)
+                    configured_stride_begin!(stride_state,stride_estimate,status,hypot((w.positions[a].-p)...))
+                end
+    """*replace(lines[2292],"-p["=>"-stride_origin[")
     lines[2293]=replace(lines[2293],"ob:\$now:"=>"ob:\$(get(observed_at,a,now)):")
     lines[2295]=replace(lines[2295],"\"before_us\"=>now"=>"\"before_us\"=>get(observed_at,a,now)")
+    lines[2319]*="""
+    \n            if async_trial.strides[a].shifted_from!==nothing
+                configured_stride_gap!(async_trial.strides[a],mb_maps[a],observed_at[a],now)
+            end
+    """
     write(path,join(lines,"\n"))
 end
 
@@ -297,4 +337,5 @@ function one_pending!(table,actor)
     out
 end
 load_life_probe(();before_load="install_async_test(trial_root)\n")
+Base.include(LW,joinpath(trial_root,"src/lw/configured_paths/async_walk_probe.jl"))
 include("life_meadow_pipeline.jl")

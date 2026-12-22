@@ -7,7 +7,8 @@ function lane_summary(trial,replayed,actor)
     actions=person["actions"]
     @test !inflight(lane) && !isready(lane.outbox)
     @test sum(values(actions))==DAY
-    @test sum(delays)==lane.waits==get(actions,"thinking_wait",0)
+    stride=trial.strides[actor]
+    @test sum(delays)==lane.waits==get(actions,"thinking_wait",0)+stride.steps
     @test all(>=(0),delays)
     @test length(delays)+lane.waits<=DAY
     @test trial.mode!=:joined || lane.waits==0
@@ -19,10 +20,10 @@ function lane_summary(trial,replayed,actor)
         end_distance=person["end_distance"],body=person["body"])
 end
 
-function run_clock_mode(archive,input,mode;warmup=false)
-    println("Starting ",mode," warmup=",warmup)
+function run_clock_mode(archive,input,mode;warmup=false,continue_walk=false)
+    println("Starting ",mode," warmup=",warmup," continue_walk=",continue_walk)
     flush(stdout)
-    with_actor_clock(mode) do trial
+    with_actor_clock(mode;continue_walk) do trial
         Base.cumulative_compile_timing(true)
         try
             replayed=pipeline_replay(archive,input,WORLD_CPU,nothing;warmup)

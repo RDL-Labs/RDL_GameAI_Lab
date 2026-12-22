@@ -1,5 +1,13 @@
 # 数値設定の配置と意味
 
+## 思考中の歩行継続（2026-12-22、501日目の局所比較）
+
+[実験専用の設定経路](../../src/lw/configured_paths/async_walk_probe.jl)の `ASYNC_WALK_LIMITS`。通常LWでは読み込まない。[人間4人の非同期実験](../../experiments/island_lw/README.md#life-async-walk)で `continue_walk=true` の時だけ有効。既定は無効。
+
+- 観測から8世界秒（8,000,000 μs）を超えると打ち切る。目標・目印の残距離が1.25 LW以下になる一歩は新しい判断に委ねる。1歩ごとの距離短縮が `max(0.01, 0.25 × min(予測歩幅, 到達圏までの残距離))` LW以上を要する。距離と比率は既存の [gradient_roll](../../src/lw/decision/gradient_roll.jl) を参考にした暫定値。
+- 目標が特定できない場合、実行方位が観測した歩行方向と同じなら、[移動観測](../../src/lw/perception/movement.jl)の通過確認済み1 LWまで。最初の1歩を含める。観測後にすでに移動していた場合、この区間は延長しない。
+- 非同期の8ミリ秒設定は世界時計の実時間の刻み。観測の有効期間とは別に、最速進行との比較に使う。
+
 ## 覚醒中の目的別経路想起（2026-12-21）
 
 [mb_goal_activation](../../src/lw/learning/mb_goal_activation.jl) は、人間の `mb_simulate!` で既存の探索開始条件を通った後に使う。新しい行動優先設定は設けない。

@@ -1,0 +1,905 @@
+{
+    "day": 501,
+    "hashes": [
+        "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+        "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+    ],
+    "julia": "1.13.1",
+    "seed": 20261007,
+    "actor_cpus": [
+        2,
+        0,
+        1,
+        3
+    ],
+    "world_cpu": 6,
+    "threads": 5,
+    "gc": 1,
+    "blas": 1,
+    "deer": false,
+    "period_ms": 8,
+    "limits": {
+        "age_us": 8000000,
+        "arrival": 1.25,
+        "min_gain": 0.01,
+        "fraction": 0.25,
+        "ray": 1
+    },
+    "rows": [
+        {
+            "mode": "uncapped",
+            "continue_walk": false,
+            "day_s": 41.4390827,
+            "from_orientation_s": 32.3135014,
+            "total_s": 51.0290972,
+            "gc_s": 7.5407783,
+            "compile_s": 4.7789166,
+            "bytes": 57919246663,
+            "pacing_sleep_s": 0,
+            "closing_wait_s": 0,
+            "events": 15339,
+            "mixed": 5888,
+            "people": {
+                "npc_b": {
+                    "actions": {
+                        "rest": 8054,
+                        "walk": 689,
+                        "thinking_wait": 7508,
+                        "scan": 1029
+                    },
+                    "decisions": 1755,
+                    "late": 1755,
+                    "delay_p95": 12,
+                    "longest": 254,
+                    "work_s": 13.129472,
+                    "outside": 55,
+                    "food_walk": 10,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.6881782362278341,
+                        6.790695513761904
+                    ],
+                    "end_distance": 1.0482312150956263,
+                    "body": {
+                        "mobility": 0.9525254582666676,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 213.75703333145077,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.6666666666666666,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 261.38330624478414,
+                        "incapacitated": false,
+                        "tissue": 97.62627291333338,
+                        "sugar": 0
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                },
+                "npc_a": {
+                    "actions": {
+                        "rest": 7857,
+                        "walk": 1156,
+                        "thinking_wait": 7402,
+                        "scan": 865
+                    },
+                    "decisions": 2055,
+                    "late": 2054,
+                    "delay_p95": 9,
+                    "longest": 255,
+                    "work_s": 11.4003442,
+                    "outside": 5637,
+                    "food_walk": 795,
+                    "food_trips": 2,
+                    "food_returns": 2,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.6382627746934266,
+                        6.933932296042017
+                    ],
+                    "end_distance": 1.1311979946718724,
+                    "body": {
+                        "mobility": 0.9904553240243811,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 329.11817588556005,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.46098974388365366,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 390.07558972045257,
+                        "incapacitated": false,
+                        "tissue": 99.52276620121906,
+                        "sugar": 11.434647633673505
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                },
+                "npc_d": {
+                    "actions": {
+                        "rest": 8059,
+                        "walk": 822,
+                        "thinking_wait": 7282,
+                        "scan": 1117
+                    },
+                    "decisions": 1985,
+                    "late": 1985,
+                    "delay_p95": 10,
+                    "longest": 255,
+                    "work_s": 10.9414426,
+                    "outside": 123,
+                    "food_walk": 14,
+                    "food_trips": 3,
+                    "food_returns": 3,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.8680129874256712,
+                        5.503458507614559
+                    ],
+                    "end_distance": 0.9999999999999999,
+                    "body": {
+                        "mobility": 0.9237050884016259,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 180.21966278848936,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.6044229871070448,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 229.51367930410635,
+                        "incapacitated": false,
+                        "tissue": 96.18525442008129,
+                        "sugar": 3.1087620955357074
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                },
+                "npc_c": {
+                    "actions": {
+                        "rest": 8062,
+                        "eat": 3,
+                        "walk": 750,
+                        "retrieve": 3,
+                        "thinking_wait": 7389,
+                        "scan": 1073
+                    },
+                    "decisions": 1870,
+                    "late": 1870,
+                    "delay_p95": 11,
+                    "longest": 277,
+                    "work_s": 11.8128922,
+                    "outside": 167,
+                    "food_walk": 17,
+                    "food_trips": 2,
+                    "food_returns": 2,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.8228355426944342,
+                        5.69845695451361
+                    ],
+                    "end_distance": 0.8763484116505553,
+                    "body": {
+                        "mobility": 1,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 385.2233409659113,
+                        "amino": 9.813023998661563,
+                        "burst": 10,
+                        "body_demand": 0.011391281750709376,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 469.49051419783603,
+                        "incapacitated": false,
+                        "tissue": 100,
+                        "sugar": 24.454149233263184
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                }
+            },
+            "ground": 1,
+            "removed": 0
+        },
+        {
+            "mode": "uncapped",
+            "continue_walk": true,
+            "day_s": 50.2852178,
+            "from_orientation_s": 40.9423414,
+            "total_s": 60.056555,
+            "gc_s": 8.6020607,
+            "compile_s": 3.7964011,
+            "bytes": 64097790003,
+            "pacing_sleep_s": 0,
+            "closing_wait_s": 3.7e-6,
+            "events": 24223,
+            "mixed": 6891,
+            "people": {
+                "npc_b": {
+                    "actions": {
+                        "rest": 8323,
+                        "eat": 1,
+                        "walk": 2798,
+                        "pickup": 1,
+                        "thinking_wait": 5417,
+                        "scan": 740
+                    },
+                    "decisions": 2365,
+                    "late": 2365,
+                    "delay_p95": 6,
+                    "longest": 91,
+                    "work_s": 15.1623027,
+                    "outside": 7698,
+                    "food_walk": 2533,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 1,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.4359139987730976,
+                        6.342394733096371
+                    ],
+                    "end_distance": 0.5543060234008712,
+                    "body": {
+                        "mobility": 0.9504234968567505,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 228.34233281515006,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.44415542877157277,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 288.56554079239186,
+                        "incapacitated": false,
+                        "tissue": 97.52117484283752,
+                        "sugar": 12.702033134404306
+                    },
+                    "continued": 1217,
+                    "continued_distance": 584.3647123476272,
+                    "by_source": {
+                        "landmark": 762,
+                        "ray": 425,
+                        "home": 30
+                    },
+                    "stop_reasons": {
+                        "arrival": 2,
+                        "age": 52,
+                        "ray_end": 340,
+                        "blocked": 5,
+                        "near": 31
+                    },
+                    "shifted": 840
+                },
+                "npc_a": {
+                    "actions": {
+                        "rest": 8336,
+                        "walk": 2878,
+                        "thinking_wait": 5163,
+                        "scan": 903
+                    },
+                    "decisions": 2531,
+                    "late": 2531,
+                    "delay_p95": 6,
+                    "longest": 30,
+                    "work_s": 13.7634947,
+                    "outside": 8108,
+                    "food_walk": 2677,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.2187564702902044,
+                        6.846755990778529
+                    ],
+                    "end_distance": 0.8745570885957977,
+                    "body": {
+                        "mobility": 0.9868728496836158,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 324.9713078173513,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.5428848518983567,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 380.52862859922675,
+                        "incapacitated": false,
+                        "tissue": 99.34364248418079,
+                        "sugar": 6.2136782976946385
+                    },
+                    "continued": 1293,
+                    "continued_distance": 644.6504708285331,
+                    "by_source": {
+                        "landmark": 861,
+                        "ray": 408,
+                        "home": 24
+                    },
+                    "stop_reasons": {
+                        "arrival": 4,
+                        "ray_end": 315,
+                        "age": 45,
+                        "blocked": 7,
+                        "near": 23
+                    },
+                    "shifted": 873
+                },
+                "npc_d": {
+                    "actions": {
+                        "rest": 8028,
+                        "walk": 2830,
+                        "thinking_wait": 5432,
+                        "scan": 990
+                    },
+                    "decisions": 2607,
+                    "late": 2607,
+                    "delay_p95": 6,
+                    "longest": 27,
+                    "work_s": 12.9238833,
+                    "outside": 5891,
+                    "food_walk": 1998,
+                    "food_trips": 4,
+                    "food_returns": 4,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.6737445310970035,
+                        6.4832735077569845
+                    ],
+                    "end_distance": 0.8291471380176508,
+                    "body": {
+                        "mobility": 0.9204358177507982,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 172.63980545385104,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.672904835380026,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 218.66159634139095,
+                        "incapacitated": false,
+                        "tissue": 96.02179088753991,
+                        "sugar": 0
+                    },
+                    "continued": 1250,
+                    "continued_distance": 581.9137449337483,
+                    "by_source": {
+                        "landmark": 760,
+                        "ray": 446,
+                        "home": 44
+                    },
+                    "stop_reasons": {
+                        "arrival": 5,
+                        "ray_end": 352,
+                        "age": 45,
+                        "blocked": 2,
+                        "near": 26
+                    },
+                    "shifted": 873
+                },
+                "npc_c": {
+                    "actions": {
+                        "eat": 1,
+                        "walk": 3117,
+                        "retrieve": 1,
+                        "thinking_wait": 12053,
+                        "scan": 2108
+                    },
+                    "decisions": 3852,
+                    "late": 3851,
+                    "delay_p95": 7,
+                    "longest": 159,
+                    "work_s": 21.1156658,
+                    "outside": 16708,
+                    "food_walk": 2902,
+                    "food_trips": 1,
+                    "food_returns": 0,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -56.01551280121545,
+                        25.809090493680785
+                    ],
+                    "end_distance": 59.41496226179031,
+                    "body": {
+                        "mobility": 0.9949424995129056,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 368.32561729475856,
+                        "amino": 0.6270343098482017,
+                        "burst": 10,
+                        "body_demand": 0.3131410960428155,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 437.57494167689765,
+                        "incapacitated": false,
+                        "tissue": 99.74712497564528,
+                        "sugar": 18.875165096645613
+                    },
+                    "continued": 1375,
+                    "continued_distance": 685.7844139650272,
+                    "by_source": {
+                        "landmark": 907,
+                        "ray": 468
+                    },
+                    "stop_reasons": {
+                        "arrival": 4,
+                        "age": 54,
+                        "ray_end": 359,
+                        "blocked": 2,
+                        "near": 19
+                    },
+                    "shifted": 932
+                }
+            },
+            "ground": 0,
+            "removed": 0
+        },
+        {
+            "mode": "paced",
+            "continue_walk": true,
+            "day_s": 167.008729,
+            "from_orientation_s": 157.5514625,
+            "total_s": 177.0744731,
+            "gc_s": 12.150591,
+            "compile_s": 0.3808935,
+            "bytes": 95473394167,
+            "pacing_sleep_s": 98.8825165,
+            "closing_wait_s": 0,
+            "events": 33660,
+            "mixed": 3790,
+            "people": {
+                "npc_b": {
+                    "actions": {
+                        "rest": 8634,
+                        "eat": 1,
+                        "walk": 3813,
+                        "pickup": 1,
+                        "thinking_wait": 2356,
+                        "scan": 2475
+                    },
+                    "decisions": 5349,
+                    "late": 3152,
+                    "delay_p95": 1,
+                    "longest": 4,
+                    "work_s": 31.9385334,
+                    "outside": 3851,
+                    "food_walk": 2306,
+                    "food_trips": 7,
+                    "food_returns": 7,
+                    "picked": 1,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.7136523308330807,
+                        5.629384016205782
+                    ],
+                    "end_distance": 0.8041491508092541,
+                    "body": {
+                        "mobility": 0.9492428522966384,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 226.12364611975192,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.4637025661329883,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 284.82420754964454,
+                        "incapacitated": false,
+                        "tissue": 97.46214261483192,
+                        "sugar": 11.238418815060692
+                    },
+                    "continued": 1008,
+                    "continued_distance": 484.09216612879305,
+                    "by_source": {
+                        "food": 7,
+                        "landmark": 414,
+                        "ray": 587
+                    },
+                    "stop_reasons": {
+                        "ray_end": 32,
+                        "near": 18
+                    },
+                    "shifted": 988
+                },
+                "npc_a": {
+                    "actions": {
+                        "rest": 8514,
+                        "walk": 5007,
+                        "thinking_wait": 1431,
+                        "scan": 2328
+                    },
+                    "decisions": 6407,
+                    "late": 2287,
+                    "delay_p95": 1,
+                    "longest": 3,
+                    "work_s": 32.8586184,
+                    "outside": 7741,
+                    "food_walk": 4529,
+                    "food_trips": 2,
+                    "food_returns": 2,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.6896741695451002,
+                        6.589587574097627
+                    ],
+                    "end_distance": 0.9073389486118452,
+                    "body": {
+                        "mobility": 0.9830969852367187,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 319.49442157132967,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.653590292204901,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 369.2435946982213,
+                        "incapacitated": false,
+                        "tissue": 99.15484926183593,
+                        "sugar": 0.5943238650557002
+                    },
+                    "continued": 973,
+                    "continued_distance": 484.405360708014,
+                    "by_source": {
+                        "landmark": 496,
+                        "ray": 473,
+                        "home": 4
+                    },
+                    "stop_reasons": {
+                        "ray_end": 37,
+                        "near": 9,
+                        "phase": 1
+                    },
+                    "shifted": 960
+                },
+                "npc_d": {
+                    "actions": {
+                        "rest": 8522,
+                        "walk": 5311,
+                        "thinking_wait": 1516,
+                        "scan": 1931
+                    },
+                    "decisions": 6159,
+                    "late": 2500,
+                    "delay_p95": 1,
+                    "longest": 3,
+                    "work_s": 28.8603356,
+                    "outside": 7012,
+                    "food_walk": 4545,
+                    "food_trips": 4,
+                    "food_returns": 4,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.2890665204043109,
+                        6.747316090905189
+                    ],
+                    "end_distance": 0.8012744804026073,
+                    "body": {
+                        "mobility": 0.912733738494611,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 159.49266604087595,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.6803403675373,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 205.1293529656065,
+                        "incapacitated": false,
+                        "tissue": 95.63668692473055,
+                        "sugar": 0
+                    },
+                    "continued": 1129,
+                    "continued_distance": 524.3445376638136,
+                    "by_source": {
+                        "landmark": 610,
+                        "ray": 517,
+                        "home": 2
+                    },
+                    "stop_reasons": {
+                        "ray_end": 26,
+                        "near": 12,
+                        "phase": 1
+                    },
+                    "shifted": 1103
+                },
+                "npc_c": {
+                    "actions": {
+                        "rest": 8563,
+                        "eat": 3,
+                        "walk": 5058,
+                        "retrieve": 3,
+                        "thinking_wait": 1694,
+                        "scan": 1959
+                    },
+                    "decisions": 5928,
+                    "late": 2672,
+                    "delay_p95": 1,
+                    "longest": 4,
+                    "work_s": 31.0959394,
+                    "outside": 7354,
+                    "food_walk": 4537,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.5701143851680506,
+                        6.444403968913917
+                    ],
+                    "end_distance": 0.7228591147395088,
+                    "body": {
+                        "mobility": 1,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 394.99846539265127,
+                        "amino": 8.95080681918742,
+                        "burst": 10,
+                        "body_demand": 0.0020897233146190733,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 481.57392951035933,
+                        "incapacitated": false,
+                        "tissue": 100,
+                        "sugar": 27.624657298520592
+                    },
+                    "continued": 1142,
+                    "continued_distance": 568.7350224182995,
+                    "by_source": {
+                        "landmark": 559,
+                        "ray": 579,
+                        "home": 4
+                    },
+                    "stop_reasons": {
+                        "ray_end": 26,
+                        "near": 22,
+                        "phase": 1
+                    },
+                    "shifted": 1122
+                }
+            },
+            "ground": 0,
+            "removed": 0
+        },
+        {
+            "mode": "paced",
+            "continue_walk": false,
+            "day_s": 167.774293,
+            "from_orientation_s": 158.371694,
+            "total_s": 177.4853527,
+            "gc_s": 13.6342354,
+            "compile_s": 0.1373224,
+            "bytes": 109002290439,
+            "pacing_sleep_s": 99.1320942,
+            "closing_wait_s": 0,
+            "events": 35177,
+            "mixed": 3425,
+            "people": {
+                "npc_b": {
+                    "actions": {
+                        "rest": 8300,
+                        "eat": 1,
+                        "walk": 2974,
+                        "pickup": 1,
+                        "thinking_wait": 3186,
+                        "scan": 2818
+                    },
+                    "decisions": 5836,
+                    "late": 2970,
+                    "delay_p95": 1,
+                    "longest": 4,
+                    "work_s": 34.4955436,
+                    "outside": 3958,
+                    "food_walk": 1714,
+                    "food_trips": 4,
+                    "food_returns": 4,
+                    "picked": 1,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.5242533848116526,
+                        6.601364067037431
+                    ],
+                    "end_distance": 0.7977971876424951,
+                    "body": {
+                        "mobility": 0.9502674345675919,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 220.521371955554,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.365196173910302,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 288.75952565103455,
+                        "incapacitated": false,
+                        "tissue": 97.5133717283796,
+                        "sugar": 20.724781967100963
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                },
+                "npc_a": {
+                    "actions": {
+                        "rest": 8555,
+                        "walk": 4306,
+                        "thinking_wait": 1910,
+                        "scan": 2509
+                    },
+                    "decisions": 6861,
+                    "late": 1792,
+                    "delay_p95": 1,
+                    "longest": 3,
+                    "work_s": 35.2891365,
+                    "outside": 7695,
+                    "food_walk": 3999,
+                    "food_trips": 2,
+                    "food_returns": 2,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.22768110960502952,
+                        6.868113202840907
+                    ],
+                    "end_distance": 0.8974737994045704,
+                    "body": {
+                        "mobility": 0.9842461502223915,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 321.28230459521467,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.6180056546321349,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 372.77070063073677,
+                        "incapacitated": false,
+                        "tissue": 99.21230751111958,
+                        "sugar": 2.2760885244025464
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                },
+                "npc_d": {
+                    "actions": {
+                        "rest": 8549,
+                        "walk": 4436,
+                        "thinking_wait": 2181,
+                        "scan": 2114
+                    },
+                    "decisions": 6596,
+                    "late": 2052,
+                    "delay_p95": 1,
+                    "longest": 3,
+                    "work_s": 30.206395,
+                    "outside": 7055,
+                    "food_walk": 3915,
+                    "food_trips": 3,
+                    "food_returns": 3,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -0.5025053464315994,
+                        6.805185699946098
+                    ],
+                    "end_distance": 0.9491236139671322,
+                    "body": {
+                        "mobility": 0.9155622110225496,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 163.74011409218588,
+                        "amino": 0,
+                        "burst": 10,
+                        "body_demand": 0.6776231610503974,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 209.51822464331337,
+                        "incapacitated": false,
+                        "tissue": 95.77811055112748,
+                        "sugar": 0
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                },
+                "npc_c": {
+                    "actions": {
+                        "rest": 3747,
+                        "eat": 2,
+                        "walk": 4539,
+                        "retrieve": 2,
+                        "thinking_wait": 2666,
+                        "scan": 6324
+                    },
+                    "decisions": 10868,
+                    "late": 2506,
+                    "delay_p95": 1,
+                    "longest": 3,
+                    "work_s": 47.1890068,
+                    "outside": 11566,
+                    "food_walk": 3464,
+                    "food_trips": 1,
+                    "food_returns": 1,
+                    "picked": 0,
+                    "carried_back": 0,
+                    "end_position": [
+                        -1.0239649395825312,
+                        6.62283482429666
+                    ],
+                    "end_distance": 1.1985104988488455,
+                    "body": {
+                        "mobility": 1,
+                        "strain": 0,
+                        "damage": 0,
+                        "fat": 381.53813460055903,
+                        "amino": 2.9036403996536846,
+                        "burst": 10,
+                        "body_demand": 0.08877261828385918,
+                        "alive": true,
+                        "rule": "three-nutrient-human-v2",
+                        "energy": 468.16850423937933,
+                        "incapacitated": false,
+                        "tissue": 100,
+                        "sugar": 33.7267292391666
+                    },
+                    "continued": 0,
+                    "continued_distance": 0,
+                    "by_source": {
+                    },
+                    "stop_reasons": {
+                    },
+                    "shifted": 0
+                }
+            },
+            "ground": 0,
+            "removed": 0
+        }
+    ]
+}
