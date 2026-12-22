@@ -329,6 +329,26 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_camp_report.jl trace-501 summary.json
 ```
 
+<a id="life-camp-501-maps"></a>
+#### 季節島からBの周辺まで
+
+[全体図を開く](island-501.png) ・ [切り取り図を開く](district-501.png)
+
+![夏の季節島。橙枠が東部の人間生活地区](island-501.png)
+
+![東部地区の食料・地形と、Bの歩行経路。紫の点が果実がある間の最接近位置](district-501.png)
+
+500日末の地形と501日目の観測記録から作図した。島座標の拠点 (888, 134) はLW地区座標 (0, 6) に対応し、図02では拠点を (0, 0) に置き直した。上が北（+z）。128 LW四方の地区は島の地表を2 LWずつ切り出した64×64区画で、全区画が保存した島と一致。図01は夏の既存の地形配色と陰影、図02は地表種別を表示する。図02の紫枠は表示用の拡大範囲。人の移動に応じて候補を絞る計算用の区画や視界とは別である。
+
+7つの果樹地点はすべて拠点より北かつ西に位置する。唯一残っていた1個はDが5,581秒に採取。それまでのBと果実の最短距離は48.26 LW（1,354秒の選択前）で、Bの全経路と全果樹地点の最短距離も13.23 LW。食料の視認上限12 LWを超えていた。目印の形を調べる距離48 LWは物体表面への距離で、果実を直接視認する条件とは異なる。円は方角・遮蔽・暗さを考慮する前の範囲を示す。拠点の北に向かう余地はあるが、移動や資源配置を変えた場合の結果は未検証。
+
+上記の信頼済み500日末保存と通常軌跡を使う。新たなシミュレーションや通信は不要。Juliaの照合18項目を通過。Windowsでの作図例を示す。
+
+```powershell
+julia --startup-file=no -t1 --project=. -O1 experiments/island_lw/life_camp_maps.jl first-five summer-queue-light trace-501 outputs/island-maps
+pwsh -NoProfile -File experiments/island_lw/life_camp_maps.ps1 -Directory outputs/island-maps
+```
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 
