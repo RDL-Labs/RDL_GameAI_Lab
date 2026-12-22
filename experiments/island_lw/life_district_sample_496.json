@@ -1,0 +1,30 @@
+{
+    "warm": 180,
+    "measure": 900,
+    "work": [
+        {
+            "label": "island",
+            "seconds": 7.1020534,
+            "gc_s": 0.4232767,
+            "bytes": 6049251155
+        },
+        {
+            "label": "district",
+            "seconds": 7.0145939,
+            "gc_s": 0.4326439,
+            "bytes": 6045166461
+        },
+        {
+            "label": "district",
+            "seconds": 6.9895964,
+            "gc_s": 0.4250307,
+            "bytes": 6044404549
+        },
+        {
+            "label": "island",
+            "seconds": 7.1539465,
+            "gc_s": 0.4380847,
+            "bytes": 6048750408
+        }
+    ]
+}

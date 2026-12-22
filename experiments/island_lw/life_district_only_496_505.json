@@ -1,0 +1,139 @@
+{
+    "full_sha": "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+    "local_sha": "e3bcabfbd31ed2ff5dbcb4bb679b1c3a6003a80aecd74b0f348175d6e42c3ae0",
+    "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+    "seed": 20261007,
+    "actors": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+    ],
+    "all_days": {
+        "before_s": 3172.3263744,
+        "after_s": 1664.5861515000004,
+        "saved_s": 1507.7402228999997,
+        "reduction_pct": 47.527903656671114,
+        "faster_days": 10
+    },
+    "after_entry": {
+        "before_s": 2865.7401337,
+        "after_s": 1495.6747056000002,
+        "saved_s": 1370.0654281,
+        "reduction_pct": 47.808432173893166,
+        "faster_days": 9
+    },
+    "phases": {
+        "before": {
+            "dawn": 116.7707791,
+            "exploration": 2422.477228,
+            "return_phase": 175.16934309999996,
+            "night_and_close": 151.32278349999996
+        },
+        "after": {
+            "dawn": 29.1669565,
+            "exploration": 1305.4784132999998,
+            "return_phase": 89.05568390000005,
+            "night_and_close": 71.97365190000002
+        }
+    },
+    "daily": [
+        {
+            "day": 496,
+            "before_s": 306.5862407,
+            "after_s": 168.9114459,
+            "picked": 0,
+            "walk": 1171,
+            "scan": 55182
+        },
+        {
+            "day": 497,
+            "before_s": 304.5772966,
+            "after_s": 162.0630544,
+            "picked": 51,
+            "walk": 26219,
+            "scan": 14222
+        },
+        {
+            "day": 498,
+            "before_s": 256.777261,
+            "after_s": 136.6678631,
+            "picked": 0,
+            "walk": 24253,
+            "scan": 10104
+        },
+        {
+            "day": 499,
+            "before_s": 359.394388,
+            "after_s": 185.9868382,
+            "picked": 7,
+            "walk": 25569,
+            "scan": 24549
+        },
+        {
+            "day": 500,
+            "before_s": 329.5591611,
+            "after_s": 167.0008189,
+            "picked": 1,
+            "walk": 21357,
+            "scan": 18970
+        },
+        {
+            "day": 501,
+            "before_s": 320.6434702,
+            "after_s": 165.1407087,
+            "picked": 1,
+            "walk": 19070,
+            "scan": 18168
+        },
+        {
+            "day": 502,
+            "before_s": 303.8695325,
+            "after_s": 159.7922416,
+            "picked": 3,
+            "walk": 19412,
+            "scan": 15425
+        },
+        {
+            "day": 503,
+            "before_s": 349.8101612,
+            "after_s": 180.0935282,
+            "picked": 1,
+            "walk": 18426,
+            "scan": 22660
+        },
+        {
+            "day": 504,
+            "before_s": 331.8288889,
+            "after_s": 175.9069429,
+            "picked": 0,
+            "walk": 13897,
+            "scan": 20768
+        },
+        {
+            "day": 505,
+            "before_s": 309.2799742,
+            "after_s": 163.0227096,
+            "picked": 0,
+            "walk": 16374,
+            "scan": 17659
+        }
+    ],
+    "harvest": {
+        "npc_b": 15,
+        "npc_a": 15,
+        "npc_d": 13,
+        "npc_c": 20
+    },
+    "arrivals": {
+        "npc_b": 11,
+        "npc_a": 12,
+        "npc_d": 4,
+        "npc_c": 16
+    },
+    "audited": {
+        "events": 307113,
+        "cells": 4096,
+        "patches": 273
+    }
+}

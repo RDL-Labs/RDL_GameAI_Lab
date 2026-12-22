@@ -5,11 +5,20 @@ function check_ground_save(before,after,day)
     readsave(dir)=deserialize(joinpath(dir,"joined-$day.jls"))
     old=readsave(before)
     new=readsave(after)
+    check_human_ground_save(old,new,day)
+    @test old.island.acorns==new.island.acorns
+    h=old.saved.run.trial.island_run.herd
+    g=new.saved.run.trial.island_run.herd
+    @test h.alive==g.alive && h.animals.x==g.animals.x && h.animals.z==g.animals.z
+    @test h.rng==g.rng
+    nothing
+end
+
+function check_human_ground_save(old,new,day)
     @test old.island.day==new.island.day==day
     for key in (:scene_sha,:cells,:trips,:local_food,:dawn)
         @test isequal(old[key],new[key])
     end
-    @test old.island.acorns==new.island.acorns
     x,y=old.state,new.state
     for key in (:counts,:yaw,:stock,:stores,:cargo)
         @test isequal(x[key],y[key])
@@ -28,10 +37,6 @@ function check_ground_save(before,after,day)
         @test keys(x[:loops][a])==keys(y[:loops][a])
         @test all(v.rng==y[:loops][a][k].rng for (k,v) in x[:loops][a])
     end
-    h=old.saved.run.trial.island_run.herd
-    g=new.saved.run.trial.island_run.herd
-    @test h.alive==g.alive && h.animals.x==g.animals.x && h.animals.z==g.animals.z
-    @test h.rng==g.rng
     nothing
 end
 
