@@ -1,0 +1,291 @@
+{
+    "day": 501,
+    "warm": 600,
+    "measure": 600,
+    "hashes": [
+        "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+        "e3bcabfbd31ed2ff5dbcb4bb679b1c3a6003a80aecd74b0f348175d6e42c3ae0",
+        "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+    ],
+    "processor": "lunarlake",
+    "efficiency_classes": [
+        {
+            "cpu": 0,
+            "efficiency_class": 1
+        },
+        {
+            "cpu": 1,
+            "efficiency_class": 1
+        },
+        {
+            "cpu": 2,
+            "efficiency_class": 1
+        },
+        {
+            "cpu": 3,
+            "efficiency_class": 1
+        },
+        {
+            "cpu": 4,
+            "efficiency_class": 0
+        },
+        {
+            "cpu": 5,
+            "efficiency_class": 0
+        },
+        {
+            "cpu": 6,
+            "efficiency_class": 0
+        },
+        {
+            "cpu": 7,
+            "efficiency_class": 0
+        }
+    ],
+    "matched": [
+        "trace",
+        "events",
+        "metrics",
+        "bodies",
+        "inventory",
+        "stock",
+        "stores",
+        "yaw",
+        "rng"
+    ],
+    "events": 4630,
+    "rows": [
+        {
+            "label": "island",
+            "cpu": 2,
+            "live": 894136026,
+            "dawn": {
+                "wall_s": 5.9630571,
+                "cpu_s": 5.8125,
+                "bytes": 10164522964,
+                "gc_s": 0.9337914,
+                "collections": 33,
+                "full_sweeps": 0
+            },
+            "first_ticks": {
+                "wall_s": 10.4896941,
+                "cpu_s": 10.28125,
+                "bytes": 6315384702,
+                "gc_s": 0.530707,
+                "collections": 8,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 10.3807692,
+                "cpu_s": 10.296875,
+                "bytes": 6311757014,
+                "gc_s": 0.5119366,
+                "collections": 7,
+                "full_sweeps": 0
+            }
+        },
+        {
+            "label": "district",
+            "cpu": 2,
+            "live": 310719525,
+            "dawn": {
+                "wall_s": 0.6534995,
+                "cpu_s": 0.640625,
+                "bytes": 1031531252,
+                "gc_s": 0.0884304,
+                "collections": 2,
+                "full_sweeps": 0
+            },
+            "first_ticks": {
+                "wall_s": 10.3092243,
+                "cpu_s": 10.25,
+                "bytes": 6297995544,
+                "gc_s": 0.5270525,
+                "collections": 7,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 10.6802202,
+                "cpu_s": 10.296875,
+                "bytes": 6303856713,
+                "gc_s": 0.5538134,
+                "collections": 7,
+                "full_sweeps": 0
+            }
+        },
+        {
+            "label": "district",
+            "cpu": 6,
+            "live": 315129738,
+            "dawn": {
+                "wall_s": 0.9459814,
+                "cpu_s": 0.921875,
+                "bytes": 1031531844,
+                "gc_s": 0.1056495,
+                "collections": 1,
+                "full_sweeps": 0
+            },
+            "first_ticks": {
+                "wall_s": 17.6617526,
+                "cpu_s": 17.25,
+                "bytes": 6298038565,
+                "gc_s": 0.7809336,
+                "collections": 7,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 17.4941677,
+                "cpu_s": 17.09375,
+                "bytes": 6303856903,
+                "gc_s": 0.763598,
+                "collections": 7,
+                "full_sweeps": 0
+            }
+        },
+        {
+            "label": "island",
+            "cpu": 6,
+            "live": 902872768,
+            "dawn": {
+                "wall_s": 8.9202826,
+                "cpu_s": 8.734375,
+                "bytes": 10164522868,
+                "gc_s": 1.9355667,
+                "collections": 30,
+                "full_sweeps": 1
+            },
+            "first_ticks": {
+                "wall_s": 17.6336464,
+                "cpu_s": 17.390625,
+                "bytes": 6305962540,
+                "gc_s": 0.7668156,
+                "collections": 7,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 17.6881871,
+                "cpu_s": 17.359375,
+                "bytes": 6311810502,
+                "gc_s": 0.8271063,
+                "collections": 7,
+                "full_sweeps": 0
+            }
+        },
+        {
+            "label": "island",
+            "cpu": 6,
+            "live": 902873280,
+            "dawn": {
+                "wall_s": 8.3886062,
+                "cpu_s": 8.203125,
+                "bytes": 10164522436,
+                "gc_s": 1.4595496,
+                "collections": 33,
+                "full_sweeps": 0
+            },
+            "first_ticks": {
+                "wall_s": 17.6197514,
+                "cpu_s": 17.234375,
+                "bytes": 6305939100,
+                "gc_s": 0.7048327,
+                "collections": 6,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 17.9731728,
+                "cpu_s": 17.5,
+                "bytes": 6311852945,
+                "gc_s": 0.8701658,
+                "collections": 7,
+                "full_sweeps": 0
+            }
+        },
+        {
+            "label": "district",
+            "cpu": 6,
+            "live": 315130378,
+            "dawn": {
+                "wall_s": 0.9302398,
+                "cpu_s": 0.859375,
+                "bytes": 1031531556,
+                "gc_s": 0.1185873,
+                "collections": 2,
+                "full_sweeps": 0
+            },
+            "first_ticks": {
+                "wall_s": 17.4267341,
+                "cpu_s": 17.09375,
+                "bytes": 6298014577,
+                "gc_s": 0.7099134,
+                "collections": 7,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 18.962783,
+                "cpu_s": 17.734375,
+                "bytes": 6303829064,
+                "gc_s": 0.7839567,
+                "collections": 7,
+                "full_sweeps": 0
+            }
+        },
+        {
+            "label": "district",
+            "cpu": 2,
+            "live": 315130650,
+            "dawn": {
+                "wall_s": 0.6044111,
+                "cpu_s": 0.609375,
+                "bytes": 1031531668,
+                "gc_s": 0.0628329,
+                "collections": 1,
+                "full_sweeps": 0
+            },
+            "first_ticks": {
+                "wall_s": 10.3467629,
+                "cpu_s": 10.15625,
+                "bytes": 6297994462,
+                "gc_s": 0.619026,
+                "collections": 8,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 10.3672585,
+                "cpu_s": 10.171875,
+                "bytes": 6303846578,
+                "gc_s": 0.5888926,
+                "collections": 7,
+                "full_sweeps": 0
+            }
+        },
+        {
+            "label": "island",
+            "cpu": 2,
+            "live": 902873248,
+            "dawn": {
+                "wall_s": 6.4031544,
+                "cpu_s": 6.34375,
+                "bytes": 10164522852,
+                "gc_s": 1.3737656,
+                "collections": 31,
+                "full_sweeps": 1
+            },
+            "first_ticks": {
+                "wall_s": 10.7944086,
+                "cpu_s": 10.46875,
+                "bytes": 6305929691,
+                "gc_s": 0.583109,
+                "collections": 7,
+                "full_sweeps": 0
+            },
+            "field": {
+                "wall_s": 10.6107158,
+                "cpu_s": 10.40625,
+                "bytes": 6311745872,
+                "gc_s": 0.5293407,
+                "collections": 6,
+                "full_sweeps": 0
+            }
+        }
+    ]
+}

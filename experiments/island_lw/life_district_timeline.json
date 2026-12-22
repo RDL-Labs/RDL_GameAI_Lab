@@ -1,0 +1,378 @@
+{
+    "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+    "hashes": [
+        "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+        "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+        "e3bcabfbd31ed2ff5dbcb4bb679b1c3a6003a80aecd74b0f348175d6e42c3ae0"
+    ],
+    "first_five": [
+        1556.8943474,
+        976.7718265,
+        820.6300205
+    ],
+    "days498_505": [
+        {
+            "label": "island",
+            "seconds": 2561.1628371,
+            "until_orientation": 69.58944819999999,
+            "first_minute": 12.847559299999999,
+            "exploration": 2203.9440994,
+            "return_phase": 148.87326599999994,
+            "night_to_16800": 112.3034615,
+            "last_480_and_close": 13.605002699999972,
+            "sec601_1200": 156.5299798
+        },
+        {
+            "label": "district",
+            "seconds": 1333.6116512,
+            "until_orientation": 4.8623551,
+            "first_minute": 6.7740378,
+            "exploration": 1185.9712561000001,
+            "return_phase": 75.79047600000004,
+            "night_to_16800": 57.11876479999998,
+            "last_480_and_close": 3.0947614000000385,
+            "sec601_1200": 85.1343202
+        }
+    ],
+    "exploration_ratio": {
+        "island_over_district": {
+            "n": 104,
+            "minimum": 1.721369555877252,
+            "median": 1.85282340993838,
+            "maximum": 2.262103412228914
+        },
+        "repeat_over_district": {
+            "n": 39,
+            "minimum": 1.0001832781259652,
+            "median": 1.1029352450976952,
+            "maximum": 1.5002805643697172
+        }
+    },
+    "daily": [
+        {
+            "day": 496,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 306.5862407,
+                    "until_orientation": 49.3883511,
+                    "first_minute": 13.194144399999999,
+                    "exploration": 139.8631351,
+                    "return_phase": 44.32563110000001,
+                    "night_to_16800": 52.79150969999998,
+                    "last_480_and_close": 7.023469300000045,
+                    "sec601_1200": 11.521090599999994
+                },
+                {
+                    "label": "repeat_island",
+                    "seconds": 190.2705364,
+                    "until_orientation": 29.0744771,
+                    "first_minute": 8.032548899999998,
+                    "exploration": 88.40236089999999,
+                    "return_phase": 27.505106999999995,
+                    "night_to_16800": 32.947338,
+                    "last_480_and_close": 4.308704500000005,
+                    "sec601_1200": 8.0292946
+                },
+                {
+                    "label": "district",
+                    "seconds": 168.9114459,
+                    "until_orientation": 23.8482847,
+                    "first_minute": 7.043299000000001,
+                    "exploration": 78.1920508,
+                    "return_phase": 25.78502010000001,
+                    "night_to_16800": 30.575612699999994,
+                    "last_480_and_close": 3.4671785999999827,
+                    "sec601_1200": 6.470169800000001
+                }
+            ]
+        },
+        {
+            "day": 497,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 304.5772966,
+                    "until_orientation": 28.0159122,
+                    "first_minute": 6.3178594,
+                    "exploration": 218.5331286,
+                    "return_phase": 26.29607710000002,
+                    "night_to_16800": 23.811180699999966,
+                    "last_480_and_close": 1.6031386000000225,
+                    "sec601_1200": 15.0953741
+                },
+                {
+                    "label": "repeat_island",
+                    "seconds": 212.7572706,
+                    "until_orientation": 17.1949709,
+                    "first_minute": 3.932095399999998,
+                    "exploration": 153.37788360000002,
+                    "return_phase": 19.344072899999986,
+                    "night_to_16800": 17.569339299999996,
+                    "last_480_and_close": 1.3389085000000023,
+                    "sec601_1200": 9.069859800000003
+                },
+                {
+                    "label": "district",
+                    "seconds": 162.0630544,
+                    "until_orientation": 13.9996788,
+                    "first_minute": 3.530884800000001,
+                    "exploration": 119.5071572,
+                    "return_phase": 13.265207900000007,
+                    "night_to_16800": 11.490376700000013,
+                    "last_480_and_close": 0.26974899999999025,
+                    "sec601_1200": 8.454300799999995
+                }
+            ]
+        },
+        {
+            "day": 498,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 256.777261,
+                    "until_orientation": 6.2936576,
+                    "first_minute": 1.2850949999999992,
+                    "exploration": 238.1114458,
+                    "return_phase": 5.831112499999989,
+                    "night_to_16800": 3.932558699999987,
+                    "last_480_and_close": 1.3233914000000198,
+                    "sec601_1200": 16.6608577
+                },
+                {
+                    "label": "repeat_island",
+                    "seconds": 172.4626385,
+                    "until_orientation": 6.0088078,
+                    "first_minute": 1.1243893000000007,
+                    "exploration": 158.20735040000002,
+                    "return_phase": 3.51811459999999,
+                    "night_to_16800": 2.605185199999994,
+                    "last_480_and_close": 0.9987911999999994,
+                    "sec601_1200": 11.6260492
+                },
+                {
+                    "label": "district",
+                    "seconds": 136.6678631,
+                    "until_orientation": 0.5694258,
+                    "first_minute": 0.6767354,
+                    "exploration": 129.6416671,
+                    "return_phase": 3.133514500000018,
+                    "night_to_16800": 2.4485720999999785,
+                    "last_480_and_close": 0.19794820000001323,
+                    "sec601_1200": 9.0708309
+                }
+            ]
+        },
+        {
+            "day": 499,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 359.394388,
+                    "until_orientation": 6.9189034,
+                    "first_minute": 1.5939949000000002,
+                    "exploration": 247.02847500000001,
+                    "return_phase": 52.11403499999997,
+                    "night_to_16800": 47.83886920000003,
+                    "last_480_and_close": 3.9001104999999825,
+                    "sec601_1200": 17.337145700000004
+                },
+                {
+                    "label": "repeat_island",
+                    "seconds": 220.3609393,
+                    "until_orientation": 5.1266634,
+                    "first_minute": 0.9169194999999997,
+                    "exploration": 155.3444192,
+                    "return_phase": 29.08445259999999,
+                    "night_to_16800": 27.652985200000018,
+                    "last_480_and_close": 2.235499400000009,
+                    "sec601_1200": 10.857218900000001
+                },
+                {
+                    "label": "district",
+                    "seconds": 185.9868382,
+                    "until_orientation": 0.5211252,
+                    "first_minute": 0.8668583000000001,
+                    "exploration": 132.8451258,
+                    "return_phase": 26.831395600000008,
+                    "night_to_16800": 23.5463656,
+                    "last_480_and_close": 1.3759676999999897,
+                    "sec601_1200": 9.4215226
+                }
+            ]
+        },
+        {
+            "day": 500,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 329.5591611,
+                    "until_orientation": 7.8303815,
+                    "first_minute": 1.7385380000000001,
+                    "exploration": 273.4138843,
+                    "return_phase": 25.85433979999999,
+                    "night_to_16800": 18.883190000000013,
+                    "last_480_and_close": 1.8388274999999794,
+                    "sec601_1200": 19.387400200000002
+                },
+                {
+                    "label": "repeat_island",
+                    "seconds": 180.9204417,
+                    "until_orientation": 5.7166933,
+                    "first_minute": 0.8893000999999998,
+                    "exploration": 150.25364720000002,
+                    "return_phase": 13.610832999999985,
+                    "night_to_16800": 9.26224830000001,
+                    "last_480_and_close": 1.1877197999999964,
+                    "sec601_1200": 10.7679565
+                },
+                {
+                    "label": "district",
+                    "seconds": 167.0008189,
+                    "until_orientation": 0.6016016,
+                    "first_minute": 0.8316406000000001,
+                    "exploration": 143.37802530000002,
+                    "return_phase": 12.958400299999994,
+                    "night_to_16800": 8.781289700000002,
+                    "last_480_and_close": 0.4498614000000032,
+                    "sec601_1200": 10.414246500000003
+                }
+            ]
+        },
+        {
+            "day": 501,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 320.6434702,
+                    "until_orientation": 8.7155982,
+                    "first_minute": 1.6140736999999987,
+                    "exploration": 279.77796010000003,
+                    "return_phase": 24.594890099999986,
+                    "night_to_16800": 4.558522400000015,
+                    "last_480_and_close": 1.3824256999999989,
+                    "sec601_1200": 19.808219100000002
+                },
+                {
+                    "label": "district",
+                    "seconds": 165.1407087,
+                    "until_orientation": 0.5447156,
+                    "first_minute": 0.8416956,
+                    "exploration": 149.1602524,
+                    "return_phase": 11.611016800000016,
+                    "night_to_16800": 2.775208499999991,
+                    "last_480_and_close": 0.20781980000001,
+                    "sec601_1200": 10.5906171
+                }
+            ]
+        },
+        {
+            "day": 502,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 303.8695325,
+                    "until_orientation": 9.928767,
+                    "first_minute": 1.6883084999999998,
+                    "exploration": 280.2540693,
+                    "return_phase": 5.891273899999987,
+                    "night_to_16800": 4.696244199999967,
+                    "last_480_and_close": 1.4108696000000123,
+                    "sec601_1200": 20.409392299999997
+                },
+                {
+                    "label": "district",
+                    "seconds": 159.7922416,
+                    "until_orientation": 0.5462167,
+                    "first_minute": 0.8385104000000001,
+                    "exploration": 151.9468085,
+                    "return_phase": 3.356035899999995,
+                    "night_to_16800": 2.931064399999997,
+                    "last_480_and_close": 0.1736057000000244,
+                    "sec601_1200": 10.981456600000001
+                }
+            ]
+        },
+        {
+            "day": 503,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 349.8101612,
+                    "until_orientation": 9.6195104,
+                    "first_minute": 1.6451733000000015,
+                    "exploration": 289.56451780000003,
+                    "return_phase": 24.744449299999985,
+                    "night_to_16800": 22.94453440000001,
+                    "last_480_and_close": 1.291975999999977,
+                    "sec601_1200": 21.1084331
+                },
+                {
+                    "label": "district",
+                    "seconds": 180.0935282,
+                    "until_orientation": 0.5147713,
+                    "first_minute": 0.9274465999999999,
+                    "exploration": 155.17331529999998,
+                    "return_phase": 12.398706600000025,
+                    "night_to_16800": 10.771865899999995,
+                    "last_480_and_close": 0.30742250000000126,
+                    "sec601_1200": 11.288009499999998
+                }
+            ]
+        },
+        {
+            "day": 504,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 331.8288889,
+                    "until_orientation": 9.8538564,
+                    "first_minute": 1.6936993999999999,
+                    "exploration": 308.4675327,
+                    "return_phase": 5.359757400000035,
+                    "night_to_16800": 5.264103399999954,
+                    "last_480_and_close": 1.1899396000000024,
+                    "sec601_1200": 21.0957
+                },
+                {
+                    "label": "district",
+                    "seconds": 175.9069429,
+                    "until_orientation": 0.9762543,
+                    "first_minute": 0.9026823999999999,
+                    "exploration": 167.7385204,
+                    "return_phase": 2.8449118000000055,
+                    "night_to_16800": 3.274497700000012,
+                    "last_480_and_close": 0.17007629999997675,
+                    "sec601_1200": 11.881975200000001
+                }
+            ]
+        },
+        {
+            "day": 505,
+            "rows": [
+                {
+                    "label": "island",
+                    "seconds": 309.2799742,
+                    "until_orientation": 10.4287737,
+                    "first_minute": 1.5886765,
+                    "exploration": 287.3262144,
+                    "return_phase": 4.483407999999997,
+                    "night_to_16800": 4.185439200000019,
+                    "last_480_and_close": 1.2674623999999994,
+                    "sec601_1200": 20.722831699999997
+                },
+                {
+                    "label": "district",
+                    "seconds": 163.0227096,
+                    "until_orientation": 0.5882446,
+                    "first_minute": 0.8884685,
+                    "exploration": 156.0875413,
+                    "return_phase": 2.6564944999999796,
+                    "night_to_16800": 2.5899009000000035,
+                    "last_480_and_close": 0.21205980000002,
+                    "sec601_1200": 11.485661799999999
+                }
+            ]
+        }
+    ]
+}
