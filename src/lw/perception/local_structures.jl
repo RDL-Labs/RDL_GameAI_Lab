@@ -111,6 +111,48 @@ function local_structures(ground,obstacles;max_link=2.5,compact=false)
         "boundaries"=>boundaries,"max_link"=>max_link,"authority"=>"local sampled structure hypotheses")
 end
 
+# Keep dictionary reads out of the per-point arithmetic. Return a fresh
+# array, since earlier observations may still refer to the old points.
+function structure_body_points(points,sn,cs,right,forward)
+    [(cs*(x-right)-sn*(z-forward),sn*(x-right)+cs*(z-forward)) for (x,z) in points]
+end
+
+# Two observed samples suffice. One remembered point can support both,
+# but two remembered points cannot turn a single observation into two.
+function structure_points_match(observed,remembered)
+    length(observed)>=2 || return false
+    hits=0
+    for p in observed
+        for q in remembered
+            if hypot(p[1]-q[1],p[2]-q[2])<=.6
+                hits+=1
+                hits==2 && return true
+                break
+            end
+        end
+    end
+    false
+end
+
+function structure_correspondences(groups,models)
+    choices=Vector{Int}[]
+    uses=zeros(Int,length(models))
+    # Finish every group before changing any model. A later match can
+    # invalidate an apparently unique correspondence (split or merge).
+    for group in groups
+        kind=group["kind"]
+        points=group["points"]
+        options=Int[]
+        for (i,model) in enumerate(models)
+            model["kind"]==kind && structure_points_match(points,model["points"]) || continue
+            push!(options,i)
+            uses[i]+=1
+        end
+        push!(choices,options)
+    end
+    choices,uses
+end
+
 function update_structures!(state,ob,result)
     source=ob["source"];source["actor"]==state["actor"] || error("structure_actor")
     same_observation=source["observation"]==state["source"]
@@ -123,39 +165,41 @@ function update_structures!(state,ob,result)
     if state["source"]!==nothing && !linked
         empty!(state["models"]);push!(state["events"],"body_correspondence_unavailable")
     end
-    if linked && !same_observation
+    models=state["models"]
+    if linked && !same_observation && !isempty(models)
         sn,cs=sincosd(result["yaw"])
-        for m in state["models"]
-            m["points"]=[(cs*(x-result["right"])-sn*(z-result["forward"]),sn*(x-result["right"])+cs*(z-result["forward"])) for (x,z) in m["points"]]
+        right,forward=result["right"],result["forward"]
+        for m in models
+            m["points"]=structure_body_points(m["points"],sn,cs,right,forward)
             m["status"]="not_currently_supported"
             # Old topology cannot be presented as current evidence.
             m["current"]=nothing
         end
     end
-    filter!(m->source["capture_us"]-m["last_seen_us"]<=8_000_000,state["models"])
+    capture_us=source["capture_us"]
+    filter!(m->capture_us-m["last_seen_us"]<=8_000_000,models)
     groups=[g for g in ob["groups"] if g["kind"] in ("worn_ground","water","obstacle")]
-    choices=[[i for (i,m) in enumerate(state["models"]) if m["kind"]==g["kind"] &&
-        count(p->any(q->hypot(p[1]-q[1],p[2]-q[2])<=.6,m["points"]),g["points"])>=2] for g in groups]
-    old=copy(state["models"])
+    choices,uses=structure_correspondences(groups,models)
+    old=copy(models)
     for (g,options) in zip(groups,choices)
-        unique_match=length(options)==1 && count(cs->first(options) in cs,choices)==1
+        unique_match=length(options)==1 && uses[first(options)]==1
         if unique_match
             model=old[first(options)]
         else
             # Split/merge evidence starts new hypotheses rather than retaining a false union.
             for i in options;old[i]["status"]="restructured";end
             !isempty(options) && push!(state["events"],"split_or_merge")
-            filter!(m->m["status"]!="restructured",state["models"])
-            if count(m->m["kind"]==g["kind"],state["models"])>=8
+            filter!(m->m["status"]!="restructured",models)
+            if count(m->m["kind"]==g["kind"],models)>=8
                 push!(state["events"],"capacity");continue
             end
             state["sequence"]+=1
             model=D("model_ref"=>"structure_$(state["sequence"])","kind"=>g["kind"])
-            push!(state["models"],model)
+            push!(models,model)
         end
         model["points"]=copy(g["points"]);model["current"]=g;model["status"]="observed"
-        model["last_seen_us"]=source["capture_us"];model["source"]=source["observation"]
+        model["last_seen_us"]=capture_us;model["source"]=source["observation"]
     end
-    state["source"]=source["observation"];state["capture_us"]=source["capture_us"];state["observation"]=ob
+    state["source"]=source["observation"];state["capture_us"]=capture_us;state["observation"]=ob
     state
 end
