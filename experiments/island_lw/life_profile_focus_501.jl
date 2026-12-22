@@ -11,6 +11,16 @@ const focus_calls=[
 const focus_stats=zeros(Int,2,length(focus_calls))
 const census_enabled=Ref(false)
 const census=zeros(Int,7)
+const walk_reads=Ref(0)
+# Count only reads for resolving an ordinary walk, not the independent
+# cached-chain validity checks. The timed pass uses the original edge table.
+struct FocusWalkEdges{T}
+    edges::T
+end
+function Base.get(w::FocusWalkEdges,key,default)
+    walk_reads[]+=1
+    get(w.edges,key,default)
+end
 function count_projection!(options,context)
     context===nothing && return
     (;frame,state)=context
@@ -47,12 +57,19 @@ function instrument_focus!(root)
         lines[row+width-1]*="\nMain.record_focus!($i,focus_clock)"
     end
     write(path,join(lines,"\n")*"\n")
+    source=joinpath(root,"src/lw/learning/mb_return_outlook.jl")
+    code=read(source,String)
+    anchor="walks=mb_return_walks(s[\"edges\"],ids,frame.anchor)"
+    @assert count(anchor,code)==1
+    probe="walks=mb_return_walks(Main.census_enabled[] ? Main.FocusWalkEdges(s[\"edges\"]) : s[\"edges\"],ids,frame.anchor)"
+    write(source,replace(code,anchor=>probe))
 end
 load_life_probe(();before_load="instrument_focus!(trial_root)\n")
 
 function clear_spans!(pass)
     fill!(focus_stats,0)
     fill!(census,0)
+    walk_reads[]=0
     census_enabled[]=pass==1
 end
 function collect_spans(trial)
@@ -64,6 +81,7 @@ function collect_spans(trial)
     @test edges_once<=unique_lookups<=lookups
     @test queries<=walks<=options
     @test !census_enabled[] || batches>0
-    work=census_enabled[] ? (;batches,options,walks,queries,lookups,unique_lookups,edges_once) : nothing
+    @test walk_reads[]==edges_once
+    work=census_enabled[] ? (;batches,options,walks,queries,lookups,unique_lookups,edges_once,walk_reads=walk_reads[]) : nothing
     (;calls,work)
 end

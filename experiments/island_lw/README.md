@@ -797,6 +797,42 @@ foreach ($mode in "sample", "time", "focus") {
 julia @opts experiments/island_lw/life_profile_summary_501.jl sample.json.stacks summary.json
 ```
 
+<a id="life-return-walk-501"></a>
+
+### 501日目の帰路評価で現在地から出る辺を1回ずつ読む
+
+[実測記録](life_return_walk_501.json)・[局所検査](life_return_walk_checks.jl)・[全日の再生](life_compiler_day_501.jl)・[照合量と時間の検査](life_profile_focus_501.jl)
+
+[帰路評価](../../src/lw/learning/mb_return_outlook.jl)で、到達ノードが未指定の歩行候補が初めて現れた時に、現在ノードから出る辺を現行の辞書から1回ずつ読む。歩行辺の向き・距離・到達先だけを型付き配列に入れ、同じ `mb_project_return!` 内で再利用する。次の判断には持ち越さない。角度は従来通り基準角に辺の相対角を足してから候補角を引き、最後に折り返す。同一到達先の重複は許し、別の到達先も一致した時点で不明とする。候補ごとの消費・余裕・優先度、提示用の辞書、64秒の帰還見通しの更新間隔は維持。帰路そのものの接続と終点の拠点情報は `mb_return_estimate` で従来通り別途検証する。
+
+**対象の仕事量**　帰路を評価する14,529回の判断に256,502候補。うち到達先を照合した歩行は110,887件。旧版の各候補に対する出辺数の総和は20,975,194件、新版で実測した辞書参照は2,865,322回（86.3%減）。新旧の入力件数は一致し、新版の参照数は出辺数を判断ごとに一度だけ足した値に一致した。ここには帰路の接続検証、見通しの再構築などの辺参照は含めない。
+
+**通常の全日比較**　基準 `b62505ed` の旧版→新版。夏の季節島全体、人間4人、鹿なし。Windows、Julia 1.13.1、`-O2 --inline=yes`、論理CPU 2、Julia・GC・BLAS各1スレッドで同期直列。各プロセスで240秒分の予熱後、各回同じ500日末を読み直し事前GC。日内は当日朝の島更新と毎秒の行動記録を含み、予熱・保存の読み書き・照合を除外した。
+
+| 指標 | 旧版 | 新版 |
+|---|---:|---:|
+| 日内1回目（追加コンパイルあり） | 67.27秒 | 60.93秒 |
+| 日内2回目（追加コンパイルなし） | 60.17秒 | 56.34秒 |
+| 2回目の日報・翌朝の植生更新込み | 60.23秒 | 56.40秒 |
+| 同区間の主スレッドCPU時間 | 58.14秒 | 55.00秒 |
+| 同区間の累積割当 | 18.898 GB | 17.059 GB |
+| 同区間のGC時間 | 2.38秒 | 2.27秒 |
+
+**逆順での重点計測**　新版→旧版で再生。各1回目は追加コンパイルと仕事量の集計があるため除外。集計を止めた各2回目で、帰路の候補評価区間は5.903秒 → 2.536秒（57.0%短縮）、日内は57.86秒 → 54.54秒（3.31秒短縮、5.7%減）。区間は `day.jl` の条件判定を含む37,238回の合計。通常比較の2回目は日内3.83秒（6.4%）短縮した。各条件・計測方法で追加コンパイルなしは各1回。区間計測の有無、GCや実行環境の揺れがあるので、2組は分けて示す。長期・別日の改善率は未測定。
+
+**一致確認**　局所検査913項目と既存の[帰還・候補費用などの検査](../julia_migration/lw_integrated/mb_navigation_cost_checks.jl)443項目が通過。旧版の初回を基準に、新版の通常2回・重点2回で、17,280秒分の位置と行動、当日追加34,146件を含むイベント、日報、資源収支、身体・所持、MB地図、未完了判断、地面の記憶・観測、ループの手段と列挙順・学習値・試行・受領記録・乱数状態、翌朝の植生などが一致。全時点の全候補辞書や保存ファイルのバイト一致までは検査していない。
+
+前節の入力とJuliaオプションを使い、旧版を別ディレクトリに展開して再現する。`focus` の `lookups` は両版とも旧方式なら必要な照合数で、新版の実測値は `walk_reads`。入力と比較用の保存状態は信頼できるファイルだけを使う。
+
+```powershell
+$exp = "experiments/island_lw"
+julia @opts "$exp/life_return_walk_checks.jl"
+julia @opts "$old/$exp/life_compiler_day_501.jl" first5 summer-queue-light before.json save before.jls
+julia @opts "$exp/life_compiler_day_501.jl" first5 summer-queue-light after.json compare before.jls
+julia @opts "$exp/life_profile_501.jl" focus first5 before.jls afterfocus.json
+julia @opts "$old/$exp/life_profile_501.jl" focus first5 before.jls beforefocus.json
+```
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 

@@ -110,23 +110,55 @@ function mb_project_return!(s,candidates,move,goal,reserve,now;target=nothing)
     mb_parent_candidates!(s,unpriced,goal,target)
     mb_project_return!(s,candidates,context,reserve,now)
 end
+
+# Only for one projection. The cached adjacency list may outlive individual
+# edges, so read the live graph again on the next decision.
+struct MBReturnWalk
+    heading::Float64
+    distance::Float64
+    destination::String
+end
+
+function mb_return_walks(edges,ids,anchor)
+    walks=MBReturnWalk[]
+    sizehint!(walks,length(ids))
+    for id in ids
+        edge=get(edges,id,nothing)
+        edge===nothing && continue
+        edge["action"]=="walk" || continue
+        # Preserve (anchor + offset) - angle, with a single wrap after subtraction.
+        push!(walks,MBReturnWalk(anchor+edge["offset"],edge["distance"],edge["to"]))
+    end
+    walks
+end
+
+function mb_return_destination(walks,angle,span)
+    destination=nothing
+    for walk in walks
+        abs(wrap_angle(walk.heading-angle))<=7.5 && abs(walk.distance-span)<=.1 || continue
+        # Several observations of the same endpoint still identify one place.
+        destination!==nothing && destination!=walk.destination && return nothing
+        destination=walk.destination
+    end
+    destination
+end
+
 function mb_project_return!(s,candidates,context,reserve,now)
     context===nothing && return candidates
     (;frame,state,current)=context
     known=0;unknown=0
+    walks=nothing
     for p in candidates
         # Ordinary movements may match an observed transition; ambiguous endpoints stay unknown.
         key=get(p,"mb_expected",nothing)
         if key===nothing && p["action"]=="walk"
             angle=get(p,"approach_angle",ANGLES[get(p,"direction",0)+1])
             span=get(p,"approach_span",.5)
-            endpoints=String[]
-            for id in get(state["outgoing"],frame.key,String[])
-                e=get(s["edges"],id,nothing);e===nothing && continue
-                e["action"]=="walk" && abs(wrap_angle(frame.anchor+e["offset"]-angle))<=7.5 &&
-                    abs(e["distance"]-span)<=.1 && push!(endpoints,e["to"])
+            if walks===nothing
+                ids=get(state["outgoing"],frame.key,())
+                walks=mb_return_walks(s["edges"],ids,frame.anchor)
             end
-            unique!(endpoints);length(endpoints)==1 && (key=only(endpoints))
+            key=mb_return_destination(walks,angle,span)
         end
         p["action"] in ("pickup","recover","rest","eat") && (key=frame.key)
         r=mb_return_estimate(s,state,key)
