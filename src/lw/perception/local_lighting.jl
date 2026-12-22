@@ -21,6 +21,26 @@ end
 struct LocalLightingField{C}
     emitters::Vector{LocalLightEmitter}
     occluders::Vector{LocalLightOccluder{C}}
+    by_light::Vector{Vector{LocalLightOccluder{C}}}
+end
+
+# Every tested segment ends inside the light's disc. Keep circles touching
+# that disc (including circles centred outside it), in the original order.
+# Pad tangencies as in district_cover!. Distant beacon sight is independent.
+function LocalLightingField(emitters::Vector{LocalLightEmitter},occluders::Vector{LocalLightOccluder{C}}) where C
+    by_light=map(emitters) do emitter
+        radius=sqrt(emitter.radius_squared)
+        x,z=emitter.position
+        nearby=similar(occluders,0)
+        for o in occluders
+            o.object_index==emitter.object_index && continue
+            c=o.circle
+            reach=(radius+c.radius)*(1+sqrt(eps(Float64)))
+            hypot(c.x-x,c.z-z)<=reach && push!(nearby,o)
+        end
+        nearby
+    end
+    LocalLightingField(emitters,occluders,by_light)
 end
 
 function prepare_local_lighting(objects;enabled=true,settings=(;))
@@ -60,7 +80,7 @@ function local_illumination(field::LocalLightingField,point,ambient)
     x,z=Float64(point[1]),Float64(point[2])
     isfinite(x) && isfinite(z) || throw(ArgumentError("invalid illumination point"))
     brightest=Float64(ambient)
-    for emitter in field.emitters
+    for (i,emitter) in enumerate(field.emitters)
         dx,dz=x-emitter.position[1],z-emitter.position[2]
         distance_squared=dx*dx+dz*dz
         distance_squared<emitter.radius_squared || continue
@@ -73,8 +93,7 @@ function local_illumination(field::LocalLightingField,point,ambient)
             # A ray ending on the target surface illuminates it. A closer
             # intersection (including the target's near side) casts a shadow.
             tolerance=64eps(max(1.,distance,abs(x),abs(z),abs(emitter.position[1]),abs(emitter.position[2])))
-            for occluder in field.occluders
-                occluder.object_index==emitter.object_index && continue
+            for occluder in field.by_light[i]
                 hit=RDLMigrationProbe.ray_hit(emitter.position,direction,occluder.circle)
                 if hit!==nothing && hit<distance-tolerance
                     blocked=true;break

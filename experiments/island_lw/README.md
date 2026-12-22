@@ -230,6 +230,36 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_return_queue_compare.jl before-outlook.jl summer-windows queue-plain.json --plain
 ```
 
+<a id="life-lighting-496"></a>
+### 496日目の夜に光源ごとに遮蔽物を絞る
+
+2026-12-22、変更前は `f73f2009`。[局所照明](../../src/lw/perception/local_lighting.jl)の準備時に、光源の照射円に接するか重なる遮蔽物を元の順で集める。円の判定には物体の半径と接線の丸め余裕を含め、発光体自身は除く。光源から観測点までの光線判定、明るさの合成、遠くの光源そのものの視認は従来通り。候補は静的な配置から作り、配置変更時は照明場と一緒に再構築する。個体の記憶や保存形式は変更していない。
+
+[旧版での記録](life_lighting_496.jl)は夏の鹿なし試験と同一の495日末と入力を使用。東部128 LW四方、人間4人、seed 20261007。昼は環境光が最大で遮蔽判定を省くため、昼の研修を経て自然に夜に入る11,520秒時点の状態を一時保存した。続けて1,080秒、4人の位置・行動と照度の計算に使った点と結果を記録した。
+
+[比較](life_lighting_compare.jl)はWindows版Julia 1.13.1、1スレッド。毎回同じ夜の開始状態を読み直し、両方式を一度ずつ予熱してから旧→新→新→旧。各回とも夜の冒頭180秒とGCを除き、続く900秒の実時間を測定した。事前の候補作成、状態の保存と復元は計測外。別に1,080秒分の実測点を使い、照度関数だけを同じ順で比較した。照度の個別記録や遮蔽件数の集計は速度測定から外した。
+
+| 2回の平均 | 従来 | 光源ごとに絞る | 短縮・削減 |
+|---|---:|---:|---:|
+| 夜間900秒の処理全体 | 15.450秒 | 9.754秒 | 36.87% |
+| 同区間の累積割当 | 17.883 GB | 8.644 GB | 51.66% |
+| 同区間のGC時間 | 1.473秒 | 0.687秒 | 53.34% |
+| 照度判定のみ（1,080秒分） | 8.084秒 | 1.782秒 | 77.96% |
+
+全体は旧→新の組で15.760→9.643秒（38.81%短縮）、新→旧の組で新9.864秒、旧15.141秒（34.85%短縮）。累積割当は処理中の合計で、同時使用量とは異なる。
+
+8光源それぞれの遮蔽物候補は従来の46件から2、2、2、1、1、1、1、1件になった。光線621,131本で打ち切りまでに調べた候補は28,296,221件から1,118,361件へ96.05%減。照度397,658回分は全件で旧版の値と厳密に一致した。
+
+[実測値](life_lighting_496.json)の `rows` は生活全体の夜間900秒、`lighting.rows` は1,080秒分の照度判定だけを再生した実時間。両者は足し合わせられない。各回とも中断なしの旧版と毎秒の位置・行動、終了時の身体、拠点活動、荷物、所持数が一致。再開した新旧間でイベント、行動回数、食料残量、倉庫、判断ループの乱数状態も一致。日全体の高速化率と日末保存の一致は未検査。
+
+[境界検査](../lw_wildlife/local_lighting_field_checks.jl)には中心が光の外にある岩、接線、光源自身、複数光源、範囲を変えた6,000点の全件判定との照合を追加した。再現には信頼済みの旧照明ソースと対応する保存を使う。途中保存は実験専用で、既存の保存ファイルは上書きしない。
+
+```sh
+git show f73f2009:src/lw/perception/local_lighting.jl > before-lighting.jl
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_lighting_496.jl deer-summer/day-495.jls summer-windows night-496 before-lighting.jl
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_lighting_compare.jl deer-summer/day-495.jls summer-windows night-496 before-lighting.jl lights.json
+```
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 

@@ -1,0 +1,77 @@
+{
+    "source_sha": "c226fb17afe55987080b7e79274a02f64c83b29508e8945c1fa755f2c8ebe718",
+    "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+    "old_sha": "eacd6469733a7d7cb014dfb424e5161e641bf7ef0100109fbcb28c25ec58a6ca",
+    "day": 496,
+    "seed": 20261007,
+    "night_start": 11520,
+    "night_warm": 180,
+    "night_measure": 900,
+    "actors": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+    ],
+    "rows": [
+        {
+            "method": "full",
+            "elapsed_s": 15.7595596,
+            "gc_s": 1.5081591,
+            "allocated": 17883086585
+        },
+        {
+            "method": "per_light",
+            "elapsed_s": 9.6434247,
+            "gc_s": 0.6804328,
+            "allocated": 8644406636
+        },
+        {
+            "method": "per_light",
+            "elapsed_s": 9.8637324,
+            "gc_s": 0.6938246,
+            "allocated": 8644391419
+        },
+        {
+            "method": "full",
+            "elapsed_s": 15.1406447,
+            "gc_s": 1.4372555,
+            "allocated": 17883078445
+        }
+    ],
+    "lighting": {
+        "queries": 397658,
+        "rays": 621131,
+        "old_visits": 28296221,
+        "new_visits": 1118361,
+        "occluders": 46,
+        "per_light": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+        ],
+        "rows": [
+            {
+                "method": "full",
+                "elapsed_s": 8.1289892
+            },
+            {
+                "method": "per_light",
+                "elapsed_s": 1.8025771
+            },
+            {
+                "method": "per_light",
+                "elapsed_s": 1.7614356
+            },
+            {
+                "method": "full",
+                "elapsed_s": 8.0396353
+            }
+        ]
+    }
+}

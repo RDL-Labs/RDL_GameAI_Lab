@@ -59,11 +59,11 @@ function install_scan_probes(root)
     before("perception/landmark_shapes","j==i && continue",
         "Main.scan_stats[blockers===shapes ? :beacon_local : :beacon_full].tested+=1")
     lighting="perception/local_lighting"
-    before(lighting,"for emitter in field.emitters","scan_start=time_ns(); scan_sources=0; scan_blockers=0; scan_rays=0")
+    before(lighting,"for (i,emitter) in enumerate(field.emitters)","scan_start=time_ns(); scan_sources=0; scan_blockers=0; scan_rays=0; scan_entries=0")
     before(lighting,"dx,dz=x-emitter.position","scan_sources+=1")
-    before(lighting,"for occluder in field.occluders","scan_rays+=1")
-    before(lighting,"occluder.object_index==emitter.object_index","scan_blockers+=1")
-    before(lighting,"    brightest\nend","Main.scan_note(:lighting,length(field.emitters),scan_sources,time_ns()-scan_start); Main.scan_occlusion(scan_rays,length(field.occluders),scan_blockers)")
+    before(lighting,"for occluder in field.by_light[i]","scan_rays+=1; scan_entries+=length(field.by_light[i])")
+    before(lighting,"hit=RDLMigrationProbe.ray_hit","scan_blockers+=1")
+    before(lighting,"    brightest\nend","Main.scan_note(:lighting,length(field.emitters),scan_sources,time_ns()-scan_start); Main.scan_occlusion(scan_rays,scan_entries,scan_blockers)")
     before("world/island_district","foreach(district_material,land.surface)","Main.scan_note(:district_validation,length(land.surface))")
     before("learning/mb_return_outlook","for key in sort(collect(keys(s[\"edges\"])))",
         "Main.scan_note(:outlook_edges,length(s[\"edges\"])); Main.scan_note(:outlook_nodes,length(s[\"nodes\"]))")
@@ -81,10 +81,10 @@ function install_scan_probes(root)
     before("learning/mb_sleep","matches=mb_correspondences(s,[h[\"from\"]",
         "Main.scan_note(:sleep_hypotheses,length(state[\"hypotheses\"]))")
 end
-function scan_occlusion(rays,n,visited)
+function scan_occlusion(rays,entries,visited)
     stat=get!(() -> ScanStat(0,0,0,0),scan_stats,:lighting_shadow)
     stat.calls+=rays
-    stat.entries+=rays*n
+    stat.entries+=entries
     stat.tested+=visited
 end
 load_life_probe(Pair{String,String}[];before_load="install_scan_probes(trial_root)\n")
