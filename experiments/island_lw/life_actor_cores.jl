@@ -1,22 +1,14 @@
 # Windows-only day 501 experiment. Keep the installed source and the saved
 # world untouched. Both schedules use the same time boundary and observer.
-using SHA, Test
-include("life_probe_copy.jl")
+include("life_actor_helpers.jl")
 
 const actor_parallel=Ref(false)
-const actor_cpus=[2,0,1,3] # A on the serial controller, B/C/D on the other P cores
 const actor_stages=(:terrain,:movement,:landmarks,:decision)
 const actor_visits=zeros(Int,4,4)
 const actor_ns=zeros(UInt64,4,4)
 const actor_phase_ns=zeros(UInt64,4)
 const actor_occupancy=zeros(Int,5)
 
-function actor_affinity(mask)
-    thread=ccall((:GetCurrentThread,"kernel32"),stdcall,Ptr{Cvoid},())
-    prior=ccall((:SetThreadAffinityMask,"kernel32"),stdcall,UInt,(Ptr{Cvoid},UInt),thread,mask)
-    iszero(prior) && error("cannot set benchmark affinity")
-    prior
-end
 function with_actor_cores(f)
     @assert Sys.iswindows() && Threads.nthreads(:default)==4 && Threads.nthreads(:interactive)==0
     @assert Threads.threadid()==1 && length(unique(actor_cpus))==4
@@ -57,24 +49,6 @@ function actor_batch(f,thinking,stage)
         actor_phase_ns[stage]+=time_ns()-before
     end
     Dict{String,Any}(actor=>rows[i] for (i,actor) in pairs(LW.IDS) if actor in thinking)
-end
-
-# A do block in the large day function would otherwise close over every
-# scratch name also assigned outside the block (plan, target, view, ...).
-function actor_locals(text)
-    names=Set{Symbol}()
-    function collect_lhs(lhs)
-        lhs isa Symbol && push!(names,lhs)
-        lhs isa Expr && lhs.head==:tuple && foreach(collect_lhs,lhs.args)
-    end
-    function walk(ex)
-        ex isa Expr || return
-        ex.head in (:tuple,:parameters,:generator,:comprehension,:(->),:quote) && return
-        ex.head==:(=) && collect_lhs(ex.args[1])
-        foreach(walk,ex.args)
-    end
-    walk(Meta.parse("begin\n"*text*"\nend"))
-    "local "*join(sort!(collect(names)),",")
 end
 
 # Only this exact source and saved scenario are supported. Copy the existing
