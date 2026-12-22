@@ -52,7 +52,7 @@ end
 # Time from a fresh day-500 reload through completion of the environment
 # needed for day 502. Do not save the intermediate state as a day-501 archive.
 function pipeline_replay(archive,input,human_cpu,worker_cpu;warmup=false)
-    @assert Threads.threadpool()==:interactive && test_cpu()==human_cpu
+    @assert (worker_cpu===nothing || Threads.threadpool()==:interactive) && test_cpu()==human_cpu
     joined=deserialize(archive)
     @assert !joined.island.deer_enabled && joined.island.day==500
     @assert LW.island_life_check_resume(joined,input,Deer)==5
