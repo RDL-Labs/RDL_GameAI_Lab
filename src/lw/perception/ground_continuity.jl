@@ -1,6 +1,49 @@
 # Native same-process port of runtime/ground_continuity.py.
-ground_points(v,g)=[(v["cells"][i+1]["distance"]*sind(v["cells"][i+1]["angle"]),v["cells"][i+1]["distance"]*cosd(v["cells"][i+1]["angle"])) for i in g["sample_indices"]]
+function ground_sample_point(cell)
+    distance,angle=cell["distance"],cell["angle"]
+    (distance*sind(angle),distance*cosd(angle))
+end
+function ground_points(v,g)
+    cells=v["cells"]
+    [ground_sample_point(cells[i+1]) for i in g["sample_indices"]]
+end
 point_near(p,q,r)=hypot(p[1]-q[1],p[2]-q[2])<=r
+
+# The same pair answers two questions: is this observation new, and is
+# the old point still needed? Check support even after the retained list
+# fills up. A later old point can still explain a current observation.
+function merge_ground_points(observed,remembered)
+    supported=fill(false,length(observed))
+    merged=collect(promote_type(eltype(observed),eltype(remembered)),observed)
+    length(merged)>32 && resize!(merged,32)
+    for q in remembered
+        covered=false
+        for i in eachindex(observed)
+            if point_near(observed[i],q,.25)
+                supported[i]=true
+                covered=true
+            end
+        end
+        !covered && length(merged)<32 && push!(merged,q)
+    end
+    merged,!all(supported)
+end
+
+function ground_correspondences(observed,models)
+    choices=Vector{Int}[]
+    uses=zeros(Int,length(models))
+    for points in observed
+        options=Int[]
+        for (i,model) in enumerate(models)
+            structure_points_match(points,model["points"]) || continue
+            push!(options,i)
+            uses[i]+=1
+        end
+        push!(choices,options)
+    end
+    choices,uses
+end
+
 function ground_memory(actor)
  D("actor"=>actor,"sequence"=>0,"models"=>Any[],"source"=>nothing,"capture_us"=>-1,
    "events"=>Any[],"selections"=>0,"linked_updates"=>0,"structures"=>structure_memory(actor))
@@ -14,45 +57,57 @@ function update_ground!(s,v,result,patterns=nothing)
  if s["source"]!==nothing && !linked
     empty!(s["models"]);push!(s["events"],"body_correspondence_unavailable")
  end
+ models=s["models"]
  if linked
-    s["linked_updates"]+=1;sn,cs=sincosd(result["yaw"])
-    for m in s["models"]
-        push!(m["pending_transforms"],copy(result));length(m["pending_transforms"])>32 && popfirst!(m["pending_transforms"])
-        m["points"]=[(cs*(x-result["right"])-sn*(z-result["forward"]),sn*(x-result["right"])+cs*(z-result["forward"])) for (x,z) in m["points"]]
-        m["status"]="not_currently_supported";m["current_points"]=Any[]
+    s["linked_updates"]+=1
+    if !isempty(models)
+        sn,cs=sincosd(result["yaw"])
+        right,forward=result["right"],result["forward"]
+        for m in models
+            pending=m["pending_transforms"]
+            push!(pending,copy(result));length(pending)>32 && popfirst!(pending)
+            m["points"]=structure_body_points(m["points"],sn,cs,right,forward)
+            m["status"]="not_currently_supported";m["current_points"]=Any[]
+        end
     end
  end
- filter!(m->source["capture_us"]-m["last_seen_us"]<=8_000_000,s["models"])
+ capture_us=source["capture_us"]
+ filter!(m->capture_us-m["last_seen_us"]<=8_000_000,models)
  patterns===nothing && (patterns=ground_patterns(v))
  groups=[g for g in patterns["groups"] if g["appearance"] in ("trampled_grass","bare_ground") && g["shape"]=="sampled_band_candidate"]
  observed=[ground_points(v,g) for g in groups]
- choices=[[i for (i,m) in enumerate(s["models"]) if count(p->any(q->point_near(p,q,.6),m["points"]),ps)>=2] for ps in observed]
- used=Set{String}()
+ choices,uses=ground_correspondences(observed,models)
+ # Existing indices stay stable. Newly appended bands are already observed.
+ matched=fill(false,length(models))
  for (g,ps,options) in zip(groups,observed,choices)
-    unique_match=length(options)==1 && count(cs->first(options) in cs,choices)==1
+    unique_match=length(options)==1 && uses[first(options)]==1
     if unique_match
-        m=s["models"][first(options)]
-        m["extended"]=any(p->all(q->!point_near(p,q,.25),m["points"]),ps)
+        matched[first(options)]=true
+        m=models[first(options)]
+        m["points"],m["extended"]=merge_ground_points(ps,m["points"])
         push!(m["links"],D("from"=>last(m["sources"]),"to"=>source["observation"],"transforms"=>copy(m["pending_transforms"])))
         length(m["links"])>16 && popfirst!(m["links"]);empty!(m["pending_transforms"])
-        m["points"]=vcat(ps,[q for q in m["points"] if all(p->!point_near(p,q,.25),ps)])[1:min(32,length(ps)+count(q->all(p->!point_near(p,q,.25),ps),m["points"]))]
     else
         if !isempty(options);push!(s["events"],"ambiguous_correspondence");continue;end
-        if length(s["models"])>=8;push!(s["events"],"active_model_capacity");continue;end
+        if length(models)>=8;push!(s["events"],"active_model_capacity");continue;end
         s["sequence"]+=1
         m=D("model_ref"=>"ground_$(s["sequence"])","points"=>ps,"sources"=>Any[],"links"=>Any[],"pending_transforms"=>Any[],"extended"=>false)
-        push!(s["models"],m)
+        push!(models,m)
     end
-    push!(used,m["model_ref"]);m["status"]="observed";m["current_points"]=ps
-    m["last_seen_us"]=source["capture_us"];m["pattern_ref"]=g["pattern_ref"]
+    m["status"]="observed";m["current_points"]=ps
+    m["last_seen_us"]=capture_us;m["pattern_ref"]=g["pattern_ref"]
     push!(m["sources"],source["observation"]);length(m["sources"])>16 && popfirst!(m["sources"])
  end
- grass=[ground_points(v,g) for g in patterns["groups"] if g["appearance"]=="grass"]
- for m in s["models"]
-    m["model_ref"] in used && continue
-    count(p->any(ps->any(q->point_near(p,q,.6),ps),grass),m["points"])>=2 && (m["status"]="observed_context_changed")
+ if !all(matched)
+    # Count remembered samples here, even across different grass groups.
+    grass=Iterators.flatten([ground_points(v,g) for g in patterns["groups"] if g["appearance"]=="grass"])
+    for i in eachindex(matched)
+        matched[i] && continue
+        m=models[i]
+        structure_points_match(m["points"],grass) && (m["status"]="observed_context_changed")
+    end
  end
- s["source"]=source["observation"];s["capture_us"]=source["capture_us"];s
+ s["source"]=source["observation"];s["capture_us"]=capture_us;s
 end
 # Per-actor scratch, outside ground memory and the checkpoint graph.
 mutable struct GroundMethodIndex
