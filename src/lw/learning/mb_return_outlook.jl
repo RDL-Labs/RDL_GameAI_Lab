@@ -1,5 +1,36 @@
 # Bounded return planning over observed directed transitions, shared across candidates.
 # Reverse traversal computes reachability; it never inserts a reverse movement edge.
+const MB_RETURN_QUEUE_LIMIT=256
+const MBReturnEntry=@NamedTuple{node::String,path::Vector{String},cost::Float64,energy::Float64,path_key::String}
+mb_return_order_key(x)=(x.cost,x.node,x.path_key)
+
+# Only the appended tail needs sorting. Merge up to the old cutoff, keeping
+# the older entry first on equality. Duplicate nodes still occupy queue slots.
+function mb_order_return_queue!(queue,pending,scratch)
+    n=length(queue)
+    keep=min(n,MB_RETURN_QUEUE_LIMIT)
+    if n>pending
+        n>pending+1 && sort!(view(queue,pending+1:n);by=mb_return_order_key)
+        if pending>0 && isless(mb_return_order_key(queue[pending+1]),mb_return_order_key(queue[pending]))
+            old,fresh=1,pending+1
+            length(scratch)<keep && resize!(scratch,keep)
+            for i in 1:keep
+                if old>pending || (fresh<=n && isless(mb_return_order_key(queue[fresh]),mb_return_order_key(queue[old])))
+                    scratch[i]=queue[fresh]
+                    fresh+=1
+                else
+                    scratch[i]=queue[old]
+                    old+=1
+                end
+            end
+            copyto!(queue,1,scratch,1,keep)
+        end
+    end
+    # Initial home seeds can exceed the cap even without a new edge.
+    keep<n && resize!(queue,keep)
+    queue
+end
+
 function mb_return_outlook!(s,now)
     state=get!(s,"return_outlook") do
         D("next_us"=>0,"paths"=>D(),"outgoing"=>D(),"builds"=>0,"evaluated"=>0,
@@ -15,18 +46,19 @@ function mb_return_outlook!(s,now)
         push!(get!(() -> String[],incoming,e["to"]),key)
         push!(get!(() -> String[],outgoing,e["from"]),key)
     end
-    queue=Any[]
+    queue=MBReturnEntry[]
+    scratch=MBReturnEntry[]
     for key in sort([k for (k,n) in s["nodes"] if n["home"]])
         push!(queue,(node=key,path=String[],cost=0.,energy=0.,path_key=""))
     end
     expanded=0
     while !isempty(queue) && expanded<256
-        # Initial home keys are sorted; the tail sort maintains this order.
-        # popfirst!, continue and truncation preserve it, so do not sort twice.
+        # Initial home keys are sorted. Popping retains a sorted prefix.
         item=popfirst!(queue);haskey(paths,item.node) && continue
         expanded+=1
         paths[item.node]=D("path"=>item.path,"cost"=>item.cost,"energy"=>item.energy)
         length(item.path)>=32 && continue
+        pending=length(queue)
         for key in get(incoming,item.node,String[])
             e=s["edges"][key];haskey(paths,e["from"]) && continue
             next_path=vcat([key],item.path)
@@ -34,7 +66,7 @@ function mb_return_outlook!(s,now)
             push!(queue,(node=e["from"],path=next_path,cost=item.cost+mb_edge_cost(e),
                 energy=item.energy+e["energy_sum"]/max(1,e["samples"]),path_key=join(next_path,"/")))
         end
-        sort!(queue,by=x->(x.cost,x.node,x.path_key));length(queue)>256 && resize!(queue,256)
+        mb_order_return_queue!(queue,pending,scratch)
     end
     state["paths"]=paths;state["outgoing"]=outgoing
     state

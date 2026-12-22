@@ -201,6 +201,35 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_scan_sweeps.jl summer-windows sweep.json
 ```
 
+<a id="life-return-queue-506"></a>
+### 506日目の帰路見通しで待ち列の再整列を削減
+
+2026-12-22、変更前は `9ede020d`。上の全件走査の検査と同じ505日末から、鹿なし、人間4人（B・Dは開始時に行動不能）、seed 20261007。Windows版Julia 1.13.1、1スレッド。各条件で同じ保存状態を再読込し、180秒の予熱とGCの後、181〜780秒目を測った。各組とも旧→新→新→旧の順に同一プロセスで実行。入出力・日末処理は含まない。
+
+[帰路見通し](../../src/lw/learning/mb_return_outlook.jl)の待ち列を型付きにし、追加分だけを整列して、既存列と先頭256件まで併合する。同点では既存列を先にして追加分の順序も保つ。追加なしでも上限は守る。[以前の併合試験](../../docs/design/LW_Queue_Merge_Performance.md)で割当増があったため、作業配列は1回の再構築中に使い回す。通常の `mb_search` の64件の列、評価式、探索上限、64秒の再計算間隔は維持した。
+
+| 2回の平均 | 従来 | 変更後 | 短縮・削減 |
+|---|---:|---:|---:|
+| 通常計測の区間全体 | 7.152秒 | 6.499秒 | 9.12% |
+| 通常計測の累積割当 | 4.572 GB | 3.516 GB | 23.11% |
+| 通常計測のGC時間 | 0.384秒 | 0.287秒 | 25.23% |
+| 詳細計測時の区間全体 | 7.412秒 | 6.699秒 | 9.61% |
+| うち帰路見通しの再構築 | 1.326秒 | 0.521秒 | 60.72% |
+| うち待ち列の更新と切り詰め | 1.146秒 | 0.299秒 | 73.90% |
+
+[通常計測](life_return_queue_plain_506.json)は関数別タイマーと候補・毎秒の追跡を外した。旧→新の組は7.331→6.414秒（12.50%短縮）、新→旧の組は新6.584秒、旧6.973秒（5.57%短縮）。割当は累積値で、同時使用量とは異なる。 [詳細計測](life_return_queue_506.json)は待ち列の更新が旧1.024〜1.268秒、新0.196〜0.402秒と揺れた。再構築19回、展開3,590件、新規候補を追加した展開1,980件、追加なし1,610件、上限で除外した候補27,730件が一致。区間全体の短縮を確認して通常LWに採用した。記憶の量や探索頻度が変わるため、10日間の短縮率は未確定。
+
+[比較検査](life_return_queue_compare.jl)では予熱を含む780秒のイベント1,508件、行動回数、身体、在庫、荷物、拠点活動、向き、帰路見通し、判断ループの乱数状態が一致した。詳細計測では毎秒の位置と行動、待ち列から取り出した15,570件の順序と内容、全23回の経路と接続表も一致。全内部状態や日末保存のバイト一致は未検査。[局所検査](../julia_migration/lw_integrated/mb_return_outlook_checks.jl)では空列、初期上限超過、同点、重複候補を含む60条件で全体ソートの結果と候補の同一性を照合した。
+
+変更前の信頼済みソースと元試験の出力ディレクトリを指定する。比較用の切り替えは実験コピーに限定した。
+
+```sh
+git show 9ede020d:src/lw/learning/mb_return_outlook.jl > before-outlook.jl
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/julia_migration/lw_integrated/mb_navigation_cost_checks.jl
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_return_queue_compare.jl before-outlook.jl summer-windows queue-detail.json
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_return_queue_compare.jl before-outlook.jl summer-windows queue-plain.json --plain
+```
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 

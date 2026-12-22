@@ -1,4 +1,26 @@
 include(joinpath(@__DIR__,"mb_completion_reward_checks.jl"))
+using Random
+@testset "bounded return merge preserves stable ties and duplicate nodes" begin
+    rng=Xoshiro(506)
+    scratch=MBReturnEntry[]
+    order(x)=(x.cost,x.node,x.path_key)
+    # Empty sides, no additions, oversized home seed sets, and exact cutoff ties.
+    for pending in (0,1,20,255,256,300), added in (0,1,8,256,301), tied in (false,true)
+        queue=MBReturnEntry[]
+        for i in 1:pending+added
+            node=tied ? "same" : string(rand(rng,1:4))
+            cost=tied ? 1. : rand(rng,(-0.,0.,1.,2.))
+            key=tied ? "id" : string(rand(rng,1:3))
+            push!(queue,(node=node,path=[key],cost=cost,energy=Float64(i),path_key=key))
+        end
+        sort!(view(queue,1:pending);by=order)
+        expected=sort(copy(queue);by=order)
+        resize!(expected,min(length(expected),256))
+        @test mb_order_return_queue!(queue,pending,scratch)===queue
+        @test length(queue)==length(expected)
+        @test all(a===b for (a,b) in zip(queue,expected))
+    end
+end
 @testset "exploration keeps directed return outlook" begin
  s,p=route_fixture();now=3_000_000
  before=deepcopy(s["edges"])

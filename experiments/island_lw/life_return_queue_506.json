@@ -1,0 +1,90 @@
+{
+    "day": 506,
+    "warm": 180,
+    "measure": 600,
+    "source_sha": "5ef92d4216a0685bf10c1d330e3135b6f564732efb8936741ad0319d02cd50bc",
+    "input_sha": "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0",
+    "reference_sha": "95424ae7b5f1af44e20a44caa1337968e37b539f4837f27e9e66cd85fdedd4ae",
+    "seed": 20261007,
+    "actors": [
+        "npc_a",
+        "npc_b",
+        "npc_c",
+        "npc_d"
+    ],
+    "matched": [
+        "trace",
+        "events",
+        "rng",
+        "outlook",
+        "final",
+        "stock",
+        "stores",
+        "yaw",
+        "counts",
+        "work",
+        "pops",
+        "builds"
+    ],
+    "pops_including_warm": 15570,
+    "builds_including_warm": 23,
+    "events_including_warm": 1508,
+    "rows": [
+        {
+            "method": "full",
+            "elapsed_s": 7.3054818,
+            "allocated": 4576899110,
+            "gc_s": 0.4356423,
+            "outlook_s": 1.2015261,
+            "search_s": 1.1307661,
+            "queue_s": 1.0239569,
+            "builds": 19,
+            "expanded": 3590,
+            "grew": 1980,
+            "unchanged": 1610,
+            "trimmed": 27730
+        },
+        {
+            "method": "merge",
+            "elapsed_s": 6.672565,
+            "allocated": 3519638798,
+            "gc_s": 0.270752,
+            "outlook_s": 0.363603,
+            "search_s": 0.2824657,
+            "queue_s": 0.1964409,
+            "builds": 19,
+            "expanded": 3590,
+            "grew": 1980,
+            "unchanged": 1610,
+            "trimmed": 27730
+        },
+        {
+            "method": "merge",
+            "elapsed_s": 6.7256859,
+            "allocated": 3519734056,
+            "gc_s": 0.3214723,
+            "outlook_s": 0.6778695,
+            "search_s": 0.4851765,
+            "queue_s": 0.4015723,
+            "builds": 19,
+            "expanded": 3590,
+            "grew": 1980,
+            "unchanged": 1610,
+            "trimmed": 27730
+        },
+        {
+            "method": "full",
+            "elapsed_s": 7.517847,
+            "allocated": 4574962521,
+            "gc_s": 0.4627891,
+            "outlook_s": 1.449878,
+            "search_s": 1.3798728,
+            "queue_s": 1.2675043,
+            "builds": 19,
+            "expanded": 3590,
+            "grew": 1980,
+            "unchanged": 1610,
+            "trimmed": 27730
+        }
+    ]
+}

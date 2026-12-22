@@ -1,5 +1,6 @@
 # Count the repeated filters without changing their order. Run separately
 # from the two-day scan probe. Only the disposable copy is instrumented.
+using Test
 include("life_probe_copy.jl")
 
 const sweep_names=(:ground_methods,:route_methods,:chunk_methods,:simulation_methods,
@@ -56,27 +57,29 @@ function instrument_sweeps(root)
     wrap(7,"for i in eachindex(stock);r.scratch","for i in eachindex(stock);r.scratch")
     write(file,join(lines,"\n")*"\n")
     file=joinpath(root,"src/lw/learning/mb_return_outlook.jl")
-    lines=readlines(file)
+    write(file,instrument_outlook(readlines(file)))
+end
+
+function instrument_outlook(lines)
     start=only(findall(line->startswith(strip(line),"state[\"next_us\"]=now+"),lines))
     stop=only(findall(line->startswith(strip(line),"state[\"paths\"]=paths;state[\"outgoing\"]=outgoing"),lines))
-    homes=only(findall(line->strip(line)=="queue=Any[]",lines))
+    homes=only(findall(line->startswith(strip(line),"queue="),lines))
     search=only(findall(line->strip(line)=="expanded=0",lines))
     expand=only(findall(line->startswith(strip(line),"for key in get(incoming,item.node,"),lines))
-    order=only(findall(line->startswith(strip(line),"sort!(queue,by="),lines))
+    order=only(findall(line->startswith(strip(line),"sort!(queue,by=") ||
+        startswith(strip(line),"mb_order_return_queue!(queue,"),lines))
     @assert start<homes<search<expand<order<stop
     lines[start]="sweep_size=length(s[\"edges\"]); sweep_start=time_ns()\n"*lines[start]
     lines[homes]="Main.finish_sweep!(9,sweep_size,sweep_size,sweep_start); home_start=time_ns()\n"*lines[homes]
     lines[search]="n_home_candidates=length(s[\"nodes\"]); Main.finish_sweep!(10,n_home_candidates,n_home_candidates,home_start); search_start=time_ns()\n"*lines[search]
     lines[expand]="n_pending=length(queue)\n"*lines[expand]
-    # Count the original sort and truncation even when no new edge was queued.
+    # Time the same boundary in both versions, including truncation.
     lines[order]="n_sort=length(queue); sort_start=time_ns()\n"*lines[order]*
         "\nMain.finish_sweep!(n_sort>n_pending ? 12 : 13,n_sort,length(queue),sort_start)"
     lines[stop]="Main.finish_sweep!(11,expanded,expanded,search_start)\n"*lines[stop]*
         "\nMain.finish_sweep!(8,sweep_size,sweep_size,sweep_start)"
-    write(file,join(lines,"\n")*"\n")
+    join(lines,"\n")*"\n"
 end
-load_life_probe(Pair{String,String}[];before_load="instrument_sweeps(trial_root)\n")
-include("life_summer.jl")
 struct SweepEnd <: Exception end
 
 function measure_sweeps(dir,out;warm=180,measure=600)
@@ -127,5 +130,7 @@ function measure_sweeps(dir,out;warm=180,measure=600)
 end
 if abspath(PROGRAM_FILE)==@__FILE__
     length(ARGS)==2 || error("life_scan_sweeps.jl NO_DEER_DIR NEW_OUTPUT_JSON")
+    load_life_probe(Pair{String,String}[];before_load="instrument_sweeps(trial_root)\n")
+    include("life_summer.jl")
     @testset "Method filters and inventory audits, no save" measure_sweeps(ARGS...)
 end

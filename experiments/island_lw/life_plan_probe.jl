@@ -138,8 +138,8 @@ function instrument_plans!(root)
         end
         write(path,code)
     end
-    # The first timer covers filtering and sorting. Each queue timer stops
-    # before truncation. Count edge evaluations and return keys only in a separate replay.
+    # The return queue timer includes its bounded merge and truncation.
+    # Count edge evaluations and return keys only in a separate replay.
     n=length(detail_calls)
     change!("mb_map.jl",
         "expanded=0;solution=nothing"=>"expanded=0;solution=nothing;Main.count_keys[] && empty!(Main.search_edges)",
@@ -160,19 +160,18 @@ function instrument_plans!(root)
         "(solution=solution,expanded=expanded)"=>"Main.work[].expanded+=expanded\n    (solution=solution,expanded=expanded)",
         "s[\"searches\"]+=1"=>"s[\"searches\"]+=1;Main.work[].searches+=1")
     change!("mb_return_outlook.jl",
-        "for key in get(incoming,item.node"=>"queue_before=length(queue)\n        for key in get(incoming,item.node",
+        "mb_return_order_key(x)=(x.cost,x.node,x.path_key)"=>
+            "mb_return_order_key(x)=(Main.count_keys[] && (Main.work[].return_keys+=1); (x.cost,x.node,x.path_key))",
         "state[\"builds\"]+=1"=>"state[\"builds\"]+=1;Main.work[].builds+=1",
-        "sort!(queue,by=x->(x.cost,x.node,x.path_key));" =>
-            "keys_before=Main.work[].return_keys\n"*
+        "        mb_order_return_queue!(queue,pending,scratch)" =>
+            "        keys_before=Main.work[].return_keys; queue_size=length(queue)\n"*
             "        sort_start=Main.plan_clock()\n"*
-            "        sort!(queue,by=Main.count_keys[] ? "*
-            "(x->(Main.work[].return_keys+=1;(x.cost,x.node,x.path_key))) : (x->(x.cost,x.node,x.path_key)));"*
-            "Main.finish_detail!($(n+3),sort_start,length(queue))\n"*
-            "        if length(queue)==queue_before\n"*
+            "        mb_order_return_queue!(queue,pending,scratch)\n"*
+            "        Main.finish_detail!($(n+3),sort_start,queue_size)\n"*
+            "        if queue_size==pending\n"*
             "            Main.work[].unchanged_queues+=1\n"*
             "            Main.work[].unchanged_keys+=Main.work[].return_keys-keys_before\n"*
-            "        end\n"*
-            "        ",
+            "        end",
         "state[\"paths\"]=paths"=>"Main.work[].return_expanded+=expanded\n    state[\"paths\"]=paths")
 end
 
