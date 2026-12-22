@@ -77,14 +77,31 @@ end
   @test method_choice(loop,candidates)["question"]=="target_nearer"
  end
 end
+# Test-only observation clock. A movement receipt spans one second. Sleep
+# and other gaps break the chain even when both observations are valid.
+const observed_ground_times=Dict{String,Vector{Int}}()
+function record_ground_patterns!(s::D,v,patterns)
+ push!(get!(Vector{Int},observed_ground_times,v["source"]["actor"]),v["source"]["capture_us"])
+ invoke(record_ground_patterns!,Tuple{Any,Any,Any},s,v,patterns)
+end
 out=ARGS[1]
 for mode in ("off","on")
+ empty!(observed_ground_times)
  dir=joinpath(out,mode)
  native_main([dir,"--days","3","--seed","20261005","--food","renewable","--ground","patches","--ground-wear","on","--ground-perception","on","--ground-continuity",mode])
  r=JSON3.read(read(joinpath(dir,"result.json"),String));validate_integrated(r,JSON3.read(read(joinpath(dir,"spec.json"),String)))
  if mode=="on"
   @testset "living continuity" begin
-   @test all(s.linked_updates==51839 for s in values(r.ground_continuity))
+   @test Set(keys(observed_ground_times))==Set(IDS)
+   for actor in IDS
+    times=observed_ground_times[actor]
+    @test length(times)==r.ground_perception[actor].observations
+    gaps=diff(times)
+    @test all(>(0),gaps)
+    consecutive=count(==(1_000_000),gaps)
+    @test consecutive>0
+    @test r.ground_continuity[actor].linked_updates==consecutive
+   end
    @test all(length(s.models)<=8 for s in values(r.ground_continuity))
    @test all(count(k->startswith(String(k),"ground_"),keys(l.methods))<=8 for day in r.daily for a in values(day.physical) for l in values(a.loops))
    @test sum(s.selections for s in values(r.ground_continuity))>0
