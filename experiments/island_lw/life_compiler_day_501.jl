@@ -3,6 +3,11 @@
 const DAY_PROBE_START=time_ns()
 include("life_meadow_pipeline.jl")
 
+# Serializing a Dict can rearrange its slots. Capture the live order before
+# serialization to check that method cleanup leaves the same traversal order.
+method_order_501(trial)=Dict((actor,family)=>collect(keys(loop.methods))
+    for actor in LW.IDS for (family,loop) in trial.completed.state[:loops][actor])
+
 function compiler_day(dir,normal_dir;save_reference=nothing,compare_reference=nothing)
     save_reference!==nothing && ispath(save_reference) && error("choose a new reference")
     baseline=JSON3.read(read(joinpath(@__DIR__,"life_meadow_pipeline_501.json"),String))
@@ -30,11 +35,13 @@ function compiler_day(dir,normal_dir;save_reference=nothing,compare_reference=no
         flush(stdout)
         # Only use local, trusted evidence from the same Julia version. Keep
         # comparison I/O outside the timing just like the ordinary checks.
+        expected_order=nothing
         reference=if compare_reference===nothing
             nothing
         else
             control=deserialize(compare_reference)
             @assert control.header==header
+            expected_order=get(control,:method_order,nothing)
             control.reference
         end
         rows=NamedTuple[]
@@ -56,8 +63,13 @@ function compiler_day(dir,normal_dir;save_reference=nothing,compare_reference=no
             end
             if reference===nothing
                 reference=trial
+                expected_order=method_order_501(trial)
             else
                 check_pipeline_pair(reference,trial)
+                if expected_order!==nothing
+                    same_order=method_order_501(trial)==expected_order
+                    @test same_order
+                end
                 for key in (:mb_maps,:pending,:ground_models,:ground_views)
                     same=isequal(reference.completed.state[key],trial.completed.state[key])
                     @test same
@@ -72,7 +84,7 @@ function compiler_day(dir,normal_dir;save_reference=nothing,compare_reference=no
             push!(rows,trial.row)
         end
         @assert map(digest,(archive,path))==hashes
-        save_reference!==nothing && serialize(save_reference,(;header,reference))
+        save_reference!==nothing && serialize(save_reference,(;header,reference,method_order=expected_order))
         (;header...,ready_s,ticks=length(reference.trace),events=reference.events,
             people=Dict(a=>reference.daily.people[a]["actions"] for a in LW.IDS),rows)
     end

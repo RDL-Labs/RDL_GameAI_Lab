@@ -23,7 +23,7 @@ const plan_cuts=[
     "generate_routes"=>"if mb_simulation && (target===nothing || mb_maps[a]",
     "simulate"=>"fresh=mb_simulate!(mb_maps[a]",
     "after_simulate"=>"food_goal_route_filter!(mb_maps[a],fresh,family)",
-    "clean_methods"=>"filter!(p->!(startswith(first(p),\"mb_route:\")",
+    "clean_methods"=>"mb_prune_methods!(s.methods,mb_maps[a])",
     "restrict"=>"reposition && project_search_review!(",
     "fields"=>"counterfactual=nothing;field_trace=nothing",
     "preview"=>"sleep_maintenance && wake_sleep_usage!(",

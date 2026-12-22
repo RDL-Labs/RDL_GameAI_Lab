@@ -1,0 +1,263 @@
+{
+  "base_commit": "822f73be",
+  "hashes": [
+    "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+    "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+  ],
+  "day": 501,
+  "julia": "1.13.1",
+  "cpu": 2,
+  "threads": 1,
+  "gc": 1,
+  "blas": 1,
+  "opt_level": 2,
+  "inline": true,
+  "deer": false,
+  "ticks": 17280,
+  "events": 34146,
+  "people": {
+    "npc_b": {
+      "rest": 8636,
+      "walk": 3412,
+      "scan": 5232
+    },
+    "npc_a": {
+      "rest": 8583,
+      "walk": 5375,
+      "scan": 3322
+    },
+    "npc_d": {
+      "rest": 8524,
+      "eat": 1,
+      "walk": 4907,
+      "pickup": 1,
+      "scan": 3847
+    },
+    "npc_c": {
+      "rest": 6131,
+      "eat": 3,
+      "walk": 5376,
+      "retrieve": 3,
+      "scan": 5767
+    }
+  },
+  "processes": [
+    {
+      "build": "before",
+      "ready_s": 140.7912923,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 65.373471,
+          "day501_s": 65.1271704,
+          "to_orientation_s": 0.1503312,
+          "start_worker_s": 0,
+          "from_orientation_s": 64.9768392,
+          "wait_s": 7e-7,
+          "report_s": 0.1957768,
+          "dawn502_s": 0.0505231,
+          "human_thread_cpu_s": 64.046875,
+          "compile_s": 5.3441347,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 1.889169,
+          "bytes": 19398107235
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 59.7649721,
+          "day501_s": 59.714543,
+          "to_orientation_s": 0.1457424,
+          "start_worker_s": 0,
+          "from_orientation_s": 59.5688006,
+          "wait_s": 4e-7,
+          "report_s": 0.0003445,
+          "dawn502_s": 0.0500842,
+          "human_thread_cpu_s": 58.140625,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 1.8293658,
+          "bytes": 18921637209
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "ready_s": 149.1336946,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 64.5584518,
+          "day501_s": 64.3038028,
+          "to_orientation_s": 0.1536892,
+          "start_worker_s": 0,
+          "from_orientation_s": 64.1501136,
+          "wait_s": 3e-7,
+          "report_s": 0.2037748,
+          "dawn502_s": 0.0508739,
+          "human_thread_cpu_s": 61.765625,
+          "compile_s": 5.3911505,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.0703827,
+          "bytes": 19394243639
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 59.0793378,
+          "day501_s": 59.0263188,
+          "to_orientation_s": 0.1557104,
+          "start_worker_s": 1e-7,
+          "from_orientation_s": 58.8706084,
+          "wait_s": 3e-7,
+          "report_s": 0.0003882,
+          "dawn502_s": 0.0526305,
+          "human_thread_cpu_s": 56.828125,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 1.8068544,
+          "bytes": 18916498574
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "ready_s": 142.2906784,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 65.9043844,
+          "day501_s": 65.6566496,
+          "to_orientation_s": 0.1560123,
+          "start_worker_s": 0,
+          "from_orientation_s": 65.5006373,
+          "wait_s": 4e-7,
+          "report_s": 0.1985356,
+          "dawn502_s": 0.0491988,
+          "human_thread_cpu_s": 64.09375,
+          "compile_s": 5.4040399,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.3334951,
+          "bytes": 19394173600
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 59.129094,
+          "day501_s": 59.078849,
+          "to_orientation_s": 0.1493073,
+          "start_worker_s": 0,
+          "from_orientation_s": 58.9295417,
+          "wait_s": 4e-7,
+          "report_s": 0.000312,
+          "dawn502_s": 0.0499326,
+          "human_thread_cpu_s": 56.765625,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 1.8933509,
+          "bytes": 18916448299
+        }
+      ]
+    },
+    {
+      "build": "before",
+      "ready_s": 136.5117266,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 67.6422778,
+          "day501_s": 67.3860455,
+          "to_orientation_s": 0.1475589,
+          "start_worker_s": 0,
+          "from_orientation_s": 67.2384866,
+          "wait_s": 3e-7,
+          "report_s": 0.2046644,
+          "dawn502_s": 0.0515676,
+          "human_thread_cpu_s": 64.9375,
+          "compile_s": 5.3353028,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 1.9252096,
+          "bytes": 19398127414
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 62.2680601,
+          "day501_s": 62.2160171,
+          "to_orientation_s": 0.1488328,
+          "start_worker_s": 0,
+          "from_orientation_s": 62.0671843,
+          "wait_s": 3e-7,
+          "report_s": 0.0003043,
+          "dawn502_s": 0.0517384,
+          "human_thread_cpu_s": 60.265625,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.5232416,
+          "bytes": 18921577143
+        }
+      ]
+    }
+  ],
+  "method_table_probe": {
+    "cpu": 2,
+    "original": 3525,
+    "retained": 3519,
+    "iterations": 2000,
+    "tables": 8,
+    "rows": [
+      {
+        "passes": 3,
+        "seconds": 0.4426765,
+        "bytes": 4128000,
+        "gc_s": 0
+      },
+      {
+        "passes": 1,
+        "seconds": 0.0514133,
+        "bytes": 0,
+        "gc_s": 0
+      },
+      {
+        "passes": 1,
+        "seconds": 0.0502704,
+        "bytes": 0,
+        "gc_s": 0
+      },
+      {
+        "passes": 3,
+        "seconds": 0.4488216,
+        "bytes": 4128000,
+        "gc_s": 0
+      }
+    ]
+  }
+}

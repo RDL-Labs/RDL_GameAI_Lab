@@ -3,7 +3,7 @@
 using Test
 include("life_probe_copy.jl")
 
-const sweep_names=(:ground_methods,:route_methods,:chunk_methods,:simulation_methods,
+const sweep_names=(:ground_methods,:mb_methods,
     :island_and_world_balance,:typed_food_audit,:stock_by_kind,:outlook_build,
     :outlook_edge_index,:outlook_home_nodes,:outlook_search,:queue_grew,:queue_unchanged)
 const sweep_totals=zeros(Int,4,length(sweep_names))
@@ -33,9 +33,7 @@ function instrument_sweeps(root)
     file=joinpath(root,"src/lw/simulation/day.jl")
     lines=readlines(file)
     for (key,anchor) in enumerate(("filter!(kv->!startswith(first(kv),\"ground_\")",
-            "filter!(p->!(startswith(first(p),\"mb_route:\")",
-            "filter!(p->!startswith(first(p),\"mb_chunk:\")",
-            "filter!(p->!startswith(first(p),\"mb_sim:\")"))
+            "mb_prune_methods!(s.methods,mb_maps[a])"))
         index=only(findall(line->startswith(strip(line),anchor),lines))
         methods=key==1 ? "loop.methods" : "s.methods"
         lines[index]="sweep_size=length($methods); sweep_start=time_ns()\n"*lines[index]*
@@ -48,13 +46,13 @@ function instrument_sweeps(root)
         lines[i]="sweep_start=time_ns()\n"*lines[i]
         lines[j]*="\nMain.finish_sweep!($key,length(stock),length(stock),sweep_start)"
     end
-    wrap(5,"unavailable=island_life===nothing","@assert shared+sum(stock)")
-    wrap(6,"foods!==nothing && food_audit!","foods!==nothing && food_audit!")
+    wrap(3,"unavailable=island_life===nothing","@assert shared+sum(stock)")
+    wrap(4,"foods!==nothing && food_audit!","foods!==nothing && food_audit!")
     write(file,join(lines,"\n")*"\n")
     instrument_life_copy(root,"tree_resources=get(spec,:tree_resources,nothing)","Main.survey_lights(local_lighting)")
     file=joinpath(root,"src/lw/world/food_resources.jl")
     lines=readlines(file)
-    wrap(7,"for i in eachindex(stock);r.scratch","for i in eachindex(stock);r.scratch")
+    wrap(5,"for i in eachindex(stock);r.scratch","for i in eachindex(stock);r.scratch")
     write(file,join(lines,"\n")*"\n")
     file=joinpath(root,"src/lw/learning/mb_return_outlook.jl")
     write(file,instrument_outlook(readlines(file)))
@@ -70,14 +68,14 @@ function instrument_outlook(lines)
         startswith(strip(line),"mb_order_return_queue!(queue,"),lines))
     @assert start<homes<search<expand<order<stop
     lines[start]="sweep_size=length(s[\"edges\"]); sweep_start=time_ns()\n"*lines[start]
-    lines[homes]="Main.finish_sweep!(9,sweep_size,sweep_size,sweep_start); home_start=time_ns()\n"*lines[homes]
-    lines[search]="n_home_candidates=length(s[\"nodes\"]); Main.finish_sweep!(10,n_home_candidates,n_home_candidates,home_start); search_start=time_ns()\n"*lines[search]
+    lines[homes]="Main.finish_sweep!(7,sweep_size,sweep_size,sweep_start); home_start=time_ns()\n"*lines[homes]
+    lines[search]="n_home_candidates=length(s[\"nodes\"]); Main.finish_sweep!(8,n_home_candidates,n_home_candidates,home_start); search_start=time_ns()\n"*lines[search]
     lines[expand]="n_pending=length(queue)\n"*lines[expand]
     # Time the same boundary in both versions, including truncation.
     lines[order]="n_sort=length(queue); sort_start=time_ns()\n"*lines[order]*
-        "\nMain.finish_sweep!(n_sort>n_pending ? 12 : 13,n_sort,length(queue),sort_start)"
-    lines[stop]="Main.finish_sweep!(11,expanded,expanded,search_start)\n"*lines[stop]*
-        "\nMain.finish_sweep!(8,sweep_size,sweep_size,sweep_start)"
+        "\nMain.finish_sweep!(n_sort>n_pending ? 10 : 11,n_sort,length(queue),sort_start)"
+    lines[stop]="Main.finish_sweep!(9,expanded,expanded,search_start)\n"*lines[stop]*
+        "\nMain.finish_sweep!(6,sweep_size,sweep_size,sweep_start)"
     join(lines,"\n")*"\n"
 end
 struct SweepEnd <: Exception end
@@ -103,7 +101,7 @@ function measure_sweeps(dir,out;warm=180,measure=600)
     function record(stamp,args...)
         sec=stamp.local_us÷1_000_000+1
         if sec==warm
-            warm_builds[]=sweep_totals[1,8]
+            warm_builds[]=sweep_totals[1,6]
             GC.gc()
             fill!(sweep_totals,0)
             started[]=time_ns()
@@ -113,12 +111,12 @@ function measure_sweeps(dir,out;warm=180,measure=600)
         end
     end
     @test_throws SweepEnd LW.island_life_continue!(joined,input;ecology=Deer,observe_tick=record)
-    @test sweep_totals[1,5]==sweep_totals[1,6]==measure
-    @test sweep_totals[1,7]==measure
-    @test sweep_totals[1,2]==sweep_totals[1,3]==sweep_totals[1,4]
-    @test all(sweep_totals[1,8:11].==sweep_totals[1,8])
-    @test sweep_totals[2,9]==sweep_totals[2,8]
-    @test sum(sweep_totals[4,12:13])<=sweep_totals[4,11]
+    @test sweep_totals[1,3]==sweep_totals[1,4]==measure
+    @test sweep_totals[1,5]==measure
+    @test sweep_totals[1,2]<=sweep_totals[1,1]
+    @test all(sweep_totals[1,6:9].==sweep_totals[1,6])
+    @test sweep_totals[2,7]==sweep_totals[2,6]
+    @test sum(sweep_totals[4,10:11])<=sweep_totals[4,9]
     summary=map(eachindex(sweep_names)) do i
         calls,entries,removed,ns=sweep_totals[:,i]
         (;section=sweep_names[i],calls,entries,removed,seconds=ns/1e9)

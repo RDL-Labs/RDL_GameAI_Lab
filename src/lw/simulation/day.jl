@@ -1728,9 +1728,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 else
                                     append!(candidates,chunk_candidates)
                                 end
-                                filter!(p->!(startswith(first(p),"mb_route:") || startswith(first(p),"mb_recheck:") || startswith(first(p),"mb_abandon:")) || (mb_maps[a]["routes"]["active"]!==nothing && (first(p)=="mb_route:"*mb_maps[a]["routes"]["active"]["id"] || first(p)=="mb_recheck:"*mb_maps[a]["routes"]["active"]["id"] || first(p)=="mb_abandon:"*mb_maps[a]["routes"]["active"]["id"])),s.methods)
-                                filter!(p->!startswith(first(p),"mb_chunk:") || haskey(mb_maps[a]["chunks"],first(p)[10:end]),s.methods)
-                                filter!(p->!startswith(first(p),"mb_sim:") || haskey(mb_maps[a]["edges"],first(p)[8:end]),s.methods)
+                                # Search may have changed the active route. Prune once here,
+                                # before projecting fields, using the current graph.
+                                mb_prune_methods!(s.methods,mb_maps[a])
                             end
                             reposition && project_search_review!(reposition_states[a],candidates,s,target,family)
                             if parent_breadth

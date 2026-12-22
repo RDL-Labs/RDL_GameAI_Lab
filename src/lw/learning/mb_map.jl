@@ -22,6 +22,27 @@ function mb_scene(obs;abstraction="standard")
     signature=join(token.(scene),"|")
     (key=bytes2hex(sha256(signature))[1:16],anchor=anchor,signature=signature,features=mb_features(signature))
 end
+# Use one snapshot of the actor's live references for this decision. The map
+# stores heterogeneous values, so pass the actual tables into the hot loop.
+function mb_prune_methods!(methods,memory)
+    active=memory["routes"]["active"]
+    mb_prune_methods!(methods,active===nothing ? nothing : active["id"],memory["chunks"],memory["edges"])
+end
+
+function mb_prune_methods!(methods,active_id,chunks,edges)
+    filter!(methods) do entry
+        name=first(entry)
+        startswith(name,"mb_") || return true
+        # Keep the entire suffix, including any colon inside a route or edge ID.
+        startswith(name,"mb_sim:") && return haskey(edges,chopprefix(name,"mb_sim:"))
+        startswith(name,"mb_chunk:") && return haskey(chunks,chopprefix(name,"mb_chunk:"))
+        for prefix in ("mb_route:","mb_recheck:","mb_abandon:")
+            startswith(name,prefix) && return active_id!==nothing && chopprefix(name,prefix)==active_id
+        end
+        true
+    end
+end
+
 function mb_forget_node!(s,key)
     delete!(s["nodes"],key)
     filter!(p->p.second["from"]!=key && p.second["to"]!=key,s["edges"])
