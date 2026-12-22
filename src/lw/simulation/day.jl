@@ -320,7 +320,6 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     horizons=Dict(a=>horizon_state(a) for a in IDS)
     check(!exploration_horizon || landmark_routes,"horizon_requires_observed_fan")
     inertia=nothing # Reserved checkpoint slot; old observations/receipts are no longer produced.
-
     check(!experience_bundles || (food_body && general_sleep),"bundles_require_hunger_sleep")
     check(!bundle_credit || experience_bundles,"credit_requires_bundles")
     check(!selection_trails || food_body,"trails_require_food_body")
@@ -411,6 +410,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     skyline_states=Dict(a=>skyline_state() for a in IDS)
     reposition_states=Dict(a=>reposition_state(a) for a in IDS)
     ground_models=Dict(a=>ground_memory(a) for a in IDS);ground_receipts=Dict{String,Any}()
+    ground_method_indices=ground_continuity ? Dict(a=>GroundMethodIndex() for a in IDS) : nothing
     inherited_ground=history===nothing ? get(spec,:ground_history,nothing) : history.ground
     check(inherited_ground===nothing || ground_wear,"ground_history_requires_wear")
     wear=inherited_ground===nothing ? GroundWear(Int(clock.day_us)) : restore_wear(inherited_ground,Int(clock.day_us))
@@ -1373,10 +1373,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 end
             end
             if ground_continuity
-                active=Set(m["model_ref"] for m in ground_models[a]["models"])
-                for loop in values(loops[a])
-                    filter!(kv->!startswith(first(kv),"ground_") || first(kv) in active,loop.methods)
-                end
+                # Resolve the previous action before removing its method. This
+                # is also the first reconciliation after a resume or transfer.
+                ground_index=ground_method_indices[a]
+                prune_ground_methods!(ground_index,ground_models[a],loops[a])
             end
             messages=[m for m in reverse(o["messages"]) if !(m["id"] in answered[a]) && m["kind"] in ("request","warn","reach")]
             aid_delivery_kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]

@@ -5,7 +5,8 @@ include("life_probe_copy.jl")
 
 const sweep_names=(:ground_methods,:mb_methods,
     :island_and_world_balance,:typed_food_audit,:stock_by_kind,:outlook_build,
-    :outlook_edge_index,:outlook_home_nodes,:outlook_search,:queue_grew,:queue_unchanged)
+    :outlook_edge_index,:outlook_home_nodes,:outlook_search,:queue_grew,:queue_unchanged,
+    :ground_expired_lookups,:ground_cleanup)
 const sweep_totals=zeros(Int,4,length(sweep_names))
 const light_ranges=NamedTuple[]
 function survey_lights(field)
@@ -30,15 +31,25 @@ function finish_sweep!(key,before,after,started)
 end
 
 function instrument_sweeps(root)
+    # Section 1 still counts full table scans. Section 12 counts targeted
+    # lookups. Both are nested within the actor-level cleanup in section 13.
+    function measure_methods!(lines,key,anchor,table)
+        index=only(findall(line->startswith(strip(line),anchor),lines))
+        lines[index]="sweep_size=length($table); sweep_start=time_ns()\n"*lines[index]*
+            "\nMain.finish_sweep!($key,sweep_size,length($table),sweep_start)"
+    end
+    file=joinpath(root,"src/lw/perception/ground_continuity.jl")
+    lines=readlines(file)
+    measure_methods!(lines,1,"filter!(kv->!startswith(first(kv),\"ground_\")","loop.methods")
+    index=only(findall(line->strip(line)=="delete!(loop.methods,ref)",lines))
+    lines[index]="size_before=length(loop.methods); lookup_start=time_ns()\n"*lines[index]*
+        "\nMain.finish_sweep!(12,1,1+length(loop.methods)-size_before,lookup_start)"
+    write(file,join(lines,"\n")*"\n")
     file=joinpath(root,"src/lw/simulation/day.jl")
     lines=readlines(file)
-    for (key,anchor) in enumerate(("filter!(kv->!startswith(first(kv),\"ground_\")",
-            "mb_prune_methods!(s.methods,mb_maps[a])"))
-        index=only(findall(line->startswith(strip(line),anchor),lines))
-        methods=key==1 ? "loop.methods" : "s.methods"
-        lines[index]="sweep_size=length($methods); sweep_start=time_ns()\n"*lines[index]*
-            "\nMain.finish_sweep!($key,sweep_size,length($methods),sweep_start)"
-    end
+    measure_methods!(lines,2,"mb_prune_methods!(s.methods,mb_maps[a])","s.methods")
+    index=only(findall(line->startswith(strip(line),"prune_ground_methods!("),lines))
+    lines[index]="cleanup_start=time_ns()\n"*lines[index]*"\nMain.finish_sweep!(13,1,1,cleanup_start)"
     function wrap(key,first_anchor,last_anchor)
         i=only(findall(line->startswith(strip(line),first_anchor),lines))
         j=only(findall(line->startswith(strip(line),last_anchor),lines))
@@ -113,7 +124,9 @@ function measure_sweeps(dir,out;warm=180,measure=600)
     @test_throws SweepEnd LW.island_life_continue!(joined,input;ecology=Deer,observe_tick=record)
     @test sweep_totals[1,3]==sweep_totals[1,4]==measure
     @test sweep_totals[1,5]==measure
-    @test sweep_totals[1,2]<=sweep_totals[1,1]
+    @test sweep_totals[1,2]<=sweep_totals[1,13]
+    @test 0<=sweep_totals[3,12]<=sweep_totals[2,12]
+    @test sweep_totals[4,1]+sweep_totals[4,12]<=sweep_totals[4,13]
     @test all(sweep_totals[1,6:9].==sweep_totals[1,6])
     @test sweep_totals[2,7]==sweep_totals[2,6]
     @test sum(sweep_totals[4,10:11])<=sweep_totals[4,9]

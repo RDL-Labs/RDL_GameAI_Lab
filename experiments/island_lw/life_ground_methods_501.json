@@ -1,0 +1,349 @@
+{
+  "base_commit": "daf273c2",
+  "hashes": [
+    "f240f50ad7e248f8383c919ac39782ccbc486c95ad982bf8119cc3474125ec0e",
+    "cafb9903e2e4f816b8b38dcf583c7b368bdecbfa5a5673d344dab0bd1d3115b0"
+  ],
+  "day": 501,
+  "julia": "1.13.1",
+  "cpu": 2,
+  "threads": 1,
+  "gc": 1,
+  "blas": 1,
+  "opt_level": 2,
+  "inline": true,
+  "deer": false,
+  "ticks": 17280,
+  "events": 34146,
+  "people": {
+    "npc_b": {
+      "rest": 8636,
+      "walk": 3412,
+      "scan": 5232
+    },
+    "npc_a": {
+      "rest": 8583,
+      "walk": 5375,
+      "scan": 3322
+    },
+    "npc_d": {
+      "rest": 8524,
+      "eat": 1,
+      "walk": 4907,
+      "pickup": 1,
+      "scan": 3847
+    },
+    "npc_c": {
+      "rest": 6131,
+      "eat": 3,
+      "walk": 5376,
+      "retrieve": 3,
+      "scan": 5767
+    }
+  },
+  "processes": [
+    {
+      "build": "before",
+      "ready_s": 145.6171581,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 64.3899242,
+          "day501_s": 64.1386031,
+          "to_orientation_s": 0.1488987,
+          "start_worker_s": 0,
+          "from_orientation_s": 63.9897044,
+          "wait_s": 5e-7,
+          "report_s": 0.2000189,
+          "dawn502_s": 0.0513017,
+          "human_thread_cpu_s": 62.046875,
+          "compile_s": 5.3650514,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.1322922,
+          "bytes": 19394231233
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 59.2857535,
+          "day501_s": 59.2344238,
+          "to_orientation_s": 0.149601,
+          "start_worker_s": 1e-7,
+          "from_orientation_s": 59.0848228,
+          "wait_s": 4e-7,
+          "report_s": 0.0003269,
+          "dawn502_s": 0.0510024,
+          "human_thread_cpu_s": 57.109375,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.2252125,
+          "bytes": 18916436797
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "ready_s": 153.0365192,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 65.708881,
+          "day501_s": 65.4592857,
+          "to_orientation_s": 0.1524648,
+          "start_worker_s": 1e-7,
+          "from_orientation_s": 65.3068209,
+          "wait_s": 3e-7,
+          "report_s": 0.1985697,
+          "dawn502_s": 0.0510253,
+          "human_thread_cpu_s": 63.65625,
+          "compile_s": 5.5793857,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.3618531,
+          "bytes": 19375086252
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 62.0235643,
+          "day501_s": 61.9733919,
+          "to_orientation_s": 0.152479,
+          "start_worker_s": 0,
+          "from_orientation_s": 61.8209129,
+          "wait_s": 5e-7,
+          "report_s": 0.0003143,
+          "dawn502_s": 0.0498576,
+          "human_thread_cpu_s": 60.109375,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.4361766,
+          "bytes": 18897871649
+        }
+      ]
+    },
+    {
+      "build": "after",
+      "ready_s": 144.2565145,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 65.6057329,
+          "day501_s": 65.3501133,
+          "to_orientation_s": 0.156985,
+          "start_worker_s": 0,
+          "from_orientation_s": 65.1931283,
+          "wait_s": 3e-7,
+          "report_s": 0.203249,
+          "dawn502_s": 0.0523703,
+          "human_thread_cpu_s": 63.5625,
+          "compile_s": 5.4765999,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.3102251,
+          "bytes": 19375055260
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 59.4561475,
+          "day501_s": 59.4062597,
+          "to_orientation_s": 0.1521188,
+          "start_worker_s": 0,
+          "from_orientation_s": 59.2541409,
+          "wait_s": 5e-7,
+          "report_s": 0.0003077,
+          "dawn502_s": 0.0495796,
+          "human_thread_cpu_s": 57.359375,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.3588226,
+          "bytes": 18897821691
+        }
+      ]
+    },
+    {
+      "build": "before",
+      "ready_s": 137.2695876,
+      "rows": [
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 66.1382901,
+          "day501_s": 65.8887609,
+          "to_orientation_s": 0.1516367,
+          "start_worker_s": 1e-7,
+          "from_orientation_s": 65.7371242,
+          "wait_s": 3e-7,
+          "report_s": 0.1983947,
+          "dawn502_s": 0.0511342,
+          "human_thread_cpu_s": 64.109375,
+          "compile_s": 5.5164365,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 2.0127791,
+          "bytes": 19394279295
+        },
+        {
+          "mode": "serial",
+          "human_cpu": 2,
+          "worker_cpu": null,
+          "total_s": 60.1138299,
+          "day501_s": 60.0636198,
+          "to_orientation_s": 0.1496148,
+          "start_worker_s": 1e-7,
+          "from_orientation_s": 59.914005,
+          "wait_s": 3e-7,
+          "report_s": 0.0003052,
+          "dawn502_s": 0.0499046,
+          "human_thread_cpu_s": 58.4375,
+          "compile_s": 0,
+          "worker_s": 0,
+          "overlap_s": 0,
+          "worker_cpu_s": 0,
+          "gc_s": 1.9438721,
+          "bytes": 18916464984
+        }
+      ]
+    }
+  ],
+  "ground_probe": {
+    "inferred_day501": [
+      {
+        "actor": "npc_a",
+        "obs": 8744,
+        "added": 1180,
+        "removed": 1180,
+        "initial": 0,
+        "final": 0,
+        "count_loops": 3,
+        "old_scans": 26232,
+        "new_scans": 3,
+        "lookup_bound": 3540
+      },
+      {
+        "actor": "npc_b",
+        "obs": 8732,
+        "added": 447,
+        "removed": 447,
+        "initial": 0,
+        "final": 0,
+        "count_loops": 3,
+        "old_scans": 26196,
+        "new_scans": 3,
+        "lookup_bound": 1341
+      },
+      {
+        "actor": "npc_c",
+        "obs": 11157,
+        "added": 944,
+        "removed": 945,
+        "initial": 1,
+        "final": 0,
+        "count_loops": 3,
+        "old_scans": 33471,
+        "new_scans": 3,
+        "lookup_bound": 2835
+      },
+      {
+        "actor": "npc_d",
+        "obs": 8801,
+        "added": 828,
+        "removed": 828,
+        "initial": 0,
+        "final": 0,
+        "count_loops": 3,
+        "old_scans": 26403,
+        "new_scans": 3,
+        "lookup_bound": 2484
+      }
+    ],
+    "stationary_day500": {
+      "cpu": 2,
+      "entries": 3537,
+      "iterations": 2000,
+      "rows": [
+        {
+          "full": true,
+          "seconds": 0.0444459,
+          "bytes": 2016000,
+          "gc_s": 0
+        },
+        {
+          "full": false,
+          "seconds": 0.000409,
+          "bytes": 128000,
+          "gc_s": 0
+        },
+        {
+          "full": false,
+          "seconds": 0.0004131,
+          "bytes": 128000,
+          "gc_s": 0
+        },
+        {
+          "full": true,
+          "seconds": 0.0450139,
+          "bytes": 2016000,
+          "gc_s": 0
+        }
+      ]
+    }
+  },
+  "live_cleanup": {
+    "day": 501,
+    "cpu": 2,
+    "groups": [
+      {
+        "group": "all",
+        "calls": 37434,
+        "old_scans": 112302,
+        "new_scans": 12,
+        "old_entries": 33545825,
+        "deleted": 2200,
+        "before_s": 0.6760118,
+        "after_s": 0.0406975
+      },
+      {
+        "group": "changed",
+        "calls": 5910,
+        "old_scans": 17730,
+        "new_scans": 12,
+        "old_entries": 5376012,
+        "deleted": 2200,
+        "before_s": 0.1137763,
+        "after_s": 0.0277969
+      },
+      {
+        "group": "unchanged",
+        "calls": 31524,
+        "old_scans": 94572,
+        "new_scans": 0,
+        "old_entries": 28169813,
+        "deleted": 0,
+        "before_s": 0.5622355,
+        "after_s": 0.0129006
+      }
+    ]
+  }
+}
