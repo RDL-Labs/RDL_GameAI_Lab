@@ -260,6 +260,32 @@ julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/li
 julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_lighting_compare.jl deer-summer/day-495.jls summer-windows night-496 before-lighting.jl lights.json
 ```
 
+<a id="life-queue-light-ten-days"></a>
+### 帰路の待ち列と照明を軽量化した夏の10日間
+
+2026-12-22、[動的切り出し版](#life-window-ten-days)（`8c00a59d`）の保存済み実測と、帰路見通しの待ち列を併合し、光源ごとに遮蔽物を絞った `d44367f7` を比較した。両版の `src` の差分はこの2点。どちらも同じ495日末から496〜505日目を実行した。東部128 LW四方、人間4人、鹿なし、seed 20261007、Windows版Julia 1.13.1、1スレッド。初日の研修、食料、観測、学習の条件は共通。
+
+| 計測範囲 | 動的切り出し版 | 待ち列・照明も軽量化 | 短縮率 |
+|---|---:|---:|---:|
+| 10日の日別時間の合計 | 3,438.09秒 | 3,172.33秒 | 7.73% |
+| 初日の夜間から日末まで | 83.53秒 | 59.81秒 | 28.39% |
+| 2〜10日目 | 3,105.83秒 | 2,865.74秒 | 7.73% |
+| うち探索時間帯 | 2,656.14秒 | 2,422.48秒 | 8.80% |
+| 起動から最終保存・終了まで | 3,518.59秒 | 3,251.59秒 | 7.59% |
+
+日別時間は最終保存を除き、初日に地区の準備・コンパイル・入力作成を含む。[日別の実測値](life_return_queue_lighting_496_505.json)では全10日で短縮し、差は497日目の10.99秒から504日目の45.12秒まで。初日は短縮25.67秒のうち23.72秒が夜間以降。2〜10日目は短縮240.09秒のうち233.66秒が探索時間帯だった。時間帯は進捗記録の区間で、帰路見通しは探索中にも使う。各版1回ずつのため、待ち列と照明の個別の寄与やPC負荷による揺れは分離できない。
+
+[比較検査](life_window_ten_days.jl)は760項目通過。実時間を除く全日の日別記録、最終状態のイベント、位置、身体、所持品、倉庫、判断ループの乱数などが一致。495日末の保存、人間用入力、505日末の保存もそれぞれSHA-256が一致した。毎秒の観測入力の全件照合は行っていない。
+
+4人で691,200操作、うち歩行185,748、見回し217,707。採取は果実63食分、地面のドングリ1食分。果実の持ち帰りはAが12、Bが11、Cが16、Dが4の計43食分。食料目的で半径6 LWの外へ出た後の帰還176回のうち、採取を伴った帰還は17回。両版とも505日末は全員生存、BとDが行動不能。
+
+同じ信頼済み495日末と、前回の出力 `summer-windows` を保持して再現する例。
+
+```sh
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_summer.jl deer-summer/day-495.jls summer-queue-light --no-deer
+julia --startup-file=no -t1 --project=. -O0 --inline=no experiments/island_lw/life_window_ten_days.jl summer-windows summer-queue-light comparison.json
+```
+
 <a id="life-391"></a>
 ## 段階5　391日目に人間4人が生活を始める
 
