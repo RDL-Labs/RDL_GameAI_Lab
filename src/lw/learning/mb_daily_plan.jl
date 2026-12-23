@@ -154,6 +154,10 @@ function mb_daily_evidence(s,move,reserve,strain,now)
     end
     # Reuse the same uncertain chunk correspondence as ordinary navigation.
     options=filter(p->!mb_food_site_empty(s,get(p,"food_ref",nothing)) && food_goal_matches(s,p),mb_chunk_candidates!(s,move,"food",reserve,strain,now;H=0))
+    if isempty(options) && selected_food_sighting(s)!==nothing && !mb_food_site_empty(s,selected["ref"])
+        return D("mode"=>"known_food","source"=>"sighting","confidence"=>FOOD_SIGHTING_RULES.confidence,
+            "seconds"=>get(selected,"acquire_seconds",selected["seconds"]),"candidate"=>nothing,"site_ref"=>selected["ref"])
+    end
     isempty(options) && return D("mode"=>"unknown_food","source"=>"no_usable_memory","confidence"=>0.,"seconds"=>128.,"candidate"=>nothing)
     p=first(options)
     D("mode"=>"known_food","source"=>"remembered_route","confidence"=>get(p,"mb_recognition_confidence",.5),

@@ -163,11 +163,13 @@ function mb_search(s,start,goal,now;max_depth=4,max_expansions=64,first_allowed=
     ranked_edges=Tuple{Float64,String}[]
     edges_by_id=s["edges"]
     queue=[(node=start,path=String[],cost=0.,visited=Set([start]),path_key="")]
+    viewpoint=goal=="food" ? food_sighting_viewpoint(s) : nothing
     expanded=0;solution=nothing
     while !isempty(queue) && expanded<max_expansions
         # Initially one item; subsequent insertions are sorted at the loop tail.
         item=popfirst!(queue);expanded+=1
-        if !isempty(item.path) && mb_observed_goal(s,item.node,goal)
+        if !isempty(item.path) && (mb_observed_goal(s,item.node,goal) ||
+            (item.node==viewpoint && haskey(s["nodes"],item.node)))
             solution=(node=item.node,path=item.path,cost=item.cost,visited=item.visited);break
         end
         channel=terminals===nothing ? nothing : get(terminals,item.node,nothing)

@@ -1107,7 +1107,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         moves=Dict(a=>movement_observation(w,a,yaw,food,stock;food_points,resistance_at=resistance_at,run_resistance_at=base_resistance_at,running=running,
             visual_obstacles=local_windows===nothing ? high : local_windows[a].high,
             physical_obstacles=local_windows===nothing ? w.obstacles : local_windows[a].physical,
-            illumination=visual_illumination,lighting=local_lighting,known_food_sites=daily_delivery_enabled ? mb_maps[a]["daily_plan"]["known_sites"] : ()) for a in thinking_ids)
+            illumination=visual_illumination,lighting=local_lighting,known_food_sites=daily_delivery_enabled ? mb_maps[a]["daily_plan"]["known_sites"] :
+                acquisition_enabled ? food_sighting_refs(mb_maps[a]) : ()) for a in thinking_ids)
         fishing_enabled && foreach(a->fishing_observation!(foods,a,moves[a]["visible"]),thinking_ids)
         if foods!==nothing && ((relations!==nothing && !shared_stores) || provision_enabled)
             for a in thinking_ids
@@ -1237,6 +1238,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             observing=configured_observation_enabled && tick_time.first_day
             food_targets=acorn_quest ? configured_acorn_quest_food_targets(mb_maps[a]["training_quest"],moves[a]["visible"]) : moves[a]["visible"]
             if acquisition_enabled && !fishing_lesson_active
+                # The first observation can precede the first motion receipt.
+                ground_continuity && !isempty(food_targets) && mb_search_resistance_enabled(mb_maps[a]) &&
+                    mb_search_frontier!(mb_search_resistance_state!(mb_maps[a]))
                 cast=foods===nothing ? nothing : get(get(foods.game.fishing,a,D()),"active",nothing)
                 committed=cast!==nothing && cast["last_us"]+1_000_000==now ? cast["site"]-1 : nothing
                 food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,
@@ -1673,6 +1677,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             s=loops[a][family];source="op:$now:$a"
                             navigation_H=s.H
                             candidates=search_candidates(moves[a],target,s)
+                            acquisition_enabled && family=="food" && target===nothing &&
+                                food_sighting_project!(mb_maps[a],candidates)
                             if relations!==nothing && family=="food" && (food_hungry || food_worried)
                                 kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]
                                 aid_values=food_aid_values(w.bodies[a],guts===nothing ? nothing : guts[a],kinds;map=mb_simulation ? mb_maps[a] : nothing,kitchen=food_kitchen(a))

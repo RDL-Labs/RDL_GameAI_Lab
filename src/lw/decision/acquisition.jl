@@ -126,13 +126,14 @@ function acquisition_known_sources!(map,state)
   known
  end
 end
-function acquisition_observe!(map,visible)
+function acquisition_observe!(map,visible,now=nothing)
  state=get!(acquisition_state,map,"acquisition")
  known=acquisition_known_sources!(map,state)
  discovered=findfirst(v->!haskey(known,Int(v["ref"])),visible)
  # Reappearance and changed condition update other observation models, but do
  # not become another discovery. Identity uses the existing perceived source ref.
  for v in visible;known[Int(v["ref"])]=true;end
+ now!==nothing && food_sighting_observe!(map,visible,now)
  trial=get(state,"active",nothing)
  if trial===nothing || trial["method"]!="explore" || trial["elapsed"]==0;return false;end
  discovered===nothing && return false
@@ -172,9 +173,12 @@ function acquisition_value(map,method,site,seconds,uncertainty,anxiety;yield_uni
   local_H=local_H,method_H=method_H,local_repulsion=local_repulsion,
   method_repulsion=method_repulsion,urgency=urgency)
 end
+function acquisition_preparation_seconds(kind,home)
+ RDLBody.FOOD_PROCESS_OUTPUT[kind]==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? 128. : mb_travel_seconds(home["distance"]))
+end
 function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true)
  s=get!(acquisition_state,map,"acquisition")
- acquisition_observe!(map,visible)
+ acquisition_observe!(map,visible,now)
  choice=s["choice"]
  # The caller supplies observed tool availability, not an unseen world holder.
  # Remember the fishing place, but do not retain an unavailable means of food
@@ -223,8 +227,8 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   time_band=acquisition_time_forecast(map,method,v["ref"],travel+work)
   acquire=time_band["center_seconds"]
   # Public initial recipe knowledge; no hidden stock or world success rates.
-  kind=method=="fishing" ? RDLBody.FISH_FOOD : something(findfirst(==(get(v,"appearance","")),RDLBody.FOOD_APPEARANCE),1);output=RDLBody.FOOD_PROCESS_OUTPUT[kind]
-  preparation=output==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? 128. : mb_travel_seconds(home["distance"]))
+  kind=method=="fishing" ? RDLBody.FISH_FOOD : something(findfirst(==(get(v,"appearance","")),RDLBody.FOOD_APPEARANCE),1)
+  preparation=acquisition_preparation_seconds(kind,home)
   seconds=acquire+preparation
   uncertainty=get(v,"acquisition_uncertainty",0.)
   value=acquisition_value(map,method,v["ref"],seconds,uncertainty,anxiety)
@@ -242,16 +246,30 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  remembered=food_goal_sources(map,visible)
  if !isempty(remembered)
   prior=mb_parent_estimate!(map,D(),"food",nothing;use_arrival=false)
+  grid=food_sighting_grid(map)
   for source in remembered
    ref=source["ref"];seconds=Float64(prior["upper_actions"])
-   technique=haskey(s["sites"],acquisition_key("fishing",ref)) ? "fishing" : "pickup"
+   sighting=get(source,"sighting",nothing)
+   technique=sighting===nothing && haskey(s["sites"],acquisition_key("fishing",ref)) ? "fishing" : "pickup"
    !fishing_available && technique=="fishing" && continue
-   time_band=acquisition_time_forecast(map,technique,ref,seconds);seconds=time_band["center_seconds"]
+   preparation=0.
+   if sighting!==nothing
+    offset=food_sighting_offset(grid,sighting)
+    offset!==nothing && (seconds=mb_travel_seconds(hypot(offset.right,offset.forward))+1.)
+    kind=findfirst(==(sighting["appearance"]),RDLBody.FOOD_APPEARANCE)
+    kind!==nothing && (preparation=acquisition_preparation_seconds(kind,home))
+   end
+   time_band=acquisition_time_forecast(map,technique,ref,seconds);seconds=time_band["center_seconds"]+preparation
    value=acquisition_value(map,technique,ref,seconds,1.,anxiety)
    availability=mb_food_availability(map,D("goal"=>"food","food_ref"=>ref))
-   push!(rows,D("method"=>technique*":"*string(ref),"priority"=>value.score+log1p(source["strength"])+log(availability),
+   row=D("method"=>technique*":"*string(ref),"priority"=>value.score+log1p(source["strength"])+log(availability),
     "ref"=>ref,"technique"=>technique,"source"=>"memory","seconds"=>seconds,"time_forecast"=>time_band,"uncertainty"=>1.,
-    "food_availability"=>availability,"gradient"=>value))
+    "food_availability"=>availability,"gradient"=>value)
+   if sighting!==nothing
+    row["evidence"]="sighting";row["observed_us"]=sighting["observed_us"]
+    row["acquire_seconds"]=time_band["center_seconds"];row["preparation_seconds"]=preparation
+   end
+   push!(rows,row)
   end
  end
  # Searching remains a candidate even when an old opportunity is visible.

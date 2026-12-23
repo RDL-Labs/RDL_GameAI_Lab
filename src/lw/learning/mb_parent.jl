@@ -92,7 +92,7 @@ function mb_parent_estimate!(s,p,goal,target;use_arrival=true)
     route=mode=="route" ? get(() -> mb_route_id(goal,p["mb_path"]),p,"mb_route") : nothing
     model=mb_parent_model!(s,goal,mode;route);n=model["samples"]
     # Child route and current observed distance are evidence, not hidden world coordinates.
-    center=mode=="route" ? Float64(length(p["mb_path"])+(goal=="food" ? 1 : 0)) :
+    center=mode=="route" ? Float64(length(p["mb_path"])+(goal=="food" ? 1+food_viewpoint_approach(s,p["mb_path"]) : 0)) :
         mode=="approach" ? mb_travel_seconds(target["distance"]) : 128.
     baseline=center
     survival=mode=="approach" ? nothing : mb_parent_survival!(model,mode)

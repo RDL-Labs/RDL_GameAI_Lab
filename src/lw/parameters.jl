@@ -1,4 +1,8 @@
 # Owner-side cognition settings. Separate from physical ability in body/parameters.
+if !isdefined(@__MODULE__, :FOOD_SIGHTING_RULES)
+    # 視認のみの場所に対する暫定の確信度。再視認を採取成功として積み増さない。
+    const FOOD_SIGHTING_RULES=(confidence=.5,)
+end
 if !isdefined(@__MODULE__, :TIME_FORECAST_RULES)
     # 暫定認知近似。秒数は計測単位であり、中心値を厳密な締切にしない。
     # 初期余白は4秒または中心の半分。経験後は比率の散らばりを学ぶ。

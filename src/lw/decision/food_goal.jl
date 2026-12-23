@@ -1,3 +1,4 @@
+include("food_sighting.jl")
 # Purpose -> remembered source -> navigation. No world positions or live stock.
 function food_goal_sources(map,visible)
  sources=Dict{Int,Any}()
@@ -7,6 +8,16 @@ function food_goal_sources(map,visible)
   strength=mb_chunk_depth(c)
   old=get(sources,ref,nothing)
   (old===nothing || strength>old["strength"]) && (sources[ref]=D("ref"=>ref,"strength"=>strength))
+ end
+ # A successful chunk takes precedence. One source gets one vote, even
+ # when it is visible, remembered from a sighting and reached by many paths.
+ seen=food_sightings(map)
+ if seen!==nothing
+  for (ref,row) in seen
+   haskey(sources,ref) && continue
+   food_sighting_located(map,row) || continue
+   sources[ref]=D("ref"=>ref,"strength"=>FOOD_SIGHTING_RULES.confidence,"sighting"=>row)
+  end
  end
  for v in visible;delete!(sources,Int(v["ref"]));end
  [sources[k] for k in sort(collect(keys(sources)))]
@@ -18,7 +29,9 @@ function food_goal_refs(map,p)
  c!==nothing && haskey(c,"food_ref") && return Int[c["food_ref"]]
  path=get(p,"mb_path",String[]);isempty(path) && return Int[]
  e=get(map["edges"],last(path),nothing);e===nothing && return Int[]
- unique(Int[c["food_ref"] for c in values(map["chunks"]) if c["goal"]=="food" && c["to"]==e["to"] && haskey(c,"food_ref")])
+ refs=Int[c["food_ref"] for c in values(map["chunks"]) if c["goal"]=="food" && c["to"]==e["to"] && haskey(c,"food_ref")]
+ e["to"]==food_sighting_viewpoint(map) && push!(refs,map["acquisition"]["choice"]["ref"])
+ unique!(refs)
 end
 function food_goal_matches(map,p)
  choice=get(get(map,"acquisition",D()),"choice",nothing)

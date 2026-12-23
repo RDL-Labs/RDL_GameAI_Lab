@@ -248,10 +248,14 @@ end
 # Freeze estimates before execution; later graph updates cannot move this attempt's goalposts.
 function mb_route_estimate(s,path,goal)
     costs=[max(0.,s["edges"][k]["energy_sum"]/max(1,s["edges"][k]["samples"])) for k in path]
-    terminal=goal=="food" ? 1 : 0 # One explicit acquisition operation after reaching food.
-    D("steps"=>length(path),"actions"=>length(path)+terminal,"active_seconds"=>length(path)+terminal,
-      "energy_prefix"=>cumsum(costs),"energy"=>sum(costs),"action_slack"=>1,
-      "energy_quantum"=>max(.01,isempty(costs) ? 0. : sum(costs)/length(costs)))
+    approach=goal=="food" ? food_viewpoint_approach(s,path) : 0
+    terminal=goal=="food" ? approach+1 : 0
+    quantum=max(.01,isempty(costs) ? 0. : sum(costs)/length(costs))
+    estimate=D("steps"=>length(path),"actions"=>length(path)+terminal,"active_seconds"=>length(path)+terminal,
+      "energy_prefix"=>cumsum(costs),"energy"=>sum(costs)+approach*quantum,"action_slack"=>1,
+      "energy_quantum"=>quantum)
+    approach>0 && (estimate["viewpoint_approach"]=approach)
+    estimate
 end
 function mb_route_effort!(a,energy)
     e=a["effort"];e["actions"]+=1;e["energy"]+=max(0.,energy)
@@ -264,10 +268,12 @@ function mb_route_H_increment!(s,goal,source,resolved,now)
     e["last_evaluated"]=source
     progress=min(a["cursor"]-1,estimate["steps"])
     # The current attempted step and a terminal acquisition have their own allowance.
-    allowed=min(estimate["actions"],progress+1)+estimate["action_slack"]
+    approach=progress==estimate["steps"] ? get(estimate,"viewpoint_approach",0) : 0
+    allowed=min(estimate["actions"],progress+1+approach)+estimate["action_slack"]
     lag=mb_response(s,"delay",e["actions"]-allowed)
     prefix=min(estimate["steps"],progress+1)
     budget=prefix==0 ? 0. : estimate["energy_prefix"][prefix]
+    budget+=approach*estimate["energy_quantum"]
     excess=mb_response(s,"energy",(e["energy"]-budget)/estimate["energy_quantum"]-1)
     debt=max(lag,excess,mb_response(s,"contradiction",e["contradictions"]))
     increment=resolved===true ? 0 : max(0,debt-e["charged"])

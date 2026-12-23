@@ -10,6 +10,11 @@ function mb_goal_seeds(s,goal,terminals)
     for key in keys(s["nodes"])
         mb_observed_goal(s,key,goal) && (seeds[key]=1.)
     end
+    # A remembered viewpoint can guide a search without marking a node as food.
+    viewpoint=goal=="food" ? food_sighting_viewpoint(s) : nothing
+    if viewpoint!==nothing && haskey(s["nodes"],viewpoint)
+        get!(seeds,viewpoint,FOOD_SIGHTING_RULES.confidence)
+    end
     if !isempty(seeds) && s["chunks_enabled"]
         for (id,chunk) in s["chunks"]
             chunk["goal"]==goal && chunk["successes"]>0 && haskey(seeds,chunk["to"]) || continue

@@ -37,7 +37,20 @@ function mb_search_quality(move,obs,rho,action)
  quality*(action=="scan" ? 1. : SEARCH_PLACE_RULES.pass)
 end
 include("mb_search_frontier.jl")
+# A close stock observation is still informative without a recognized scene.
+# Disappearing from the field of view by itself never supplies this evidence.
+function mb_observe_food_availability!(s,move,now)
+ for ref in get(move,"empty_food_sites",())
+  mb_food_site_observe!(s,ref,0,now,"visible_empty")
+ end
+ haskey(s,"food_sites") || return
+ for v in get(move,"visible",())
+  get(v,"acquisition","pickup")=="pickup" && mb_food_site_empty(s,v["ref"]) &&
+      mb_food_site_observe!(s,v["ref"],1,now,"visible")
+ end
+end
 function mb_search_resistance_observe!(s,move,obs,receipt,now;rho="off")
+ mb_observe_food_availability!(s,move,now)
  mb_search_resistance_enabled(s) || return
  mb_search_frontier_observe!(s,move,obs,now,rho)
  f=s["current"];(f===nothing || s["current_us"]!=now || !haskey(s["nodes"],f.key)) && return
@@ -48,14 +61,6 @@ function mb_search_resistance_observe!(s,move,obs,receipt,now;rho="off")
   delete!(effort,f.key)
     place=mb_search_place!(r,f.key)
     place["balance"]=forecast_difference_state()
-    for visible in get(move,"visible",Any[])
-     get(visible,"acquisition","pickup")=="fishing" && continue
-     site=get(get(r,"sites",Dict{Int,Any}()),visible["ref"],nothing)
-     site!==nothing && site["H"]>0 && mb_food_site_observe!(s,visible["ref"],1,now,"visible")
-    end
- end
- for ref in get(move,"empty_food_sites",Int[])
-  mb_food_site_observe!(s,ref,0,now,"visible_empty")
  end
  # Require the next observation of an actual food-search action, not idle ticks.
  (receipt===nothing || receipt["now"]+1_000_000!=now || receipt["goal"]!="food" || receipt["status"]!="performed") && return
