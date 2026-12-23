@@ -12,16 +12,19 @@ function camp_supply(scene)
         shore=min(shore,hypot(max(0.,dx-land.cell/2),max(0.,dz-land.cell/2)))
     end
     trees=findall(f->f.food_kind==LW.RDLBody.FRUIT_FOOD,scene.food)
+    beds=findall(f->f.food_kind==LW.RDLBody.RAW_SHELLFISH,scene.food)
     fruit=sum(j->scene.food[j].stock,trees;init=0)
+    shellfish=sum(j->scene.food[j].stock,beds;init=0)
+    acorns=sum(f->f.food_kind==LW.RDLBody.RAW_ACORN ? f.stock : 0,scene.food;init=0)
     nearest=minimum((hypot(f.x-home[1],f.z-home[2]) for f in scene.food if f.stock>0);init=Inf)
     # Ceiling only: count every scheduled fruit, even on already full trees.
-    growth=sum((land.production[j][mod1(day,Deer.ISLAND_YEAR.days)]
-        for j in trees for day in land.first_day+1:land.first_day+29);init=0)
+    growth(sites)=sum((land.production[j][mod1(day,Deer.ISLAND_YEAR.days)]
+        for j in sites for day in land.first_day+1:land.first_day+29);init=0)
     (;anchor=Int.(Tuple(land.origin).+home),day=land.first_day,
         shore_lw=isfinite(shore) ? shore : nothing,
         nearest_food_lw=isfinite(nearest) ? round(nearest;digits=2) : nothing,
-        fruit_trees=length(trees),fruit,acorns=sum(f->f.stock,scene.food;init=0)-fruit,
-        scheduled_fruit_next_29_days=growth)
+        fruit_trees=length(trees),fruit,acorns,shellfish_beds=length(beds),shellfish,
+        scheduled_fruit_next_29_days=growth(trees),scheduled_shellfish_next_29_days=growth(beds))
 end
 
 function camp_preview(source,names)

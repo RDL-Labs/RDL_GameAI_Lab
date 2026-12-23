@@ -10,7 +10,9 @@ const CONFIGURED_WANT_WORDS=("果実","肉","生ドングリ","加工ドング�
 configured_want_appearance(kind)=kind==8 ? WANT_FISH.appearance : "request-food-$(kind)"
 function configured_want_vocabulary(;words=CONFIGURED_WANT_WORDS)
  vocabulary=ObservedVocabulary()
+ # Only the supplied vocabulary is taught, including older eight-word lists.
  for kind in LW.RDLBody.FOOD_KIND_IDS, i in 1:WANT_FISH.teaching_samples
+  kind<=length(words) || continue
   learn_observed_words!(vocabulary,(id="request-teaching:$kind:$i",text=words[kind],motion=nothing,appearances=[configured_want_appearance(kind)]))
  end
  for i in 1:WANT_FISH.teaching_samples

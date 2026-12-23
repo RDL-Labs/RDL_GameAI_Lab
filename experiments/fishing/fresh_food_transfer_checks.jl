@@ -5,7 +5,7 @@ include("food_age_checks.jl")
  for _ in 1:120;LW.food_process!(r,A;kind=3,now=stamp);end
  @test LW.food_prepared_us(r,A,1)==stamp
  LW.food_deposit!(r,A,false);f.w.inventory[A]=0;f.stores[A]=1
- give=zeros(Int,8);give[4]=1;want=zeros(Int,8)
+ give=zero(r.personal[A]);give[4]=1;want=zero(give)
  LW.food_quality_swap!(r,A,B,give,want)
  r.personal[A].-=give;r.personal[B].+=give;f.stores[A]-=1;f.stores[B]+=1
  LW.food_retrieve!(r,B,false,nothing,70.;kind=4);f.stores[B]-=1;f.w.inventory[B]+=1
@@ -48,7 +48,7 @@ end
   LW.food_push!(g.r,a,7;prepared_us=a==A ? stamp : stamp+1)
   LW.food_deposit!(g.r,a,false)
  end
- counts=zeros(Int,8);counts[7]=1
+ counts=zero(g.r.personal[A]);counts[7]=1
  LW.food_quality_swap!(g.r,A,B,counts,counts)
  LW.food_retrieve!(g.r,A,false,nothing,70.;kind=7)
  LW.food_retrieve!(g.r,B,false,nothing,70.;kind=7)

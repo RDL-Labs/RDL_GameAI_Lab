@@ -4,7 +4,7 @@ const FOOD_AROMA_RULE=(distance_scale=4.,match_scale=.25,cooking=1.,ready=.7,eat
     tail_us=60_000_000,recall_gain=.35,history_limit=64)
 # sweet/roasted/fatty-like abstract channels. No edible/safe flags reach observers.
 const FOOD_AROMA_FEATURES=((.8,.1,.1),(.4,0.,0.),(.1,.1,.1),(.2,.7,.2),
-    (.1,0.,.4),(0.,.1,.8),(.1,.9,.7),(.1,.9,.7))
+    (.1,0.,.4),(0.,.1,.8),(.1,.9,.7),(.1,.9,.7),(.1,0.,.1),(.1,.9,.2))
 food_aroma_feature(kind)=FOOD_AROMA_FEATURES[kind]
 function food_aroma_strength(emission,now)
  emission===nothing && return 0.

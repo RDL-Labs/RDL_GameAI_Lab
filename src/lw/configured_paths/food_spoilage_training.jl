@@ -39,7 +39,19 @@ end
 function configured_food_spoilage_setup!(teacher)
     teacher===nothing && error("spoilage teaching requires teacher equipment")
     station=get!(() -> configured_food_spoilage_station(teacher["position"]),teacher,"food_spoilage_display")
-    station["kinds"]==configured_food_spoilage_kinds() || error("spoilage curriculum changed after restore")
+    kinds=configured_food_spoilage_kinds()
+    if station["kinds"]!=kinds
+        # A saved pre-shellfish display keeps its authored order and endpoint.
+        # Only the internal ledgers gain empty slots for newer foods.
+        legacy=Tuple(k for k in kinds if k<=LEGACY_FOOD_KIND_COUNT)
+        station["kinds"]==legacy || error("spoilage curriculum changed after restore")
+        normal=station["normal"];changed=station["changed"]
+        Tuple(normal["foods"].inventory[normal["actor"]])==legacy &&
+            changed["foods"].inventory[changed["actor"]]==fill(RDLBody.SPOILED_FOOD,length(legacy)) ||
+            error("spoilage samples disagree with saved curriculum")
+        food_restore_kinds!(normal["foods"])
+        food_restore_kinds!(changed["foods"])
+    end
     station
 end
 
@@ -68,7 +80,7 @@ function configured_food_spoilage_view(station,w,observer,yaw,now,index;
         "cue"=>FOOD_SPOILAGE_TEACHING_RULES.rejection_cue)
 end
 
-function configured_food_spoilage_observe!(map,packet,now)
+function configured_food_spoilage_observe!(map,packet,now;pair_count=length(configured_food_spoilage_kinds()))
     packet===nothing && return false
     packet["capture_us"]==now || return false
     packet["observer"]==get(map,"actor",nothing) || return false
@@ -86,7 +98,7 @@ function configured_food_spoilage_observe!(map,packet,now)
     push!(lesson["records"],D("us"=>Int(now),"peer"=>packet["peer"],"source"=>packet["source"],
         "normal_appearance"=>normal,"changed_appearance"=>changed,"cue"=>packet["cue"],
         "evidence"=>"paired_display_and_teacher_rejection","elapsed_days"=>nothing))
-    length(lesson["seen"])==length(configured_food_spoilage_kinds()) && (lesson["completed_us"]=Int(now))
+    length(lesson["seen"])==pair_count && (lesson["completed_us"]=Int(now))
     true
 end
 
@@ -97,7 +109,7 @@ function configured_food_spoilage_tick!(map,station,w,observer,yaw,now;visual_ob
     # observation tick, no forced approach, no new sample when already completed.
     index=lesson===nothing ? 1 : length(lesson["seen"])+1
     packet=configured_food_spoilage_view(station,w,observer,yaw,now,index;visual_obstacles,illumination,lighting)
-    configured_food_spoilage_observe!(map,packet,now)
+    configured_food_spoilage_observe!(map,packet,now;pair_count=length(station["kinds"]))
 end
 
 configured_food_spoilage_snapshot(map)=deepcopy(get(map,"food_spoilage_training",

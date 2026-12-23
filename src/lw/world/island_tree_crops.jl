@@ -50,26 +50,40 @@ function island_fruit_on_entry(calendar,day)
     min(ISLAND_DISTRICT.fruit_stock,sum(@view calendar[TREE_CROP.fruit_start_day:d]))
 end
 
-# Joint sites are ordered shared acorns first, then finite fruit. Acorn
+# Joint sites are ordered shared acorns first, then other hand pickups. Acorn
 # patches stay a concrete vector in the per-second deer refresh loop.
 function island_life_sites(ground,cells,food,ecology)
     n=count(f->site_food_kind(f)==RDLBody.RAW_ACORN,food)
-    all(i->site_food_kind(food[i])==(i<=n ? RDLBody.RAW_ACORN : RDLBody.FRUIT_FOOD),
-        eachindex(cells)) || throw(ArgumentError("invalid island site order"))
+    length(cells)==length(food) && all(i->site_food_kind(food[i])==RDLBody.RAW_ACORN,1:n) ||
+        throw(ArgumentError("invalid island site order"))
     patches=[ground.acorns.patches[cells[i]] for i in 1:n]
     exposed=[ecology.snow_cover(ground.vegetation.cells[cells[i]].snow)<1 for i in 1:n]
     # Falls and snow change only at dawn. Deer or people can only reduce
     # today's supply. Skip dormant sites throughout the per-second loop.
     active_acorns=[i for i in 1:n if exposed[i] && island_portions(patches[i])>0]
-    fruit_sites=Dict(cells[i]=>i for i in n+1:length(cells))
-    (;patches,exposed,active_acorns,fruit_sites)
+    fruit_sites=Dict{Int,Int}()
+    shellfish_sites=Dict{Int,Int}()
+    for j in n+1:length(cells)
+        kind=site_food_kind(food[j])
+        if kind==RDLBody.FRUIT_FOOD
+            fruit_sites[cells[j]]=j
+        elseif kind==RDLBody.RAW_SHELLFISH
+            shellfish_sites[cells[j]]=j
+        else
+            throw(ArgumentError("unknown island pickup"))
+        end
+    end
+    (;patches,exposed,active_acorns,fruit_sites,shellfish_sites,shellfish_picked=Ref(0))
 end
 
-# Fruit is on the tree, outside the deer ground allocator. Keep the same
+# Fruit and coastal beds are outside the deer ground allocator. Keep the same
 # human reach, lottery and single-use receipt contract as a fallen nut.
-function island_pick_fruit!(life,claims,stock,tick)
+island_pick_fruit!(life,claims,stock,tick)=
+    island_pick_local!(life,claims,stock,tick,life.fruit_sites,RDLBody.FRUIT_FOOD)
+
+function island_pick_local!(life,claims,stock,tick,sites,kind)
     for k in collect(keys(claims))
-        j=get(life.fruit_sites,k,0)
+        j=get(sites,k,0)
         j==0 && continue
         actors=pop!(claims,k)
         available=stock[j]
@@ -77,7 +91,7 @@ function island_pick_fruit!(life,claims,stock,tick)
         stock[j]-=length(winners)
         for actor in actors
             won=actor in winners
-            push!(life.receipts,(;actor,cell=k,food_kind=RDLBody.FRUIT_FOOD,status=won ? "picked_up" : "not_found",
+            push!(life.receipts,(;actor,cell=k,food_kind=kind,status=won ? "picked_up" : "not_found",
                 stock=available,covered=false,deer_request=0.))
         end
     end

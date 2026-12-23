@@ -30,6 +30,18 @@
   "food": [
     {
       "args": [],
+      "path": "experiments/island_lw/shellfish_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/island_lw/shellfish_body_checks.jl"
+    },
+    {
+      "args": [],
+      "path": "experiments/island_lw/shellfish_food_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/fishing/rod_checks.jl"
     },
     {

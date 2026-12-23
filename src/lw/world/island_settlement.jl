@@ -103,11 +103,37 @@ function district_clay_sites(scene)
     sites
 end
 
-function district_camp_features()
+# Add coastal beds after all existing food sites. Keep existing plant IDs,
+# drift/stock and reach checks intact. One site per island cell in joint LW.
+function district_shellfish!(sites,land,obstacles;cells=nothing,production=nothing)
+    LWGrazing.H.OCEAN in land.surface || return false
+    cfg=ISLAND_DISTRICT
+    first_bed=length(sites)+1
+    for k in eachindex(land.surface)
+        district_shore(land,k) || continue
+        x,z=district_center(land,k)
+        hypot(x-cfg.local_home[1],z-cfg.local_home[2])>cfg.clearing || continue
+        district_free(land,obstacles,sites,x,z,cfg.site_gap,cfg.clearance) || continue
+        all(j->hypot(sites[j].x-x,sites[j].z-z)>=cfg.shellfish_gap,first_bed:length(sites)) || continue
+        if cells!==nothing
+            world_id=island_cell_from_district(land,(x,z))
+            world_id in cells && continue
+            push!(cells,world_id)
+            push!(production,shellfish_calendar(world_id))
+        end
+        push!(sites,(;x,z,stock=cfg.shellfish_stock,renewable=cells===nothing,shellfish_bed=true,
+            food_kind=RDLBody.RAW_SHELLFISH,appearance=RDLBody.FOOD_APPEARANCE[RDLBody.RAW_SHELLFISH]))
+    end
+    length(sites)>=first_bed
+end
+
+function district_camp_features(;shellfish=false)
     cfg=ISLAND_DISTRICT
     x,z=cfg.local_home
+    ingredients=[RDLBody.RAW_ACORN,RDLBody.FISH_FOOD]
+    shellfish && push!(ingredients,RDLBody.RAW_SHELLFISH)
     facilities=[(id=1,x=x-cfg.equipment_offset,z=z,radius=.5,height=1.,work_radius=cfg.work_radius,
-        color="brown",processing_kinds=[RDLBody.RAW_ACORN,RDLBody.FISH_FOOD]),
+        color="brown",processing_kinds=ingredients),
         (id=2,x=x+cfg.equipment_offset,z=z,radius=.4,height=.6,work_radius=cfg.work_radius,
         color="grey",processing_kinds=Int[],accepts_waste=true)]
     fire=(x=x,z=z,radius=cfg.fire_radius,height=cfg.fire_height,color="orange",solid=false,
@@ -124,10 +150,11 @@ function island_settlement(;seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed,
     land=district_plot(island,seed,anchor,side,first_day)
     obstacles=district_obstacles(land,deer.island_scene(island,seed))
     food=district_food!(land,obstacles)
+    shellfish=district_shellfish!(food,land,obstacles)
     production=[district_production(island,island_cell_from_district(land,(f.x,f.z)),f,i)
                 for (i,f) in enumerate(food)]
     x,z=cfg.local_home
-    (;facilities,fire)=district_camp_features()
+    (;facilities,fire)=district_camp_features(;shellfish)
     positions=[[x+cfg.spawn_radius*cospi(2i/length(IDS)),z+cfg.spawn_radius*sinpi(2i/length(IDS))]
                for i in 0:length(IDS)-1]
     scene=(name="lw_island_settlement",landscape=merge(land,(production=production,)),

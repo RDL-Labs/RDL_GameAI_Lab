@@ -254,10 +254,20 @@ function item_expire!(s,now)
     end
     nothing
 end
+# Only live offers will be applied to restored stores. Leave past receipts as recorded.
+function item_restore_food_terms!(items)
+    items===nothing && return nothing
+    for offer in values(items["offers"]), side in ("give_food","want_food")
+        counts=offer[side]
+        length(counts)==LEGACY_FOOD_KIND_COUNT &&
+            append!(counts,zeros(Int,length(RDLBody.FOOD_KIND_IDS)-length(counts)))
+    end
+    items
+end
 function item_terms(ids,food)
     check(ids isa AbstractVector && length(ids)<=4 && all(x->item_integer(x) && 1<=x<=typemax(Int),ids),"item_offer_ids")
     check(length(unique(ids))==length(ids),"item_offer_duplicate")
-    check(food isa AbstractVector && length(food) in (4,5,length(RDLBody.FOOD_KIND_IDS)) && all(x->item_integer(x) && 0<=x<=4,food) && sum(food)<=4,"item_offer_food")
+    check(food isa AbstractVector && length(food) in (4,5,LEGACY_FOOD_KIND_COUNT,length(RDLBody.FOOD_KIND_IDS)) && all(x->item_integer(x) && 0<=x<=4,food) && sum(food)<=4,"item_offer_food")
     (Int[x for x in ids],vcat(Int[x for x in food],zeros(Int,length(RDLBody.FOOD_KIND_IDS)-length(food))))
 end
 item_owns(s,a,ids)=all(id->haskey(s["items"],id) && s["items"][id]["owner"]==a && s["items"][id]["location"]!=ITEM_GROUND,ids)

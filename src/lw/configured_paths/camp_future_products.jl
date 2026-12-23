@@ -127,7 +127,7 @@ function configured_future_plan!(state,meeting,view,body,now)
     if actor==future["supplier"]
         view===nothing && return nothing
         for offer in get(view,"incoming",Any[])
-            give=zeros(Int,8);want=zeros(Int,8);give[future["payment"]]=1;want[future["output"]]=1
+            give=zeros(Int,length(RDLBody.FOOD_KIND_IDS));want=zero(give);give[future["payment"]]=1;want[future["output"]]=1
             if offer["proposer"]==peer && offer["give_food"]==give && offer["want_food"]==want && isempty(offer["give_items"]) && isempty(offer["want_items"])
                 return D("action"=>"item_accept","offer_id"=>offer["id"],"method"=>"agreed_product_receive","configured_rule"=>"camp_future_products")
             end
@@ -135,7 +135,7 @@ function configured_future_plan!(state,meeting,view,body,now)
         return nothing
     end
     if !isempty(meeting["announced"]) && !get(future,"sent",false) && view!==nothing && peer in view["trade_partners"]
-        give=zeros(Int,8);want=zeros(Int,8);give[future["payment"]]=1;want[future["output"]]=1
+        give=zeros(Int,length(RDLBody.FOOD_KIND_IDS));want=zero(give);give[future["payment"]]=1;want[future["output"]]=1
         # Candidate construction is not transmission. The ordinary successful
         # offered receipt sets sent; absent/unknown speech leaves it retryable.
         return D("action"=>"item_offer","target"=>peer,"give_food"=>give,"want_food"=>want,"method"=>"agreed_product_offer","configured_rule"=>"camp_future_products",

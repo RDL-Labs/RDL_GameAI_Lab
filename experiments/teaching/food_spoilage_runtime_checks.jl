@@ -68,7 +68,7 @@ end
             @test !haskey(default["daily"][1],"food_spoilage_training")
         end
     end
-    @testset "nearby learners see seven pairs and day two cannot retrain" begin
+    @testset "nearby learners see all pairs and day two cannot retrain" begin
         mktempdir() do directory
             full_dir=joinpath(directory,"full");resumed_dir=joinpath(directory,"resumed")
             scene=spoilage_runtime_scene(;enabled=true)
@@ -76,10 +76,11 @@ end
                 days=2,checkpoint_dir=full_dir)
             day1=spoilage_runtime_saved(full_dir,1);day2=spoilage_runtime_saved(full_dir,2)
             @test length(full["daily"])==2
+            pair_count=count(!=(LW.RDLBody.SPOILED_FOOD),LW.RDLBody.FOOD_KIND_IDS)
             for actor in LW.IDS
                 first_snapshot=LW.configured_food_spoilage_snapshot(day1[:mb_maps][actor])
-                @test length(first_snapshot["seen"])==7
-                @test length(first_snapshot["records"])==7
+                @test length(first_snapshot["seen"])==pair_count
+                @test length(first_snapshot["records"])==pair_count
                 @test first_snapshot["completed_us"]!==nothing
                 @test 0<=first_snapshot["completed_us"]<SPOILAGE_RUNTIME_CLOCK.day_us
                 @test first_snapshot==LW.configured_food_spoilage_snapshot(day2[:mb_maps][actor])
@@ -88,7 +89,7 @@ end
                 @test all(record["elapsed_days"]===nothing for record in first_snapshot["records"])
                 condition_records=filter(row->get(row,"evidence",nothing)=="teacher_rejection",
                     day2[:mb_maps][actor]["food_conditions"]["records"])
-                @test length(condition_records)==7
+                @test length(condition_records)==pair_count
             end
             @test LW.food_audit!(day2[:foods],day2[:w],day2[:stock],day2[:shared],day2[:stores])===nothing
             @test LW.food_age_audit!(day2[:foods])===nothing

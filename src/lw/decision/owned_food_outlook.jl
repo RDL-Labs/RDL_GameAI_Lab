@@ -29,14 +29,16 @@ function owned_food_loss_allocation(counts,capacity,risks,loss_units)
 end
 
 function owned_food_loss_evidence(map,gut,kind)
-    # Existing fish memory can recall nutrition from a tasted preparation and
-    # fishing effort from actual acquisition. Loss is meal-equivalent value,
+    # Recall a tasted preparation and the corresponding way of obtaining it.
+    # Loss is meal-equivalent value,
     # never another body debit or a penalty on successful acquisition.
-    fish=food_storage_loss_forecast(map,kind)
-    if fish!==nothing
-        return D("known"=>true,"energy"=>fish["energy"],"effort"=>fish["effort"],
-            "effort_known"=>fish["effort_known"],"source"=>"remembered_fish_use_and_acquisition",
-            "units"=>(fish["energy"]+fish["effort"])/RDLBody.MEAL_ENERGY)
+    forecast=food_storage_loss_forecast(map,kind)
+    if forecast!==nothing
+        source=kind in (RDLBody.RAW_SHELLFISH,RDLBody.COOKED_SHELLFISH) ?
+            "remembered_shellfish_use_and_acquisition" : "remembered_fish_use_and_acquisition"
+        return D("known"=>true,"energy"=>forecast["energy"],"effort"=>forecast["effort"],
+            "effort_known"=>forecast["effort_known"],"source"=>source,
+            "units"=>(forecast["energy"]+forecast["effort"])/RDLBody.MEAL_ENERGY)
     end
     remembered=food_nutrient_trade_evidence(map,gut,kind)
     remembered.samples>0 || return D("known"=>false,"energy"=>nothing,"effort"=>nothing,
@@ -128,7 +130,7 @@ function owned_food_outlook(map,foods,actor,gut,body,at_home,stores,facilities,p
         held=count(eachindex(inventory)) do index
             inventory[index]==kind && (foods!==nothing && hasproperty(foods,:game) ? food_quality(foods,actor,index)==quality : quality==2)
         end
-        stored=!at_home || stores===nothing ? 0 : foods===nothing ? (quality==2 ? stores[kind] : 0) :
+        stored=!at_home || stores===nothing ? 0 :
             food_stored_quality_count(foods,actor,stores,kind,quality)
         quantity=held+stored;quantity>0 || continue
         counts[kind]+=quantity

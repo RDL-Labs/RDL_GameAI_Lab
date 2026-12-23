@@ -5,6 +5,7 @@ export AbstractBody, HumanBody, body_energy, body_alive, body_mobility, body_dem
 export GUT_CAPACITY, DIGEST_SECONDS, MEAL_ENERGY, FOOD_LIKING
 export BodyDelta, step, metabolize, RS, SS
 export FRUIT_FOOD, ORDINARY_FOOD, MEAT_FOOD, FOOD_KIND_IDS, FOOD_KIND_LABELS
+export RAW_SHELLFISH, COOKED_SHELLFISH
 export COOKED_FISH, SPOILED_FOOD, FISH_FOOD, RAW_ACORN, ACORN_MEAL, FOOD_EDIBLE, FOOD_STORAGE, FOOD_PROCESS_OUTPUT, FOOD_PROCESS_TICKS, food_edible
 
 include("types.jl")

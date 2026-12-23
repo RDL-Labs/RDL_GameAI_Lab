@@ -39,7 +39,7 @@ end
  LW.food_push!(r,A,1,3);r.initial[1]+=1;f.w.inventory[A]=1
  LW.food_deposit!(r,A,false);f.w.inventory[A]=0;f.stores[A]+=1
  @test Set(keys(r.game.age.stores[A]))==Set([(1,2,5),(1,3,6)])
- give=zeros(Int,8);give[1]=1;want=zeros(Int,8)
+ give=zero(r.personal[A]);give[1]=1;want=zero(give)
  LW.food_quality_swap!(r,A,B,give,want)
  r.personal[A].-=give;r.personal[B].+=give;f.stores[A]-=1;f.stores[B]+=1
  @test haskey(r.game.age.stores[B],(1,2,5))

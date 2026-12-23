@@ -25,6 +25,9 @@ function Digestion(g,r,n,a,o,p,records,preference)
     components=ntuple(i->g*NUTRIENT_TARGET[i],3)
     Digestion(g,r,n,a,o,p,records,preference,components,NUTRIENT_TARGET)
 end
+# Provisional energy shares C/P/F. One gathered portion is a meal, independent
+# of the number of shells. Roasting changes edibility and taste only.
+const SHELLFISH_COMPOSITION=(0.15,0.75,0.10)
 # Scenario composition of one food unit. These shares describe sensory differences.
 const FOOD_COMPOSITION=(
     (0.95,0.03,0.02), # fruit
@@ -34,7 +37,9 @@ const FOOD_COMPOSITION=(
     (0.00,0.82,0.18), # raw fish
     (0.00,0.00,0.00), # spoiled
     (0.00,0.82,0.18), # cooked fish
-    (0.00,0.82,0.18)) # salt grilled fish
+    (0.00,0.82,0.18), # salt grilled fish
+    SHELLFISH_COMPOSITION, # raw shellfish
+    SHELLFISH_COMPOSITION) # cooked shellfish
 function food_base_taste(g,kind)
     ordinary=FOOD_LIKING[kind]
     g===nothing && return ordinary
@@ -69,7 +74,8 @@ const MEAL_ENERGY=40.
 const FOOD_NUTRIENT_ENERGY=map(c->ntuple(i->MEAL_ENERGY*c[i],3),FOOD_COMPOSITION)
 # Common physical E per food item, not a normalized fuel credit.
 meal_energy(g)=MEAL_ENERGY
-const FOOD_LIKING=(1.,1.5,-1.,.45,0.,0.,1.5,2.1) # scenario preferences, not biological laws
+# Scenario preferences. Cooked shellfish falls between fruit and cooked fish.
+const FOOD_LIKING=(1.,1.5,-1.,.45,0.,0.,1.5,2.1,0.,1.3)
 can_ingest(g)=g.macro_body===nothing ? g.gut<=GUT_CAPACITY-1+1e-12 :
     g.macro_body.body.alive && sum(g.macro_body.body.gut)+MEAL_ENERGY<=MACRO_PARAMETERS.gut_capacity+1e-12
 function taste(g,kind,reserve)

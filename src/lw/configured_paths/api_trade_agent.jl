@@ -52,8 +52,8 @@ end
 configured_api_aid_allowed()=true
 # 暫定固定: initial body education and opaque names for this local experiment.
 # Names teach reference only, never taste/utility; replace with witnessed naming later.
-const CONFIGURED_API_FOODS=("ネポ","ザク","リム","トセ","ワヌ","ヘキ","ソラフ","パネ")
-const CONFIGURED_API_FORMS=("形カ","形ソ","形ヌ","形レ","形ホ","形ミ","形テ","形ユ")
+const CONFIGURED_API_FOODS=("ネポ","ザク","リム","トセ","ワヌ","ヘキ","ソラフ","パネ","ヨモ","キル")
+const CONFIGURED_API_FORMS=("形カ","形ソ","形ヌ","形レ","形ホ","形ミ","形テ","形ユ","形ト","形ハ")
 const CONFIGURED_API_BODY_LESSON="身体の初期知識：糖・脂肪・アミノ酸・組織が身体の実量、strainは疲労、damageは損傷。食べ物は消化されて時間差で身体へ供給される。食べた直後の糖が同じでも食事が無効とはいえない。活動と時間経過でエネルギーを使う。休息は疲労を軽減するが食事の代わりではない。在庫と身体の蓄えは別で、在庫ゼロでも即座に倒れるわけではない。最初の３日は品目の呼称・外見・実食の感覚を結びつける教育期間。味の良し悪しや他者の好みは教わっておらず経験から考える。"
 function configured_api_input(context)
     # Projection only: keep world IDs and other actors' semantics unchanged.

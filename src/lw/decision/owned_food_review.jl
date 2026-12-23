@@ -12,7 +12,7 @@ function owned_food_review!(map,foods,actor,gut,body,at_home,stores,facilities,p
     # Only owned accessible supplies. Private stores outside home are not read
     # into the forecast; an old forecast stays explicitly stamped, not a new sight.
     stock=at_home ? Tuple(stores) : ()
-    available=Tuple(processing && (k in held || at_home && stores[k]>0) &&
+    available=Tuple(processing && (k in held || at_home && get(stores,k,0)>0) &&
         food_facility_for(facilities,position,k)!==nothing for k in RDLBody.FOOD_KIND_IDS)
     signature=(Tuple(held),stock,at_home,processing,available)
     state=get!(() -> D("forecast"=>nothing,"signature"=>nothing,"next_us"=>0,"records"=>Any[]),map,"owned_food_outlook")

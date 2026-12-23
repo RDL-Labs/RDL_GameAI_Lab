@@ -72,6 +72,8 @@ function life_row(joined,stats,trips,prior_food,elapsed)
     @assert sum(m["picked"] for m in values(stats))==joined.local_food.picked-prior_food.picked
     @assert sum(count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD,m["pickups"]) for m in values(stats))==
         joined.local_food.fruit_picked-get(prior_food,:fruit_picked,0)
+    @assert sum(count(p->p.food_kind==LW.RDLBody.RAW_SHELLFISH,m["pickups"]) for m in values(stats))==
+        joined.local_food.shellfish_picked-get(prior_food,:shellfish_picked,0)
     @assert daily["ground"]==joined.local_food.remaining
     @assert sum(f->sum(f.quantity),joined.saved.acorn_decay.falls;init=0.)≈joined.island.acorns.remaining
     people=Dict{String,Any}()

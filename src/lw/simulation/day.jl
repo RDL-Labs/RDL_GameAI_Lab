@@ -624,8 +624,14 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     elseif resume_from!==nothing
         saved=checkpoint_load(resume_from,checkpoint_identity,checkpoint_code,days)
         @lw_restore saved.state
+        food_restore_kinds!(foods)
         check(trades===nothing,"legacy_food_trade_checkpoint_requires_frozen_source")
         start_sec=saved.day*div(clock.day_us,1_000_000)
+    end
+    if start_sec>0
+        item_restore_food_terms!(items)
+        # The trainer owns a separate food ledger in older joint saves too.
+        processing_teacher===nothing || food_restore_kinds!(get(processing_teacher,"foods",nothing))
     end
     if relations!==nothing
         for a in IDS

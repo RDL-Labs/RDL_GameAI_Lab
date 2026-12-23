@@ -110,11 +110,15 @@ function summer_life(source,output;deer_enabled=true,anchor=SUMMER_CAMPS.east)
         row=life_row(joined,stats,trips,before,seconds)
         sites=findall(f->f.food_kind==LW.RDLBody.FRUIT_FOOD,input.scene.food)
         stock=sum(joined.state[:stock][sites])
+        beds=findall(f->f.food_kind==LW.RDLBody.RAW_SHELLFISH,input.scene.food)
+        shellfish_stock=sum(joined.state[:stock][beds])
+        shellfish_by_actor=Dict(a=>count(p->p.food_kind==LW.RDLBody.RAW_SHELLFISH,stats[a]["pickups"]) for a in LW.IDS)
         pickups=Dict(a=>count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD,stats[a]["pickups"]) for a in LW.IDS)
         arrivals=[r for r in values(returned) if r.day==day]
         life_write(joinpath(output,"day-$day.json"),(;row...,fruit_stock=stock,
-            fruit_by_actor=pickups,fruit_arrivals=arrivals,local_food=joined.local_food))
-        println("Day ",day," in ",seconds,"s, wild fruit ",pickups," on trees ",stock)
+            fruit_by_actor=pickups,fruit_arrivals=arrivals,shellfish_by_actor,shellfish_stock,local_food=joined.local_food))
+        println("Day ",day," in ",seconds,"s, wild fruit ",pickups," on trees ",stock,
+            ", shellfish ",shellfish_by_actor," in beds ",shellfish_stock)
         flush(stdout)
         stop=isfile(joinpath(output,"STOP"))
         if stop || day==firstday+days-1
@@ -126,7 +130,8 @@ function summer_life(source,output;deer_enabled=true,anchor=SUMMER_CAMPS.east)
             life_write(joinpath(output,finished ? "completed.json" : "stopped.json"),
                 (;source_sha,input_sha=joined.scene_sha,firstday,lastday=day,days=day-firstday+1,deer_enabled,
                     elapsed_s=elapsed,picked=joined.local_food.picked,fruit_picked=length(fruit),
-                    fruit_returned=length(returned),fruit_stock=stock))
+                    fruit_returned=length(returned),fruit_stock=stock,
+                    shellfish_picked=joined.local_food.shellfish_picked,shellfish_stock))
             break
         end
     end

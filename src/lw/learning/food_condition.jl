@@ -8,20 +8,22 @@ const FOOD_APPEARANCE_AVERSION=Dict("grey_flesh"=>8.0)
 const FOOD_STORAGE_LOSS_GAIN=1.0
 function food_storage_loss_forecast(map,kind)
     fish_kinds=(RDLBody.FISH_FOOD,RDLBody.COOKED_FISH,RDLBody.SALTED_FISH)
-    kind in fish_kinds || return nothing
+    shellfish_kinds=(RDLBody.RAW_SHELLFISH,RDLBody.COOKED_SHELLFISH)
+    kind in fish_kinds || kind in shellfish_kinds || return nothing
+    related_kinds=kind in fish_kinds ? fish_kinds : shellfish_kinds
     experiences=get(map,"food_taste_experiences",D())
     energy_sum=0.;samples=0.
-    # Known processing relation permits recalling fish nutrition from a tasted
-    # preparation. Unknown fish receives no nutrition from the world catalogue.
-    for fish_kind in fish_kinds, quality in 1:4
-        experience=get(experiences,food_taste_key(fish_kind,quality),nothing)
+    # Recall only personally tasted preparations of the same ingredient.
+    for related_kind in related_kinds, quality in 1:4
+        experience=get(experiences,food_taste_key(related_kind,quality),nothing)
         experience===nothing && continue
         haskey(experience,"composition") || continue
         n=get(experience,"samples",0)
         energy_sum+=n*sum(experience["composition"])*RDLBody.MEAL_ENERGY;samples+=n
     end
     samples>0 || return nothing
-    method=get(get(get(map,"acquisition",D()),"methods",D()),"fishing",nothing)
+    technique=kind in fish_kinds ? "fishing" : "pickup"
+    method=get(get(get(map,"acquisition",D()),"methods",D()),technique,nothing)
     successes=method===nothing ? 0 : get(method,"energy_successes",0)
     effort=successes>0 ? get(method,"spent_energy",0.)/successes : 0.
     D("energy"=>energy_sum/samples,"effort"=>effort,"effort_known"=>successes>0 && haskey(method,"spent_energy"),
@@ -45,11 +47,12 @@ function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=n
     held=[count(==(k),inventory) for k in RDLBody.FOOD_KIND_IDS]
     for (scope,counts) in (("held",held),("stored",at_home ? stores : nothing))
         counts===nothing && continue
-        decreased_kinds=count(RDLBody.FOOD_KIND_IDS) do observed_kind
+        # A pre-shellfish observation has no columns for the new foods.
+        decreased_kinds=count(eachindex(counts)) do observed_kind
             previous=get(s["views"],scope*":"*string(observed_kind),nothing)
             observed_kind!=RDLBody.SPOILED_FOOD && previous!==nothing && previous["fresh"]>counts[observed_kind]
         end
-        for kind in RDLBody.FOOD_KIND_IDS
+        for kind in eachindex(counts)
         kind==RDLBody.SPOILED_FOOD && continue
         key=scope*":"*string(kind)
         old=get(s["views"],key,nothing)
@@ -172,7 +175,8 @@ function food_storage_survival(map,kind,days_ahead)
 end
 # Subjective per-day prior for dried raw acorns; provisional, refined by experience.
 # Not a preview of exact world deadlines (0.999^360 is about 0.70).
-const FOOD_RETENTION_PRIOR=Dict("red_round_fruit"=>.9,"red_flesh"=>.7,"brown_capped_ovoid"=>.999,"brown_meal"=>.97,"silver_fish"=>.5,"roasted_fish"=>.5,"salt_grilled_fish"=>.5)
+const FOOD_RETENTION_PRIOR=Dict("red_round_fruit"=>.9,"red_flesh"=>.7,"brown_capped_ovoid"=>.999,"brown_meal"=>.97,"silver_fish"=>.5,"roasted_fish"=>.5,"salt_grilled_fish"=>.5,
+    "ridged_shell"=>.5,"roasted_shellfish"=>.5)
 
 # One shared meal budget for all foods, rather than one whole budget per kind.
 function food_expiry_forecast(map,body,gut;now=nothing,day_us=nothing,delay_seconds=0.)

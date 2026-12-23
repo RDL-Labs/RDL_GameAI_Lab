@@ -6,6 +6,9 @@ const ISLAND_DISTRICT = (
     drop_offset=1.4, clearance=.5, site_gap=3., nut_stock=14, fruit_stock=10,
     # Same stock units and overlapping cast radius as the human river trial.
     fish_stock=4, cast_gap=6., cast_radius=7.5, catch_probability=.10,
+    # Trial coastal beds: servings, minimum LW between beds and days per
+    # new serving. Stagger by island cell; no individual shellfish clocks.
+    shellfish_stock=3, shellfish_gap=10., shellfish_days=4,
     # Fraction of capacity produced per day at peak, before local weather.
     fruit_rate=.04, nut_rate=.04, fish_rate=.025,
     # World geometry for the usual open camp, tree heights in LW units.
@@ -18,18 +21,30 @@ function district_center(land,k)
      land.extent[3]+(div(k-1,land.n)+.5)*land.cell)
 end
 
-function district_river_bank(land,k)
-    land.surface[k]==LWGrazing.H.BANK || return false
+function district_borders(land,k,material)
     x,z=district_center(land,k)
     any(((1,0),(-1,0),(0,1),(0,-1))) do (dx,dz)
         neighbor=district_cell(land,(x+dx*land.cell,z+dz*land.cell))
-        neighbor>0 && land.surface[neighbor]==LWGrazing.H.WATER
+        neighbor>0 && land.surface[neighbor]==material
     end
+end
+
+district_river_bank(land,k)=land.surface[k]==LWGrazing.H.BANK && district_borders(land,k,LWGrazing.H.WATER)
+district_shore(land,k)=land.surface[k] ∉ (LWGrazing.H.WATER,LWGrazing.H.OCEAN) &&
+    district_borders(land,k,LWGrazing.H.OCEAN)
+
+function shellfish_calendar(global_cell)
+    interval=ISLAND_DISTRICT.shellfish_days
+    # A grid row is a power of two cells wide, so a simple cell modulo
+    # would synchronise a north/south shoreline.
+    phase=rand(Random.Xoshiro(global_cell),0:interval-1)
+    Int[iszero(mod(day+phase,interval)) for day in 1:LWGrazing.DeerHerd.ISLAND_YEAR.days]
 end
 
 # Materialise only world production on the shared 360-day calendar. Keep the
 # fractional part between days. A full site cannot bank blocked production.
 function district_production(island,global_cell,site,index)
+    site_food_kind(site)==RDLBody.RAW_SHELLFISH && return shellfish_calendar(global_cell)
     deer=LWGrazing.DeerHerd
     cfg=ISLAND_DISTRICT
     carry=rand(Random.Xoshiro(index))
@@ -83,6 +98,11 @@ function validate_district(spec,renewable,interval,capacity)
             throw(ArgumentError("district food must be on land"))
         fishing_site(site) && !district_river_bank(land,district_cell(land,(site.x,site.z))) &&
             throw(ArgumentError("fishing site without river"))
+        if site_food_kind(site)==RDLBody.RAW_SHELLFISH
+            district_shore(land,district_cell(land,(site.x,site.z))) && !fishing_site(site) &&
+                0<=site.stock<=ISLAND_DISTRICT.shellfish_stock ||
+                throw(ArgumentError("shellfish require a finite hand-gathering site beside the sea"))
+        end
     end
     nothing
 end

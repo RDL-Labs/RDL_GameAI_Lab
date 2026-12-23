@@ -5,13 +5,15 @@ function food_expire_fish!(r,w,cargo,food,stock,stores,shared,day)
     day>=r.game.expiry_day || error("food expiry clock rewind")
     !game_fish_expired(r.game.expiry_day,day) && return shared
     spoiled=RDLBody.SPOILED_FOOD
-    for kind in (RDLBody.FISH_FOOD,RDLBody.COOKED_FISH,RDLBody.SALTED_FISH)
+    fish_kinds=(RDLBody.FISH_FOOD,RDLBody.COOKED_FISH,RDLBody.SALTED_FISH)
+    for kind in (fish_kinds...,RDLBody.RAW_SHELLFISH,RDLBody.COOKED_SHELLFISH)
     expired=0
     for a in IDS
         for i in eachindex(r.inventory[a])
             r.inventory[a][i]==kind || continue
             r.inventory[a][i]=UInt8(spoiled);food_quality_set!(r,a,i,2);expired+=1
             delete!(food_fresh_inventory(r,a),i)
+            r.progress[a][1]==kind && (r.progress[a]=(UInt8(0),0))
         end
         n=r.personal[a][kind];r.personal[a][kind]=0;r.personal[a][spoiled]+=n;expired+=n
     end
@@ -23,11 +25,11 @@ function food_expire_fish!(r,w,cargo,food,stock,stores,shared,day)
         delete!(food_fresh_store(r,owner),(Int(kind),q,0))
     end
     for j in eachindex(stock)
-        r.site_kinds[j]==kind && !fishing_site(food[j]) || continue
+        r.site_kinds[j]==kind && !fishing_site(food[j]) && !get(food[j],:shellfish_bed,false) || continue
         expired+=stock[j];r.site_kinds[j]=UInt8(spoiled);delete!(r.game.sites,j)
         food[j]=merge((;pairs(food[j])...),(food_kind=spoiled,appearance=RDLBody.FOOD_APPEARANCE[spoiled]))
     end
-    r.game.expired_fish+=expired
+    kind in fish_kinds && (r.game.expired_fish+=expired)
     r.game.expired_by_kind[kind]=get(r.game.expired_by_kind,kind,0)+expired
     end
     r.game.expiry_day=day
@@ -60,7 +62,7 @@ function food_expire_batches!(r,food,stock,shared,day)
     r.game.expiry_day=day;age=r.game.age;spoiled=RDLBody.SPOILED_FOOD
     function expired!(kind,n)
         r.game.expired_by_kind[kind]=get(r.game.expired_by_kind,kind,0)+n
-        kind in (5,7,8) && (r.game.expired_fish+=n)
+        kind in (RDLBody.FISH_FOOD,RDLBody.COOKED_FISH,RDLBody.SALTED_FISH) && (r.game.expired_fish+=n)
     end
     for a in IDS, i in eachindex(r.inventory[a])
         k=r.inventory[a][i]

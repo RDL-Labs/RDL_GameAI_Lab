@@ -2,7 +2,7 @@
 # World sensory input: caller supplies a product's actual processing completion
 # time. Never infer it from the current holder or from a transfer/retrieval time.
 const FRESH_FOOD_RULE=(duration_us=1_800_000_000,
-    bonuses=(0.,0.,0.,.2,0.,0.,.5,.5))
+    bonuses=(0.,0.,0.,.2,0.,0.,.5,.5,0.,.5))
 function food_fresh_context(kind,prepared_us,now)
     prepared_us===nothing && return nothing
     now>=prepared_us || throw(ArgumentError("processing completion is in the future"))

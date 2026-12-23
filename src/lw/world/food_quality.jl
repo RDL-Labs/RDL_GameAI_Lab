@@ -1,7 +1,7 @@
 # Sparse deviations from ordinary quality: no per-product IDs in warehouse stacks.
 # Game abstraction: raw acorns are dried/stored before edible preparation; drying is implicit.
 # Existing saved lot deadlines are preserved; new lots use this duration.
-const FOOD_LIFETIME_DAYS=(5,2,360,10,1,0,1,1) # authored game durations, not food safety guidance
+const FOOD_LIFETIME_DAYS=(5,2,360,10,1,0,1,1,1,1) # authored game durations, not food safety guidance
 mutable struct FoodAgeState
     enabled::Bool
     inventory::Dict{String,Vector{Int}}
@@ -42,6 +42,7 @@ function food_held_quality(r,a,kind,q)
     any(i->r.inventory[a][i]==kind && (hasproperty(r,:game) ? food_quality(r,a,i)==q : q==2),eachindex(r.inventory[a]))
 end
 function food_stored_quality_count(r,a,stores,kind,q)
+    kind>length(stores) && return 0 # older stock observations
     !hasproperty(r,:game) && return q==2 ? stores[kind] : 0
     owner=stores===r.shared ? "shared" : a
     entries=get(r.game.stores,owner,Dict{Tuple{Int,Int},Int}())

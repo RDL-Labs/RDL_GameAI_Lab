@@ -16,13 +16,31 @@ mutable struct FoodResources
     game::FoodGameState
     waste::Dict{String,Any}
 end
+# Pre-shellfish snapshots use the same IDs 1:8. Widen dense counters in
+# place so restored references stay valid. Inventories and sites are ID lists.
+const LEGACY_FOOD_KIND_COUNT=8
+food_restore_kinds!(::Nothing)=nothing
+function food_restore_kinds!(r::FoodResources)
+    width=length(r.initial)
+    target=length(RDLBody.FOOD_KIND_IDS)
+    width==target && return r
+    width==LEGACY_FOOD_KIND_COUNT || throw(ArgumentError("unsupported food count width: $width"))
+    counters=(r.shared,r.initial,r.added,r.consumed,r.processed,r.scratch,r.waste["counts"],
+              values(r.personal)...,values(r.waste["facilities"])...)
+    all(c->c isa Vector{Int} && length(c)==width,counters) ||
+        throw(ArgumentError("inconsistent food count widths"))
+    for counts in counters
+        append!(counts,zeros(Int,target-length(counts)))
+    end
+    r
+end
 function checked_food_kind(value)
     value isa Integer && !(value isa Bool) && value in RDLBody.FOOD_KIND_IDS || error("food_kind must be a known numeric ID")
     UInt8(value)
 end
 site_food_kind(f)=checked_food_kind(get(f,:food_kind,RDLBody.FRUIT_FOOD))
 function food_count_vector(value,total)
-    value!==nothing && !(length(value) in (4,5,6,7,length(RDLBody.FOOD_KIND_IDS)) && all(x->x isa Integer && !(x isa Bool) && x>=0,value)) && error("food counts must be nonnegative integers")
+    value!==nothing && !(length(value) in (4,5,6,7,LEGACY_FOOD_KIND_COUNT,length(RDLBody.FOOD_KIND_IDS)) && all(x->x isa Integer && !(x isa Bool) && x>=0,value)) && error("food counts must be nonnegative integers")
     counts=value===nothing ? vcat(total,zeros(Int,length(RDLBody.FOOD_KIND_IDS)-1)) : Int[x for x in value]
     length(counts)<length(RDLBody.FOOD_KIND_IDS) && append!(counts,zeros(Int,length(RDLBody.FOOD_KIND_IDS)-length(counts)))
     length(counts)==length(RDLBody.FOOD_KIND_IDS) && all(>=(0),counts) && sum(counts)==total || error("food kind counts disagree with total")
