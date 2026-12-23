@@ -437,3 +437,41 @@ end
     @test LW.item_snapshot(restored.s)["kind_ids"]==[1,2,3,4,99,65535]
     @test LW.item_snapshot(restored.s)["initial_counts"]==[0,0,0,0,1,1] && item_checks(restored)===nothing
 end
+
+@testset "Meal shells join other objects without changing the initial census" begin
+    cooked=LW.RDLBody.COOKED_SHELLFISH
+    portions=zeros(Int,length(LW.RDLBody.FOOD_KIND_IDS))
+    portions[cooked]=2
+    f=item_fixture(objects=[placed_item(1,LW.SHELL_ITEM;x=20.),
+        placed_item(3,LW.FEATHER_ITEM;x=20.)],food_counts=[portions,zero(portions),zero(portions)])
+    f.w.positions[ITEM_A]=(0.,0.)
+    f.w.positions[ITEM_B]=(.6,0.)
+    f.w.obstacles=[]
+    for i in 1:2
+        f.foods.personal[ITEM_A][cooked]-=1
+        f.stores[ITEM_A]-=1
+        f.w.consumed+=1
+        LW.food_record_meal!(f.foods,ITEM_A,cooked,1.,i)
+        LW.item_meal_shell!(f.s,(;),f.w,f.foods,ITEM_A,"eat:$i",i)
+    end
+    @test LW.item_ids(f.s)==[1,2,3,4] && f.s["initial_ids"]==[1,3]
+    @test LW.item_audit!(f.s,f.w;foods=f.foods)===nothing
+    snapshot=LW.item_snapshot(f.s)
+    @test snapshot["initial_counts"]==[0,1,1,0]
+    @test snapshot["generated_counts"]==[0,2,0,0]
+    @test snapshot["remaining_counts"]==snapshot["initial_counts"]+snapshot["generated_counts"]
+    observer=LW.incidental_item_state(ITEM_B)
+    view=LW.item_attention_view!(observer,f.s,f.w,ITEM_HOME,ITEM_B,270.,3;purpose=:pickup,illumination=1.)
+    @test [v["ref"] for v in view["visible"]]==[2,4]
+    @test all(v->!haskey(v,"origin"),view["visible"])
+    @test item_act(f,ITEM_B,"item_pickup",4;item_id=2)["status"]=="picked_up"
+    @test item_act(f,ITEM_A,"item_pickup",5;item_id=2)["status"]=="unavailable"
+    @test only(LW.item_inventory(f.s,ITEM_B)["held"])["ref"]==2
+    @test item_act(f,ITEM_B,"item_give",6;item_id=2,target=ITEM_A)["status"]=="given"
+    @test item_act(f,ITEM_A,"item_store",7;item_id=2)["status"]=="stored"
+    restored=item_saved_copy(f)
+    LW.item_meal_shell!(restored.s,(;),restored.w,restored.foods,ITEM_A,"eat:1",1)
+    @test LW.item_snapshot(restored.s)==LW.item_snapshot(f.s)
+    @test item_checks(restored)===nothing
+    @test_throws "shell_meal_count" LW.item_meal_shell!(f.s,(;),f.w,f.foods,ITEM_A,"extra",8)
+end

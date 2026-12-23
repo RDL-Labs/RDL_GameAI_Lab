@@ -531,6 +531,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         fishing_site(f) && check(site_food_kind(f)==RDLBody.FISH_FOOD,"fishing_requires_fish_food_pool")
     end
     items=portable_items(spec,w)
+    # A food-only scene can leave shells without switching on a new
+    # per-tick item observation, choice or trading policy.
+    scene_items_enabled=items!==nothing
     fishing_rod_item_id=get(spec,:fishing_rod_item_id,nothing)
     fishing_tool_validate(items,fishing_rod_item_id)
     visual_training && check(items!==nothing && haskey(items["registry"],ROCK_SALT_ITEM),"missing_salt_display")
@@ -1092,7 +1095,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 # Inspection evidence, not an instruction to flee or continue fishing.
             end
         end
-        if items!==nothing
+        if scene_items_enabled
             item_expire!(items,now)
             for a in thinking_ids
                 obs[a]["items"]=item_attention_enabled ? D("notices"=>items["notices"][a]) :
@@ -1169,7 +1172,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             refresh_crowns=false
         end
         # Carried emitters follow the observed body; stored objects are hidden.
-        current_landmarks=landmark_routes && items!==nothing ? vcat(landmark_objects,item_light_objects(items,w)) : landmark_objects
+        current_landmarks=landmark_routes && scene_items_enabled ? vcat(landmark_objects,item_light_objects(items,w)) : landmark_objects
         # Only share geometry when both observations use the very same scene.
         # Each fan still checks its own range, lighting and ray directions.
         static_windows=local_windows!==nothing && current_landmarks===landmark_objects
@@ -1540,7 +1543,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 plan=visual_aid_plan!(relations[a],social_views[a],w.bodies[a],guts===nothing ? nothing : guts[a],
                     shared_stores || foods===nothing ? nothing : foods.personal[a],kinds,now;at_home,contacts=o["others"],map=mb_maps[a],kitchen=food_kitchen(a),day_us=clock.day_us)
             end
-            if plan===nothing && items!==nothing
+            if plan===nothing && scene_items_enabled
                 plan=configured_item_plan(item_actions,a,now)
             end
             if plan===nothing && camp_calls && !observing && !(phase in ("night","orientation")) && camp_inside(a)
@@ -2200,6 +2203,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     if foods!==nothing
                         food_remove!(foods,a,meal_index)
                         food_record_meal!(foods,a,actual_kind,liking,now;quality)
+                        if actual_kind==RDLBody.COOKED_SHELLFISH
+                            items=item_meal_shell!(items,spec,w,foods,a,op,now)
+                        end
                     end
                     eaten_kind=actual_kind;meal_liking=liking
                     if mb_simulation
@@ -2213,6 +2219,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     assisted_record=configured_assisted_feeding!(w,foods,guts,cargo,a,plan["target"],op,delivered_kind,now;
                         enabled=get(spec,:assisted_feeding,CONFIGURED_ASSISTED_FEEDING.enabled),map=mb_simulation ? mb_maps[plan["target"]] : nothing)
                     if assisted_record!==nothing
+                        if foods!==nothing && delivered_kind==RDLBody.COOKED_SHELLFISH
+                            items=item_meal_shell!(items,spec,w,foods,plan["target"],op,now)
+                        end
                         counts[a]["assisted_feed"]=get(counts[a],"assisted_feed",0)+1
                         push!(events,merge(assisted_record,D("actor"=>a,"target"=>plan["target"],"action"=>"assist_feed",
                             "phase"=>phase,"purpose_family"=>get(plan,"purpose_family",nothing),"method"=>"assisted_feeding",
@@ -2264,7 +2273,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                         end
                         w.inventory[a]=0
                         home_activity_unload!(storage_stats["home_activity"],a,observer_unloaded_amount,w.positions[a],now+1_000_000,clock.day_us)
-                    elseif legal && (shared_stores ? shared : stores[a])>0 && (get(plan,"food_kind",0)==0 || (foods!==nothing && get(plan,"food_kind",0) in RDLBody.FOOD_KIND_IDS && (shared_stores ? foods.shared : foods.personal[a])[plan["food_kind"]]>0))
+                    elseif legal && (shared_stores ? shared : stores[a])>0 &&
+                            food_can_retrieve(foods,a,shared_stores,get(plan,"food_kind",0))
                         foods!==nothing && food_retrieve!(foods,a,shared_stores,guts===nothing ? nothing : guts[a],body_energy(w.bodies[a]);kind=get(plan,"food_kind",0),quality=get(plan,"food_quality",0))
                         if shared_stores
                             shared-=1;storage_stats["taken"]+=1
@@ -2468,7 +2478,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         unavailable_fruit=island_life===nothing ? 0 : island_life.fruit_lost
         @assert shared+sum(stock)+sum(values(w.inventory))+sum(values(stores))+w.consumed+food_waste_total(foods)+unavailable==initial+replenished
         foods!==nothing && food_audit!(foods,w,stock,shared,stores;unavailable_acorns=unavailable-unavailable_fruit,unavailable_fruit)
-        items!==nothing && item_audit!(items,w)
+        # In food-only scenes shells cannot move between meals. Verify the
+        # complete ledger at day close, before the snapshot/checkpoint.
+        items!==nothing && (scene_items_enabled || tick_time.closes_day) && item_audit!(items,w;foods)
         for observer_actor in IDS
             home_activity_position!(storage_stats["home_activity"],observer_actor,w.positions[observer_actor],spec.home,w.inventory[observer_actor],now+1_000_000,clock.day_us)
         end

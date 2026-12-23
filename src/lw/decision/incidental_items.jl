@@ -248,7 +248,7 @@ function item_attention_view!(state,items,w,home,a,yaw,now;purpose, H=0.,pressur
         attention["next_pickup_us"]=now+round(Int,interval*1_000_000)
         attention["glimpses"]+=1
         n=0;p=w.positions[a];sn,cs=sincos(deg2rad(yaw))
-        for id in items["initial_ids"]
+        for id in item_ids(items)
             item=items["items"][id]
             item["location"]==ITEM_GROUND || continue
             q=item_position(item,w);dx,dz=q[1]-p[1],q[2]-p[2];d=hypot(dx,dz)

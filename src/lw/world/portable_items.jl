@@ -47,10 +47,13 @@ function item_kind_defaults(kind)
     end
     D("label"=>"item_$kind","color"=>"neutral","size"=>.1,"mass"=>.1,"light_source"=>0.)
 end
-function portable_items(spec,w)
+function portable_items(spec,w;from_meal=false)
     check(!(item_hasfield(spec,:portable_items) && item_hasfield(spec,:loose_items)),"item_scene_alias_conflict")
     entries=item_field(spec,:loose_items,item_field(spec,:portable_items,nothing))
-    entries===nothing && return nothing
+    if entries===nothing
+        from_meal || return nothing
+        entries=NamedTuple[]
+    end
     check(entries isa AbstractVector && length(entries)<=256,"portable_items_list")
     check(item_field(spec,:world_history,nothing)===nothing,"portable_items_require_daily_checkpoints")
     registry=Dict{Int,Any}(k=>item_kind_defaults(k) for k in ITEM_KIND_IDS)
@@ -106,8 +109,43 @@ function portable_items(spec,w)
     s
 end
 
-function item_audit!(s,w)
-    check(sort(collect(keys(s["items"])))==s["initial_ids"],"item_identity_conservation")
+# Keep the scene census immutable. Older saves have no generated objects.
+item_ids(s)=get(s,"all_ids",s["initial_ids"])
+
+# A cooked portion still contains the shell until the meal is committed.
+# Nothing is assigned to the eater's inventory or to the donor.
+function item_meal_shell!(items,spec,w,foods,eater,op,now)
+    s=items===nothing ? portable_items(spec,w;from_meal=true) : items
+    meals=get!(()->Dict{String,Int}(),s,"shell_meals")
+    if haskey(meals,op)
+        origin=s["items"][meals[op]]["origin"]
+        check(origin["actor"]==eater && origin["us"]==now,"conflicting_shell_meal")
+        return s
+    end
+    consumed=foods.consumed[RDLBody.COOKED_SHELLFISH]
+    # Pre-feature saves may already contain meals. Do not invent old shells.
+    before=get!(s,"prior_shellfish_meals",consumed-1)
+    check(before>=0 && consumed==before+length(meals)+1,"shell_meal_count")
+    ids=get!(() -> copy(s["initial_ids"]),s,"all_ids")
+    id=get(s,"next_shell_id",1)
+    while haskey(s["items"],id)
+        id+=1
+    end
+    position=w.positions[eater]
+    origin=D("id"=>id,"kind"=>SHELL_ITEM,"position"=>collect(position),
+        "location"=>Int(ITEM_GROUND),"owner"=>nothing,"source"=>"shellfish_meal",
+        "actor"=>eater,"operation"=>String(op),"us"=>now)
+    s["items"][id]=merge(s["registry"][SHELL_ITEM],D("id"=>id,"kind"=>SHELL_ITEM,
+        "location"=>ITEM_GROUND,"owner"=>nothing,"position"=>position,"origin"=>origin,
+        "history"=>Any[],"history_count"=>0))
+    insert!(ids,searchsortedfirst(ids,id),id)
+    meals[op]=id
+    s["next_shell_id"]=id+1
+    s
+end
+
+function item_audit!(s,w;foods=nothing)
+    check(sort(collect(keys(s["items"])))==item_ids(s),"item_identity_conservation")
     check(sort(collect(keys(s["registry"])))==s["kind_ids"],"item_registry_identity")
     counts=zeros(Int,length(s["kind_ids"]))
     for (id,item) in s["items"]
@@ -119,6 +157,19 @@ function item_audit!(s,w)
         check(item["origin"]["id"]==id && item["origin"]["kind"]==item["kind"],"item_origin")
         check(length(item["history"])<=32 && item["history_count"]>=length(item["history"]),"item_history_bound")
         counts[s["kind_index"][item["kind"]]]+=1
+    end
+    if haskey(s,"shell_meals")
+        meals=s["shell_meals"]
+        check(length(s["initial_ids"])+length(meals)==length(s["items"]) &&
+            all(id->s["items"][id]["origin"]["source"]=="scene",s["initial_ids"]),"item_scene_identity")
+        for (op,id) in meals
+            origin=s["items"][id]["origin"]
+            check(origin["source"]=="shellfish_meal" && origin["kind"]==SHELL_ITEM &&
+                origin["operation"]==op && origin["actor"] in IDS,"shell_meal_origin")
+        end
+        foods===nothing || check(foods.consumed[RDLBody.COOKED_SHELLFISH]==
+            s["prior_shellfish_meals"]+length(meals),"shell_meal_count")
+        counts[s["kind_index"][SHELL_ITEM]]-=length(meals)
     end
     check(counts==s["initial_counts"],"item_kind_conservation")
     nothing
@@ -133,7 +184,7 @@ end
 function item_inventory(s,a)
     check(a in IDS,"item_actor")
     own=D("held"=>Any[],"stored"=>Any[])
-    for id in s["initial_ids"]
+    for id in item_ids(s)
         item=s["items"][id];item["owner"]==a || continue
         push!(own[item["location"]==ITEM_HELD ? "held" : "stored"],item_descriptor(item))
     end
@@ -166,7 +217,7 @@ function item_visible(s,w,home,a,yaw,now;visual_obstacles=w.obstacles,open_store
     angle=yaw isa AbstractDict ? yaw[a] : yaw
     check(item_real(angle),"item_yaw")
     visible=Any[];p=w.positions[a];sn,cs=sincos(deg2rad(angle))
-    for id in s["initial_ids"]
+    for id in item_ids(s)
         item=s["items"][id]
         item["location"]==ITEM_CONSUMED && continue
         stored=item["location"]==ITEM_STORED
@@ -205,7 +256,7 @@ end
 
 function item_light_objects(s,w)
     out=NamedTuple{(:x,:z,:radius,:height,:color,:light_source),Tuple{Float64,Float64,Float64,Float64,String,Float64}}[]
-    for id in s["initial_ids"]
+    for id in item_ids(s)
         item=s["items"][id]
         item["location"]==ITEM_STORED && continue
         item["light_source"]>0 || continue
@@ -433,15 +484,21 @@ end
 
 function item_snapshot(s)
     items=Any[];remaining=zeros(Int,length(s["kind_ids"]))
-    for id in s["initial_ids"]
+    for id in item_ids(s)
         item=deepcopy(s["items"][id])
         item["position"]=item["location"]==ITEM_GROUND ? collect(item["position"]) : nothing
         item["location"]!=ITEM_CONSUMED && (remaining[s["kind_index"][item["kind"]]]+=1)
         push!(items,item)
     end
-    D("rule"=>"portable-nonfood-items-v2","items"=>items,"kind_ids"=>copy(s["kind_ids"]),
+    snapshot=D("rule"=>"portable-nonfood-items-v2","items"=>items,"kind_ids"=>copy(s["kind_ids"]),
         "registry"=>[merge(D("id"=>k),deepcopy(s["registry"][k])) for k in s["kind_ids"]],
         "carry_limits"=>copy(s["carry_limits"]),"initial_counts"=>copy(s["initial_counts"]),
         "remaining_counts"=>remaining,"counts"=>copy(s["counts"]),"negotiations"=>deepcopy(get(s,"negotiations",nothing)),
         "active"=>[deepcopy(o) for (_,o) in sort(collect(s["offers"]);by=first)],"records"=>deepcopy(s["records"]))
+    if haskey(s,"shell_meals")
+        generated=zeros(Int,length(s["kind_ids"]))
+        generated[s["kind_index"][SHELL_ITEM]]=length(s["shell_meals"])
+        snapshot["generated_counts"]=generated
+    end
+    snapshot
 end

@@ -149,13 +149,22 @@ function food_deposit!(r,a,shared_stores)
     empty!(r.inventory[a]);r.progress[a]=(UInt8(0),0)
     r.game.age.enabled && empty!(r.game.age.inventory[a])
 end
+# An unspecified meal may use a raw ingredient. Explicit retrieval (e.g.
+# for disposal) can still target spoiled goods in a nonempty store.
+food_meal_source(k)=RDLBody.food_edible(k) || RDLBody.FOOD_PROCESS_OUTPUT[k]!=0
+function food_can_retrieve(r,a,shared_stores,kind)
+    r===nothing && return kind==0
+    store=shared_stores ? r.shared : r.personal[a]
+    kind==0 && return any(k->store[k]>0 && food_meal_source(k),RDLBody.FOOD_KIND_IDS)
+    kind in RDLBody.FOOD_KIND_IDS && store[kind]>0
+end
 function food_retrieve!(r,a,shared_stores,gut,reserve;kind=0,quality=0)
     store=shared_stores ? r.shared : r.personal[a]
     best=0;score=-Inf
     for k in RDLBody.FOOD_KIND_IDS
         kind!=0 && k!=kind && continue
         store[k]>0 || continue
-        kind==0 && !RDLBody.food_edible(k) && RDLBody.FOOD_PROCESS_OUTPUT[k]==0 && continue
+        kind==0 && !food_meal_source(k) && continue
         # Initial recipe knowledge: a raw ingredient is useful but requires work.
         value=RDLBody.food_edible(k) ? 1+(gut===nothing ? FOOD_LIKING[k] : taste(gut,k,reserve)) : 0.
         if value>score;best=k;score=value;end
