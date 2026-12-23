@@ -641,4 +641,6 @@ include("deer_acorn_decay.jl")
 include("deer_island_forage.jl")
 include("deer_plant_digestion.jl")
 include("deer_browse.jl")
+include("berry_patches.jl")
+include("deer_berry_forage.jl")
 end

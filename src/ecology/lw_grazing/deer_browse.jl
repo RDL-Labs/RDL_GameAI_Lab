@@ -138,7 +138,7 @@ function chew_forage_share!(forage::BrowseForage,i,coarse)
     chew_grasses!(forage.intake[i],coarse)
 end
 digest!(animals,i,rumen,m::BrowseMetabolism)=digest_island!(animals,i,rumen,m)
-function deer_ration_energy(animals,forage::BrowseForage)
+function browse_consumed(animals,forage::BrowseForage)
     @assert length(forage.intake)==length(animals.gut)
     debited=(0.,0.,0.)
     for (k,ledger) in forage.patches
@@ -148,5 +148,8 @@ function deer_ration_energy(animals,forage::BrowseForage)
     for j in eachindex(BROWSE_PROFILE)
         @assert sum(p->p[j].consumed,forage.intake)≈debited[j]
     end
-    island_ration_energy(animals,forage,sum(debited))
+    sum(debited)
+end
+function deer_ration_energy(animals,forage::BrowseForage)
+    island_ration_energy(animals,forage,browse_consumed(animals,forage))
 end
