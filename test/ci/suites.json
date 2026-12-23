@@ -106,6 +106,10 @@
     },
     {
       "args": [],
+      "path": "experiments/fishing/deposit_loss_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/rock_gate/food_desire_checks.jl"
     },
     {

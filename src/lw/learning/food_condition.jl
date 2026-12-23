@@ -39,11 +39,13 @@ function food_condition_aversion(map,kind)
     n=e["samples"];bad=n-e["usable"]
     (prior+max(4.,2prior)*bad)/(1+n)
 end
-function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=nothing,actor=nothing,shared_stores=false,force=false,evidence="observation")
+function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=nothing,actor=nothing,shared_stores=false,force=false,evidence="observation",reschedule=true)
     map["food_clock"]=(now=now,day_us=day_us)
     s=get!(food_condition_state,map,"food_conditions");day=div(now,day_us)
     !force && now<s["next_us"] && day==s["day"] && return
-    s["next_us"]=now+64_000_000;s["day"]=day
+    if reschedule
+        s["next_us"]=now+64_000_000;s["day"]=day
+    end
     held=[count(==(k),inventory) for k in RDLBody.FOOD_KIND_IDS]
     for (scope,counts) in (("held",held),("stored",at_home ? stores : nothing))
         counts===nothing && continue
@@ -91,6 +93,25 @@ function food_condition_observe!(map,inventory,stores,at_home,now,day_us;foods=n
         end
         s["visible_batches"]=rows
     end
+end
+# Called only for a legal unload. Check the old pile before mixing in the
+# cargo, then remember both sides of the transfer at this tick. Neither
+# contact postpones a scheduled observation, including the first of a day.
+function food_deposit_observed!(map,foods,actor,shared_stores,now,day_us)
+    inventory=foods.inventory[actor]
+    isempty(inventory) && return food_deposit!(foods,actor,shared_stores)
+    destination=shared_stores ? foods.shared : foods.personal[actor]
+    deposited=zeros(Int,length(destination))
+    for kind in inventory
+        deposited[kind]+=1
+    end
+    food_condition_observe!(map,inventory,destination,true,now,day_us;
+        foods,actor,shared_stores,force=true,reschedule=false,evidence="deposit_inspection")
+    food_deposit!(foods,actor,shared_stores)
+    food_condition_observe!(map,foods.inventory[actor],destination,true,now,day_us;
+        foods,actor,shared_stores,force=true,reschedule=false,evidence="after_deposit")
+    map["food_conditions"]["last_deposit"]=D("us"=>now,"shared"=>shared_stores,"by_kind"=>deposited)
+    nothing
 end
 # Handling a selected disposal is an observation opportunity, even between the
 # periodic polls. Inspect BEFORE removal so the visible fresh-to-spoiled change

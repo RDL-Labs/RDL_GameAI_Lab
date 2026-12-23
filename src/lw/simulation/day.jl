@@ -2269,7 +2269,13 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     legal=hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25
                     if legal && action=="deposit"
                         observer_unloaded_amount=w.inventory[a]
-                        foods!==nothing && food_deposit!(foods,a,shared_stores)
+                        if foods!==nothing
+                            if mb_simulation
+                                food_deposit_observed!(mb_maps[a],foods,a,shared_stores,now,clock.day_us)
+                            else
+                                food_deposit!(foods,a,shared_stores)
+                            end
+                        end
                         daily_delivery_enabled && configured_daily_delivery_deposit!(mb_maps[a]["configured_daily_delivery"],w.inventory[a],now,clock.day_us)
                         delivered=String[id for id in cargo[a] if id!==nothing];empty!(cargo[a])
                         if shared_stores
