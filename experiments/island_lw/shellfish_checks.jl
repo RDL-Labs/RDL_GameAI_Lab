@@ -26,7 +26,15 @@ end
     @test length(sites)==length(production)==length(cells)>1 && allunique(cells)
     for (j,f) in pairs(sites)
         @test f.x==15 && f.food_kind==raw && !LW.fishing_site(f) && !f.renewable
-        @test f.stock==3 && sum(production[j])==90
+        @test f.stock==3
+        schedule=production[j]
+        @test length(schedule)==1440 && sum(schedule)==279 && all(in(0:1),schedule)
+        for start in 0:360:1080
+            @test sum(schedule[start+1:start+90])==27
+            @test sum(schedule[start+91:start+180]) in (22,23)
+            @test sum(schedule[start+181:start+270])==18
+            @test sum(schedule[start+271:start+360]) in (2,3)
+        end
         @test production[j]==LW.district_production(terrain,cells[j],f,j)
         @test all(i->hypot(sites[i].x-f.x,sites[i].z-f.z)>=LW.ISLAND_DISTRICT.shellfish_gap,1:j-1)
     end
@@ -93,14 +101,14 @@ end
     @test LW.food_audit!(foods,w,stock,0,stores)===nothing
 
     # Cross the summer fruit drop. No deer debit, no spoilage in the beds,
-    # and exactly one replacement in four days. Full beds cannot bank growth.
+    # and exactly one replacement in five autumn days.
     prior=(sites=length(sites),opening=life.opening,unavailable=0,remaining=sum(stock),
         picked=life.picked[],shellfish_picked=life.shellfish_picked[],fruit_picked=life.fruit_picked[])
     @test LW.island_acorns_picked(prior)==0
     stream=IOBuffer()
     serialize(stream,(state,prior))
     state,prior=deserialize(seekstart(stream))
-    for day in 181:184
+    for day in 181:185
         dawn=LW.island_life_dawn!(state,prior,[],Bool[];land,day)
         @test dawn.lost==dawn.fruit_lost==0
         @test LW.food_audit!(state[:foods],w,state[:stock],0,stores)===nothing
@@ -108,4 +116,23 @@ end
     end
     @test state[:stock][1]==1 && all(==(3),state[:stock][2:end])
     @test state[:replenished]==state[:foods].added[raw]==1
+
+    # Independent district. Compare across spring and the four-year wrap,
+    # plus the original 360-day archives. Do not bank missed whole portions.
+    site=merge(first(sites),(renewable=true,))
+    scene=(;landscape=land,home=(0.,6.),positions=[(0.,6.)],food=sites)
+    @test LW.validate_district(scene,false,1,0)===nothing
+    old=[Int[d%4==0 for d in 1:360] for _ in sites]
+    oldland=merge(plot(),(production=old,))
+    @test LW.validate_district(merge(scene,(landscape=oldland,)),false,1,0)===nothing
+    for (schedule,offset) in ((production[1],0),(old[1],-1))
+        local_land=(first_day=351,production=[schedule])
+        remaining=[site.stock]
+        days=352:1510
+        actual=map(days) do day
+            day>=361 && fill!(remaining,0)
+            LW.district_replenish!(remaining,[site],local_land,day-local_land.first_day)
+        end
+        @test actual==[day<361 ? 0 : schedule[mod1(day+offset,length(schedule))] for day in days]
+    end
 end

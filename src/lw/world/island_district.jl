@@ -6,9 +6,10 @@ const ISLAND_DISTRICT = (
     drop_offset=1.4, clearance=.5, site_gap=3., nut_stock=14, fruit_stock=10,
     # Same stock units and overlapping cast radius as the human river trial.
     fish_stock=4, cast_gap=6., cast_radius=7.5, catch_probability=.10,
-    # Trial coastal beds: servings, minimum LW between beds and days per
-    # new serving. Stagger by island cell; no individual shellfish clocks.
+    # Coastal beds: servings, minimum LW between beds, base days per serving.
+    # Spring through winter multipliers in tenths, on the island's calendar.
     shellfish_stock=3, shellfish_gap=10., shellfish_days=4,
+    shellfish_rate_tenths=(12,10,8,1),
     # Fraction of capacity produced per day at peak, before local weather.
     fruit_rate=.04, nut_rate=.04, fish_rate=.025,
     # World geometry for the usual open camp, tree heights in LW units.
@@ -33,12 +34,29 @@ district_river_bank(land,k)=land.surface[k]==LWGrazing.H.BANK && district_border
 district_shore(land,k)=land.surface[k] ∉ (LWGrazing.H.WATER,LWGrazing.H.OCEAN) &&
     district_borders(land,k,LWGrazing.H.OCEAN)
 
+# 69.75 portions per bed per year. Repeat only when the fractional growth
+# returns to its initial value, so even a mid-year entry needs no extra state.
+function shellfish_cycle_days()
+    year=LWGrazing.DeerHerd.ISLAND_YEAR.days
+    rates=ISLAND_DISTRICT.shellfish_rate_tenths
+    unit=10*ISLAND_DISTRICT.shellfish_days
+    annual=sum(rates)*(year÷length(rates))
+    year*(unit÷gcd(unit,annual))
+end
+
 function shellfish_calendar(global_cell)
-    interval=ISLAND_DISTRICT.shellfish_days
+    rates=ISLAND_DISTRICT.shellfish_rate_tenths
+    quarter=LWGrazing.DeerHerd.ISLAND_YEAR.days÷length(rates)
+    unit=10*ISLAND_DISTRICT.shellfish_days
     # A grid row is a power of two cells wide, so a simple cell modulo
     # would synchronise a north/south shoreline.
-    phase=rand(Random.Xoshiro(global_cell),0:interval-1)
-    Int[iszero(mod(day+phase,interval)) for day in 1:LWGrazing.DeerHerd.ISLAND_YEAR.days]
+    carry=rand(Random.Xoshiro(global_cell),0:unit-1)
+    schedule=Vector{Int}(undef,shellfish_cycle_days())
+    for day in eachindex(schedule)
+        season=mod1(cld(day,quarter),length(rates))
+        schedule[day],carry=divrem(carry+rates[season],unit)
+    end
+    schedule
 end
 
 # Materialise only world production on the shared 360-day calendar. Keep the
@@ -65,11 +83,15 @@ function district_production(island,global_cell,site,index)
 end
 
 function district_replenish!(stock,food,land,elapsed_days)
-    day=mod1(land.first_day+elapsed_days-1,LWGrazing.DeerHerd.ISLAND_YEAR.days)
+    dawn=land.first_day+elapsed_days
     added=0
     for (index,site) in enumerate(food)
         get(site,:renewable,true) || continue
-        units=min(max(0,site.stock-stock[index]),land.production[index][day])
+        schedule=land.production[index]
+        # The new multi-year beds use the same dawn as island_life_dawn!.
+        # Annual tables (including old beds) retain their elapsed-day index.
+        day=length(schedule)==LWGrazing.DeerHerd.ISLAND_YEAR.days ? dawn-1 : dawn
+        units=min(max(0,site.stock-stock[index]),schedule[mod1(day,length(schedule))])
         stock[index]+=units
         added+=units
     end
@@ -86,8 +108,11 @@ function validate_district(spec,renewable,interval,capacity)
     land.first_day isa Integer && land.first_day>0 || throw(ArgumentError("district first day"))
     get(spec,:food_season,nothing)===nothing && (!renewable || (interval==1 && capacity==0)) ||
         throw(ArgumentError("use district site capacities and daily production only"))
-    length(land.production)==length(spec.food) && all(land.production) do schedule
-        length(schedule)==LWGrazing.DeerHerd.ISLAND_YEAR.days &&
+    # Existing input and resume archives retain their original 360-day tables.
+    length(land.production)==length(spec.food) && all(eachindex(spec.food)) do j
+        schedule=land.production[j]
+        (length(schedule)==LWGrazing.DeerHerd.ISLAND_YEAR.days ||
+            (site_food_kind(spec.food[j])==RDLBody.RAW_SHELLFISH && length(schedule)==shellfish_cycle_days())) &&
             all(n->n isa Integer && n>=0,schedule)
     end || throw(ArgumentError("district food calendar"))
     for p in (spec.home,spec.positions...)

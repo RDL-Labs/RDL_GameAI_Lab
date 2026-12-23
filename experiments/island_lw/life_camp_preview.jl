@@ -17,8 +17,8 @@ function camp_supply(scene)
     shellfish=sum(j->scene.food[j].stock,beds;init=0)
     acorns=sum(f->f.food_kind==LW.RDLBody.RAW_ACORN ? f.stock : 0,scene.food;init=0)
     nearest=minimum((hypot(f.x-home[1],f.z-home[2]) for f in scene.food if f.stock>0);init=Inf)
-    # Ceiling only: count every scheduled fruit, even on already full trees.
-    growth(sites)=sum((land.production[j][mod1(day,Deer.ISLAND_YEAR.days)]
+    # Ceiling only: include production blocked by full trees or shellfish beds.
+    growth(sites)=sum((land.production[j][mod1(day,length(land.production[j]))]
         for j in sites for day in land.first_day+1:land.first_day+29);init=0)
     (;anchor=Int.(Tuple(land.origin).+home),day=land.first_day,
         shore_lw=isfinite(shore) ? shore : nothing,
