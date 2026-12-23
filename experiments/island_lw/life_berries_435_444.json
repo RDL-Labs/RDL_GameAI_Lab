@@ -1,0 +1,207 @@
+{
+    "source_sha": "83327c64649a89a440aa83e2724c930a20914a614e1c1cd1c3c8f8b0815e74c3",
+    "input_sha": "c86aafaa2b95db6841008bf0d216c665877819b7b0c1b1f02d92106496887af6",
+    "anchor": [
+        1748,
+        86
+    ],
+    "firstday": 435,
+    "lastday": 444,
+    "elapsed_s": 1401.2810620999996,
+    "save_s": 6.4951188,
+    "wall_s": 1422.2874508,
+    "local_food": {
+        "sites": 540,
+        "opening": 167,
+        "remaining": 21,
+        "fruit_picked": 0,
+        "fruit_lost": 0,
+        "berry_picked": 24,
+        "shellfish_picked": 41,
+        "picked": 143,
+        "unavailable": 3
+    },
+    "berry_returned": 3,
+    "balance": {
+        "ripened": 7613,
+        "picked": 24,
+        "eaten": 9.347432667132722,
+        "lost": 0,
+        "remaining": 7579.652567332868
+    },
+    "daily": [
+        {
+            "day": 435,
+            "human": 0,
+            "returned": 0,
+            "deer_eaten": 0,
+            "deer_at_sites": 0,
+            "human_stock": 4,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 349.3875257
+        },
+        {
+            "day": 436,
+            "human": 5,
+            "returned": 1,
+            "deer_eaten": 0,
+            "deer_at_sites": 0,
+            "human_stock": 1,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 237.2411118
+        },
+        {
+            "day": 437,
+            "human": 1,
+            "returned": 1,
+            "deer_eaten": 0.18713974092903246,
+            "deer_at_sites": 0,
+            "human_stock": 1,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 117.6502097
+        },
+        {
+            "day": 438,
+            "human": 3,
+            "returned": 0,
+            "deer_eaten": 0.525886269942081,
+            "deer_at_sites": 0,
+            "human_stock": 2,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 97.9582276
+        },
+        {
+            "day": 439,
+            "human": 2,
+            "returned": 0,
+            "deer_eaten": 0.529146954158793,
+            "deer_at_sites": 0,
+            "human_stock": 2,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 88.7114912
+        },
+        {
+            "day": 440,
+            "human": 3,
+            "returned": 0,
+            "deer_eaten": 0.6836233303749406,
+            "deer_at_sites": 0,
+            "human_stock": 0,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 125.4418184
+        },
+        {
+            "day": 441,
+            "human": 4,
+            "returned": 0,
+            "deer_eaten": 0.4564572268865627,
+            "deer_at_sites": 0,
+            "human_stock": 0,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 87.6780657
+        },
+        {
+            "day": 442,
+            "human": 2,
+            "returned": 0,
+            "deer_eaten": 0.6002113611130826,
+            "deer_at_sites": 0,
+            "human_stock": 0,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 111.0387248
+        },
+        {
+            "day": 443,
+            "human": 1,
+            "returned": 1,
+            "deer_eaten": 4.703333226875107,
+            "deer_at_sites": 0,
+            "human_stock": 0,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 89.4407095
+        },
+        {
+            "day": 444,
+            "human": 3,
+            "returned": 0,
+            "deer_eaten": 1.6616345568531228,
+            "deer_at_sites": 0,
+            "human_stock": 1,
+            "same_tick_claims": 0,
+            "deer": 12,
+            "deer_seconds": 0,
+            "elapsed_s": 96.7331777
+        }
+    ],
+    "people": {
+        "npc_b": {
+            "picked": 6,
+            "alive": true,
+            "incapacitated": false
+        },
+        "npc_a": {
+            "picked": 9,
+            "alive": true,
+            "incapacitated": false
+        },
+        "npc_d": {
+            "picked": 2,
+            "alive": true,
+            "incapacitated": true
+        },
+        "npc_c": {
+            "picked": 7,
+            "alive": true,
+            "incapacitated": false
+        }
+    },
+    "deer_by_id": [
+        {
+            "id": 11,
+            "consumed": 2.835659205552094
+        },
+        {
+            "id": 17,
+            "consumed": 1.4012139477897545
+        },
+        {
+            "id": 18,
+            "consumed": 0.4281017691692732
+        },
+        {
+            "id": 19,
+            "consumed": 3.2679472262879394
+        },
+        {
+            "id": 23,
+            "consumed": 1.4145105183336668
+        }
+    ],
+    "shared": [
+    ],
+    "patches": 2536,
+    "deer_sites": 10,
+    "human_sites": 7,
+    "district_sites": 8,
+    "accessible_sites": 7,
+    "district_eaten": 0,
+    "accessible_ripe": 25
+}
