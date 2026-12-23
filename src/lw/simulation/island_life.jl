@@ -145,7 +145,7 @@ end
 the caller. The returned human state belongs with this advanced island."""
 function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazing.DeerHerd,
         acorn_decay,whole_herd=false,place_checks=nothing,progress=nothing,observe_tick=nothing,
-        deer_enabled::Bool=true)
+        deer_enabled::Bool=true,anchor=ISLAND_DISTRICT.anchor)
     config.days==1 && config.food=="finite" || throw(ArgumentError("one finite entry day"))
     day=run.elapsed+1
     ground=ecology.ground_forage(model.forage)
@@ -157,7 +157,7 @@ function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazi
         err isa AssertionError || rethrow()
         throw(ArgumentError("acorns unbalanced before entry; use island_life_continue! for a previously joined cohort"))
     end
-    window=island_observation_window(run.trial.island_run,model.forage;deer_enabled)
+    window=island_observation_window(run.trial.island_run,model.forage;anchor,deer_enabled)
     progress===nothing || progress("window",window.tick*1_000_000)
     result=Ref{Any}()
     function human_day(settings,clock,joined_us)

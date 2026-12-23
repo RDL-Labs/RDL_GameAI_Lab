@@ -203,7 +203,7 @@ function install_async_test(root)
                         local thinking_ids=(active_id,)
                         local food_kitchen=person->(;actor=person,foods,facilities,position=w.positions[person],processing=food_processing_enabled)
                         local lane_resistance=p->1+(base_ground(p)-1)*(ground_wear && dry(p) ? wear_factor(wear,p) : 1.)
-                        local resistance_at=DistrictGround(lane_resistance,Tuple(land.extent))
+                        local resistance_at=DistrictGround(lane_resistance,Tuple(land.extent),base_resistance_at.coast)
                         $job
                         @assert isempty(harvest_pending)
                         local stride_prediction=allow_stride ?

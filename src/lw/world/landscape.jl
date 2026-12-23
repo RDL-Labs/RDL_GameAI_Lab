@@ -36,21 +36,29 @@ function district_cell(land,p)
 end
 function district_material(code)
     terrain=LWGrazing.H
-    code==terrain.WATER && return "water"
+    # Surface appearance alone does not identify a river, or grant passage.
+    code in (terrain.WATER,terrain.OCEAN) && return "water"
     code==terrain.BANK && return "bank"
     code==terrain.FOREST && return "forest"
     code==terrain.GRASSLAND && return "grassland"
     code==terrain.ROCK && return "rockland"
-    throw(ArgumentError("island district must be inland"))
+    throw(ArgumentError("unknown island surface code: $code"))
 end
 
-# Conservative square footprint, including any adjacent river cell on an edge.
+# Build once per district load. Inland walks need no cell intersection checks.
+function district_coast(land)
+    LWGrazing.H.OCEAN in land.surface || return nothing
+    (;xmin=land.extent[1],zmin=land.extent[3],cellsize=land.cell,
+        nx=land.n,nz=land.n,material=UInt8.(land.surface))
+end
+
+# Conservative square footprint, including adjacent water cells on an edge.
 function district_dry(land,x,z,margin)
     west,east,south,north=land.extent
     west<=x-margin && x+margin<east && south<=z-margin && z+margin<north || return false
     for j in max(1,ceil(Int,(z-margin-south)/land.cell)):1+floor(Int,(z+margin-south)/land.cell),
         i in max(1,ceil(Int,(x-margin-west)/land.cell)):1+floor(Int,(x+margin-west)/land.cell)
-        land.surface[i+(j-1)*land.n]==LWGrazing.H.WATER && return false
+        land.surface[i+(j-1)*land.n] in (LWGrazing.H.WATER,LWGrazing.H.OCEAN) && return false
     end
     true
 end

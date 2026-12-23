@@ -26,7 +26,8 @@ function guide_checks(dir=nothing)
     g=teacher["camp_guide"]
     base=teacher["position"]
     home=Tuple(scene.home)
-    ground=LW.DistrictGround(identity,dir===nothing ? (-64.,64.,-58.,70.) : Tuple(scene.landscape.extent))
+    ground=dir===nothing ? LW.DistrictGround(identity,(-64.,64.,-58.,70.)) :
+        LW.DistrictGround(identity,Tuple(scene.landscape.extent),LW.district_coast(scene.landscape))
     houses=LW.personal_houses(scene,LW.IDS)
     visuals=vcat(collect(scene.obstacles),collect(scene.visual_landmarks),
         LW.food_facility_visuals(LW.food_facilities(scene)),LW.personal_house_visuals(houses),

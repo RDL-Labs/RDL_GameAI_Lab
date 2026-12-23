@@ -13,12 +13,12 @@ function district_plot(island,seed,anchor,side,first_day)
     j0=(island.n-n)÷2+Int((z0-cfg.centre_z)/cell)
     0<=i0<=island.n-n && 0<=j0<=island.n-n || throw(ArgumentError("district outside island"))
     surface=vec(island.surface[i0+1:i0+n,j0+1:j0+n])
-    any(==(LWGrazing.H.OCEAN),surface) && throw(ArgumentError("choose an inland district"))
     x,z=ISLAND_DISTRICT.local_home
     extent=[x-side/2,x+side/2,z-side/2,z+side/2]
     land=(rule=ISLAND_DISTRICT_RULE,seed=seed,extent=extent,cell=cell,n=n,
         origin=[x0-x,z0-z],island_n=island.n,first_day=first_day,surface=surface)
-    district_dry(land,x,z,ISLAND_DISTRICT.clearing) || throw(ArgumentError("wet camp"))
+    district_dry(land,x,z,ISLAND_DISTRICT.clearing) ||
+        throw(ArgumentError("camp $anchor needs a dry clearing inside the district"))
     land
 end
 
@@ -115,7 +115,7 @@ function district_camp_features()
     (;facilities,fire)
 end
 
-"""Build a JSON-compatible inland human scene on the seasonal deer island."""
+"""Build a JSON-compatible human scene on the seasonal deer island."""
 function island_settlement(;seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed,
         anchor=ISLAND_DISTRICT.anchor,side=ISLAND_DISTRICT.side,first_day=1)
     cfg=ISLAND_DISTRICT

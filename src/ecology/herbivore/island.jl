@@ -53,6 +53,11 @@ function ocean_interval(origin,delta,lo,hi)
 end
 function ocean_clear(w,p,q,margin)
     island_world(w) || return true
+    ocean_grid_clear(w,p,q,margin)
+end
+
+# Also used by LW's clipped coastal districts, whose first cell can be land.
+function ocean_grid_clear(w,p,q,margin)
     xlo,xhi=minmax(p[1],q[1])
     zlo,zhi=minmax(p[2],q[2])
     stride=w.cellsize

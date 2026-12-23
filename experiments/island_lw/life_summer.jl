@@ -2,9 +2,31 @@
 # instruction counts toward the ten days. No changes to policy or supply.
 include("life_continue.jl")
 
-function summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled=true)
+# Island coordinates in LW. The coastal example leaves the existing clearing
+# and first-day course on dry ground on the six-region summer island.
+const SUMMER_CAMPS=(east=LW.ISLAND_DISTRICT.anchor,coast=(1748,86))
+
+function summer_anchor(name)
+    for key in keys(SUMMER_CAMPS)
+        name==String(key) && return SUMMER_CAMPS[key]
+    end
+    coords=split(name,',')
+    length(coords)==2 || throw(ArgumentError("expected east, coast or X,Z"))
+    (parse(Int,coords[1]),parse(Int,coords[2]))
+end
+
+function summer_options(args)
+    camps=filter(arg->startswith(arg,"--camp="),args)
+    disabled=count(==("--no-deer"),args)
+    length(camps)<=1 && disabled<=1 && length(args)==length(camps)+disabled ||
+        throw(ArgumentError("use [--no-deer] [--camp=east|coast|X,Z] once each"))
+    anchor=isempty(camps) ? SUMMER_CAMPS.east : summer_anchor(chopprefix(only(camps),"--camp="))
+    (;anchor,deer_enabled=iszero(disabled))
+end
+
+function summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled=true,anchor=SUMMER_CAMPS.east)
     (;run,model,acorn_decay,whole_herd,place_checks)=saved
-    result=LW.island_life_day!(run,model;config=LIFE_CONFIG,positions=LIFE_STARTS,
+    result=LW.island_life_day!(run,model;config=LIFE_CONFIG,positions=LIFE_STARTS,anchor,
         lessons=LIFE_COURSE,ecology=Deer,acorn_decay,whole_herd,place_checks,progress,observe_tick,deer_enabled)
     (;island,input,state,cells,local_food,deer_seconds)=result
     path=joinpath(output,"input.json")
@@ -35,7 +57,7 @@ function summer_receipts!(fruit,returned,stamp,receipts,activity,cargo)
     end
 end
 
-function summer_life(source,output;deer_enabled=true)
+function summer_life(source,output;deer_enabled=true,anchor=SUMMER_CAMPS.east)
     source_sha=bytes2hex(open(sha256,source))
     saved=deserialize(source)
     @assert saved.version==VERSION && saved.layout==:zones && saved.whole_herd
@@ -44,7 +66,9 @@ function summer_life(source,output;deer_enabled=true)
     days=10
     ispath(output) && error("choose a new output directory")
     mkpath(output)
-    life_write(joinpath(output,"started.json"),(;source_sha,firstday,days,deer_enabled,actors=LW.IDS,
+    println("Summer camp ",anchor," LW, ",days," days, deer enabled=",deer_enabled,
+        ", actors ",LW.IDS,", course ",LIFE_COURSE)
+    life_write(joinpath(output,"started.json"),(;source_sha,firstday,days,anchor,deer_enabled,actors=LW.IDS,
         config=LIFE_CONFIG,lessons=LIFE_COURSE,positions=LIFE_STARTS))
     trips=Dict(a=>life_trip() for a in LW.IDS)
     fruit=Dict{String,NamedTuple}()
@@ -71,7 +95,7 @@ function summer_life(source,output;deer_enabled=true)
         end
         progress=(stage,us)->record(stage,us÷1_000_000-(day-1)*DAY)
         if day==firstday
-            entry=summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled)
+            entry=summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled,anchor)
             joined,input=entry.joined,entry.input
         else
             next=LW.island_life_continue!(joined,input;ecology=Deer,progress,observe_tick)
@@ -109,7 +133,6 @@ function summer_life(source,output;deer_enabled=true)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    (length(ARGS)==2 || (length(ARGS)==3 && ARGS[3]=="--no-deer")) ||
-        error("life_summer.jl MIDSUMMER_EVE_JLS NEW_OUTPUT [--no-deer]")
-    summer_life(ARGS[1],ARGS[2];deer_enabled=length(ARGS)==2)
+    length(ARGS)>=2 || error("life_summer.jl MIDSUMMER_EVE_JLS NEW_OUTPUT [--no-deer] [--camp=east|coast|X,Z]")
+    summer_life(ARGS[1],ARGS[2];summer_options(ARGS[3:end])...)
 end

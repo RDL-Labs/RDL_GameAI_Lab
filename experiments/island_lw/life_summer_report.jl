@@ -8,6 +8,8 @@ function summer_report(dir)
     input=readrow("input.json")
     land=input.scene.landscape
     @test header.firstday==land.first_day && Tuple(header.actors)==LW.IDS
+    anchor=Int.(Tuple(land.origin).+Tuple(input.scene.home))
+    @test anchor==Tuple(get(header,:anchor,SUMMER_CAMPS.east))
     lastday=header.firstday+header.days-1
     rows=[readrow("day-$day.json") for day in header.firstday:lastday]
     kind=LW.RDLBody.FRUIT_FOOD
@@ -77,7 +79,7 @@ function summer_report(dir)
         (;cell,radius=round(radius;digits=2),opening=opening[cell],grown=grown[cell],
             picked=opening[cell]+grown[cell]-stock[cell],remaining=stock[cell])
     end
-    (;seed=input.config.seed,actors=LW.IDS,firstday=header.firstday,lastday,source_sha=header.source_sha,
+    (;seed=input.config.seed,actors=LW.IDS,anchor,firstday=header.firstday,lastday,source_sha=header.source_sha,
         input_sha=bytes2hex(open(sha256,joinpath(dir,"input.json"))),
         completed_file=isfile(joinpath(dir,"completed.json")),
         checkpoint_file=isfile(joinpath(dir,"joined-$lastday.jls")),

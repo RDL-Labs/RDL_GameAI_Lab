@@ -29,7 +29,8 @@ end
 function measure_ecology(source,header,deer_enabled,days)
     saved=deserialize(source)
     @assert saved.version==VERSION && saved.run.elapsed+1==header.firstday
-    window=LW.island_observation_window(saved.run.trial.island_run,saved.model.forage;deer_enabled)
+    anchor=Tuple(get(header,:anchor,SUMMER_CAMPS.east))
+    window=LW.island_observation_window(saved.run.trial.island_run,saved.model.forage;anchor,deer_enabled)
     GC.gc()
     rows=map(1:days) do _
         t=@timed empty_plans_day!(saved,window.landscape,header.firstday,deer_enabled)

@@ -427,8 +427,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     dry=p->ground_land===nothing || !(landscape_material(ground_land,p) in ("water","outside"))
     base_ground=p->ground_land===nothing ? ground_resistance(p,patches) : landscape_resistance(ground_land,p)
     worn_ground=p->1+(base_ground(p)-1)*(ground_wear && dry(p) ? wear_factor(wear,p) : 1.)
-    base_resistance_at=district ? DistrictGround(base_ground,Tuple(land.extent)) : base_ground
-    resistance_at=district ? DistrictGround(worn_ground,Tuple(land.extent)) : worn_ground
+    district_sea=district ? district_coast(ground_land) : nothing
+    base_resistance_at=district ? DistrictGround(base_ground,ground_land.extent,district_sea) : base_ground
+    resistance_at=district ? DistrictGround(worn_ground,ground_land.extent,district_sea) : worn_ground
     ground_stats=Dict(a=>D("walks"=>0,"high_resistance_walks"=>0,"projection_decisions"=>0,"delta_mismatches"=>0,"records"=>Any[]) for a in IDS)
     food=Any[f for f in spec.food];dropped=cargo_ground()
     observation_states=Dict(a=>configured_observation_state(w.positions[a]) for a in IDS)

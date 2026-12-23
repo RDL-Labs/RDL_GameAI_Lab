@@ -6,7 +6,7 @@ function climb_sample(w,a,yaw,index,low,high,resistance_at)
     touched=[o.height for (o,c) in zip(low,circles) if segment_hit(p,q,c,.2)]
     height=isempty(touched) ? 0. : maximum(touched)
     capacity=.6*(1-b.damage)/(1+.1*w.inventory[a])
-    landing=ground_clear(resistance_at,q,.2) && !any(c->segment_hit(q,q,c,.2),w.obstacles)
+    landing=ground_clear(resistance_at,q,.2,p) && !any(c->segment_hit(q,q,c,.2),w.obstacles)
     clear=height>0 && height<=capacity+1e-12 && landing && !any(c->segment_hit(p,q,c,.2),high)
     resistance=resistance_at(((p[1]+q[1])/2,(p[2]+q[2])/2))
     _,status,d,delta=step(b,"climb",w.inventory[a],resistance,clear)

@@ -1,5 +1,17 @@
 include("life_summer.jl")
 
+@testset "Camp selection for a new summer cohort" begin
+    @test summer_options(String[])==(anchor=LW.ISLAND_DISTRICT.anchor,deer_enabled=true)
+    @test summer_options(["--camp=east"]).anchor==LW.ISLAND_DISTRICT.anchor
+    @test summer_options(["--camp=coast","--no-deer"])==
+        summer_options(["--no-deer","--camp=1748,86"])==(anchor=SUMMER_CAMPS.coast,deer_enabled=false)
+    @test summer_anchor("-64,2")==(-64,2)
+    @test_throws ArgumentError summer_options(["--camp=coast","--camp=east"])
+    @test_throws ArgumentError summer_options(["--camp=other"])
+    @test_throws ArgumentError summer_options(["--camp=12,14,16"])
+    @test_throws ArgumentError summer_options(["--unknown"])
+end
+
 @testset "Wild fruit follows a pickup, not a sample or a repeated crossing" begin
     a,b=LW.IDS
     fruit=Dict{String,NamedTuple}()

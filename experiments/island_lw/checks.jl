@@ -37,6 +37,39 @@ const H=LW.LWGrazing.H
     @test length(project(island,forage).deer)==1
 end
 
+@testset "Coastal districts retain ocean geometry and river access" begin
+    # Centre cell is ocean. All comparisons must work with a dry first cell.
+    land=(rule=LW.ISLAND_DISTRICT_RULE,surface=fill(H.GRASSLAND,9),
+        cell=2,n=3,extent=(-2.,4.,-2.,4.))
+    @test LW.district_coast(land)===nothing
+    land.surface[5]=H.OCEAN
+    land.surface[4]=H.BANK
+    @test LW.landscape_material(land,(1.,1.))=="water"
+    @test !LW.district_dry(land,-.1,1.,.2)
+    @test !LW.district_river_bank(land,4)
+    w=(obstacles=(),)
+    for data in (land,JSON3.read(JSON3.write(land)))
+        grid=LW.prepare_ground_lookup(data)
+        ground=LW.DistrictGround(identity,grid.extent,LW.district_coast(grid))
+        @test !LW.ground_clear(ground,(1.,1.),.2)
+        @test !LW.movement_clear(w,(-1.,1.),(3.,1.),ground)
+        @test !LW.movement_clear(w,(-.3,.1),(.1,-.3),ground)
+        @test LW.movement_clear(w,(-.3,1.),(-.3,-1.),ground)
+        @test !LW.movement_clear(w,(-.3,1.),(-.1,1.),ground)
+        @test !LW.movement_clear(w,(-.3,1.),(-1.9,1.),ground)
+    end
+    land.surface[5]=H.WATER
+    land.surface[9]=H.OCEAN
+    @test LW.district_river_bank(land,4)
+    ground=LW.DistrictGround(identity,land.extent,LW.district_coast(land))
+    @test LW.movement_clear(w,(-1.,1.),(3.,1.),ground)
+    @test LW.landscape_resistance(land,(1.,1.))==3.
+    @test_throws ArgumentError LW.district_material(0)
+    terrain=(n=12,surface=fill(H.GRASSLAND,12,12))
+    terrain.surface[6,6]=H.OCEAN
+    @test_throws ArgumentError LW.district_plot(terrain,1,(0,6),16,1)
+end
+
 @testset "Island settlement / native LW geometry" begin
     scene=LW.island_settlement()
     land=scene.landscape

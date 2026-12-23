@@ -31,8 +31,11 @@ mutable struct DistrictRun{T,S}
     elapsed::Int
 end
 
-function LW.island_observation_window(island::DistrictIsland,forage::DistrictForage;deer_enabled)
+function LW.island_observation_window(island::DistrictIsland,forage::DistrictForage;
+        deer_enabled,anchor=SUMMER_CAMPS.east)
     @assert !deer_enabled && island.window.day==forage.vegetation.day
+    Tuple(island.window.landscape.origin).+LW.ISLAND_DISTRICT.local_home==anchor ||
+        throw(ArgumentError("camp does not match the saved district"))
     island.window
 end
 
@@ -62,13 +65,13 @@ function LW.island_day!(run::DistrictRun,model;day,acorn_decay,place_checks,whol
     (;day,tick=island.herd.tick,alive=0,nutrition=nothing,acorns,deer_enabled=false)
 end
 
-function district_archive(saved,days)
+function district_archive(saved,days;anchor=SUMMER_CAMPS.east)
     (;run,model,acorn_decay)=saved
     @assert saved.version==VERSION && run.elapsed==495 && saved.layout==:zones
     island=run.trial.island_run
     ground=Deer.ground_forage(model.forage)
     full=ground.vegetation
-    window=LW.island_observation_window(island,model.forage;deer_enabled=false)
+    window=LW.island_observation_window(island,model.forage;anchor,deer_enabled=false)
     ids=[c.world_id for c in window.cells]
     @assert length(ids)==4096 && allunique(ids)
     select(field)=Dict(k=>field[k] for k in ids)
@@ -104,7 +107,7 @@ function prepare_district(source,reference,dest)
     @assert !header.deer_enabled && header.days==10 && header.firstday==496
     @assert header.source_sha==bytes2hex(open(sha256,source))
     saved=deserialize(source)
-    district=district_archive(saved,header.days)
+    district=district_archive(saved,header.days;anchor=Tuple(get(header,:anchor,SUMMER_CAMPS.east)))
     # Advance a separate object. Compare the full initial packet
     # and every daily soil/vegetation value with the source before timing.
     check=deepcopy(district)
@@ -138,12 +141,14 @@ end
 
 if abspath(PROGRAM_FILE)==@__FILE__
     if length(ARGS)==4 && ARGS[1]=="prepare"
-        @testset "Prepare and verify east district" prepare_district(ARGS[2:4]...)
+        @testset "Prepare and verify saved district" prepare_district(ARGS[2:4]...)
     elseif length(ARGS)==2
-        @assert deserialize(ARGS[1]).run isa DistrictRun
-        println("Local only: east 128 LW, days 496-505, 4 humans, seed 20261007, deer off, summer lessons on.")
+        district=deserialize(ARGS[1]).run
+        @assert district isa DistrictRun
+        anchor=Int.(Tuple(district.trial.island_run.window.landscape.origin).+LW.ISLAND_DISTRICT.local_home)
+        println("Local only: ",anchor," 128 LW, days 496-505, 4 humans, seed 20261007, deer off, summer lessons on.")
         flush(stdout)
-        summer_life(ARGS...;deer_enabled=false)
+        summer_life(ARGS...;deer_enabled=false,anchor)
     else
         error("life_district_only.jl [prepare SOURCE_495 REFERENCE_DIR] LOCAL_495 [OUTPUT_DIR]")
     end

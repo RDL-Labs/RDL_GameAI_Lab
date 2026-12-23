@@ -1,4 +1,4 @@
-# A world-side projection for an inland LW district. This is NOT a person's
+# A world-side projection for an LW district. This is NOT a person's
 # perceived features: neither the cell ledger nor stable IDs go into an MB.
 # Keep the full life-array index even when siblings have died or left the area.
 function district_deer(land,animals,alive;deer_enabled=true)

@@ -1,4 +1,4 @@
-# Human LW uses a bounded inland portion of the same +z-north deer island.
+# Human LW uses a bounded portion of the same +z-north deer island.
 # These are trial world parameters, not actor preferences. One LW unit = 10 m.
 const ISLAND_DISTRICT = (
     anchor=(888,134), side=128, local_home=(0.,6.), clearing=6.,
@@ -22,7 +22,8 @@ function district_river_bank(land,k)
     land.surface[k]==LWGrazing.H.BANK || return false
     x,z=district_center(land,k)
     any(((1,0),(-1,0),(0,1),(0,-1))) do (dx,dz)
-        landscape_material(land,(x+dx*land.cell,z+dz*land.cell))=="water"
+        neighbor=district_cell(land,(x+dx*land.cell,z+dz*land.cell))
+        neighbor>0 && land.surface[neighbor]==LWGrazing.H.WATER
     end
 end
 
