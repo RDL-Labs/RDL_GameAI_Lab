@@ -237,9 +237,66 @@ function season_checks()
     @test_throws ArgumentError Deer.berry_dawn!(patches,362)
 end
 
+# Exercise the usual human district accounting independently of whether a
+# free-ranging herd happens to cross this particular settlement in ten days.
+function joint_projection!(initial)
+    (;island,model,g,k)=initial
+    herd=island.herd
+    forage=model.forage
+    a=gatherer
+    food=[merge(only(g.food),(berry=true,stock=3,
+        harvested_lifetime_days=LW.ISLAND_BERRY_PICKUP.lifetime_days))]
+    sites=LW.island_life_sites(g.ground,[k],food,Deer;berry_patches=g.patches)
+    @test isempty(sites.fruit_sites) && sites.berry_sites[k]==1
+    @test_throws ArgumentError LW.island_life_sites(g.ground,[k],food,Deer)
+    life=(;sites...,cells=[k],ecology=Deer,receipts=NamedTuple[],opening=3,
+        pending=Dict{String,Int}(),picked=Ref(0),unavailable=Ref(0))
+    stock=[3]
+    foods=LW.food_resources((typed_food=true,food_batch_expiry=true),g.people,food,stock,0,g.stores)
+    claims=LW.island_life_claims(life,g.people,food,human_pick(g))
+    bite=Deer.BODY.bite
+    plan=(portions=(0.,0.,0.,0.),berry_request=bite)
+    push!(herd.active,k)
+    herd.demand[k]=bite
+    Deer.request_portions!(forage,k,plan)
+    LW.allocate_island_shared!(life,(tick=herd.tick,claims=claims),herd,forage)
+    taken,_=Deer.take_forage!(forage,1,k,plan,herd.ratio[k])
+    @test taken==bite && only(life.receipts).deer_request==bite
+    LW.island_life_refresh!(life,stock)
+    @test stock==[1] && g.patches[k].remaining≈2-bite
+    @test LW.island_life_receive!(life,a,1)
+    @test !LW.island_life_receive!(life,a,1)
+    @test life.berry_picked[]==life.berry_lost[]==LW.island_life_audit!(life,stock)==1
+    deadline=LW.food_acquisition_deadline(foods,1,only(food))
+    @test deadline==foods.game.expiry_day+2
+    @test LW.food_acquisition_deadline(foods,1)==foods.game.expiry_day+5
+    LW.food_push!(foods,a,LW.RDLBody.FRUIT_FOOD;deadline)
+    g.people.inventory[a]+=1
+    @test LW.food_audit!(foods,g.people,stock,0,g.stores;unavailable_fruit=1)===nothing
+    @test LW.island_acorns_picked((picked=1,berry_picked=1))==0
+    # Crossing the next ripening boundary restores one available whole
+    # serving. No second production from the ordinary fruit tree calendar.
+    state=Dict{Symbol,Any}(:stock=>stock,:food=>food,:foods=>foods,:replenished=>0)
+    prior=(sites=1,opening=3,remaining=1,picked=1,unavailable=1,fruit_lost=1)
+    for day in test_day+1:test_day+Deer.BERRY_CROP.interval
+        Deer.berry_dawn!(g.patches,day)
+    end
+    dawn=LW.island_life_dawn!(state,prior,sites.patches,sites.exposed;berries=sites.berries)
+    @test dawn.gained==1 && dawn.lost==0 && stock==[2]
+    @test LW.food_audit!(foods,g.people,stock,0,g.stores;unavailable_fruit=dawn.fruit_lost)===nothing
+    prior=merge(prior,(opening=dawn.opening,remaining=2))
+    for day in test_day+Deer.BERRY_CROP.interval+1:Deer.BERRY_CROP.last_day+1
+        Deer.berry_dawn!(g.patches,day)
+    end
+    faded=LW.island_life_dawn!(state,prior,sites.patches,sites.exposed;berries=sites.berries)
+    @test faded.lost==2 && faded.fruit_lost==3 && stock==[0]
+    @test LW.food_audit!(foods,g.people,stock,0,g.stores;unavailable_fruit=faded.fruit_lost)===nothing
+end
+
 @testset "Shared woodland edge berry patches" begin
     initial=berry_fixture()
     season_checks()
+    joint_projection!(deepcopy(initial))
     run=deepcopy(initial)
     first_bite=graze_trial!(run,20)
     eat_or_store!(run.g)

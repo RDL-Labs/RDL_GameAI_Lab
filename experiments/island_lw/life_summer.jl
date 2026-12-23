@@ -39,9 +39,10 @@ end
 
 # Follow receipt IDs across midnight. Count the first physical return with
 # each fruit only once. Tasting, trading and withdrawals do not create IDs.
-function summer_receipts!(fruit,returned,stamp,receipts,activity,cargo)
+function summer_receipts!(fruit,returned,stamp,receipts,activity,cargo;berry=false)
     for r in receipts
         r.status=="picked_up" && get(r,:food_kind,nothing)==LW.RDLBody.FRUIT_FOOD || continue
+        get(r,:berry,false)==berry || continue
         id="op:$(stamp.now_us):$(r.actor)"
         fruit[id]=(;day=stamp.world_day,actor=r.actor,cell=r.cell)
     end
@@ -113,7 +114,7 @@ function summer_life(source,output;deer_enabled=true,anchor=SUMMER_CAMPS.east)
         beds=findall(f->f.food_kind==LW.RDLBody.RAW_SHELLFISH,input.scene.food)
         shellfish_stock=sum(joined.state[:stock][beds])
         shellfish_by_actor=Dict(a=>count(p->p.food_kind==LW.RDLBody.RAW_SHELLFISH,stats[a]["pickups"]) for a in LW.IDS)
-        pickups=Dict(a=>count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD,stats[a]["pickups"]) for a in LW.IDS)
+        pickups=Dict(a=>count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD && !get(p,:berry,false),stats[a]["pickups"]) for a in LW.IDS)
         arrivals=[r for r in values(returned) if r.day==day]
         life_write(joinpath(output,"day-$day.json"),(;row...,fruit_stock=stock,
             fruit_by_actor=pickups,fruit_arrivals=arrivals,shellfish_by_actor,shellfish_stock,local_food=joined.local_food))

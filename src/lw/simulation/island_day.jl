@@ -15,7 +15,7 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
         clock=native_clock(),joined_day=nothing,observe=nothing,ecology=LWGrazing.DeerHerd,
         gathering=nothing,request_pickups=nothing,request_walks=nothing,human_day=nothing,
         deer_enabled::Bool=true)
-    run isa ecology.BreedingRun && model isa Union{ecology.IslandMetabolism,ecology.BrowseMetabolism} ||
+    run isa ecology.BreedingRun && model isa Union{ecology.IslandMetabolism,ecology.BrowseMetabolism,ecology.BerryMetabolism} ||
         throw(ArgumentError("load the seasonal run and metabolism with their original module"))
     island=run.trial.island_run
     ground=ecology.ground_forage(model.forage)
@@ -56,7 +56,7 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
         throw(ArgumentError("pickup requests require a shared food ledger"))
     end
     joined_us=joined_day===nothing ? 0 : (joined_day-1)*clock.day_us
-    ecology.prepare_forage_day!(ground,day;acorn_decay)
+    ecology.prepare_forage_day!(model.forage,day;acorn_decay)
     settings=deer_enabled ? (;flight_mode=:sync,metabolism=model,place_checks,
         stag_drive_active=ecology.configured_deer_stag_drive_active(run.elapsed;seasonal=true),
         stag_appetite=ecology.early_stag_appetite(run)) : (;metabolism=model)
@@ -70,7 +70,7 @@ function island_day!(run,model;day,acorn_decay,place_checks=nothing,whole_herd=f
     if deer_enabled
         ecology.finish_breeding_day!(run,model)
     else
-        ecology.finish_pasture_day!(island.pasture,ground)
+        ecology.finish_pasture_day!(island.pasture,model.forage)
         run.elapsed+=1
     end
     acorn_decay===nothing || ecology.reconcile_acorn_falls!(ground.acorns,acorn_decay)

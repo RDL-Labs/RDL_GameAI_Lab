@@ -17,13 +17,19 @@ end
 # Copy scalar quantities only. A cell with an exhausted crop differs from one
 # without any fall record. No conversion to human portions or daily production.
 function district_vegetation(forage,k)
-    ground=forage.ground
+    # Checkpoint types may belong to the standalone Main.LWGrazing module.
+    # Do not put the berry ledger (or any other mutable stock) in the window.
+    browse=hasproperty(forage,:base) ? forage.base : forage
+    ground=browse.ground
     cell=ground.vegetation.cells[k]
     patch=get(ground.acorns.patches,k,nothing)
-    sasa,twigs,bark=LWGrazing.DeerHerd.exposed_browse(forage,k)
-    (snow_water_mm=cell.snow,soil=cell.soil,young=cell.young,mature=cell.mature,
+    sasa,twigs,bark=LWGrazing.DeerHerd.exposed_browse(browse,k)
+    plants=(snow_water_mm=cell.snow,soil=cell.soil,young=cell.young,mature=cell.mature,
         dry=cell.dry,grass_exposed=ground.world.grass[k],sasa=sasa,twigs=twigs,bark=bark,
         has_patch=!isnothing(patch),acorns=isnothing(patch) ? 0. : patch.remaining)
+    hasproperty(forage,:base) || return plants
+    berry=get(forage.patches,k,nothing)
+    (;plants...,has_berries=!isnothing(berry),berries=isnothing(berry) ? 0. : berry.remaining)
 end
 
 """Detached day-end snapshot of the seasonal island, in LW district coordinates.
@@ -36,9 +42,10 @@ function island_observation_window(island,forage;anchor=ISLAND_DISTRICT.anchor,
     herd=island.herd
     pasture=island.pasture
     world=herd.world
-    vegetation=forage.ground.vegetation
+    ground=hasproperty(forage,:base) ? forage.base.ground : forage.ground
+    vegetation=ground.vegetation
     terrain=pasture.map
-    world===pasture.world && world===forage.ground.world && terrain===vegetation.map ||
+    world===pasture.world && world===ground.world && terrain===vegetation.map ||
         throw(ArgumentError("herd, forage and terrain must belong to the same island"))
     day=pasture.elapsed_days
     day==vegetation.day && herd.tick*1_000_000==day*native_clock().day_us ||

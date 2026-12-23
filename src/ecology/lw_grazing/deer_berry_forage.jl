@@ -1,4 +1,4 @@
-# Opt-in local trial. The island owns the shared berries and their daily
+# The island owns the shared berries and their daily
 # ripening. Only actual bites expose taste, and fermentation releases energy.
 const DEER_BERRY=(taste=1.4,fast=.85,amino=.10,fat=.05,
     material=PlantTraits.matter(cellulose=.08,woodiness=.01,nitrogen=.40,resistance=.05))
@@ -23,12 +23,33 @@ function berry_metabolism(base::BrowseMetabolism,patches::Dict{Int,BerryPatch})
         Dict{Int,Float64}(),Dict{Int,Float64}(),sum(p->p.eaten,values(patches);init=0.))
     BerryMetabolism(base.bodies,base.initial,forage)
 end
+
+"""Attach berries once to an existing island. Keep bodies, pasture, acorns
+and their RNG streams. Before the first ripening there is no stock. For a
+mid-season entry replay only this season's growth without prior harvests.
+Resume a joined run with its stored BerryMetabolism, never regenerate it."""
+function berry_metabolism(base::BrowseMetabolism)
+    ground=ground_forage(base.forage)
+    day=ground.vegetation.day
+    day==ground.acorns.day || throw(ArgumentError("unsynchronised island plants"))
+    patches=berry_patches(ground.world)
+    doy=mod1(day,ISLAND_YEAR.days)
+    start=BERRY_CROP.first_day<=doy<=BERRY_CROP.last_day ?
+        day-doy+BERRY_CROP.first_day-1 : day
+    for patch in values(patches)
+        patch.day=start
+    end
+    for dawn in start+1:day
+        berry_dawn!(patches,dawn)
+    end
+    berry_metabolism(base,patches)
+end
 berry_base(m::BerryMetabolism)=BrowseMetabolism(m.bodies,m.initial,m.forage.base)
 deer_forage(m::BerryMetabolism)=m.forage
 ground_forage(forage::BerryForage)=ground_forage(forage.base)
 grass_reader(forage::BerryForage)=grass_reader(forage.base)
-function prepare_forage_day!(forage::BerryForage,day)
-    prepare_forage_day!(forage.base,day)
+function prepare_forage_day!(forage::BerryForage,day;acorn_decay=nothing)
+    prepare_forage_day!(forage.base,day;acorn_decay)
     berry_dawn!(forage.patches,day)
 end
 finish_pasture_day!(pasture,forage::BerryForage)=finish_pasture_day!(pasture,forage.base)

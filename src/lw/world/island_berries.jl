@@ -1,6 +1,57 @@
-# Optional joint foraging probe. A site is a view of the island patch.
+# Joint foraging. A site is a view of the island patch.
 # Only picked portions enter the ordinary human fruit inventory.
 const ISLAND_BERRY_PICKUP=(lifetime_days=2,appearance="red_berry_cluster")
+
+function island_berry_sites!(sites,cells,production,window,obstacles,patches)
+    patches===nothing && return
+    land=window.landscape
+    cfg=ISLAND_DISTRICT
+    occupied=Set(cells)
+    # Preserve the existing site's identity if a nut fall or coastal bed
+    # already uses this cell. Deer still have access to all island patches.
+    for (i,cell) in enumerate(window.cells)
+        k=cell.world_id
+        haskey(patches,k) && !(k in occupied) || continue
+        x,z=district_center(land,i)
+        hypot((x,z).-Tuple(cfg.local_home)...)>cfg.clearing || continue
+        district_free(land,obstacles,sites,x,z,cfg.clearance,cfg.clearance) || continue
+        push!(sites,(;x,z,stock=island_portions(patches[k]),renewable=false,berry=true,
+            food_kind=RDLBody.FRUIT_FOOD,appearance=ISLAND_BERRY_PICKUP.appearance,
+            harvested_lifetime_days=ISLAND_BERRY_PICKUP.lifetime_days))
+        push!(cells,k)
+        # Ripening belongs solely to the island, not the district calendar.
+        push!(production,zeros(Int,LWGrazing.DeerHerd.ISLAND_YEAR.days))
+    end
+end
+
+function award_island_berries!(receipts,tick,k,actors,forage,ecology)
+    patch=forage.patches[k]
+    stock=patch.remaining
+    requested=ecology.berry_demand(forage,k)
+    winners=island_pickup_winners(tick,k,actors,stock,requested)
+    for actor in actors
+        status=actor in winners ? "picked_up" : "not_found"
+        push!(receipts,(;actor,cell=k,status,stock,deer_request=requested,
+            berry=true,food_kind=RDLBody.FRUIT_FOOD))
+    end
+    quantity=length(winners)*ISLAND_ACORN_PICKUP.portion
+    patch.remaining-=quantity
+    patch.picked+=quantity
+    winners
+end
+
+# Deer have already planned the mixed bite. Debit the human berry awards
+# first, then the existing nut allocator settles ALL forage exactly once.
+function allocate_island_shared!(life,batch,herd,forage)
+    if hasproperty(life,:berry_sites) && !isempty(life.berry_sites)
+        for k in collect(keys(batch.claims))
+            haskey(life.berry_sites,k) || continue
+            actors=pop!(batch.claims,k)
+            award_island_berries!(life.receipts,batch.tick,k,actors,forage,life.ecology)
+        end
+    end
+    allocate_island_acorns!(life.receipts,batch,herd,forage,life.ecology)
+end
 
 function island_berry_gathering(camp,forage,cells=sort!(collect(keys(forage.patches))))
     ground=LWGrazing.DeerHerd.ground_forage(forage)
@@ -46,17 +97,7 @@ function settle_island_berries!(g,plans,herd,forage)
                 body=g.people.bodies[a]
                 body_alive(body) && body.strain<1 && body.damage<1
             end
-            patch=g.patches[k]
-            stock=patch.remaining
-            requested=ecology.berry_demand(forage,k)
-            winners=island_pickup_winners(tick,k,actors,stock,requested)
-            for actor in actors
-                status=actor in winners ? "picked_up" : "not_found"
-                push!(g.receipts,(;actor,cell=k,status,stock,deer_request=requested))
-            end
-            quantity=length(winners)*ISLAND_ACORN_PICKUP.portion
-            patch.remaining-=quantity
-            patch.picked+=quantity
+            winners=award_island_berries!(g.receipts,tick,k,actors,forage,ecology)
             for actor in winners
                 deadline=g.foods.game.expiry_day+ISLAND_BERRY_PICKUP.lifetime_days
                 food_push!(g.foods,actor,RDLBody.FRUIT_FOOD;deadline)

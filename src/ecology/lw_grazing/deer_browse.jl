@@ -64,7 +64,8 @@ end
 deer_forage(m::BrowseMetabolism)=m.forage
 ground_forage(forage::BrowseForage)=forage.ground
 grass_reader(forage::BrowseForage)=grass_reader(forage.ground)
-prepare_forage_day!(forage::BrowseForage,day)=prepare_forage_day!(forage.ground,day)
+prepare_forage_day!(forage::BrowseForage,day;acorn_decay=nothing)=
+    prepare_forage_day!(forage.ground,day;acorn_decay)
 finish_pasture_day!(pasture,forage::BrowseForage)=finish_pasture_day!(pasture,forage.ground)
 function feeding_condition(m::BrowseMetabolism,i,normal,stag_appetite=nothing)
     feeding_condition(IslandMetabolism(m.bodies,m.initial,m.forage.ground),i,normal,stag_appetite)

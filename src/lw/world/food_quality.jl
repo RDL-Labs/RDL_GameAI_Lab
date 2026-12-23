@@ -10,9 +10,16 @@ mutable struct FoodAgeState
 end
 FoodAgeState()=FoodAgeState(false,Dict{String,Vector{Int}}(),Dict{String,Dict{NTuple{3,Int},Int}}(),Dict{Int,Int}())
 food_deadline(r,k)=k==RDLBody.SPOILED_FOOD ? typemax(Int) : r.game.expiry_day+FOOD_LIFETIME_DAYS[k]
-function food_acquisition_deadline(r,site)
+function food_acquisition_deadline(r,site,source=nothing)
     deadline=get(r.game.age.sites,site,typemax(Int))
-    deadline==typemax(Int) ? food_deadline(r,r.site_kinds[site]) : deadline
+    # Dropped items keep their original deadline. A crop can have a shorter
+    # picked life than the food kind it shares with other crops (e.g. berries).
+    deadline!=typemax(Int) && return deadline
+    lifetime=source===nothing ? nothing : get(source,:harvested_lifetime_days,nothing)
+    lifetime===nothing && return food_deadline(r,r.site_kinds[site])
+    lifetime isa Integer && !(lifetime isa Bool) && lifetime>0 ||
+        throw(ArgumentError("invalid harvested food lifetime"))
+    Base.checked_add(r.game.expiry_day,Int(lifetime))
 end
 food_inventory_deadline(r,a,i)=r.game.age.enabled ? r.game.age.inventory[a][i] : food_deadline(r,r.inventory[a][i])
 mutable struct FoodGameState

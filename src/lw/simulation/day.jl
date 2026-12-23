@@ -2251,13 +2251,13 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                         island_life_receive!(island_life,a,j)
                     if legal
                         island_life===nothing && (stock[j]-=1)
-                        if seasonal_trees && stock[j]==0 && site_food_kind(f)==RDLBody.FRUIT_FOOD
+                        if seasonal_trees && stock[j]==0 && site_food_kind(f)==RDLBody.FRUIT_FOOD && !get(f,:berry,false)
                             refresh_crowns=true
                         end
                         w.inventory[a]+=1
                         push!(cargo[a],op)
                     end
-                    legal && foods!==nothing && food_push!(foods,a,foods.site_kinds[j],get(foods.game.sites,j,2);deadline=food_acquisition_deadline(foods,j),prepared_us=get(get(foods.game.freshness,"sites",Dict()),j,-1)<0 ? nothing : foods.game.freshness["sites"][j])
+                    legal && foods!==nothing && food_push!(foods,a,foods.site_kinds[j],get(foods.game.sites,j,2);deadline=food_acquisition_deadline(foods,j,f),prepared_us=get(get(foods.game.freshness,"sites",Dict()),j,-1)<0 ? nothing : foods.game.freshness["sites"][j])
                     status=legal ? "picked_up" : "not_found"
                 elseif action in ("deposit","retrieve")
                     legal=hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25
@@ -2475,7 +2475,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
         end
         unavailable=island_life===nothing ? 0 : island_life_audit!(island_life,stock)
-        unavailable_fruit=island_life===nothing ? 0 : island_life.fruit_lost
+        unavailable_fruit=island_life===nothing ? 0 : island_life.fruit_lost +
+            (hasproperty(island_life,:berry_lost) ? island_life.berry_lost[] : 0)
         @assert shared+sum(stock)+sum(values(w.inventory))+sum(values(stores))+w.consumed+food_waste_total(foods)+unavailable==initial+replenished
         foods!==nothing && food_audit!(foods,w,stock,shared,stores;unavailable_acorns=unavailable-unavailable_fruit,unavailable_fruit)
         # In food-only scenes shells cannot move between meals. Verify the

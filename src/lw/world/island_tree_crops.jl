@@ -52,7 +52,7 @@ end
 
 # Joint sites are ordered shared acorns first, then other hand pickups. Acorn
 # patches stay a concrete vector in the per-second deer refresh loop.
-function island_life_sites(ground,cells,food,ecology)
+function island_life_sites(ground,cells,food,ecology;berry_patches=nothing)
     n=count(f->site_food_kind(f)==RDLBody.RAW_ACORN,food)
     length(cells)==length(food) && all(i->site_food_kind(food[i])==RDLBody.RAW_ACORN,1:n) ||
         throw(ArgumentError("invalid island site order"))
@@ -63,9 +63,14 @@ function island_life_sites(ground,cells,food,ecology)
     active_acorns=[i for i in 1:n if exposed[i] && island_portions(patches[i])>0]
     fruit_sites=Dict{Int,Int}()
     shellfish_sites=Dict{Int,Int}()
+    berry_sites=Dict{Int,Int}()
     for j in n+1:length(cells)
         kind=site_food_kind(food[j])
-        if kind==RDLBody.FRUIT_FOOD
+        if get(food[j],:berry,false)
+            kind==RDLBody.FRUIT_FOOD && berry_patches!==nothing && haskey(berry_patches,cells[j]) ||
+                throw(ArgumentError("berry site missing from island"))
+            berry_sites[cells[j]]=j
+        elseif kind==RDLBody.FRUIT_FOOD
             fruit_sites[cells[j]]=j
         elseif kind==RDLBody.RAW_SHELLFISH
             shellfish_sites[cells[j]]=j
@@ -73,7 +78,10 @@ function island_life_sites(ground,cells,food,ecology)
             throw(ArgumentError("unknown island pickup"))
         end
     end
-    (;patches,exposed,active_acorns,fruit_sites,shellfish_sites,shellfish_picked=Ref(0))
+    berries=[(j,berry_patches[k]) for (k,j) in berry_sites]
+    active_berries=[(j,p) for (j,p) in berries if island_portions(p)>0]
+    (;patches,exposed,active_acorns,fruit_sites,shellfish_sites,shellfish_picked=Ref(0),
+        berry_sites,berries,active_berries,berry_picked=Ref(0),berry_lost=Ref(0))
 end
 
 # Fruit and coastal beds are outside the deer ground allocator. Keep the same

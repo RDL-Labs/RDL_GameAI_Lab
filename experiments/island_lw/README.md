@@ -24,6 +24,21 @@ julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiment
 
 **残り1食分の境界検査**　ここだけ鹿の要求も指定。鹿が先に0.00625食分を食べると人の1食分には足りず、次の一口は鹿だけが取れた。残り0.9875食分は次の結実時に繰り越した。両者同時の場合、人1食分と鹿0.00625食分を要求する条件で時刻キーを4,096通り変えると、人に4,069回、鹿に27回配分された。これは要求量に比例する抽選自体の偏りで、自然状態の遭遇頻度や採取率を表さない。両方の配分結果で二重取得を検査した。
 
+<a id="berry-life"></a>
+## 結実期の木苺と人・鹿の10日間
+
+[実行用スクリプト](life_berries.jl)は6地域の島の434日末に `Deer.berry_metabolism(saved.model)` を一度だけ適用する。植生、鹿の身体・経験、ドングリの履歴はそのまま引き継ぐ。通常の `island_life_day!` と `island_life_continue!` が配置、観測、競合、摂食と日境界更新を扱う。継続時には保存した群落を再利用する。木苺を追加していない保存や独立居住区は以前の動作を保つ。
+
+```sh
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O2 --inline=yes experiments/deer_herd/island_forage.jl --zones berry-eve 434 deer-zones/day-390.jls
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O2 --inline=yes experiments/island_lw/life_berries.jl berry-eve/day-434.jls berry-life --camp=coast
+```
+
+- 年内75〜84日目。人4人、既存の初日教官研修を含む。身体、個人倉庫、睡眠などは[初日試験](life_391.jl)の設定を使う。採取の場所・時刻、鹿の位置は指定しない。木苺を教官が配る処理もない。
+- 地区の食料地点は1区画1種類。広場、障害物と重なる場所、他の食料地点として使う区画は人の木苺採取点から外す。鹿は島全体の群落を使える。人の観測には赤い房を出し、採取後は果実の食品IDで期限を2日とする。通常の果樹は5日。
+- 人側の残数は摘める整数食分。鹿が一口食べて端数になるとその分は人の帳簿で一時的に利用不能になる。島の残量には端数も保持する。木苺は果樹の生産日程から補充しない。
+- `day-*.json` の `berry_by_actor` は採取が成立した量、`berries.deer_eaten` は島全体の実摂取、`deer_at_sites` はそのうち人の採取地点で食べた量。`shared_today` は同日、`shared_total` は期間中に両者が利用した区画。`same_tick_claims` は同じ秒の要求。持ち帰りは採取の操作IDが帰着時に荷物に残ったものを1回だけ数える。初日末と最終日末に保存する。
+
 <a id="camp-selection"></a>
 ## 生活開始時の拠点選び
 

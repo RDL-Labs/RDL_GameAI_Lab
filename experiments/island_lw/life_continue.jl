@@ -46,8 +46,9 @@ function life_measure!(stats,trips,stamp,w,signatures,receipts,activity,cargo)
         r.status=="picked_up" || continue
         a=r.actor
         stats[a]["picked"]+=1;trips[a]["picked"]+=1
-        push!(stats[a]["pickups"],(;sec=stamp.local_us÷1_000_000,cell=r.cell,position=w.positions[a],
-            food_kind=get(r,:food_kind,LW.RDLBody.RAW_ACORN)))
+        pickup=(;sec=stamp.local_us÷1_000_000,cell=r.cell,position=w.positions[a],
+            food_kind=get(r,:food_kind,LW.RDLBody.RAW_ACORN))
+        push!(stats[a]["pickups"],get(r,:berry,false) ? (;pickup...,berry=true) : pickup)
     end
     for e in Iterators.reverse(activity["events"])
         e["us"]==done || break
@@ -70,8 +71,10 @@ function life_row(joined,stats,trips,prior_food,elapsed)
     entry=length(s[:daily])==1
     @assert entry || !haskey(daily,"camp_guide")
     @assert sum(m["picked"] for m in values(stats))==joined.local_food.picked-prior_food.picked
-    @assert sum(count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD,m["pickups"]) for m in values(stats))==
+    @assert sum(count(p->p.food_kind==LW.RDLBody.FRUIT_FOOD && !get(p,:berry,false),m["pickups"]) for m in values(stats))==
         joined.local_food.fruit_picked-get(prior_food,:fruit_picked,0)
+    @assert sum(count(p->get(p,:berry,false),m["pickups"]) for m in values(stats))==
+        get(joined.local_food,:berry_picked,0)-get(prior_food,:berry_picked,0)
     @assert sum(count(p->p.food_kind==LW.RDLBody.RAW_SHELLFISH,m["pickups"]) for m in values(stats))==
         joined.local_food.shellfish_picked-get(prior_food,:shellfish_picked,0)
     @assert daily["ground"]==joined.local_food.remaining

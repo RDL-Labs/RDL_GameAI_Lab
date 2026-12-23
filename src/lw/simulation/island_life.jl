@@ -1,11 +1,11 @@
 # First full human day. The heavy state and absolute cell keys stay outside
-# actor memory. Only the shared nuts debit the deer forage ledger.
+# actor memory. Shared nuts and berry patches debit the deer forage ledger.
 include("../world/island_tree_crops.jl")
 island_portions(patch)=floor(Int,patch.remaining/ISLAND_ACORN_PICKUP.portion)
 island_acorns_picked(totals)=(totals.picked-get(totals,:fruit_picked,0)-
-    get(totals,:shellfish_picked,0))*ISLAND_ACORN_PICKUP.portion
+    get(totals,:shellfish_picked,0)-get(totals,:berry_picked,0))*ISLAND_ACORN_PICKUP.portion
 
-function island_life_scene(window,ground,ecology,positions,lessons)
+function island_life_scene(window,ground,ecology,positions,lessons;berry_patches=nothing)
     land=window.landscape
     obstacles=district_obstacles(land,window;origin=(0.,0.))
     sites=NamedTuple[]
@@ -27,6 +27,7 @@ function island_life_scene(window,ground,ecology,positions,lessons)
     production=fill(zeros(Int,ecology.ISLAND_YEAR.days),length(cells))
     tree_crops=island_tree_crops!(sites,cells,production,land,ground,obstacles)
     shellfish=district_shellfish!(sites,land,obstacles;cells,production)
+    island_berry_sites!(sites,cells,production,window,obstacles,berry_patches)
     @assert allunique(cells)
     (;facilities,fire)=district_camp_features(;shellfish)
     length(positions)==length(IDS) || throw(ArgumentError("one position per person"))
@@ -97,14 +98,14 @@ function island_life_step!(life,stamp,w,food,stock,plans)
     if !life.deer_enabled
         # The island clock lives on the herd even when no deer participate.
         if claims!==nothing && !isempty(claims)
-            allocate_island_acorns!(receipts,(;tick,claims),nothing,settings.metabolism.forage,ecology)
+            allocate_island_shared!(life,(;tick,claims),nothing,settings.metabolism.forage)
         end
         herd.tick+=1
     elseif claims===nothing || isempty(claims)
         ecology.breeding_second!(run;settings...,light=stamp.illumination)
     else
         batch=(;tick,claims)
-        settle=(h,f)->allocate_island_acorns!(receipts,batch,h,f,ecology)
+        settle=(h,f)->allocate_island_shared!(life,batch,h,f)
         ecology.breeding_second!(run;settings...,light=stamp.illumination,allocate_meal! = settle)
     end
     @assert herd.tick==tick+1
@@ -121,15 +122,25 @@ function island_life_refresh!(life,stock)
         removed+=stock[j]-current
         stock[j]=current
     end
+    berry_removed=0
+    for (j,patch) in get(life,:active_berries,())
+        current=island_portions(patch)
+        @assert 0<=current<=stock[j]
+        berry_removed+=stock[j]-current
+        stock[j]=current
+    end
     for r in life.receipts
         r.status=="picked_up" || continue
         life.pending[r.actor]=r.cell
-        if get(r,:food_kind,RDLBody.RAW_ACORN)==RDLBody.RAW_ACORN
+        if get(r,:berry,false)
+            berry_removed-=1
+        elseif get(r,:food_kind,RDLBody.RAW_ACORN)==RDLBody.RAW_ACORN
             removed-=1
         end
     end
-    @assert removed>=0
-    life.unavailable[]+=removed
+    @assert removed>=0 && berry_removed>=0
+    berry_removed>0 && (life.berry_lost[]+=berry_removed)
+    life.unavailable[]+=removed+berry_removed
 end
 
 function island_life_receive!(life,actor,index)
@@ -137,7 +148,9 @@ function island_life_receive!(life,actor,index)
     delete!(life.pending,actor)
     life.picked[]+=1
     if index>length(life.patches)
-        if haskey(life.fruit_sites,life.cells[index])
+        if hasproperty(life,:berry_sites) && haskey(life.berry_sites,life.cells[index])
+            life.berry_picked[]+=1
+        elseif haskey(life.fruit_sites,life.cells[index])
             life.fruit_picked[]+=1
         else
             life.shellfish_picked[]+=1
@@ -172,8 +185,9 @@ function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazi
     progress===nothing || progress("window",window.tick*1_000_000)
     result=Ref{Any}()
     function human_day(settings,clock,joined_us)
-        (;scene,cells)=island_life_scene(window,ground,ecology,positions,lessons)
-        sites=island_life_sites(ground,cells,scene.food,ecology)
+        berry_patches=model.forage isa ecology.BerryForage ? model.forage.patches : nothing
+        (;scene,cells)=island_life_scene(window,ground,ecology,positions,lessons;berry_patches)
+        sites=island_life_sites(ground,cells,scene.food,ecology;berry_patches)
         opening=sum(f->f.stock,scene.food;init=0)
         island_life=(;run,ecology,settings,deer_enabled,joined_us,cells,sites...,opening,progress,observe_tick,
             fruit_picked=Ref(0),fruit_lost=0,
@@ -188,7 +202,8 @@ function island_life_day!(run,model;config,positions,lessons=(;),ecology=LWGrazi
         island_life_audit!(island_life,state[:stock])
         remaining=sum(state[:stock])
         local_food=(;sites=length(cells),opening,remaining,
-            fruit_picked=island_life.fruit_picked[],fruit_lost=0,shellfish_picked=island_life.shellfish_picked[],
+            fruit_picked=island_life.fruit_picked[],fruit_lost=island_life.berry_lost[],
+            berry_picked=island_life.berry_picked[],shellfish_picked=island_life.shellfish_picked[],
             picked=island_life.picked[],unavailable=island_life.unavailable[])
         result[]=(;input,simulation,summary,state,cells,local_food,deer_seconds=island_life.nearby[])
         island_acorns_picked(local_food)
@@ -200,7 +215,7 @@ end
 # Keep site indices stable for the human map. Dawn ageing, snow and later
 # exposure change the count of accessible whole portions, never the physical
 # stock. The island's fractional ledger is charged only for actual pickups.
-function island_life_dawn!(state,prior,patches,exposed;land=nothing,day=nothing)
+function island_life_dawn!(state,prior,patches,exposed;land=nothing,day=nothing,berries=())
     stock=state[:stock]
     @assert length(stock)==prior.sites && length(patches)==length(exposed)<=length(stock)
     @assert sum(stock)==prior.remaining==prior.opening-prior.picked-prior.unavailable
@@ -213,7 +228,18 @@ function island_life_dawn!(state,prior,patches,exposed;land=nothing,day=nothing)
     end
     state[:foods].added[RDLBody.RAW_ACORN]+=gained
     fruit_lost=get(prior,:fruit_lost,0)
+    for (j,patch) in berries
+        visible=island_portions(patch)
+        added=max(0,visible-stock[j])
+        removed=max(0,stock[j]-visible)
+        gained+=added
+        lost+=removed
+        fruit_lost+=removed
+        state[:foods].added[RDLBody.FRUIT_FOOD]+=added
+        stock[j]=visible
+    end
     for j in length(patches)+1:length(stock)
+        !isempty(berries) && get(state[:food][j],:berry,false) && continue
         d=mod1(day,length(land.production[j]))
         kind=state[:foods].site_kinds[j]
         if kind==RDLBody.FRUIT_FOOD && d==TREE_CROP.fruit_end_day+1
@@ -276,8 +302,10 @@ function island_life_continue!(joined,input;ecology=LWGrazing.DeerHerd,progress=
     previous=get(joined,:previous,Dict{Int,NamedTuple}())
     updated=Ref{Any}()
     function human_day(settings,clock,joined_us)
-        sites=island_life_sites(ground,cells,input.scene.food,ecology)
-        dawn=island_life_dawn!(joined.state,local_food,sites.patches,sites.exposed;land=input.scene.landscape,day)
+        berry_patches=model.forage isa ecology.BerryForage ? model.forage.patches : nothing
+        sites=island_life_sites(ground,cells,input.scene.food,ecology;berry_patches)
+        dawn=island_life_dawn!(joined.state,local_food,sites.patches,sites.exposed;
+            land=input.scene.landscape,day,berries=sites.berries)
         life=(;run,ecology,settings,deer_enabled,joined_us,cells,sites...,opening=dawn.opening,
             fruit_picked=Ref(get(local_food,:fruit_picked,0)),fruit_lost=dawn.fruit_lost,
             progress,observe_tick,phase_boundaries=clock.phase_boundaries_us,previous,
@@ -289,7 +317,8 @@ function island_life_continue!(joined,input;ecology=LWGrazing.DeerHerd,progress=
         @assert length(state[:daily])==elapsed+1 && state[:w]===joined.state[:w]
         island_life_audit!(life,state[:stock])
         totals=(;sites=length(cells),opening=dawn.opening,remaining=sum(state[:stock]),
-            fruit_picked=life.fruit_picked[],fruit_lost=life.fruit_lost,
+            fruit_picked=life.fruit_picked[],fruit_lost=life.fruit_lost+life.berry_lost[],
+            berry_picked=get(local_food,:berry_picked,0)+life.berry_picked[],
             shellfish_picked=get(local_food,:shellfish_picked,0)+life.shellfish_picked[],
             picked=life.picked[],unavailable=life.unavailable[])
         updated[]=(;state,local_food=totals,deer_seconds=life.nearby[],dawn)
