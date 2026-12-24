@@ -41,6 +41,11 @@ function shellfish_report(dir)
     end
     private_run=input.config.stores=="personal" &&
         !get(input.scene,:item_exchange,get(input.scene,:incidental_items,false))
+    # Replay only the observed world's bed stock. This is not a claim that
+    # an actor knew the count, saw every bed, or could gather the remainder.
+    beds=findall(f->get(f,:shellfish_bed,false),input.scene.food)
+    bed_at=Dict(saved.cells[j]=>j for j in beds)
+    stock=Dict(j=>input.scene.food[j].stock for j in beds)
     total=0
     daily=map(eachindex(history)) do i
         row=readrow("day-$(done.firstday+i-1).json")
@@ -81,15 +86,30 @@ function shellfish_report(dir)
         # Detect incomplete capped meal histories or unexpected supply/uses.
         @assert sum(p->p.meals,values(people))==eaten
         @assert picked==eaten+expired_raw+expired_cooked
+        if i>1
+            for j in beds
+                calendar=input.scene.landscape.production[j]
+                stock[j]=min(LW.ISLAND_DISTRICT.shellfish_stock,stock[j]+calendar[mod1(row.day,length(calendar))])
+            end
+        end
+        pickups=sort!([(p.sec,a,bed_at[p.cell]) for a in LW.IDS for p in row.people[a].pickups
+                       if p.food_kind==raw])
+        harvested=unique(last.(pickups))
+        available=sum(j->stock[j],harvested;init=0)
+        for (_,_,j) in pickups
+            @assert stock[j]>0
+            stock[j]-=1
+        end
+        harvested_beds=[(;cell=saved.cells[j],remaining=stock[j]) for j in harvested]
         total+=picked
         @assert total==row.local_food.shellfish_picked
         remaining=current["initial"][raw]+current["added"][raw]-total
-        @assert remaining>=0
+        @assert remaining==sum(values(stock))
         (;row.day,picked,eaten,expired_raw,expired_cooked,people,opening=remaining+picked,
+          available_at_harvested_beds=available,harvested_beds,
           replenished=increment("added",raw),remaining,row.elapsed_s)
     end
-    beds=findall(f->get(f,:shellfish_bed,false),input.scene.food)
-    @assert last(daily).remaining==sum(saved.state[:stock][beds])
+    @assert all(j->stock[j]==saved.state[:stock][j],beds)
     (;done.source_sha,done.input_sha,done.wall_s,done.save_s,transfers,
       overall=shellfish_period(daily),periods=map(shellfish_period,Iterators.partition(daily,10)),daily)
 end
