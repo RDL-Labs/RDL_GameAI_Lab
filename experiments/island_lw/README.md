@@ -39,6 +39,21 @@ julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O2 --inline=y
 - 人側の残数は摘める整数食分。鹿が一口食べて端数になるとその分は人の帳簿で一時的に利用不能になる。島の残量には端数も保持する。木苺は果樹の生産日程から補充しない。
 - `day-*.json` の `berry_by_actor` は採取が成立した量、`berries.deer_eaten` は島全体の実摂取、`deer_at_sites` はそのうち人の採取地点で食べた量。`shared_today` は同日、`shared_total` は期間中に両者が利用した区画。`same_tick_claims` は同じ秒の要求。持ち帰りは採取の操作IDが帰着時に荷物に残ったものを1回だけ数える。初日末と最終日末に保存する。
 
+### 同じ初期状態からの期間指定と貝の収支
+
+`--days` を省略すると10日。季節島と人の共通時計で再開を照合できる1〜179日を指定できる。30日なら島の435〜464日目にあたる。新しい出力先を指定し、比較元の10日間も同じ集計で読み直せる。
+
+```sh
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O2 --inline=yes experiments/island_lw/life_berries.jl berry-eve/day-434.jls coast30 --camp=coast --days=30
+julia --startup-file=no --threads=1,0 --project=. experiments/island_lw/life_shellfish_report.jl coast30 coast30-shellfish.json
+```
+
+[貝の集計](life_shellfish_report.jl)は採取、食事、日境界での生貝・焼き貝の腐敗を日別、10日ごと、全期間で照合する。腐敗率は期間の腐敗数合計を採取数合計で割り、採取0個の期間は未定義。貝は焼いてもその日のうちに食べ切る必要がある。教官の試食には貝が含まれない。
+
+- `day-*.json` の `shellfish.before_expiry` は継続日の最後の操作後、期限処理前に各自の手持ちと個人倉庫に残った貝。初日はこの観測がない。旧10日記録などで観測がない場合、個人倉庫で貝の移転がない条件に限り採取と食事の差から個人別の腐敗を推定する。
+- `people` の `learned` は当日に本人が変化から推定した損失個数、`retention` は生貝が翌日も使えるという主観的見込み。日末に腐っても本人の認識は翌日以降になり得る。廃棄日は腐敗日と分ける。
+- 地区で採取可能な貝の残数、採取した延べ人日、腐敗のあった人日も確認する。採取機会が減った場合、腐敗数の低下だけでは行動の改善を判定できない。
+
 ### 東海岸の435〜444日目
 
 [日別集計と個体別の結果](life_berries_435_444.json)は実装 `05a54e7a` と同じ実行コードを使用。島は4,096四方、東海岸の拠点は (1748, 86)、人4人、鹿12頭。年内75〜84日目に通常の果樹から採れる熟果はまだない。初日の教官の試食は採取数に入れない。
