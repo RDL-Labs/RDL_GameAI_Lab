@@ -28,11 +28,11 @@ end
 and their RNG streams. Before the first ripening there is no stock. For a
 mid-season entry replay only this season's growth without prior harvests.
 Resume a joined run with its stored BerryMetabolism, never regenerate it."""
-function berry_metabolism(base::BrowseMetabolism)
+function berry_metabolism(base::BrowseMetabolism;edge_fraction::Real=BERRY_CROP.edge_fraction)
     ground=ground_forage(base.forage)
     day=ground.vegetation.day
     day==ground.acorns.day || throw(ArgumentError("unsynchronised island plants"))
-    patches=berry_patches(ground.world)
+    patches=berry_patches(ground.world;edge_fraction)
     doy=mod1(day,ISLAND_YEAR.days)
     start=BERRY_CROP.first_day<=doy<=BERRY_CROP.last_day ?
         day-doy+BERRY_CROP.first_day-1 : day

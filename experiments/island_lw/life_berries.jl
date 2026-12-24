@@ -23,7 +23,8 @@ function berry_day_summary(joined,input,prior_eaten,berry_receipts)
       same_tick_claims=count(r->r.deer_request>0,berry_receipts))
 end
 
-function berry_life(source,output;anchor=SUMMER_CAMPS.coast,days::Int=10)
+function berry_life(source,output;anchor=SUMMER_CAMPS.coast,days::Int=10,
+                    edge_fraction::Real=Deer.BERRY_CROP.edge_fraction)
     0<days<180 || throw(ArgumentError("island life requires 1–179 days"))
     ispath(output) && error("choose a new output directory")
     wall_start=time_ns()
@@ -32,12 +33,12 @@ function berry_life(source,output;anchor=SUMMER_CAMPS.coast,days::Int=10)
     @assert prior.version==VERSION && prior.layout==:zones && prior.whole_herd
     firstday=prior.run.elapsed+1
     @assert mod1(firstday,Deer.ISLAND_YEAR.days)==Deer.BERRY_CROP.first_day
-    saved=merge(prior,(model=Deer.berry_metabolism(prior.model),))
+    saved=merge(prior,(model=Deer.berry_metabolism(prior.model;edge_fraction),))
     patches=saved.model.forage.patches
     mkpath(output)
     header=(;source_sha,firstday,days,anchor,deer_enabled=true,actors=LW.IDS,
         config=LIFE_CONFIG,lessons=LIFE_COURSE,positions=LIFE_STARTS,
-        crop=Deer.BERRY_CROP,patches=length(patches))
+        crop=merge(Deer.BERRY_CROP,(;edge_fraction)),patches=length(patches))
     println("Shared berries | ",header," | no scripted gathering or deer placement")
     flush(stdout)
     life_write(joinpath(output,"started.json"),header)
@@ -151,11 +152,14 @@ function berry_shellfish_day(joined,before_expiry)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    length(ARGS)>=2 || error("life_berries.jl BERRY_EVE_JLS NEW_OUTPUT [--camp=coast|east|X,Z] [--days=10]")
+    length(ARGS)>=2 || error("life_berries.jl BERRY_EVE_JLS NEW_OUTPUT [--camp=coast|east|X,Z] [--days=10] [--berry-edge-fraction=0.125]")
     duration=filter(arg->startswith(arg,"--days="),ARGS[3:end])
     days=isempty(duration) ? 10 : parse(Int,chopprefix(only(duration),"--days="))
-    remaining=filter(arg->!startswith(arg,"--days="),ARGS[3:end])
+    density=filter(arg->startswith(arg,"--berry-edge-fraction="),ARGS[3:end])
+    edge_fraction=isempty(density) ? Deer.BERRY_CROP.edge_fraction :
+        parse(Float64,chopprefix(only(density),"--berry-edge-fraction="))
+    remaining=filter(arg->!startswith(arg,"--days=") && !startswith(arg,"--berry-edge-fraction="),ARGS[3:end])
     options=summer_options(isempty(remaining) ? ["--camp=coast"] : remaining)
     options.deer_enabled || error("the shared berry experiment requires deer")
-    berry_life(ARGS[1],ARGS[2];anchor=options.anchor,days)
+    berry_life(ARGS[1],ARGS[2];anchor=options.anchor,days,edge_fraction)
 end

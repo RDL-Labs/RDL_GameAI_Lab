@@ -21,13 +21,15 @@ function berry_edge(w,k)
     end
 end
 
-function berry_patches(w,cells=eachindex(w.material);seed=BERRY_CROP.seed)
+function berry_patches(w,cells=eachindex(w.material);seed=BERRY_CROP.seed,
+                       edge_fraction::Real=BERRY_CROP.edge_fraction)
+    0<=edge_fraction<=1 || throw(ArgumentError("berry edge fraction must be in [0, 1]"))
     patches=Dict{Int,BerryPatch}()
     for k in cells
         berry_edge(w,k) || continue
         # A district and an overlapping window must generate the same patch.
         rng=Xoshiro(UInt64[seed,k])
-        rand(rng)<BERRY_CROP.edge_fraction || continue
+        rand(rng)<edge_fraction || continue
         patches[k]=BerryPatch(phase=rand(rng,0:BERRY_CROP.interval-1))
     end
     patches
