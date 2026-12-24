@@ -2,6 +2,22 @@
 
 [季節島をLW本体にして人間を途中参加させる計画](../../docs/design/LW_Seasonal_Island_Integration_Plan_20261219.md)の[段階5](#life-391)、[段階4](#journey)、[段階3](#shared-acorns)、[段階2](#encounters)、[段階1](#clock-391)、[段階0](#window-390)、比較用の[独立した居住区](#standalone)を記録する。
 
+<a id="ordinary-humans"></a>
+## 東海岸で人間の移動・認知・身体・生活計画を比較する
+
+[木苺の実験](life_berries.jl)の参加初日に [人間設定](life_human_profile.jl) を選ぶ。既定は `island`。同じ島の434日末から、未経験の4人をそれぞれ別の出力先で開始する。島の初期状態の作り方は[結実期の実験](#berry-life)を参照。
+
+```sh
+julia --startup-file=no --project=. experiments/island_lw/life_human_profile_checks.jl
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O2 --inline=yes experiments/island_lw/life_berries.jl berry-eve/day-434.jls berries-island --camp=coast --days=10 --berry-edge-fraction=0.50 --human-profile=island
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O2 --inline=yes experiments/island_lw/life_berries.jl berry-eve/day-434.jls berries-ordinary --camp=coast --days=10 --berry-edge-fraction=0.50 --human-profile=ordinary
+```
+
+- **共通条件**　鹿あり、同じ4人と初期位置、同じ時計・地形・採取地点。人のMBは新規。自動補給と地面への荷物の投棄は無効。食料は島の季節変化と共通在庫を使う。初日の試食と加工実演、三栄養素、MB睡眠、食料要求と応答を維持し、交渉や語彙研修は追加しない。
+- **ordinary**　[従来の4人版](../fishing/inputs/shared-rod-20261207.json)から、目的と往路の目印、関係勾配、遠方の観測、移動継続、到着モード、個体別感度、食料不安、活動量、予測可能性、日次計画などを選んで戻す。現行のMB探索、視認した食料の記憶、摂食と腐敗の予測は両条件で利用する。MB睡眠が有効なため旧来の睡眠行動補正と保守は両条件で停止する。
+- **暫定固定**　ordinaryでは教官の拠点引率・見学と場所MBの初回報酬を外し、従来の日次持ち帰り・自宅待機・焚火周辺の休息を有効化。日次持ち帰りは自分で採取した食料を拠点に運ぶ計画で、配給は発生しない。
+- **比較方法**　日別JSONの `picked` は受領した採取数、`after_pickup` は採取があった外出からの帰還回数、`carried_back` は帰還時の採取品の数、`unloaded_units` は荷下ろし数。単なる拠点境界の通過も含む `returns` と分ける。日別 `elapsed_s` は保存を除き、初日にコンパイルを含む。設定をまとめて変えるので単一機能の効果は分離できない。
+
 <a id="berries"></a>
 ## 林縁の木苺を人と鹿で採る局所試験
 

@@ -24,10 +24,11 @@ function summer_options(args)
     (;anchor,deer_enabled=iszero(disabled))
 end
 
-function summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled=true,anchor=SUMMER_CAMPS.east)
+function summer_entry(saved,source_sha,output,progress,observe_tick;deer_enabled=true,anchor=SUMMER_CAMPS.east,
+                      config=LIFE_CONFIG,lessons=LIFE_COURSE)
     (;run,model,acorn_decay,whole_herd,place_checks)=saved
-    result=LW.island_life_day!(run,model;config=LIFE_CONFIG,positions=LIFE_STARTS,anchor,
-        lessons=LIFE_COURSE,ecology=Deer,acorn_decay,whole_herd,place_checks,progress,observe_tick,deer_enabled)
+    result=LW.island_life_day!(run,model;config,positions=LIFE_STARTS,anchor,
+        lessons,ecology=Deer,acorn_decay,whole_herd,place_checks,progress,observe_tick,deer_enabled)
     (;island,input,state,cells,local_food,deer_seconds)=result
     path=joinpath(output,"input.json")
     life_write(path,input)

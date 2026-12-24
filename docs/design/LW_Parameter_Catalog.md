@@ -1,5 +1,11 @@
 # 数値設定の配置と意味
 
+## 季節島で選べる従来の4人設定
+
+[island_human_profile](../../experiments/island_lw/life_human_profile.jl) の `ordinary` は、[通常LWの入力](../../experiments/fishing/inputs/shared-rod-20261207.json)にある認知側の設定値を再現する。
+遅延・停滞・消費超過・矛盾の感度はA・Bが各0.5、C・Dが各1.0。移動継続で遠方の方位を使う距離設定は30。いずれも実験開始時の値で、島の地形や資源量の係数には使わない。
+初期設定 `island` では全員が既定感度1.0で、この移動継続を使わない。[対応検査](../../experiments/island_lw/life_human_profile_checks.jl)で旧入力との一致を調べる。
+
 ## 採取継続と実食量の見込み
 
 [HARVEST_INTAKE_RULES](../../src/lw/parameters.jl) は[採取後の判断](../../src/lw/decision/harvest_intake.jl)で使う認知側の暫定値。
