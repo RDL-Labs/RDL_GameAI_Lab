@@ -1,4 +1,9 @@
 # Owner-side cognition settings. Separate from physical ability in body/parameters.
+if !isdefined(@__MODULE__, :HARVEST_INTAKE_RULES)
+    # 採取後の本人の見込み。帰路の手掛かりがない場合は既存の加工見込みと同じ秒数。
+    # 実食量の残差は1日1標本、時間見込みと同じ暫定学習率。履歴は判断回数で制限する。
+    const HARVEST_INTAKE_RULES=(unknown_return_seconds=128.,history_limit=64,learning_rate=.2)
+end
 if !isdefined(@__MODULE__, :FOOD_SIGHTING_RULES)
     # 視認のみの場所に対する暫定の確信度。再視認を採取成功として積み増さない。
     const FOOD_SIGHTING_RULES=(confidence=.5,)

@@ -200,14 +200,14 @@ const FOOD_RETENTION_PRIOR=Dict("red_round_fruit"=>.9,"red_flesh"=>.7,"brown_cap
     "ridged_shell"=>.5,"roasted_shellfish"=>.5)
 
 # One shared meal budget for all foods, rather than one whole budget per kind.
-function food_expiry_forecast(map,body,gut;now=nothing,day_us=nothing,delay_seconds=0.)
+function food_expiry_forecast(map,body,gut;now=nothing,day_us=nothing,delay_seconds=0.,fallback_rate=nothing)
     clock=map===nothing ? (now=0,day_us=17_280_000_000) : get(map,"food_clock",(now=0,day_us=17_280_000_000))
     now=now===nothing ? clock.now : now;day_us=day_us===nothing ? clock.day_us : day_us
     remaining=max(0.,(day_us-mod(now,day_us))/1e6-delay_seconds)
     security=map===nothing ? nothing : get(map,"food_security",nothing)
     rate=security===nothing ? nothing : get(security,"rate",nothing)
     meal_energy=RDLBody.meal_energy(gut)
-    rate=rate===nothing ? meal_energy/(day_us/1e6) : rate
+    rate=rate===nothing ? something(fallback_rate,meal_energy/(day_us/1e6)) : rate
     capacity=max(0.,(body_food_gap(body)+remaining*rate)/meal_energy-(gut===nothing ? 0. : gut.gut))
     D("capacity"=>capacity,"risk"=>[1-food_storage_survival(map,k,1) for k in RDLBody.FOOD_KIND_IDS],
       "remaining_seconds"=>remaining,"urgency"=>1-remaining/(day_us/1e6),"us"=>now)

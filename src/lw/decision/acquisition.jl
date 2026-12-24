@@ -174,7 +174,7 @@ function acquisition_value(map,method,site,seconds,uncertainty,anxiety;yield_uni
   method_repulsion=method_repulsion,urgency=urgency)
 end
 function acquisition_preparation_seconds(kind,home)
- RDLBody.FOOD_PROCESS_OUTPUT[kind]==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? 128. : mb_travel_seconds(home["distance"]))
+ RDLBody.FOOD_PROCESS_OUTPUT[kind]==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? HARVEST_INTAKE_RULES.unknown_return_seconds : mb_travel_seconds(home["distance"]))
 end
 function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true)
  s=get!(acquisition_state,map,"acquisition")

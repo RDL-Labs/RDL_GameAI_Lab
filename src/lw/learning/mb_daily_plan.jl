@@ -163,7 +163,7 @@ function mb_daily_evidence(s,move,reserve,strain,now)
     D("mode"=>"known_food","source"=>"remembered_route","confidence"=>get(p,"mb_recognition_confidence",.5),
       "seconds"=>Float64(get(p,"mb_depth",128)),"candidate"=>p,"site_ref"=>get(p,"food_ref",nothing))
 end
-function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_us;replenishing=false,return_hint=false)
+function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_us;replenishing=false,return_hint=false,intake_context=nothing)
     state=s["daily_plan"];a=state["active"]
     discovered_source=false
     for row in get(move,"visible",Any[])
@@ -204,6 +204,8 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         rate=get(get(s["parent_mb"],"resources",D()),"metabolic_rate",0.)
         food_score=hunger_relief_score(hunger,reserve,food["seconds"],food["energy"]+rate*food["seconds"],evidence["confidence"])
         home_score=hunger_relief_score(hunger,reserve,back["seconds"],back["energy"]+rate*back["seconds"],known)+log1p(max(0,stock))
+        intake=intake_context===nothing ? nothing : harvest_daily_intake!(s,intake_context,now,day_us,back["seconds"],food["seconds"])
+        intake!==nothing && (food_score-=intake["continue_penalty"])
         candidates=[D("method"=>"eat_via_food","priority"=>food_score),D("method"=>"eat_via_home","priority"=>home_score)]
         loop=BasicLoop("hunger-relief";probabilistic=true);loop.H=hunger["H"]
         probabilities=method_distribution(loop,candidates)
@@ -212,6 +214,7 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         hunger_expect!(hunger,selected_home ? "home" : "food",now,reserve,chosen["seconds"],chosen["energy"]+rate*chosen["seconds"])
         hunger["closed_choice"]=D("plan_started_us"=>a["started_us"],"next_us"=>now+HUNGER_FORECAST_RULES.review_us,"home"=>selected_home)
         mb_daily_log!(state["decisions"],D("us"=>now,"scope"=>"hunger_after_delivery","return_probability"=>probabilities[2],"H"=>hunger["H"],"candidates"=>candidates,"observed_home_stock"=>stock))
+        intake!==nothing && (last(state["decisions"])["intake"]=intake)
         return selected_home
     end
     for ref in get(move,"empty_food_sites",Int[])
@@ -285,6 +288,8 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         continue_score+=hunger_relief_score(hunger,reserve,food["seconds"],food["energy"]+rate*food["seconds"],evidence["confidence"])
         return_score+=hunger_relief_score(hunger,reserve,back["seconds"],back["energy"]+rate*back["seconds"],max(inventory,get(hunger,"home_stock",0))>0 ? 1. : 0.)
     end
+    intake=intake_context===nothing ? nothing : harvest_daily_intake!(s,intake_context,now,day_us,back["seconds"],food["seconds"])
+    intake!==nothing && (continue_score-=intake["continue_penalty"])
     loop=BasicLoop("daily-provisions";probabilistic=true)
     loop.rng=state["rng"]
     time_band=get!(() -> time_forecast(forecast["seconds"]),forecast,"time_forecast")
@@ -317,6 +322,7 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         "available_seconds"=>remaining,"food_source"=>evidence["source"],"return_known"=>home!==nothing || chain!==nothing)
     mb_daily_log!(state["decisions"],D("us"=>now,"review_reason"=>execution_reason,"stage"=>stage,"strategy"=>a["strategy"],"plan_started_us"=>a["plan_started_us"],"plan_epoch"=>a["plan_epoch"],"confidence"=>evidence["confidence"],
         "return_probability"=>probabilities[2],"H"=>loop.H,"forecast_seconds"=>forecast["seconds"],"estimate"=>copy(a["remaining_estimate"])))
+    intake!==nothing && (last(state["decisions"])["intake"]=intake)
     choice=="home"
 end
 function mb_daily_result!(s,plan,status,now,energy,amount;acquired_source=nothing,delivered_sources=String[])

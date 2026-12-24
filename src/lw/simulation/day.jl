@@ -93,6 +93,7 @@ include(joinpath(@__DIR__, "../decision/fishing.jl"))
 include(joinpath(@__DIR__, "../decision/task_focus.jl"))
 include(joinpath(@__DIR__, "../perception/wildlife.jl"))
 include(joinpath(@__DIR__, "../decision/acquisition.jl"))
+include(joinpath(@__DIR__, "../decision/harvest_intake.jl"))
 include(joinpath(@__DIR__, "../decision/prediction_result.jl"))
 include(joinpath(@__DIR__, "../decision/incidental_items.jl"))
 include(joinpath(@__DIR__, "../decision/trade_necessity.jl"))
@@ -359,6 +360,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     check(food_desire isa Bool && (!food_desire || (mb_simulation && basic_loop && get(spec,:typed_food,false))),"food_desire_requires_typed_mb")
     check(food_processing_enabled isa Bool,"food_processing_must_be_bool")
     check(get(spec,:food_owned_outlook,true) isa Bool,"food_owned_outlook_must_be_bool")
+    check(get(spec,:harvest_intake_forecast,true) isa Bool,"harvest_intake_forecast_must_be_bool")
     post_return_idle=get(spec,:post_return_idle,false)
     post_return_meal=get(spec,:post_return_meal,false)
     house_idle_enabled=get(spec,:personal_house_idle,false)
@@ -517,6 +519,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     # Exploration and gathering also produce acquisition evidence on maps
     # without fishing sites. Use the same scope for selection and feedback.
     acquisition_enabled=mb_simulation && !acorn_quest
+    harvest_intake_enabled=acquisition_enabled && foods!==nothing && get(spec,:harvest_intake_forecast,true)
     check(!fishing_training || (fishing_enabled && !acorn_quest && !shared_stores),"fishing_training_requires_site_and_separate_personal_training")
     if fishing_training
         for a in IDS
@@ -1304,8 +1307,11 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     returning=true # Existing night rest, do not start a new day goal while asleep.
                 else
                     provision_stay=provision_enabled && food_provision_stay!(mb_maps[a],get(mb_maps[a],"food_security",nothing),at_home,now,clock.day_us)
+                    intake_context=harvest_intake_enabled && w.inventory[a]>0 && !at_home ?
+                        (held=foods.inventory[a],targets=food_targets,body=w.bodies[a],
+                         gut=guts===nothing ? nothing : guts[a],processing=food_processing_enabled) : nothing
                     returning=provision_stay ? true : mb_daily_request!(mb_maps[a],moves[a],home,at_home,w.inventory[a],
-                        body_energy(w.bodies[a]),w.bodies[a].strain,now,clock.day_us;replenishing=replenishing,return_hint=returning)
+                        body_energy(w.bodies[a]),w.bodies[a].strain,now,clock.day_us;replenishing=replenishing,return_hint=returning,intake_context)
                 end
             end
             # Forecast shortage can redirect the purpose before hunger, never force a meal.
@@ -1313,6 +1319,13 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 pressure=food_anxiety(food_security(relations[a]))
                 probabilities=method_distribution(loops[a]["food"],Any[D("method"=>"security_explore","priority"=>log(pressure)),D("method"=>"security_continue","priority"=>0.)])
                 rand(loops[a]["food"].rng)<probabilities[1] && (returning=false)
+            end
+            # Compare only while the current purpose still permits gathering.
+            # A general shortage redirect cannot redraw the same intake decision.
+            if harvest_intake_enabled && !daily_delivery_enabled && !observing && !fishing_lesson_active && !returning
+                returning=harvest_intake_request!(mb_maps[a],foods.inventory[a],food_targets,
+                    w.bodies[a],guts===nothing ? nothing : guts[a],home,now,clock.day_us;
+                    processing=food_processing_enabled)
             end
             if acorn_quest && !observing && !(quest_release && configured_acorn_quest_released(mb_maps[a]["training_quest"],now,clock.day_us))
                 quest_return=configured_acorn_quest_request!(mb_maps[a]["training_quest"],
@@ -2288,6 +2301,11 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     elseif legal && (shared_stores ? shared : stores[a])>0 &&
                             food_can_retrieve(foods,a,shared_stores,get(plan,"food_kind",0))
                         foods!==nothing && food_retrieve!(foods,a,shared_stores,guts===nothing ? nothing : guts[a],body_energy(w.bodies[a]);kind=get(plan,"food_kind",0),quality=get(plan,"food_quality",0))
+                        # A retrieved portion has moved. Do not also count it as
+                        # remembered stock on departure before the next poll.
+                        harvest_intake_enabled && food_condition_observe!(mb_maps[a],foods.inventory[a],
+                            shared_stores ? foods.shared : foods.personal[a],true,now,clock.day_us;
+                            foods,actor=a,shared_stores,force=true,reschedule=false,evidence="after_retrieve")
                         if shared_stores
                             shared-=1;storage_stats["taken"]+=1
                         else
@@ -2426,6 +2444,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             if acquisition_enabled && !(fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]) && !configured_fishing_tool_blocked(mb_maps[a]))
                 acquisition=get(get(mb_maps[a],"acquisition",D()),"choice",nothing)
                 if acquisition!==nothing && get(plan,"purpose_family",nothing)=="food" && (!(action in ("fish","pickup")) || get(plan,"food_ref",nothing)==acquisition["ref"]) && action in ("fish","pickup","walk","run","scan") && status!="fishing_tool_missing"
+                    harvest_intake_enabled && status=="picked_up" && action in ("fish","pickup") &&
+                        harvest_intake_pickup!(mb_maps[a],a,choice_seed,now;
+                            gut=guts===nothing ? nothing : guts[a],day_us=clock.day_us)
                     acquisition_result!(mb_maps[a],acquisition["technique"],acquisition["ref"],get(acquisition,"acquire_seconds",acquisition["seconds"]),1.,status=="picked_up";sensitivity=mb_maps[a]["sensitivity"]["delay"],now,
                         energy=body_energy(repetition_before)-body_energy(w.bodies[a]))
                     if action=="fish" && status=="fishing_unavailable"
@@ -2439,6 +2460,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     acquisition_finish!(mb_maps[a],"interrupted","tool_missing")
                 end
             end
+            harvest_intake_enabled && action=="deposit" && status=="performed" && harvest_intake_unloaded!(mb_maps[a])
             daily_delivery_enabled && !get(plan,"learning_parent",false) && mb_daily_result!(mb_maps[a],plan,status,now,
                 body_energy(repetition_before)-body_energy(w.bodies[a]),daily_cargo_before;
                 acquired_source=isempty(cargo[a]) ? nothing : last(cargo[a]),delivered_sources=delivered)
@@ -2503,6 +2525,11 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         predictability_diagnostics && predictability_activity_tick!(storage_stats["predictability_activity"],w.positions,spec.home,camp_radius,
             w.inventory,plans,phase,now,clock.day_us;collapsed=collapsed_ids,sleeping=sleeping_ids,paused=paused_ids,house_paused=house_paused_ids,focused=focused_ids)
         if tick_time.closes_day
+            if harvest_intake_enabled
+                for a in IDS
+                    harvest_intake_close!(mb_maps[a],guts===nothing ? nothing : guts[a],now+1_000_000)
+                end
+            end
             if processing_teaching && tick_time.first_day
                 configured_processing_teacher_close!(processing_teacher,now+1_000_000)
                 foreach(a->configured_processing_teaching_interrupt!(mb_maps[a],loops[a]["observed_processing"],now+1_000_000,"day_ended";close=true),IDS)
