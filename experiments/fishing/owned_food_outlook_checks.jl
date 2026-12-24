@@ -129,3 +129,44 @@ end
     empty_forecast=owned_forecast(empty)
     @test isempty(empty_forecast["rows"]) && empty_forecast["expected_waste"]==0
 end
+
+@testset "untasted food has a provisional opportunity cost, never invented nutrition" begin
+    raw=LW.RDLBody.RAW_SHELLFISH
+    cooked=LW.RDLBody.COOKED_SHELLFISH
+    fruit=LW.RDLBody.FRUIT_FOOD
+    f=owned_fixture(known=false,held=(fruit,raw,raw,raw,raw),stored_raw=0)
+    LW.food_remember_taste!(f.map,fruit,2,1.,0)
+    f.map["food_taste_experiences"][LW.food_taste_key(fruit,2)]["composition"]=(1.,0.,0.)
+    kitchen=[(id=1,x=0.,z=0.,work_radius=2.,processing_kinds=[raw])]
+    f.map["food_clock"]=(now=OWNED_DAY_US÷4,day_us=OWNED_DAY_US)
+    outlook()=owned_forecast(f;facilities=kitchen,now=OWNED_DAY_US÷4)
+    initial=outlook()
+    @test initial["capacity"]≈.75
+    @test isnothing(initial["loss_units"][raw])
+    @test isnothing(initial["expected_loss"])
+    shell=LW.owned_food_consumption_delta(initial,raw)
+    @test shell["known_loss_relief"]==0
+    @test shell["provisional_loss_relief"]≈.5*(1-.75)
+    @test shell["estimated_loss_relief"]≈.125
+    @test isnothing(shell["loss_relief"])
+    other=LW.owned_food_consumption_delta(initial,fruit)
+    @test other["provisional_loss_relief"]≈-.5*.75
+    @test other["estimated_loss_relief"]≈.1-.5*.75
+    menu=LW.food_desire_candidates(f.map,f.foods,OWNED_ACTOR,nothing,LW.body_energy(f.body),
+        true,f.stock,kitchen,(0.,0.);owned_outlook=initial)
+    @test only(c for c in menu if get(c,"raw_kind",0)==raw)["expiry_relief"]≈.125
+    @test isnothing(LW.food_storage_loss_forecast(f.map,raw))
+    # A visibly deteriorated fruit can still displace an unknown shellfish.
+    f.map["food_conditions"]=LW.food_condition_state()
+    f.map["food_conditions"]["visual_conditions"]=LW.D(string(fruit)=>LW.D("condition"=>1.))
+    older=LW.owned_food_consumption_delta(outlook(),raw)
+    @test older["known_loss_relief"]≈-.55*.75
+    @test older["estimated_loss_relief"]≈.5-.55*.75
+    # Replace the prior, do not add it on top of learned evidence.
+    LW.food_remember_taste!(f.map,cooked,2,.7,0)
+    f.map["food_taste_experiences"][LW.food_taste_key(cooked,2)]["composition"]=(.5,.5,.25)
+    learned=LW.owned_food_consumption_delta(outlook(),raw)
+    @test learned["provisional_loss_relief"]==0
+    @test learned["estimated_loss_relief"]≈1.25*.5-.55*.75
+    @test learned["estimated_loss_relief"]==learned["known_loss_relief"]
+end

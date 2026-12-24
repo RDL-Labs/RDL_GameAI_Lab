@@ -8,6 +8,9 @@ include("owned_food_outlook.jl")
 include("owned_food_review.jl")
 food_desire_state()=D("intent"=>nothing,"next_us"=>0,"records"=>Any[])
 function food_desire_record!(state,row)
+ # Only the current field deferral may be reconsidered. A later result
+ # (including inspection, failure or interruption) owns its own wait.
+ pop!(state,"deferred_field_meals",nothing)
  push!(state["records"],row);length(state["records"])>64 && popfirst!(state["records"])
 end
 function food_remember_taste!(map,kind,quality,liking,now;fresh_context=nothing,fresh_liking=0.)
@@ -215,7 +218,7 @@ function food_desire_candidates(map,foods,a,gut,reserve,at_home,stores,facilitie
    # could have been used for fish. Replace, never add to, the legacy urgency.
    owned_change=owned_outlook===nothing ? nothing : owned_food_consumption_delta(owned_outlook,kind)
    if owned_change!==nothing
-    loss_relief=usable_before_deadline ? OWNED_FOOD_REVIEW_RULE.loss_gain*owned_change["known_loss_relief"] : 0.
+    loss_relief=usable_before_deadline ? OWNED_FOOD_REVIEW_RULE.loss_gain*owned_change["estimated_loss_relief"] : 0.
    end
    method="meal:$(kind):$(prepared)"*(source_quality==2 ? "" : ":q$source_quality")
    salted && (method*=":salt")
@@ -258,7 +261,14 @@ function food_desire_plan!(map,loop,foods,a,gut,body,at_home,stores,facilities,p
  owned_outlook=owned_food_review!(map,foods,a,gut,body,at_home,stores,facilities,position,now;processing,items)
  intent=state["intent"]
  if intent===nothing
-  now>=state["next_us"] || return nothing
+  # One review on returning to storage, only while an actual meal is wanted
+  # and possible. Older saves without the field menu keep their original wait.
+  field_meals=nothing
+  if now<state["next_us"]
+   at_home && requested && (gut===nothing || can_ingest(gut)) || return nothing
+   field_meals=pop!(state,"deferred_field_meals",nothing)
+   field_meals===nothing && return nothing
+  end
   if !requested && !(food_disposal_for(facilities,position)!==nothing &&
       any(k->food_condition_aversion(map,k)>0 && (k in foods.inventory[a] || at_home && stores[k]>0),RDLBody.FOOD_KIND_IDS))
    return nothing
@@ -276,11 +286,22 @@ function food_desire_plan!(map,loop,foods,a,gut,body,at_home,stores,facilities,p
    filter!(c->get(c,"discard",false) || get(c,"defer",false),candidates)
   end
   length(candidates)>1 || return nothing
+  # The method includes ingredient, recipe and quality. More units of an
+  # existing meal, a new disposal option or time passing do not warrant a draw.
+  if field_meals!==nothing
+   any(c->haskey(c,"expected_liking") && !(c["method"] in field_meals),candidates) || return nothing
+  end
   probabilities=method_distribution(loop,candidates);u=rand(loop.rng);index=length(candidates);acc=0.
   for i in eachindex(candidates);acc+=probabilities[i];if u<acc;index=i;break;end;end
   selected=candidates[index]
-  food_desire_record!(state,D("us"=>now,"kind"=>"choice","selected"=>selected["method"],"candidates"=>deepcopy(candidates),"probabilities"=>probabilities))
+  choice=D("us"=>now,"kind"=>"choice","selected"=>selected["method"],"candidates"=>deepcopy(candidates),"probabilities"=>probabilities)
+  field_meals!==nothing && (choice["review_reason"]="new_meal_on_return")
+  food_desire_record!(state,choice)
   if get(selected,"defer",false)
+   if !at_home
+    meals=String[c["method"] for c in candidates if haskey(c,"expected_liking")]
+    isempty(meals) || (state["deferred_field_meals"]=meals)
+   end
    state["next_us"]=now+64_000_000
    return nothing
   end

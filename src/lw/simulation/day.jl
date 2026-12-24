@@ -2276,7 +2276,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                         w.inventory[a]+=1
                         push!(cargo[a],op)
                     end
-                    legal && foods!==nothing && food_push!(foods,a,foods.site_kinds[j],get(foods.game.sites,j,2);deadline=food_acquisition_deadline(foods,j,f),prepared_us=get(get(foods.game.freshness,"sites",Dict()),j,-1)<0 ? nothing : foods.game.freshness["sites"][j])
+                    legal && foods!==nothing && food_pickup!(foods,a,j,f)
                     status=legal ? "picked_up" : "not_found"
                 elseif action in ("deposit","retrieve")
                     legal=hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25

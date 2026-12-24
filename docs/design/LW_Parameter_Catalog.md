@@ -41,6 +41,7 @@
 
 - [BERRY_CROP](../../src/ecology/lw_grazing/berry_patches.jl) は森林に上下左右で接する歩行可能な草地区画ごとに確率1/8で1群落を置く。配置と結実日のずれは専用の種20261223と島の区画番号で決める。島の年内75〜120日目は3日おきに最大1食分、上限3食分。121日目に未採取分を損失へ移す。1食分は複数の実をまとめた仮の単位。
 - [ISLAND_BERRY_PICKUP](../../src/lw/world/island_berries.jl) で人は赤い房を見て1食分ずつ摘む。採取後は既存の果実と同じ食品ID・味・栄養にし、2回目の日境界で腐敗。人の取り分はドングリと同じ要求量比例の抽選で整数にする。
+- [外見の段階](../../src/lw/world/food_expiry.jl)は採取時の保存期間を使う。期間が1日を超え、残り日数がその半分を切り上げた日数以下なら劣化段階1。木苺は採取日は0、翌日は1。採取元の期間がない旧在庫は従来の品目別期間を使う。外見に期限や採取日は含めない。
 - [DEER_BERRY](../../src/ecology/lw_grazing/deer_berry_forage.jl) の鹿の味は1.4、糖質・タンパク質・脂質の配分は85・10・5%。植物物性はセルロース0.08、木質化0.01、窒素0.40、抵抗0.05。一口の上限0.00625を他の餌と分ける。[局所試験](../../experiments/island_lw/README.md#berries)と[人が生活する島](../../experiments/island_lw/README.md#berry-life)で共通の仮値。通常の草やドングリの量は変更しない。
 
 ### 季節島の海岸での貝採り（2026-12-23）
@@ -2126,6 +2127,8 @@ travel_cost=.12、home_value=.2、arrival=.48。安全な中央火の初期知�
 食事効用へ変換する暫定倍率）。判断や摂食を固定する値ではない。
 在庫・設備へのアクセス変化時と実選択前は更新し、候補不能時は間隔内再利用する。
 既存`food_expiry_forecast`の共有消費枠、`food_storage_survival`の本人の保存率を共用。
+[FOOD_UNKNOWN_LOSS_UNITS](../../src/lw/decision/owned_food_outlook.jl) は未経験の食品1個につき暫定1食分。採取継続と食事候補で共用する。食事では、選択前後の未経験品の予想腐敗数の差に掛け、既知の損失軽減と合わせる。価値が判明した食品は経験値だけを使う。実食記録や身体には加算しない。
+[屋外で食事を見送った後](../../src/lw/decision/food_desire.jl)は従来の64秒以内でも、帰還して食事要求と胃の空きがあり、新たに食べられる候補が増えた場合に一度再判断する。見送り時の候補は食材・調理法・品質で照合する。候補が同じ場合や検査・失敗後の待機は維持する。
 詳細は[魚の追跡と取得食材見込み](LW_Facial_Communication_Runtime_20261206.md#owned-food-outlook)。
 
 scene.meal_goalは既定false。src/lw/decision/meal_goal.jlのMEAL_GOAL_RULEは

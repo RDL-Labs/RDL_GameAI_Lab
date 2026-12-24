@@ -102,7 +102,7 @@ function harvest_intake_forecast(map,body,gut,held,kind,now,day_us,back,extra;pr
             food_nutrient_trade_evidence(map,gut,output).utility+risk[k]
         evidence=owned_food_loss_evidence(map,gut,k)
         # Without a tasting, a lost portion is still one missing opportunity.
-        units[k]=something(evidence["units"],1.)
+        units[k]=something(evidence["units"],FOOD_UNKNOWN_LOSS_UNITS)
     end
     fraction=expiry["remaining_seconds"]*1e6/day_us
     prior=get(state,"prior_meals",nothing)

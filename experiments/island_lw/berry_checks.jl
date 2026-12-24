@@ -88,6 +88,7 @@ end
 function eat_or_store!(g)
     a=gatherer
     @test LW.food_inventory_deadline(g.foods,a,1)==test_day+2
+    @test only(LW.food_condition_visuals(g.foods,a,false))["condition"]==0
     stored=deepcopy(g)
     LW.food_deposit!(stored.foods,a,false)
     stored.stores[a]+=stored.people.inventory[a]
@@ -97,6 +98,7 @@ function eat_or_store!(g)
         LW.food_expire_batches!(stored.foods,NamedTuple[],Int[],0,day)
         kind=day==test_day+1 ? LW.RDLBody.FRUIT_FOOD : LW.RDLBody.SPOILED_FOOD
         @test stored.foods.personal[a][kind]==1
+        @test only(LW.food_condition_visuals(stored.foods,a,true))["condition"]==day-test_day
         LW.island_berry_balance(stored)
     end
     kind=LW.food_remove!(g.foods,a,1)
@@ -270,7 +272,9 @@ function joint_projection!(initial)
     deadline=LW.food_acquisition_deadline(foods,1,only(food))
     @test deadline==foods.game.expiry_day+2
     @test LW.food_acquisition_deadline(foods,1)==foods.game.expiry_day+5
-    LW.food_push!(foods,a,LW.RDLBody.FRUIT_FOOD;deadline)
+    LW.food_pickup!(foods,a,1,only(food))
+    @test LW.food_inventory_deadline(foods,a,1)==deadline
+    @test only(LW.food_condition_visuals(foods,a,false))["condition"]==0
     g.people.inventory[a]+=1
     @test LW.food_audit!(foods,g.people,stock,0,g.stores;unavailable_fruit=1)===nothing
     @test LW.island_acorns_picked((picked=1,berry_picked=1))==0

@@ -4,6 +4,10 @@
 # neither exact expiry ledgers nor another person's stock enters this forecast.
 # Capacity is an optimistic shared meal budget, not a committed eating plan.
 # Missing equipment here does not establish that later use elsewhere is impossible.
+# Shared with the harvest projection. One untried portion provisionally costs
+# one missed meal. Never write that estimate into observed nutrition or effort.
+const FOOD_UNKNOWN_LOSS_UNITS=1.
+
 function owned_food_loss_allocation(counts,capacity,risks,loss_units)
     remaining_capacity=max(0.,Float64(capacity))
     expected_used=zeros(Float64,length(counts));expected_unused=Float64.(counts)
@@ -170,10 +174,16 @@ function owned_food_transition_delta(outlook,kind;quantity=1,consumed_capacity=q
     after_capacity=max(0.,outlook["capacity"]-min(removed,max(0.,Float64(consumed_capacity))))
     after=owned_food_loss_allocation(after_counts,after_capacity,outlook["risks"],outlook["loss_units"])
     before_loss=outlook["expected_loss"];after_loss=after["expected_loss"]
+    known_relief=outlook["known_expected_loss"]-after["known_expected_loss"]
+    # Count both the untried food saved and any untried food displaced by
+    # spending the same meal opportunity. Existing spoiled goods are not meals.
+    unknown_relief=kind==RDLBody.SPOILED_FOOD ? 0. :
+        (outlook["unknown_expected_waste"]-after["unknown_expected_waste"])*FOOD_UNKNOWN_LOSS_UNITS
     D("quantity"=>removed,"capacity_before"=>outlook["capacity"],"capacity_after"=>after_capacity,
       "waste_before"=>outlook["expected_waste"],"waste_after"=>after["expected_waste"],
       "waste_relief"=>outlook["expected_waste"]-after["expected_waste"],
-      "known_loss_relief"=>outlook["known_expected_loss"]-after["known_expected_loss"],
+      "known_loss_relief"=>known_relief,"provisional_loss_relief"=>unknown_relief,
+      "estimated_loss_relief"=>known_relief+unknown_relief,
       "unknown_waste_before"=>outlook["unknown_expected_waste"],"unknown_waste_after"=>after["unknown_expected_waste"],
       "loss_relief"=>before_loss===nothing || after_loss===nothing ? nothing : before_loss-after_loss)
 end

@@ -100,7 +100,7 @@ function settle_island_berries!(g,plans,herd,forage)
             winners=award_island_berries!(g.receipts,tick,k,actors,forage,ecology)
             for actor in winners
                 deadline=g.foods.game.expiry_day+ISLAND_BERRY_PICKUP.lifetime_days
-                food_push!(g.foods,actor,RDLBody.FRUIT_FOOD;deadline)
+                food_push!(g.foods,actor,RDLBody.FRUIT_FOOD;deadline,lifetime_days=ISLAND_BERRY_PICKUP.lifetime_days)
                 g.foods.added[RDLBody.FRUIT_FOOD]+=1
                 g.people.inventory[actor]+=1
                 push!(g.cargo[actor],"berry:$(tick):$(actor)")

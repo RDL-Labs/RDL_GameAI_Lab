@@ -56,6 +56,11 @@ function food_age_audit!(r)
     end
     nothing
 end
+function food_visual_stage(kind,deadline,day,lifetime_days)
+    kind==RDLBody.SPOILED_FOOD && return 2
+    lifespan=something(lifetime_days,FOOD_LIFETIME_DAYS[kind])
+    lifespan>1 && deadline-day<=cld(lifespan,2) ? 1 : 0
+end
 function food_expire_batches!(r,food,stock,shared,day)
     day>=r.game.expiry_day || error("food expiry clock rewind")
     day==r.game.expiry_day && return shared
@@ -69,6 +74,7 @@ function food_expire_batches!(r,food,stock,shared,day)
         k!=spoiled && age.inventory[a][i]<=day || continue
         r.inventory[a][i]=UInt8(spoiled);age.inventory[a][i]=typemax(Int);food_quality_set!(r,a,i,2)
         delete!(food_fresh_inventory(r,a),i)
+        food_lifetime_set!(r,"lifetime_inventory:$a",i,nothing)
         r.progress[a]=(UInt8(0),0);expired!(k,1)
     end
     for (owner,lots) in age.stores
@@ -77,6 +83,8 @@ function food_expire_batches!(r,food,stock,shared,day)
             k!=spoiled && d<=day || continue
             delete!(lots,(k,q,d));counts[k]-=n;counts[spoiled]+=n
             delete!(food_fresh_store(r,owner),(k,q,d))
+            spans=get(r.game.freshness,"lifetime_store:$owner",nothing)
+            spans===nothing || delete!(spans,(k,q,d))
             if q!=2
                 entries=r.game.stores[owner];left=entries[(k,q)]-n
                 left==0 ? delete!(entries,(k,q)) : (entries[(k,q)]=left)
@@ -87,11 +95,12 @@ function food_expire_batches!(r,food,stock,shared,day)
     for j in eachindex(stock)
         k=r.site_kinds[j]
         if k!=spoiled && !fishing_site(food[j]) && get(age.sites,j,typemax(Int))>day
-            condition=get(age.sites,j,typemax(Int))-day<=cld(FOOD_LIFETIME_DAYS[k],2) && FOOD_LIFETIME_DAYS[k]>1 ? 1 : 0
+            condition=food_visual_stage(k,get(age.sites,j,typemax(Int)),day,food_lifetime_override(r,"lifetime_sites",j))
             food[j]=merge((;pairs(food[j])...),(condition=condition,))
         end
         k!=spoiled && !fishing_site(food[j]) && get(age.sites,j,typemax(Int))<=day || continue
         expired!(k,stock[j]);r.site_kinds[j]=UInt8(spoiled);age.sites[j]=typemax(Int);delete!(r.game.sites,j)
+        food_lifetime_set!(r,"lifetime_sites",j,nothing)
         food[j]=merge((;pairs(food[j])...),(food_kind=spoiled,appearance=RDLBody.FOOD_APPEARANCE[spoiled],condition=2))
     end
     food_age_audit!(r)
@@ -107,13 +116,26 @@ end
 function food_condition_visuals(r,a,at_home;shared_stores=false)
     r.game.age.enabled || return Any[]
     totals=Dict{Tuple{Int,Int},Int}()
-    stage(k,d)=k==RDLBody.SPOILED_FOOD ? 2 : d-r.game.expiry_day<=cld(FOOD_LIFETIME_DAYS[k],2) && FOOD_LIFETIME_DAYS[k]>1 ? 1 : 0
+    day=r.game.expiry_day
     for (i,k) in enumerate(r.inventory[a])
-        key=(Int(k),stage(k,r.game.age.inventory[a][i]));totals[key]=get(totals,key,0)+1
+        duration=food_lifetime_override(r,"lifetime_inventory:$a",i)
+        key=(Int(k),food_visual_stage(k,r.game.age.inventory[a][i],day,duration))
+        totals[key]=get(totals,key,0)+1
     end
     if at_home
-        for ((k,q,d),n) in get(r.game.age.stores,shared_stores ? "shared" : a,Dict{NTuple{3,Int},Int}())
-            key=(k,stage(k,d));totals[key]=get(totals,key,0)+n
+        owner=shared_stores ? "shared" : a
+        spans=get(r.game.freshness,"lifetime_store:$owner",nothing)
+        for ((k,q,d),n) in get(r.game.age.stores,owner,Dict{NTuple{3,Int},Int}())
+            durations=spans===nothing ? nothing : get(spans,(k,q,d),nothing)
+            if durations===nothing
+                key=(k,food_visual_stage(k,d,day,nothing))
+                totals[key]=get(totals,key,0)+n
+            else
+                for duration in durations
+                    key=(k,food_visual_stage(k,d,day,duration))
+                    totals[key]=get(totals,key,0)+1
+                end
+            end
         end
     end
     [D("kind"=>k,"appearance"=>RDLBody.FOOD_APPEARANCE[k],"condition"=>s,"count"=>n) for ((k,s),n) in sort!(collect(totals);by=first)]
