@@ -12,6 +12,15 @@ using Test
     structures=D("source"=>D("observation"=>"s"),"groups"=>[D("kind"=>"water","points"=>[(3.,3.),(4.,4.)])])
     hazard=D("features"=>[D("right"=>1.,"forward"=>4.,"distance"=>sqrt(17.))])
     sky=skyline_fan([tower],(0.,0.),0.,"s")
+    ob["lights"]=[D("brightness"=>"dim","azimuth"=>[-5.,5.]),
+                  D("brightness"=>"bright","azimuth"=>[40.,50.])]
+    plain=search_candidates(move,nothing,BasicLoop("food";probabilistic=true))
+    base=Dict(p["action"]=>p["priority"] for p in plain)
+    @test Set(keys(base))==Set(["walk","scan"])
+    raw=landmark_candidates(move,ob,route_memory(),"food","s")
+    @test any(p->p["method"]=="light:0",raw)
+    @test any(p->p["method"]=="landmark:ochre",raw)
+    @test all(p->p["priority"]==base["walk"],raw)
     pool=observed_cues(ob,sky,structures,move,hazard,"s")
     @test Set(c["kind"] for c in pool.items) ⊇ Set(["shape","sky","surface","moving","arrangement"])
     @test length(unique(c["key"] for c in pool.items))==length(pool.items)
@@ -26,6 +35,7 @@ using Test
         stats=cue_stats();cs=cue_candidates!(stats,pool,move,H,2);push!(sets,Set(c["method"] for c in cs))
         @test all(c["cue_tier"]<=min(2,H÷2) for c in cs)
         @test all(c["cue_uncertain"]==(c["cue_tier"]>0) for c in cs)
+        @test all(c["priority"]==base[c["action"]] for c in cs)
         @test all(c["question"]=="target_observed" for c in cs)
         @test all(c["action"]=="scan" for c in cs if c["cue_kind"] in ("surface","moving","arrangement"))
         @test stats["tower_observations"]==1

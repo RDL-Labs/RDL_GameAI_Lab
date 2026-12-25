@@ -44,9 +44,25 @@ const D=LW.D
     @test LW.mb_daily_evidence(m,D(),80.,0.,2_000_000)["source"]=="sighting"
     move=D("energy"=>D("rows"=>[D("ref"=>string(i-1),"cost"=>1.) for i in eachindex(LW.ANGLES)]))
     opts=LW.search_candidates(move,nothing,loop)
+    # Same feasible row, different perceived bearings. No extra sighting credit
+    # for a route that already carries evidence for the selected source.
+    raw=only(p for p in opts if p["method"]=="step_90")
+    base=raw["priority"]
+    cue=merge(raw,D("method"=>"cue:sky:ochre:6","cue_kind"=>"sky","steering_angle"=>90.))
+    offset_cue=merge(cue,D("method"=>"cue:light:dim:5","cue_kind"=>"light","steering_angle"=>75.))
+    away=merge(only(p for p in opts if p["method"]=="step_-90"),
+               D("method"=>"cue:light:dim:-6","cue_kind"=>"light","steering_angle"=>-90.))
+    legacy=merge(raw,D("method"=>"light:6","landmark_color"=>nothing,"route"=>nothing,"steering_angle"=>90.))
+    linked=merge(cue,D("method"=>"cue:shape:ochre:6","cue_kind"=>"shape","mb_goal_cue"=>D("goal"=>"food")))
+    unrelated=merge(raw,D("method"=>"social_approach","social_peer"=>"b"))
+    append!(opts,[cue,offset_cue,away,legacy,linked,unrelated])
     LW.food_sighting_project!(m,opts)
-    step=argmax(p->p["priority"],filter(p->p["action"]=="walk",opts))
+    step=argmax(p->p["priority"],filter(p->startswith(p["method"],"step_"),opts))
     @test LW.ANGLES[step["direction"]+1]==90
+    @test cue["priority"]≈step["priority"] && legacy["priority"]≈step["priority"]
+    @test away["priority"]<base<offset_cue["priority"]<cue["priority"]
+    @test linked["priority"]==unrelated["priority"]==base
+    @test step["priority"]≈base+LW.FOOD_SIGHTING_RULES.confidence
     @test all(p->p["question"]=="target_observed" && !haskey(p,"food_ref"),opts)
     @test !LW.mb_food_site_empty(m,522)
     LW.mb_search_resistance_observe!(m,D("empty_food_sites"=>[522]),D(),nothing,3_000_000)

@@ -1728,8 +1728,6 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             s=loops[a][family];source="op:$now:$a"
                             navigation_H=s.H
                             candidates=search_candidates(moves[a],target,s)
-                            acquisition_enabled && family=="food" && target===nothing &&
-                                food_sighting_project!(mb_maps[a],candidates)
                             if relations!==nothing && family=="food" && (food_hungry || food_worried)
                                 kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]
                                 aid_values=food_aid_values(w.bodies[a],guts===nothing ? nothing : guts[a],kinds;map=mb_simulation ? mb_maps[a] : nothing,kitchen=food_kitchen(a))
@@ -1774,6 +1772,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 mb_simulation && mb_exploration_project!(mb_maps[a],cue_options,family,s.H,now)
                                 append!(candidates,cue_options)
                             end
+                            acquisition_enabled && family=="food" && target===nothing &&
+                                food_sighting_project!(mb_maps[a],candidates)
                             if mb_simulation && !approaching_food && (target===nothing || mb_maps[a]["routes"]["active"]!==nothing)
                                 active_candidates=mb_route_candidates!(mb_maps[a],moves[a],family,body_energy(w.bodies[a]),w.bodies[a].strain,now;H=s.H)
                                 chunk_candidates=copy(active_candidates)
@@ -1861,9 +1861,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             goal_arrival_enabled && mb_parent_arrival_sync!(mb_maps[a],s,family,now)
                             mb_simulation && (candidates=mb_parent_candidates!(mb_maps[a],candidates,family,target))
                             mb_simulation && phase=="exploration" && (candidates=mb_project_return!(mb_maps[a],candidates,return_context,body_energy(w.bodies[a]),now))
-                            # Free exploration only. The source-level empty-site H is
-                            # already priced by acquisition_preview! before navigation.
-                            mb_simulation && ground_continuity && phase=="exploration" &&
+                            # The projector checks the active food/explore choice. A time
+                            # phase alone does not end that search or erase place evidence.
+                            mb_simulation && ground_continuity &&
                                 mb_search_frontier_project!(mb_maps[a],candidates,family,target,moves[a],now)
                             route_review=mb_simulation ? mb_route_observer(mb_maps[a],now) : nothing
                             plan=choose_method!(s,candidates,source;observe_distribution=route_review)

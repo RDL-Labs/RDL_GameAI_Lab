@@ -77,8 +77,9 @@ function cue_candidates!(stats,pool,move,H,threshold)
         rows=[r for r in move["energy"]["rows"] if r["cost"]!==nothing && abs(ANGLES[parse(Int,r["ref"])+1]-cue["angle"])<=22.5]
         can_walk=cue["approach"] && !isempty(rows) && (cue["distance"]===nothing || cue["distance"]>2)
         # Uncertain/near/dynamic cues can prompt looking, never unsafe approach.
+        # Tier controls recall. The current goal and its evidence price the cue later.
         p=D("method"=>cue["key"],"action"=>can_walk ? "walk" : "scan",
-            "priority"=>2.5-.5cue["tier"],"question"=>"target_observed",
+            "priority"=>can_walk ? SEARCH_ACTION_BASE.walk : SEARCH_ACTION_BASE.scan,"question"=>"target_observed",
             "cue_kind"=>cue["kind"],"cue_tier"=>cue["tier"],"cue_source"=>cue["source"],
             "cue_label"=>cue["label"],"cue_angle"=>cue["angle"],"cue_distance"=>cue["distance"],
             "cue_uncertain"=>cue["tier"]>0)

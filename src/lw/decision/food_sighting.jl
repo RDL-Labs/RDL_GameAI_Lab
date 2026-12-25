@@ -81,9 +81,9 @@ function food_viewpoint_approach(map,path)
  Int(mb_travel_seconds(row["view_distance"]))
 end
 
-# A weak directional cue on already feasible steps. Search still asks
-# whether the target was seen, and every other method remains available.
-function food_sighting_project!(map,steps)
+# Orient plain steps and visible landmarks toward the selected food memory.
+# A learned path already priced for that goal keeps its own evidence.
+function food_sighting_project!(map,options)
  row=selected_food_sighting(map)
  row===nothing && return
  arrival=get(map,"goal_arrival",nothing)
@@ -91,9 +91,18 @@ function food_sighting_project!(map,steps)
  offset=food_sighting_offset(food_sighting_grid(map),row)
  (offset===nothing || hypot(offset.right,offset.forward)<=1.25) && return
  angle=atan(offset.right,offset.forward)
- for p in steps
+ for p in options
   p["action"]=="walk" || continue
-  alignment=cos(angle-deg2rad(ANGLES[p["direction"]+1]))
+  haskey(p,"mb_goal_cue") && continue
+  bearing=if haskey(p,"cue_kind") || (haskey(p,"landmark_color") && get(p,"route",nothing)===nothing)
+   p["steering_angle"]
+  elseif !haskey(p,"method") || startswith(p["method"],"step_")
+   # A plain movement row can also be evaluated before method registration.
+   ANGLES[p["direction"]+1]
+  else
+   continue
+  end
+  alignment=cos(angle-deg2rad(bearing))
   p["priority"]+=FOOD_SIGHTING_RULES.confidence*alignment
  end
 end

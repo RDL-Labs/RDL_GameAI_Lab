@@ -171,7 +171,7 @@ function landmark_candidates(move,obs,m,goal,source;include_routes=true,include_
         get!(light_bins,bin,15.0*bin)
     end
     for bin in sort(collect(keys(light_bins)))
-        push!(targets,D("name"=>"light:$bin","color"=>nothing,"angle"=>light_bins[bin],"priority"=>2.5,"route"=>nothing))
+        push!(targets,D("name"=>"light:$bin","color"=>nothing,"angle"=>light_bins[bin],"priority"=>SEARCH_ACTION_BASE.walk,"route"=>nothing))
     end
     for color in sort(unique([f["color"] for f in obs["features"]]))
         ps=landmark_patches(obs,color)
@@ -179,7 +179,7 @@ function landmark_candidates(move,obs,m,goal,source;include_routes=true,include_
         # rather than discarding the entire <=8 band (including entrance posts).
         if length(ps)==1 && ps[1]["width"]<=45 &&
             (!ps[1]["near"] || (ps[1]["distance"]!==nothing && ps[1]["distance"]>2.))
-            push!(targets,D("name"=>"landmark:"*color,"color"=>color,"angle"=>ps[1]["angle"],"priority"=>2.5,"route"=>nothing))
+            push!(targets,D("name"=>"landmark:"*color,"color"=>color,"angle"=>ps[1]["angle"],"priority"=>SEARCH_ACTION_BASE.walk,"route"=>nothing))
         end
     end
     include_observed || empty!(targets)

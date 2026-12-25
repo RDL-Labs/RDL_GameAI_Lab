@@ -1,5 +1,6 @@
 # GameAI-local reusable selection loop. Candidate generation/evaluation are adapters.
 using Random
+include("../parameters.jl")
 include("forecast_difference.jl")
 include("../../common/relational_selection.jl")
 goal_result_H(H,success;increment=1.)=success ? 0. : min(32.,H+increment)
@@ -263,7 +264,7 @@ loop_snapshot(s::BasicLoop)=D("goal"=>s.goal,"parent"=>s.parent,"H"=>s.H,"thresh
     "events"=>copy(s.events))
 
 function search_candidates(move,target,loop)
-    candidates=Any[D("method"=>"survey","action"=>"scan","priority"=>2.,"question"=>"target_observed")]
+    candidates=Any[D("method"=>"survey","action"=>"scan","priority"=>SEARCH_ACTION_BASE.scan,"question"=>"target_observed")]
     # Parent unresolved pressure expands current feasible alternatives; no action quota.
     if loop.probabilistic || target!==nothing || loop.H>=loop.threshold
         for row in move["energy"]["rows"]
@@ -271,7 +272,7 @@ function search_candidates(move,target,loop)
             index=parse(Int,row["ref"]);angle=deg2rad(Float64(ANGLES[index+1]))
             alignment=target===nothing ? 0. : cos(atan(target["right"],target["forward"])-angle)
             push!(candidates,D("method"=>"step_$(ANGLES[index+1])","action"=>"walk","direction"=>index,
-                "priority"=>target===nothing ? 1.5 : 3.0 + alignment,
+                "priority"=>target===nothing ? SEARCH_ACTION_BASE.walk : 3.0 + alignment,
                 "question"=>target===nothing ? "target_observed" : "target_nearer"))
         end
     end

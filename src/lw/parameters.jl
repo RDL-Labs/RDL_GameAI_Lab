@@ -1,4 +1,8 @@
 # Owner-side cognition settings. Separate from physical ability in body/parameters.
+if !isdefined(@__MODULE__, :SEARCH_ACTION_BASE)
+    # 目標未視認時の従来の方向歩行・見回しと共通。目印の見やすさで上乗せしない。
+    const SEARCH_ACTION_BASE=(walk=1.5,scan=2.)
+end
 if !isdefined(@__MODULE__, :HARVEST_INTAKE_RULES)
     # 採取後の本人の見込み。帰路の手掛かりがない場合は既存の加工見込みと同じ秒数。
     # 実食量の残差は1日1標本、時間見込みと同じ暫定学習率。履歴は判断回数で制限する。
