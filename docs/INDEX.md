@@ -69,6 +69,7 @@
 
 合成勾配、候補自身のH、予測差・報酬、認識と関係の強さを扱う。動物のHは[世界・生態系](#world)、援助判断への適用は[取引・援助](#trade)、時間見込みは[探索・移動](#navigation)も参照。
 
+- [現在の目的との関係拘束が強い候補から点灯する共通設計](design/LW_Goal_Activation.md)
 - [達成証拠と予測差による報酬（2026-10-26）](design/LW_Completion_Prediction_Reward.md)
 - [合成勾配への接続・迂回判断の全体監査](design/LW_Composite_Gradient_Audit_20261129.md)
 - [連続Hと残差別感度の有限実装](design/LW_Continuous_H_Sensitivity.md)
