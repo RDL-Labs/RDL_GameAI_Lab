@@ -366,6 +366,7 @@
 
 計算費用、重複処理、経路横断の監査と検証運用を扱う。個別機能の原因調査は各分野にも置いている。計測対象・凍結ソース・行動条件の違いは各報告で確認する。
 
+- [判断の時機・候補・実行に入り込む固定処理の調査（季節島442日目と局所試験）](../experiments/island_lw/fixed_decision_audit.md)
 - [人間LWの各行動に残る並行経路・旧処理の監査](design/LW_Action_Path_Duplicate_Audit_20261126.md)
 - [候補見積もり・予算辞書の呼出し内再利用](design/LW_Candidate_Estimate_Reuse_20261112.md)
 - [既存CIの互換性と試験条件の修正](design/LW_CI_Compatibility_20261112.md)
