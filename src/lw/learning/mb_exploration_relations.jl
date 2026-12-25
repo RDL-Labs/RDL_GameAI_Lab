@@ -70,24 +70,37 @@ function mb_exploration_record!(s,p,status,now;turn=0.,distance=0.)
     push!(r["records"],D("us"=>now,"link"=>key,"predicted_strength"=>link["predicted_strength"],"status"=>status))
     length(r["records"])>64 && popfirst!(r["records"])
 end
-function mb_exploration_project!(s,candidates,goal,H,now)
-    mb_exploration_enabled(s) && goal=="home" || return candidates
-    r=mb_exploration_state!(s);isempty(r["links"]) && return candidates
-    s["current_us"]==now || return candidates
+function mb_outbound_matches(s,goal,H,now)
+    mb_exploration_enabled(s) && goal=="home" || return nothing
+    r=mb_exploration_state!(s);isempty(r["links"]) && return nothing
+    s["current_us"]==now || return nothing
     targets=unique([l["source"] for l in values(r["links"])])
-    matches=mb_correspondences(s,targets,now;scope="outbound_home",H=H,retrieval_strength=r["scenes"])
+    mb_correspondences(s,targets,now;scope="outbound_home",H=H,retrieval_strength=r["scenes"])
+end
+function mb_outbound_strength(s,matches,label)
+    matches===nothing && return 0.
+    links=s["exploration_relations"]["links"]
+    best=0.
+    for m in matches
+        l=get(links,m["key"]*":"*label,nothing);l===nothing && continue
+        support=(1+l["support"])/(2+l["support"]+l["contradiction"]+l["failures"])
+        # Predicted relation exists immediately; experience strengthens it.
+        value=l["predicted_strength"]*(1+max(l["approach_evidence"],l["arrival_evidence"]))
+        best=max(best,value*support*2m["weight"])
+    end
+    best
+end
+function mb_outbound_apply!(s,p,strength)
+    p["priority"]+=log1p(strength);p["mb_outbound_home"]=strength
+    s["exploration_relations"]["offered"]+=1
+end
+function mb_exploration_project!(s,candidates,goal,H,now)
+    matches=mb_outbound_matches(s,goal,H,now)
+    matches===nothing && return candidates
     for p in candidates
         (get(p,"cue_kind",nothing)=="shape" && p["action"]=="walk") || continue
-        best=0.
-        for m in matches
-            l=get(r["links"],m["key"]*":"*p["cue_label"],nothing);l===nothing && continue
-            support=(1+l["support"])/(2+l["support"]+l["contradiction"]+l["failures"])
-            # Predicted relation exists immediately; experience strengthens it.
-            value=l["predicted_strength"]*(1+max(l["approach_evidence"],l["arrival_evidence"]))
-            best=max(best,value*support*2m["weight"])
-        end
-        best>0 || continue
-        p["priority"]+=log1p(best);p["mb_outbound_home"]=best;r["offered"]+=1
+        strength=mb_outbound_strength(s,matches,p["cue_label"])
+        strength>0 && mb_outbound_apply!(s,p,strength)
     end
     candidates
 end

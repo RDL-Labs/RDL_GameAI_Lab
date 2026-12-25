@@ -50,15 +50,35 @@ function mb_search_frontier_observe!(s,move,obs,now,rho)
  end
 end
 
-function mb_search_frontier_project!(s,options,family,target,move,now)
+function mb_search_frontier_context(s,family,target,move,now)
  (family=="food" && target===nothing && mb_search_resistance_enabled(s) &&
-     s["current_us"]==now && haskey(move,"food_coverage")) || return options
+     s["current_us"]==now && haskey(move,"food_coverage")) || return nothing
  acquisition=get(s,"acquisition",nothing)
  choice=acquisition===nothing ? nothing : acquisition["choice"]
- (choice!==nothing && choice["technique"]=="explore") || return options
+ (choice!==nothing && choice["technique"]=="explore") || return nothing
  arrival=get(s,"goal_arrival",nothing)
- arrival!==nothing && arrival["food"]["mode"]=="approach" && return options
- r=mb_search_resistance_state!(s);grid=mb_search_frontier!(r);frame=s["current"]
+ arrival!==nothing && arrival["food"]["mode"]=="approach" && return nothing
+ r=mb_search_resistance_state!(s)
+ (;r,grid=mb_search_frontier!(r),frame=s["current"])
+end
+
+# Read the same predicted patch for recall and final pricing. No selection
+# evidence or new observation is recorded by this lookup.
+function mb_search_frontier_evidence(s,context,scan,angle,distance)
+ (;r,grid,frame)=context
+ # No range estimate (e.g. a light) supports only the next patch.
+ key=scan ? mb_search_cell(grid) : mb_search_cell(grid,angle,something(distance,0.)+SEARCH_FRONTIER_RULES.cell_lw)
+ cell=get(grid["cells"],key,nothing)
+ seen=cell===nothing ? 0. : cell["seen"]
+ scene=scan && frame!==nothing ? frame.key : cell===nothing ? nothing : cell["scene"]
+ effort=scene!==nothing && haskey(s["nodes"],scene) ? get(r["effort"],scene,0.) : 0.
+ unknown=scan ? 0. : inv(1+seen)
+ (;scene,cell=key,effort,unknown,bonus=log1p(SEARCH_FRONTIER_RULES.unknown_gain*unknown),penalty=log1p(effort))
+end
+
+function mb_search_frontier_project!(s,options,family,target,move,now;cue_evidence=nothing)
+ context=mb_search_frontier_context(s,family,target,move,now)
+ context===nothing && return options
  for p in options
   action=p["action"]
   action in ("walk","run","scan") || continue
@@ -66,34 +86,19 @@ function mb_search_frontier_project!(s,options,family,target,move,now)
    haskey(p,"social_peer") || haskey(p,"mb_route") || haskey(p,"mb_control") ||
    haskey(p,"mb_path") || haskey(p,"mb_chunk") || haskey(p,"mb_goal_cue") ||
    get(p,"goal_arrival",false) || get(p,"safety",false)) && continue
-  if action=="scan"
-   key=mb_search_cell(grid)
-  else
+  evidence=cue_evidence===nothing || !haskey(p,"cue_kind") ? nothing : get(cue_evidence,p["method"],nothing)
+  if evidence===nothing
    angle=get(p,"steering_angle",get(p,"approach_angle",nothing))
-   if angle===nothing
+   if action!="scan" && angle===nothing
     haskey(p,"direction") || continue
     angle=ANGLES[p["direction"]+1]
    end
-   # No range estimate (e.g. a light) supports only the next patch.
-   distance=get(p,"cue_distance",nothing)
-   span=something(distance,0.)+SEARCH_FRONTIER_RULES.cell_lw
-   key=mb_search_cell(grid,angle,span)
+   evidence=mb_search_frontier_evidence(s,context,action=="scan",angle,get(p,"cue_distance",nothing))
   end
-  cell=get(grid["cells"],key,nothing)
-  seen=cell===nothing ? 0. : cell["seen"]
-  scene=cell===nothing ? nothing : cell["scene"]
-  if action=="scan" && frame!==nothing
-   scene=frame.key
-  end
-  burden=scene!==nothing && haskey(s["nodes"],scene) ? get(r["effort"],scene,0.) : 0.
-  # Looking in place cannot claim to have advanced into a new patch.
-  unknown=action=="scan" ? 0. : inv(1+seen)
-  bonus=log1p(SEARCH_FRONTIER_RULES.unknown_gain*unknown)
-  penalty=log1p(burden)
-  p["priority"]+=bonus-penalty
-  p["mb_search_resistance"]=D("scene"=>scene,"cell"=>key,"effort"=>burden,
-      "unknown"=>unknown,"bonus"=>bonus,"penalty"=>penalty)
-  r["projected"]+=1
+  p["priority"]+=evidence.bonus-evidence.penalty
+  p["mb_search_resistance"]=D("scene"=>evidence.scene,"cell"=>evidence.cell,"effort"=>evidence.effort,
+      "unknown"=>evidence.unknown,"bonus"=>evidence.bonus,"penalty"=>evidence.penalty)
+  context.r["projected"]+=1
  end
  options
 end

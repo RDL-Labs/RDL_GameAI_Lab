@@ -1,0 +1,62 @@
+# Current decision only. Rank observed hypotheses before allocating action
+# rows. The rank itself is never a bonus or a learning event.
+function mb_cue_activation(map,pool,move,goal,H,threshold,now,stats;food_angle=nothing,ground=false)
+    cues=pool.items
+    directions=Union{Nothing,Int}[cue_walk_direction(c,move) for c in cues]
+    shapes=[cues[i] for i in eachindex(cues) if directions[i]!==nothing && cues[i]["kind"]=="shape"]
+    links=mb_goal_cue_links(map,shapes,goal,H,now)
+    matches=isempty(shapes) ? nothing : mb_outbound_matches(map,goal,H,now)
+    context=ground ? mb_search_frontier_context(map,goal,nothing,move,now) : nothing
+    frontier=context===nothing ? nothing : D()
+    outbound=zeros(length(cues))
+    strengths=zeros(length(cues))
+    indices=Int[]
+    level=min(2,floor(Int,H/threshold))
+    for i in eachindex(cues)
+        cue=cues[i];key=cue["key"];walking=directions[i]!==nothing
+        link=get(links,key,nothing)
+        if walking && cue["kind"]=="shape"
+            outbound[i]=mb_outbound_strength(map,matches,cue["label"])
+        end
+        # A remembered link can recall a partial shape, but never make it
+        # certain, observable through an obstacle, or physically walkable.
+        cue["tier"]>level && link===nothing && outbound[i]<=0 && continue
+        push!(indices,i)
+        if link!==nothing || outbound[i]>0
+            strengths[i]=(link===nothing ? 0. : link["gain"])+log1p(outbound[i])
+        elseif goal=="food" && food_angle!==nothing && walking
+            strengths[i]=food_sighting_gain(food_angle,cue["angle"])
+        elseif context!==nothing && cue["kind"]!="food"
+            patch=mb_search_frontier_evidence(map,context,!walking,cue["angle"],cue["distance"])
+            frontier[key]=patch
+            strengths[i]=patch.bonus-patch.penalty
+        end
+    end
+
+    # Ties include the whole equally supported group. In particular, no
+    # evidence leaves ordinary exploration open instead of picking by ID.
+    eligible=length(indices)
+    width=mb_retrieval_budget(H)
+    if eligible>width || eligible>OBSERVED_CUE_LIMIT
+        sort!(indices;by=i->-strengths[i])
+        if eligible>width
+            cutoff=strengths[indices[width]]
+            filter!(i->strengths[i]>=cutoff,indices)
+        end
+        if length(indices)>OBSERVED_CUE_LIMIT
+            stats["capacity_dropped"]+=length(indices)-OBSERVED_CUE_LIMIT
+            resize!(indices,OBSERVED_CUE_LIMIT)
+        end
+        # Only membership changes. Preserve the original order for sampling.
+        sort!(indices)
+    end
+    audit=get!(stats,"activation") do
+        D("food"=>D(),"home"=>D())
+    end
+    counts=audit[goal]
+    counts["calls"]=get(counts,"calls",0)+1
+    counts["eligible"]=get(counts,"eligible",0)+eligible
+    counts["offered"]=get(counts,"offered",0)+length(indices)
+    counts["narrowed"]=get(counts,"narrowed",0)+Int(length(indices)<eligible)
+    (;map,indices,directions,links,outbound,frontier)
+end

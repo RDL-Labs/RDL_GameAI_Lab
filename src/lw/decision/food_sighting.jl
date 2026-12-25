@@ -83,14 +83,18 @@ end
 
 # Orient plain steps and visible landmarks toward the selected food memory.
 # A learned path already priced for that goal keeps its own evidence.
-function food_sighting_project!(map,options)
+function food_sighting_bearing(map)
  row=selected_food_sighting(map)
  row===nothing && return
  arrival=get(map,"goal_arrival",nothing)
  arrival!==nothing && arrival["food"]["mode"]=="approach" && return
  offset=food_sighting_offset(food_sighting_grid(map),row)
  (offset===nothing || hypot(offset.right,offset.forward)<=1.25) && return
- angle=atan(offset.right,offset.forward)
+ atan(offset.right,offset.forward)
+end
+food_sighting_gain(angle,bearing)=FOOD_SIGHTING_RULES.confidence*cos(angle-deg2rad(bearing))
+function food_sighting_project!(map,options;angle=food_sighting_bearing(map))
+ angle===nothing && return
  for p in options
   p["action"]=="walk" || continue
   haskey(p,"mb_goal_cue") && continue
@@ -102,7 +106,6 @@ function food_sighting_project!(map,options)
   else
    continue
   end
-  alignment=cos(angle-deg2rad(bearing))
-  p["priority"]+=FOOD_SIGHTING_RULES.confidence*alignment
+  p["priority"]+=food_sighting_gain(angle,bearing)
  end
 end

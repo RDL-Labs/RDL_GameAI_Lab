@@ -2,11 +2,13 @@
 cue_stats()=D("observations"=>0,"generation_levels"=>[0,0,0],"generated"=>0,"offered"=>[0,0,0],"selected"=>[0,0,0],
     "kinds"=>D(),"tower_observations"=>0,"capacity_dropped"=>0,"records"=>Any[])
 
-function observed_cues(obs,sky,structures,move,hazard,source;level=2)
+const OBSERVED_CUE_LIMIT=96
+function observed_cues(obs,sky,structures,move,hazard,source;level=2,goal_recall=false)
     0<=level<=2 || error("cue_level")
     cues=Any[]
     function add(kind,label,angle,tier,distance=nothing;approach=true)
-        tier<=level && isfinite(angle) || return
+        # A partially observed shape may already have a strong goal link.
+        (tier<=level || (goal_recall && kind=="shape")) && isfinite(angle) || return
         push!(cues,D("kind"=>kind,"label"=>label,"angle"=>Float64(angle),"tier"=>tier,
             "distance"=>distance,"approach"=>approach,"source"=>source,
             "key"=>"cue:$kind:$label:$(round(Int,angle/15))"))
@@ -63,31 +65,51 @@ function observed_cues(obs,sky,structures,move,hazard,source;level=2)
     for c in cues
         c["key"] in seen && continue;push!(seen,c["key"]);push!(unique_cues,c)
     end
-    (items=unique_cues[1:min(96,length(unique_cues))],dropped=max(0,length(unique_cues)-96))
+    goal_recall && return (items=unique_cues,dropped=0)
+    (items=unique_cues[1:min(OBSERVED_CUE_LIMIT,length(unique_cues))],dropped=max(0,length(unique_cues)-OBSERVED_CUE_LIMIT))
 end
 
-function cue_candidates!(stats,pool,move,H,threshold)
+function cue_walk_direction(cue,move)
+    cue["approach"] && (cue["distance"]===nothing || cue["distance"]>2) || return nothing
+    best=nothing
+    for row in move["energy"]["rows"]
+        row["cost"]===nothing && continue
+        index=parse(Int,row["ref"])
+        deviation=abs(ANGLES[index+1]-cue["angle"])
+        deviation<=22.5 || continue
+        key=(deviation,row["ref"],index)
+        (best===nothing || key<best) && (best=key)
+    end
+    best===nothing ? nothing : best[3]
+end
+
+function cue_candidates!(stats,pool,move,H,threshold;activation=nothing)
     level=min(2,floor(Int,H/threshold));stats["observations"]+=1
     stats["generation_levels"][level+1]+=1;stats["generated"]+=length(pool.items)
     stats["capacity_dropped"]+=pool.dropped
     stats["tower_observations"]+=Int(any(c->c["label"]=="ochre",pool.items))
     out=Any[]
-    for cue in pool.items
-        cue["tier"]<=level || continue
-        rows=[r for r in move["energy"]["rows"] if r["cost"]!==nothing && abs(ANGLES[parse(Int,r["ref"])+1]-cue["angle"])<=22.5]
-        can_walk=cue["approach"] && !isempty(rows) && (cue["distance"]===nothing || cue["distance"]>2)
-        # Uncertain/near/dynamic cues can prompt looking, never unsafe approach.
-        # Tier controls recall. The current goal and its evidence price the cue later.
+    indices=activation===nothing ? eachindex(pool.items) : activation.indices
+    for index in indices
+        cue=pool.items[index]
+        activation===nothing && cue["tier"]>level && continue
+        direction=activation===nothing ? cue_walk_direction(cue,move) : activation.directions[index]
+        can_walk=direction!==nothing
         p=D("method"=>cue["key"],"action"=>can_walk ? "walk" : "scan",
             "priority"=>can_walk ? SEARCH_ACTION_BASE.walk : SEARCH_ACTION_BASE.scan,"question"=>"target_observed",
             "cue_kind"=>cue["kind"],"cue_tier"=>cue["tier"],"cue_source"=>cue["source"],
             "cue_label"=>cue["label"],"cue_angle"=>cue["angle"],"cue_distance"=>cue["distance"],
             "cue_uncertain"=>cue["tier"]>0)
         if can_walk
-            sort!(rows,by=r->(abs(ANGLES[parse(Int,r["ref"])+1]-cue["angle"]),r["ref"]))
-            p["direction"]=parse(Int,first(rows)["ref"]);p["steering_angle"]=cue["angle"]
+            p["direction"]=direction;p["steering_angle"]=cue["angle"]
         else
             p["scan_angle"]=abs(cue["angle"])<15 ? 15. : clamp(cue["angle"],-45.,45.)
+        end
+        if activation!==nothing
+            link=get(activation.links,cue["key"],nothing)
+            link===nothing || mb_goal_cue_apply!(activation.map,p,link)
+            outbound=activation.outbound[index]
+            outbound>0 && mb_outbound_apply!(activation.map,p,outbound)
         end
         stats["offered"][cue["tier"]+1]+=1;push!(out,p)
     end

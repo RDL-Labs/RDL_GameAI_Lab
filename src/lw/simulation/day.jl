@@ -148,6 +148,7 @@ include(joinpath(@__DIR__, "../decision/predictability.jl"))
 include(joinpath(@__DIR__, "../learning/mb_search_resistance.jl"))
 include(joinpath(@__DIR__, "../learning/mb_goal_cues.jl"))
 include(joinpath(@__DIR__, "../learning/mb_exploration_relations.jl"))
+include(joinpath(@__DIR__, "../learning/mb_cue_activation.jl"))
 include(joinpath(@__DIR__, "../learning/mb_relation_compression.jl"))
 include(joinpath(@__DIR__, "../learning/mb_place.jl"))
 include(joinpath(@__DIR__, "../learning/mb_sleep.jl"))
@@ -1764,16 +1765,20 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             if exploration_horizon && phase=="exploration" && !returning && target===nothing
                                 append!(candidates,horizon_candidates(horizons[a],landmarks[a],moves[a]))
                             end
+                            cue_activation=nothing
+                            food_angle=acquisition_enabled && family=="food" && target===nothing ? food_sighting_bearing(mb_maps[a]) : nothing
                             if general_landmarks && target===nothing
                                 structure_view=ground_continuity ? ground_models[a]["structures"]["observation"] : nothing
-                                pool=observed_cues(landmarks[a],skyline_views===nothing ? nothing : skyline_views[a],structure_view,moves[a],hazard_views===nothing ? nothing : hazard_views[a],"ob:$now:$a";level=min(2,floor(Int,s.H/s.threshold)))
-                                cue_options=cue_candidates!(cue_states[a],pool,moves[a],s.H,s.threshold)
-                                mb_simulation && mb_goal_cue_project!(mb_maps[a],cue_options,pool,family,s.H,now)
-                                mb_simulation && mb_exploration_project!(mb_maps[a],cue_options,family,s.H,now)
+                                goal_recall=mb_simulation && navigation_mode=="goal_cues"
+                                pool=observed_cues(landmarks[a],skyline_views===nothing ? nothing : skyline_views[a],structure_view,moves[a],hazard_views===nothing ? nothing : hazard_views[a],"ob:$now:$a";level=min(2,floor(Int,s.H/s.threshold)),goal_recall)
+                                if goal_recall
+                                    cue_activation=mb_cue_activation(mb_maps[a],pool,moves[a],family,s.H,s.threshold,now,cue_states[a];food_angle,ground=ground_continuity)
+                                end
+                                cue_options=cue_candidates!(cue_states[a],pool,moves[a],s.H,s.threshold;activation=cue_activation)
+                                mb_simulation && !goal_recall && mb_exploration_project!(mb_maps[a],cue_options,family,s.H,now)
                                 append!(candidates,cue_options)
                             end
-                            acquisition_enabled && family=="food" && target===nothing &&
-                                food_sighting_project!(mb_maps[a],candidates)
+                            food_angle!==nothing && food_sighting_project!(mb_maps[a],candidates;angle=food_angle)
                             if mb_simulation && !approaching_food && (target===nothing || mb_maps[a]["routes"]["active"]!==nothing)
                                 active_candidates=mb_route_candidates!(mb_maps[a],moves[a],family,body_energy(w.bodies[a]),w.bodies[a].strain,now;H=s.H)
                                 chunk_candidates=copy(active_candidates)
@@ -1864,7 +1869,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             # The projector checks the active food/explore choice. A time
                             # phase alone does not end that search or erase place evidence.
                             mb_simulation && ground_continuity &&
-                                mb_search_frontier_project!(mb_maps[a],candidates,family,target,moves[a],now)
+                                mb_search_frontier_project!(mb_maps[a],candidates,family,target,moves[a],now;cue_evidence=cue_activation===nothing ? nothing : cue_activation.frontier)
                             route_review=mb_simulation ? mb_route_observer(mb_maps[a],now) : nothing
                             plan=choose_method!(s,candidates,source;observe_distribution=route_review)
                             mb_simulation && mb_search_resistance_selected!(mb_maps[a],plan,now)
