@@ -75,9 +75,9 @@ function insert_once(file,needle,replacement)
     write(file,replace(code,needle=>replacement))
 end
 const decision_path=joinpath(probe_source,"src/lw/decision/acquisition.jl")
-const decision_anchor="probabilities=relational_candidate_distribution(loop,rows,relation_keys);u=rand(loop.rng);"
+const decision_anchor="u=rand(loop.rng);index=length(rows)"
 insert_once(decision_path,decision_anchor,
-    "probabilities=relational_candidate_distribution(loop,rows,relation_keys);Main.probe_acquisition!(map,visible,loop,now,owned,body,gut,rows,probabilities,relation_keys);u=rand(loop.rng);")
+    "Main.probe_acquisition!(map,visible,loop,now,owned,body,gut,rows,probabilities,relation_keys);"*decision_anchor)
 const tick_anchor="        items!==nothing && item_audit!(items,w)\n"
 insert_once(joinpath(probe_source,"src/lw/simulation/day.jl"),tick_anchor,
     tick_anchor*"        Main.probe_tick!(@lw_capture(),sec)\n")

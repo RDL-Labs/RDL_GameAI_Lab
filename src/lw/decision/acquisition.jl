@@ -4,6 +4,7 @@ include("../learning/action_trial.jl")
 include("../learning/execution_commitment.jl")
 include("../parameters.jl")
 include("food_goal.jl")
+include("food_area.jl")
 acquisition_state()=D("sites"=>D(),"methods"=>D(),"choice"=>nothing,"next_us"=>0,"records"=>Any[],"active"=>nothing,"sequence"=>0,"trials"=>Any[])
 acquisition_key(method,site)=string(method,":",method=="explore" ? "unknown" : site)
 acquisition_episode(seconds)=D("forecast"=>max(1.,Float64(seconds)),"elapsed"=>0.,"H"=>0.,"completed"=>0)
@@ -176,7 +177,7 @@ end
 function acquisition_preparation_seconds(kind,home)
  RDLBody.FOOD_PROCESS_OUTPUT[kind]==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? HARVEST_INTAKE_RULES.unknown_return_seconds : mb_travel_seconds(home["distance"]))
 end
-function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true)
+function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true,rho="off")
  s=get!(acquisition_state,map,"acquisition")
  acquisition_observe!(map,visible,now)
  choice=s["choice"]
@@ -206,6 +207,9 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   review=execution_review_reason(commitment,now;contradiction=contradicted,elapsed_seconds=elapsed,pressure,
       pressure_margin=TIME_FORECAST_RULES.review_residual_step)
   contradicted && (review="contradicted")
+  if review===nothing && rho in ("coarse","fine") && food_area_new_alternative(choice,visible)
+   review="reachable_alternative"
+  end
  end
  if choice!==nothing && review===nothing
   choice["ref"]===nothing && return Any[]
@@ -290,9 +294,23 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  # 暫定の関係同定: 既存techniqueを共有関係キーとする。方法の固定順位はない。
  # 将来は学習したMBのまとまりを渡す。場所数だけで親関係の重みを水増ししない。
  relation_keys=[candidate["technique"] for candidate in rows]
- probabilities=relational_candidate_distribution(loop,rows,relation_keys);u=rand(loop.rng);index=length(rows);acc=0.
+ probabilities=relational_candidate_distribution(loop,rows,relation_keys)
+ area=food_area_distribution!(map,rows,probabilities,visible,rho)
+ u=rand(loop.rng);index=length(rows);acc=0.
  for i in eachindex(rows);acc+=probabilities[i];if u<acc;index=i;break;end;end
  selected=copy(rows[index])
+ if area!==nothing
+  selected["compared_in_reach"]=Int[v["ref"] for v in visible if food_area_in_reach(v)]
+  area_stats=get!(() -> D("comparisons"=>0,"sites"=>0,"groups"=>0,"reviews"=>0,
+      "coarse"=>0,"fine"=>0,"reachable_chosen"=>0,"reachable_compared"=>0),s,"area_stats")
+  area_stats["comparisons"]+=1
+  area_stats[area.rho]+=1
+  area_stats["sites"]+=area.sites
+  area_stats["groups"]+=area.groups
+  area_stats["reviews"]+=review=="reachable_alternative"
+  area_stats["reachable_compared"]+=!isempty(selected["compared_in_reach"])
+  area_stats["reachable_chosen"]+=selected["ref"] in selected["compared_in_reach"]
+ end
  selected["observed_keys"]=[acquisition_key(get(v,"acquisition","pickup"),v["ref"]) for v in visible]
  selected_trial=get(s,"active",nothing)
  if selected_trial!==nothing
@@ -328,6 +346,10 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  end
  push!(s["records"],D("us"=>now,"review_reason"=>choice===nothing ? "unselected" : review,"anxiety"=>anxiety,"choice"=>rows[index]["method"],"candidates"=>rows,"probabilities"=>probabilities,
      "relation_keys"=>relation_keys,"distribution_rule"=>"relation_peak_mass"))
+ if area!==nothing
+  last(s["records"])["food_area"]=area
+  last(s["records"])["distribution_rule"]="relation_peak_mass_then_pickup_area"
+ end
  length(s["records"])>64 && popfirst!(s["records"])
  ref=rows[index]["ref"]
  ref===nothing ? Any[] : Any[v for v in visible if v["ref"]==ref]

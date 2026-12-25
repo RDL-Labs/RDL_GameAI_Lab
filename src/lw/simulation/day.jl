@@ -1246,7 +1246,12 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     mb_search_frontier!(mb_search_resistance_state!(mb_maps[a]))
                 cast=foods===nothing ? nothing : get(get(foods.game.fishing,a,D()),"active",nothing)
                 committed=cast!==nothing && cast["last_us"]+1_000_000==now ? cast["site"]-1 : nothing
-                food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,
+                food_rho=get(rho_baselines,a,rho_profile)
+                food_rho=="home-distance" && (food_rho=mb_maps[a]["home_distance"]["profile"])
+                if goal_arrival_enabled && !get(spec,:rho_box_boundaries,false)
+                    food_rho=goal_arrival_rho(mb_maps[a]["goal_arrival"]["food"],food_rho)
+                end
+                food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,rho=food_rho,
                     body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],own_stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],held=foods===nothing ? () : foods.inventory[a],fishing_available=!tool_blocked)
             end
             camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];

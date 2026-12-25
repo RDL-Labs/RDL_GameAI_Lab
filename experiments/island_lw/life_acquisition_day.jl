@@ -27,10 +27,9 @@ function instrument_acquisition(root)
             "Main.trace_review(choice,review,s)\n if choice!==nothing && review===nothing && !Main.acquire_shadow[]",
         "choice[\"ref\"]===nothing && return Any[]" =>
             "choice[\"ref\"]===nothing && return Main.trace_unbound()",
-        "probabilities=relational_candidate_distribution(loop,rows,relation_keys);u=rand(loop.rng)" =>
-            """probabilities=relational_candidate_distribution(loop,rows,relation_keys)
-            Main.acquire_shadow[] && return Main.trace_comparison(rows,probabilities,visible,loop,anxiety)
-            u=rand(loop.rng)""",
+        "u=rand(loop.rng);index=length(rows)" =>
+            """Main.acquire_shadow[] && return Main.trace_comparison(rows,probabilities,visible,loop,anxiety)
+            u=rand(loop.rng);index=length(rows)""",
         "selected=copy(rows[index])" =>
             """Main.trace_draw(rows,probabilities,visible,loop,anxiety,u,index)
             selected=copy(rows[index])"""]

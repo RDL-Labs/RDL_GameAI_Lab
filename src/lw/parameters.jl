@@ -8,6 +8,12 @@ if !isdefined(@__MODULE__, :FOOD_SIGHTING_RULES)
     # 視認のみの場所に対する暫定の確信度。再視認を採取成功として積み増さない。
     const FOOD_SIGHTING_RULES=(confidence=.5,)
 end
+if !isdefined(@__MODULE__, :FOOD_AREA_RULES)
+    # 採取先の暫定認識。近い方の推定距離×係数以内を同じ一帯とする。
+    # 粗/細の比は地形の連結幅に合わせる。手元（既存の採取圏、LW単位）は個別に扱う。
+    # 代替先は次点の半分まで。地点数だけで一帯の価値を際限なく増やさない。
+    const FOOD_AREA_RULES=(coarse_fraction=.5,fine_fraction=.2,reach_lw=1.25,backup_weight=.5)
+end
 if !isdefined(@__MODULE__, :TIME_FORECAST_RULES)
     # 暫定認知近似。秒数は計測単位であり、中心値を厳密な締切にしない。
     # 初期余白は4秒または中心の半分。経験後は比率の散らばりを学ぶ。
