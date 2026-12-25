@@ -31,8 +31,8 @@ function mb_search_place_H(r,key)
  end
  h
 end
-function mb_search_quality(move,obs,rho,action)
- quality=(get(obs,"coverage","partial")=="complete" && move["food_coverage"]=="complete" ? 1. : SEARCH_PLACE_RULES.partial)
+function mb_search_quality(move,obs,rho,action;food=true)
+ quality=(get(obs,"coverage","partial")=="complete" && (!food || move["food_coverage"]=="complete") ? 1. : SEARCH_PLACE_RULES.partial)
  quality*=rho=="fine" ? 1. : rho=="coarse" ? SEARCH_PLACE_RULES.coarse : SEARCH_PLACE_RULES.normal
  quality*(action=="scan" ? 1. : SEARCH_PLACE_RULES.pass)
 end

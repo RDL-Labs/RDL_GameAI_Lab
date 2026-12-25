@@ -189,6 +189,15 @@ function mb_parent_daily_epoch!(s,goal)
     end
     epoch
 end
+# Landmark recall belongs to the current question. The loop ledger also
+# contains unresolved differences of closed trials, which remain recorded.
+# Settle the previous operation before calling this at the next decision.
+function mb_parent_cue_H!(map,loop,goal)
+    loop.h_mode==:forecast_difference || return loop.H
+    mb_parent_daily_epoch!(map,goal)
+    trial=get(map["parent_mb"]["active"],goal,nothing)
+    trial===nothing ? 0. : get(trial,"applied_H",0.)
+end
 function mb_parent_candidates!(s,candidates,goal,target)
     mb_parent_daily_epoch!(s,goal)
     # Non-route candidates use the same goal/target/model in this call. Learning

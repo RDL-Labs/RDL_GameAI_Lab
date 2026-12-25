@@ -1240,6 +1240,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 processing_teacher,social_training_frame,yaw[a],now;participating=a in social_training_participants,
                 camp_inside=camp_inside(a),visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
             mb_simulation && mb_search_resistance_observe!(mb_maps[a],moves[a],landmarks[a],search_receipt,now;rho=get(rho_baselines,a,rho_profile))
+            cue_result=basic_loop && mb_simulation && haskey(pending,a) ?
+                cue_observation(mb_maps[a],pending[a],moves[a],landmarks[a],home,get(rho_baselines,a,rho_profile),now) : nothing
             observing=configured_observation_enabled && tick_time.first_day
             visible_approach=visible_approach_enabled && !observing && !fishing_lesson_active &&
                 !(a in trade_training_participants) && !(a in facial_runtime_participants) &&
@@ -1396,10 +1398,15 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 movement_forecast=get(t,:movement_forecast,nothing)
                 movement_evidence=navigation_forecast_result(movement_forecast,home,moves[a]["visible"];sensitivity=mb_maps[a]["sensitivity"]["delay"])
                 navigation_forecast_record!(mb_maps[a],movement_forecast,movement_evidence)
-                resolve_method!(s,t.source,method_evidence,forecast_increment!==nothing ? goal : (t.phase==phase || goal ? goal : nothing);
+                if cue_result!==nothing
+                    check(s.trial.method==cue_result.method && movement_forecast===nothing,"cue_trial_binding")
+                    movement_evidence=cue_result.evidence
+                end
+                accepted_result=resolve_method!(s,t.source,method_evidence,forecast_increment!==nothing ? goal : (t.phase==phase || goal ? goal : nothing);
                     creditable=t.phase==phase && t.status=="performed" && (t.moved || value===true),
                     goal_H_increment=forecast_increment===nothing ? 1 : forecast_increment,completion_reward=completion_reward,
                     goal_forecast=forecast_increment===nothing ? nothing : (forecast_increment,0.),method_forecast=movement_evidence,goal_release=goal_release)
+                accepted_result && cue_result!==nothing && record_cue_observation!(s,cue_result)
                 s.h_mode==:forecast_difference && (completion_reward=goal ? last(s.events).reward : nothing)
                 mb_simulation && mb_route_goal!(mb_maps[a],t.family,t.source,goal,mb_parent_H,s.H,now;completion_reward=completion_reward)
                 mb_chunks && mb_goal_result!(mb_maps[a],t.family,t.source,goal,mb_parent_H,s.H,now;completion_reward=completion_reward)
@@ -1766,15 +1773,17 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 append!(candidates,horizon_candidates(horizons[a],landmarks[a],moves[a]))
                             end
                             cue_activation=nothing
+                            cue_H=s.H
                             food_angle=acquisition_enabled && family=="food" && target===nothing ? food_sighting_bearing(mb_maps[a]) : nothing
                             if general_landmarks && target===nothing
                                 structure_view=ground_continuity ? ground_models[a]["structures"]["observation"] : nothing
                                 goal_recall=mb_simulation && navigation_mode=="goal_cues"
-                                pool=observed_cues(landmarks[a],skyline_views===nothing ? nothing : skyline_views[a],structure_view,moves[a],hazard_views===nothing ? nothing : hazard_views[a],"ob:$now:$a";level=min(2,floor(Int,s.H/s.threshold)),goal_recall)
+                                goal_recall && (cue_H=mb_parent_cue_H!(mb_maps[a],s,family))
+                                pool=observed_cues(landmarks[a],skyline_views===nothing ? nothing : skyline_views[a],structure_view,moves[a],hazard_views===nothing ? nothing : hazard_views[a],"ob:$now:$a";level=min(2,floor(Int,cue_H/s.threshold)),goal_recall)
                                 if goal_recall
-                                    cue_activation=mb_cue_activation(mb_maps[a],pool,moves[a],family,s.H,s.threshold,now,cue_states[a];food_angle,ground=ground_continuity)
+                                    cue_activation=mb_cue_activation(mb_maps[a],pool,moves[a],family,cue_H,s.threshold,now,cue_states[a];food_angle,ground=ground_continuity)
                                 end
-                                cue_options=cue_candidates!(cue_states[a],pool,moves[a],s.H,s.threshold;activation=cue_activation)
+                                cue_options=cue_candidates!(cue_states[a],pool,moves[a],cue_H,s.threshold;activation=cue_activation)
                                 mb_simulation && !goal_recall && mb_exploration_project!(mb_maps[a],cue_options,family,s.H,now)
                                 append!(candidates,cue_options)
                             end
@@ -1887,7 +1896,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 get(plan,"mb_place_memory",false) && (mb_maps[a]["place_mb"]["memory_selected"]+=1)
                             end
                             get(plan,"mb_return_link",false) && (mb_maps[a]["return_outlook"]["selected"]+=1)
-                            general_landmarks && record_cue_selection!(cue_states[a],plan,s.H)
+                            general_landmarks && record_cue_selection!(cue_states[a],plan,cue_H)
                             skyline_mode!="off" && plan["method"]=="skyline_home" && (skyline_states[a]["selections"]+=1)
                             reposition && startswith(plan["method"],"reposition_") && (reposition_states[a]["selected"]+=1)
                             selection_trails && (plan["trail_trace"]=trail_trace)
@@ -1914,6 +1923,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             pending[a]=(family=family,source=source,phase=phase,question=plan["question"],
                                 distance=target===nothing ? nothing : target["distance"],
                                 ref=target===nothing || returning ? nothing : target["ref"],status="unexecuted",social_peer=get(plan,"social_peer",nothing),social_capture_us=now)
+                            if cue_activation!==nothing && haskey(plan,"cue_kind")
+                                pending[a]=merge(pending[a],(cue_forecast=cue_forecast(s,mb_maps[a],plan,family,now),))
+                            end
                         end
                     end
                 else
@@ -1992,7 +2004,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             if basic_loop && haskey(pending,a)
                 navigation_family=pending[a].family
                 navigation_target=navigation_family=="home" ? home : isempty(food_targets) ? nothing : first(food_targets)
-                pending[a]=merge(pending[a],(movement_forecast=navigation_forecast(plan,moves[a],navigation_target,navigation_family),))
+                if get(pending[a],:cue_forecast,nothing)===nothing
+                    pending[a]=merge(pending[a],(movement_forecast=navigation_forecast(plan,moves[a],navigation_target,navigation_family),))
+                end
             end
             plans[a]=plan
             if haskey(plan,"learning_target")
@@ -2430,6 +2444,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 pending_movement=get(pending[a],:movement_forecast,nothing)
                 if pending_movement!==nothing && pending_movement["action"]!=action
                     pending[a]=merge(pending[a],(movement_forecast=nothing,))
+                end
+                pending_cue=get(pending[a],:cue_forecast,nothing)
+                if pending_cue!==nothing && pending_cue.action!=action
+                    pending[a]=merge(pending[a],(cue_forecast=nothing,))
                 end
                 pending[a]=merge(pending[a],(status=status,moved=w.positions[a]!=p,))
             end
