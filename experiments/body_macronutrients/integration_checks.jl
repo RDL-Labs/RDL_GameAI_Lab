@@ -1,6 +1,7 @@
 using Test, Serialization
 include("../../src/body/RDLBody.jl")
 using .RDLBody
+const EXPECTED_MEAL_ENERGY=40. # LW_Food_Double_10Days_20261128
 @testset "LW nutrition bridge" begin
     partial=Digestion(macronutrients=true,reserve=70.)
     @test partial.macro_body.body.tissue==RDLBody.MACRO_PARAMETERS.tissue_target
@@ -10,7 +11,7 @@ using .RDLBody
     energy_before=RDLBody.Macronutrients.nutrient_energy(g.macro_body.body)
     ingest!(g,1,body_energy(b),0)
     @test g.macro_body.body.gut==RDLBody.FOOD_NUTRIENT_ENERGY[1]
-    @test RDLBody.Macronutrients.nutrient_energy(g.macro_body.body)≈energy_before+20
+    @test RDLBody.Macronutrients.nutrient_energy(g.macro_body.body)≈energy_before+EXPECTED_MEAL_ENERGY
     @test body_energy(b)==290 # ingestion does not immediately supply usable energy
     direct=deepcopy(g.macro_body.body)
     RDLBody.Macronutrients.advance!(direct,RDLBody.MACRO_PARAMETERS,1/720;intensity=.65)
@@ -19,7 +20,8 @@ using .RDLBody
     @test g.macro_body.body.spent≈direct.spent
     @test g.macro_body.body.sugar≈direct.sugar
     @test abs(digestion_snapshot(g)["energy_residual"])<1e-8
-    for _ in 1:5; ingest!(g,1,body_energy(b),0); end
+    full_meals=floor(Int,RDLBody.MACRO_PARAMETERS.gut_capacity/EXPECTED_MEAL_ENERGY)
+    for _ in 2:full_meals; ingest!(g,1,body_energy(b),0); end
     @test !can_ingest(g)
     @test taste(g,1,body_energy(b))>=0
     @test_throws ErrorException ingest!(g,1,body_energy(b),0)
@@ -36,8 +38,9 @@ using .RDLBody
     legacy=Digestion();ingest!(legacy,1,80.,0)
     @test digest!(legacy,Body(1.,0.,80.,0.),1800.).reserve==100
     @test digestion_snapshot(legacy)["absorbed"]==20
-    @test RDLBody.meal_energy(legacy)==20
-    @test RDLBody.meal_energy(g)≈20
+    @test legacy.overflow==EXPECTED_MEAL_ENERGY-20
+    @test RDLBody.meal_energy(legacy)==EXPECTED_MEAL_ENERGY
+    @test RDLBody.meal_energy(g)≈EXPECTED_MEAL_ENERGY
 end
 
 include("../../src/lw/LW.jl")
@@ -45,8 +48,11 @@ include("../../src/lw/LW.jl")
     gut=LW.Digestion(macronutrients=true)
     body=LW.Body(1.,0.,50.,0.)
     legacy=LW.Digestion()
-    @test LW.trade_food_need(body,gut,zeros(Int,8))≈30/(20)
-    @test LW.trade_food_need(body,legacy,zeros(Int,8))≈1.5
+    # A 30 E gap now fits one meal. Keep the fractional case above the one-meal floor.
+    for digestion in (gut,legacy)
+        @test LW.trade_food_need(body,digestion,zeros(Int,8))≈1.
+        @test LW.trade_food_need(LW.Body(1.,0.,20.,0.),digestion,zeros(Int,8))≈60/EXPECTED_MEAL_ENERGY
+    end
     hunger=LW.hunger_state("npc_a")
     LW.hunger_update!(hunger,"npc_a",0,100.;body_demand=.3)
     @test hunger["intensity"]==.3
