@@ -108,14 +108,14 @@ function mb_channel_terminals(s,goal)
     end
     terminals
 end
-function mb_chunk_candidates!(s,move,goal,reserve,strain,now;H=0)
+function mb_chunk_candidates!(s,move,goal,reserve,strain,now;H=0,food_estimate=acquisition_choice(s))
     frame=s["current"]
     (!s["chunks_enabled"] || frame===nothing || s["current_us"]!=now || reserve<=20 || strain>=.8) && return Any[]
     out=Any[]
     entries=Dict{String,Vector{Tuple{String,Int}}}();strength=Dict{String,Float64}()
     for id in sort(collect(keys(s["chunks"])))
         c=s["chunks"][id];c["goal"]==goal || continue
-        goal=="food" && !food_goal_matches(s,D("mb_chunk"=>id)) && continue
+        goal=="food" && !food_goal_matches(s,D("mb_chunk"=>id),food_estimate) && continue
         all(k->haskey(s["edges"],k),c["edges"]) || (mb_reject!(s,"chunk","missing_edge");continue)
         for (index,edge) in enumerate(c["edges"])
             origin=s["edges"][edge]["from"]

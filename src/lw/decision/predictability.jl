@@ -157,8 +157,8 @@ function predictability_result!(map,energy,now;collapsed=false,plan=nothing,stat
     nothing
 end
 
-function predictability_baseline(map,security)
-    choice=get(get(map,"acquisition",D()),"choice",nothing)
+function predictability_baseline(map,security;food_estimate=acquisition_choice(map))
+    choice=food_estimate
     estimate=security===nothing ? nothing : get(security,"estimate",nothing)
     technique=choice===nothing ? "explore" : get(choice,"technique","explore")
     ref=choice===nothing ? nothing : get(choice,"ref",nothing)
@@ -180,9 +180,9 @@ end
 function predictability_until_night(state,now,day_us)
     max(0.,(state["night_start_us"]-mod(now,day_us))/1e6)
 end
-function predictability_forecast!(map,security,now,day_us)
+function predictability_forecast!(map,security,now,day_us;food_estimate=acquisition_choice(map))
     state=get(map,"predictability",nothing);state===nothing && return nothing
-    baseline=predictability_baseline(map,security)
+    baseline=predictability_baseline(map,security;food_estimate)
     until_night=predictability_until_night(state,now,day_us)
     # First inspect the owned daylight model, then switch at most once to the
     # night context. Learned delays can expose the return to night; do not run
@@ -221,8 +221,8 @@ function predictability_forecast!(map,security,now,day_us)
     state["evaluations"]+=1
     forecast
 end
-function predictability_start_adjust!(map,security,candidates,now,day_us)
-    forecast=predictability_forecast!(map,security,now,day_us);forecast===nothing && return nothing
+function predictability_start_adjust!(map,security,candidates,now,day_us;food_estimate=acquisition_choice(map))
+    forecast=predictability_forecast!(map,security,now,day_us;food_estimate);forecast===nothing && return nothing
     state=map["predictability"];state["start_evaluations"]+=1
     outing=only(filter(row->row["method"]=="provision_outing",candidates))
     outing["priority"]-=forecast["effort_delta"]+forecast["night_loss"]
@@ -242,11 +242,23 @@ function predictability_selected!(map,forecast,outing,now;scope="provision_start
     forecast===nothing && return
     predictability_log!(state["decisions"],merge(copy(forecast),D("scope"=>scope,"outing"=>outing,"selected_us"=>now)))
 end
-function predictability_daily_adjust!(map,food,back,at_home,now,day_us)
+# Finish pricing the actual child before its first step. Preserve an already
+# executed/active outing's frozen prediction even when the child later changes.
+function predictability_bind_acquisition!(map,now,day_us)
+    state=map["predictability"]
+    pending=state["pending"]
+    (state["active"]!==nothing || pending===nothing || get(pending,"execution",nothing)!==nothing) && return
+    choice=acquisition_choice(map)
+    choice===nothing && return
+    pending["technique"]==choice["technique"] && pending["site_ref"]==choice["ref"] && return
+    forecast=predictability_forecast!(map,get(map,"food_security",nothing),now,day_us)
+    predictability_selected!(map,forecast,true,now;scope="acquisition_commit")
+end
+function predictability_daily_adjust!(map,food,back,at_home,now,day_us;food_estimate=acquisition_choice(map))
     state=get(map,"predictability",nothing);state===nothing && return nothing
     security=get(map,"food_security",nothing)
     active=state["active"]
-    forecast=active===nothing ? predictability_forecast!(map,security,now,day_us) : deepcopy(active["forecast"])
+    forecast=active===nothing ? predictability_forecast!(map,security,now,day_us;food_estimate) : deepcopy(active["forecast"])
     state["continuation_evaluations"]+=1
     until_night=predictability_until_night(state,now,day_us)
     elapsed=active===nothing ? 0. : (now-active["started_us"])/1e6

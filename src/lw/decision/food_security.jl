@@ -161,7 +161,7 @@ function food_provision_candidates(security)
      D("method"=>"provision_stay","priority"=>remain.expected,"field"=>remain)]
 end
 
-function food_provision_stay!(map,security,at_home,now,day_us)
+function food_provision_stay!(map,security,at_home,now,day_us;food_estimate=acquisition_choice(map))
     at_home && security!==nothing || return false
     daily=map["daily_plan"];active=daily["active"]
     # An underway outing keeps its own goal and deadline. This is a start decision.
@@ -175,7 +175,7 @@ function food_provision_stay!(map,security,at_home,now,day_us)
         loop=BasicLoop("provision-start";probabilistic=true);loop.rng=daily["rng"]
         # Anxiety is already the valuation residual, not a second temperature multiplier.
         candidates=food_provision_candidates(security)
-        predictability_forecast=haskey(map,"predictability") ? predictability_start_adjust!(map,security,candidates,now,day_us) : nothing
+        predictability_forecast=haskey(map,"predictability") ? predictability_start_adjust!(map,security,candidates,now,day_us;food_estimate) : nothing
         probabilities=method_distribution(loop,candidates)
         index=rand(loop.rng)<probabilities[1] ? 1 : 2
         choice=candidates[index]["method"]

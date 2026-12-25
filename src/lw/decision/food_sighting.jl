@@ -53,10 +53,13 @@ function food_sighting_offset(grid,row)
  sn,cs=sincosd(grid["heading"])
  (right=dr*cs-df*sn,forward=df*cs+dr*sn)
 end
-function selected_food_sighting(map)
+function acquisition_choice(map)
+ state=get(map,"acquisition",nothing)
+ state===nothing ? nothing : get(state,"choice",nothing)
+end
+function selected_food_sighting(map,choice=acquisition_choice(map))
  seen=food_sightings(map)
  seen===nothing && return nothing
- choice=map["acquisition"]["choice"]
  (choice===nothing || get(choice,"technique",nothing)!="pickup") && return nothing
  ref=get(choice,"ref",nothing)
  row=get(seen,ref,nothing)

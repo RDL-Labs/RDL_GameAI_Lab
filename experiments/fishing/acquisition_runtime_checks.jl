@@ -37,4 +37,14 @@ end
     @test picked>0
     @test sum(get(get(m["acquisition"]["methods"],"pickup",LW.D()),"completed",0)
               for m in values(nearby["mb_map"]))==picked
+    # Selection records are bounded. This short run fits in the log. An
+    # unchanged action need not emit an event at the instant of the draw.
+    for actor in LW.IDS
+        events=filter(e->e["actor"]==actor,nearby["events"])
+        times=[e["us"] for e in events]
+        records=nearby["mb_map"][actor]["acquisition"]["records"]
+        @test !isempty(records)
+        @test any(e->e["purpose_family"]=="home",events)
+        @test all(r->events[searchsortedlast(times,r["us"])]["purpose_family"]=="food",records)
+    end
 end

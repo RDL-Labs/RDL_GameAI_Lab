@@ -22,15 +22,14 @@ function harvest_intake_pickup!(map,actor,seed,now;gut=nothing,day_us=nothing)
     state
 end
 
-# Recall only the selected source, including a sighting whose route is now
-# familiar. An unknown search result is not another unit of the previous food.
-function harvest_next_kind(map,targets)
-    selected=get(get(map,"acquisition",D()),"choice",nothing)
+# The parent may price a possible extra portion before committing to a site.
+# An unknown search result is not another unit of the previous food.
+function harvest_next_kind(map,targets,selected=acquisition_choice(map))
     selected===nothing && return nothing
     selected["technique"]=="fishing" && return RDLBody.FISH_FOOD
     selected["technique"]=="pickup" || return nothing
     ref=selected["ref"]
-    sighting=isempty(targets) ? selected_food_sighting(map) : first(targets)
+    sighting=isempty(targets) ? selected_food_sighting(map,selected) : first(targets)
     sighting===nothing && return nothing
     get(sighting,"ref",ref)==ref || return nothing
     appearance=get(sighting,"appearance",nothing)
@@ -165,7 +164,7 @@ function harvest_daily_intake!(map,context,now,day_us,back,extra)
     context===nothing && return nothing
     state=get(map,"harvest_intake",nothing)
     (state===nothing || !haskey(state,"pickup_us") || isempty(context.held)) && return nothing
-    kind=harvest_next_kind(map,context.targets)
+    kind=harvest_next_kind(map,context.targets,get(context,:estimate,acquisition_choice(map)))
     kind===nothing && return nothing
     intake=harvest_intake_forecast(map,context.body,context.gut,context.held,kind,now,day_us,
         back,extra;processing=context.processing)
@@ -176,7 +175,8 @@ end
 
 # A new food type changes the comparison. Moving past more sites of the
 # same type does not repeatedly draw until a return wins.
-function harvest_intake_request!(map,held,targets,body,gut,home,now,day_us;processing=true)
+function harvest_intake_request!(map,held,targets,body,gut,home,now,day_us;processing=true,
+        estimate=acquisition_choice(map))
     state=get(map,"harvest_intake",nothing)
     state===nothing && return false
     if isempty(held)
@@ -185,10 +185,10 @@ function harvest_intake_request!(map,held,targets,body,gut,home,now,day_us;proce
     end
     state["returning"] && return true
     haskey(state,"pickup_us") || return false
-    kind=harvest_next_kind(map,targets)
+    kind=harvest_next_kind(map,targets,estimate)
     (kind===nothing || kind in state["compared"]) && return false
     push!(state["compared"],kind)
-    choice=map["acquisition"]["choice"]
+    choice=estimate
     back=home===nothing ? HARVEST_INTAKE_RULES.unknown_return_seconds : mb_travel_seconds(home["distance"])
     extra=get(choice,"acquire_seconds",choice["seconds"])
     intake=harvest_intake_forecast(map,body,gut,held,kind,now,day_us,back,extra;processing)

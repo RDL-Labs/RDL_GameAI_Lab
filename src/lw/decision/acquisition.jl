@@ -178,7 +178,15 @@ end
 function acquisition_preparation_seconds(kind,home)
  RDLBody.FOOD_PROCESS_OUTPUT[kind]==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? HARVEST_INTAKE_RULES.unknown_return_seconds : mb_travel_seconds(home["distance"]))
 end
-function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true,rho="off",visible_approach=false)
+function acquisition_visible(visible,ref)
+ ref===nothing && return Any[]
+ index=findfirst(v->v["ref"]==ref,visible)
+ index===nothing ? Any[] : Any[visible[index]]
+end
+
+# Tick-local evidence for the parent. A sighting may settle an earlier
+# exploration, but a comparison alone must not start a new attempt.
+function acquisition_preview!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true,rho="off",visible_approach=false)
  s=get!(acquisition_state,map,"acquisition")
  acquisition_observe!(map,visible,now)
  choice=s["choice"]
@@ -190,8 +198,8 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   choice=nothing
  end
  if committed_ref!==nothing && choice!==nothing && choice["ref"]==committed_ref
-  held=filter(v->v["ref"]==committed_ref,visible)
-  !isempty(held) && return held
+  committed=acquisition_visible(visible,committed_ref)
+  !isempty(committed) && return (estimate=choice,targets=committed,ballot=nothing)
  end
  approach=visible_approach && configured_visible_food_approach(map,visible,choice,committed_ref)
  review=nothing
@@ -217,11 +225,8 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   end
  end
  if choice!==nothing && review===nothing
-  choice["ref"]===nothing && return Any[]
-  i=findfirst(v->v["ref"]==choice["ref"],visible)
-  i!==nothing && return Any[visible[i]]
   # All selected methods retain their target without inventing visibility.
-  return Any[]
+  return (estimate=choice,targets=acquisition_visible(visible,choice["ref"]),ballot=nothing)
  end
  if owned===nothing && own_stock!==nothing
   owned=copy(own_stock)
@@ -303,6 +308,18 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  relation_keys=[candidate["technique"] for candidate in rows]
  probabilities=relational_candidate_distribution(loop,rows,relation_keys)
  area=food_area_distribution!(map,rows,probabilities,visible,rho)
+ # A concrete, most-supported example keeps the time, type, spoilage
+ # and location forecasts consistent. It neither binds the goal nor prunes
+ # the distribution used below. No estimate is stored as an executed choice.
+ estimate=rows[argmax(probabilities)]
+ ballot=(;visible,choice,review,anxiety,rows,probabilities,area,approach,relation_keys)
+ (;estimate,targets=acquisition_visible(visible,estimate["ref"]),ballot)
+end
+
+function acquisition_commit!(map,preview,loop,now)
+ preview.ballot===nothing && return preview.targets
+ (;visible,choice,review,anxiety,rows,probabilities,area,approach,relation_keys)=preview.ballot
+ s=map["acquisition"]
  u=rand(loop.rng);index=length(rows);acc=0.
  for i in eachindex(rows);acc+=probabilities[i];if u<acc;index=i;break;end;end
  selected=copy(rows[index])
@@ -361,4 +378,10 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  length(s["records"])>64 && popfirst!(s["records"])
  ref=rows[index]["ref"]
  ref===nothing ? Any[] : Any[v for v in visible if v["ref"]==ref]
+end
+
+# Callers that have already decided to acquire food can use both phases at once.
+function acquisition_targets!(map,visible,loop,now;kwargs...)
+ preview=acquisition_preview!(map,visible,loop,now;kwargs...)
+ acquisition_commit!(map,preview,loop,now)
 end

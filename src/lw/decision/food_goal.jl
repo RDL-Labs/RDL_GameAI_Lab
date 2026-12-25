@@ -33,8 +33,7 @@ function food_goal_refs(map,p)
  e["to"]==food_sighting_viewpoint(map) && push!(refs,map["acquisition"]["choice"]["ref"])
  unique!(refs)
 end
-function food_goal_matches(map,p)
- choice=get(get(map,"acquisition",D()),"choice",nothing)
+function food_goal_matches(map,p,choice=acquisition_choice(map))
  choice===nothing && return true # Explicit compatibility for callers without acquisition.
  refs=food_goal_refs(map,p)
  isempty(refs) && return false # Unbound food routes are not a selected source.

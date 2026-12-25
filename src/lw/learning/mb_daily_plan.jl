@@ -25,6 +25,20 @@ function mb_daily_stage!(state,stage,now;completed=false,reason="replan")
     a=state["active"];a["stage"]==stage && return
     mb_daily_learn!(state,a["stage"]=="return" ? "return" : a["stage"]*":"*get(a,"stage_technique","legacy"),(now-a["stage_us"])/1e6,a["energy"]-a["stage_energy"],completed,reason)
     a["stage"]=stage;a["stage_us"]=now;a["stage_energy"]=a["energy"]
+    pop!(a,"stage_technique",nothing)
+end
+# Only bind the site and publish a switch when the child actually runs.
+# Comparing a hypothetical catch while returning is not a fishing attempt.
+function mb_daily_acquisition!(s,choice,now)
+    state=s["daily_plan"];a=state["active"]
+    (a===nothing || a["closed"] || a["stage"]=="return") && return
+    technique=choice["technique"]
+    if get(a,"stage_technique",technique)!=technique
+        mb_daily_learn!(state,a["stage"]*":"*a["stage_technique"],(now-a["stage_us"])/1e6,a["energy"]-a["stage_energy"],false,"method_switch")
+        a["stage_us"]=now;a["stage_energy"]=a["energy"]
+    end
+    a["stage_technique"]=technique
+    a["target_ref"]=choice["ref"]
 end
 function mb_daily_local_return!(state,now,reason)
     a=state["active"]
@@ -75,7 +89,7 @@ function mb_daily_food_absent!(s,now,ref,reason)
     ref!==nothing && push!(state["empty_sites"],Int(ref))
     (a===nothing || a["closed"] || a["strategy"]!="acquire") && return
     candidate=get(a["evidence"],"candidate",nothing)
-    if candidate!==nothing && haskey(candidate,"mb_chunk")
+    if candidate!==nothing && haskey(candidate,"mb_chunk") && get(a["evidence"],"site_ref",ref)==ref
         chunk=get(s["chunks"],candidate["mb_chunk"],nothing)
         chunk!==nothing && ref!==nothing && (chunk["food_ref"]=Int(ref))
     end
@@ -134,9 +148,9 @@ function mb_food_contact!(s,plan,status,remaining,now,operation)
     successful && mb_daily_stage!(state,"return",now;reason="acquired")
     a["next_us"]=now
 end
-function mb_daily_evidence(s,move,reserve,strain,now)
+function mb_daily_evidence(s,move,reserve,strain,now;estimate=acquisition_choice(s))
     visible=get(move,"visible",Any[])
-    selected=get(get(s,"acquisition",D()),"choice",nothing)
+    selected=estimate
     if selected!==nothing
         if selected["ref"]===nothing
             return D("mode"=>"unknown_food","source"=>"explore","confidence"=>0.,
@@ -153,8 +167,8 @@ function mb_daily_evidence(s,move,reserve,strain,now)
             "seconds"=>max(1.,mb_travel_seconds(hypot(e["forward"],e["right"]))+1),"candidate"=>nothing)
     end
     # Reuse the same uncertain chunk correspondence as ordinary navigation.
-    options=filter(p->!mb_food_site_empty(s,get(p,"food_ref",nothing)) && food_goal_matches(s,p),mb_chunk_candidates!(s,move,"food",reserve,strain,now;H=0))
-    if isempty(options) && selected_food_sighting(s)!==nothing && !mb_food_site_empty(s,selected["ref"])
+    options=filter(p->!mb_food_site_empty(s,get(p,"food_ref",nothing)) && food_goal_matches(s,p,estimate),mb_chunk_candidates!(s,move,"food",reserve,strain,now;H=0,food_estimate=estimate))
+    if isempty(options) && selected_food_sighting(s,estimate)!==nothing && !mb_food_site_empty(s,selected["ref"])
         return D("mode"=>"known_food","source"=>"sighting","confidence"=>FOOD_SIGHTING_RULES.confidence,
             "seconds"=>get(selected,"acquire_seconds",selected["seconds"]),"candidate"=>nothing,"site_ref"=>selected["ref"])
     end
@@ -179,7 +193,7 @@ function mb_meal_review_reason(hunger,decision,plan_started_us)
     execution_pressure_increased(previous_H,hunger["H"],TIME_FORECAST_RULES.review_residual_step) && return "pressure_increased"
     nothing
 end
-function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_us;replenishing=false,return_hint=false,intake_context=nothing,approach_ref=nothing)
+function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_us;replenishing=false,return_hint=false,intake_context=nothing,approach_ref=nothing,estimate=acquisition_choice(s))
     state=s["daily_plan"];a=state["active"]
     discovered_source=false
     first_sighting=approach_ref!==nothing && !(approach_ref in state["known_sites"])
@@ -191,7 +205,7 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         mb_food_site_observe!(s,ref,1,now,"visible")
     end
     if a===nothing || (a["closed"] && now>=a["deadline_us"])
-        evidence=mb_daily_evidence(s,move,reserve,strain,now)
+        evidence=mb_daily_evidence(s,move,reserve,strain,now;estimate)
         a=D("started_us"=>now,"deadline_us"=>(fld(now,day_us)+1)*day_us,"initial_mode"=>evidence["mode"],
             "stage"=>evidence["mode"],"stage_us"=>now,"stage_energy"=>0.,"energy"=>0.,"operations"=>0,
             "acquired"=>0,"acquired_sources"=>Set{String}(),"delivered"=>0,"departed"=>!at_home,"closed"=>false,"choice"=>"food","forecast"=>nothing,
@@ -200,7 +214,7 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         a["goal_deadline_us"]=a["deadline_us"]
         a["strategy"]=evidence["mode"]=="known_food" ? "acquire" : "explore"
         a["plan_started_us"]=now;a["plan_epoch"]=0;a["plan_operations"]=0;a["plan_energy"]=0.;a["day_us"]=day_us
-        a["target_ref"]=get(evidence,"site_ref",nothing)
+        a["target_ref"]=estimate===acquisition_choice(s) ? get(evidence,"site_ref",nothing) : nothing
     end
     hunger=get(s,"hunger_forecast",nothing)
     if a["closed"]
@@ -212,7 +226,7 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         meal_review=mb_meal_review_reason(hunger,decision,a["started_us"])
         meal_review===nothing && return decision["home"]
         meal_H_before=hunger["H"]
-        evidence=mb_daily_evidence(s,move,reserve,strain,now)
+        evidence=mb_daily_evidence(s,move,reserve,strain,now;estimate)
         food=mb_daily_estimate(state,evidence["mode"]*":legacy",evidence["seconds"])
         back=mb_daily_estimate(state,"return",home===nothing ? 128. : mb_travel_seconds(home["distance"]))
         at_home && (back=D("seconds"=>1.,"energy"=>0.))
@@ -265,20 +279,15 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         key=a["choice"],context=execution_context,pressure=execution_pressure,
         contradiction=approach_changed || (discovered_source && a["strategy"]=="explore"))
     execution_reason===nothing && return a["choice"]=="home"
-    evidence=mb_daily_evidence(s,move,reserve,strain,now);a["evidence"]=evidence
+    evidence=mb_daily_evidence(s,move,reserve,strain,now;estimate);a["evidence"]=evidence
     ref=get(evidence,"site_ref",nothing)
     if ref!==nothing
         a["strategy"]=="explore" && evidence["source"]=="visible" &&
             mb_daily_replan!(s,now,"acquire","food_observed";completed=approach_ref===nothing || first_sighting)
-        a["target_ref"]=ref
+        estimate===acquisition_choice(s) && (a["target_ref"]=ref)
     end
     mode=a["strategy"]=="explore" ? "unknown_food" : evidence["mode"]
-    technique=get(get(get(s,"acquisition",D()),"choice",D()),"technique","legacy")
-    if get(a,"stage_technique",technique)!=technique
-        mb_daily_learn!(state,a["stage"]*":"*a["stage_technique"],(now-a["stage_us"])/1e6,a["energy"]-a["stage_energy"],false,"method_switch")
-        a["stage_us"]=now;a["stage_energy"]=a["energy"]
-    end
-    a["stage_technique"]=technique
+    technique=estimate===nothing ? "legacy" : get(estimate,"technique","legacy")
     food=mb_daily_estimate(state,mode*":"*technique,evidence["seconds"] )
     mode=="known_food" && (food["seconds"]=max(food["seconds"],evidence["seconds"]))
     # Recognized home distance or an observed directed return chain; unknown is explicit.
@@ -291,7 +300,7 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
     budget_penalty(t,e)=2log1p(max(0.,t/remaining-1))+2log1p(max(0.,(e+t*rate)/max(.01,reserve)-1))
     # Reserving the whole return is part of evaluating further acquisition.
     t=food["seconds"]+back["seconds"];e=food["energy"]+back["energy"]
-    predictability_forecast=haskey(s,"predictability") ? predictability_daily_adjust!(s,food,back,at_home,now,day_us) : nothing
+    predictability_forecast=haskey(s,"predictability") ? predictability_daily_adjust!(s,food,back,at_home,now,day_us;food_estimate=estimate) : nothing
     predictability_forecast!==nothing && (t=max(t,predictability_forecast["remaining_seconds"]))
     if a["forecast"]===nothing
         a["forecast"]=mb_daily_estimate(state,"plan:"*a["strategy"],a["strategy"]=="explore" ? food["seconds"] : t)
