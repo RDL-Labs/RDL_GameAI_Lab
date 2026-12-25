@@ -72,9 +72,10 @@ function camp_draw(now,loop,candidates,plan,memory,target,move,actor_position,ya
     summary=technique===nothing ? nothing : get(acquisition["methods"],technique,nothing)
     frame=memory["current"]
     resistance=get(memory,"food_search_resistance",nothing)
-    effort=frame===nothing || resistance===nothing ? nothing : get(resistance["effort"],frame.key,0.)
     grid=resistance===nothing ? nothing : get(resistance,"frontier",nothing)
     cell=grid===nothing ? nothing : LW.mb_search_cell(grid)
+    effort=grid!==nothing ? LW.mb_search_cell_effort(get(grid["cells"],cell,nothing)) :
+        frame===nothing || resistance===nothing ? nothing : get(resistance["effort"],frame.key,0.)
     sec=mod(now÷1_000_000,DAY)
     latest=acquisition===nothing || isempty(acquisition["records"]) ? nothing : last(acquisition["records"])
     review=latest===nothing || latest["us"]!=now ? nothing :

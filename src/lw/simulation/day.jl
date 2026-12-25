@@ -638,6 +638,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     end
     if start_sec>0
         item_restore_food_terms!(items)
+        for a in IDS
+            retire_food_cue_forecasts!(loops[a]["food"])
+        end
         # The trainer owns a separate food ledger in older joint saves too.
         processing_teacher===nothing || food_restore_kinds!(get(processing_teacher,"foods",nothing))
     end
@@ -1241,7 +1244,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 camp_inside=camp_inside(a),visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
             mb_simulation && mb_search_resistance_observe!(mb_maps[a],moves[a],landmarks[a],search_receipt,now;rho=get(rho_baselines,a,rho_profile))
             cue_result=basic_loop && mb_simulation && haskey(pending,a) ?
-                cue_observation(mb_maps[a],pending[a],moves[a],landmarks[a],home,get(rho_baselines,a,rho_profile),now) : nothing
+                cue_observation(mb_maps[a],pending[a],landmarks[a],home,get(rho_baselines,a,rho_profile),now) : nothing
             observing=configured_observation_enabled && tick_time.first_day
             visible_approach=visible_approach_enabled && !observing && !fishing_lesson_active &&
                 !(a in trade_training_participants) && !(a in facial_runtime_participants) &&
@@ -1923,8 +1926,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             pending[a]=(family=family,source=source,phase=phase,question=plan["question"],
                                 distance=target===nothing ? nothing : target["distance"],
                                 ref=target===nothing || returning ? nothing : target["ref"],status="unexecuted",social_peer=get(plan,"social_peer",nothing),social_capture_us=now)
-                            if cue_activation!==nothing && haskey(plan,"cue_kind")
-                                pending[a]=merge(pending[a],(cue_forecast=cue_forecast(s,mb_maps[a],plan,family,now),))
+                            if cue_activation!==nothing && family=="home" && haskey(plan,"cue_kind")
+                                pending[a]=merge(pending[a],(cue_forecast=cue_forecast(s,plan,family,now),))
                             end
                         end
                     end

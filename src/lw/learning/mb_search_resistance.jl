@@ -4,9 +4,10 @@ function mb_search_resistance_state!(s)
  get!(() -> D("effort"=>D(),"directions"=>D(),"observations"=>0,"scans"=>0,"passes"=>0,
      "released"=>0,"projected"=>0,"selected"=>0,"records"=>Any[]),s,"food_search_resistance")
 end
+mb_search_place()=D("balance"=>forecast_difference_state(),"seen"=>0.,"found"=>0.,"last_us"=>nothing)
 function mb_search_place!(r,key)
  places=get!(() -> D(),r,"places")
- get!(() -> D("balance"=>forecast_difference_state(),"seen"=>0.,"found"=>0.,"last_us"=>nothing),places,key)
+ get!(mb_search_place,places,key)
 end
 # Direct contact/visible-empty evidence concerns future food availability only.
 # Repeated identical empty observations do not repeatedly charge the same loss.
@@ -52,41 +53,61 @@ end
 function mb_search_resistance_observe!(s,move,obs,receipt,now;rho="off")
  mb_observe_food_availability!(s,move,now)
  mb_search_resistance_enabled(s) || return
- mb_search_frontier_observe!(s,move,obs,now,rho)
- f=s["current"];(f===nothing || s["current_us"]!=now || !haskey(s["nodes"],f.key)) && return
+ s["current_us"]==now || return
+ sample=mb_search_frontier_observe!(s,move,obs,now,rho)
+ f=s["current"]
  r=mb_search_resistance_state!(s);effort=r["effort"]
+ grid=get(r,"frontier",nothing)
+ grid===nothing && (f===nothing || !haskey(s["nodes"],f.key)) && return
  found=any(v->get(v,"acquisition","pickup")!="fishing",get(move,"visible",Any[]))
+ # A positive sighting can clear a local miss even outside a search trial.
+ # A pass on a known route cannot create negative food evidence.
  if found
-  get(effort,f.key,0.)>0 && (r["released"]+=1)
-  delete!(effort,f.key)
-    place=mb_search_place!(r,f.key)
-    place["balance"]=forecast_difference_state()
+  if grid===nothing
+   place=mb_search_place!(r,f.key)
+   delete!(effort,f.key)
+  else
+   current=sample===nothing ? get(grid["cells"],mb_search_cell(grid),nothing) : sample.cell
+   current===nothing && return
+   place=get(current,"food_place",nothing)
+  end
+  if place!==nothing
+   place["balance"]["H"]>0 && (r["released"]+=1)
+   place["balance"]=forecast_difference_state()
+  end
  end
- # Require the next observation of an actual food-search action, not idle ticks.
- (receipt===nothing || receipt["now"]+1_000_000!=now || receipt["goal"]!="food" || receipt["status"]!="performed") && return
- action=receipt["action"];action in ("scan","walk","run") || return
- if action in ("walk","run") && receipt["distance"]>0 && haskey(s["nodes"],receipt["from"])
-  dirs=get!(() -> D(),r["directions"],receipt["from"])
-  dirs[string(round(Int,receipt["offset"]/30))]=f.key
+ if grid!==nothing
+  # The ground receipt already verifies the performed search, its location
+  # and the next observation. A featureless departure has no graph receipt.
+  sample===nothing && return
+  action=sample.action
+  quality=sample.quality
+  place=get!(mb_search_place,sample.cell,"food_place")
+ else
+  # Scene-only callers must supply the corresponding graph receipt.
+  (receipt===nothing || receipt["now"]+1_000_000!=now || receipt["goal"]!="food" || receipt["status"]!="performed") && return
+  action=receipt["action"];action in ("scan","walk","run") || return
+  if action in ("walk","run") && receipt["distance"]>0 && haskey(s["nodes"],receipt["from"])
+   dirs=get!(() -> D(),r["directions"],receipt["from"])
+   dirs[string(round(Int,receipt["offset"]/30))]=f.key
+  end
+  haskey(move,"food_coverage") || return
+  quality=mb_search_quality(move,obs,rho,action)
+  place=mb_search_place!(r,f.key)
  end
- # No sensor result is unknown, not zero food. Coverage is evidence strength,
- # never a claim that the entire world/scene has been exhaustively inspected.
- haskey(move,"food_coverage") || return
- place=mb_search_place!(r,f.key)
  place["last_us"]==now && return
  place["last_us"]=now
- quality=mb_search_quality(move,obs,rho,action)
  expected=(SEARCH_PLACE_RULES.prior+place["found"])/(1+place["seen"])
  # Freeze the expectation before learning from this observation.
  forecast_difference!(place["balance"],quality*expected,quality*(found ? 1. : 0.))
  place["seen"]+=quality;place["found"]+=found ? quality : 0.
- found ? delete!(effort,f.key) : (effort[f.key]=place["balance"]["H"])
+ grid===nothing && !found && (effort[f.key]=place["balance"]["H"])
  r["observations"]+=1;r[action=="scan" ? "scans" : "passes"]+=1
  # Retention follows the MB map, never hidden world positions.
  if mod(r["observations"],256)==0
   filter!(p->haskey(s["nodes"],first(p)),effort)
   filter!(p->haskey(s["nodes"],first(p)),r["directions"])
-  filter!(p->haskey(s["nodes"],first(p)),r["places"])
+  haskey(r,"places") && filter!(p->haskey(s["nodes"],first(p)),r["places"])
   for site in values(get(r,"sites",Dict{Int,Any}()))
    filter!(key->haskey(s["nodes"],key),site["scenes"])
   end

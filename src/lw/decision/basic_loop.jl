@@ -88,11 +88,6 @@ function method_score_parts(s::BasicLoop,c)
     # One unresolved difference belongs to this candidate. Legacy callers keep
     # their evidence updates, never parent-H flattening or a second failure sum.
     penalty=get(c,"forecast_H",n.H)/n.threshold
-    # The frontier may already have priced the same unsuccessful observation
-    # in priority. Charge only the additional difference for this cue.
-    if penalty>0 && haskey(c,"cue_kind") && haskey(c,"mb_search_resistance") && s.h_mode==:forecast_difference
-        penalty=max(0.,penalty-c["mb_search_resistance"]["penalty"])
-    end
     repulsion=0.;temperature=1. # Stable diagnostic schema, not adjustable controls.
     score=c["priority"]+learned-penalty+get(c,"observation_log_prior",0.)
     (;learned,repulsion,penalty,temperature,score)

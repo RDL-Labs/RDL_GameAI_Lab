@@ -62,72 +62,64 @@ end
     @test restored["acquisition"]==map["acquisition"]
 end
 
-@testset "a cue predicts its own next observation, separate from the parent" begin
+@testset "absence of food never debits the landmark used to move" begin
     actor=first(LW.IDS)
     map=LW.mb_map_state(actor)
     loop=LW.BasicLoop("food";probabilistic=true)
-    map["acquisition"]=D("choice"=>D("technique"=>"pickup","ref"=>7),"known_sources"=>Dict(8=>true))
-    cue=D("method"=>"cue:shape:brown:0","priority"=>1.,"cue_kind"=>"shape","question"=>"target_observed","action"=>"scan")
+    method="cue:surface:worn_ground:0"
+    cue=D("method"=>method,"priority"=>1.,"cue_kind"=>"surface","question"=>"target_observed","action"=>"walk")
     other=merge(cue,D("method"=>"cue:shape:orange:0"))
     now=1_000_000
-    source="op:0:$actor"
-    selected=LW.choose_method!(loop,[cue],source)
-    prediction=LW.cue_forecast(loop,map,selected,"food",0)
-    receipt=(cue_forecast=prediction,family="food",status="performed")
-    map["current_us"]=now
     obs=D("source"=>"ob:$now:$actor","coverage"=>"complete")
-    move=D("visible"=>Any[target(3;ref=8)],"food_coverage"=>"complete")
-    # Same goal but another target selected meanwhile. Settle against ref 7.
-    map["acquisition"]["choice"]["ref"]=8
-    observe(r=receipt,m=move,o=obs,t=now)=LW.cue_observation(map,r,m,o,nothing,"fine",t)
-    @test observe(merge(receipt,(status="blocked",)))===nothing
-    @test observe(receipt,move,obs,now+1)===nothing
-    @test observe(receipt,move,merge(obs,D("source"=>"old")))===nothing
-    @test observe(receipt,merge(move,D("food_coverage"=>"partial")))===nothing
-    @test observe(receipt,D())===nothing
-    @test observe(receipt,merge(move,D("visible"=>[target(3)]))).found
-    miss=observe()
-    @test !miss.found && miss.evidence==(LW.SEARCH_PLACE_RULES.prior,0.)
-    @test LW.method_distribution(loop,[cue,other])==[.5,.5]
-    function settle()
-        accepted=LW.resolve_method!(loop,source,nothing,false;method_forecast=miss.evidence,goal_forecast=(0.,0.))
-        accepted && LW.record_cue_observation!(loop,miss)
-        accepted
+    map["current_us"]=now
+    for action in ("walk","scan")
+        plan=LW.choose_method!(loop,[merge(cue,D("action"=>action))],action)
+        @test LW.cue_forecast(loop,plan,"food",0)===nothing
+        @test LW.resolve_method!(loop,action,false,false;goal_forecast=(0.,0.))
+        @test loop.methods[method].H==loop.H==0.
+        @test loop.methods[method].failure_count==0
+        @test LW.method_distribution(loop,[cue,other])==[.5,.5]
     end
-    @test settle() && !settle()
-    @test loop.forecast_balances[cue["method"]]["cue_seen"]==1
-    @test loop.methods[cue["method"]].H>0 && loop.H==0
-    @test LW.method_distribution(loop,[cue,other])[1]<.5
-    @test LW.cue_forecast(loop,map,cue,"food",now).expected<prediction.expected
-    priced=merge(cue,D("priority"=>0.,"mb_search_resistance"=>D("penalty"=>1.)))
-    @test LW.method_score_parts(loop,priced).penalty==0
-    @test LW.cue_forecast(loop,map,merge(cue,D("gradient_roll"=>true)),"food",now)===nothing
-    map["acquisition"]["choice"]=nothing
-    search=LW.cue_forecast(loop,map,merge(cue,D("action"=>"walk")),"food",0)
-    looking=merge(receipt,(cue_forecast=search,))
-    @test !observe(looking).found
-    @test observe(looking).quality<miss.quality
-    @test !observe(looking,merge(move,D("visible"=>[D("ref"=>9,"acquisition"=>"fishing")]))).found
-    @test observe(looking,merge(move,D("visible"=>[target(3;ref=9)]))).found
-    home_loop=LW.BasicLoop("home")
-    home=LW.cue_forecast(home_loop,map,cue,"home",0)
-    @test home.expected==LW.SEARCH_PLACE_RULES.prior
-    @test LW.cue_observation(map,merge(receipt,(cue_forecast=home,family="home")),D(),obs,target(3),"fine",now).found
-    io=IOBuffer();serialize(io,loop);seekstart(io)
-    @test LW.cue_forecast(deserialize(io),map,cue,"food",now).expected==search.expected
-    # A better-than-expected look can release the child's H without a pickup.
+    # Only a specific observed depleted source dims, even for two sources
+    # reached through the same landmark. Seeing available food restores it.
+    food=D("goal"=>"food","food_ref"=>7)
+    LW.mb_observe_food_availability!(map,D("empty_food_sites"=>[7]),now)
+    @test LW.mb_food_availability(map,food)<1.
+    @test LW.mb_food_availability(map,merge(food,D("food_ref"=>8)))==1.
+    @test LW.mb_food_availability(map,merge(food,D("goal"=>"home")))==1.
+    @test LW.method_distribution(loop,[cue,other])==[.5,.5]
+    LW.mb_observe_food_availability!(map,D("visible"=>[target(3)]),2now)
+    @test LW.mb_food_availability(map,food)==1.
+
+    # An old pending food prediction cannot contaminate the next movement.
+    old=(cue_forecast=(family="food",),family="food",status="performed")
+    @test LW.cue_observation(map,old,obs,nothing,"fine",now)===nothing
+    home=LW.BasicLoop("home")
+    prediction=LW.cue_forecast(home,cue,"home",0)
+    pending=(cue_forecast=prediction,family="home",status="performed")
+    @test LW.cue_observation(map,pending,obs,target(3),"fine",now).found
+    @test !LW.cue_observation(map,pending,obs,nothing,"fine",now).found
+    @test LW.cue_observation(map,merge(pending,(status="blocked",)),obs,nothing,"fine",now)===nothing
+    @test LW.cue_observation(map,pending,merge(obs,D("source"=>"old")),nothing,"fine",now)===nothing
+
+    # Previous A18 cue history at the sixth look. A real distance residual,
+    # the parent ledger and the audit record must survive restoration.
+    LW.loop_forecast_difference!(loop,method,.6125,0.)
+    loop.forecast_balances[method]["cue_seen"]=3.
     LW.loop_forecast_difference!(loop,nothing,3.,0.)
-    LW.choose_method!(loop,[cue],"op:$now:$actor")
-    attempt=LW.cue_forecast(loop,map,cue,"food",now)
-    map["current_us"]=2now
-    success=observe(merge(receipt,(cue_forecast=attempt,)),
-        merge(move,D("visible"=>[target(2;ref=9)])),merge(obs,D("source"=>"ob:$(2now):$actor")),2now)
-    @test success.found
-    @test LW.resolve_method!(loop,"op:$now:$actor",true,false;method_forecast=success.evidence,goal_forecast=(0.,0.))
-    LW.record_cue_observation!(loop,success)
-    @test loop.methods[cue["method"]].H==0. && loop.H==3.
-    @test LW.cue_forecast(loop,map,cue,"food",2now).expected>attempt.expected
-    @test LW.cue_forecast(LW.BasicLoop("food";h_mode=:legacy),map,cue,"food",2now)===nothing
+    select_probe!(loop,3)
+    LW.resolve_method!(loop,3,false,false;method_forecast=(1.,0.))
+    @test LW.method_distribution(loop,[cue,other])[1]<.5
+    io=IOBuffer();serialize(io,loop);seekstart(io);restored=deserialize(io)
+    LW.retire_food_cue_forecasts!(restored)
+    @test LW.method_distribution(restored,[cue,other])==[.5,.5]
+    @test restored.forecast_balances[method]["retired_food_cue"]==loop.forecast_balances[method]
+    @test restored.methods["approach"].H==1. && restored.H==3.
+    LW.loop_forecast_difference!(restored,method,1.,0.)
+    LW.retire_food_cue_forecasts!(restored)
+    @test restored.methods[method].H==1.
+    priced=merge(cue,D("mb_search_resistance"=>D("penalty"=>1.)))
+    @test LW.method_score_parts(restored,priced).penalty==1/restored.threshold
 end
 
 @testset "only current parent forecast excess broadens cue recall" begin

@@ -48,44 +48,42 @@ function navigation_forecast_record!(map,forecast,evidence)
     end
 end
 
-# A landmark is chosen before the destination is visible. Its local question
-# is whether the next look will reveal the goal, not whether we have arrived.
-# The method key is already scoped to the actor and food/home loop.
-function cue_forecast(loop,map,plan,family,now)
+# Earlier saves charged a food miss to a generic cue (appearance + bearing).
+# No place can be inferred from that key. Retain the old evidence for audit
+# without seeding a movement penalty or fabricating a food-site observation.
+function retire_food_cue_forecasts!(food_loop)
+    for (method,balance) in food_loop.forecast_balances
+        method!==nothing && startswith(method,"cue:") && haskey(balance,"cue_seen") || continue
+        node=get(food_loop.methods,method,nothing)
+        node===nothing && continue
+        food_loop.forecast_balances[method]=merge(forecast_difference_state(),D("retired_food_cue"=>balance))
+        node.H=0.
+    end
+end
+
+# Only the home loop evaluates whether a cue reveals home. Food discovery
+# evidence belongs to the observed search area or identified food source.
+function cue_forecast(loop,plan,family,now)
+    family=="home" || return nothing
     loop.h_mode==:forecast_difference && haskey(plan,"cue_kind") &&
         get(plan,"question",nothing)=="target_observed" && !get(plan,"gradient_roll",false) || return nothing
-    choice=family=="food" ? acquisition_choice(map) : nothing
-    ref=choice===nothing ? nothing : get(choice,"ref",nothing)
     method=plan["method"]
     balance=get(loop.forecast_balances,method,nothing)
     seen=balance===nothing ? 0. : get(balance,"cue_seen",0.)
     found=balance===nothing ? 0. : get(balance,"cue_found",0.)
     expected=(SEARCH_PLACE_RULES.prior+found)/(1+seen)
-    (;method,family,ref,action=plan["action"],now,expected)
+    (;method,family,action=plan["action"],now,expected)
 end
 
-# Read before acquisition_preview! adds this observation to known_sources.
 # A missing observation, an interrupted operation or a stale view is unknown.
-function cue_observation(map,pending,move,landmarks,home,rho,now)
+function cue_observation(map,pending,landmarks,home,rho,now)
     forecast=get(pending,:cue_forecast,nothing)
     forecast===nothing && return nothing
-    pending.status=="performed" && pending.family==forecast.family &&
+    pending.status=="performed" && pending.family==forecast.family=="home" &&
         now==forecast.now+1_000_000 && map["current_us"]==now &&
         get(landmarks,"source",nothing)=="ob:$now:$(map["actor"])" || return nothing
-    forecast.family=="food" && !haskey(move,"food_coverage") && return nothing
-    found=if forecast.family=="home"
-        home!==nothing
-    elseif forecast.ref!==nothing
-        any(v->v["ref"]==forecast.ref,move["visible"])
-    else
-        acquisition=get(map,"acquisition",nothing)
-        known=acquisition===nothing ? nothing : get(acquisition,"known_sources",nothing)
-        any(v->get(v,"acquisition","pickup")=="pickup" &&
-            (known===nothing || !haskey(known,v["ref"])),move["visible"])
-    end
-    # A truncated food list cannot rule out the sought source.
-    forecast.family=="food" && !found && move["food_coverage"]!="complete" && return nothing
-    quality=mb_search_quality(move,landmarks,rho,forecast.action;food=forecast.family=="food")
+    found=home!==nothing
+    quality=mb_search_quality(nothing,landmarks,rho,forecast.action;food=false)
     scale=quality*map["sensitivity"]["stagnation"]
     (;method=forecast.method,quality,found,evidence=(scale*forecast.expected,found ? scale : 0.))
 end

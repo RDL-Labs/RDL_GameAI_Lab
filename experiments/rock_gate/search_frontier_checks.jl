@@ -51,18 +51,31 @@ include("../julia_migration/lw_integrated/native.jl")
     known,fresh,look=[p["mb_search_resistance"] for p in options]
     @test known["cell"]=="0,3" && fresh["cell"]=="3,0"
     @test known["unknown"]<fresh["unknown"]==1.
-    @test known["effort"]==r["effort"][scene]>0
-    @test known["penalty"]≈log1p(r["effort"][scene])
-    @test look["bonus"]==0 && look["effort"]==known["effort"]
+    @test known["effort"]==grid["cells"]["0,3"]["food_place"]["balance"]["H"]>0
+    @test known["penalty"]≈log1p(known["effort"])
+    @test look["scene"]==known["scene"]==scene
+    @test look["bonus"]==0 && look["effort"]==0
+    @test isempty(r["effort"]) # No second, scene-wide price.
     @test fresh["penalty"]==0
     probs=method_distribution(BasicLoop("food";probabilistic=true),options)
     @test 0<probs[1]<probs[2]<1
     before=deepcopy(options)
     @test project(options,now)==before
-    # A current positive sighting releases the same scene's H immediately.
+    # Sighting food in a similar-looking patch must not clear the old patch.
     mb_search_resistance_observe!(map,D("visible"=>[D("ref"=>7)]),obs,nothing,now)
     revised=only(project([tree(-90.)],now))["mb_search_resistance"]
-    @test revised["penalty"]==0 && revised["unknown"]==known["unknown"]
+    @test revised==known
+    # Return to that patch on a known route. Transit itself never adds H.
+    local_map=deepcopy(map)
+    local_grid=local_map["food_search_resistance"]["frontier"]
+    local_grid["forward"]=6.
+    pass=D("goal"=>"food","action"=>"walk","status"=>"performed","from"=>scene,
+        "offset"=>0.,"distance"=>.5,"now"=>now-1_000_000)
+    mb_search_resistance_observe!(local_map,move,obs,pass,now;rho="fine")
+    @test mb_search_cell_effort(local_grid["cells"]["0,3"])==known["effort"]
+    mb_search_resistance_observe!(local_map,D("visible"=>[D("ref"=>7)]),obs,nothing,now)
+    @test mb_search_cell_effort(local_grid["cells"]["0,3"])==0
+    @test mb_search_cell_effort(local_grid["cells"]["0,2"])>0
     @test isempty(map["edges"])
     # Source, return, safety and social purpose never inherit this price.
     untouched=[merge(tree(0.),extra) for extra in (D("food_ref"=>7),D("mb_route"=>"r"),
@@ -95,4 +108,26 @@ include("../julia_migration/lw_integrated/native.jl")
     delete!(move,"food_coverage")
     step!(options[3],7,0.,0.)
     @test !haskey(grid["cells"],"0,0")
+end
+
+@testset "a food observation without a landmark still belongs to one patch" begin
+    map=mb_map_state("walker")
+    map["acquisition"]=D("choice"=>D("technique"=>"explore"))
+    view_at(t)=D("source"=>"ob:$t:walker","coverage"=>"complete","features"=>Any[])
+    move=D("food_coverage"=>"complete","visible"=>Any[])
+    mb_observe!(map,view_at(0),0)
+    plan=D("method"=>"look","action"=>"scan","priority"=>1.,"purpose_family"=>"food")
+    mb_search_frontier_project!(map,[plan],"food",nothing,move,0)
+    now=1_000_000
+    mb_search_frontier_step!(map,D("action"=>"scan","status"=>"performed","after_us"=>now,
+        "forward"=>0.,"right"=>0.,"yaw"=>0.),plan)
+    @test map["current"]===nothing && map["receipt"]===nothing
+    mb_observe!(map,view_at(now),now)
+    mb_search_resistance_observe!(map,move,view_at(now),nothing,now;rho="fine")
+    r=map["food_search_resistance"]
+    cell=only(values(r["frontier"]["cells"]))
+    @test mb_search_cell_effort(cell)==SEARCH_PLACE_RULES.prior
+    mb_search_resistance_observe!(map,move,view_at(now),nothing,now;rho="fine")
+    @test r["observations"]==1 && cell["seen"]==1.
+    @test isempty(r["effort"]) && isempty(map["edges"])
 end

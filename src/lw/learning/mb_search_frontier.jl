@@ -14,7 +14,7 @@ function mb_search_frontier_step!(s,receipt,plan)
  grid["heading"]=wrap_angle(grid["heading"]+receipt["yaw"])
  grid["after_us"]=receipt["after_us"]
  action=receipt["action"]
- searched=haskey(plan,"mb_search_resistance") && get(plan,"purpose_family",nothing)=="food" &&
+ searched=action in ("scan","walk","run") && haskey(plan,"mb_search_resistance") && get(plan,"purpose_family",nothing)=="food" &&
      receipt["status"]=="performed" && action==plan["action"] &&
      (action=="scan" || hypot(receipt["forward"],receipt["right"])>0)
  grid["pending"]=searched ? action : nothing
@@ -25,8 +25,8 @@ function mb_search_cell(grid,angle=0.,span=0.)
  string(round(Int,(grid["right"]+span*sn)/width),",",round(Int,(grid["forward"]+span*cs)/width))
 end
 
-# Keep only coverage and a binding to the observed scene. H is read live
-# from that scene, never copied into a second residual ledger.
+# A search samples the patch actually reached. A recurring scene (e.g. a
+# forward trail) can occur in multiple patches, so it cannot own their H.
 function mb_search_frontier_observe!(s,move,obs,now,rho)
  r=get(s,"food_search_resistance",nothing)
  (r===nothing || !haskey(r,"frontier") || s["current_us"]!=now) && return
@@ -41,13 +41,20 @@ function mb_search_frontier_observe!(s,move,obs,now,rho)
   cells[key]=D("seen"=>0.,"scene"=>nothing)
  end
  cell=cells[key]
- cell["seen"]+=mb_search_quality(move,obs,rho,action)
+ quality=mb_search_quality(move,obs,rho,action)
+ cell["seen"]+=quality
  frame=s["current"]
  if frame!==nothing && haskey(s["nodes"],frame.key)
   cell["scene"]=frame.key
  elseif any(v->get(v,"acquisition","pickup")!="fishing",move["visible"])
   cell["scene"]=nothing # A positive observation supersedes the old local absence.
  end
+ (;cell,action,quality)
+end
+
+function mb_search_cell_effort(cell)
+ (cell===nothing || !haskey(cell,"food_place")) && return 0.
+ cell["food_place"]["balance"]["H"]
 end
 
 function mb_search_frontier_context(s,family,target,move,now)
@@ -65,13 +72,13 @@ end
 # Read the same predicted patch for recall and final pricing. No selection
 # evidence or new observation is recorded by this lookup.
 function mb_search_frontier_evidence(s,context,scan,angle,distance)
- (;r,grid,frame)=context
+ (;grid,frame)=context
  # No range estimate (e.g. a light) supports only the next patch.
  key=scan ? mb_search_cell(grid) : mb_search_cell(grid,angle,something(distance,0.)+SEARCH_FRONTIER_RULES.cell_lw)
  cell=get(grid["cells"],key,nothing)
  seen=cell===nothing ? 0. : cell["seen"]
  scene=scan && frame!==nothing ? frame.key : cell===nothing ? nothing : cell["scene"]
- effort=scene!==nothing && haskey(s["nodes"],scene) ? get(r["effort"],scene,0.) : 0.
+ effort=mb_search_cell_effort(cell)
  unknown=scan ? 0. : inv(1+seen)
  (;scene,cell=key,effort,unknown,bonus=log1p(SEARCH_FRONTIER_RULES.unknown_gain*unknown),penalty=log1p(effort))
 end

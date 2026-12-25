@@ -116,6 +116,9 @@ end
     grid["cells"][second_cell]=D("seen"=>2.,"scene"=>nothing)
     @test length(recalled_shapes(map,shapes,"food",0.;movement))==2
     resistance["effort"][map["current"].key]=4.
+    @test length(recalled_shapes(map,shapes,"food",0.;movement))==2 # old scene-wide history
+    grid["cells"][first_cell]["food_place"]=mb_search_place()
+    forecast_difference!(grid["cells"][first_cell]["food_place"]["balance"],4.,0.)
     @test only(recalled_shapes(map,shapes,"food",0.;movement))["cue_label"]=="gray"
     wider=recalled_shapes(map,shapes,"food",3.;movement)
     @test length(wider)==2
