@@ -41,7 +41,9 @@ end
 if !isdefined(@__MODULE__, :HUNGER_FORECAST_RULES)
     # Cognition calibration: reserve points, seconds, dimensionless response.
     # Smooth onset at 80; a 20-point deficit gives unit pressure. Not physiology.
-    const HUNGER_FORECAST_RULES=(onset=80.,scale=20.,power=2.,delay_scale=64.,review_us=64_000_000)
+    # delay_scale normalizes delay and discounts delayed relief (seconds).
+    # Reconsideration uses TIME_FORECAST_RULES.review_residual_step in H units.
+    const HUNGER_FORECAST_RULES=(onset=80.,scale=20.,power=2.,delay_scale=64.)
 end
 if !isdefined(@__MODULE__, :AID_RESOURCE_RULES)
     # Owner-side initial hypotheses, not the peer's private need or intent.

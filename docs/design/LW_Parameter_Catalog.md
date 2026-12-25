@@ -1638,7 +1638,9 @@ reserve低下2超、動体範囲8を共用。疲労の正→0は回復による�
 ## 2026-11-11 空腹感の解消予測
 
 HUNGER_FORECAST_RULES: onset=80（reserve）、scale=20（reserve）、power=2、
-delay_scale=64秒、review_us=64000000μs。身体法則ではなく認知の初期設定。
+delay_scale=64秒。遅れの正規化と食事の見込みの割引に使う。
+配達後の定期再抽選用 review_us は撤去。見直しには採取先と共通の
+TIME_FORECAST_RULES.review_residual_step（前回判断後からの空腹Hの増加が0.25以上）を使う。
 scene.hunger_forecast=trueで接続、falseは旧補給固定制御との比較用。
 詳細はLW_Daily_Provision_Plan.mdの連続空腹感節。
 

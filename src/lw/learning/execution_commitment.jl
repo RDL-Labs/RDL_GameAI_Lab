@@ -21,6 +21,10 @@ function execution_reconsidered!(c,now;pressure=c["pressure"],elapsed_seconds=no
     c["pressure"]=Float64(pressure)
     c
 end
+function execution_pressure_increased(previous,pressure,margin)
+    change=pressure-previous
+    change>0 && change>=margin
+end
 function execution_review_reason(c,now;key=c===nothing ? nothing : c["key"],
         context=c===nothing ? nothing : c["context"],pressure=c===nothing ? 0. : c["pressure"],
         completed=false,interrupted=false,contradiction=false,elapsed_seconds=nothing,pressure_margin=0.)
@@ -32,8 +36,7 @@ function execution_review_reason(c,now;key=c===nothing ? nothing : c["key"],
     context!=c["context"] && return "evidence_changed"
     # Small changes are absorbed, not a new lottery each tick. Crossing the
     # nominal time or the tolerance edge is neither failure nor cancellation.
-    pressure_change=pressure-c["pressure"]
-    pressure_change>0 && pressure_change>=pressure_margin && return "pressure_increased"
+    execution_pressure_increased(c["pressure"],pressure,pressure_margin) && return "pressure_increased"
     elapsed=elapsed_seconds===nothing ? max(0.,(now-c["started_us"])/1e6) : elapsed_seconds
     residual=time_forecast_residual(execution_time_forecast(c),elapsed)
     residual-get(c,"reviewed_residual",0.)>=TIME_FORECAST_RULES.review_residual_step && return "forecast_residual_changed"

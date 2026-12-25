@@ -163,6 +163,22 @@ function mb_daily_evidence(s,move,reserve,strain,now)
     D("mode"=>"known_food","source"=>"remembered_route","confidence"=>get(p,"mb_recognition_confidence",.5),
       "seconds"=>Float64(get(p,"mb_depth",128)),"candidate"=>p,"site_ref"=>get(p,"food_ref",nothing))
 end
+# Hunger H already includes delay, energy shortfall and observed contradictions.
+# A second clock here would charge elapsed time twice. Only compare within a
+# live attempt: eating can clear the forecast before bodily demand subsides.
+function mb_meal_review_reason(hunger,decision,plan_started_us)
+    decision===nothing && return "unselected"
+    decision["plan_started_us"]==plan_started_us || return "unselected"
+    forecast=get(hunger,"forecast",nothing)
+    forecast===nothing && return "unselected"
+    forecast["family"]==(decision["home"] ? "home" : "food") || return "unselected"
+    # Legacy saves have next_us only. Keep the choice and start tracking H
+    # from the observed value at resume, without drawing a replacement.
+    get!(decision,"forecast_started_us",forecast["started_us"])==forecast["started_us"] || return "unselected"
+    previous_H=get!(decision,"reviewed_H",hunger["H"])
+    execution_pressure_increased(previous_H,hunger["H"],TIME_FORECAST_RULES.review_residual_step) && return "pressure_increased"
+    nothing
+end
 function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_us;replenishing=false,return_hint=false,intake_context=nothing,approach_ref=nothing)
     state=s["daily_plan"];a=state["active"]
     discovered_source=false
@@ -193,9 +209,9 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         # Completed provision work stays complete. Evaluate how to eat, rather
         # than reopening its success record because a body latch is still on.
         decision=get(hunger,"closed_choice",nothing)
-        if decision!==nothing && decision["plan_started_us"]==a["started_us"] && now<decision["next_us"]
-            return decision["home"]
-        end
+        meal_review=mb_meal_review_reason(hunger,decision,a["started_us"])
+        meal_review===nothing && return decision["home"]
+        meal_H_before=hunger["H"]
         evidence=mb_daily_evidence(s,move,reserve,strain,now)
         food=mb_daily_estimate(state,evidence["mode"]*":legacy",evidence["seconds"])
         back=mb_daily_estimate(state,"return",home===nothing ? 128. : mb_travel_seconds(home["distance"]))
@@ -213,8 +229,11 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         selected_home=rand(state["rng"])>=probabilities[1]
         chosen=selected_home ? back : food
         hunger_expect!(hunger,selected_home ? "home" : "food",now,reserve,chosen["seconds"],chosen["energy"]+rate*chosen["seconds"])
-        hunger["closed_choice"]=D("plan_started_us"=>a["started_us"],"next_us"=>now+HUNGER_FORECAST_RULES.review_us,"home"=>selected_home)
-        mb_daily_log!(state["decisions"],D("us"=>now,"scope"=>"hunger_after_delivery","return_probability"=>probabilities[2],"H"=>hunger["H"],"candidates"=>candidates,"observed_home_stock"=>stock))
+        hunger["closed_choice"]=D("plan_started_us"=>a["started_us"],"home"=>selected_home,
+            "forecast_started_us"=>hunger["forecast"]["started_us"],"reviewed_H"=>hunger["H"])
+        mb_daily_log!(state["decisions"],D("us"=>now,"scope"=>"hunger_after_delivery","review_reason"=>meal_review,
+            "return_probability"=>probabilities[2],"home"=>selected_home,"H_before"=>meal_H_before,
+            "H"=>hunger["H"],"candidates"=>candidates,"observed_home_stock"=>stock))
         intake!==nothing && (last(state["decisions"])["intake"]=intake)
         return selected_home
     end
