@@ -114,6 +114,10 @@
     },
     {
       "args": [],
+      "path": "experiments/fishing/visible_food_approach_checks.jl"
+    },
+    {
+      "args": [],
       "path": "experiments/rock_gate/food_desire_checks.jl"
     },
     {

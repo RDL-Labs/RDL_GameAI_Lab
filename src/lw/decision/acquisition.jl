@@ -5,6 +5,7 @@ include("../learning/execution_commitment.jl")
 include("../parameters.jl")
 include("food_goal.jl")
 include("food_area.jl")
+include("../configured_paths/visible_food_approach.jl")
 acquisition_state()=D("sites"=>D(),"methods"=>D(),"choice"=>nothing,"next_us"=>0,"records"=>Any[],"active"=>nothing,"sequence"=>0,"trials"=>Any[])
 acquisition_key(method,site)=string(method,":",method=="explore" ? "unknown" : site)
 acquisition_episode(seconds)=D("forecast"=>max(1.,Float64(seconds)),"elapsed"=>0.,"H"=>0.,"completed"=>0)
@@ -177,7 +178,7 @@ end
 function acquisition_preparation_seconds(kind,home)
  RDLBody.FOOD_PROCESS_OUTPUT[kind]==0 ? 0. : RDLBody.FOOD_PROCESS_TICKS[kind]+(home===nothing ? HARVEST_INTAKE_RULES.unknown_return_seconds : mb_travel_seconds(home["distance"]))
 end
-function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true,rho="off")
+function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,committed_ref=nothing,body=nothing,gut=nothing,owned=nothing,own_stock=nothing,held=(),fishing_available=true,rho="off",visible_approach=false)
  s=get!(acquisition_state,map,"acquisition")
  acquisition_observe!(map,visible,now)
  choice=s["choice"]
@@ -192,6 +193,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   held=filter(v->v["ref"]==committed_ref,visible)
   !isempty(held) && return held
  end
+ approach=visible_approach && configured_visible_food_approach(map,visible,choice,committed_ref)
  review=nothing
  if choice!==nothing
   site=get(get(map,"food_sites",Dict{Int,Any}()),get(choice,"ref",nothing),nothing)
@@ -207,6 +209,9 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   review=execution_review_reason(commitment,now;contradiction=contradicted,elapsed_seconds=elapsed,pressure,
       pressure_margin=TIME_FORECAST_RULES.review_residual_step)
   contradicted && (review="contradicted")
+  if approach && !any(v->configured_food_observation(v) && v["ref"]==choice["ref"],visible)
+   review="visible_approach"
+  end
   if review===nothing && rho in ("coarse","fine") && food_area_new_alternative(choice,visible)
    review="reachable_alternative"
   end
@@ -224,6 +229,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  end
  rows=Any[]
  for v in visible
+  approach && !configured_food_observation(v) && continue
   method=get(v,"acquisition","pickup")
   !fishing_available && method=="fishing" && continue
   travel=mb_travel_seconds(v["distance"])
@@ -247,7 +253,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  end
  # Recall sources before constructing a path. Multiple paths to one source do
  # not create extra goal votes. The existing parent estimate is a rough prior.
- remembered=food_goal_sources(map,visible)
+ remembered=approach ? () : food_goal_sources(map,visible)
  if !isempty(remembered)
   prior=mb_parent_estimate!(map,D(),"food",nothing;use_arrival=false)
   grid=food_sighting_grid(map)
@@ -276,12 +282,13 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
    push!(rows,row)
   end
  end
- # Searching remains a candidate even when an old opportunity is visible.
- search=mb_parent_estimate!(map,D(),"food",nothing;use_arrival=false)
- seconds=Float64(search["upper_actions"])
- time_band=acquisition_time_forecast(map,"explore",nothing,seconds);seconds=time_band["center_seconds"]
- value=acquisition_value(map,"explore","unknown",seconds,1.,anxiety)
- push!(rows,D("method"=>"explore","priority"=>value.score,"ref"=>nothing,"technique"=>"explore","seconds"=>seconds,"time_forecast"=>time_band,"uncertainty"=>1.,"gradient"=>value))
+ if !approach
+  search=mb_parent_estimate!(map,D(),"food",nothing;use_arrival=false)
+  seconds=Float64(search["upper_actions"])
+  time_band=acquisition_time_forecast(map,"explore",nothing,seconds);seconds=time_band["center_seconds"]
+  value=acquisition_value(map,"explore","unknown",seconds,1.,anxiety)
+  push!(rows,D("method"=>"explore","priority"=>value.score,"ref"=>nothing,"technique"=>"explore","seconds"=>seconds,"time_forecast"=>time_band,"uncertainty"=>1.,"gradient"=>value))
+ end
  # 各候補の食事までの糖予算。同じ計算を探索にも適用し、特定手段を禁止しない。
  # 探索の未知の加工時間等は既存見積もりの限界として残す。
  for candidate in rows
@@ -346,6 +353,7 @@ function acquisition_targets!(map,visible,loop,now;home=nothing,anxiety=0.,commi
  end
  push!(s["records"],D("us"=>now,"review_reason"=>choice===nothing ? "unselected" : review,"anxiety"=>anxiety,"choice"=>rows[index]["method"],"candidates"=>rows,"probabilities"=>probabilities,
      "relation_keys"=>relation_keys,"distribution_rule"=>"relation_peak_mass"))
+ approach && (last(s["records"])["visible_approach"]=true)
  if area!==nothing
   last(s["records"])["food_area"]=area
   last(s["records"])["distribution_rule"]="relation_peak_mass_then_pickup_area"

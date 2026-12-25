@@ -1,5 +1,9 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-25　[食料視認時の接近](../../src/lw/configured_paths/visible_food_approach.jl)。食料探索中に見えている採取物を見過ごす現象の検証用。`configured_visible_food_approach` は既定true。通常LWで調達MBと到着モードが有効な場合に使い、falseで従来の比較に戻す。初日の固定見学、ドングリ課題、釣り研修、取引・表情・教え合いの研修参加中は外す。釣り場や記憶だけでは発動せず、選択中の釣り、投げ込み中、日次の帰還選択、接近失敗後の冷却を尊重する。
+
+候補比較を視認中の採取物に絞る部分は暫定固定。同じ対象を保持できる間は再抽選しない。地点間の選択は従来の見積もり・場所H・ρに基づく。日次計画へ対象の変化を伝え、食料目的で対象が見える間は目印への継続歩行・記憶経路の再確認・帰路への誘導を挟まず、到着勾配と局所の移動候補を評価する。帰還への目的変更と疲労・安全対応は可能。本人の `acquisition.records[].visible_approach` に対象を絞って比較した時だけtrueを記録し、接近・失敗・完了は `goal_arrival.food.records` 、実際の採取は世界の受領記録で確認する。将来は探索を続ける見込みと今見えている対象に近づく見込みの比較に置き換える。
+
 2026-12-17 [鹿の繁殖試験](../../experiments/deer_herd/README.md#breeding)。[configured_deer_breeding_year! と configured_deer_adult!](../../src/lw/configured_paths/deer_rut.jl) は `breeding_run` のみ。暫定固定として秋の発情日を割り当て、成熟時から成獣の雌として視認可能、雄なら欲求1とする。世界側は親子・同じ親を持つ組を除外する。個体には血統表や発情予定を渡さず、移動・遭遇・受胎を強制しない。身体と季節、学習による個体識別への置換を想定する。従来の `MigrationRun` をそのまま使えば無効。記録は `outputs/deer-breeding*/events.jsonl`、`days.jsonl`、`completed.json`。
 
 2026-12-17 [複数群の試験](../../experiments/deer_herd/README.md#rut-patrol)。[configured_deer_staggered_rut!](../../src/lw/configured_paths/deer_rut.jl) は年初に雌の発情由来の匂いの開始日を専用乱数で割り当てる暫定固定。既定では呼び出さない。欲求1と雌識別は前回を継続。暦・識別は将来、身体と観測特徴による推定へ置換。初期の群れ番号・個体別視認記録は雄の判断に渡さず、群れの維持や巡回も強制しない。出力は `outputs/patrol*/calendar.json`、`days.jsonl`、`samples.bin`、`completed.json`。

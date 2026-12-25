@@ -80,7 +80,7 @@ function mb_daily_food_absent!(s,now,ref,reason)
         chunk!==nothing && ref!==nothing && (chunk["food_ref"]=Int(ref))
     end
     arrival=get(get(s,"goal_arrival",D()),"food",nothing)
-    if arrival!==nothing && arrival["mode"]=="approach"
+    if arrival!==nothing && arrival["mode"]=="approach" && (ref===nothing || arrival["target"]==ref)
         goal_arrival_event!(arrival,"food_not_available",now)
         arrival["mode"]="search";arrival["rejections"]+=1
     end
@@ -163,9 +163,10 @@ function mb_daily_evidence(s,move,reserve,strain,now)
     D("mode"=>"known_food","source"=>"remembered_route","confidence"=>get(p,"mb_recognition_confidence",.5),
       "seconds"=>Float64(get(p,"mb_depth",128)),"candidate"=>p,"site_ref"=>get(p,"food_ref",nothing))
 end
-function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_us;replenishing=false,return_hint=false,intake_context=nothing)
+function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_us;replenishing=false,return_hint=false,intake_context=nothing,approach_ref=nothing)
     state=s["daily_plan"];a=state["active"]
     discovered_source=false
+    first_sighting=approach_ref!==nothing && !(approach_ref in state["known_sites"])
     for row in get(move,"visible",Any[])
         ref=get(row,"ref",nothing);ref===nothing && continue
         get(row,"acquisition","pickup")=="fishing" && continue # opportunity, not visible fish stock
@@ -231,7 +232,11 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
         mb_daily_local_return!(state,now,"empty_return")
     end
     visible=!isempty(get(move,"visible",Any[]))
-    if now<a["next_us"] && !discovered_source
+    # A known source can end a search without becoming a fresh discovery.
+    # Only a change of target or strategy bypasses the ordinary review interval.
+    approach_changed=approach_ref!==nothing && a["choice"]=="food" &&
+        (a["strategy"]=="explore" || get(a,"target_ref",nothing)!=approach_ref)
+    if now<a["next_us"] && !discovered_source && !approach_changed
         return a["choice"]=="home"
     end
     a["next_us"]=now+64_000_000;a["last_visible"]=visible
@@ -239,12 +244,13 @@ function mb_daily_request!(s,move,home,at_home,inventory,reserve,strain,now,day_
     execution_pressure=hunger===nothing ? 0. : hunger["H"]
     execution_reason=execution_review_reason(get(a,"execution",nothing),now;
         key=a["choice"],context=execution_context,pressure=execution_pressure,
-        contradiction=discovered_source && a["strategy"]=="explore")
+        contradiction=approach_changed || (discovered_source && a["strategy"]=="explore"))
     execution_reason===nothing && return a["choice"]=="home"
     evidence=mb_daily_evidence(s,move,reserve,strain,now);a["evidence"]=evidence
     ref=get(evidence,"site_ref",nothing)
     if ref!==nothing
-        a["strategy"]=="explore" && evidence["source"]=="visible" && mb_daily_replan!(s,now,"acquire","food_observed";completed=true)
+        a["strategy"]=="explore" && evidence["source"]=="visible" &&
+            mb_daily_replan!(s,now,"acquire","food_observed";completed=approach_ref===nothing || first_sighting)
         a["target_ref"]=ref
     end
     mode=a["strategy"]=="explore" ? "unknown_food" : evidence["mode"]

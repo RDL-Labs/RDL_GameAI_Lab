@@ -1,5 +1,7 @@
 # Julia CIの区分と実行方法
 
+2026-12-25　任意の `food` で[食料視認時の接近](../../experiments/fishing/visible_food_approach_checks.jl)を検査する。探索からの切替、既知の再認、日次計画・到着対象との対応、釣り・帰還・接近失敗直後の例外を扱う。
+
 2026-12-25　ρによる採取地点の地域分けを任意の `food` に追加。[food_area_checks.jl](../../experiments/fishing/food_area_checks.jl) で、手段の合計確率、観測方向の更新、手元の別候補の再考、保存再開、乱数消費を確認する。
 
 2026-12-24　荷下ろし時の食品記憶を任意の `food` に追加。個人・共有倉庫、定期観測の間隔、保存復元、補充前の腐敗、分割廃棄と一部譲渡後の数量を [deposit_loss_checks.jl](../../experiments/fishing/deposit_loss_checks.jl) で検査する。

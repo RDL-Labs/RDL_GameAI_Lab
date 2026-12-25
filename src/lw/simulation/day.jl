@@ -519,6 +519,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     # Exploration and gathering also produce acquisition evidence on maps
     # without fishing sites. Use the same scope for selection and feedback.
     acquisition_enabled=mb_simulation && !acorn_quest
+    visible_approach_enabled=acquisition_enabled && goal_arrival_enabled && get(spec,:configured_visible_food_approach,true)
     harvest_intake_enabled=acquisition_enabled && foods!==nothing && get(spec,:harvest_intake_forecast,true)
     check(!fishing_training || (fishing_enabled && !acorn_quest && !shared_stores),"fishing_training_requires_site_and_separate_personal_training")
     if fishing_training
@@ -1239,6 +1240,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 camp_inside=camp_inside(a),visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting)
             mb_simulation && mb_search_resistance_observe!(mb_maps[a],moves[a],landmarks[a],search_receipt,now;rho=get(rho_baselines,a,rho_profile))
             observing=configured_observation_enabled && tick_time.first_day
+            visible_approach=visible_approach_enabled && !observing && !fishing_lesson_active &&
+                !(a in trade_training_participants) && !(a in facial_runtime_participants) &&
+                !(social_teaching_course && configured_teaching_parent_engaged(processing_teacher,mb_maps[a],a,now))
             food_targets=acorn_quest ? configured_acorn_quest_food_targets(mb_maps[a]["training_quest"],moves[a]["visible"]) : moves[a]["visible"]
             if acquisition_enabled && !fishing_lesson_active
                 # The first observation can precede the first motion receipt.
@@ -1251,7 +1255,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 if goal_arrival_enabled && !get(spec,:rho_box_boundaries,false)
                     food_rho=goal_arrival_rho(mb_maps[a]["goal_arrival"]["food"],food_rho)
                 end
-                food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,rho=food_rho,
+                food_targets=acquisition_targets!(mb_maps[a],food_targets,loops[a]["food"],now;home=home,anxiety=food_anxiety(get(mb_maps[a],"food_security",nothing)),committed_ref=committed,rho=food_rho,visible_approach,
                     body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],own_stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],held=foods===nothing ? () : foods.inventory[a],fishing_available=!tool_blocked)
             end
             camp_view=configured_camp_landmark ? configured_camp_landmark_view(landmark_objects,w.positions[a],yaw[a];
@@ -1263,6 +1267,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 observing && mb_place_collect!(mb_maps[a]["place_mb"],mb_maps[a],now)
                 mb_place_recall!(mb_maps[a]["place_mb"],camp_view,get(ground_receipts,a,nothing),at_home)
             end
+            approach_ref=nothing
             if goal_arrival_enabled
                 for g in ("home","food")
                     goal_arrival_advance!(mb_maps[a]["goal_arrival"][g],get(ground_receipts,a,nothing))
@@ -1276,6 +1281,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 matching=fs["mode"]=="approach" ? filter(f->f["ref"]==fs["target"],available) : available
                 f=isempty(matching) ? nothing : first(matching)
                 goal_arrival_update!(fs,f,f===nothing ? fs["target"] : f["ref"],f===nothing ? 0. : 1.,now)
+                if visible_approach && f!==nothing && configured_food_observation(f) && fs["mode"]=="approach" && fs["target"]==f["ref"]
+                    approach_ref=f["ref"]
+                end
             end
             returning=observing ? false : configured_returning!(purposes[a],phase,w.inventory[a],at_home,now)
             replenishing=false;food_worried=relations!==nothing && food_anxiety(food_security(relations[a]))>0
@@ -1316,7 +1324,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                         (held=foods.inventory[a],targets=food_targets,body=w.bodies[a],
                          gut=guts===nothing ? nothing : guts[a],processing=food_processing_enabled) : nothing
                     returning=provision_stay ? true : mb_daily_request!(mb_maps[a],moves[a],home,at_home,w.inventory[a],
-                        body_energy(w.bodies[a]),w.bodies[a].strain,now,clock.day_us;replenishing=replenishing,return_hint=returning,intake_context)
+                        body_energy(w.bodies[a]),w.bodies[a].strain,now,clock.day_us;replenishing=replenishing,return_hint=returning,intake_context,approach_ref)
                 end
             end
             # Forecast shortage can redirect the purpose before hunger, never force a meal.
@@ -1349,6 +1357,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 capacity_mode=configured_capacity_request!(mb_maps[a],w.bodies[a],home,at_home,w.inventory[a],now,loops[a]["home"])
                 capacity_mode in ("home","rest_home") && (returning=true)
             end
+            approaching_food=!returning && approach_ref!==nothing
             # Carrying raw food must not override energy-maintenance selection.
             if experience_bundles && !(a in focused_ids)
                 form_bundle!(bundles[a],hunger[a],now)
@@ -1398,7 +1407,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     receipt=get(ground_receipts,a,nothing)
                     baseline=rho_baselines[a]
                     arrival=mb_maps[a]["goal_arrival"][returning ? "home" : "food"]
-                    effective=goal_arrival_rho_record!(arrival,baseline,get(spec,:rho_box_boundaries,false) ? baseline : goal_arrival_rho(arrival,baseline))
+                    effective=goal_arrival_rho_record!(arrival,baseline,get(spec,:rho_box_boundaries,false) && !approaching_food ? baseline : goal_arrival_rho(arrival,baseline))
                     view=last(ground_views[a]["records"])["observation"]
                     structure=effective=="off" ? local_structures(view,lateral_views[a]) : rho_observed_map!(ground_models[a]["structures"],view,lateral_views[a],effective;boxes=get(spec,:rho_box_boundaries,false))
                     update_structures!(ground_models[a]["structures"],structure,receipt)
@@ -1650,7 +1659,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 fatigue_continue=fatigue_navigation_continue!(mb_maps[a],w.bodies[a],w.inventory[a],
                     fatigue_target,returning,loops[a][returning ? "home" : "food"],now)
             end
-            if get(spec,:gradient_roll,false) && plan===nothing && basic_loop && !observing && !at_home &&
+            if get(spec,:gradient_roll,false) && !approaching_food && plan===nothing && basic_loop && !observing && !at_home &&
                     phase in ("exploration","return") && fatigue_continue && body_alive(w.bodies[a])
                 family=returning ? "home" : "food"
                 roll_target=returning ? home : isempty(food_targets) ? nothing : first(food_targets)
@@ -1741,7 +1750,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                                 mb_simulation && mb_exploration_project!(mb_maps[a],cue_options,family,s.H,now)
                                 append!(candidates,cue_options)
                             end
-                            if mb_simulation && (target===nothing || mb_maps[a]["routes"]["active"]!==nothing)
+                            if mb_simulation && !approaching_food && (target===nothing || mb_maps[a]["routes"]["active"]!==nothing)
                                 active_candidates=mb_route_candidates!(mb_maps[a],moves[a],family,body_energy(w.bodies[a]),w.bodies[a].strain,now;H=s.H)
                                 chunk_candidates=copy(active_candidates)
                                 if isempty(active_candidates) || s.H>=s.threshold
@@ -1819,8 +1828,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             end
                             # Keep proposal order and group priors. Price the final list once,
                             # including return links, route controls and arrival proposals.
-                            return_context=mb_simulation && phase=="exploration" ? mb_offer_return!(mb_maps[a],candidates,moves[a],family,now) : nothing
-                            mb_simulation && (candidates=mb_route_control!(mb_maps[a],candidates,s,family,now;record=false))
+                            # While the food goal is in sight, steer to it using the local
+                            # field. A prior search route must not add its own scan/turn.
+                            return_context=mb_simulation && !approaching_food && phase=="exploration" ? mb_offer_return!(mb_maps[a],candidates,moves[a],family,now) : nothing
+                            mb_simulation && !approaching_food && (candidates=mb_route_control!(mb_maps[a],candidates,s,family,now;record=false))
                             mb_simulation && food_goal_navigation_filter!(mb_maps[a],candidates,family)
                             goal_arrival_enabled && goal_arrival_project!(mb_maps[a]["goal_arrival"][family],candidates,moves[a],family,now;loop=s)
                             goal_arrival_enabled && mb_parent_arrival_sync!(mb_maps[a],s,family,now)
@@ -1942,7 +1953,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     gs["rho_last_source"]=plan["rho_source"]
                 end
             end
-            if get(spec,:gradient_roll,false) && basic_loop
+            if get(spec,:gradient_roll,false) && !approaching_food && basic_loop
                 family=returning ? "home" : "food"
                 roll_target=returning ? home : isempty(food_targets) ? nothing : first(food_targets)
                 gradient_roll_enroll!(mb_maps[a],plan,now,yaw[a],family,phase,loops[a][family].H,roll_target;direction_distance=get(spec,:gradient_direction_distance,0.))
