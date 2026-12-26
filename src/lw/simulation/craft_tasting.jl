@@ -41,7 +41,46 @@ function craft_taste_product!(memory, trial_id, now, world, foods, items, gut)
         RDLBody.FOOD_APPEARANCE[hand[i]] == appearance && food_prepared_us(foods, actor, i) == record["us"]
     end
     index === nothing && return :unavailable
+    result = craft_consume_portion!(memory, op, index, now, world, foods, items, gut)
+    result isa Symbol && return result
+    # Eating does not count as a second processing success.
+    result.condition["trial_id"] = trial_id
+    record["meal"] = (us=now, taste_key=result.taste_key)
+    :ate
+end
+
+# The pickup is still the last operation. Bind the unprocessed portion to
+# the observed hand at contact, not to a recipe or a site in the live world.
+function craft_taste_pickup!(memory, pickup_id, now, world, foods, items, gut)
+    actor = memory["actor"]
+    op = "taste:pickup:$pickup_id"
+    haskey(world.receipts, actor * "|" * op) && return :already_eaten
+    history = get(get(memory, "acquisition", D()), "trials", ())
+    isempty(history) && return :unobserved
+    trial = last(history)
+    pickup = get(trial, "portion", nothing)
+    pickup !== nothing && trial["id"] == pickup_id && trial["method"] == "pickup" &&
+        trial["status"] == "achieved" && trial["site"] == pickup.ref || return :unobserved
+    pickup.actor == actor || throw(ArgumentError("craft pickup owner mismatch"))
+    now > trial["last_us"] && now >= world.seconds * 1e6 || throw(ArgumentError("craft pickup time"))
+    index = pickup.index
+    hand = foods.inventory[actor]
+    world.inventory[actor] == length(hand) || error("craft meal custody mismatch")
+    index in eachindex(hand) && RDLBody.FOOD_APPEARANCE[hand[index]] == pickup.appearance &&
+        food_quality(foods, actor, index) == pickup.quality &&
+        food_prepared_us(foods, actor, index) === nothing || return :unavailable
+    result = craft_consume_portion!(memory, op, index, now, world, foods, items, gut)
+    result isa Symbol && return result
+    result.condition["pickup_id"] = pickup_id
+    :ate
+end
+
+# Caller verifies the selected portion and guards replay before any changes.
+function craft_consume_portion!(memory, op, index, now, world, foods, items, gut)
+    actor = memory["actor"]
+    hand = foods.inventory[actor]
     kind = Int(hand[index])
+    appearance = RDLBody.FOOD_APPEARANCE[kind]
     RDLBody.food_edible(kind) || return :unavailable
     quality = food_quality(foods, actor, index)
     prepared_us = food_prepared_us(foods, actor, index)
@@ -65,10 +104,6 @@ function craft_taste_product!(memory, trial_id, now, world, foods, items, gut)
     world.bodies[actor] = digest!(gut, premeal, 1.; action="eat")
     world.seconds += 1.
 
-    # Link the observed result back to the attempt, without counting the meal
-    # as a second processing success or overwriting the unknown prediction.
     condition = food_condition_appearance_result!(memory, appearance, true, now; evidence="self_ingestion")
-    condition["trial_id"] = trial_id
-    record["meal"] = (us=now, taste_key=food_taste_key(kind, quality))
-    :ate
+    (;condition, taste_key=food_taste_key(kind, quality))
 end

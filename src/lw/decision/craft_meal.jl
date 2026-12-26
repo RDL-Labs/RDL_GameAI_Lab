@@ -1,9 +1,26 @@
+# A contact is one action even if the material has several remembered uses.
+# Compare the best projected use per source and charge access once.
+function craft_offer_pickup!(offers, memory, loop, sight, offer)
+    ref = sight["ref"]
+    seconds = acquisition_time_forecast(memory, "pickup", ref,
+                                        mb_travel_seconds(sight["distance"]))["center_seconds"]
+    access = acquisition_value(memory, "pickup", ref, seconds, 0., 0.; yield_units=0.)
+    method = acquisition_key("pickup", ref)
+    pickup = merge(offer, D("method"=>method, "action"=>"pickup", "question"=>"acquired_food",
+        "priority"=>offer["priority"] + access.score, "food_ref"=>ref, "pickup_seconds"=>seconds,
+        "access"=>access, "ready_on_pickup"=>!haskey(offer,"craft_target")))
+    previous = get(offers, method, nothing)
+    if previous === nothing || method_score_parts(loop, pickup).score > method_score_parts(loop, previous).score
+        offers[method] = pickup
+    end
+end
+
 """
     craft_meal_candidates(memory, loop, observed, visible, gut, body)
 
-Local one-step supply for a remembered meal. The caller passes no desired
-product, world inventory, site stock or recipe table. This experiment covers
-a bare motion and a single reachable ingredient. A ready meal is evaluated
+Local zero- or one-step supply for a remembered meal. The caller passes no
+desired product, world inventory, site stock or recipe table. This experiment
+covers direct eating or a bare motion with one ingredient. A meal is evaluated
 separately by the ordinary food_desire_plan! at the time it becomes available.
 """
 function craft_meal_candidates(memory, loop, observed, visible, gut, body)
@@ -11,12 +28,14 @@ function craft_meal_candidates(memory, loop, observed, visible, gut, body)
     choices = Any[D("method"=>"meal:defer", "action"=>"defer",
                     "question"=>"obtain_meal", "priority"=>0.)]
     state = get(memory, "processing_mb", nothing)
-    state === nothing && return choices
     can_ingest(gut) && food_meal_requested(gut, body, body_demand(body)>0) || return choices
 
-    # Invert only learned relations. A tasting alone gives no route and
-    # seeing a transformation alone supplies no recalled meal value.
-    outputs = sort!(unique(r["output"] for r in values(state["relations"])))
+    # Recall the sight itself as a possible meal, even without any knowledge
+    # of processing. Unknown appearances get no world-supplied taste prior.
+    reachable = filter(food_area_in_reach, visible)
+    outputs = String[s["appearance"] for s in reachable]
+    state === nothing || append!(outputs, (r["output"] for r in values(state["relations"])))
+    sort!(unique!(outputs))
     plans = craft_requirements(memory, outputs, observed)
     energy = body_energy(body)
     offers = Dict{String,Any}()
@@ -25,6 +44,12 @@ function craft_meal_candidates(memory, loop, observed, visible, gut, body)
         value = food_experienced_product_value(memory, known.output, gut, energy)
         value === nothing && continue
         benefit = value.benefit * (known.edibility.usable / known.edibility.samples)
+        for sight in reachable
+            sight["appearance"] == known.output || continue
+            direct = D("expected_output"=>known.output, "expected_liking"=>value.expected_liking,
+                       "benefit"=>benefit, "priority"=>benefit)
+            craft_offer_pickup!(offers, memory, loop, sight, direct)
+        end
         for route in plans.candidates
             route.output == known.output && route.operation !== nothing && isempty(route.items) || continue
             isempty(route.unknown) && all(m -> m.kind == :food, route.missing) || continue
@@ -36,24 +61,9 @@ function craft_meal_candidates(memory, loop, observed, visible, gut, body)
                 offers[offer["method"]] = offer
                 continue
             end
-            for sight in visible
-                food_area_in_reach(sight) && sight["appearance"] == route.food || continue
-                ref = sight["ref"]
-                seconds = acquisition_time_forecast(memory, "pickup", ref,
-                                                    mb_travel_seconds(sight["distance"]))["center_seconds"]
-                # Only incremental effort, experience and H for this contact.
-                # The projected meal already accounts for the value of the food.
-                access = acquisition_value(memory, "pickup", ref, seconds, 0., 0.; yield_units=0.)
-                method = acquisition_key("pickup", ref)
-                priority = offer["priority"] + access.score
-                # A single pickup is still one action if it enables several dishes.
-                previous = get(offers, method, nothing)
-                pickup = merge(offer, D("method"=>method, "action"=>"pickup",
-                    "question"=>"acquired_food", "priority"=>priority, "food_ref"=>ref,
-                    "pickup_seconds"=>seconds, "access"=>access))
-                if previous === nothing || method_score_parts(loop, pickup).score > method_score_parts(loop, previous).score
-                    offers[method] = pickup
-                end
+            for sight in reachable
+                sight["appearance"] == route.food || continue
+                craft_offer_pickup!(offers, memory, loop, sight, offer)
             end
         end
     end

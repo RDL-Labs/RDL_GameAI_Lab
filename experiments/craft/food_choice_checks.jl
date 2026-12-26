@@ -67,6 +67,10 @@ function craft_collect!(scene, loop, picked, source, now)
     used = max(0., energy-LW.body_energy(world.bodies[actor]))
     LW.acquisition_result!(memory, "pickup", ref, seconds, 1., available; now, energy=used)
     if available
+        index = lastindex(f.foods.inventory[actor])
+        appearance = craft_appearance(f.foods.inventory[actor][index])
+        quality = LW.food_quality(f.foods, actor, index)
+        last(memory["acquisition"]["trials"])["portion"] = (;actor, ref, index, appearance, quality)
         LW.mb_food_site_observe!(memory, ref, f.stock[j], now, "harvest_contact"; operation=source)
     else
         LW.acquisition_finish!(memory, "failed", "not_found")
@@ -110,10 +114,12 @@ function craft_choose_ready_meal!(scene, loop, trial, trace)
     push!(trace, (;action=plan === nothing ? "defer" : plan["action"],
         selected=choice["selected"], options=choice["candidates"], probabilities=choice["probabilities"]))
     plan === nothing && return :meal_deferred
-    plan["action"] == "eat" && craft_appearance(plan["food_kind"]) == trial["evidence"]["output"] ||
+    direct = trial["goal"] == "acquired_food"
+    output = direct ? trial["portion"].appearance : trial["evidence"]["output"]
+    plan["action"] == "eat" && craft_appearance(plan["food_kind"]) == output ||
         error("meal choice does not match product")
-    LW.craft_taste_product!(memory, trial["id"], now, world, f.foods, f.items, gut) == :ate ||
-        error("selected meal not consumed")
+    consume! = direct ? LW.craft_taste_pickup! : LW.craft_taste_product!
+    consume!(memory, trial["id"], now, world, f.foods, f.items, gut) == :ate || error("selected meal not consumed")
     meal = last(f.foods.meals)
     LW.food_desire_result!(memory, plan, "ate", meal.kind, meal.liking, now)
     :ate
@@ -140,6 +146,12 @@ function craft_choice_episode!(scene, seed)
             return (;status, trace)
         elseif picked["action"] == "pickup"
             craft_collect!(scene, loop, picked, source, now) || return (;status=:not_found, trace)
+            if picked["ready_on_pickup"]
+                trial = last(memory["acquisition"]["trials"])
+                trial["portion"].appearance == picked["expected_output"] || return (;status=:unexpected, trace)
+                status = craft_choose_ready_meal!(scene, loop, trial, trace)
+                return (;status, trace)
+            end
             # The changed hand and contact supply fresh evidence. Rebuild the
             # options from that state, with no order to cook what was picked.
         elseif picked["action"] == "process_food"
