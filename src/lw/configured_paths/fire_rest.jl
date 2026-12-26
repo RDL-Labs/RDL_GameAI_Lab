@@ -1,33 +1,93 @@
 import Random
 include("fire_rest_local.jl")
-# 暫定固定: scene.fire_rest=false。既知の安全な中央火と自宅の休息効用比較。
-# 場所知識・安全度1を初期設定で与える。将来は観測/場所MBへ置換。
-# 再判断128秒、距離費用.12、自宅効用.2は局所条件に基づく仮値。
-const FIRE_REST_RULES=(review_us=128_000_000,travel_cost=.12,home_value=.2,arrival=.48)
-function configured_fire_rest!(map,house,fire,position,yaw,rows,now;eligible,blocked,night,demand,seed=1)
-    state=get!(()->D("rng"=>Random.MersenneTwister(seed),"choice"=>"none","until"=>0,
+
+# 暫定固定: scene.fire_rest=false (既定)。personal_house_idle 有効時のみ。
+# 自宅・安全な中央火の位置、快適さ、歩行費用は場所MB学習前の初期知識。
+# 日中の用事・取引判定後、短期疲労で休む場合だけ行先を比較する。
+# 記録は configured_fire_rest と physical.fire_rest。距離はLW、効用は対数重み。
+const FIRE_REST_RULES=(travel_cost=.12,home_value=.2,arrival=.48)
+
+function configured_rest_state!(map,seed)
+    state=get!(()->D("rng"=>Random.MersenneTwister(seed),"choice"=>"none",
         "choices"=>0,"fire_choices"=>0,"rest_ticks"=>0,"walk_ticks"=>0),map,"configured_fire_rest")
-    if blocked || night || demand>HOUSE_IDLE_RULES.max_demand
-        state["choice"]="none";return nothing
+    # A previous fixed review window is not evidence of a fatigue decision.
+    if haskey(state,"until")
+        delete!(state,"until");state["choice"]="none"
     end
-    (eligible || state["choice"]=="fire") || return nothing
-    if state["choice"]=="none" || now>=state["until"]
-        dx,dz=position[1]-fire[1],position[2]-fire[2];d=hypot(dx,dz)
-        target=d>0 ? (fire[1]+2dx/d,fire[2]+2dz/d) : (fire[1]+2,fire[2])
-        fire_score=configured_fire_rest_bias(2.,1.;enabled=true)-FIRE_REST_RULES.travel_cost*hypot(target[1]-position[1],target[2]-position[2])
-        home_score=FIRE_REST_RULES.home_value-FIRE_REST_RULES.travel_cost*hypot(house.x-position[1],house.z-position[2])
-        state["choice"]=rand(state["rng"])<1/(1+exp(home_score-fire_score)) ? "fire" : "home"
-        state["target"]=target;state["until"]=now+FIRE_REST_RULES.review_us;state["choices"]+=1
-        state["choice"]=="fire" && (state["fire_choices"]+=1)
+    state
+end
+
+function configured_rest_end!(state,reason,now)
+    if state["choice"]!="none"
+        state["last_end"]=D("reason"=>reason,"us"=>now,"choice"=>state["choice"])
+        state["choice"]="none"
     end
-    state["choice"]=="fire" || return nothing
+    nothing
+end
+
+function configured_rest_place!(state,house,fire,position,now)
+    dx,dz=position[1]-fire[1],position[2]-fire[2];d=hypot(dx,dz)
+    radius=FIRE_REST_LOCAL_RULES.comfortable_distance
+    target=d>0 ? (fire[1]+radius*dx/d,fire[2]+radius*dz/d) : (fire[1]+radius,fire[2])
+    fire_value=configured_fire_rest_bias(radius,1.;enabled=true)
+    fire_score=relational_transition(0.,fire_value;
+        cost=FIRE_REST_RULES.travel_cost*hypot(target[1]-position[1],target[2]-position[2])).expected
+    home_score=relational_transition(0.,FIRE_REST_RULES.home_value;
+        cost=FIRE_REST_RULES.travel_cost*hypot(house.x-position[1],house.z-position[2])).expected
+    p=first(relational_score_distribution([fire_score,home_score]))
+    state["choice"]=rand(state["rng"])<p ? "fire" : "home"
+    state["target"]=target;state["choices"]+=1
+    state["choice"]=="fire" && (state["fire_choices"]+=1)
+    state["last_place"]=D("us"=>now,"choice"=>state["choice"],"fire_probability"=>p)
+end
+
+# Distinguish "continue" from ineligibility and from an actual house choice.
+# Hold the same draw during one opportunity: neither attention reviews nor a
+# tiny fluctuation in demand should produce repeated independent lotteries.
+function configured_rest_decision!(map,house,fire,position,now;
+        eligible,blocked,night,demand,fatigue_ratio,seed=1)
+    state=configured_rest_state!(map,seed)
+    if blocked || demand>HOUSE_IDLE_RULES.max_demand || night
+        from_fire=state["choice"]=="fire"
+        configured_rest_end!(state,night ? "night" : "interrupted",now)
+        return night && from_fire && !blocked ? :home : :inactive
+    end
+    if state["choice"]=="fire"
+        fatigue_ratio>0 && return :fire
+        configured_rest_end!(state,"recovered",now)
+        return :recovered
+    end
+    if !eligible
+        configured_rest_end!(state,"left",now)
+        return :inactive
+    end
+    if state["choice"]!="continue"
+        state["draw"]=rand(state["rng"])
+        state["opportunities"]=get(state,"opportunities",0)+1
+        state["choice"]="continue"
+    end
+    gradient=short_rest_gradient(fatigue_ratio,demand)
+    state["last_drive"]=D("us"=>now,"load"=>min(1.,fatigue_ratio),"demand"=>demand,
+        "probability"=>gradient.probability,"draw"=>state["draw"])
+    state["draw"]<gradient.probability || return :continue
+    configured_rest_place!(state,house,fire,position,now)
+    state["choice"]=="fire" && return :fire
+    # The house controller owns travel, arrival and wake-up from here.
+    configured_rest_end!(state,"house_handoff",now)
+    :home
+end
+
+function configured_fire_rest!(state,position,yaw,rows,now)
     target=state["target"];dx,dz=target[1]-position[1],target[2]-position[2];d=hypot(dx,dz)
     if d<=FIRE_REST_RULES.arrival+1e-12
         state["rest_ticks"]+=1
         return D("action"=>"rest","method"=>"fire_rest","configured_rule"=>"fire_rest","configured_observation"=>true)
     end
     viable=filter(r->r["cost"]!==nothing && r["clear"],rows)
-    isempty(viable) && (state["choice"]="none";return nothing)
+    if isempty(viable)
+        configured_rest_end!(state,"blocked",now)
+        return nothing
+    end
     sn,cs=sincosd(yaw);forward,right=dx*sn+dz*cs,dx*cs-dz*sn
     row=viable[argmin([hypot(forward-cosd(ANGLES[parse(Int,r["ref"])+1]),right-sind(ANGLES[parse(Int,r["ref"])+1])) for r in viable])]
     state["walk_ticks"]+=1
@@ -36,4 +96,35 @@ function configured_fire_rest!(map,house,fire,position,yaw,rows,now;eligible,blo
         plan["approach_angle"]=rad2deg(atan(right,forward));plan["approach_span"]=min(.5,max(0.,d-FIRE_REST_RULES.arrival))
     end
     plan
+end
+
+# The previous day-end house gate remains separate from a daytime break.
+# At the fire we may be outside the service radius; do not walk back there
+# just to discover that the day's errands are still finished.
+function configured_camp_break!(map,house,fire,position,yaw,rows,now,day_us,body;
+        enabled,at_home,available,free,blocked,night,seed)
+    house_state=configured_house_state!(map)
+    demand=body_demand(body)
+    eligible=at_home && free && (available || night)
+    if enabled && house_state["mode"]=="active"
+        decision=configured_rest_decision!(map,house,fire,position,now;
+            eligible=eligible,blocked=blocked || !free || !(available || night),
+            night,demand,fatigue_ratio=short_rest_load(body),seed)
+        if decision===:continue
+            return (;plan=nothing,deferred=true)
+        elseif decision===:fire
+            fire_plan=configured_fire_rest!(map["configured_fire_rest"],position,yaw,rows,now)
+            return (;plan=fire_plan,deferred=fire_plan===nothing)
+        elseif decision===:home
+            eligible=true
+        elseif decision===:recovered
+            daily=get(map,"daily_plan",nothing)
+            task=daily===nothing ? nothing : get(daily,"active",nothing)
+            eligible=task!==nothing && task["closed"] && available
+            eligible || return (;plan=nothing,deferred=true)
+        end
+    end
+    house_plan=configured_house_plan!(house_state,house,position,yaw,now,day_us,rows;
+        eligible,blocked,demand)
+    (;plan=house_plan,deferred=false)
 end

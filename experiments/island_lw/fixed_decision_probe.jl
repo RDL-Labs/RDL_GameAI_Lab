@@ -75,15 +75,21 @@ end
 
 function rest_review()
     fire_memory = D()
-    for seconds in (0,127,128)
-        LW.configured_fire_rest!(fire_memory,(x=3.,z=0.),(0.,0.),(2.,0.),0.,[],seconds*SECOND;
-            eligible=true,blocked=false,night=false,demand=.1)
-        fire = fire_memory["configured_fire_rest"]
-        println((;seconds,fire_draws=fire["choices"],choice=fire["choice"]))
-    end
-    # Start an already selected trip home. Freeze the body, load and distance.
     gut = LW.Digestion(macronutrients=true)
     body = LW.configured_capacity_attach(LW.HumanBody(gut.macro_body.body,gut.macro_body.hours_per_second))
+    resting_body=deepcopy(body)
+    resting_body.activity_capacity.fatigue=.8
+    rest_rows=[D("ref"=>"0","cost"=>1.,"clear"=>true)]
+    for seconds in (0,127,128)
+        # Freeze position and fatigue. Include the handoff if the house was selected.
+        rest=LW.configured_camp_break!(fire_memory,(x=3.,z=0.,radius=.6),(0.,0.),(1.,0.),0.,
+            rest_rows,seconds*SECOND,17_280*SECOND,resting_body;
+            enabled=true,at_home=true,available=true,free=true,blocked=false,night=false,seed=1)
+        fire = fire_memory["configured_fire_rest"]
+        println((;seconds,opportunities=fire["opportunities"],place_draws=fire["choices"],
+            choice=rest.deferred ? "continue" : rest.plan["method"]))
+    end
+    # Start an already selected trip home. Freeze the body, load and distance.
     loop = LW.BasicLoop("probe";probabilistic=true,seed=1)
     for seconds in (63,64)
         memory = D()

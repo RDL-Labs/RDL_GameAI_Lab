@@ -14,9 +14,10 @@ function configured_routine_priority(hungry,edible,can_eat,at_home,stock,phase,l
     pending && !overrides.bypass_social_wait && return configured_plan("rest","pending_social_reply")
     nothing
 end
-function configured_navigation_priority(returning,at_home,inventory,phase,overrides;enabled=true)
+function configured_navigation_priority(returning,at_home,inventory,phase,overrides;enabled=true,allow_rest=true)
     enabled || return nothing
-    returning && at_home && return configured_plan(inventory>0 ? "deposit" : "rest","home_service")
+    # A deferred daytime break must not be reinstated by empty-handed home service.
+    returning && at_home && (inventory>0 || allow_rest) && return configured_plan(inventory>0 ? "deposit" : "rest","home_service")
     # Morning phase alone does not stop ongoing navigation. Fatigue/rest remains
     # an ordinary bodily choice; initial training is handled separately.
     nothing

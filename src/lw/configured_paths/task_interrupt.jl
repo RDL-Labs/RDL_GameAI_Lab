@@ -2,9 +2,14 @@ include("parameters.jl")
 
 # 暫定固定: scene.rest_task_focus=true (既定)、task_focusも必要。
 # 選択済み休息を既存64秒レビューまで軽い動体観測で継続し、観測費用を減らす。
-# 身体の疲労解消を直接参照する。親目的は変更せず、将来はMBの休息見積りへ置換。
+# 休息中は旧strain、焚火休息では短期疲労の解消でも観測に戻る。親目的は変えない。
+# task_focus.wakeups に記録。将来はMBの休息見積りへ置換。
 configured_rest_focus(plan,status;enabled=true)=enabled && plan["action"]=="rest" && status=="performed"
-configured_rest_recovered(s,body)=s["plan"]["action"]=="rest" && get(s,"strain",0.)>0 && body.strain<=0
+function configured_rest_recovered(s,body)
+    s["plan"]["action"]=="rest" || return false
+    get(s["plan"],"method",nothing)=="fire_rest" && return short_rest_load(body)<=0
+    get(s,"strain",0.)>0 && body.strain<=0
+end
 
 # 暫定固定: task_interrupt_shield=true (既定)。作業中の弱い動体割込みを抑える。
 # 自分の食料不安とゲーム作業進捗を直接参照するショートカット。

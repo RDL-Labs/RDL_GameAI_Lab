@@ -2137,14 +2137,27 @@ ONにはcamp_trade_callsとpersonal_house_idleが必要。
 中心座標は実験側入力。既存の相互接触判定は変更しない。
 詳細： [局所検査](LW_Trade_Plaza_Local_20261128.md)。
 
-焚火休息吸引（通常未接続・既定OFF）：`FIRE_REST_LOCAL_RULES` のgain=.4、
-comfortable_distance=2、width=1.5、hot_distance=1.2、heat_penalty=2。
-暫定の場所効用でありHや報酬の更新ではない。局所ハーネスの数値と限界も
-[焚火休息の局所検査](LW_Fire_Rest_Local_20261128.md)に記載。
+### 短期疲労と拠点の休息場所（2026-12-26）
 
-通常接続はscene.fire_rest=false既定。FIRE_REST_RULES: review_us=128000000、
-travel_cost=.12、home_value=.2、arrival=.48。安全な中央火の初期知識を暫定設定とする。
-[10日接続条件](LW_Fire_Rest_10d_20261128.md)。
+`scene.personal_house_idle=true` かつ `scene.fire_rest=true` で有効（ともに既定OFF）。
+[休息判断](../../src/lw/decision/short_rest.jl)では短期疲労を現在の活動容量で割った比を0〜1に収めて f とする。
+容量モデルがない旧入力だけは strain を使う。休息の重みは f²、続行は (1−f)²＋栄養に由来する身体要求。
+比の両端で不要な行動の重みを０にし、両方が正なら対数を共通の確率変換に渡す。二乗は身体評価と同様、
+小さな差への反応を抑える暫定の近似。例えば身体要求０で f=0.25、0.50、0.75 の休息確率は10%、50%、90%。
+同じ休息機会の間は見送りの抽選値を保持し、場所の選択は休息を選んだ時だけ行う。
+
+[場所の初期知識](../../src/lw/configured_paths/fire_rest.jl)は暫定固定。日中の拠点で手荷物がなく用事を済ませたとき、
+既存の `HOUSE_IDLE_RULES.max_demand=.35` 以下で比較する。既知の安全な中央火（安全度１）の快適距離を
+`FIRE_REST_LOCAL_RULES.comfortable_distance=2` LW、効用の上限を gain=.4 とする。
+局所モデルの width=1.5、hot_distance=1.2、heat_penalty=2 は[従来の距離曲線](LW_Fire_Rest_Local_20261128.md)を参照。
+`FIRE_REST_RULES` の自宅効用は home_value=.2、両候補とも１ LWあたり travel_cost=.12 を引く。火の目標点から arrival=.48 LW 以内で休む。
+場所の効用を休息要求には加えず、Hや報酬も更新しない。場所の価値を経験から得る仕組みは今後の課題。
+
+[旧条件](LW_Fire_Rest_10d_20261128.md)の128秒ごとの再抽選は廃止。焚き火では短期疲労の回復や他の用事で休息を終える。
+日次計画を終えていれば、回復後は中心に戻らず既存の自宅待機へ引き継ぐ。夜間の帰宅、活動消耗による睡眠、
+休息中の軽い観測の更新間隔は別の経路。選択経過は `configured_fire_rest` の `last_drive`、`last_place`、`last_end` に記録する。
+日末の `physical.fire_rest.rest_ticks` は休息計画を返した累積回数。集中継続を含む実時間は行動記録から数える。
+
 # 食事共通評価（2026-11-29）
 
 2026-12-06取得食材見込み: `scene.food_owned_outlook=true`が既定、`food_desire`内で使用。
