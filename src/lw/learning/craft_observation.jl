@@ -3,15 +3,23 @@
 # Same appearance key as recognized_salt; do not retain the teacher's item ID.
 craft_item_appearance(row) = "$(row["color"]):$(row["size"]):$(row["light_source"])"
 
-function craft_observe!(map, packet, now; used_items=nothing)
+# A motion is an observed sequence of gestures, not a product name or a
+# recipe ID. Earlier stage-A observations did not distinguish motions.
+craft_motion(example) = get(example, :motion, nothing)
+
+function craft_observe!(map, packet, now; used_items=nothing, motion=nothing)
     state = processing_observation_state!(map)
     previous = state["trace"]
     repeated = state["last_us"] == now
     # A single display shows the whole set of additional items used for one
     # unit. () means confirmed empty. nothing leaves this part unobserved.
-    if used_items !== nothing
+    if used_items !== nothing || motion !== nothing
         packet !== nothing && packet["activity"] == "processing" ||
             throw(ArgumentError("craft inputs require a visible work frame"))
+        motion === nothing || (motion isa Tuple{Vararg{Symbol}} && !isempty(motion)) ||
+            throw(ArgumentError("expected a visible motion sequence"))
+    end
+    if used_items !== nothing
         all(row -> row["holder"] == packet["peer"], used_items) ||
             throw(ArgumentError("craft inputs belong to a different demonstrator"))
         length(unique(row["ref"] for row in used_items)) == length(used_items) ||
@@ -19,25 +27,36 @@ function craft_observe!(map, packet, now; used_items=nothing)
     end
     key = processing_observe!(map, packet, now)
     repeated && return nothing
-    if used_items !== nothing && state["trace"] !== nothing
+    if state["trace"] !== nothing
         # Only processing_observe! can establish continuity with the onset.
-        features = Tuple(sort!(String[craft_item_appearance(row) for row in used_items]))
-        state["trace"]["craft_display"] = (;features, source=packet["source"])
+        if used_items !== nothing
+            features = Tuple(sort!(String[craft_item_appearance(row) for row in used_items]))
+            state["trace"]["craft_display"] = (;features, source=packet["source"])
+        end
+        if motion !== nothing
+            state["trace"]["craft_motion"] = (;motion, source=packet["source"])
+        end
     end
     key === nothing && return nothing
     display = get(previous, "craft_display", nothing)
-    display === nothing && return key
+    gesture = get(previous, "craft_motion", nothing)
+    display === nothing && gesture === nothing && return key
     relation = state["relations"][key]
     # Same main input/place/output may have several observed combinations.
     # Store the latest witness per combination, not a new route every tick.
     variants = get!(() -> Any[], relation, "craft_inputs")
-    index = findfirst(v -> v.items == display.features, variants)
-    evidence = (items=display.features, peer=previous["peer"], before=previous["before_source"],
-                work=display.source, after=packet["source"])
-    if index === nothing
-        push!(variants, evidence)
-    else
-        variants[index] = evidence
-    end
+    evidence = (items=display === nothing ? nothing : display.features,
+                motion=gesture === nothing ? nothing : gesture.motion,
+                motion_source=gesture === nothing ? nothing : gesture.source,
+                peer=previous["peer"], before=previous["before_source"],
+                work=display === nothing ? previous["work_source"] : display.source,
+                after=packet["source"])
+    # Never combine two partial episodes into a fictitious full one. A later
+    # partial view also must not erase a more informative earlier witness.
+    covers(a, b) = (b.items === nothing || a.items == b.items) &&
+                   (craft_motion(b) === nothing || craft_motion(a) == craft_motion(b))
+    any(v -> covers(v, evidence) && !covers(evidence, v), variants) && return key
+    filter!(v -> !covers(evidence, v), variants)
+    push!(variants, evidence)
     key
 end

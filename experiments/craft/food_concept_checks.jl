@@ -15,9 +15,10 @@ const CRAFT_STEPS = (
 craft_appearance(kind) = CraftBody.FOOD_APPEARANCE[kind]
 const CRAFT_GOALS = map(step -> craft_appearance(step.output), CRAFT_STEPS)
 
-function craft_fixture(;held=[CRAFT_ACORN, CRAFT_FISH], salt=false, equipment=[CRAFT_ACORN, CRAFT_FISH])
+function craft_fixture(;held=[CRAFT_ACORN, CRAFT_FISH], salt=false, equipment=[CRAFT_ACORN, CRAFT_FISH],
+                       lessons=CRAFT_STEPS)
     world = LW.world(true)
-    inventories = [actor == CRAFT_TEACHER ? [s.raw for s in CRAFT_STEPS] : copy(held) for actor in LW.IDS]
+    inventories = [actor == CRAFT_TEACHER ? [s.raw for s in lessons] : copy(held) for actor in LW.IDS]
     for (i, actor) in enumerate(LW.IDS)
         world.positions[actor] = actor == CRAFT_TEACHER ? (0., .75) : (0., 0.)
         world.inventory[actor] = length(inventories[i])
@@ -31,7 +32,7 @@ function craft_fixture(;held=[CRAFT_ACORN, CRAFT_FISH], salt=false, equipment=[C
     site = (id=1, x=0., z=.5, work_radius=1.25, height=1., radius=.2,
             color="brown", processing_kinds=equipment)
     facilities = LW.food_facilities((food_facilities=isempty(equipment) ? [] : [site],))
-    (;world, foods, items, stores, facilities)
+    (;world, foods, items, stores, facilities, lessons)
 end
 
 # Structural requirements for one portion beside the station, with no remote stores.
@@ -68,11 +69,11 @@ function craft_tasting(actor)
     memory
 end
 
-function craft_lesson!(f, memory; show_salt=true, lose_sight=false, start_us=1_000_000)
+function craft_lesson!(f, memory; show_salt=true, show_motion=true, lose_sight=false, start_us=1_000_000)
     teacher = CRAFT_TEACHER
     observer = memory["actor"]
     now = start_us
-    for (index, step) in enumerate(CRAFT_STEPS)
+    for (index, step) in enumerate(f.lessons)
         @test craft_world_ready(f, teacher, step)
         salt_id = step.item === nothing ? nothing : only(LW.item_inventory(f.items, teacher)["held"])["ref"]
         for tick in 0:CraftBody.FOOD_PROCESS_TICKS[step.raw]
@@ -91,7 +92,9 @@ function craft_lesson!(f, memory; show_salt=true, lose_sight=false, start_us=1_0
                 used = filter(row -> row["ref"] == salt_id, visible)
                 @test length(used) == Int(salt_id !== nothing)
             end
-            LW.craft_observe!(memory, lose_sight && tick == 2 ? nothing : frame, now; used_items=used)
+            motion = tick == 1 && show_motion ? get(step, :motion, nothing) : nothing
+            LW.craft_observe!(memory, lose_sight && tick == 2 ? nothing : frame, now;
+                              used_items=used, motion)
             now += 1_000_000
         end
         @test f.foods.inventory[teacher][index] == step.output
@@ -222,4 +225,105 @@ end
 
     craft_local_cost(snapshots[1], taster_view, CRAFT_GOALS)
     craft_local_cost(watcher, watcher_view, CRAFT_GOALS)
+end
+
+# 暫定固定は局所実演中の見える動作。設備の能力、食品番号、技能、
+# 「焼く」という言葉は動作の観測に含めない。通常の教官には未接続。
+const CRAFT_SHELL = CraftBody.RAW_SHELLFISH
+const CRAFT_HEAT_MOTION = (:hold_over_heat, :turn)
+const CRAFT_FISH_DEMO = merge(CRAFT_STEPS[2], (motion=CRAFT_HEAT_MOTION,))
+const CRAFT_SALT_DEMO = merge(CRAFT_STEPS[3], (motion=CRAFT_HEAT_MOTION,))
+const CRAFT_SHELL_DEMO = (raw=CRAFT_SHELL, item=nothing, output=CraftBody.FOOD_PROCESS_OUTPUT[CRAFT_SHELL],
+                          motion=CRAFT_HEAT_MOTION)
+const CRAFT_CRUSH_DEMO = merge(CRAFT_STEPS[1], (motion=(:press, :stir),))
+function craft_motion_scene(lessons; salt=false)
+    ingredients = [CRAFT_FISH, CRAFT_SHELL, CRAFT_ACORN]
+    craft_fixture(;held=ingredients, equipment=ingredients, lessons, salt)
+end
+
+@testset "A shared operation, with separate hypotheses and witnessed outcomes" begin
+    fish = craft_motion_scene((CRAFT_FISH_DEMO,))
+    view = craft_view(fish, CRAFT_WATCHER)
+    raw_shell = craft_appearance(CRAFT_SHELL)
+    cooked_shell = craft_appearance(CraftBody.COOKED_SHELLFISH)
+    actor = LW.mb_map_state(CRAFT_WATCHER)
+    @test isempty(LW.craft_operations(actor, view; trial_food=raw_shell))
+    craft_lesson!(fish, actor)
+    before = deepcopy(actor)
+    operations = LW.craft_operations(actor, view; trial_food=raw_shell)
+    roast = only(keys(operations))
+    @test roast == CRAFT_HEAT_MOTION
+    fish_node = operations[roast]
+    @test only(fish_node.candidates).output == CRAFT_GOALS[2]
+    transfer = only(fish_node.hypotheses)
+    @test transfer.food == raw_shell && transfer.operation == roast && transfer.visible
+    @test transfer.output === nothing && transfer.feasible === nothing && transfer.items === nothing
+    @test only(transfer.sources) == only(fish_node.candidates).evidence.motion_source
+    @test isempty(LW.craft_operations(actor, view; trial_food="unseen")[roast].hypotheses)
+    unlearned = LW.craft_requirements(actor, cooked_shell, view)
+    @test only(unlearned.knowledge).status == :method_unknown && isempty(unlearned.candidates)
+    @test actor == before
+    println((stage=:fish_only, motion=roast, transfer))
+
+    # Salted fish adds one variant. Neither salt nor an extra vote for the
+    # same transfer follows from seeing that variant.
+    later = craft_motion_scene((CRAFT_SALT_DEMO, CRAFT_CRUSH_DEMO))
+    craft_lesson!(later, actor; start_us=actor["processing_mb"]["last_us"]+1_000_000)
+    nodes = LW.craft_operations(actor, view; trial_food=raw_shell)
+    @test length(nodes) == 2
+    @test length(nodes[roast].candidates) == 2
+    @test length(only(nodes[roast].hypotheses).sources) == 2
+    @test only(nodes[roast].hypotheses).items === nothing
+    @test only(nodes[CRAFT_CRUSH_DEMO.motion].candidates).output == CRAFT_GOALS[1]
+
+    # The outcome alone (even if its name contains "roasted") gives no gesture.
+    hidden = craft_lesson!(craft_motion_scene((CRAFT_SHELL_DEMO,)), LW.mb_map_state(CRAFT_WATCHER);
+                           show_motion=false)
+    @test isempty(LW.craft_operations(hidden, view))
+    @test only(LW.craft_requirements(hidden, cooked_shell, view).candidates).operation === nothing
+    # Knowing the gesture alone cannot supply the missing secondary inputs.
+    partial = craft_lesson!(craft_motion_scene((CRAFT_SALT_DEMO,)), LW.mb_map_state(CRAFT_WATCHER);
+                            show_salt=false)
+    partial_node = LW.craft_operations(partial, view)[roast]
+    @test length(partial_node.examples) == 1 && isempty(partial_node.candidates)
+    @test only(LW.craft_requirements(partial, CRAFT_GOALS[3], view).knowledge).status == :inputs_unobserved
+    # Two incomplete sightings are not proof that the motion and salt went
+    # together. A later, complete display supplies the link exactly once.
+    craft_lesson!(craft_motion_scene((CRAFT_SALT_DEMO,)), partial; show_motion=false,
+                  start_us=partial["processing_mb"]["last_us"]+1_000_000)
+    @test isempty(LW.craft_operations(partial, view)[roast].candidates)
+    @test only(LW.craft_requirements(partial, CRAFT_GOALS[3], view).candidates).operation === nothing
+    craft_lesson!(craft_motion_scene((CRAFT_SALT_DEMO,)), partial;
+                  start_us=partial["processing_mb"]["last_us"]+1_000_000)
+    @test only(LW.craft_operations(partial, view)[roast].candidates).output == CRAFT_GOALS[3]
+    @test only(LW.craft_requirements(partial, CRAFT_GOALS[3], view).candidates).operation == roast
+
+    shell = craft_motion_scene((CRAFT_SHELL_DEMO,))
+    craft_lesson!(shell, actor; start_us=actor["processing_mb"]["last_us"]+1_000_000)
+    learned = LW.craft_operations(actor, view; trial_food=raw_shell)[roast]
+    @test isempty(learned.hypotheses) && length(learned.candidates) == 3
+    routes = Dict(c.output=>c for c in learned.candidates)
+    @test routes[cooked_shell].food == raw_shell && routes[cooked_shell].feasible
+    @test routes[CRAFT_GOALS[2]].feasible && !routes[CRAFT_GOALS[3]].feasible
+    @test only(routes[CRAFT_GOALS[3]].missing).kind == :item
+    @test !haskey(routes, CRAFT_GOALS[1])
+    @test only(LW.craft_requirements(actor, cooked_shell, view).candidates) == routes[cooked_shell]
+    @test !haskey(actor, "food_taste_experiences")
+    with_salt = craft_view(craft_motion_scene((CRAFT_SHELL_DEMO,); salt=true), CRAFT_WATCHER)
+    @test all(c -> c.feasible, LW.craft_operations(actor, with_salt)[roast].candidates)
+    println((stage=:shell_seen, results=sort([(c.output,c.feasible) for c in learned.candidates])))
+    saved = IOBuffer()
+    serialize(saved, actor)
+    @test LW.craft_operations(deserialize(seekstart(saved)), view; trial_food=raw_shell)[roast] == learned
+    repetitions = 10_000
+    measured = @timed begin
+        total = 0
+        for _ in 1:repetitions
+            total += length(LW.craft_operations(actor, view; trial_food=raw_shell)[roast].candidates)
+        end
+        total
+    end
+    @test measured.value == repetitions * length(learned.candidates)
+    println((stage=:operations, calls=repetitions, us_per_call=measured.time * 1e6 / repetitions,
+             bytes_per_call=measured.bytes / repetitions))
 end

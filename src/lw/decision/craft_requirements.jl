@@ -37,7 +37,7 @@ function craft_input_plan(relation, evidence, observed, quantity)
     elseif !(relation["place"] in observed.places)
         push!(missing, (kind=:facility, appearance=relation["place"], count=1))
     end
-    (;output=relation["output"], action=relation["action"], food=required_food,
+    (;output=relation["output"], action=relation["action"], operation=craft_motion(evidence), food=required_food,
       items=evidence.items, place=relation["place"], quantity, refs, missing, unknown,
       feasible=isempty(missing) && isempty(unknown), evidence)
 end
@@ -72,6 +72,7 @@ function craft_requirements(map, outputs, observed; quantity=1)
                 known = true
                 expanded += 1
                 for evidence in get(relation, "craft_inputs", ())
+                    evidence.items === nothing && continue
                     push!(candidates, craft_input_plan(relation, evidence, observed, quantity))
                 end
             end
@@ -81,4 +82,48 @@ function craft_requirements(map, outputs, observed; quantity=1)
         push!(knowledge, (;output, tasted, status))
     end
     (;knowledge, candidates, expanded)
+end
+
+"""
+    craft_operations(map, observed; trial_food=nothing)
+
+Group experienced transformations by the gesture the actor actually saw.
+Each node links several outcomes to their own requirements. If the actor
+is considering a new ingredient in hand, try transferring the motion only.
+Hypotheses retain their sources but confer no recipe or product knowledge.
+"""
+function craft_operations(map, observed; trial_food=nothing)
+    observed.actor == map["actor"] || throw(ArgumentError("craft observation owner mismatch"))
+    nodes = Dict{Tuple,NamedTuple}()
+    state = get(map, "processing_mb", nothing)
+    state === nothing && return nodes
+    # Derive nodes from the MB on demand; no second persistent recipe table.
+    for relation in values(state["relations"])
+        relation["action"] == "process_food" || continue
+        for evidence in get(relation, "craft_inputs", ())
+            operation = craft_motion(evidence)
+            operation === nothing && continue
+            node = get!(nodes, operation) do
+                (examples=NamedTuple[], candidates=NamedTuple[], hypotheses=NamedTuple[])
+            end
+            push!(node.examples, (food=relation["input"], output=relation["output"],
+                                  place=relation["place"], evidence=evidence))
+            evidence.items === nothing && continue
+            push!(node.candidates, craft_input_plan(relation, evidence, observed, 1))
+        end
+    end
+    (trial_food === nothing || observed.foods === nothing ||
+        get(observed.foods, trial_food, 0) <= 0) && return nodes
+    for (operation, node) in nodes
+        any(e -> e.food == trial_food, node.examples) && continue
+        # Different seasonings at the same place support a single motion.
+        # They do not imply that a different material needs those seasonings.
+        for place in unique(e.place for e in node.examples)
+            sources = [e.evidence.motion_source for e in node.examples if e.place == place]
+            visible = observed.places === nothing ? nothing : place in observed.places
+            push!(node.hypotheses, (;operation, food=trial_food, place, visible, sources,
+                                    items=nothing, output=nothing, feasible=nothing))
+        end
+    end
+    nodes
 end

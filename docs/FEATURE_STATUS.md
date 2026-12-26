@@ -160,6 +160,8 @@
 
 2026-12-26。実演中に使う副材料を提示した場合、[craft_observe!](../src/lw/learning/craft_observation.jl) が本人の加工MBに観測の出典と外見を記録する。[craft_requirements](../src/lw/decision/craft_requirements.jl) で欲しい完成品から１工程をたどり、未習得・観測不足・手元の材料不足・設備不足を区別する。[試食と実演の比較](design/LW_Craft_Network_Plan_20261213.md#food-concept-a)はドングリ加工、焼き魚、塩焼き。教材・注視・目標は局所試験で指定。通常の研修・食事・取引からの呼び出しはない。
 
+同日、[貝を加えた４工程の局所検査](design/LW_Craft_Network_Plan_20261213.md#food-operation)で、実演中の動作から焼き魚・塩焼き・焼き貝が同じ操作を共有するようにした。未経験の食材への適用は仮説。観測できる動作列と検討する食材は試験側で指定し、実行や語彙学習は未接続。
+
 ### 川岸の粘土採取（局所）
 `LW.clay_sites(scene)` を新規世界で一度呼び、返った地点群を Materials.World と一緒に保存する。再生成すると初期在庫に戻る。到着済みの地点で `LW.dig_clay!(world,site)` が在庫を1減らし、籠に積める粘土塊のIDを返す。地点間の移動完了は局所試験で与える。通常生活の自律探索・採取や視覚には未接続。`julia --project=. experiments/craft/clay_site_checks.jl` で共有竿版地図を検査。引数に実験入力JSONも指定可能。
 
