@@ -58,6 +58,7 @@ function craft_requirements(map, outputs, observed; quantity=1)
     state = get(map, "processing_mb", nothing)
     relations = state === nothing ? nothing : state["relations"]
     tastes = get(map, "food_taste_experiences", nothing)
+    conditions = get(map, "food_conditions", nothing)
     candidates = NamedTuple[]
     knowledge = NamedTuple[]
     expanded = 0
@@ -79,7 +80,12 @@ function craft_requirements(map, outputs, observed; quantity=1)
         end
         status = length(candidates) > start ? :observed :
                  known ? :inputs_unobserved : :method_unknown
-        push!(knowledge, (;output, tasted, status))
+        # A familiar recipe, an inspection result and personal taste are
+        # different evidence. Do not return a world flag or an unknown prior.
+        condition = conditions === nothing ? nothing : get(conditions["conditions"], output, nothing)
+        edibility = condition === nothing ? nothing :
+            (usable=condition["usable"], samples=condition["samples"])
+        push!(knowledge, (;output, tasted, edibility, status))
     end
     (;knowledge, candidates, expanded)
 end

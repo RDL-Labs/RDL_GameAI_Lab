@@ -162,7 +162,9 @@
 
 同日、[貝を加えた４工程の局所検査](design/LW_Craft_Network_Plan_20261213.md#food-operation)で、実演中の動作から焼き魚・塩焼き・焼き貝が同じ操作を共有するようにした。未経験の食材への適用は仮説。観測できる動作列と検討する食材は試験側で指定する。
 
-[段階Bの局所検査](design/LW_Craft_Network_Plan_20261213.md#food-transfer-b)では魚の実演から生貝に同じ動作を試し、[本人の試行](../src/lw/learning/craft_transfer.jl)で変化と所要時間を照合する。結果を確認できた場合のみ、焼き貝から必要な材料を逆算できる。試す機会は実験で指定。通常LWの自律選択・実食・語彙学習への接続は未実施。
+[段階Bの局所検査](design/LW_Craft_Network_Plan_20261213.md#food-transfer-b)では魚の実演から生貝に同じ動作を試し、[本人の試行](../src/lw/learning/craft_transfer.jl)で変化と所要時間を照合する。結果を確認できた場合のみ、焼き貝から必要な材料を逆算できる。
+
+[焼き貝の実食試験](design/LW_Craft_Network_Plan_20261213.md#food-transfer-meal)では、[実際に食べたとき](../src/lw/simulation/craft_tasting.jl)に本人の加工記録、食べられた証拠、品質別の味記憶をつなぐ。出来立ての上乗せは別に保存する。試す機会は実験で指定。通常LWの自律的な加工・食事選択や語彙学習には未接続。
 
 ### 川岸の粘土採取（局所）
 `LW.clay_sites(scene)` を新規世界で一度呼び、返った地点群を Materials.World と一緒に保存する。再生成すると初期在庫に戻る。到着済みの地点で `LW.dig_clay!(world,site)` が在庫を1減らし、籠に積める粘土塊のIDを返す。地点間の移動完了は局所試験で与える。通常生活の自律探索・採取や視覚には未接続。`julia --project=. experiments/craft/clay_site_checks.jl` で共有竿版地図を検査。引数に実験入力JSONも指定可能。
