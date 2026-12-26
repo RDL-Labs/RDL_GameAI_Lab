@@ -12,9 +12,10 @@ function body_with_load(fatigue;wear=0.)
     human.activity_capacity.physical.wear=wear
     human
 end
-function camp(m,body,t;position=(1.,0.),at_home=true,blocked=false,night=false,seed=1,enabled=true)
+function camp(m,body,t;position=(1.,0.),at_home=true,blocked=false,night=false,seed=1,enabled=true,
+        returning=true,provision_stay=false)
     LW.configured_camp_break!(m,house,fire,position,0.,rows,t*1_000_000,day,body;
-        enabled,at_home,available=true,free=true,blocked,night,seed)
+        enabled,at_home,available=true,free=true,blocked,night,seed,returning,provision_stay)
 end
 
 @testset "short rest before place choice" begin
@@ -32,6 +33,12 @@ end
     state=m["configured_fire_rest"]
     @test state["choices"]==0 && state["opportunities"]==1
     @test m["configured_house"]["mode"]=="active"
+    closed=LW.D("daily_plan"=>LW.D("active"=>LW.D("closed"=>true)))
+    @test camp(deepcopy(closed),fresh,0;returning=false).deferred
+    @test camp(closed,fresh,0).plan["method"]=="personal_house_return"
+    @test closed["configured_fire_rest"]["choices"]==0
+    @test closed["configured_fire_rest"]["last_end"]["reason"]=="off_duty"
+    @test camp(LW.D(),fresh,0;provision_stay=true).plan["method"]=="personal_house_return"
     @test LW.configured_navigation_priority(true,true,0,"return",nothing;allow_rest=false)===nothing
     @test LW.configured_navigation_priority(true,true,1,"return",nothing;allow_rest=false)["action"]=="deposit"
     @test camp(LW.D(),fresh,0;enabled=false).plan["method"]=="personal_house_return"

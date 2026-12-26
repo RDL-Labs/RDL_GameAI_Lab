@@ -98,11 +98,12 @@ function configured_fire_rest!(state,position,yaw,rows,now)
     plan
 end
 
-# The previous day-end house gate remains separate from a daytime break.
-# At the fire we may be outside the service radius; do not walk back there
-# just to discover that the day's errands are still finished.
+# 暫定固定: scene.fire_rest と personal_house_idle がともに有効な日中のみ。
+# 休息を見送っても、日次活動終了後の自宅待機を取り消して移動を再開しない。
+# 既存の帰宅意図と計画終了・外出見送りに限定。休息場所の選択数には含めない。
+# configured_fire_rest.last_end、configured_house に記録。将来は自由時間の行動MBへ。
 function configured_camp_break!(map,house,fire,position,yaw,rows,now,day_us,body;
-        enabled,at_home,available,free,blocked,night,seed)
+        enabled,at_home,available,free,blocked,night,seed,returning=false,provision_stay=false)
     house_state=configured_house_state!(map)
     demand=body_demand(body)
     eligible=at_home && free && (available || night)
@@ -110,18 +111,18 @@ function configured_camp_break!(map,house,fire,position,yaw,rows,now,day_us,body
         decision=configured_rest_decision!(map,house,fire,position,now;
             eligible=eligible,blocked=blocked || !free || !(available || night),
             night,demand,fatigue_ratio=short_rest_load(body),seed)
-        if decision===:continue
-            return (;plan=nothing,deferred=true)
+        if decision===:continue || decision===:recovered
+            daily=get(map,"daily_plan",nothing)
+            task=daily===nothing ? nothing : get(daily,"active",nothing)
+            finished=provision_stay || (returning && task!==nothing && get(task,"closed",false))
+            finished || return (;plan=nothing,deferred=true)
+            configured_rest_end!(map["configured_fire_rest"],"off_duty",now)
+            eligible=true
         elseif decision===:fire
             fire_plan=configured_fire_rest!(map["configured_fire_rest"],position,yaw,rows,now)
             return (;plan=fire_plan,deferred=fire_plan===nothing)
         elseif decision===:home
             eligible=true
-        elseif decision===:recovered
-            daily=get(map,"daily_plan",nothing)
-            task=daily===nothing ? nothing : get(daily,"active",nothing)
-            eligible=task!==nothing && task["closed"] && available
-            eligible || return (;plan=nothing,deferred=true)
         end
     end
     house_plan=configured_house_plan!(house_state,house,position,yaw,now,day_us,rows;

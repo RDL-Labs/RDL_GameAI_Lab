@@ -1637,7 +1637,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 opportunity_home=camp_opportunity && incidental_items[a]["trade_opportunity"]["ready_home"]
                 camp_break=configured_camp_break!(mb_maps[a],house_by_actor[a],spec.home,w.positions[a],yaw[a],
                     moves[a]["energy"]["rows"],now,clock.day_us,w.bodies[a];enabled=get(spec,:fire_rest,false),at_home,
-                    available=returning || provision_stay || opportunity_home,free=w.inventory[a]==0 && house_trade_ready,
+                    available=returning || provision_stay || opportunity_home,returning,provision_stay,free=w.inventory[a]==0 && house_trade_ready,
                     blocked=house_busy || a in house_woken_ids || haskey(pending,a),night=phase=="night",seed=choice_seed+findfirst(==(a),IDS))
                 rest_deferred=camp_break.deferred
                 if rest_deferred || camp_break.plan!==nothing
