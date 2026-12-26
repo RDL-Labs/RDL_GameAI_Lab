@@ -84,6 +84,10 @@ function craft_requirements(map, outputs, observed; quantity=1)
     (;knowledge, candidates, expanded)
 end
 
+# The local transfer tries a bare motion. Extra ingredients remain unknown in
+# the forecast; the empty tuple here records what this attempt actually uses.
+craft_transfer_key(actor, operation, food, place) = (;actor, operation, food, place, items=())
+
 """
     craft_operations(map, observed; trial_food=nothing)
 
@@ -121,8 +125,12 @@ function craft_operations(map, observed; trial_food=nothing)
         for place in unique(e.place for e in node.examples)
             sources = [e.evidence.motion_source for e in node.examples if e.place == place]
             visible = observed.places === nothing ? nothing : place in observed.places
+            target = craft_transfer_key(observed.actor, operation, trial_food, place)
+            balances = get(state, "craft_transfer_balances", nothing)
+            balance = balances === nothing ? nothing : get(balances, target, nothing)
             push!(node.hypotheses, (;operation, food=trial_food, place, visible, sources,
-                                    items=nothing, output=nothing, feasible=nothing))
+                                    items=nothing, output=nothing, feasible=nothing,
+                                    change_H=balance === nothing ? nothing : balance["H"]))
         end
     end
     nodes

@@ -70,6 +70,14 @@ function processing_observe!(map,packet,now)
         "before_us"=>now,"before_source"=>packet["source"],"last_us"=>now,"working"=>false)
     learned_key
 end
+# Known product and first observed change use the same personal duration sample.
+function processing_self_success!(relation, elapsed; duration_observed=true)
+    duration_samples = get(relation, "self_duration_samples", relation["self_successes"])
+    relation["self_successes"] += 1
+    relation["self_duration_samples"] = duration_samples + Int(duration_observed)
+    duration_observed && (relation["self_seconds_sum"] += elapsed)
+    nothing
+end
 function processing_relation_forecast(relation)
     successes=relation["demonstrations"]+relation["self_successes"]
     probability=successes/(successes+relation["self_failures"]+PROCESSING_OBSERVATION_RULES.uncertainty_mass)

@@ -16,7 +16,7 @@ craft_appearance(kind) = CraftBody.FOOD_APPEARANCE[kind]
 const CRAFT_GOALS = map(step -> craft_appearance(step.output), CRAFT_STEPS)
 
 function craft_fixture(;held=[CRAFT_ACORN, CRAFT_FISH], salt=false, equipment=[CRAFT_ACORN, CRAFT_FISH],
-                       lessons=CRAFT_STEPS)
+                       lessons=CRAFT_STEPS, batch_expiry=false)
     world = LW.world(true)
     inventories = [actor == CRAFT_TEACHER ? [s.raw for s in lessons] : copy(held) for actor in LW.IDS]
     for (i, actor) in enumerate(LW.IDS)
@@ -24,7 +24,7 @@ function craft_fixture(;held=[CRAFT_ACORN, CRAFT_FISH], salt=false, equipment=[C
         world.inventory[actor] = length(inventories[i])
     end
     stores = Dict(actor=>0 for actor in LW.IDS)
-    foods = LW.food_resources((typed_food=true, initial_inventory_kinds=inventories),
+    foods = LW.food_resources((typed_food=true, initial_inventory_kinds=inventories, food_batch_expiry=batch_expiry),
                                world, Any[], Int[], 0, stores)
     loose = [(id=90+i, kind=LW.ROCK_SALT_ITEM, x=0., z=0., owner=actor, location="held")
              for (i,actor) in enumerate(LW.IDS) if actor == CRAFT_TEACHER || salt]

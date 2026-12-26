@@ -1,4 +1,4 @@
-# Stage A, local only. A displayed use is an extra observation in a processing
+# Local only. A displayed use is an extra observation in a processing
 # frame. Neither seeing somebody hold an item nor tasting the output supplies it.
 # Same appearance key as recognized_salt; do not retain the teacher's item ID.
 craft_item_appearance(row) = "$(row["color"]):$(row["size"]):$(row["light_source"])"
@@ -42,21 +42,25 @@ function craft_observe!(map, packet, now; used_items=nothing, motion=nothing)
     gesture = get(previous, "craft_motion", nothing)
     display === nothing && gesture === nothing && return key
     relation = state["relations"][key]
-    # Same main input/place/output may have several observed combinations.
-    # Store the latest witness per combination, not a new route every tick.
-    variants = get!(() -> Any[], relation, "craft_inputs")
     evidence = (items=display === nothing ? nothing : display.features,
                 motion=gesture === nothing ? nothing : gesture.motion,
                 motion_source=gesture === nothing ? nothing : gesture.source,
                 peer=previous["peer"], before=previous["before_source"],
                 work=display === nothing ? previous["work_source"] : display.source,
                 after=packet["source"])
+    craft_witness!(relation, evidence)
+    key
+end
+
+# A self trial and a demonstration of the same operation share one route.
+function craft_witness!(relation, evidence)
+    variants = get!(() -> Any[], relation, "craft_inputs")
     # Never combine two partial episodes into a fictitious full one. A later
     # partial view also must not erase a more informative earlier witness.
     covers(a, b) = (b.items === nothing || a.items == b.items) &&
                    (craft_motion(b) === nothing || craft_motion(a) == craft_motion(b))
-    any(v -> covers(v, evidence) && !covers(evidence, v), variants) && return key
+    any(v -> covers(v, evidence) && (!covers(evidence, v) || get(v, :self_trial, false)), variants) && return
     filter!(v -> !covers(evidence, v), variants)
     push!(variants, evidence)
-    key
+    nothing
 end

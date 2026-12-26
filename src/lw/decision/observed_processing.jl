@@ -124,11 +124,7 @@ function observed_processing_finish!(map,loop,status,observed_output,now)
     actual=known ? (matched ? plan["benefit"] : 0.)-trial["elapsed"]/PROCESSING_OBSERVATION_RULES.cost_seconds : nothing
     known && forecast_difference!(relation["outcome_balance"],expected,actual)
     if matched
-        duration_samples=get(relation,"self_duration_samples",relation["self_successes"])
-        duration_observed=get(plan,"duration_observed",true)
-        relation["self_successes"]+=1
-        relation["self_duration_samples"]=duration_samples+Int(duration_observed)
-        duration_observed && (relation["self_seconds_sum"]+=trial["elapsed"])
+        processing_self_success!(relation,trial["elapsed"];duration_observed=get(plan,"duration_observed",true))
     elseif known
         relation["self_failures"]+=1
     end
