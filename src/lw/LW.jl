@@ -2,6 +2,8 @@ module LW
 include("world/plant_traits.jl")
 include("world/materials.jl")
 include("simulation/integrated.jl")
+include("learning/craft_observation.jl")
+include("decision/craft_requirements.jl")
 include("world/generation.jl")
 include("world/branch_wind.jl")
 include("world/clay_sites.jl")
