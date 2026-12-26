@@ -166,7 +166,12 @@ const TEACHING_RESULTS=LW.D()
                 @test r["outcome_balance"]["H"]==0
             else
                 @test attempt.status=="achieved" && last(probe.map["processing_mb"]["records"])["elapsed"]==360.
-                @test last(probe.map["processing_mb"]["records"])["trial"]["H"]==2.
+                # The frozen demonstration time includes a margin. Only the
+                # excess above its upper end contributes to the trial's H.
+                work_trial=last(probe.map["processing_mb"]["records"])["trial"]
+                duration=LW.time_forecast(demo.elapsed)
+                @test work_trial["time_forecast"]==duration
+                @test 0. < work_trial["H"] ≈ (work_trial["elapsed"] - duration["upper_seconds"])/demo.elapsed
             end
         end
     end
