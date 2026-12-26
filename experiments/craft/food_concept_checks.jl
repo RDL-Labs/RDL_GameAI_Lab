@@ -16,7 +16,7 @@ craft_appearance(kind) = CraftBody.FOOD_APPEARANCE[kind]
 const CRAFT_GOALS = map(step -> craft_appearance(step.output), CRAFT_STEPS)
 
 function craft_fixture(;held=[CRAFT_ACORN, CRAFT_FISH], salt=false, equipment=[CRAFT_ACORN, CRAFT_FISH],
-                       lessons=CRAFT_STEPS, batch_expiry=false)
+                       lessons=CRAFT_STEPS, batch_expiry=false, sites=NamedTuple[])
     world = LW.world(true)
     inventories = [actor == CRAFT_TEACHER ? [s.raw for s in lessons] : copy(held) for actor in LW.IDS]
     for (i, actor) in enumerate(LW.IDS)
@@ -24,15 +24,16 @@ function craft_fixture(;held=[CRAFT_ACORN, CRAFT_FISH], salt=false, equipment=[C
         world.inventory[actor] = length(inventories[i])
     end
     stores = Dict(actor=>0 for actor in LW.IDS)
+    stock = Int[s.stock for s in sites]
     foods = LW.food_resources((typed_food=true, initial_inventory_kinds=inventories, food_batch_expiry=batch_expiry),
-                               world, Any[], Int[], 0, stores)
+                               world, sites, stock, 0, stores)
     loose = [(id=90+i, kind=LW.ROCK_SALT_ITEM, x=0., z=0., owner=actor, location="held")
              for (i,actor) in enumerate(LW.IDS) if actor == CRAFT_TEACHER || salt]
     items = LW.portable_items((loose_items=loose,), world)
     site = (id=1, x=0., z=.5, work_radius=1.25, height=1., radius=.2,
             color="brown", processing_kinds=equipment)
     facilities = LW.food_facilities((food_facilities=isempty(equipment) ? [] : [site],))
-    (;world, foods, items, stores, facilities, lessons)
+    (;world, foods, items, stores, facilities, lessons, sites, stock)
 end
 
 # Structural requirements for one portion beside the station, with no remote stores.
@@ -99,7 +100,7 @@ function craft_lesson!(f, memory; show_salt=true, show_motion=true, lose_sight=f
         end
         @test f.foods.inventory[teacher][index] == step.output
     end
-    @test LW.food_audit!(f.foods, f.world, Int[], 0, f.stores) === nothing
+    @test LW.food_audit!(f.foods, f.world, f.stock, 0, f.stores) === nothing
     @test LW.item_audit!(f.items, f.world) === nothing
     memory
 end

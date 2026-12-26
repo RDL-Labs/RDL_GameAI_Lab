@@ -166,6 +166,8 @@
 
 [焼き貝の実食試験](design/LW_Craft_Network_Plan_20261213.md#food-transfer-meal)では、[実際に食べたとき](../src/lw/simulation/craft_tasting.jl)に本人の加工記録、食べられた証拠、品質別の味記憶をつなぐ。出来立ての上乗せは別に保存する。試す機会は実験で指定。通常LWの自律的な加工・食事選択や語彙学習には未接続。
 
+[味を覚えた後の選択](design/LW_Craft_Network_Plan_20261213.md#food-self-choice)では、Bの[加工経験と味から材料を逆算](../src/lw/decision/craft_meal.jl)し、視認して手の届く生貝の採取、加工、実食を各段階で見送りと比較した。初回試食後の同じ状態から256機会中113回が実食まで進み、味の評価だけ中立にすると37回。通常生活での移動や他の食料との比較は未接続。
+
 ### 川岸の粘土採取（局所）
 `LW.clay_sites(scene)` を新規世界で一度呼び、返った地点群を Materials.World と一緒に保存する。再生成すると初期在庫に戻る。到着済みの地点で `LW.dig_clay!(world,site)` が在庫を1減らし、籠に積める粘土塊のIDを返す。地点間の移動完了は局所試験で与える。通常生活の自律探索・採取や視覚には未接続。`julia --project=. experiments/craft/clay_site_checks.jl` で共有竿版地図を検査。引数に実験入力JSONも指定可能。
 

@@ -40,6 +40,21 @@ function processing_learning_goal_forecast(map,key)
     (;probability,benefit,expected,H,contribution=max(0.,expected-H))
 end
 
+# Price the same transformation before gathering a missing ingredient and
+# when it is held. A projection alone does not open an execution trial.
+function observed_processing_offer(key,relation,material,benefit)
+    forecast=processing_relation_forecast(relation)
+    cost=forecast.seconds/PROCESSING_OBSERVATION_RULES.cost_seconds
+    # Work is paid on failed attempts too: p*benefit-cost, not p*(benefit-cost).
+    field=relational_transition(0.,Float64(benefit);probability=forecast.probability)
+    expected_value=field.expected-cost
+    D("method"=>"observed_processing:$key","action"=>"process_food",
+        "question"=>"observed_product_created","priority"=>expected_value,"forecast_H"=>forecast.H,
+        "relation"=>key,"food_kind"=>material,"expected_output"=>relation["output"],
+        "forecast_seconds"=>forecast.seconds,"probability"=>forecast.probability,
+        "benefit"=>Float64(benefit),"cost"=>cost,"expected_value"=>expected_value)
+end
+
 # Teaching/local candidates come only from this actor's observed relations.
 # Owned-material descriptors and currently observed place are supplied by the
 # caller. No enumeration of world recipe outputs, durations or peer stock here.
@@ -54,16 +69,7 @@ function observed_processing_candidates(map,owned_materials,place,wanted_output;
         relation["place"]==place && relation["output"]==wanted_output || continue
         material=findfirst(m->m.appearance==relation["input"],owned_materials)
         material===nothing && continue
-        forecast=processing_relation_forecast(relation)
-        cost=forecast.seconds/PROCESSING_OBSERVATION_RULES.cost_seconds
-        # Work is paid on failed attempts too: p*benefit-cost, not p*(benefit-cost).
-        field=relational_transition(0.,Float64(benefit);probability=forecast.probability)
-        expected_value=field.expected-cost
-        candidate=D("method"=>"observed_processing:$key","action"=>"process_food",
-            "question"=>"observed_product_created","priority"=>expected_value,"forecast_H"=>forecast.H,
-            "relation"=>key,"food_kind"=>owned_materials[material].kind,"expected_output"=>relation["output"],
-            "forecast_seconds"=>forecast.seconds,"probability"=>forecast.probability,
-            "benefit"=>Float64(benefit),"cost"=>cost,"expected_value"=>expected_value)
+        candidate=observed_processing_offer(key,relation,owned_materials[material].kind,benefit)
         parent_forecast=processing_learning_goal_forecast(map,key)
         if parent_forecast!==nothing
             candidate["parent_relation"]=key

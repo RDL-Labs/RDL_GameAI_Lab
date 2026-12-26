@@ -3,8 +3,8 @@
 # 将来は本人の食事候補から試すかを選択する。通常LWの生活には接続しない。
 include("food_transfer_checks.jl")
 
-function tasting_scene(;see_result=true)
-    scene = transfer_scene()
+function tasting_scene(;see_result=true, sites=NamedTuple[])
+    scene = transfer_scene(;sites)
     trial = transfer_run!(scene, transfer_begin!(scene); see_result)
     merge(scene, (trial_id=trial["id"], meal_us=trial["last_us"] + TRANSFER_SECOND))
 end
@@ -13,7 +13,7 @@ taste_own_product!(scene; now=scene.meal_us, id=scene.trial_id) =
 
 function check_craft_meal_audits(scene)
     (;f, gut) = scene
-    @test LW.food_audit!(f.foods, f.world, Int[], 0, f.stores) === nothing
+    @test LW.food_audit!(f.foods, f.world, f.stock, 0, f.stores) === nothing
     @test LW.food_age_audit!(f.foods) === nothing
     @test LW.item_audit!(f.items, f.world; foods=f.foods) === nothing
     @test abs(CraftBody.digestion_snapshot(gut)["energy_residual"]) <= 1e-6

@@ -1,7 +1,7 @@
 """
     craft_taste_product!(memory, trial_id, now, world, foods, items, gut)
 
-Local, one-portion follow-up to a witnessed craft transfer. The caller chooses
+Local, one-portion follow-up to a witnessed transfer or repeated recipe. The caller chooses
 whether to try it. This fixture has typed holdings, digestion and portable
 items, but no separate trip cargo. Normal LW schedules its own meals.
 """
@@ -9,14 +9,24 @@ function craft_taste_product!(memory, trial_id, now, world, foods, items, gut)
     actor = memory["actor"]
     state = get(memory, "processing_mb", nothing)
     state === nothing && return :unobserved
-    slot = findlast(row -> get(row, "event", nothing) == "craft_transfer" && row["trial"]["id"] == trial_id,
+    slot = findlast(row -> get(row, "event", nothing) in ("craft_transfer", "self_trial") &&
+                    row["trial"]["id"] == trial_id,
                     state["records"])
     slot === nothing && return :unobserved
     record = state["records"][slot]
     trial = record["trial"]
-    trial["key"].actor == actor || throw(ArgumentError("craft meal owner mismatch"))
-    trial["status"] == "achieved" && trial["evidence"].changed === true || return :unobserved
-    appearance = trial["evidence"].appearance
+    trial["status"] == "achieved" || return :unobserved
+    if record["event"] == "craft_transfer"
+        trial["key"].actor == actor || throw(ArgumentError("craft meal owner mismatch"))
+        trial["evidence"].changed === true || return :unobserved
+        appearance = trial["evidence"].appearance
+    else
+        target = get(trial["plan"], "craft_target", nothing)
+        target === nothing && return :unobserved
+        target.actor == actor || throw(ArgumentError("craft meal owner mismatch"))
+        appearance = trial["evidence"]["output"]
+        trial["evidence"]["status"] == "processed" && appearance == trial["goal"] || return :unobserved
+    end
     # A replayed eat receipt also says "ate". Guard the entire meal before
     # touching digestion, experience, inventory or the shell byproduct.
     op = "taste:$trial_id"

@@ -4,9 +4,9 @@ include("food_concept_checks.jl")
 # 暫定固定は局所のみ。教官Cは焼き魚だけを実演。Bが手持ちの生貝で、
 # 見た動作を副材料なしで試す場面を指定する。選択や実食は扱わない。
 const TRANSFER_SECOND = 1_000_000
-function transfer_scene(;lesson=CRAFT_FISH_DEMO)
+function transfer_scene(;lesson=CRAFT_FISH_DEMO, sites=NamedTuple[])
     actor = CRAFT_WATCHER
-    f = craft_fixture(;held=[CRAFT_SHELL], lessons=(lesson,), batch_expiry=true,
+    f = craft_fixture(;held=[CRAFT_SHELL], lessons=(lesson,), batch_expiry=true, sites,
                        equipment=[CRAFT_FISH, CRAFT_SHELL, CRAFT_ACORN])
     gut = CraftBody.Digestion(;macronutrients=true, reserve=100., day_seconds=17_280.)
     f.world.bodies[actor] = CraftBody.HumanBody(gut.macro_body.body, gut.macro_body.hours_per_second)

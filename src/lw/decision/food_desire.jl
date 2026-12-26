@@ -249,12 +249,12 @@ function food_desire_candidates(map,foods,a,gut,reserve,at_home,stores,facilitie
  push!(candidates,D("method"=>"meal:defer","priority"=>0.,"defer"=>true))
  candidates
 end
+# Absorption is delayed, but queued nutrients already reduce additional eating.
+# This does not change physical ability, hunger history or trade admission.
+food_meal_requested(gut,body,requested) = gut===nothing || gut.macro_body===nothing ?
+    requested : requested && food_eating_demand(gut,body_energy(body))>0
 function food_desire_plan!(map,loop,foods,a,gut,body,at_home,stores,facilities,position,now;requested=false,processing=true,items=nothing)
- # Absorption is delayed, but queued nutrients already reduce additional eating.
- # This does not change physical ability, hunger history or trade admission.
- if gut!==nothing && gut.macro_body!==nothing
-  requested=requested && food_eating_demand(gut,body_energy(body))>0
- end
+ requested=food_meal_requested(gut,body,requested)
  state=get!(food_desire_state,map,"food_desire")
  # Future owned-food use remains visible even after pending digestion satisfies
  # the immediate request. It is a forecast, not a new eating/processing order.
