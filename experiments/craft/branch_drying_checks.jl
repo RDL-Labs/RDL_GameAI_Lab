@@ -3,7 +3,7 @@
 include("fire_teaching_checks.jl")
 const Dry = LW.Moisture
 
-@testset "B learns to dry the same failed branch before trying the starter again" begin
+function branch_drying_lesson()
     school = fire_school(;relay_moisture=1.)
     (;b,c,world,spec,settings,items,demo,damp,relay) = school
     pupil, teacher = LW.mb_map_state.((b,c))
@@ -101,6 +101,15 @@ const Dry = LW.Moisture
     @test LW.item_audit!(items,world) === nothing && only(values(items["items"]))["owner"] == b
     println((;scores, initial, teacher_s=shown["elapsed"], pupil_s=drying.trial["elapsed"],
               dry_s=damp.now_s-2, lit_s=damp.now_s-1, wet=context(:wet), dry=context(:dry)))
+    (;school,pupil,distracted,no_failure)
+end
+
+include("clay_drying_probe.jl")
+@testset "B learns to dry the same failed branch before trying the starter again" begin
+    lesson = branch_drying_lesson()
+    @testset "Transfer the observed drying motion to an unfamiliar lump" begin
+        check_clay_drying(lesson)
+    end
 end
 
 @testset "Shared water load, partial drying, sight and finite heat" begin

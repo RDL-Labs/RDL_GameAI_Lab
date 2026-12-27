@@ -44,6 +44,7 @@ end
 function configured_drying_plan!(settings, memory, scene, now)
     learned = remembered_drying(memory,scene)
     learned === nothing || return learned
+    scene.surface == FIRE_STICKS || return nothing
     teacher = get(settings,:concept_teacher,nothing)
     teacher in IDS && teacher == memory["actor"] || return nothing
     scene.place == DRY_PLACE && dry_input(scene.moisture) == "moist" || return nothing
@@ -56,7 +57,7 @@ function configured_drying_plan!(settings, memory, scene, now)
         issubset(route.needs,(:damp_branch,:heat)) || continue
         motion = get(CONCEPT_TEACHER_RULES.motions,route.operation,nothing)
         motion === nothing && continue
-        return (;actor=teacher, source=:concept_network, motion, input=dry_input(scene.moisture),
+        return (;actor=teacher, source=:concept_network, motion, surface=scene.surface, input=dry_input(scene.moisture),
             place=scene.place, output="dry", expected=nothing, seconds=CONCEPT_TEACHER_RULES.first_trial_s)
     end
     nothing

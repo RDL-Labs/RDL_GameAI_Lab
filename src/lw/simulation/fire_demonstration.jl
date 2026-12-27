@@ -1,16 +1,19 @@
 # Local projection of one attended hearth. Neither the fuel counters nor a
 # simulator success flag are copied into the observation.
-function fire_bundle_appearance(fire, world, actor, yaw, illumination)
-    p, q = world.positions[actor], fire.position
+function visible_work_point(world,actor,yaw,illumination,q)
+    p = world.positions[actor]
     dx, dz = q .- p
     sn, cs = sincosd(yaw)
     0 < hypot(dx,dz) <= local_visual_range(nothing,q,illumination,PEER_WORK_STAGE_SIGHT.near) ||
-        return nothing
-    dx*sn + dz*cs >= 0 || return nothing
-    any(o -> segment_hit(p,q,o,0.), world.obstacles) && return nothing
+        return false
+    dx*sn + dz*cs >= 0 && !any(o -> segment_hit(p,q,o,0.),world.obstacles)
+end
+
+function fire_bundle_appearance(fire, world, actor, yaw, illumination)
+    visible_work_point(world,actor,yaw,illumination,fire.position) || return nothing
     lamp = fire_visual(fire)
     if lamp !== nothing
-        return isempty(light_fan([lamp],p,yaw)) ? nothing : FIRE_GLOW
+        return isempty(light_fan([lamp],world.positions[actor],yaw)) ? nothing : FIRE_GLOW
     end
     (fire.dry_wood > 0 || !isempty(fire.drying)) ? FIRE_STICKS : nothing
 end

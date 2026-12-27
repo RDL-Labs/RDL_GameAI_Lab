@@ -8,14 +8,14 @@ function drying_scene(pile, heater, world, actor, yaw, rho, illumination)
     sticks = fire_bundle_appearance(pile,world,actor,yaw,illumination)
     moisture = fire_moisture_cue(pile,sticks,rho)
     lamp = fire_bundle_appearance(heater,world,actor,yaw,illumination)
-    (;actor, moisture, place=lamp == FIRE_GLOW ? DRY_PLACE : nothing)
+    (;actor, surface=sticks, moisture, place=lamp == FIRE_GLOW ? DRY_PLACE : nothing)
 end
 
 function branch_work_view(pile, heater, world, items, actor, yaw; rho=:coarse, illumination=1.)
     pile.now_s == heater.now_s || throw(ArgumentError("drying scene clock"))
     work = fire_work_view(pile,world,items,actor,yaw;rho,illumination)
     lamp = fire_bundle_appearance(heater,world,actor,yaw,illumination)
-    (;work..., place=lamp == FIRE_GLOW ? DRY_PLACE : nothing)
+    (;work..., surface=work.appearance, place=lamp == FIRE_GLOW ? DRY_PLACE : nothing)
 end
 
 function observe_drying!(w, pile, heater, world, actor, working, illumination)
@@ -46,36 +46,58 @@ function drying_practice!(pile, heater, world, memory, yaw, limit_s;
     scene = observe()
     plan = configured_drying_plan!(settings,memory,scene,start_s*1_000_000)
     plan === nothing && return nothing
+    expose!(until_s) = spread_branches!(pile,until_s;heater)
+    sample!(working) = foreach(w -> observe_drying!(w,pile,heater,world,actor,working,illumination),witnesses)
+    drying_trial!(memory,plan,start_s,limit_s,observe,expose!,sample!)
+end
+
+# Both the original and transferred motions use this observation loop. The
+# adapter advances one material and its heat source; its status stays private.
+function drying_trial!(memory,plan,start_s,limit_s,observe,expose!,sample!)
     plan.motion == DRY_MOTION || return nothing
-    key, relation = processing_relation!(processing_observation_state!(memory,DRY_WORK),
-                                         plan.input,plan.place,plan.output,DRY_WORK)
+    actor = memory["actor"]
+    plan.actor == actor || throw(ArgumentError("drying trial owner"))
+    state = processing_observation_state!(memory,DRY_WORK)
+    start_s < limit_s && start_s >= get(state,"last_drying_s",-1) &&
+        start_s*1_000_000 >= something(state["last_us"],-1) ||
+        throw(ArgumentError("stale drying interval"))
+    action = drying_action(plan.surface)
+    key = processing_relation_key(plan.input,plan.place,plan.output,action)
+    get(plan,:key,key) == key || throw(ArgumentError("drying target"))
     trial = action_trial("dry:$actor:$start_s",key,plan.output,plan.seconds)
     trial["source"] = String(plan.source)
+    trial["motion"] = plan.motion
+    trial["surface"] = plan.surface
+    trial["basis"] = get(plan,:basis,nothing)
     trial["expected"] = plan.expected
-    sample!(working) = foreach(w -> observe_drying!(w,pile,heater,world,actor,working,illumination),witnesses)
     sample!(false)
     # Show the onset after one LW second, then keep continuity at the existing
     # maximum observation gap. Appearance is checked before another interval.
     gap_s = max(BRANCH_FRAME_S,PROCESSING_OBSERVATION_RULES.max_gap_us ÷ 1_000_000)
     next_s = min(limit_s,start_s+BRANCH_FRAME_S)
-    while pile.now_s < limit_s
-        elapsed = next_s-pile.now_s
-        spread_branches!(pile,next_s;heater)
+    current_s = start_s
+    while current_s < limit_s
+        elapsed = next_s-current_s
+        expose!(next_s)
+        current_s = next_s
         action_trial_step!(trial,elapsed,0.;now=next_s*1_000_000)
         after = observe()
-        result = dry_input(after.moisture)
+        result = after.surface == plan.surface ? dry_input(after.moisture) : nothing
         stop = result === nothing || result == plan.output || after.place === nothing || next_s == limit_s
         sample!(!stop)
         if stop
             status = result == plan.output ? "achieved" : "interrupted"
             action_trial_close!(trial,status,result)
             if status == "achieved"
+                # Only a witnessed result creates a relation for this surface.
+                _, relation = processing_relation!(state,plan.input,plan.place,plan.output,action)
                 processing_self_success!(relation,trial["elapsed"])
                 forecast_difference!(relation["outcome_balance"],plan.expected,1.)
                 craft_witness!(relation,(;items=(),motion=plan.motion,motion_source=trial["id"],
                     self_trial=true,peer=nothing,before=start_s*1_000_000,work=trial["id"],after=next_s*1_000_000))
             end
-            processing_observation_record!(processing_observation_state!(memory,DRY_WORK),
+            state["last_drying_s"] = next_s
+            processing_observation_record!(state,
                 D("event"=>"drying_trial","us"=>next_s*1_000_000,"trial"=>trial))
             return trial
         end
