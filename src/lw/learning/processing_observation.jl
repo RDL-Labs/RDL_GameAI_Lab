@@ -6,29 +6,32 @@
 # taste knowledge or proof of causation. Personal attempts remain separate.
 const PROCESSING_OBSERVATION_RULES=(max_gap_us=16_000_000,history_limit=64,
     uncertainty_mass=1.,cost_seconds=1800.)
-processing_observation_state!(map)=get!(() -> D("relations"=>D(),"trace"=>nothing,
-    "last_us"=>nothing,"records"=>Any[]),map,"processing_mb")
+# Keep simultaneous demonstrations, trials and histories in separate channels.
+# Preserve the original food keys, including for existing checkpoints.
+processing_observation_key(action)=action=="process_food" ? "processing_mb" : "craft_mb:$action"
+processing_observation_state!(map,action="process_food")=get!(() -> D("relations"=>D(),"trace"=>nothing,
+    "last_us"=>nothing,"records"=>Any[]),map,processing_observation_key(action))
 function processing_observation_record!(state,row)
     push!(state["records"],row)
     length(state["records"])>PROCESSING_OBSERVATION_RULES.history_limit && popfirst!(state["records"])
 end
-processing_relation_key(input,place,output)=bytes2hex(sha256(join((input,"process_food",place,output),'\0')))
-function processing_relation!(state,input,place,output)
-    key=processing_relation_key(input,place,output)
-    relation=get!(() -> D("input"=>input,"action"=>"process_food","place"=>place,"output"=>output,
+processing_relation_key(input,place,output,action="process_food")=bytes2hex(sha256(join((input,action,place,output),'\0')))
+function processing_relation!(state,input,place,output,action="process_food")
+    key=processing_relation_key(input,place,output,action)
+    relation=get!(() -> D("input"=>input,"action"=>action,"place"=>place,"output"=>output,
         "demonstrations"=>0,"teachers"=>D(),"observed_seconds_sum"=>0.,
         "self_successes"=>0,"self_failures"=>0,"self_seconds_sum"=>0.,"self_duration_samples"=>0,
         "outcome_balance"=>forecast_difference_state()),state["relations"],key)
     key,relation
 end
-function processing_observe!(map,packet,now)
+function processing_observe!(map,packet,now;action="process_food")
     if packet!==nothing
         packet["capture_us"]==now || error("processing observation time binding")
         packet["observer"]==map["actor"] || error("processing observation owner binding")
         packet["source"]=="ob:$now:$(map["actor"])" || error("processing observation source binding")
         packet["activity"] in ("processing","not_processing") || error("processing observation activity")
     end
-    state=processing_observation_state!(map)
+    state=processing_observation_state!(map,action)
     old_us=state["last_us"]
     old_us!==nothing && now<old_us && error("processing observation time rewind")
     old_us==now && return nothing # A repeated frame is not another experience.
@@ -56,7 +59,7 @@ function processing_observe!(map,packet,now)
     learned_key=nothing
     if trace!==nothing && trace["working"] && trace["input"]!=packet["appearance"]
         seconds=(now-trace["before_us"])/1e6
-        learned_key,relation=processing_relation!(state,trace["input"],trace["place"],packet["appearance"])
+        learned_key,relation=processing_relation!(state,trace["input"],trace["place"],packet["appearance"],action)
         relation["demonstrations"]+=1;relation["observed_seconds_sum"]+=seconds
         teachers=relation["teachers"];teachers[trace["peer"]]=get(teachers,trace["peer"],0)+1
         processing_observation_record!(state,D("event"=>"observed_transformation","us"=>now,

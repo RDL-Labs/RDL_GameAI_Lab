@@ -163,6 +163,10 @@
 
 [STONE_PROFILES](../../src/lw/world/stone_sites.jl) は地形差を確かめるゲーム用の一様分布。河原は大きさ0.08〜0.24、丸み0.50〜1、平坦度0.15〜0.85。岩場は順に0.15〜0.40、0.05〜0.65、0.20〜1。硬さと粗さは共通で0〜1。重量は大きさの3乗に仮係数100を掛けて携行負荷へ渡す。
 
+## 教官の工程参照（2026-12-27、局所）
+
+[設定経路](../../src/lw/configured_paths/concept_teacher.jl) は `concept_teacher` と `starter_appearance` が両方指定された場合のみ。初回の `CONCEPT_TEACHER_RULES.first_trial_s=1` 秒は共通試行の最小見積もり。観察側は既存の `PEER_WORK_STAGE_SIGHT.near`、`PROCESSING_OBSERVATION_RULES` と光源視認を使う。[局所試験](LW_Craft_Network_Plan_20261213.md#concept-teacher)の３場面は１秒間隔。作業時間や技能に応じた成功確率は未設定。
+
 ## 火起こし道具（2026-12-27、局所）
 
 [火床](../../src/lw/world/hearth.jl)の `starter_ember_s=1` は乾いた薪が燃え始める最小の熾火相当秒数。火起こしの作業時間は未設定。使用距離は直接分火と同じ `handoff_radius=1.25`。乾燥度の追加閾値や確率は設けない。[試験](../../experiments/craft/hearth_checks.jl)では拠点から0.25の地面に１組。ID 92、種類6は場面内だけの識別子。通常シーンの携行品一覧は増やさない。

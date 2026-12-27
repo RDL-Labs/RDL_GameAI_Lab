@@ -7,8 +7,8 @@ craft_item_appearance(row) = "$(row["color"]):$(row["size"]):$(row["light_source
 # recipe ID. Earlier stage-A observations did not distinguish motions.
 craft_motion(example) = get(example, :motion, nothing)
 
-function craft_observe!(map, packet, now; used_items=nothing, motion=nothing)
-    state = processing_observation_state!(map)
+function craft_observe!(map, packet, now; used_items=nothing, motion=nothing, action="process_food")
+    state = processing_observation_state!(map, action)
     previous = state["trace"]
     repeated = state["last_us"] == now
     # A single display shows the whole set of additional items used for one
@@ -25,7 +25,7 @@ function craft_observe!(map, packet, now; used_items=nothing, motion=nothing)
         length(unique(row["ref"] for row in used_items)) == length(used_items) ||
             throw(ArgumentError("one demonstrated item cannot be consumed twice"))
     end
-    key = processing_observe!(map, packet, now)
+    key = processing_observe!(map, packet, now; action)
     repeated && return nothing
     if state["trace"] !== nothing
         # Only processing_observe! can establish continuity with the onset.
