@@ -21,6 +21,9 @@ const HEARTH_RELATIONS = (
     (operation=:feed_branch, needs=(:branch,:dry), gives=(:dry_wood,)),
     (operation=:feed_branch, needs=(:branch,:damp), gives=(:damp_branch,)),
     (operation=:dry, needs=(:damp_branch,:heat), gives=(:dry_wood,)),
+    (operation=:dry, needs=(:damp_branch,:open_air), gives=(:dry_wood,)),
+    (operation=:dry, needs=(:wet_clay,:open_air), gives=(:dry_clay,)),
+    (operation=:dry, needs=(:wet_clay,:gentle_heat), gives=(:dry_clay,)),
     (operation=:ignite, needs=(:fire_starter,:dry_wood), gives=(:live_ember,)),
     (operation=:burn, needs=(:dry_wood,:live_ember), gives=(:light,:heat,:wood_ash)),
     (operation=:illuminate, needs=(:torch,:light), gives=(:lit_surroundings,)),
@@ -36,8 +39,9 @@ hearth_uses(material::Symbol) = filter(r -> material in r.needs, HEARTH_RELATION
 hearth_sources(product::Symbol) = filter(r -> product in r.gives, HEARTH_RELATIONS)
 
 struct DryingBranch
-    ready_hot_s::Int
+    ready_dose::Int
     wood::Int
+    water::Moisture.Load
 end
 
 mutable struct Hearth
@@ -48,6 +52,7 @@ mutable struct Hearth
     ember_s::Int
     dry_wood::Int
     const drying::Vector{DryingBranch}
+    water_added::Float64
     supplied::Int
     burned::Int
     collected_ash::Int
@@ -56,7 +61,7 @@ mutable struct Hearth
         position = (Float64(x),Float64(z))
         all(isfinite,position) && now_s>=0 && 0<=ember_s<=HEARTH_RULES.ember_cap_s ||
             throw(ArgumentError("invalid hearth initial state"))
-        new(position,kind,now_s,0,ember_s,0,DryingBranch[],0,0,0)
+        new(position,kind,now_s,0,ember_s,0,DryingBranch[],0.,0,0,0)
     end
 end
 
@@ -158,8 +163,10 @@ function feed_branch!(fire::Hearth, source::Union{TreeResources,BranchWeather},
     rules = HEARTH_RULES
     wood = round(Int,piece.size * rules.wood_per_size)
     wood > 0 || throw(ArgumentError("empty branch"))
-    drying_s = ceil(Int,wetness * piece.size * rules.drying_s_per_size)
-    ready_s = Base.checked_add(fire.hot_s, drying_s)
+    water = Moisture.Load(piece.size,wetness * piece.size,
+                          rules.drying_s_per_size * Moisture.DRYING.heat)
+    drying_dose = Moisture.required(water)
+    ready_dose = Base.checked_add(fire_dose(fire), drying_dose)
     total = Base.checked_add(fire.supplied, wood)
     if source isa TreeResources
         take_tree_piece!(source,piece,day) || return false
@@ -168,13 +175,60 @@ function feed_branch!(fire::Hearth, source::Union{TreeResources,BranchWeather},
         pick_fallen_branch!(source,piece) === nothing && return false
     end
     fire.supplied = total
-    if drying_s == 0
+    fire.water_added += water.initial
+    if drying_dose == 0
         fire.dry_wood += wood
     else
-        push!(fire.drying, DryingBranch(ready_s,wood))
-        sort!(fire.drying; by=b->b.ready_hot_s, rev=true)
+        push!(fire.drying, DryingBranch(ready_dose,wood,water))
+        sort!(fire.drying; by=b->b.ready_dose, rev=true)
     end
     true
+end
+
+# Inside a live fire all pending branches share one exposure clock. Read
+# individual loads only when inspecting moisture or working on a cold pile.
+fire_dose(fire::Hearth) = Base.checked_mul(fire.hot_s,Moisture.DRYING.heat)
+function fire_water(fire::Hearth)
+    retained = 0.
+    capacity = fire.dry_wood / HEARTH_RULES.wood_per_size
+    for branch in fire.drying
+        dose = Moisture.required(branch.water) - (branch.ready_dose-fire_dose(fire))
+        retained += Moisture.project(branch.water,dose).retained
+        capacity += branch.water.capacity
+    end
+    (;supplied=fire.water_added, retained, evaporated=fire.water_added-retained,
+      fraction=capacity > 0 ? retained/capacity : 0.)
+end
+
+function finish_drying!(fire::Hearth)
+    while !isempty(fire.drying) && last(fire.drying).ready_dose <= fire_dose(fire)
+        fire.dry_wood += pop!(fire.drying).wood
+    end
+end
+
+# The branches are spread on the cold hearth. A single world call advances
+# both clocks. The neighbouring source may die mid-interval. No ember transfer.
+function spread_branches!(pile::Hearth, until_s::Int; heater=nothing, sun::Bool=false, wind::Bool=false)
+    until_s >= pile.now_s || throw(ArgumentError("drying time rewind"))
+    pile.ember_s == 0 || throw(ArgumentError("expected a cold pile"))
+    elapsed = until_s-pile.now_s
+    Base.checked_mul(elapsed,Moisture.DRYING.heat) # Validate before advancing the source.
+    hot = 0
+    if heater !== nothing
+        heater !== pile && heater.now_s == pile.now_s || throw(ArgumentError("drying source clock"))
+        function receive!(source,span)
+            fire_heat_at(source,pile.position) > 0 && (hot += span)
+        end
+        advance_fire!(heater,until_s;expose=receive!)
+    end
+    dose = Moisture.exposure(hot;heat=1) + Moisture.exposure(elapsed-hot;sun,wind)
+    for i in eachindex(pile.drying)
+        branch = pile.drying[i]
+        pile.drying[i] = DryingBranch(branch.ready_dose-dose,branch.wood,branch.water)
+    end
+    finish_drying!(pile)
+    pile.now_s = until_s
+    fire_water(pile)
 end
 
 # World resolution is chosen by the information required over the interval.
@@ -223,7 +277,10 @@ end
         if phase == :flame && fire.ember_s < rules.ember_cap_s
             span = min(span,rules.ember_cap_s-fire.ember_s)
         end
-        isempty(fire.drying) || (span = min(span,last(fire.drying).ready_hot_s-fire.hot_s))
+        if !isempty(fire.drying)
+            remaining = last(fire.drying).ready_dose-fire_dose(fire)
+            span = min(span,cld(remaining,Moisture.DRYING.heat))
+        end
     end
     span
 end
@@ -301,9 +358,7 @@ function _advance_fire_intervals!(fire::Hearth, until_s::Int, detailed::Bool, ex
         fire.dry_wood -= flame_s
         fire.burned += flame_s
         fire.ember_s += flame_s - glow_used_s
-        while !isempty(fire.drying) && last(fire.drying).ready_hot_s <= fire.hot_s
-            fire.dry_wood += pop!(fire.drying).wood
-        end
+        finish_drying!(fire)
     end
     fire_phase(fire)
 end

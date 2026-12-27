@@ -1,4 +1,5 @@
 module Materials
+using ..Moisture
 
 # Local game units. One batch is one piece of clay throughout processing.
 const CLAY_RULES = (forming_water=2, drying_seconds_per_unit=60,
@@ -15,6 +16,13 @@ mutable struct Piece
     collecting::Bool
 end
 Piece(s,shape,m,c,d,f) = Piece(s,shape,m,c,d,f,c==0 ? :empty : :water,false)
+
+# The existing stock ledger counts whole water units. The carry records the
+# fraction already evaporated from the next unit in equivalent air seconds.
+function clay_water(piece::Piece, dose::Int=0)
+    load = Moisture.Load(CLAY_RULES.forming_water,piece.moisture,CLAY_RULES.drying_seconds_per_unit)
+    Moisture.project(load,Base.checked_add(piece.drying_seconds,dose))
+end
 
 include("basket.jl")
 
@@ -110,7 +118,7 @@ function wet!(world::World, id::Int)
     world.water >= needed || return :insufficient_water
     world.water -= needed
     piece.moisture += needed
-    piece.drying_seconds = 0
+    # Adding whole water units must not restore a partly evaporated unit.
     piece.firing_seconds = 0
     :wetted
 end
@@ -124,7 +132,7 @@ function form_bowl!(world::World, id::Int)
 end
 
 # Advance only this piece's exposure. Heat is supplied by the local environment.
-function expose!(world::World, id::Int, seconds::Int; heat::Int=0)
+function expose!(world::World, id::Int, seconds::Int; heat::Int=0, sun=false, wind=false)
     min(seconds, heat) >= 0 || throw(ArgumentError("negative exposure"))
     piece = world.pieces[id]
     id in world.transport.cargo && return :unload_first
@@ -133,11 +141,11 @@ function expose!(world::World, id::Int, seconds::Int; heat::Int=0)
     if heat < CLAY_RULES.firing_heat
         piece.firing_seconds = 0
         rate = CLAY_RULES.drying_seconds_per_unit
-        remaining = piece.moisture * rate - piece.drying_seconds
-        elapsed = piece.drying_seconds + min(seconds, remaining)
-        lost, piece.drying_seconds = divrem(elapsed, rate)
-        piece.moisture -= lost
-        world.evaporated += lost
+        water = clay_water(piece,Moisture.exposure(seconds;heat,sun,wind))
+        units = cld(water.remaining,rate)
+        world.evaporated += piece.moisture - units
+        piece.moisture = units
+        piece.drying_seconds = units*rate - water.remaining
         return piece.moisture == 0 ? :dry : :drying
     end
     piece.moisture == 0 || return :too_wet

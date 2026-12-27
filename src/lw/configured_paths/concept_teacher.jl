@@ -5,7 +5,7 @@
 # 将来は教官自身の習得・伝承で置き換える。習得済みなら本人の経験を使う。
 # concept_teacher と starter_appearance はシナリオ側で指定、未指定なら参照不可。
 # 初見の所要時間は共通試行の最小１秒を仮置き。世界の着火時間を指定しない。
-const CONCEPT_TEACHER_RULES = (first_trial_s=1., motions=(ignite=FIRE_START_MOTION,))
+const CONCEPT_TEACHER_RULES = (first_trial_s=1., motions=(ignite=FIRE_START_MOTION,dry=DRY_MOTION))
 
 function configured_fire_plans!(settings, memory, work_view, now)
     plans = fire_craft_plans(memory, work_view)
@@ -32,9 +32,32 @@ function configured_fire_plans!(settings, memory, work_view, now)
         for item in work_view.held
             item.feature == sample || continue
             # One local action frame. No success probability comes from the graph.
-            push!(plans, (;actor=teacher, item..., motion, source=:concept_network,
+            push!(plans, (;actor=teacher, item..., motion, cue=get(work_view,:moisture,nothing), source=:concept_network,
                 expected=nothing, seconds=CONCEPT_TEACHER_RULES.first_trial_s, H=0.))
         end
     end
     plans
+end
+
+# 暫定固定。上と同じ局所教官にだけ、見えている火のそばでの乾燥を教材に追加。
+# 道具を使わない。乾燥時間と成否は概念表から渡さない。
+function configured_drying_plan!(settings, memory, scene, now)
+    learned = remembered_drying(memory,scene)
+    learned === nothing || return learned
+    teacher = get(settings,:concept_teacher,nothing)
+    teacher in IDS && teacher == memory["actor"] || return nothing
+    scene.place == DRY_PLACE && dry_input(scene.moisture) == "moist" || return nothing
+    routes = hearth_sources(:dry_wood)
+    state = processing_observation_state!(memory,DRY_WORK)
+    processing_observation_record!(state,D("event"=>"concept_lookup","us"=>now,
+        "actor"=>teacher,"source"=>"concept_network","goal"=>"dry_wood",
+        "operations"=>[String(r.operation) for r in routes]))
+    for route in routes
+        issubset(route.needs,(:damp_branch,:heat)) || continue
+        motion = get(CONCEPT_TEACHER_RULES.motions,route.operation,nothing)
+        motion === nothing && continue
+        return (;actor=teacher, source=:concept_network, motion, input=dry_input(scene.moisture),
+            place=scene.place, output="dry", expected=nothing, seconds=CONCEPT_TEACHER_RULES.first_trial_s)
+    end
+    nothing
 end

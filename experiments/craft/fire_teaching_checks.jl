@@ -3,7 +3,7 @@ isdefined(@__MODULE__, :LW) || include("../../src/lw/LW.jl")
 
 # 暫定固定の局所研修。指定するのは役割、視線、材料、授受と試行機会。
 # 実演の成立、記憶、再現の成否は指定しない。通常LWの初期知識にはしない。
-function fire_school()
+function fire_school(;relay_moisture=0.)
     a,b,c = LW.IDS[1:3]
     home = (0.,0.)
     world = LW.world(true)
@@ -25,7 +25,7 @@ function fire_school()
         fire
     end
     demo, exercise, damp = pile(0.,1.,1), pile(.4,.8,2), pile(.4,.8,3;moisture=1.)
-    relay = pile(-.4,.8,4)
+    relay = pile(-.4,.8,4;moisture=relay_moisture)
     sample = LW.craft_item_appearance(LW.item_properties(only(spec.item_kinds),LW.item_kind_defaults(6)))
     settings = (concept_teacher=c, starter_appearance=sample)
     (;a,b,c,world,stores,spec,items,demo,exercise,damp,relay,settings)

@@ -163,9 +163,15 @@
 
 [STONE_PROFILES](../../src/lw/world/stone_sites.jl) は地形差を確かめるゲーム用の一様分布。河原は大きさ0.08〜0.24、丸み0.50〜1、平坦度0.15〜0.85。岩場は順に0.15〜0.40、0.05〜0.65、0.20〜1。硬さと粗さは共通で0〜1。重量は大きさの3乗に仮係数100を掛けて携行負荷へ渡す。
 
+## 素材の水分と乾燥（2026-12-27、局所）
+
+[共通計算](../../src/lw/world/moisture.jl)の `DRYING` は広げた状態の無風・日陰１秒を１とする仮の乾燥量。日照で毎秒＋２、風で＋１。熱が届く間は毎秒４で、日照と風は重ねない。枝は含水上限を大きさとし、水１単位あたり180加熱秒相当。粘土は水２単位で成形、１単位あたり日陰60秒。弱い加熱も乾燥を速める。熱段階３以上では従来どおり湿ったまま焼成できない。
+
+`SIGHT` は含水割合が0.05以下で乾いた外見、細かいρでは2/3以上で濡れた外見。その間は湿って見える。中間のρは濡れと湿りをまとめ、粗いρでは未観測。着火には実際に乾燥した燃料が必要。[局所教材](LW_Craft_Network_Plan_20261213.md#branch-drying)は `BRANCH_FRAME_S=1` 秒で手の動きを示し、その後は既存の実演観測の最大間隔16秒で確認する。研修の観測上限は試験側で指定する。
+
 ## 教官の工程参照（2026-12-27、局所）
 
-[設定経路](../../src/lw/configured_paths/concept_teacher.jl) は `concept_teacher` と `starter_appearance` が両方指定された場合のみ。初回の `CONCEPT_TEACHER_RULES.first_trial_s=1` 秒は共通試行の最小見積もり。観察側は既存の `PEER_WORK_STAGE_SIGHT.near`、`PROCESSING_OBSERVATION_RULES` と光源視認を使う。[局所試験](LW_Craft_Network_Plan_20261213.md#concept-teacher)の３場面は１秒間隔。作業時間や技能に応じた成功確率は未設定。
+[設定経路](../../src/lw/configured_paths/concept_teacher.jl) は `concept_teacher` を指定した場合のみ。道具による着火には `starter_appearance` も必要。初回の `CONCEPT_TEACHER_RULES.first_trial_s=1` 秒は共通試行の最小見積もり。観察側は既存の `PEER_WORK_STAGE_SIGHT.near`、`PROCESSING_OBSERVATION_RULES` と光源視認を使う。[局所試験](LW_Craft_Network_Plan_20261213.md#concept-teacher)の３場面は１秒間隔。作業時間や技能に応じた成功確率は未設定。
 
 ## 火起こし道具（2026-12-27、局所）
 
