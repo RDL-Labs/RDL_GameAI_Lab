@@ -21,6 +21,8 @@ const HEARTH_RELATIONS = (
     (operation=:feed_branch, needs=(:branch,:damp), gives=(:damp_branch,)),
     (operation=:dry, needs=(:damp_branch,:heat), gives=(:dry_wood,)),
     (operation=:burn, needs=(:dry_wood,:live_ember), gives=(:light,:heat,:wood_ash)),
+    (operation=:illuminate, needs=(:torch,:light), gives=(:lit_surroundings,)),
+    (operation=:illuminate, needs=(:hearth,:light), gives=(:lit_surroundings,)),
     (operation=:glow, needs=(:live_ember,), gives=(:light,:heat)),
     (operation=:share_embers, needs=(:live_ember,:nearby_hearth), gives=(:live_ember,)),
     (operation=:collect, needs=(:wood_ash,), gives=(:collected_ash,)),
@@ -38,6 +40,7 @@ end
 
 mutable struct Hearth
     const position::NTuple{2,Float64}
+    const kind::Symbol
     now_s::Int
     hot_s::Int
     ember_s::Int
@@ -46,23 +49,41 @@ mutable struct Hearth
     supplied::Int
     burned::Int
     collected_ash::Int
-    function Hearth(x, z; now_s::Int=0, ember_s::Int=0)
+    function Hearth(x, z; kind::Symbol=:hearth, now_s::Int=0, ember_s::Int=0)
+        kind in (:hearth,:torch) || throw(ArgumentError("unknown fire fixture"))
         position = (Float64(x),Float64(z))
         all(isfinite,position) && now_s>=0 && 0<=ember_s<=HEARTH_RULES.ember_cap_s ||
             throw(ArgumentError("invalid hearth initial state"))
-        new(position,now_s,0,ember_s,0,DryingBranch[],0,0,0)
+        new(position,kind,now_s,0,ember_s,0,DryingBranch[],0,0,0)
     end
 end
 
-function fire_phase(fire::Hearth)
-    fire.ember_s == 0 && return :out
-    fire.dry_wood > 0 && return :flame
-    fire.ember_s >= HEARTH_RULES.strong_ember_s ? :embers : :faint
+@inline function fire_phase(wood::Int, ember_s::Int)
+    ember_s == 0 && return :out
+    wood > 0 && return :flame
+    ember_s >= HEARTH_RULES.strong_ember_s ? :embers : :faint
 end
+fire_phase(fire::Hearth) = fire_phase(fire.dry_wood,fire.ember_s)
+
+# Fixture appearance is independent of the world's calculation resolution.
+# Normalise the torch flame to the existing camp marker. The smaller source
+# reaches half as far in the default light field, also used for heat reach.
+const TORCH_LIGHT_RATIO = CAMP_TORCH_DEFAULTS.light_source / HEARTH_RULES.flame.light_source
+const TORCH_HEAT_RADIUS = HEARTH_RULES.heat_radius * sqrt(TORCH_LIGHT_RATIO)
+
+@inline function fire_output(kind::Symbol,phase::Symbol)
+    rules = HEARTH_RULES
+    stage = phase == :flame ? rules.flame : phase == :embers ? rules.embers :
+            phase == :faint ? rules.faint : rules.out
+    torch = kind == :torch
+    (;stage.heat, light_source=torch ? stage.light_source*TORCH_LIGHT_RATIO : stage.light_source,
+      heat_radius=torch ? TORCH_HEAT_RADIUS : rules.heat_radius)
+end
+fire_output(fire::Hearth) = fire_output(fire.kind,fire_phase(fire))
 
 function fire_heat_at(fire::Hearth, point)
-    hypot(point[1]-fire.position[1],point[2]-fire.position[2]) <= HEARTH_RULES.heat_radius || return 0
-    HEARTH_RULES[fire_phase(fire)].heat
+    output = fire_output(fire)
+    hypot(point[1]-fire.position[1],point[2]-fire.position[2]) <= output.heat_radius ? output.heat : 0
 end
 
 # Rebuild the local light field on a phase change. A dead hearth emits no
@@ -70,9 +91,9 @@ end
 function fire_visual(fire::Hearth)
     phase = fire_phase(fire)
     phase == :out && return nothing
-    rules = HEARTH_RULES
-    (x=fire.position[1], z=fire.position[2], radius=rules.radius, height=rules.height,
-     color="orange", solid=false, light_source=rules[phase].light_source)
+    shape = fire.kind == :torch ? CAMP_TORCH_DEFAULTS : HEARTH_RULES
+    (x=fire.position[1], z=fire.position[2], radius=shape.radius, height=shape.height,
+     color="orange", solid=false, light_source=fire_output(fire.kind,phase).light_source)
 end
 
 # Local adapter for the shared roasting motion only. Ordinary LW facilities
@@ -135,38 +156,130 @@ function feed_branch!(fire::Hearth, source::Union{TreeResources,BranchWeather},
     true
 end
 
+# World resolution is chosen by the information required over the interval.
+# An explicit level is a minimum. Even a distant torch must handle drying
+# and all heat recipients. No information about the observer's MB enters here.
+@inline function world_fire_rho(fire::Hearth; rho::Symbol=:auto, distant::Bool=false,
+                                expose=nothing, combustion=nothing)
+    rho in (:auto,:low,:medium,:high) || throw(ArgumentError("unknown world fire rho"))
+    (rho == :high || combustion !== nothing || !isempty(fire.drying)) && return :high
+    (rho == :medium || expose !== nothing) && return :medium
+    rho == :low || distant || fire.kind == :torch ? :low : :medium
+end
+
+# Low rho. Integrate the remaining dry flame and glow in closed form, even
+# across several phase boundaries. Always project from the last committed
+# state. Feeding, handoff and ash collection cannot leave a stale deadline.
+@inline function dry_fire_projection(fire::Hearth, until_s::Int)
+    until_s >= fire.now_s || throw(ArgumentError("fire time rewind"))
+    isempty(fire.drying) || throw(ArgumentError("dry forecast has a pending drying event"))
+    elapsed = until_s - fire.now_s
+    flame = fire.ember_s == 0 ? 0 : min(elapsed,fire.dry_wood)
+    glow = fire.ember_s + min(flame,HEARTH_RULES.ember_cap_s-fire.ember_s)
+    spent = min(elapsed-flame,glow)
+    (;dry_wood=fire.dry_wood-flame, ember_s=glow-spent,
+      hot_s=fire.hot_s+flame+spent, burned=fire.burned+flame)
+end
+
+# For light-only consumers. Previewing a later instant never consumes time
+# needed by heating work. Forecast intervals assume no further interaction.
+function dry_fire_signal(fire::Hearth, until_s::Int)
+    state = dry_fire_projection(fire,until_s)
+    phase = fire_phase(state.dry_wood,state.ember_s)
+    flame_left = phase == :flame ? state.dry_wood : 0
+    glow_left = state.ember_s + min(flame_left,HEARTH_RULES.ember_cap_s-state.ember_s)
+    (;phase, fire_output(fire.kind,phase)..., flame_left, glow_left)
+end
+
+# Duration until the next event. A drying boundary can rekindle a fire.
+# At exactly 30 s of glow there is still one usable roasting second.
+@inline function fire_interval_s(fire::Hearth, phase::Symbol, detailed::Bool)
+    phase == :out && return typemax(Int)
+    rules = HEARTH_RULES
+    span = phase == :flame ? fire.dry_wood :
+           phase == :embers ? fire.ember_s - rules.strong_ember_s + 1 : fire.ember_s
+    if detailed
+        if phase == :flame && fire.ember_s < rules.ember_cap_s
+            span = min(span,rules.ember_cap_s-fire.ember_s)
+        end
+        isempty(fire.drying) || (span = min(span,last(fire.drying).ready_hot_s-fire.hot_s))
+    end
+    span
+end
+
+"""
+Stable light/heat over [now_s, end_s). The world may keep just this signal
+until end_s. Commit the clock before interacting, saving, or reading fuel.
+Discard the window on fuel input or ember transfer. This never authorises
+skipping work for heat recipients or changes to the surrounding scene.
+"""
+function fire_window(fire::Hearth, limit_s::Int; rho::Symbol=:auto, distant::Bool=false)
+    limit_s >= fire.now_s || throw(ArgumentError("fire time rewind"))
+    level = world_fire_rho(fire;rho,distant)
+    phase = fire_phase(fire)
+    span = min(limit_s-fire.now_s,fire_interval_s(fire,phase,level == :high))
+    (;phase, fire_output(fire.kind,phase)..., end_s=fire.now_s+span)
+end
+
 """
 Advance to an absolute LW second. Emit constant-phase intervals [start, end)
 for simultaneous exposures. Reading the light or heat never advances time.
 Only the world clock calls this once, irrespective of observer count.
-The exposure callback may update the recipients, but must not change the
-hearth. Advance to the time of a fuel addition or handoff before applying it.
+Callbacks may update the recipients, but must not change the hearth.
+Advance to the time of a fuel addition or handoff before applying it.
 """
-function advance_fire!(fire::Hearth, until_s::Int; expose=nothing)
+@inline function advance_fire!(fire::Hearth, until_s::Int; rho::Symbol=:auto, distant::Bool=false,
+                               expose=nothing, combustion=nothing)
+    level = world_fire_rho(fire; rho, distant, expose, combustion)
     until_s >= fire.now_s || throw(ArgumentError("fire time rewind"))
+    # Most single-tick calls stay within a dry flame or a cold interval.
+    # No changes of flux are observable on this path.
+    if expose === nothing && combustion === nothing && level != :high
+        elapsed = until_s-fire.now_s
+        if fire.ember_s == 0
+            fire.now_s = until_s
+            return :out
+        elseif elapsed < fire.dry_wood
+            fire.now_s = until_s
+            fire.hot_s += elapsed
+            fire.dry_wood -= elapsed
+            fire.burned += elapsed
+            fire.ember_s += min(elapsed,HEARTH_RULES.ember_cap_s-fire.ember_s)
+            return :flame
+        end
+    end
+    if level == :low
+        state = dry_fire_projection(fire,until_s)
+        fire.dry_wood = state.dry_wood
+        fire.ember_s = state.ember_s
+        fire.hot_s = state.hot_s
+        fire.burned = state.burned
+        fire.now_s = until_s
+        return fire_phase(fire)
+    end
+    _advance_fire_intervals!(fire,until_s,level == :high,expose,combustion)
+end
+
+# Medium rho follows changes of heating/lighting. High rho also resolves
+# the onset of simultaneous flaming and ember consumption at saturation.
+# The proxy for active char is remaining glow time, not a second wood stock.
+function _advance_fire_intervals!(fire::Hearth, until_s::Int, detailed::Bool, expose, combustion)
     rules = HEARTH_RULES
     while fire.now_s < until_s
         phase = fire_phase(fire)
-        span = until_s - fire.now_s
-        if phase != :out
-            # Last strong second counts. Newly dried wood ignites only if
-            # there is still some heat at the start of the next interval.
-            boundary = phase == :flame ? fire.dry_wood :
-                       phase == :embers ? fire.ember_s - rules.strong_ember_s + 1 : fire.ember_s
-            span = min(span, boundary)
-            isempty(fire.drying) || (span = min(span,last(fire.drying).ready_hot_s-fire.hot_s))
-        end
+        span = min(until_s-fire.now_s,fire_interval_s(fire,phase,detailed))
         expose === nothing || expose(fire,span)
+        flame_s = phase == :flame ? span : 0
+        glow_used_s = phase == :out ? 0 : span - min(flame_s,rules.ember_cap_s-fire.ember_s)
+        if combustion !== nothing
+            combustion(fire,(;span, flame_s, glow_formed_s=flame_s, glow_used_s))
+        end
         fire.now_s += span
         phase == :out && continue
         fire.hot_s += span
-        if phase == :flame
-            fire.dry_wood -= span
-            fire.burned += span
-            fire.ember_s += min(span,rules.ember_cap_s-fire.ember_s)
-        else
-            fire.ember_s -= span
-        end
+        fire.dry_wood -= flame_s
+        fire.burned += flame_s
+        fire.ember_s += flame_s - glow_used_s
         while !isempty(fire.drying) && last(fire.drying).ready_hot_s <= fire.hot_s
             fire.dry_wood += pop!(fire.drying).wood
         end
