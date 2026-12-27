@@ -12,7 +12,7 @@ function branch_rain_fixture()
     trees = LW.scene_tree_resources((;obstacles),seed)
     ids = sort!(collect(keys(trees.trees)))
     branch = first(LW.tree_parts(trees,first(ids),:branch,1))
-    (;island,world,trees,branch,other=last(ids))
+    (;island,world,trees,obstacles,branch,other=last(ids))
 end
 
 # The existing moving-cloud model draws new clouds at the two island edges.
