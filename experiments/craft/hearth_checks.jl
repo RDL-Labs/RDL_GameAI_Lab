@@ -40,7 +40,8 @@ end
     @test wood == round(Int, piece.size*rules.wood_per_size)
     @test Set(only(r.gives) for r in LW.hearth_uses(:branch)) == Set((:dry_wood,:damp_branch))
     @test Set(r.operation for r in LW.hearth_sources(:dry_wood)) == Set((:dry,:feed_branch))
-    @test only(LW.hearth_uses(:dry_wood)).operation == only(LW.hearth_sources(:wood_ash)).operation == :burn
+    @test Set(r.operation for r in LW.hearth_uses(:dry_wood)) == Set((:ignite,:burn))
+    @test only(LW.hearth_sources(:wood_ash)).operation == :burn
     @test CRAFT_FISH_DEMO.motion == CRAFT_SHELL_DEMO.motion
     @test CRAFT_HEAT_MOTION in map(r->r.operation,LW.hearth_uses(:heat))
     @test CRAFT_CRUSH_DEMO.motion ∉ map(r->r.operation,LW.hearth_uses(:heat))
@@ -249,4 +250,79 @@ end
         @test lump.phase == :hard
         check_fire_balance(fire)
     end
+end
+
+# 局所試験の入力。拠点に完成済みの道具１組。使用・譲渡・薪投入は試験で指定。
+# 道具を持っているだけでは着火しない。人物のMBには道具の役割を渡さない。
+@testset "One supplied fire starter, two holders, cold hearth and torch" begin
+    actor_a, actor_b = LW.IDS[1:2]
+    home = (0.,0.)
+    world = LW.world(true)
+    for actor in LW.IDS
+        world.positions[actor] = home
+        world.inventory[actor] = 0
+    end
+    stores = Dict(actor=>0 for actor in LW.IDS)
+    # IDs belong only to this scene. Use the ordinary portable-item defaults.
+    spec = (home=home,fire_starter_item_id=92,
+            portable_items=[(id=92,kind=6,x=0.,z=.25)],
+            item_kinds=[(id=6,label="fire_starter",color="brown")])
+    items = LW.portable_items(spec,world)
+    function handle(actor,action,second;target=nothing)
+        LW.item_execute!(items,nothing,world,stores,home,actor,"$action:$second",action,
+                         second*1_000_000;item_id=spec.fire_starter_item_id,target)["status"]
+    end
+    (;trees,branches) = hearth_trees()
+    fire = LW.Hearth(0.,.5)
+    torch = LW.Hearth(.5,0.;kind=:torch)
+    @test only(LW.hearth_uses(:fire_starter)).operation == :ignite
+    @test Set(r.operation for r in LW.hearth_sources(:live_ember)) == Set((:ignite,:share_embers))
+    @test LW.feed_branch!(fire,trees,branches[1],0)
+    @test !LW.ignite!(fire,spec,items,world,actor_a)
+    @test handle(actor_a,"item_pickup",1) == "picked_up"
+    @test_throws ArgumentError LW.ignite!(fire,spec,items,world,actor_a)
+    @test LW.advance_fire!(fire,1) == LW.advance_fire!(torch,1) == :out
+    @test !LW.ignite!(fire,(;),items,world,actor_a)
+    @test !LW.ignite!(fire,spec,nothing,world,actor_a)
+    @test !LW.ignite!(fire,spec,items,world,actor_b)
+    @test !LW.ignite!(torch,spec,items,world,actor_a)
+    @test LW.feed_branch!(torch,trees,branches[2],0;moisture=1.)
+    @test !LW.ignite!(torch,spec,items,world,actor_a)
+    world.positions[actor_a] = (0.,4.)
+    @test !LW.ignite!(fire,spec,items,world,actor_a)
+    world.positions[actor_a] = home
+    push!(world.obstacles,LW.RDLMigrationProbe.Circle(0.,.25,.1))
+    @test !LW.ignite!(fire,spec,items,world,actor_a)
+    empty!(world.obstacles)
+    stock = LW.fire_balance(fire)
+    @test LW.fire_window(fire,600).phase == :out
+    @test LW.ignite!(fire,spec,items,world,actor_a)
+    @test LW.fire_window(fire,600).phase == :flame
+    @test !LW.ignite!(fire,spec,items,world,actor_a)
+    @test LW.fire_balance(fire) == stock && fire.ember_s == 1 && fire.now_s == 1
+    @test LW.fire_heat_at(fire,home) >= LW.HEARTH_RULES.roast_heat
+    @test handle(actor_a,"item_give",2;target=actor_b) == "given"
+    @test LW.advance_fire!(torch,2) == :out
+    @test LW.feed_branch!(torch,trees,branches[3],0)
+    @test !LW.ignite!(torch,spec,items,world,actor_a)
+    @test handle(actor_b,"item_store",3) == "stored"
+    @test LW.advance_fire!(torch,3) == :out
+    @test !LW.ignite!(torch,spec,items,world,actor_b)
+    @test handle(actor_b,"item_retrieve",4) == "retrieved"
+    @test LW.advance_fire!(torch,4) == :out
+    @test LW.ignite!(torch,spec,items,world,actor_b)
+    @test LW.fire_visual(torch).light_source == LW.CAMP_TORCH_DEFAULTS.light_source
+    @test LW.world_fire_rho(torch) == :high
+    @test LW.advance_fire!(torch,184) == :flame
+    @test LW.world_fire_rho(torch) == :low
+    @test LW.advance_fire!(fire,1+stock.dry) == :embers
+    @test !LW.ignite!(fire,spec,items,world,actor_b)
+    @test LW.advance_fire!(fire,2000) == LW.advance_fire!(torch,2000) == :out
+    @test LW.item_audit!(items,world) === nothing
+    @test only(values(items["items"]))["owner"] == actor_b
+    @test fire.burned == fire.supplied && torch.burned == torch.supplied
+    check_fire_balance(fire)
+    check_fire_balance(torch)
+    println((;starter=spec.fire_starter_item_id, holder=actor_b,
+              hearth_burned=fire.burned, torch_burned=torch.burned))
 end

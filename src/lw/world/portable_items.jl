@@ -12,6 +12,7 @@ item_field(x,k,default)=x isa AbstractDict ? get(x,String(k),get(x,k,default)) :
 item_hasfield(x,k)=x isa AbstractDict ? haskey(x,String(k)) || haskey(x,k) : hasproperty(x,k)
 item_integer(x)=x isa Integer && !(x isa Bool)
 item_real(x)=x isa Real && !(x isa Bool) && isfinite(x)
+item_can_use_body(body)=body_alive(body) && body.damage<1 && body.strain<1
 item_kind_valid(x)=item_integer(x) && 1<=x<=65535
 item_at_home(w,home,a)=hypot(w.positions[a][1]-home[1],w.positions[a][2]-home[2])<=1.25
 item_contact(w,a,b)=b in IDS && b!=a && contact(w,a,b) && w.hearing[a] && w.hearing[b]
@@ -360,7 +361,7 @@ function item_execute!(s,foods,w,stores,home,a,op,action,now;
     status="unavailable";reason="unknown_item";id=offer_id;recorded=false
     own_before=nothing;own_after=nothing
     body=w.bodies[a]
-    if !(body_alive(body) && body.damage<1 && body.strain<1)
+    if !item_can_use_body(body)
         reason="body_limited"
     elseif action in ("item_offer","item_counter")
         previous=action=="item_counter" ? get(s["offers"],offer_id,nothing) : nothing

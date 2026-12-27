@@ -8,6 +8,7 @@ const HEARTH_RULES = (
     # second of glow up to the cap. At the threshold a roast is still possible.
     ember_cap_s=120, strong_ember_s=30, heat_radius=1.25, roast_heat=2,
     handoff_radius=1.25, # Direct local handoff only. No long-range transport.
+    starter_ember_s=1, # Minimum living seed. Sustained heat comes from the branch.
     # Integer heat stages shared with resin and clay. Light uses the existing
     # local point-source scale. These give radii 8, 0.8 and 0.2 LW respectively.
     flame=(heat=3, light_source=.16), embers=(heat=2, light_source=.0016),
@@ -20,6 +21,7 @@ const HEARTH_RELATIONS = (
     (operation=:feed_branch, needs=(:branch,:dry), gives=(:dry_wood,)),
     (operation=:feed_branch, needs=(:branch,:damp), gives=(:damp_branch,)),
     (operation=:dry, needs=(:damp_branch,:heat), gives=(:dry_wood,)),
+    (operation=:ignite, needs=(:fire_starter,:dry_wood), gives=(:live_ember,)),
     (operation=:burn, needs=(:dry_wood,:live_ember), gives=(:light,:heat,:wood_ash)),
     (operation=:illuminate, needs=(:torch,:light), gives=(:lit_surroundings,)),
     (operation=:illuminate, needs=(:hearth,:light), gives=(:lit_surroundings,)),
@@ -128,6 +130,25 @@ function share_embers!(donor::Hearth, receiver::Hearth, seconds::Int)
     true
 end
 
+# Local world capability only. The scene designates an existing reusable
+# object by ID, as for a fishing rod. No auto-pickup, tool creation or MB
+# grant. The caller advances the fire before use and refreshes its window.
+function ignite!(fire::Hearth, spec, items, world, actor)
+    starter_id = item_field(spec,:fire_starter_item_id,nothing)
+    items !== nothing && item_integer(starter_id) && starter_id > 0 || return false
+    starter = get(items["items"],starter_id,nothing)
+    starter !== nothing && starter["location"] == ITEM_HELD && starter["owner"] == actor || return false
+    item_can_use_body(world.bodies[actor]) || return false
+    fire.ember_s == 0 && fire.dry_wood > 0 || return false
+    # The item clock is in microseconds. A later pickup cannot ignite a past fire.
+    fire.now_s >= cld(items["clock_us"],1_000_000) || throw(ArgumentError("fire predates tool state"))
+    position = world.positions[actor]
+    hypot((position .- fire.position)...) <= HEARTH_RULES.handoff_radius || return false
+    any(o->segment_hit(position,fire.position,o,0.),world.obstacles) && return false
+    fire.ember_s = HEARTH_RULES.starter_ember_s
+    true
+end
+
 # A local transfer at the current world time. Only a live tree slot or a
 # fallen branch can supply fuel. A copied TreePiece is not a second holding.
 function feed_branch!(fire::Hearth, source::Union{TreeResources,BranchWeather},
@@ -210,7 +231,7 @@ end
 """
 Stable light/heat over [now_s, end_s). The world may keep just this signal
 until end_s. Commit the clock before interacting, saving, or reading fuel.
-Discard the window on fuel input or ember transfer. This never authorises
+Discard the window on fuel input, ignition or ember transfer. This never authorises
 skipping work for heat recipients or changes to the surrounding scene.
 """
 function fire_window(fire::Hearth, limit_s::Int; rho::Symbol=:auto, distant::Bool=false)

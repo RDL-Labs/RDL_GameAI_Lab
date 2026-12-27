@@ -2,7 +2,7 @@
 
 2026-12-13 / 設計案 / 旧クラフト計画 9b74a5a を改訂
 
-2026-12-27追記　[世界側のρによる松明・焚き火の局所試験と負荷比較](#fire-rho)。
+2026-12-27追記　[世界側のρによる松明・焚き火の局所試験と負荷比較](#fire-rho)、[拠点の火起こし道具](#fire-starter)。
 
 2026-12-26追記　[段階Aの食品３工程](#food-concept-a)、[貝を加えた「焼く」の共通化](#food-operation)、[段階Bの自己試行と結果の照合](#food-transfer-b)、[実食と味の記憶](#food-transfer-meal)、[味を覚えた後の採取・加工・食事の選択](#food-self-choice)、[果実と生貝の比較](#fruit-or-roast)、[焚き火の光・熱・木灰](#hearth)を局所で検査。通常生活への接続は未実施。
 
@@ -487,6 +487,17 @@ julia --startup-file=no --project=. --threads=1 experiments/craft/hearth_checks.
 julia --startup-file=no --project=. --threads=1 experiments/lw_wildlife/camp_torch_checks.jl
 julia --startup-file=no --project=. --threads=1 experiments/craft/fire_rho_benchmark.jl --previous
 ```
+
+<a id="fire-starter"></a>
+### 2026-12-27　拠点に完成済みの火起こし道具を１組置く（局所）
+
+火種を得る経路に、既存の分火と並べて「火起こし道具＋乾いた薪 → 着火 → 火種」を追加した。燃焼には同じ薪を使う。着火時に薪をもう１本引き落とすことはなく、その後の燃焼が燃料を減らす。道具を使っても消費せず、他の人に渡せる。
+
+[世界側の `ignite!`](../../src/lw/world/hearth.jl) は場面の `fire_starter_item_id` が指す携行品の所在と所持者を確認する。未指定なら使えない。物品を扱える身体状態で、火床に手が届き、間に障害物がなく、乾いた燃料があり、火種が尽きているときだけ成立する。操作直前まで時計を進め、成功時は光と熱の区間を取り直す。毎秒の道具探索は行わない。
+
+**試験**　拠点の地面に１組を初期配置し、道具の取得、受け渡し、着火の機会を指定した。Aが拾って焚き火に着火し、Bに譲渡。Bは倉庫にしまった状態では使えず、取り出した後、乾いた枝を加えた松明を点火できた。譲渡後のA、湿った枝だけの火床、障害物越し、既に火がある場合は変化なし。最後まで道具は１組、所持者はB。松明は湿った枝が乾くと高ρから低ρに戻った。
+
+**範囲と再現**　製作・摩耗・所要時間・熟練度による成否は保留。通常LWへの配置、個体の使い方の学習や自律着火は未接続。[火床の検査](../../experiments/craft/hearth_checks.jl)に道具49項目を追加。`julia --startup-file=no --project=. experiments/craft/hearth_checks.jl` と [ρ](../../experiments/craft/fire_rho_checks.jl)、[所持品](../../experiments/portable_items/checks.jl)の検査を実行し、計1,922項目が通過した。
 
 ## 5. 後続課題
 
