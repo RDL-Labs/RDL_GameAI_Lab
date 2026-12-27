@@ -18,6 +18,9 @@ const HEARTH_RULES = (
 # Designer-side relations, never installed as an individual's knowledge.
 # Heat is an exposure shared during an interval, ash is a finite byproduct.
 const HEARTH_RELATIONS = (
+    (operation=:wet, needs=(:rain,:exposed_surface), gives=(:damp,)),
+    (operation=:wet, needs=(:wet_soil,:ground_contact), gives=(:damp,)),
+    (operation=:dry, needs=(:damp,:open_air), gives=(:dry,)),
     (operation=:feed_branch, needs=(:branch,:dry), gives=(:dry_wood,)),
     (operation=:feed_branch, needs=(:branch,:damp), gives=(:damp_branch,)),
     (operation=:dry, needs=(:damp_branch,:heat), gives=(:dry_wood,)),
@@ -183,6 +186,21 @@ function feed_branch!(fire::Hearth, source::Union{TreeResources,BranchWeather},
         sort!(fire.drying; by=b->b.ready_dose, rev=true)
     end
     true
+end
+
+# Island trees use the global cell index as their world_id. A fallen branch
+# can also stay damp against wet soil. The larger cue sets one fraction,
+# without adding the same rain twice. Harvest directly into the pile so
+# later changes in the source cell never rehydrate harvested wood.
+function feed_island_branch!(pile::Hearth, source::Union{TreeResources,BranchWeather},
+                             piece::TreePiece, day::Int, surface::LWGrazing.DeerHerd.SurfaceWetness)
+    island = LWGrazing.DeerHerd
+    moisture = island.surface_wetness(surface,piece.id,day)
+    if source isa BranchWeather
+        soil = surface.vegetation.cells[piece.id].soil
+        moisture = max(moisture,clamp(soil/island.ISLAND_WATER.soil_limit,0.,1.))
+    end
+    feed_branch!(pile,source,piece,day;moisture)
 end
 
 # Inside a live fire all pending branches share one exposure clock. Read

@@ -69,7 +69,9 @@ end
     retained=min(cfg.soil_limit,filled)
     demand=light*(1-cover)*(cfg.base_evap+cfg.evap_per_degree*max(0.,temperature))
     evap=min(retained,bank ? demand*(1-ISLAND_YEAR.bank_buffer) : demand)
-    (;temperature,precipitation,light,snow,cover,soil=retained-evap,runoff,evap)
+    # Exposed surfaces see liquid rain and the atmospheric drying demand,
+    # even when there is too little water left in the soil to evaporate.
+    (;temperature,precipitation,light,snow,cover,soil=retained-evap,runoff,evap,rain,demand)
 end
 
 @inline function meadow_growth(previous,capacity,weather)
@@ -144,6 +146,45 @@ end
 function advance_vegetation!(pasture::IslandVegetation;observe=nothing)
     sky=vegetation_sky!(pasture.clouds,pasture.map,pasture.day+1,pasture.rng)
     apply_sky!(pasture,sky,pasture.clouds,observe)
+end
+
+# Optional local experiment. One weather index per island cell, not another
+# liquid reservoir in the soil/snow budget. Start dry before weather warmup.
+# 8 mm equivalent is a provisional saturation scale for a few fair days.
+const SURFACE_WETNESS_MM = 8.
+
+mutable struct SurfaceWetness{Sky}
+    const vegetation::IslandVegetation{Sky}
+    const wet_mm::Vector{Float32}
+    day::Int
+    function SurfaceWetness(vegetation::IslandVegetation{Sky}) where Sky
+        new{Sky}(vegetation,zeros(Float32,length(vegetation.cells)),vegetation.day)
+    end
+end
+
+@inline function surface_wetness_step(previous_mm,weather)
+    Float32(clamp(previous_mm+weather.rain-weather.demand,0.,SURFACE_WETNESS_MM))
+end
+
+# Use the very same sky and land traversal as the grass. Save the wrapper
+# together with its vegetation so a resumed run cannot skip a wet day.
+function advance_vegetation!(surface::SurfaceWetness;observe=nothing)
+    vegetation=surface.vegetation
+    surface.day==vegetation.day || throw(ArgumentError("missed surface weather update"))
+    function update_surface(k,weather,update)
+        surface.wet_mm[k]=surface_wetness_step(surface.wet_mm[k],weather)
+        observe===nothing || observe(k,weather,update)
+    end
+    advance_vegetation!(vegetation;observe=update_surface)
+    surface.day=vegetation.day
+    surface
+end
+
+function surface_wetness(surface::SurfaceWetness,k::Int,day::Int)
+    day==surface.day==surface.vegetation.day || throw(ArgumentError("surface weather day mismatch"))
+    surface.vegetation.map.surface[k] in (H.WATER,H.OCEAN) &&
+        throw(ArgumentError("expected island land"))
+    surface.wet_mm[k]/SURFACE_WETNESS_MM
 end
 
 function apply_sky!(pasture,sky,field,observe)
