@@ -18,7 +18,7 @@ end
 # The existing moving-cloud model draws new clouds at the two island edges.
 # This central tree lies outside both entry strips. Centre a one-day cloud
 # over its cell. Remove the cloud completely for a clear day.
-function branch_sky!(surface,k;rain=0.,shade=0.)
+function branch_sky!(surface,k;rain=0.,shade=0.,observe=nothing)
     vegetation = surface.vegetation
     n = vegetation.map.n
     row,col = divrem(k-1,n)
@@ -30,6 +30,7 @@ function branch_sky!(surface,k;rain=0.,shade=0.)
     measured = Ref{NamedTuple}()
     function sample(id,weather,update)
         id==k && (measured[]=weather)
+        observe===nothing || observe(id,weather,update)
     end
     WetIsland.advance_vegetation!(surface;observe=sample)
     measured[]

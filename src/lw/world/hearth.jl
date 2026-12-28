@@ -19,6 +19,9 @@ const HEARTH_RULES = (
 # Heat is an exposure shared during an interval, ash is a finite byproduct.
 const HEARTH_RELATIONS = (
     (operation=:wet, needs=(:rain,:exposed_surface), gives=(:damp,)),
+    (operation=:cover, needs=(:roof,:beneath), gives=(:overhead_cover,)),
+    (operation=:shelter, needs=(:rain,:overhead_cover), gives=(:rain_blocked,)),
+    (operation=:preserve, needs=(:dry,:rain_blocked), gives=(:kept_dry,)),
     (operation=:wet, needs=(:wet_soil,:ground_contact), gives=(:damp,)),
     (operation=:dry, needs=(:damp,:open_air), gives=(:dry,)),
     (operation=:feed_branch, needs=(:branch,:dry), gives=(:dry_wood,)),
@@ -161,6 +164,15 @@ end
 # fallen branch can supply fuel. A copied TreePiece is not a second holding.
 function feed_branch!(fire::Hearth, source::Union{TreeResources,BranchWeather},
                       piece::TreePiece, day::Int; moisture=0.)
+    _transfer_branch!(fire,piece,moisture) do
+        source isa TreeResources && return take_tree_piece!(source,piece,day)
+        day >= source.trees.last_harvest_day || throw(ArgumentError("past tree state unavailable"))
+        pick_fallen_branch!(source,piece) !== nothing
+    end
+end
+
+# Validate the fuel and water loads before withdrawing from any source.
+function _transfer_branch!(withdraw!,fire::Hearth,piece::TreePiece,moisture)
     piece.part == :branch || throw(ArgumentError("expected branch fuel"))
     wetness = wood_surface(piece; moisture).moisture
     rules = HEARTH_RULES
@@ -171,12 +183,7 @@ function feed_branch!(fire::Hearth, source::Union{TreeResources,BranchWeather},
     drying_dose = Moisture.required(water)
     ready_dose = Base.checked_add(fire_dose(fire), drying_dose)
     total = Base.checked_add(fire.supplied, wood)
-    if source isa TreeResources
-        take_tree_piece!(source,piece,day) || return false
-    else
-        day >= source.trees.last_harvest_day || throw(ArgumentError("past tree state unavailable"))
-        pick_fallen_branch!(source,piece) === nothing && return false
-    end
+    withdraw!() || return false
     fire.supplied = total
     fire.water_added += water.initial
     if drying_dose == 0
