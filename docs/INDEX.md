@@ -12,6 +12,7 @@
 
 | 知りたいこと | 最初に読む文書 |
 | --- | --- |
+| LWの世界に現象を追加する | [LW構築の基本方針](design/RDL_Common_Relational_Policy.md#lw-observable-world) / [概念ネットワークへの接続](design/LW_Craft_Network_Plan_20261213.md#concept-additions) / [枝の自然乾燥を覚える局所試験](design/LW_Craft_Network_Plan_20261213.md#passive-branch) |
 | 判断・H・ρの共通方針 | [現行の共通方針](policy/CURRENT.md) → [Hの選択作用](design/LW_Selection_H_Penalty_20261130.md) / [目的・H・ρ・境界](design/LW_H_Rho_Boundary_Local_Observer_20261122.md) / [合成勾配の監査](design/LW_Composite_Gradient_Audit_20261129.md) |
 | 時間見込み・探索・移動 | [時間見込みの幅と局所比較](design/LW_Time_Forecast_Margin_20261205.md) / [見込み差の共通処理と移動接続](design/LW_Common_Forecast_Navigation10_20261123.md) / [食料目的から食料源・経路へ](design/LW_Food_Goal_First_20261124.md) |
 | 身体・食生活 | [旧reserveから身体成分へ](design/LW_Human_Body_Without_Reserve_20261120.md) / [食品と身体の実効収支](design/LW_Food_Nutrition_Baseline_20261120.md) / [身体評価の接続](design/LW_Body_Appraisal_Integration_20261128.md) |
