@@ -32,6 +32,41 @@ include("island_greenup.jl")
     @test spring.annual_temp!=Deer.seasonal_weather(year.days+year.midpoints[1],field.year_seed).annual_temp
 end
 
+@testset "Thin seasonal clouds travel without precipitation" begin
+    seed=Deer.ISLAND_WATER.seed
+    field=Deer.SeasonalClouds(seed)
+    climate=Deer.seasonal_weather(1,field.year_seed)
+    threshold=Deer.ISLAND_WEATHER.rain_min_shade
+    dry=Deer.MovingClouds(seed)
+    wet=Deer.MovingClouds(seed)
+    Deer.enter_seasonal_cloud!(dry,climate,prevfloat(threshold))
+    Deer.enter_seasonal_cloud!(wet,climate,threshold)
+    thin=only(dry.active)
+    rain=only(wet.active)
+    @test thin.rain==0 && thin.shade>0
+    @test rain.rain>0
+    @test dry.motion_rng==wet.motion_rng
+    path(c)=(c.x,c.z,c.dx,c.dz,c.rx,c.rz,c.ridge,c.remaining)
+    @test path(thin)==path(rain)
+    island=(n=20,elevation=zeros(400))
+    moved=Deer.drift_cloud(thin,island)
+    @test moved.rain==0 && moved.shade==thin.shade
+    @test path(moved)==path(Deer.drift_cloud(rain,island))
+
+    # Overlap adds the thin cloud's shade but preserves all precipitation
+    # from the other cloud.
+    centre(c)=Deer.RainCloud(.525,.525,0.,0.,c.rx,c.rz,c.rain,c.shade,0.,2)
+    sky=(sunlight=1.,)
+    k=11+10*island.n
+    push!(field.storms.active,centre(thin))
+    clouds=Deer.local_clouds(field,island,k)
+    @test clouds.cover==1. && clouds.shade==thin.shade && clouds.precipitation==0
+    @test Deer.local_sky(field,sky,island,k)==(0.,1-Deer.ISLAND_WATER.cloud_loss*thin.shade)
+    push!(field.storms.active,centre(rain))
+    @test Deer.local_clouds(field,island,k).cover==1.
+    @test Deer.local_sky(field,sky,island,k)==(rain.rain,1-Deer.ISLAND_WATER.cloud_loss*(thin.shade+rain.shade))
+end
+
 @testset "Persistent spells and independent streams" begin
     a,b=Deer.SeasonalClouds(3),Deer.SeasonalClouds(3)
     cfg=Deer.ISLAND_WEATHER

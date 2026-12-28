@@ -92,6 +92,16 @@ function branch_weather_trial()
     @test cloudy.vegetation.clouds.active==before.clouds.active
     println((;actor=b,day=sunny.day,branch_cue=look(sunny).sighting.moisture,initial,sun,cloud,hidden))
 
+    # Same footprint, much thinner cloud. A bright overcast sky still
+    # looks cloudy but the branch receives more sunlight. Actual rain wins.
+    bright=deepcopy(surface)
+    thin=branch_sky!(bright,k;shade=WetIsland.ISLAND_WEATHER.rain_min_shade/2)
+    @test shade.light<thin.light<clear.light
+    @test sky(bright).cue==:cloudy
+    @test bright.wet_mm[k]<cloudy.wet_mm[k]
+    append!(bright.vegetation.clouds.active,surface.vegetation.clouds.active)
+    @test sky(bright).cue==:precipitation
+
     # A later sunny sky cannot relabel the first cloudy or missed view.
     missed=deepcopy(memory)
     mixed=deepcopy(cloudy)
@@ -141,20 +151,62 @@ function branch_weather_trial()
     @test revised.remaining_days==1.5
     println((;revised_after_delay=revised))
 
-    # Separate coverage diagnostic. Do ordinary seasonal clouds ever give
-    # this location a shaded day without precipitation? No scripted clouds.
+    # Unscripted seasonal clouds. The census reads physical fluxes separately
+    # from the observer, whose only inputs are the branch and sky appearances.
     seasonal=WetIsland.SurfaceWetness(WetIsland.island_vegetation(island,world;
         first_day=1,weather_seed=seed,seasonal_weather=true))
+    yearly=LW.mb_map_state(b)
     counts=Dict{Symbol,Int}()
-    observed_days=Int[]
+    sky_log=Symbol[] # diagnostic only, not part of the observer's memory
+    land_mm=Ref(0.)
+    site_mm=Ref(0.)
+    function measure(cell,weather,update)
+        land_mm[]+=weather.precipitation
+        cell==k && (site_mm[]+=weather.precipitation)
+    end
+    recalled_clouds=Int[]
+    visibly_dry=0
+    for _ in 1:WetIsland.ISLAND_YEAR.days
+        WetIsland.advance_vegetation!(seasonal;observe=measure)
+        observed=sky(seasonal)
+        push!(sky_log,observed.cue)
+        counts[observed.cue]=get(counts,observed.cue,0)+1
+        daily=look(seasonal)
+        visibly_dry+=daily.sighting.moisture==:dry
+        estimate=LW.surface_change_outlook(yearly,daily;weather=observed)
+        if estimate!==nothing && estimate.output=="dry" && estimate.elapsed==1 &&
+           estimate.basis==:cloudy
+            push!(recalled_clouds,observed.day)
+        end
+        LW.observe_surface_change!(yearly,daily;weather=observed)
+    end
+    @test length(sky_log)==seasonal.day==WetIsland.ISLAND_YEAR.days
+    @test all(cue->get(counts,cue,0)>0,(:sunny,:cloudy,:precipitation))
+    experience=Dict(cue=>totals["changes"] for (cue,totals) in drying(yearly)["by_first_sky"])
+    @test sum(values(experience))<=drying(yearly)["changes"]
+    println((;seasonal_days=sum(values(counts)),tree=k,seed,counts,
+        land_mean_mm=land_mm[]/length(seasonal.vegetation.land),site_mm=site_mm[],visibly_dry,
+        changes=drying(yearly)["changes"],experience,recalled_clouds))
+
+    # A cloudy day alone is insufficient. Continue the same observer and
+    # clock for another year to check when a complete example is recorded.
+    cloudy_episodes=NamedTuple[]
     for _ in 1:WetIsland.ISLAND_YEAR.days
         WetIsland.advance_vegetation!(seasonal)
         observed=sky(seasonal)
-        push!(observed_days,observed.day)
-        counts[observed.cue]=get(counts,observed.cue,0)+1
+        push!(sky_log,observed.cue)
+        LW.observe_surface_change!(yearly,look(seasonal);weather=observed)===nothing && continue
+        record=last(yearly[channel]["records"])
+        if record["first_reinspection_sky"]===:cloudy && record["cue"]===:dry
+            wet=record["first_day"]
+            dry=record["day"]
+            push!(cloudy_episodes,(;wet,cloudy=wet+1,dry,skies=sky_log[wet:dry]))
+        end
     end
-    @test observed_days==1:WetIsland.ISLAND_YEAR.days
-    println((;seasonal_days=sum(values(counts)),tree=k,seed,counts))
+    learned=get(drying(yearly)["by_first_sky"],"cloudy",nothing)
+    @test learned!==nothing && learned["changes"]==get(experience,"cloudy",0)+length(cloudy_episodes)
+    @test all(episode->episode.skies[2]==:cloudy,cloudy_episodes)
+    println((;continued_to=seasonal.day,cloudy_episodes,learned))
 end
 
 @testset "Observed sky and drying time" begin

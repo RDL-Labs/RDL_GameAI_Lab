@@ -83,14 +83,22 @@ end
     radial*(1-ISLAND_CLOUDS.ridge_loss*cloud.ridge)
 end
 
-@inline function local_sky(field::MovingClouds,sky,island,k)
+# A thin cloud can cover the sky yet admit most of the sunlight. Sum its
+# footprint separately from the shade driving evaporation and growth.
+@inline function local_clouds(field::MovingClouds,island,k)
     row,col=divrem(k-1,island.n)
     x,z=(col+.5)/island.n,(row+.5)/island.n
-    precipitation=shade=0.
+    precipitation=shade=cover=0.
     for cloud in field.active
         weight=cloud_weight(cloud,x,z)
         precipitation+=cloud.rain*weight
         shade+=cloud.shade*weight
+        cloud.shade>0 && (cover+=weight)
     end
-    precipitation,sky.sunlight*(1-ISLAND_WATER.cloud_loss*min(1.,shade))
+    (;precipitation,shade=min(1.,shade),cover=min(1.,cover))
+end
+
+@inline function local_sky(field::MovingClouds,sky,island,k)
+    clouds=local_clouds(field,island,k)
+    clouds.precipitation,sky.sunlight*(1-ISLAND_WATER.cloud_loss*clouds.shade)
 end

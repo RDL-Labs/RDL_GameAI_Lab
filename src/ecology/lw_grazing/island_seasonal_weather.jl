@@ -6,6 +6,9 @@ const ISLAND_WEATHER=(
     heading=(0.,.25,0.,-.125), heading_jitter=.05,
     radius_factor=(1.07,.72,1.18,.96), intensity_factor=(.90,1.65,.78,1.),
     arrivals=2, chance=(.39,.46,.38,.42), # independent opportunities per day
+    # Arrival shade is uniform on (0,1]. The thinnest quarter only shades
+    # the land. At the threshold a cloud precipitates (provisional).
+    rain_min_shade=.25,
     annual_temp=1.25, summer_temp=2., winter_temp=2., # +/- degrees C
     annual_rain=.18, # +/- fraction of centre precipitation
     spell_days=(3,8), response=.5, spell_temp=3.5, spell_chance=.80)
@@ -81,8 +84,12 @@ function enter_seasonal_cloud!(storms,climate,shade)
     end
     # Reference probability stays fixed. A wet spell changes frequency
     # without diluting every new storm as the chance of arrival rises.
-    rain=climate.rain_mean*2shade/ISLAND_WATER.wet_probability
-    rain*=cfg.intensity*climate.intensity*climate.annual_rain
+    # Decide once at formation. Retain shade and motion even without rain.
+    rain=0.
+    if shade>=ISLAND_WEATHER.rain_min_shade
+        rain=climate.rain_mean*2shade/ISLAND_WATER.wet_probability
+        rain*=cfg.intensity*climate.intensity*climate.annual_rain
+    end
     push!(storms.active,RainCloud(x,z,dx,dz,sample(cfg.radius_x)*climate.radius,
         sample(cfg.radius_z)*climate.radius,rain,shade,0.,rand(rng,cfg.lifetime[1]:cfg.lifetime[2])))
 end
@@ -101,3 +108,4 @@ function vegetation_sky!(field::SeasonalClouds,island,day,rng)
 end
 
 @inline local_sky(field::SeasonalClouds,sky,island,k)=local_sky(field.storms,sky,island,k)
+@inline local_clouds(field::SeasonalClouds,island,k)=local_clouds(field.storms,island,k)

@@ -94,7 +94,7 @@
 | 季節島の人間居住区 | 2026-12-18、[LW.island_settlement](../src/lw/world/island_settlement.jl) で選択。鹿と同じ島から内陸128四方を一度切り出し、地表・木・岩・家・松明・食料を通常の人間LWへ渡す。再生ありでは日境界に地域の生産暦を使う。既存地図の既定値は維持。 | [4人の初日と検査](../experiments/island_lw/README.md)。範囲外への移動、鹿との同時実行・資源競合は未接続。粘土は世界側の局所操作まで。 |
 | 季節島の気候と草の成長 | 2026-12-19、[island_vegetation](../src/ecology/lw_grazing/island_vegetation.jl) を作成する独立実験。降水・融雪・土壌水分・日照と草の3段階を毎日更新し、雪に隠れる量も区別する。 | [4096四方の360日分布](../experiments/deer_herd/README.md#island-greenup)。鹿なし。従来の季節島の草量計算は維持。鹿との接続は下記の専用試験のみ。通常LWには未接続。 |
 | 季節島の移動する雨雲 | 2026-12-19、[島の雨雲](../src/ecology/lw_grazing/island_rainclouds.jl)は `island_vegetation(moving_clouds=true)` で有効。楕円の範囲、山越え、重なりで降水と日照が変わる。既定は従来の東西補間。 | [360日の3条件比較](../experiments/deer_herd/README.md#island-clouds)。鹿なし。風向変化、日内の移動、通常LWでの採食は未接続。 |
-| 季節島の風向・天候の揺らぎ | 2026-12-19、[季節別の雨雲](../src/ecology/lw_grazing/island_seasonal_weather.jl)は `island_vegetation(seasonal_weather=true)` で有効。季節の規則に年・数日・雲ごとの変動を加える。既定オフ。 | [3年連続の若草分布比較](../experiments/deer_herd/README.md#weather-years)。気象と植生の実験。鹿の採食、記憶、誘導や通常LWは変更なし。 |
+| 季節島の風向・天候の揺らぎ | [季節別の雲](../src/ecology/lw_grazing/island_seasonal_weather.jl)は `island_vegetation(seasonal_weather=true)` で有効。季節の規則に年・数日・雲ごとの変動を加える。2026-12-28から薄い雲は降水を伴わない。島の鹿の気象連動試験でも同じ生成規則を使う。 | [従来の若草分布比較](../experiments/deer_herd/README.md#weather-years)と[薄い雲を加えた局所試験](design/LW_Craft_Network_Plan_20261213.md#thin-clouds)。鹿の長期生存への影響は未検証。 |
 | 鹿の若草の味と消化後の学習 | 2026-12-19、[green_metabolism](../src/ecology/lw_grazing/deer_greenup.jl) を渡した鹿の局所試験。食べた草の成長段階ごとに味と消化後の獲得量を覚え、足元での採食と歩行時に見える隣の区画の評価に使う。 | [4頭の移動比較](../experiments/deer_herd/README.md#greenup)。草の段階を変える時刻・範囲は実験側で指定。気象・ドングリとの同時処理は下記。通常LWには未接続。 |
 | 季節島の気象と鹿の採食 | 2026-12-19、繁殖実験開始時に [island_metabolism](../src/ecology/lw_grazing/deer_island_forage.jl) を渡したときのみ。天候による草の成長、積雪下の在庫、実際に食べた3段階の草と秋のドングリ、味の学習と胃を接続。 | [3河川に24頭を放す実験](../experiments/deer_herd/README.md#climate-herd)。既定の鹿と人間LWには未適用。 |
 | 鹿のササ・若枝・樹皮 | 2026-12-19、季節島で [browse_metabolism](../src/ecology/lw_grazing/deer_browse.jl) を明示すると追加。雪と残量で採れる量が変わり、個体ごとの味と栄養の経験が移動と一口の配分に作用する。 | [北部8頭の3日比較](../experiments/deer_herd/README.md#winter-browse)。追加分は有限。再生と樹木の損傷は未接続。 |
@@ -172,7 +172,7 @@
 
 ### 焚き火の燃料、光、熱、木灰（局所）
 
-[空模様と枝が乾くまでの見積もり](design/LW_Craft_Network_Plan_20261213.md#sky-drying)　2026-12-28。翌日に本人が見た空と枝の変化を結びつけた。同じ湿った見た目から、晴れなら残り１日、曇りなら２日、空が見えなければ両方の経験から1.5日と予測。降水のない雲は局所試験で指定。通常生活の観察・採取判断には未接続。
+[空模様と枝が乾くまでの見積もり](design/LW_Craft_Network_Plan_20261213.md#sky-drying)　2026-12-28。条件を揃えた試験では晴れなら残り１日、曇りなら２日、空が見えなければ両方の経験から1.5日と予測。[季節雲を自然に発生させた試験](design/LW_Craft_Network_Plan_20261213.md#thin-clouds)でも２年目に曇りの経験を記録。通常生活の観察・採取判断には未接続。
 
 [教官なしで枝の自然乾燥を覚える](design/LW_Craft_Network_Plan_20261213.md#passive-branch)　毎日同じ位置から木についた枝を観察する局所試験。見た目の変化と初めて確認した日数を本人のMBに残し、別の枝で想起できた。実演・自分の作業・手順は記録しない。天気を観測しない場合は全経験を合わせる。
 
