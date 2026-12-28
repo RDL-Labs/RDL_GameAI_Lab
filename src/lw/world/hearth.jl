@@ -21,6 +21,8 @@ const HEARTH_RULES = (
 # Designer-side relations, never installed as an individual's knowledge.
 # Heat is an exposure shared during an interval, ash is a finite byproduct.
 const HEARTH_RELATIONS = (
+    (operation=:illuminate, needs=(:sun,:above_horizon,:clear_sky,:exposed_surface), gives=(:direct_sunlight,)),
+    (operation=:dry, needs=(:damp,:open_air,:direct_sunlight), gives=(:faster_drying,)),
     (operation=:wet, needs=(:rain,:exposed_surface), gives=(:damp,)),
     (operation=:cover, needs=(:roof,:beneath), gives=(:overhead_cover,)),
     (operation=:shelter, needs=(:rain,:overhead_cover), gives=(:rain_blocked,)),

@@ -2,7 +2,7 @@
 
 2026-12-13 / 設計案 / 旧クラフト計画 9b74a5a を改訂
 
-2026-12-28追記　[空模様の観測と枝の乾燥見積もり](#sky-drying)、[雨を降らせない季節雲](#thin-clouds)、[雨を遮って乾いた状態を保つ](#rain-shelter)、[雨と焚き火の熱収支](#fire-rain)。
+2026-12-28追記　[空模様の観測と枝の乾燥見積もり](#sky-drying)、[雨を降らせない季節雲](#thin-clouds)、[雨を遮って乾いた状態を保つ](#rain-shelter)、[雨と焚き火の熱収支](#fire-rain)、[太陽の位置と見え方](#sun)。
 
 2026-12-27追記　[世界側のρによる松明・焚き火の局所試験と負荷比較](#fire-rho)、[拠点の火起こし道具](#fire-starter)、[教官の工程参照と火起こしの伝承](#concept-teacher)、[枝と粘土の水分量、乾燥と再試行](#branch-drying)、[枝から粘土への乾燥の転用](#clay-drying-transfer)、[雨の後の区画の湿りと採取枝](#branch-rain)、[教官なしの自然乾燥の観察](#passive-branch)。
 
@@ -715,6 +715,17 @@ julia --startup-file=no --project=. --threads=1 experiments/craft/fire_rho_bench
 **範囲**　雨の強さは試験入力。季節島の降水は日量なので、区間ごとの強度とは分けている。天気や屋根が変わる時点で火床を進め、次の `fire_window` を取り直す。`dry_fire_signal` は雨なしの予測専用。燃焼中の出力は従来の段階制で、蓄熱が尽きれば炎と熾火が同時に消えることもある。雨による火床内の薪の再吸水、横からの雨、通常拠点の光源の置き換え、本人の火の管理や学習は含めていない。
 
 [局所検査](../../experiments/craft/fire_rain_checks.jl)は `julia --startup-file=no --project=. experiments/craft/fire_rain_checks.jl`。１秒ずつ、光と熱が一定の区間ごと、一括更新を比較し、蓄熱の端数を含む保存復元、分火、薪と灰の収支、消火後の加熱停止も検査した。
+
+<a id="sun"></a>
+### 2026-12-28　太陽の位置と見え方（局所）
+
+[世界時計](../../src/lw/simulation/clock.jl)から `sun_state(clock,world_us)` で同じ島の全員に共通の太陽を参照する。東の低い空、高い空、西の低い空、地平線下の４状態。観察者ごとの保存や毎秒の更新は不要。
+
+[空を見た個体](../../src/lw/perception/island_weather.jl)には、晴天の屋外なら低い太陽か高い太陽が見える。朝と夕方の高さは同じ手掛かり。曇り・降水時、夜、屋根の下、空を見ていない場合は未観測で、理由を本人に渡さない。空を見る機会は試験で指定し、既定では無効。通常の見回しで使う仮の方位基準や時刻の推定にはつないでいない。
+
+[世界側の関係表](../../src/lw/world/hearth.jl)には太陽から直射日光、直射日光から開放した素材の乾燥促進を追加。実際の乾燥は既存の `Moisture.exposure` の日照入力を維持し、観察した回数で乾燥が進んだり、日射が二重に加わったりしない。太陽の観測から本人が関係を学ぶ部分は未接続。
+
+[局所検査](../../experiments/craft/sun_checks.jl)は `julia --startup-file=no --project=. experiments/craft/sun_checks.jl`。
 
 ## 5. 後続課題
 
