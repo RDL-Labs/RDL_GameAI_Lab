@@ -24,7 +24,7 @@
 | 性能・調査方法 | [速度調査の問題と再発防止](design/LW_Performance_Investigation_Lessons_20261104.md) / [記号処理と生活行動の費用分離](design/LW_Symbol_Performance_Audit_20261203.md) / [行動経路の重複監査](design/LW_Action_Path_Duplicate_Audit_20261126.md) |
 | 固定設定・数値設定 | [設定経路・埋め込みMB・学習の区別](design/RDL_Configured_Paths.md) / [数値設定の配置と意味](design/LW_Parameter_Catalog.md) |
 | 実装構造・外部連携 | [リポジトリ案内](REPOSITORY_GUIDE.md) / [Juliaの責務分割](JULIA_LAYERS.md) / [Julia移行の判定範囲](design/RDL_Julia_LW_Backend_Decision.md) / [外部連携ロードマップ](design/RDL_GameAI_Runtime_p5_Godot_実装ロードマップ.md) |
-| 全体構想・将来案 | [全体設計地図](design/RDL_GameAI_全体設計地図.md) / [コンセプト](design/RDL_GameAI_かわいい生き物が必死に生きる_コンセプト.md) / [考察と研究メモ](reflections/README.md) |
+| 全体構想・将来案 | [村の世界観案](design/RDL_GameAI_Village_World_20261230.md) / [全体設計地図](design/RDL_GameAI_全体設計地図.md) / [コンセプト](design/RDL_GameAI_かわいい生き物が必死に生きる_コンセプト.md) / [考察と研究メモ](reflections/README.md) |
 
 ## 設計以外の資料へ進む
 
@@ -51,7 +51,7 @@
 
 ## 設計文書の全件一覧
 
-2026-12-29時点のMarkdown 300件を一件ずつ掲載する。複数分野にまたがる文書は主な話題の節に置き、関連する分野は節の説明から辿れるようにした。上の入口表には同じ文書を再掲している。図版3件は参照元の設計文書に付随する資産として扱う。
+2026-12-30時点のMarkdown 301件を一件ずつ掲載する。複数分野にまたがる文書は主な話題の節に置き、関連する分野は節の説明から辿れるようにした。上の入口表には同じ文書を再掲している。図版3件は参照元の設計文書に付随する資産として扱う。
 
 - [共通判断・H・ρ・関係学習](#decision)（28件）
 - [見込み・探索・移動・感覚観測](#navigation)（40件）
@@ -63,7 +63,7 @@
 - [性能・横断監査・検証運用](#audit)（14件）
 - [設定経路・数値設定・初期条件](#config)（14件）
 - [実装構造・外部連携・移行](#architecture)（15件）
-- [全体構想・計画・整理履歴](#general)（12件）
+- [全体構想・計画・整理履歴](#general)（13件）
 
 <a id="decision"></a>
 
@@ -434,6 +434,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 
 複数分野にまたがる設計地図・コンセプト・計画と、統合や公開時の記録を置く。旧文書の「現行」「完了」は当時の範囲を示す。
 
+- [ゲームの世界観案　季節の島に暮らす、小さな村（2026-12-30）](design/RDL_GameAI_Village_World_20261230.md)
 - [RDL Game AI Lab の基礎設計と到達点（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md)
 - [Design Document Status](design/DOCUMENT_STATUS.md)
 - [2026-11-06 統合変更の整理](design/Integration_Changes_20261106.md)
