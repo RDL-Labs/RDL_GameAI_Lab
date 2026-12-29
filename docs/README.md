@@ -4,6 +4,7 @@
 
 | 知りたいこと | 最初に読むもの |
 |---|---|
+| この世界をどう設計し、どこまで確かめたか | [基礎設計と到達点（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md) / [今後の課題](design/RDL_GameAI_Lab_Foundations_20261229.md#next) |
 | どの考え方で実装・レビューするか | [現行の共通方針](policy/CURRENT.md) |
 | 何がどこにつながり、何を有効にすると動くか | [主要機能の接続状況](FEATURE_STATUS.md) |
 | 関係する設計・調査・実験記録を探す | [分野別の文書索引](INDEX.md) |

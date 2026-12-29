@@ -2,7 +2,7 @@
 
 [リポジトリの入口](../README.md) · [文書の読み方](README.md) · [現在の方針](policy/CURRENT.md) · [機能と接続状況](FEATURE_STATUS.md)
 
-設計・実装記録を話題から探すための索引。2026-12-06に基準 `7f0c8dc` から整理し、同日の時間見込み10日試験と、伝達失敗から聞き返し・教示までの調査記録を追記した。対象は `docs/design` にあるMarkdown 290件。既存ファイルと履歴をそのまま保ち、本文の主題に沿って分類した。
+設計・実装記録を話題から探すための索引。2026-12-06に基準 `7f0c8dc` から整理し、同日の時間見込み10日試験と、伝達失敗から聞き返し・教示までの調査記録を追記した。対象は `docs/design` のMarkdown文書。既存ファイルと履歴をそのまま保ち、本文の主題に沿って分類した。
 
 この索引の掲載順や分類は、実装済み・通常LWへ接続済みという判定ではない。各文書には設計案、局所試作、通常接続、試験結果、監査、後続変更前の記録が混在する。`Local` や日付は記録の来歴を探す手掛かりであり、現時点の未接続を意味しない。現在の整理は[機能と接続状況](FEATURE_STATUS.md)、方針は[現在の方針](policy/CURRENT.md)から読み、文書内の追記・後続リンクと対象リビジョンを確認する。
 
@@ -12,6 +12,7 @@
 
 | 知りたいこと | 最初に読む文書 |
 | --- | --- |
+| プロジェクト全体の設計と到達点 | [基礎設計（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md) / [進捗と証拠](design/RDL_GameAI_Lab_Foundations_20261229.md#progress) / [今後の課題](design/RDL_GameAI_Lab_Foundations_20261229.md#next) |
 | LWの世界に現象を追加する | [LW構築の基本方針](design/RDL_Common_Relational_Policy.md#lw-observable-world) / [概念ネットワークへの接続](design/LW_Craft_Network_Plan_20261213.md#concept-additions) / [枝の自然乾燥を覚える局所試験](design/LW_Craft_Network_Plan_20261213.md#passive-branch) |
 | 判断・H・ρの共通方針 | [現行の共通方針](policy/CURRENT.md) → [Hの選択作用](design/LW_Selection_H_Penalty_20261130.md) / [目的・H・ρ・境界](design/LW_H_Rho_Boundary_Local_Observer_20261122.md) / [合成勾配の監査](design/LW_Composite_Gradient_Audit_20261129.md) |
 | 時間見込み・探索・移動 | [時間見込みの幅と局所比較](design/LW_Time_Forecast_Margin_20261205.md) / [見込み差の共通処理と移動接続](design/LW_Common_Forecast_Navigation10_20261123.md) / [食料目的から食料源・経路へ](design/LW_Food_Goal_First_20261124.md) |
@@ -50,19 +51,19 @@
 
 ## 設計文書の全件一覧
 
-以下ではMarkdown 294件を一件ずつ掲載する。複数分野にまたがる文書は主な話題の節に置き、関連する分野は節の説明から辿れるようにした。上の入口表には同じ文書を再掲している。図版3件は参照元の設計文書に付随する資産として扱う。
+2026-12-29時点のMarkdown 300件を一件ずつ掲載する。複数分野にまたがる文書は主な話題の節に置き、関連する分野は節の説明から辿れるようにした。上の入口表には同じ文書を再掲している。図版3件は参照元の設計文書に付随する資産として扱う。
 
-- [共通判断・H・ρ・関係学習](#decision)（27件）
+- [共通判断・H・ρ・関係学習](#decision)（28件）
 - [見込み・探索・移動・感覚観測](#navigation)（40件）
-- [身体・食事・消化・加工](#body)（29件）
+- [身体・食事・消化・加工](#body)（30件）
 - [取引・援助・社会関係](#trade)（62件）
 - [発話・言語・教示・日記](#language)（49件）
 - [睡眠・休息・記憶整理](#sleep)（16件）
-- [世界・物品・生態系](#world)（18件）
+- [世界・物品・生態系](#world)（20件）
 - [性能・横断監査・検証運用](#audit)（14件）
 - [設定経路・数値設定・初期条件](#config)（14件）
 - [実装構造・外部連携・移行](#architecture)（15件）
-- [全体構想・計画・整理履歴](#general)（11件）
+- [全体構想・計画・整理履歴](#general)（12件）
 
 <a id="decision"></a>
 
@@ -433,6 +434,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 
 複数分野にまたがる設計地図・コンセプト・計画と、統合や公開時の記録を置く。旧文書の「現行」「完了」は当時の範囲を示す。
 
+- [RDL Game AI Lab の基礎設計と到達点（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md)
 - [Design Document Status](design/DOCUMENT_STATUS.md)
 - [2026-11-06 統合変更の整理](design/Integration_Changes_20261106.md)
 - [2026-11-23 変更整理・公開時の確認](design/LW_Change_Publication_20261123.md)
