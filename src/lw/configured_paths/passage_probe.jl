@@ -57,3 +57,15 @@ function configured_peer_passage(body_action;enabled=false)
       pairs=(((1,2),(3,4)),((1,3),(2,4)),((1,4),(2,3))),
       seed=20261009,villages=128,encounters=240)
 end
+
+# 暫定固定・左右の慣習が異なる4人組を混ぜる局所試験のみ。既定無効。
+# 交流の頻度だけを比較するため、出身を使って対面相手を組む。左右の判断は
+# configured_peer_passage と同じ。出身・多数派・相手の癖は本人へ渡さない。
+# 7回で全員と会うか、7回中1回だけ外の人と会う。120巡で後者も各30回。
+# 未統一の組のみ同じ初期状態から10倍の巡数まで延長して経過を調べる。
+# 記録は outputs/peer-passage/mixing.json。将来は実際の道での遭遇へ置換。
+function configured_peer_mixing(body_action;enabled=false)
+    enabled || return nothing
+    training=configured_peer_passage(body_action;enabled=true)
+    (;training,cycles=120,extension=10,contacts=(:all,:occasional),seed=training.seed+training.villages)
+end

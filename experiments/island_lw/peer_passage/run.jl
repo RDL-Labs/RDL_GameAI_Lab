@@ -27,7 +27,7 @@ function snapshot(actor,mode)
       passed=left.passed+right.passed,left_H=pressure("left"),right_H=pressure("right"))
 end
 
-function village(config,gap,mode,seed)
+function train_village(config,gap,mode,seed)
     # Paired controls use the same match order and one private random
     # stream per resident. No direction is assigned by name or by seed.
     schedule=Xoshiro(seed)
@@ -53,6 +53,12 @@ function village(config,gap,mode,seed)
     end
     @assert all(a->a.loop.trial===nothing && a.loop.H==0 && isempty(a.loop.credit_path) &&
                    all(node->node.reward==0,values(a.loop.methods)),actors)
+    (;actors,history)
+end
+
+function village(config,gap,mode,seed)
+    history=train_village(config,gap,mode,seed).history
+    n=config.encounters
     halfway=only(row.residents for row in history if row.t==n÷2)
     final=history[end].residents
     # Pick the more used side from the first half only. Score a tie as
