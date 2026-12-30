@@ -1,0 +1,1 @@
+[{"seed":20261009,"actor":"npc_a","trip":{"depart":36,"arrival":627,"load":3},"horizon":1800,"matched":600,"farthest":288,"back_in_village":null,"min_before_cutoff":6.164494551550381,"at_cutoff":8.270033518160426,"deposits":[{"t":628,"refs":["op:52000000:npc_a","op:144000000:npc_a","op:288000000:npc_a"]}],"steered":23,"after_cutoff":7}]

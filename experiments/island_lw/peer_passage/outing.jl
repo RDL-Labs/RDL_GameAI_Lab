@@ -3,13 +3,15 @@
 using SHA
 include("run.jl")
 include("../village_encounters.jl")
-load_outing_probe(hooks=())=load_village_probe((
+function load_outing_probe(hooks=();steering="Main.outing_turn!(a,sec,plan,yaw[a],get(social_views,a,nothing))")
+    load_village_probe((
     "if get(spec,:gradient_roll,false) && !approaching_food && basic_loop" =>
-        "Main.outing_turn!(a,sec,plan,yaw[a],get(social_views,a,nothing))\n            ",
+        steering*"\n            ",
     "sig=(phase,leg,action,get(plan,\"target\",nothing),status," =>
         "Main.outing_receipt!(sec,a,action,status,op,delivered,plan,food,w.positions[a])\n            ",
     "if island_life!==nothing && get(island_life,:observe_tick,nothing)!==nothing" =>
         "Main.outing_frame!(sec,w,previous,storage_stats[\"home_activity\"],cargo)\n        ",hooks...))
+end
 
 const OUTING_MODE=only(mode for mode in CONDITIONS if mode.practice && mode.residual)
 const outing=Ref{NamedTuple}()
@@ -46,12 +48,7 @@ end
 # World measurement only. Do not give the walker the other plan or exact
 # location. Native LW has no person collision stop. Touch is a failed pass,
 # even if the two centers are already separated again at the tick boundary.
-function passage_gap(before,after)
-    relative=after.-before
-    speed2=sum(abs2,relative)
-    t=speed2==0 ? 0. : clamp(-sum(before.*relative)/speed2,0.,1.)
-    hypot((before.+t.*relative)...)
-end
+include("encounter_metrics.jl")
 
 function outing_feedback!(state,sec,positions)
     for actor in LW.IDS
@@ -67,6 +64,11 @@ function outing_feedback!(state,sec,positions)
         travel=sec==attempt.source ? distance_between(positions[actor],before[i]) : pending.travel
         status=if iszero(travel)
             :blocked
+        elseif get(pending,:gradient,false) && (!haskey(state.near,actor) ||
+                (sec==attempt.source && hypot(r0...)<=2HUMAN_COLLISION_RADIUS))
+            # An existing overlap, lost observation or changed side cannot
+            # establish whether this lateral choice made a new contact.
+            :unknown
         elseif passage_gap(r0,r1)<=2HUMAN_COLLISION_RADIUS
             :touch
         elseif sum(r1.*axis)<=0
@@ -192,5 +194,5 @@ end
 
 if abspath(PROGRAM_FILE)==@__FILE__
     load_outing_probe()
-    outing_report(ARGS[1],get(ARGS,2,joinpath(@__DIR__,"../../../outputs/peer-passage/outing.json")))
+    Base.invokelatest(outing_report,ARGS[1],get(ARGS,2,joinpath(@__DIR__,"../../../outputs/peer-passage/outing.json")))
 end

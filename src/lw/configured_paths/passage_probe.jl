@@ -95,3 +95,20 @@ function configured_outing_peer(setting,plan,sight,heading)
     end
     peer
 end
+
+# 暫定固定・四軒村だけ。通常LWは未接続、既定無効。既存の操舵が人の
+# 接近を評価しないため、通常歩行で自分の社会視野と移動記録から得た
+# 接近損失を合成する。操舵角はρの刻み。歩幅・静止を同じ歩行の中で
+# 比べ、行き先・発動距離・左右は指定しない。時間尺度と損失は今後
+# 本人の経験から推定。記録は outputs/peer-passage/gradient.json。
+function configured_peer_gradient(body_action,radius;enabled=false)
+    enabled || return nothing
+    step=body_action.walk_distance
+    (;step,diameter=2radius,angles=(11.25,22.5,33.75,45.),paces=(1.,.5,0.),
+      loss=2step,lookahead=2.,bearing_half_bin=7.5)
+end
+
+function configured_gradient_walk(rules,plan)
+    rules!==nothing && plan["action"]=="walk" && !get(plan,"safety",false) &&
+        !any(k->haskey(plan,k),("learning_target","camp_trade_target","house_target","social_peer"))
+end

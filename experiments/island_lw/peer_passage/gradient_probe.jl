@@ -1,0 +1,175 @@
+# Included in Main with outing.jl. Only the copied day driver calls this hook.
+const gradient_rules=configured_peer_gradient(BODY_ACTION,HUMAN_COLLISION_RADIUS;enabled=true)
+const peer_observations=Dict{String,NamedTuple}()
+const peer_steps=NamedTuple[]
+function reset_gradient!()
+    empty!(peer_observations)
+    empty!(peer_steps)
+end
+
+function load_gradient_probe()
+    load_outing_probe(;steering="""
+        Main.gradient_walk!(a,sec,plan,yaw[a],get(social_views,a,nothing),
+            get(ground_receipts,a,nothing),ground_models[a]["structures"])
+        """)
+end
+
+# Positions and velocities are in the observer's (right, forward) frame.
+# A stationary peer need not have moved merely because we walked, turned
+# or crossed a quantization boundary. Only unmatched motion is extrapolated.
+function peer_estimate(p,old,receipt,rules)
+    direction=sincosd(p["angle"])
+    d=Float64(p["distance"])
+    velocity=(0.,0.)
+    if old!==nothing && receipt!==nothing
+        r=old[1]-receipt["right"]
+        f=old[2]-receipt["forward"]
+        sn,cs=sincosd(receipt["yaw"])
+        x,z=r*cs-f*sn,r*sn+f*cs
+        dist=hypot(x,z)
+        bearing=rem(atand(x,z)-p["angle"],360,RoundNearest)
+        # Nearest point of the observed band and angular bin to the old
+        # projection. A jump of band centres alone is not a speed estimate.
+        projected=clamp(dist,p["range_lower"],p["range_upper"])
+        angle=p["angle"]+clamp(bearing,-rules.bearing_half_bin,rules.bearing_half_bin)
+        dx,dz=projected.*sincosd(angle).-(x,z)
+        factor=rules.step/max(rules.step,hypot(dx,dz))
+        velocity=(factor*dx,factor*dz)
+        d=(d+projected)/2
+    end
+    (;id=p["ref"],position=d.*direction,velocity,near=p["contact"])
+end
+
+function observed_peers!(a,sight,receipt,rules)
+    old=get(peer_observations,a,nothing)
+    if sight===nothing || isempty(sight["peers"])
+        delete!(peer_observations,a)
+        return NamedTuple[]
+    end
+    now=sight["capture_us"]
+    follows=old!==nothing && receipt!==nothing && receipt["before_us"]==old.time &&
+        receipt["after_us"]==now && receipt["actor"]==a
+    tracks=[peer_estimate(p,follows ? get(old.points,p["ref"],nothing) : nothing,
+        receipt,rules) for p in sight["peers"]]
+    peer_observations[a]=(;time=now,points=Dict(t.id=>t.position for t in tracks))
+    tracks
+end
+
+# Discount the closest straight-line approach by the radial closing time.
+# There is no activation radius, cone or lookup of the peer's actual plan.
+function peer_pressure(track,step,rules)
+    x,z=track.position
+    dx,dz=step.-track.velocity
+    toward=x*dx+z*dz
+    toward>0 || return 0.
+    gap2=(x*dz-z*dx)^2/(dx^2+dz^2)
+    time=(x^2+z^2)/toward
+    rules.loss/((1+gap2/rules.diameter^2)^2*(1+(time/rules.lookahead)^2))
+end
+
+function gradient_choices(tracks,heading,span,terrain,rules)
+    # The original walk already contains the terrain correction. Charge
+    # only additional surface cost or lost road support for changing it.
+    function surface(point)
+        terrain===nothing && return 0.
+        field=LW.rho_local_potential(terrain,point,heading)
+        field.repulsion-field.road
+    end
+    intended=span.*sincosd(heading)
+    original=surface(intended)
+    function evaluate(option)
+        turn,pace=option
+        step=span*pace.*sincosd(heading+turn)
+        risk=sum(t->peer_pressure(t,step,rules),tracks;init=0.)
+        extra=max(0.,surface(step)-original)
+        field=LW.relational_transition(0.,span*pace*cosd(turn);cost=risk+extra)
+        (;field...,risk,extra)
+    end
+    straight=LW.relational_best(evaluate,((0.,pace) for pace in rules.paces))
+    lateral(sign)=LW.relational_best(evaluate,((sign*turn,pace) for turn in rules.angles
+        for pace in rules.paces if pace>0))
+    (;straight,left=lateral(-1),right=lateral(1))
+end
+
+# Keep the learned side only as a preference between useful alternatives.
+# Continue evaluating every visible step, even while a pass is in progress.
+function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules)
+    state=outing[]
+    straight=choices.straight
+    best=max(choices.left.field.expected,choices.right.field.expected)
+    best<=straight.field.expected && return straight
+    scale=span*(1-cosd(first(rules.angles)))
+    options=filter(c->choices[Symbol(c["method"])].field.expected>straight.field.expected,
+        side_candidates(side,OUTING_MODE))
+    for c in options
+        c["priority"]+=(choices[Symbol(c["method"])].field.expected-best)/scale
+    end
+    pending=get(state.pending,a,nothing)
+    if pending!==nothing
+        # Reuse a near-tie choice, not a new random draw every second.
+        key=Symbol(pending.attempt.side)
+        kept=choices[key]
+        selected=kept.field.expected>straight.field.expected &&
+            kept.field.expected+scale>=best ? kept :
+            choices.left.field.expected>choices.right.field.expected ? choices.left : choices.right
+        if pending.peer!=peer.id || selected!==kept
+            delete!(state.near,a) # no clear attribution of success to the first side
+        end
+        return selected
+    end
+    name=choose_method!(side.loop,options,sec)["method"]
+    stats=side.experience[name]
+    attempt=(;side=name,source=sec,expected=(1+stats.passed)/(2+stats.executed))
+    selected=choices[Symbol(name)]
+    state.near[a]=peer.id
+    state.pending[a]=(;peer=peer.id,attempt,axis=sincosd(yaw+heading),
+        turn=first(selected.candidate),travel=0.,gradient=true)
+    selected
+end
+
+function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures)
+    rules=gradient_rules
+    state=outing[]
+    tracks=observed_peers!(a,sight,receipt,rules)
+    if haskey(state.near,a) && !any(t->t.id==state.near[a],tracks)
+        delete!(state.near,a)
+    end
+    isempty(tracks) && return
+    configured_gradient_walk(rules,plan) || return
+    heading=get(plan,"approach_angle",LW.ANGLES[plan["direction"]+1])
+    span=min(rules.step,get(plan,"approach_span",rules.step))
+    span>0 || return
+    intended=span.*sincosd(heading)
+    pressures=[peer_pressure(t,intended,rules) for t in tracks]
+    risk=sum(pressures)
+    peer=tracks[argmax(pressures)]
+    terrain=if haskey(plan,"rho_source") && structures!==nothing
+        LW.rho_local_field(structures["observation"];span)
+    end
+    if risk>0
+        choices=gradient_choices(tracks,heading,span,terrain,rules)
+        selected=gradient_choice!(a,sec,choices,state.people[a].side,span,heading,yaw,peer,rules)
+        turn,pace=selected.candidate
+        turn!=0 && (plan["approach_angle"]=heading+turn)
+        pace!=1 && (plan["approach_span"]=span*pace)
+        remaining=selected.field.risk
+    else
+        turn,pace,remaining=0.,1.,0.
+    end
+    push!(peer_steps,(;a,t=sec+1,turn,pace,risk,remaining,near=peer.near,
+        multiple=length(tracks)>1,velocity=any(t->hypot(t.velocity...)>0,tracks)))
+end
+
+function gradient_summary(positions)
+    changed=[s for s in peer_steps if s.turn!=0 || s.pace!=1]
+    moved(s)=begin
+        i=findfirst(==(s.a),LW.IDS)
+        positions[s.t][i]!=positions[s.t+1][i]
+    end
+    (;visible=length(peer_steps),closing=count(s->s.risk>0,peer_steps),
+        changed=length(changed),outside=count(s->!s.near,changed),
+        multiple=count(s->s.multiple,changed),moving_estimate=count(s->s.velocity,changed),
+        half=count(s->s.pace==.5,changed),hold=count(s->s.pace==0,changed),
+        blocked=count(s->s.pace>0 && !moved(s),changed),
+        left=count(s->s.turn<0,changed),right=count(s->s.turn>0,changed))
+end

@@ -171,3 +171,50 @@ julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=n
 julia --startup-file=no --project=. -O0 --inline=no experiments/island_lw/peer_passage/check_contacts.jl outputs/peer-passage/contact_frames.json
 node experiments/island_lw/peer_passage/plot_contacts.cjs
 ```
+
+<a id="gradient"></a>
+## 視認時から人への接近の見込みを歩行に合成する
+
+2026-12-30。[上の探索試験](#outing)と同じ地区、同じ4人、玄関から空手で開始。6シードの各600秒を比較した。**接触場面は21から16へ減った。帰還は600秒内に29/30回、残る1回も627秒に成立した。** [集計と個人別記録](gradient.json)。
+
+![シードごとの実接触と帰還・荷下ろし比較](gradient.png)
+
+| 冒頭600秒の合計 | 近くで一歩だけ補正 | 視認時から接近を評価 |
+|---|---:|---:|
+| 全組の接触場面 | 21 | 16 |
+| 開始時に両者が動いた／片方だけ動いた | 11／10 | 10／6 |
+| 接触があった延べ組秒 | 73 | 37 |
+| 最長の連続接触区間（秒単位） | 25 | 7 |
+| 左右の試行で本人が接触を記録した回数 | 13 | 14 |
+| 探索から帰還 | 27/27 | 29/30 |
+| 食料を持って帰還／空手で帰還 | 24／3 | 22／7 |
+| 採取／荷下ろし | 60／37個 | 57／31個 |
+| 荷下ろしした人数 | 24/24 | 22/24 |
+
+接触は3シードで減少、1シードで同数、2シードで増加。延べ組秒の差36のうち22はseed 20261010の差で、旧方式に25秒の連続接触があった。このシードを除いても延べ組秒は47から33へ減った。行動と経路自体が変わるので、同じ出会いに限った回避率や長期の採取効率は分からない。
+
+**以前の13判定との違い。** [全組の集計](encounter_metrics.jl)は、視認・判断の有無にかかわらず全6組、全600秒の軌跡を使う。同じ1秒内の相対移動の線分上で中心間距離が0.4 LW以下になれば1組秒と数える。秒の途中だけの接触も含むので、実際に重なった時間の積算値とは異なる。秒境界で接触したままなら同一場面、いったん離れれば別場面。左右を選んだ側の記録は、同一場面の両者分をまとめると旧12場面、新11場面を捉えた。左右試行の回数と評価条件が違うため、本人の記録だけでは接触頻度を比較できない。
+
+**唯一の未帰還。** [seed 20261009のAを延長](gradient_follow.json)した。36秒に広場を出て、288秒に最遠点に達した。そこから600秒までの拠点への最接近は6.164 LWで、広場の半径6 LWの少し外。600秒には8.270 LW離れていた。627秒に3個を持って帰還し、628秒に53、145、289秒の採取物を荷下ろしした。延長時の冒頭600秒の位置・行動・観測は再生時と一致した。表と図に延長分は含めていない。
+
+### 歩行と学習の変更点
+
+1. [局所実験用の操舵](gradient_probe.jl)は、通常の目標・地形から選んだ歩行を基準に、視認した各人の方角・距離帯から接近を見積もる。連続観測時は直前の相対位置から自分の移動と旋回を除き、今回の見え方と両立しない分だけを相手の動きと見込む。初見や観測が途切れた後は相手の速度をゼロと仮定する。相手の正確な座標・目的・次の歩行は使わない。
+2. 各歩行案の相対速度で距離が縮まる場合、直線的に動いたときの最短距離を g、今の距離を接近速度で割った時間を T とする。身体直径 D、時間尺度 τ、損失尺度 L に対し、各人の反発を `L / ((1 + (g/D)^2)^2 × (1 + (T/τ)^2))` とした。前進量から全員分の反発と、元の歩行に比べて増える地形の費用を引く。視認したときから評価し、遠ければ実際に進路を変えないこともある。
+3. そのまま進む案を上回る側があるとき、左右ごとの案に、これまでの実行経験とHを加味する。同じ相手への通過途中でも毎歩見直し、小差なら前の選択を保つ。接触済みの状態からの離脱、見失い、側や対象の変更は最初の側の成否を保留した。以前の判定条件も同時に変わっているため、接触の変化を反発の式だけの効果と解釈できない。
+4. 視認のある対象歩行2,483回中、進路または歩幅を変更したのは603回。主な反発源が以前の1.25 LW圏外だった変更は468回。複数人が見えていた変更は388回。左280回、右322回、足を止めたのは1回、半歩は0回。変更後に動こうとして動けなかったのは1回。ここでの変更数は歩行計画の数で、出会いの数とは異なる。
+
+[暫定設定](../../../src/lw/configured_paths/passage_probe.jl)の `configured_peer_gradient` は通常LWでは未接続・既定無効。既存の操舵で扱っていない人の接近を比較するため、実験コピーの通常歩行だけで[角度・歩幅・接近損失の尺度](../../../docs/design/LW_Parameter_Catalog.md)を仮置きした。走行、安全対応、自宅・相手などへの専用接近は従来どおり。歩幅ゼロも歩行1操作分を消費し、休息にはならない。人同士の接触による強制停止はない。今後は本人の通過経験から時間と損失の尺度を見積もる。通常LWへの採用は保留。
+
+### 再現
+
+Julia 1.13.1。前回の有効側を再実行して冒頭240秒の位置・行動・観測のハッシュ、600秒の個人別記録の一致を検査してから、同じ入力で新方式を実行する。両条件の集計を生成後、必要なら未帰還の試行だけ1,800秒まで追う。
+
+```text
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/peer_passage/gradient_compare.jl berries-ordinary/input.json turn
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/peer_passage/gradient_compare.jl berries-ordinary/input.json gradient
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/peer_passage/follow_gradient.jl berries-ordinary/input.json
+julia --startup-file=no --project=. -O0 --inline=no experiments/island_lw/peer_passage/check_gradient.jl outputs/peer-passage/gradient.json
+julia --startup-file=no --project=. -O0 --inline=no experiments/island_lw/peer_passage/check_encounter_metrics.jl
+node experiments/island_lw/peer_passage/plot_gradient.cjs
+```
