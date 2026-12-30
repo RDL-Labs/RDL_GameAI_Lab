@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花をよけて歩く？　四軒村の視覚実験</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  color-scheme:light;
+  --ink:#253f34; --muted:#546c59; --line:#dbe3d0; --leaf:#276647;
+  --paper:#fffcf2; --rust:#9e4926;
+  font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+}
+body {
+  margin:0; color:var(--ink); background:radial-gradient(ellipse at 15% 0%,#fcf6df,transparent 60%),#e8eddd;
+  min-height:100vh; font-size:14px; line-height:1.55; font-variant-numeric:tabular-nums;
+}
+main { width:min(1130px,95%); margin:auto; padding:24px 0 16px }
+header,.heading,.switch,.options,.legend,.total,.trial,.plot-head { display:flex; align-items:center }
+header,.heading,.total,.plot-head { justify-content:space-between; gap:12px }
+header { margin:0 3px 18px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(25px,3vw,34px); letter-spacing:.035em; line-height:1.35 }
+h2 { font-size:17px; letter-spacing:.03em }
+.kicker { color:var(--leaf); font-size:12px; font-weight:bold; letter-spacing:.11em; margin-bottom:4px }
+.trial { gap:12px }
+.trial>span,.minor,footer { font-size:12px; color:var(--muted) }
+.switch,.options { padding:4px; gap:4px; background:#dfe6d4; border-radius:14px }
+button { border:none; background:none; color:inherit; font:inherit; cursor:pointer }
+.switch button,.options button { border-radius:11px; padding:8px 15px; font-weight:700 }
+button:hover { background:#fff9e9 }
+button[aria-pressed="true"] { background:var(--leaf); color:#fffdf3; box-shadow:0 2px 4px #28523d20 }
+button:focus-visible { outline:3px solid #d7852a; outline-offset:2px }
+.layout { display:grid; grid-template-columns:36% 1fr; gap:16px; align-items:stretch }
+section { background:var(--paper); border:1px solid #d4ddc6; border-radius:21px; box-shadow:0 4px 16px #5260400a }
+.map { padding:16px; display:flex; flex-direction:column }
+.plot-head { padding:0 3px 8px }
+#field { display:block; width:100%; height:524px; min-height:0 }
+.legend { flex-wrap:wrap; justify-content:center; gap:5px 16px; font-size:12px; color:var(--muted); margin:7px 0 5px }
+.legend span { display:inline-flex; align-items:center; gap:5px }
+.legend i { display:inline-block; width:11px; height:11px; border-radius:50%; border:1px solid #5c7858; background:white }
+.legend .stem { background:#b25428; border:2px solid #fff4d4; outline:1px solid #ad5127 }
+.legend .line { background:#33865d; border:none; border-radius:3px; width:16px; height:4px }
+.map p { text-align:center; font-size:12px; color:var(--muted) }
+.side { display:grid; gap:14px; grid-template-rows:auto 1fr; min-width:0 }
+.intro { display:grid; grid-template-columns:53% 1fr; gap:20px; align-items:center; padding:19px }
+.photo img { display:block; width:100%; aspect-ratio:2; border-radius:12px; image-rendering:pixelated; object-fit:contain; background:#e7ecd9 }
+.photo p { padding-top:7px }
+.explain p { font-size:13px; margin-top:8px; line-height:1.75 }
+.explain strong { color:var(--rust) }
+.report { padding:18px 22px 16px; display:flex; flex-direction:column; gap:10px }
+.heading .minor { text-align:right }
+.options { background:#eef0e4 }
+.options button { flex:1; padding:7px 4px; font-size:14px }
+.paths { display:grid; gap:4px }
+.cols { display:grid; grid-template-columns:44px minmax(100px,1fr) 76px 70px 80px 78px; align-items:center; gap:8px; text-align:center }
+.labels { font-size:12px; color:var(--muted); padding:0 10px 2px }
+.labels span:nth-child(2) { text-align:left }
+.row { min-height:45px; padding:8px 10px; background:#f7f6eb; border-radius:10px }
+.row.best { background:#e3efdb }
+.row b { text-align:left; font-size:14px }
+.chance { display:grid; align-items:center; gap:8px; grid-template-columns:1fr 65px; text-align:right; font-size:16px; font-weight:bold }
+.chance div { height:10px; background:#dfe4d7; border-radius:8px; overflow:hidden }
+.chance i { display:block; height:100%; background:#849587; border-radius:8px }
+.best .chance i { background:#2a7a4f }
+.actual { border-radius:16px; justify-self:center; padding:2px 10px; font-size:13px; color:#38684a; background:#e1ebd9; font-weight:bold }
+.hit { color:var(--rust); background:#f9e4ce }
+.total { padding:10px 15px; margin-top:auto; background:#204d39; color:#fffef0; border-radius:14px }
+.total b { font-size:15px }
+.total small { display:block; color:#d4e5ce; font-size:12px }
+.total output { font-size:30px; line-height:1.1; font-weight:700; color:#fff0af; white-space:nowrap }
+footer { margin:12px 5px 0 }
+@media(max-width:960px) {
+  .intro { gap:12px; grid-template-columns:49% 1fr }
+  .cols { grid-template-columns:36px minmax(60px,1fr) 61px 56px 58px 61px; gap:4px }
+  .report { padding:15px }
+  .layout { grid-template-columns:37% 1fr; gap:10px }
+  .map { padding:12px }
+  .trial { gap:5px }
+  .switch button { padding:8px 10px }
+}
+@media(max-width:780px) {
+  main { width:min(96%,590px); padding:16px 0 }
+  header { flex-wrap:wrap }
+  .layout { display:flex; flex-direction:column }
+  .side { display:contents }
+  .intro { order:-2 }
+  .report { order:-1 }
+  .options button { font-size:13px }
+  .cols { grid-template-columns:33px minmax(48px,1fr) 45px 44px 45px 46px }
+  .chance { grid-template-columns:1fr 55px; gap:2px; font-size:14px }
+  .report { padding:12px }
+  .total { padding:9px 10px }
+  .total output { font-size:23px }
+  .actual { padding:2px 5px }
+  .trial { flex-wrap:wrap }
+  .intro { padding:14px }
+  .explain p { line-height:1.6 }
+}
+@media(max-width:480px) {
+  .intro { grid-template-columns:1fr }
+  .chance div { display:none }
+  .chance { display:block }
+  .cols { font-size:12px; gap:1px }
+  .labels { font-size:11px }
+  .labels,.row { padding-left:6px; padding-right:6px }
+  .heading { flex-wrap:wrap; gap:2px 10px }
+  .total small { font-size:11px }
+  .total b { font-size:13px }
+}
+</style>
+<main>
+  <header>
+    <div>
+      <div class="kicker">四軒村　／　Bの帰路　03秒　・　仮説比較</div>
+      <h1>花をよけて歩く？</h1>
+    </div>
+    <div class="trial">
+      <span>向かう先</span>
+      <div class="switch" id="angles" role="group" aria-label="目標の向き"></div>
+    </div>
+  </header>
+  <div class="layout">
+    <section class="map">
+      <div class="plot-head"><h2>足元の見取り図</h2><span class="minor">上が正面　単位は描画座標</span></div>
+      <svg id="field" viewBox="0 0 370 524" role="img" aria-label="Bを起点にした3経路と、画像から推定した花びら、実際の茎の位置"></svg>
+      <div class="legend">
+        <span><i></i>推定した花びら</span><span><i class="stem"></i>検算用の茎</span>
+        <span><i class="line"></i>最有力の経路</span>
+      </div>
+      <p>緑の帯は足が通る範囲の近似（左右に各0.236）。</p>
+    </section>
+    <div class="side">
+      <section class="intro">
+        <div class="photo">
+          <img src="__B3_PNG__" alt="記録の3秒目、広場へ向かう住人Bの視点">
+          <p class="minor">住人Bの目線　／　両条件で同じ画像を使用</p>
+        </div>
+        <div class="explain">
+          <h2>白い花が見えたら</h2>
+          <p>画像から花びらの位置を見積もり、花に触れそうな経路をどれだけ避けるか比べます。</p>
+          <p><strong>実際の茎の位置</strong>は、経路を評価した後の答え合わせにだけ使います。</p>
+        </div>
+      </section>
+      <section class="report">
+        <div class="heading"><h2>花との関係拘束</h2><span class="minor">強いほど花を壊す損失が大きくなります</span></div>
+        <div class="options" id="bonds" role="group" aria-label="花をよける拘束の強さ"></div>
+        <div class="paths" id="paths" aria-live="polite"></div>
+        <p class="minor"><span id="distance"></span>。通行抵抗と損失は歩行距離に換算。茎は検算用です。</p>
+        <div class="total">
+          <div><b>茎に触れる経路を選ぶ確率</b><small id="change"></small></div>
+          <output id="risk" aria-live="polite"></output>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer>同じ場面で目標の向きと拘束の強さを変えた局所試験です。選択確率は計算値で、住人が歩いた回数や花が傷んだ割合を示すものではありません。</footer>
+</main>
+<script>
+'use strict';
+const report=__RESULT_JSON__;
+const el=id=>document.getElementById(id);
+const names=['左','直進','右'];
+const pct=value=>(100*value).toFixed(1)+'%';
+let trial=report.scenarios[0], bond=1;
+function tabs(id,items,label,choose){
+  const buttons=items.map(item=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label(item);
+    button.onclick=()=>{choose(item); redraw();};
+    el(id).append(button);
+    return button;
+  });
+  return index=>buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+}
+const angleSelected=tabs('angles',report.scenarios,s=>s.angle===0?'記録の方向':'右に'+s.angle+'°',s=>{trial=s;});
+const weights=trial.rows.map(row=>row.bond);
+const bondSelected=tabs('bonds',weights,n=>n===0?'0　なし':String(n),n=>{bond=n;});
+
+function plot(best){
+  const scale=86, x=u=>185+scale*u, y=v=>475-scale*v;
+  const point=([u,v])=>x(u)+','+y(v);
+  let svg='<rect width="370" height="524" rx="15" fill="#eaf0dc"/>';
+  for(let z=0;z<=5;z++){
+    svg+='<path d="M28 '+y(z)+'H351" stroke="#cfd9bf"/><text x="15" y="'+(y(z)+4)+'" fill="#5a725a" font-size="12" text-anchor="middle">'+z+'</text>';
+  }
+  for(const u of [-1,0,1]){
+    svg+='<path d="M'+x(u)+' 14V490" stroke="#bccca9" stroke-dasharray="3 5"/>';
+  }
+  svg+='<text x="99" y="506" text-anchor="middle" font-size="12" fill="#587054">左</text><text x="271" y="506" text-anchor="middle" font-size="12" fill="#587054">右</text>';
+  const line=(i,style)=>'<polyline points="'+trial.paths[i].points.map(point).join(' ')+'" stroke-linecap="round" stroke-linejoin="round" fill="none" '+style+'/>';
+  svg+=line(best,'stroke="#52915e" stroke-opacity=".23" stroke-width="'+2*report.rules.foot_half*scale+'"');
+  trial.paths.forEach((path,i)=>{
+    if(i!==best)svg+=line(i,'stroke="#5d7166" stroke-dasharray="5 6" stroke-width="2.1"');
+  });
+  svg+=line(best,'stroke="#206743" stroke-width="3.6"');
+  for(const [u,v] of report.petals){
+    svg+='<circle cx="'+x(u)+'" cy="'+y(v)+'" r="2.6" fill="white" stroke="#65845a" stroke-width=".65"/>';
+  }
+  for(const [u,v,r] of report.stems){
+    svg+='<circle cx="'+x(u)+'" cy="'+y(v)+'" r="'+(scale*r+1.4)+'" fill="#fff5d6"/><circle cx="'+x(u)+'" cy="'+y(v)+'" r="'+scale*r+'" fill="#ad5026"/>';
+  }
+  const [u,v]=trial.paths[1].points.at(-1);
+  svg+='<circle cx="'+x(u)+'" cy="'+y(v)+'" r="6" fill="#e7a141" stroke="#7a461d" stroke-width="1.5"/><text x="'+x(u)+'" y="'+(y(v)-13)+'" fill="#6b411f" text-anchor="middle" font-weight="bold" font-size="13">目標</text>';
+  svg+='<circle cx="185" cy="475" r="14" fill="#204d39" stroke="#fffdf0" stroke-width="2"/><text x="185" y="480" fill="#fffdf0" text-anchor="middle" font-weight="bold">B</text>';
+  el('field').innerHTML=svg;
+}
+function redraw(){
+  const row=trial.rows.find(item=>item.bond===bond);
+  const best=row.probabilities.indexOf(Math.max(...row.probabilities));
+  angleSelected(report.scenarios.indexOf(trial));
+  bondSelected(weights.indexOf(bond));
+  const heading='<div class="cols labels"><span>経路</span><span>選ぶ確率</span><span>接触見込</span><span>通行抵抗</span><span>損失見込</span><span>茎の接触</span></div>';
+  el('paths').innerHTML=heading+trial.paths.map((path,i)=>{
+    const value=row.probabilities[i];
+    return '<div class="cols row'+(best===i?' best':'')+'"><b>'+names[i]+'</b>'+
+      '<div class="chance"><div><i style="width:'+pct(value)+'"></i></div>'+pct(value)+'</div>'+
+      '<span>'+path.contact.toFixed(3)+'</span>'+
+      '<span>'+row.estimates[i].drag.toFixed(3)+'</span><span>'+row.estimates[i].damage.toFixed(3)+'</span>'+
+      '<span class="actual'+(path.hit?' hit':'')+'">'+(path.hit?path.hit+'本':'なし')+'</span></div>';
+  }).join('');
+  el('risk').textContent=pct(row.hit_rate);
+  const before=trial.rows.find(item=>item.bond===0).hit_rate;
+  const delta=(100*(row.hit_rate-before)).toFixed(1);
+  el('change').textContent='拘束なし '+pct(before)+' から '+(Number(delta)>0?'+':'')+delta+' ポイント';
+  el('distance').textContent='直進 '+trial.paths[1].length.toFixed(2)+' ／ 迂回 '+trial.paths[0].length.toFixed(2);
+  plot(best);
+}
+redraw();
+</script>
+</html>

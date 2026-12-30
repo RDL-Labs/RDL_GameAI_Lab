@@ -1,6 +1,6 @@
 // Detailed village overlay on the day 435 district. The local shore and
 // resource positions now use the same coordinates as the recorded walkers.
-function buildIsland(T, kit, homes) {
+function buildIsland(T, kit, homes, onFlower) {
   const {scene, rand, group, mesh, ball, beam} = kit;
   const range=(a,b)=>a+(b-a)*rand();
   const pick=arr=>arr[Math.floor(rand()*arr.length)];
@@ -163,6 +163,8 @@ function buildIsland(T, kit, homes) {
         }
         bud(detail,leaf,0xfb911c,u,h+.03,v,.065);
         bud(detail,leaf,0x48862d,u,h/2,v,.032,h/2,.028);
+        // Optional local verification of stems before the geometry is merged.
+        onFlower?.({x:u,z:v,height:h,radius:.032});
       }
     }else if(r<.088){
       const s=range(.05,.23);

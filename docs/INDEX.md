@@ -434,6 +434,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 
 複数分野にまたがる設計地図・コンセプト・計画と、統合や公開時の記録を置く。旧文書の「現行」「完了」は当時の範囲を示す。
 
+- [四軒村の住人視点と花を踏む損失の比較（Bの帰路3秒目）](../experiments/island_lw/flower_passage/README.md)
 - [ゲームの世界観案　季節の島に暮らす、小さな村（2026-12-30）](design/RDL_GameAI_Village_World_20261230.md)
 - [RDL Game AI Lab の基礎設計と到達点（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md)
 - [Design Document Status](design/DOCUMENT_STATUS.md)

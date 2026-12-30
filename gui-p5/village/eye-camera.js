@@ -1,11 +1,11 @@
 // Local, frozen replay. The actual village meshes and lights are shared with
 // the overhead viewer. No labels, transparency aid, or second drawing pass.
-function villageEyeCamera(T){
+function villageEyeCamera(T,onFlower){
   const probe=villageEyeProbe, lens=probe.optics;
   const renderer=new T.WebGLRenderer({antialias:false});
   if(!renderer.capabilities.isWebGL2&&!renderer.extensions.has('WEBGL_depth_texture'))
     throw Error('このブラウザは深度テクスチャを取得できません。');
-  const {scene,people,kit,homes,shade,landscape,updateProps,ember}=createVillageStage(T,renderer);
+  const {scene,people,kit,homes,shade,landscape,updateProps,ember}=createVillageStage(T,renderer,onFlower);
   const visitor=visitorState(T,kit,homes,shade,landscape.trees);
   const tracks={doors:villageTrack(villageRecording),return:villageTrack(villageReturnRecording)};
   const camera=new T.PerspectiveCamera(probe.verticalDegrees,lens.aspect,lens.near,lens.far);
