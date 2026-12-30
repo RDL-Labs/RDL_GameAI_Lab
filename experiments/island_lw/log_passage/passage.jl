@@ -68,21 +68,25 @@ function observe_barrier(pixels,radius,goal)
      samples=length(cluster),columns=length(depths))
 end
 
-function route_estimate(key,points,energy,seconds,success,span,multiplier,difficulty)
+function route_estimate(key,points,energy,seconds,success,span,multiplier,difficulty,transition=nothing)
     distance=sum(hypot(b[1]-a[1],b[2]-a[2]) for (a,b) in zip(points,Iterators.drop(points,1)))
+    change=transition===nothing ? nothing : transition(key,points)
+    costs=change===nothing ? (energy=energy,time=TEST.seconds_price*seconds) :
+        (energy=energy,time=TEST.seconds_price*seconds,transition=change.cost)
     # Whole segment to the same destination. If an attempt fails, the same
     # span is still outstanding. Price the missing progress at ordinary pace
     # as a lower bound; no free completion, injury penalty or prescribed retry.
     missing=span*(1+TEST.seconds_price)
     model=OutcomeForecast("B",5_000_000,TEST.horizon,:walk_equivalent,
         (OutcomeBranch(:passed,success),OutcomeBranch(:short,1-success;losses=(progress=missing,)));
-        costs=(energy=energy,time=TEST.seconds_price*seconds))
+        costs)
     value=outcome_value(model)
-    (;key,points,distance,energy,seconds,success,span,multiplier,difficulty,
-     progress_loss=value.loss,score=value.net)
+    route=(;key,points,distance,energy,seconds,success,span,multiplier,difficulty,
+           progress_loss=value.loss,score=value.net)
+    change===nothing ? route : (;route...,change,total_energy=energy+change.cost)
 end
 
-function over_estimate(mode,obstacle,stature,goal,energy_enabled)
+function over_estimate(mode,obstacle,stature,goal,energy_enabled,transition=nothing)
     span=obstacle.depth+2*TEST.foot_half_length
     # Relative lift and required horizontal clearance both increase difficulty.
     # No special height interval selects a particular action.
@@ -94,10 +98,10 @@ function over_estimate(mode,obstacle,stature,goal,energy_enabled)
     # charge for the crossed part. This local model has no per-tick intensity cap.
     energy=goal+span*(multiplier-1)
     seconds=goal+span*mode.delay*difficulty
-    route_estimate(mode.key,[(0.,0.),(0.,goal)],energy,seconds,success,span,multiplier,difficulty)
+    route_estimate(mode.key,[(0.,0.),(0.,goal)],energy,seconds,success,span,multiplier,difficulty,transition)
 end
 
-function around_estimate(side,obstacle,radius,goal)
+function around_estimate(side,obstacle,radius,goal,transition=nothing)
     # Corners of the observed footprint padded for this body's width and the
     # same lateral uncertainty used in B's previous walking probe.
     pad=radius+TEST.margin
@@ -106,15 +110,15 @@ function around_estimate(side,obstacle,radius,goal)
     0<z1<z2<goal || throw(ArgumentError("no room for this local detour"))
     points=[(0.,0.),(x,z1),(x,z2),(0.,goal)]
     distance=hypot(x,z1)+(z2-z1)+hypot(x,goal-z2)
-    route_estimate(side,points,distance,distance,1.,0.,1.,0.)
+    route_estimate(side,points,distance,distance,1.,0.,1.,0.,transition)
 end
 
 function compare_passage(obstacle,radius,label;stature=TEST.body_height,
-                         goal=TEST.goal,energy_enabled=true)
+                         goal=TEST.goal,energy_enabled=true,transition=nothing)
     obstacle===nothing && return nothing
     stature>0 && obstacle.height>0 && obstacle.depth>0 || throw(ArgumentError("invalid dimensions"))
-    estimates=[over_estimate(m,obstacle,stature,goal,energy_enabled) for m in TEST.modes]
-    append!(estimates,[around_estimate(side,obstacle,radius,goal) for side in ("left","right")])
+    estimates=[over_estimate(m,obstacle,stature,goal,energy_enabled,transition) for m in TEST.modes]
+    append!(estimates,[around_estimate(side,obstacle,radius,goal,transition) for side in ("left","right")])
     loop=BasicLoop("walk_segment";probabilistic=true,seed=TEST.seed)
     candidates=[D("method"=>e.key,"question"=>"walk_segment","priority"=>e.score) for e in estimates]
     # Compare the best prospect of crossing with the best prospect of walking
