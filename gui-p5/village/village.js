@@ -4,12 +4,6 @@
   const T=window.THREE;
   const canvas=$('world');
   const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
-  const homes=[
-    {id:'A',x:-6.8,z:-4.0,color:0x3970a3,fur:'クリーム',accent:'#b54430'},
-    {id:'B',x:-5.6,z: 5.6,color:0x478453,fur:'すみ色',accent:'#5d546a'},
-    {id:'C',x: 6.8,z:-3.6,color:0xd35339,fur:'薄茶',accent:'#477c50'},
-    {id:'D',x: 5.6,z: 5.6,color:0x87539c,fur:'みかん色',accent:'#ad6825'}
-  ];
   const labels={show_fish:'魚を見せる',cheer:'喜ぶ',pottery:'土いじり',basket:'籠を運ぶ',
     walk:'歩く',rest:'休む',scan:'見回す',pickup:'拾う',eat:'食べる',give:'渡す',deposit:'荷下ろし',inactive:'行動記録なし'};
   const records={doors:villageRecording,return:villageReturnRecording};
@@ -23,64 +17,19 @@
     $('startup').textContent='3D表示にはWebGLが必要です。ブラウザのグラフィック アクセラレータを有効にしてください。';
     return;
   }
-  renderer.outputColorSpace=T.SRGBColorSpace;
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=T.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate=false;
-  const scene=new T.Scene();
-  scene.background=new T.Color(0x43bfd1);
+  const {scene,homes,sky,sun,fill,ember,kit,landscape,cabins,updateProps,shade,people}=createVillageStage(T,renderer);
   const camera=new T.OrthographicCamera(-10,10,6,-6,.1,160);
-  const sky=new T.HemisphereLight(0xfff5df,0xe4b187,1.86);
-  const sun=new T.DirectionalLight(0xffebbf,2.3);
-  const fill=new T.DirectionalLight(0xfff3e0,.58);
-  fill.position.set(4,6,9);
-  sun.position.set(-9,14,-5);
-  sun.castShadow=true;
-  Object.assign(sun.shadow.camera,{left:-15,right:15,bottom:-15,top:15,near:.3,far:45});
-  sun.shadow.mapSize.set(2048,2048);
-  sun.shadow.bias=-.00035;
-  sun.shadow.normalBias=.024;
-  const ember=new T.PointLight(0xff8833,2.9,5,1.6);
-  ember.position.set(0,.85,.46);
-  scene.add(sky,sun,fill,ember);
-  for(const light of [sky,sun,fill,ember])light.layers.enable(1);
-  const kit=villageKit(T,scene,742);
-  const landscape=buildIsland(T,kit,homes);
-  const huts=kit.group(scene);
-  buildHuts(T,{...kit,scene:huts},homes);
-  const cabins=huts.children.map(h=>bakeVillage(T,h));
-  const props=kit.group(scene);
-  const updateProps=buildProps(T,{...kit,scene:props});
-  bakeVillage(T,props);
-  // Contact shadows move with the residents; the more expensive sun shadow
-  // only needs to be rendered once for the static village.
-  const smudge=document.createElement('canvas');
-  smudge.width=smudge.height=128;
-  const ctx=smudge.getContext('2d');
-  const radial=ctx.createRadialGradient(64,64,3,64,64,63);
-  radial.addColorStop(0,'#411c0de0');radial.addColorStop(.6,'#51331e60');radial.addColorStop(1,'#65432100');
-  ctx.fillStyle=radial;ctx.fillRect(0,0,128,128);
-  const shadowMap=new T.CanvasTexture(smudge);
-  shadowMap.colorSpace=T.SRGBColorSpace;
-  const shade=new T.MeshBasicMaterial({map:shadowMap,transparent:true,opacity:.69,depthWrite:false});
-  const people=homes.map((home,i)=>{
-    const actor=makeResident(T,kit,i);
-    actor.root.traverse(n=>n.castShadow=false);
-    const shadow=new T.Mesh(new T.PlaneGeometry(1.92,1.5),shade);
-    shadow.rotation.x=-Math.PI/2;
-    scene.add(shadow);
+  people.forEach(p=>{
     const name=document.createElement('span');
-    name.className='marker';name.style.background=home.accent;
+    name.className='marker';name.style.background=p.home.accent;
     $('markers').append(name);
-    return {...actor,shadow,name,home};
+    p.name=name;
   });
-  renderer.shadowMap.needsUpdate=true;
   const visitor=visitorState(T,kit,homes,shade,landscape.trees);
   visitor.actor.root.traverse(n=>n.layers.set(1));
   let trackVisitor=false;
   const travelParty=[visitor.actor];
   // Refresh sunlight only after the camera crosses a local shadow tile.
-  scene.add(sun.target);
   let lightX=0,lightZ=0;
 
   let replay=false,paused=false,elapsed=0,cursor=0,rate=1;

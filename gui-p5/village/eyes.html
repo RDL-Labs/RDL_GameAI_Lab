@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>住人の目線｜海辺の四軒村</title>
+  <link rel="stylesheet" href="eyes.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="21" cy="21" r="21" fill="#205d52"/>
+        <path d="M7 22 Q21 4 35 22 Q21 39 7 22" fill="#fff5d7"/>
+        <circle cx="21" cy="22" r="7.5" fill="#e5a545"/><circle cx="22" cy="21" r="4" fill="#183e36"/>
+        <circle cx="24" cy="19" r="1.7" fill="#fff"/><path d="M21 12 Q14 13 13 7 Q20 6 21 12 Q22 5 29 6 Q28 12 21 12" fill="#add88b"/>
+      </svg>
+      <div><small>海辺の四軒村　/　島 435日目</small><h1>住人の目線</h1></div>
+    </div>
+    <nav aria-label="観測する場面">
+      <button id="prev" aria-label="前の場面">‹</button>
+      <select id="scene" aria-label="住人と時刻"></select>
+      <button id="next" aria-label="次の場面">›</button>
+    </nav>
+  </header>
+  <p id="state" role="status">村を描画しています…</p>
+  <section id="observations" hidden>
+    <div class="bar">
+      <h2 id="caption"></h2>
+      <div class="tabs" aria-label="測る高さ">
+        <button id="full" aria-pressed="true">足元から</button>
+        <button id="tall" aria-pressed="false">腰から上</button>
+      </div>
+    </div>
+    <div id="cards"></div>
+    <div class="legend">
+      <span>深度　近い <i></i> 遠い　<span class="unknown"></span> 測定外</span>
+      <span>下段は左36°〜右36°の13方向。数字は手前の物までの余地、– は範囲内に検出なし。</span>
+    </div>
+    <section class="report">
+      <div><h2>移動の手掛かり</h2><p id="totals"></p>
+        <div class="table"><table>
+          <thead><tr><th>解像度</th><th>画像一致</th><th>見落とし</th><th>距離誤差</th><th>散策一致</th><th>余分な検出</th></tr></thead>
+          <tbody id="scores"></tbody>
+        </table></div>
+      </div>
+      <figure><canvas id="ref" width="512" height="256" aria-label="照合用の画像"></canvas>
+        <figcaption>照合用　512 × 256　<span id="trial"></span></figcaption>
+      </figure>
+    </section>
+    <details id="walk">
+      <summary>Bの歩行を3・5・7秒で見比べる</summary>
+      <section id="steps">
+        <div class="sequenceTop"><div><small>海辺の四軒村　/　島 435日目</small><h2>焚き火に近づく住人 B の目線</h2></div><span>帰還の記録　・　水平視野 100°</span></div>
+        <div id="sheets"></div>
+        <p>同じ時刻の視点を、各解像度で直接描画。移動方向は直前の歩行から推定。</p>
+      </section>
+    </details>
+    <details>
+      <summary>この測定で分かること</summary>
+      <p>直進中の記録から両目の中点にカメラを置き、直前の変位から向きを推定。水平視野100°、俯角10°で同じ瞬間を解像度ごとに描画しました。色画像の下は、描画時に取得した深度です。色から推定した距離ではありません。測定の上下限に張り付いた点は距離不明です。画像を押すと元の大きさで保存できます。</p>
+      <p>前方5描画単位を幅0.68で進むと仮定し、深度から復元した点に初めて触れるまでの距離を計算します。足元からは高さ0.32〜1.6、腰から上は0.8〜1.6を集計。写っていない場所や遠方が安全かは分かりません。</p>
+      <p>画像一致は照合用の画像と検出の有無が同じ方向数。距離誤差は全方向の絶対差の平均で、検出なしは5として集計します。散策一致は旅人の直進時の当たり判定との比較。余分な検出は旅人が通れる方向で手前の物を検出した回数です。草花・椅子・住人など、見えても旅人を遮らない物があります。</p>
+      <p>橙色は指定した色域の面積です。火や果実の識別はしていません。観察用の図と比較結果はLWの住人の判断・記憶・移動には使われません。</p>
+    </details>
+    <footer><span>四軒村　視覚実験　/　seed 20261009</span><button id="export">計測値を保存 ↓</button></footer>
+  </section>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="kit.js"></script>
+<script src="huts.js"></script>
+<script src="residents.js"></script>
+<script src="props.js"></script>
+<script src="district.js"></script>
+<script src="shore.js"></script>
+<script src="orchard.js"></script>
+<script src="outskirts.js"></script>
+<script src="island.js"></script>
+<script src="recorded.js"></script>
+<script src="recording.js"></script>
+<script src="ramble.js"></script>
+<script src="stage.js"></script>
+<script src="eye-probe.js"></script>
+<script src="eye-camera.js"></script>
+<script src="eye-view.js"></script>
+</body>
+</html>

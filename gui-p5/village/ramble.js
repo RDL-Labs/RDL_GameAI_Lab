@@ -96,6 +96,6 @@ function visitorState(T,kit,homes,shade,scenery){
     actor.animate(time,pace,pace?'walk':'idle',false);
   }
   activate(false);
-  return {actor,position,activate,arrive,clear,moveTo,press,release:code=>keys.delete(code),
+  return {actor,position,activate,arrive,clear,moveTo,press,blocked,release:code=>keys.delete(code),
     update,location,get active(){return active;},get stop(){return stop;}};
 }

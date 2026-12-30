@@ -265,5 +265,9 @@ function makeResident(T, kit, index) {
     }
   }
   animate(0,0,'stand',false);
-  return {root, animate};
+  // The eye groups remain anchored to the head even during a blink.
+  function eyePoint(){
+    return eyes[0].getWorldPosition(new T.Vector3()).lerp(eyes[1].getWorldPosition(new T.Vector3()),.5);
+  }
+  return {root, animate, eyePoint};
 }
