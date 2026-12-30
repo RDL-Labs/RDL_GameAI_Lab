@@ -1,5 +1,7 @@
 # RDL GameAI Workbench (p5.js Viewer)
 
+海辺の村を 3D で見る場合は [四軒村の観察画面](village/README.md) を参照。ローカルの [index.html](village/index.html) から、4人の記録を再生できる。
+
 RDL_GameAI_Lab の状態をブラウザ上で視覚的に観測・検査する I6 Viewer です。Runtime の意思決定や RDL 状態を計算・変更しません。
 
 ## 境界契約 (Boundary Contract)
