@@ -4,7 +4,8 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const village=path.resolve(__dirname,'../../../gui-p5/village');
-const output=path.resolve(process.argv[2]||'outputs/log-b5');
+const replay=process.argv.includes('--return');
+const output=path.resolve(process.argv.slice(2).find(s=>s!=='--return')||'outputs/log-b5');
 (async()=>{
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,
     args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
@@ -12,9 +13,18 @@ const output=path.resolve(process.argv[2]||'outputs/log-b5');
     const page=await browser.newPage();
     await page.goto(pathToFileURL(path.join(village,'eyes.html')).href);
     await page.waitForSelector('body[data-ready=yes]',{state:'attached',timeout:90000});
-    const {sample,png}=await page.evaluate(()=>{
-      const scene={actor:'B',trial:'return',sec:5};
-      const {eye,images}=villageEyeCamera(THREE)(scene);
+    const seconds=await page.evaluate(replay=>{
+      window.capturePassage=villageEyeCamera(THREE);
+      if(!replay)return [5];
+      // Same eligibility as eye-camera.js. Never use the direction after
+      // a turn as B's estimated gaze. Only the observation goes to Julia.
+      const b=villageTrack(villageReturnRecording).map(row=>row[1]);
+      return b.flatMap((p,i)=>i>0&&p.action==='walk'&&p.speed&&b[i-1].speed&&
+        Math.abs(b[i-1].angle-p.angle)<=1e-5?[i]:[]);
+    },replay);
+    const capture=sec=>page.evaluate(sec=>{
+      const scene={actor:'B',trial:'return',sec};
+      const {eye,images}=capturePassage(scene);
       const {radius,reach,lower,upper}=villageEyeProbe.optics;
       const im=images[2],pixels=[];
       for(let i=0;i<im.axial.length;i++){
@@ -28,13 +38,30 @@ const output=path.resolve(process.argv[2]||'outputs/log-b5');
       pic.width=im.width;pic.height=im.height;
       pic.getContext('2d').putImageData(new ImageData(im.rgba,im.width,im.height),0,0);
       return {sample:{scene,eye,radius,reach,lower,upper,width:im.width,height:im.height,pixels,front:im.first[6]},
+        reference:images.at(-1).first[6],
         png:pic.toDataURL().split(',')[1]};
-    });
+    },sec);
+    fs.mkdirSync(output,{recursive:true});
+    if(replay){
+      const samples=[],audit=[];
+      for(const sec of seconds){
+        const {sample,reference}=await capture(sec);
+        samples.push(sample);
+        audit.push({sec,reference});
+      }
+      const five=samples.find(s=>s.scene.sec===5);
+      assert(Math.abs(five.front-require('./b5.json').front)<.01);
+      fs.writeFileSync(path.join(output,'return.json'),JSON.stringify(samples)+'\n');
+      // Higher resolution is diagnostic only; keep it out of the decision input.
+      fs.writeFileSync(path.join(output,'return-dense.json'),JSON.stringify(audit)+'\n');
+      console.log('B straight segments',samples.length,samples.map(s=>s.scene.sec+':'+s.front.toFixed(2)).join(' '));
+      return;
+    }
+    const {sample,png}=await capture(5);
     const old=require(path.join(village,'eyes-sample.json')).scenes.find(
       s=>s.actor==='B'&&s.sec===5&&s.trial==='return').images[2];
     assert.equal(old.width,sample.width);
     assert(Math.abs(sample.front-old.first[6])<.01);
-    fs.mkdirSync(output,{recursive:true});
     fs.writeFileSync(path.join(output,'b5.json'),JSON.stringify(sample)+'\n');
     fs.writeFileSync(path.join(output,'b5.png'),Buffer.from(png,'base64'));
     console.log('B at 5s',sample.front,sample.pixels.length);

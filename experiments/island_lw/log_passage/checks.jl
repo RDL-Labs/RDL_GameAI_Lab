@@ -1,17 +1,22 @@
 # Independent audit only, after the predictions. Use the eye-record pose and
 # model envelope, never the estimated footprint, to check the two detours.
-function clearance(points,radius)
+function audit_pose(sec)
     eye=JSON3.read(read(joinpath(@__DIR__,"../../../gui-p5/village/eyes-sample.json"),String))
-    pose=only(s for s in eye.scenes if s.actor=="B" && s.trial=="return" && s.sec==5)
+    pose=only(s for s in eye.scenes if s.actor=="B" && s.trial=="return" && s.sec==sec)
     s,c=sincos(pose.yaw)
     x0=pose.origin[1]+pose.eye.right*c-pose.eye.forward*s
     z0=pose.origin[3]-pose.eye.right*s-pose.eye.forward*c
+    (;x0,z0,s,c,spacing=eye.lens.step)
+end
+
+function clearance(points,radius;sec=5)
+    (;x0,z0,s,c,spacing)=audit_pose(sec)
     # props.js logSeat(-1.1, 2.4, -.33); conservative box around bark & end caps.
     sn,cs=sincos(-.33)
     # The 0.05 visitor grid is coarser than the apparent lateral clearance.
     # Refine it 10x, still subtracting a full spacing to bound intervals too.
     # This changes only the independent geometry check, not the actor's paths.
-    step=eye.lens.step/10
+    step=spacing/10
     seat=fire=Inf
     for (a,b) in zip(points,Iterators.drop(points,1))
         n=ceil(Int,hypot(b[1]-a[1],b[2]-a[2])/step)

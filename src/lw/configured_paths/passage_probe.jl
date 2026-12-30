@@ -21,3 +21,16 @@ function configured_passage_review(front,reach,segment;enrolled,reconsider)
         !(0 <= front <= reach) || !(0 < segment < reach)) && return :observe
     front > segment ? :continue : :inspect
 end
+
+# 暫定固定・帰路の記録再生専用。直進の継続中と確認できた時点だけを入力し、
+# 他の割り込みは仮定しない。通常LWには接続しない。毎回評価 (:always)、
+# 同じ計算をしつつ選択だけ先送り (:deferred)、必要時に評価 (:needed) を比較。
+# 同じ一歩での差を分離する対照であり、再抽選の周期や学習則を変更しない。
+# outputs/log-b5/replay.json に発動を記録。将来は実行中の経路や外界変化で再考する。
+function configured_passage_replay(mode,front,reach,step)
+    status=configured_passage_review(front,reach,step;enrolled=true,reconsider=false)
+    mode in (:always,:deferred,:needed) || throw(ArgumentError("unknown replay mode"))
+    status===:observe && return :observe
+    (status===:inspect || mode===:always) && return :decide
+    mode===:deferred ? :forecast : :continue
+end

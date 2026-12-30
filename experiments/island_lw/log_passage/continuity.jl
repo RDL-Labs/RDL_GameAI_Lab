@@ -41,18 +41,24 @@ mutable struct PassageCalls
 end
 PassageCalls()=PassageCalls(0,0,0)
 
+function inspect_passage(observation,goal,calls)
+    calls.inspections+=1
+    obstacle=observe_barrier(observation.pixels,observation.radius,goal)
+    obstacle===nothing && return nothing
+    # The B5 comparison requires room to draw both bends within view.
+    pad=observation.radius+TEST.margin
+    0<obstacle.near-pad<obstacle.far+pad<goal || return nothing
+    obstacle
+end
+
 function review_segment(observation,segment,entry,rules,calls;enrolled,reconsider,goal=TEST.goal)
     # The existing commitment may end before the log. Only after it is
     # interrupted do we need a common destination on the far side.
     status=configured_passage_review(observation.front,observation.reach,segment;enrolled,reconsider)
     status===:inspect || return (;status,report=nothing)
     segment<=goal<=observation.reach || return (status=:observe,report=nothing)
-    calls.inspections+=1
-    obstacle=observe_barrier(observation.pixels,observation.radius,goal)
+    obstacle=inspect_passage(observation,goal,calls)
     obstacle===nothing && return (status=:observe,report=nothing)
-    # The B5 comparison requires room to draw both bends within view.
-    pad=observation.radius+TEST.margin
-    0<obstacle.near-pad<obstacle.far+pad<goal || return (status=:observe,report=nothing)
     calls.comparisons+=1
     function transition(key,points)
         calls.estimates+=1

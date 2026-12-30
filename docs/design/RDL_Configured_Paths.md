@@ -1,5 +1,7 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-30　[四軒村Bの帰路再評価](../../experiments/island_lw/log_passage/README.md#帰路記録で見積もりの頻度を比較)の対照実験。[configured_passage_replay](../../src/lw/configured_paths/passage_probe.jl) で直進中の47時点を同じ観測・同じ乱数で比較するため、毎回評価して選ぶ `always`、毎回評価し選び直しだけ保留する `deferred`、次の一歩に支障がある時だけ評価する `needed` を明示指定する。通常LWでは全て無効。位置と視点を記録に固定し、他の割り込みはないと仮定した。記録は `outputs/log-b5/replay.json`。実際の移動に接続する際は本人の進捗、観測、不確実性で再考する。
+
 2026-12-30　[四軒村Bの直進継続と丸太越え](../../experiments/island_lw/log_passage/README.md)だけで、[試験用の設定](../../src/lw/configured_paths/passage_probe.jl)を読み込む。通常LWでは無効。既に直進を選んだ区間を与え、ほかの再考理由がなく観測した余地が区間を上回る時は比較を省く。未選択や再考時は判断を呼び出し元に返す。試験では `enrolled` と `reconsider` を明示し、将来は実際の進捗と観測の変化から渡す。移行の実績がないため歩行比でまたぐ1、跳ぶ3、登る0を仮置きし、水平速度の変化を費用に加えた。`transition=nothing` で従来の比較。見込みと発動回数は `outputs/log-b5/continuity.json`。成功や学習には算入しない。
 
 2026-12-30　[表情の見本と注視](../../experiments/simple_language/APPEARANCE.md#peer-face)。
