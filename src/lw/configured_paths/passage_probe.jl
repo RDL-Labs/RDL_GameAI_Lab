@@ -44,3 +44,16 @@ end
 function configured_passage_recheck(rules;enabled=false)
     (;enabled,backstep=rules.walk,walked=2*rules.walk,retry_scale=1.)
 end
+
+# 暫定固定・四軒村のすれ違い局所試験だけ。通常LWには未接続、既定は無効。
+# 左右の実行経験を切り分けるため、対面時の手段を同じ費用の左右に限定。
+# 帰路11秒のB/Cの間隔で、各自が中点の左右に通常歩幅の半分だけ寄る。
+# 毎試行で位置を戻し、4人が3回ごとに全相手と1回ずつ会う。選ぶ側は指定しない。
+# 将来は実際の相対位置・通行余地・歩幅から減速や待機も含めて候補を構成する。
+# 対照を含む記録は outputs/peer-passage/result.json。回数は人ごとの対面数。
+function configured_peer_passage(body_action;enabled=false)
+    enabled || return nothing
+    (;sides=("left","right"),offset=body_action.walk_distance/2,sec=11,
+      pairs=(((1,2),(3,4)),((1,3),(2,4)),((1,4),(2,3))),
+      seed=20261009,villages=128,encounters=240)
+end
