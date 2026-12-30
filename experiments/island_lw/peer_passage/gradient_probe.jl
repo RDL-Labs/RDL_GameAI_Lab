@@ -131,8 +131,15 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing)
     rules=gradient_rules
     state=outing[]
     tracks=observed_peers!(a,sight,receipt,rules)
-    if haskey(state.near,a) && !any(t->t.id==state.near[a],tracks)
-        delete!(state.near,a)
+    pending=get(state.pending,a,nothing)
+    if pending!==nothing
+        if any(t->t.id==pending.peer,tracks)
+            state.near[a]=pending.peer
+        else
+            # Drop only this peer's open choice before evaluating others.
+            # Losing sight supplies no pass/failure evidence.
+            close_pass!(state,a,sec,:unknown,pending.travel)
+        end
     end
     isempty(tracks) && return
     configured_gradient_walk(rules,plan) || return

@@ -50,12 +50,32 @@ end
 # even if the two centers are already separated again at the tick boundary.
 include("encounter_metrics.jl")
 
+function close_pass!(state,actor,sec,status,travel)
+    pending=state.pending[actor]
+    (;peer,attempt,turn)=pending
+    person=state.people[actor]
+    if status in (:touch,:passed)
+        @assert finish_side!(person.side,OUTING_MODE,attempt,(;travel,passed=status==:passed))
+    else
+        resolve_method!(person.side.loop,attempt.source,nothing,nothing;creditable=false)
+    end
+    push!(person.turns,(;t=attempt.source+1,done=sec+1,peer,attempt.side,turn,status,travel))
+    delete!(state.pending,actor)
+    get(pending,:gradient,false) && delete!(state.near,actor)
+end
+
 function outing_feedback!(state,sec,positions)
     for actor in LW.IDS
         haskey(state.pending,actor) || continue
         pending=state.pending[actor]
-        (;peer,attempt,axis,turn)=pending
-        person=state.people[actor]
+        (;peer,attempt,axis)=pending
+        gradient=get(pending,:gradient,false)
+        # The walk hook can be skipped entirely. Never score a pass from
+        # world coordinates without the observer's current confirmation.
+        if gradient && get(state.near,actor,nothing)!=peer
+            close_pass!(state,actor,sec,:unknown,pending.travel)
+            continue
+        end
         before=frames[end].positions
         i=findfirst(==(actor),LW.IDS)
         j=findfirst(==(peer),LW.IDS)
@@ -64,10 +84,8 @@ function outing_feedback!(state,sec,positions)
         travel=sec==attempt.source ? distance_between(positions[actor],before[i]) : pending.travel
         status=if iszero(travel)
             :blocked
-        elseif get(pending,:gradient,false) && (!haskey(state.near,actor) ||
-                (sec==attempt.source && hypot(r0...)<=2HUMAN_COLLISION_RADIUS))
-            # An existing overlap, lost observation or changed side cannot
-            # establish whether this lateral choice made a new contact.
+        elseif gradient && sec==attempt.source && hypot(r0...)<=2HUMAN_COLLISION_RADIUS
+            # An existing overlap cannot establish a new contact.
             :unknown
         elseif passage_gap(r0,r1)<=2HUMAN_COLLISION_RADIUS
             :touch
@@ -77,15 +95,10 @@ function outing_feedback!(state,sec,positions)
             :unknown
         else
             state.pending[actor]=merge(pending,(;travel))
+            gradient && delete!(state.near,actor) # renew from sight next step
             continue
         end
-        if status in (:touch,:passed)
-            @assert finish_side!(person.side,OUTING_MODE,attempt,(;travel,passed=status==:passed))
-        else
-            resolve_method!(person.side.loop,attempt.source,nothing,nothing;creditable=false)
-        end
-        push!(person.turns,(;t=attempt.source+1,done=sec+1,peer,attempt.side,turn,status,travel))
-        delete!(state.pending,actor)
+        close_pass!(state,actor,sec,status,travel)
     end
 end
 

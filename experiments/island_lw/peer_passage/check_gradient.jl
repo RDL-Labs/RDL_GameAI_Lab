@@ -71,10 +71,12 @@ end
 end
 
 @testset "Losing sight during a pass" begin
-    a,b=LW.IDS[1:2]
-    for absent in (nothing,D("capture_us"=>1_000_000,"peers"=>Any[]))
+    a,b,c=LW.IDS[1:3]
+    for mode in (:missing,:empty,:no_hook,:rest,:replacement,:same)
         state=outing[]=outing_state(20261009,false)
         reset_gradient!()
+        trial_seconds[]=4
+        person=state.people[a]
         intent=D("action"=>"walk","direction"=>2,"approach_angle"=>0.)
         sight=D("capture_us"=>0,"peers"=>[D("angle"=>0.,"distance"=>3.,
             "range_lower"=>2.,"range_upper"=>4.,"contact"=>false,"ref"=>b)])
@@ -84,13 +86,45 @@ end
         push!(frames,(positions=[(0.,0.),(0.,3.),(1.,0.),(2.,0.)],))
         outing_feedback!(state,0,Dict(a=>(0.,.5),b=>(0.,3.)))
         @test state.pending[a].travel>0
-        next_plan=copy(intent)
-        gradient_walk!(a,1,next_plan,0.,absent,nothing,nothing)
-        @test next_plan==intent && length(peer_steps)==1
-        @test !haskey(peer_observations,a) && !haskey(state.near,a)
+        learned=snapshot(person.side,OUTING_MODE)
+        stream=copy(person.side.loop.rng)
+        next_plan=mode==:rest ? D("action"=>"rest") : copy(intent)
+        next_sight=D("capture_us"=>1_000_000,"peers"=>Any[])
+        if mode in (:replacement,:same,:rest)
+            peer=mode==:same ? b : c
+            push!(next_sight["peers"],merge(only(sight["peers"]),D("ref"=>peer)))
+        end
+        if mode!=:no_hook
+            gradient_walk!(a,1,next_plan,0.,mode==:missing ? nothing : next_sight,nothing,nothing)
+        end
+        if mode==:same
+            @test state.pending[a].attempt.source==0 && isempty(person.turns)
+            @test person.side.loop.rng==stream
+            continue
+        elseif mode==:replacement
+            @test state.pending[a].peer==c && state.pending[a].attempt.source==1
+            @test person.side.loop.trial.source==1 && state.near[a]==c
+            @test only(keys(peer_observations[a].points))==c
+            @test only(person.turns).peer==b && only(person.turns).status==:unknown
+            rand(stream) # a new choice for C uses exactly one new draw
+        else
+            @test next_plan==(mode==:rest ? D("action"=>"rest") : intent) && length(peer_steps)==1
+            @test !haskey(state.near,a)
+            if mode!=:no_hook
+                @test !haskey(state.pending,a) && person.side.loop.trial===nothing
+                @test only(person.turns).status==:unknown
+            end
+            if mode in (:missing,:empty)
+                @test !haskey(peer_observations,a)
+            end
+        end
+        @test person.side.loop.rng==stream && snapshot(person.side,OUTING_MODE)==learned
         push!(frames,(positions=[(0.,.5),(0.,3.),(1.,0.),(2.,0.)],))
-        outing_feedback!(state,1,Dict(a=>(0.,1.),b=>(0.,3.)))
-        @test !haskey(state.pending,a) && only(state.people[a].turns).status==:unknown
+        # An unseen B crosses A. Only the world can record the contact.
+        outing_feedback!(state,1,Dict(a=>(0.,1.),b=>(0.,0.),c=>(1.,0.)))
+        @test first(person.turns).status==:unknown && first(person.turns).peer==b
+        @test count(t->t.peer==b,person.turns)==1
+        @test !haskey(state.pending,a) && person.side.loop.trial===nothing
     end
 end
 

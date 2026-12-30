@@ -1,4 +1,4 @@
-# Read-only observer of the six recorded outings. No world geometry enters steering.
+# Replay the six outings after releasing a lost peer. Geometry is audit only.
 include("gradient_compare.jl")
 include("gradient_probe.jl")
 load_outing_probe(;steering="""
@@ -29,8 +29,7 @@ end
 
 # Isolate the effect of a pending pass after loss of its participant. No
 # additional draw from the real walker, no simulated feedback into the run.
-function fresh_pass(a,sec,choices,pending,span)
-    side=deepcopy(outing[].people[a].side)
+function fresh_pass(side,sec,choices,pending,span)
     resolve_method!(side.loop,pending.attempt.source,nothing,nothing;creditable=false)
     best=max(choices.left.field.expected,choices.right.field.expected)
     scale=span*(1-cosd(first(gradient_rules.angles)))
@@ -47,6 +46,9 @@ function visibility_walk!(a,sec,now,plan,yaw,views,receipt,structures,w,high,hou
     ids=sight===nothing ? String[] : [p["ref"] for p in sight["peers"]]
     pending=get(outing[].pending,a,nothing)
     eligible=configured_gradient_walk(gradient_rules,plan) && get(plan,"approach_span",gradient_rules.step)>0
+    lost=pending!==nothing && !(pending.peer in ids)
+    person=outing[].people[a]
+    shadow=lost && eligible && !isempty(ids) ? deepcopy(person.side) : nothing
     before=length(peer_steps)
     original=eligible && isempty(ids) ? copy(plan) : nothing
     function record(tracks,pressures,peer,choices,span)
@@ -62,18 +64,23 @@ function visibility_walk!(a,sec,now,plan,yaw,views,receipt,structures,w,high,hou
         main=neighbors[argmax(pressures)]
         @assert main.id==peer.id
         changed=step.turn!=0 || step.pace!=1
-        lost=pending!==nothing && !(pending.peer in ids)
-        carry=if lost && step.turn!=0
+        replacement=if lost && step.turn!=0
             selected=step.turn<0 ? "left" : "right"
-            fresh=fresh_pass(a,sec,choices,pending,span)
-            weaker=choices[Symbol(selected)].field.expected <
-                max(choices.left.field.expected,choices.right.field.expected)
-            (;previous=pending.peer,prior=pending.attempt.side,selected,fresh,weaker)
+            fresh=fresh_pass(shadow,sec,choices,pending,span)
+            current=outing[].pending[a]
+            @assert current.peer==peer.id && current.attempt.source==sec
+            @assert fresh==selected==current.attempt.side
+            (;previous=pending.peer,prior=pending.attempt.side,selected,fresh)
         end
-        push!(visible_steps,(;step...,changed,lost,carry,main,neighbors))
+        push!(visible_steps,(;step...,changed,lost,replacement,main,neighbors))
     end
     gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=record)
     @assert length(peer_steps)-before==Int(eligible && !isempty(ids))
+    if lost
+        closed=last(person.turns)
+        @assert closed.peer==pending.peer && closed.done==sec+1 && closed.status==:unknown
+        @assert !haskey(outing[].pending,a) || outing[].pending[a].peer in ids
+    end
     if eligible && isempty(ids)
         @assert isequal(original,plan) && !haskey(peer_observations,a)
         push!(blind_steps,(;a,t=sec+1,pending=pending!==nothing))
@@ -82,7 +89,7 @@ end
 
 function visibility_summary(seed)
     changed=filter(s->s.changed,visible_steps)
-    carries=filter(s->s.carry!==nothing,changed)
+    replacements=filter(s->s.replacement!==nothing,changed)
     (;seed,empty=length(blind_steps),empty_pending=count(s->s.pending,blind_steps),
       visible=length(visible_steps),tracks=sum(s->length(s.neighbors),visible_steps),
       positive=sum(s->count(n->n.pressure>0,s.neighbors),visible_steps),
@@ -92,9 +99,8 @@ function visibility_summary(seed)
       through_house=count(s->s.main.crossed,changed),
       any_house=count(s->any(n->n.crossed && n.pressure>0,s.neighbors),changed),
       one_way=count(s->!s.main.reciprocal,changed),
-      lost=count(s->s.lost,visible_steps),carry=length(carries),
-      kept=count(s->s.carry.selected==s.carry.prior,carries),
-      weaker=count(s->s.carry.weaker,carries),different=count(s->s.carry.fresh!=s.carry.selected,carries))
+      lost=count(s->s.lost,visible_steps),new_pass=length(replacements),
+      different=count(s->s.replacement.fresh!=s.replacement.selected,replacements))
 end
 
 function visibility_audit(source)
@@ -103,7 +109,9 @@ function visibility_audit(source)
     base=JSON3.read(read(source))
     mkpath(gradient_dir)
     runs=NamedTuple[]
-    println("Four houses, doors, same 6 gradient seeds, 600 seconds, audit only")
+    println("Four houses, doors, same 6 gradient seeds, 600 seconds, no deer/trade/training, ",
+        "configured_peer_gradient enabled, release lost peer before steering")
+    println(gradient_rules)
     flush(stdout)
     for run in ref.runs
         run.mode=="gradient" || continue
@@ -115,13 +123,18 @@ function visibility_audit(source)
         people=[person_row(state.people[a],Tuple(gradient_reference.home)) for a in LW.IDS]
         positions=[f.positions for f in trial]
         push!(positions,[last(state.people[a].path)[2:3] for a in LW.IDS])
-        @assert JSON3.read(JSON3.write(people))==run.people
-        @assert JSON3.read(JSON3.write(gradient_summary(positions)))==run.changes
+        changes=gradient_summary(positions)
         metrics=encounter_metrics(positions,LW.IDS,ref.diameter)
-        @assert JSON3.read(JSON3.write(metrics.episodes))==run.episodes
         @assert length(visible_steps)==length(peer_steps)
-        write(joinpath(gradient_dir,"visibility-$(run.seed).json"),JSON3.write(visible_steps))
-        summary=visibility_summary(run.seed)
+        write(joinpath(gradient_dir,"release-$(run.seed).json"),JSON3.write(visible_steps))
+        trips=[t for p in people for t in p.trips]
+        summary=(;visibility_summary(run.seed)...,contacts=length(metrics.episodes),metrics.pair_seconds,
+            trips=length(trips),returns=count(t->t.arrival!==nothing,trips),
+            loaded=count(t->t.arrival!==nothing && t.load>0,trips),
+            pickups=sum(p->length(p.pickups),people),deposits=sum(p->p.unloaded,people))
+        @assert changes.changed==summary.changed && changes.visible==summary.visible
+        write(joinpath(gradient_dir,"release-outing-$(run.seed).json"),
+            JSON3.write((;run.seed,people,changes,metrics...)))
         println(summary)
         flush(stdout)
         push!(runs,summary)
@@ -129,7 +142,7 @@ function visibility_audit(source)
     @assert length(runs)==6
     totals=NamedTuple(k=>sum(r->r[k],runs) for k in keys(first(runs)) if k!=:seed)
     println(totals)
-    write(joinpath(gradient_dir,"visibility.json"),
+    write(joinpath(gradient_dir,"release.json"),
         JSON3.write((;ref.source_sha,ref.seconds,image_half_angle,runs,totals))*"\n")
     @assert totals.invalid==0
 end
