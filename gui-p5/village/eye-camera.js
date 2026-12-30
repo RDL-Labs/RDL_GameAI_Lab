@@ -66,13 +66,18 @@ function villageEyeCamera(T,onFlower){
     const image={width,height,rgba,axial,clippedNear};
     return {...image,...probe.measure(image,eye)};
   }
-  function sample({trial,sec,actor}){
-    const track=tracks[trial],index='ABCD'.indexOf(actor),pose=track[sec][index];
+  function sample({trial,sec,actor},backstep=0){
+    const track=tracks[trial],index='ABCD'.indexOf(actor),recorded=track[sec][index];
     const prev=track[sec-1][index];
+    // Local viewpoint probe only. Keep the scene and gait phase at sec,
+    // including gaze and eye offsets. Do not fetch an earlier or later scene.
+    if(!Number.isFinite(backstep)||backstep<0)throw Error('invalid backstep');
+    const s=Math.sin(prev.angle),c=Math.cos(prev.angle);
+    const pose=backstep===0?recorded:{...recorded,x:recorded.x-backstep*s,z:recorded.z-backstep*c};
     if(!prev.speed||!pose.speed||Math.abs(prev.angle-pose.angle)>1e-5)
       throw Error('直進中の場面を指定してください '+actor+' '+sec);
     people.forEach((p,i)=>{
-      const state=track[sec][i];
+      const state=i===index?pose:track[sec][i];
       p.root.visible=p.shadow.visible=i!==index;
       p.root.position.set(state.x,0,state.z);
       p.root.rotation.y=state.angle;
@@ -84,7 +89,6 @@ function villageEyeCamera(T,onFlower){
     updateProps(sec);
     ember.intensity=2.9*(1+.12*Math.sin(9*sec)+.1*Math.cos(14*sec));
     const origin=people[index].eyePoint();
-    const s=Math.sin(prev.angle),c=Math.cos(prev.angle);
     camera.position.copy(origin);
     camera.lookAt(origin.x+s,origin.y-downward,origin.z+c);
     const dx=origin.x-pose.x,dz=origin.z-pose.z;

@@ -5,7 +5,9 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
 const assert=require('node:assert/strict');
 const village=path.resolve(__dirname,'../../../gui-p5/village');
 const replay=process.argv.includes('--return');
-const output=path.resolve(process.argv.slice(2).find(s=>s!=='--return')||'outputs/log-b5');
+const recheck=process.argv.includes('--recheck');
+assert(!(recheck&&replay));
+const output=path.resolve(process.argv.slice(2).find(s=>!s.startsWith('--'))||'outputs/log-b5');
 (async()=>{
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,
     args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
@@ -22,9 +24,9 @@ const output=path.resolve(process.argv.slice(2).find(s=>s!=='--return')||'output
       return b.flatMap((p,i)=>i>0&&p.action==='walk'&&p.speed&&b[i-1].speed&&
         Math.abs(b[i-1].angle-p.angle)<=1e-5?[i]:[]);
     },replay);
-    const capture=sec=>page.evaluate(sec=>{
+    const capture=(sec,backstep=0)=>page.evaluate(({sec,backstep})=>{
       const scene={actor:'B',trial:'return',sec};
-      const {eye,images}=capturePassage(scene);
+      const {eye,images}=capturePassage(scene,backstep);
       const {radius,reach,lower,upper}=villageEyeProbe.optics;
       const im=images[2],pixels=[];
       for(let i=0;i<im.axial.length;i++){
@@ -38,10 +40,25 @@ const output=path.resolve(process.argv.slice(2).find(s=>s!=='--return')||'output
       pic.width=im.width;pic.height=im.height;
       pic.getContext('2d').putImageData(new ImageData(im.rgba,im.width,im.height),0,0);
       return {sample:{scene,eye,radius,reach,lower,upper,width:im.width,height:im.height,pixels,front:im.first[6]},
-        reference:images.at(-1).first[6],
+        reference:images.at(-1).first[6],bottomDegrees:villageEyeProbe.optics.downDegrees+villageEyeProbe.verticalDegrees/2,
         png:pic.toDataURL().split(',')[1]};
-    },sec);
+    },{sec,backstep});
     fs.mkdirSync(output,{recursive:true});
+    if(recheck){
+      // Separate inputs: the shifted image may only be read after the choice.
+      for(const [name,backstep] of [['b7',0],['b7-back',1]]){
+        const {sample,png,bottomDegrees}=await capture(7,backstep);
+        if(!backstep){
+          const ref=require(path.join(village,'eyes-sample.json')).scenes.find(
+            s=>s.actor==='B'&&s.sec===7&&s.trial==='return');
+          assert(Math.abs(sample.front-ref.images[2].first[6])<.01);
+        }
+        fs.writeFileSync(path.join(output,name+'.json'),JSON.stringify({...sample,bottomDegrees,backstep})+'\n');
+        fs.writeFileSync(path.join(output,name+'.png'),Buffer.from(png,'base64'));
+        console.log(name,sample.front,sample.pixels.length);
+      }
+      return;
+    }
     if(replay){
       const samples=[],audit=[];
       for(const sec of seconds){

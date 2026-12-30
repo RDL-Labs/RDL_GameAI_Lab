@@ -1,5 +1,9 @@
 # 数値設定の配置と意味
 
+## 離れて見直す（2026-12-30、四軒村Bの7秒目のみ）
+
+[局所試験](../../experiments/island_lw/log_passage/README.md#b7-recheck)の [configured_passage_recheck](../../src/lw/configured_paths/passage_probe.jl) は既定で無効。直前の歩行2歩分を後方の余地と仮定。余地が1歩以上あり、後退によって視野下端の欠落が減る見込みがあれば1歩戻る案も比較する。後退は歩行と等速。5秒目からの進み2を引いた残り2.25を共通終点とし、後退後は3.25。欠落によるやり直し費用は残りの直進消費と時間費用の1倍（感度比較0.5倍・2倍）。速度切り替え・視野・体格は下記の値を再利用する。
+
 ## 直進の継続と水平速度の切り替え（2026-12-30、四軒村Bだけ）
 
 [試験設定](../../src/lw/configured_paths/passage_probe.jl)と[比較結果](../../experiments/island_lw/log_passage/README.md)。歩行1、走行は BODY_ACTION の run_distance / walk_distance で3。選択済みの区間と正面余地を同じ描画単位で比較し、余地が区間より長い場合のみ継続する。同距離は支障確認側。観測範囲5に達する区間は保留。1動作分と前方4.25を別条件として検査する。

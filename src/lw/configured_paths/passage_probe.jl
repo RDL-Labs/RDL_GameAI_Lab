@@ -34,3 +34,13 @@ function configured_passage_replay(mode,front,reach,step)
     (status===:inspect || mode===:always) && return :decide
     mode===:deferred ? :forecast : :continue
 end
+
+# 暫定固定・B7の静止場面に限る。通常LWは未接続、既定は無効。
+# 後方の再観測と歩幅の実測がないため、同じ向きで直前に歩いた2歩を
+# まだ空いている区間と仮定し、そのうち1歩戻る案を検査。距離は描画単位。
+# 後退の採否や次の通過方法は指定しない。将来は本人の移動履歴と後方確認へ。
+# 観測欠落時のやり直しは残りの直進費用1回分と仮定し、実損失での学習へ置換。
+# 記録先 outputs/log-b7/recheck.json。設定を切っても欠落の見積もりは共通。
+function configured_passage_recheck(rules;enabled=false)
+    (;enabled,backstep=rules.walk,walked=2*rules.walk,retry_scale=1.)
+end

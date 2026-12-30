@@ -27,7 +27,7 @@ function frontal_gap(p,radius)
     abs(x)>radius || z<=0 ? Inf : max(0.,z-sqrt(max(0.,radius^2-x^2)))
 end
 
-function observe_barrier(pixels,radius,goal)
+function observe_barrier(pixels,radius,goal;with_pixels=false)
     isempty(pixels) && return nothing
     seed=argmin(p->frontal_gap(p,radius),pixels)
     front=frontal_gap(seed,radius)
@@ -65,8 +65,9 @@ function observe_barrier(pixels,radius,goal)
     left,right=extrema(p->p[3],cluster)
     near,crest=extrema(p->p[5],cluster)
     height=maximum(p->p[4],cluster)
-    (;left,right,near,far=crest+depth/2,height,depth,front,
-     samples=length(cluster),columns=length(depths))
+    shape=(;left,right,near,far=crest+depth/2,height,depth,front,
+           samples=length(cluster),columns=length(depths))
+    with_pixels ? (;shape,cluster) : shape
 end
 
 function route_estimate(key,points,energy,seconds,success,span,multiplier,difficulty,transition=nothing;at_us=B5_TIME_US)
@@ -121,11 +122,10 @@ function passage_estimates(obstacle,radius;stature=TEST.body_height,goal=TEST.go
     append!(estimates,[around_estimate(side,obstacle,radius,goal,transition;at_us) for side in ("left","right")])
 end
 
-function passage_choices(loop,estimates)
+function passage_choices(loop,estimates,keys=[e.span>0 ? :over : :around for e in estimates])
     candidates=[D("method"=>e.key,"question"=>"walk_segment","priority"=>e.score) for e in estimates]
     # Compare the best prospect of crossing with the best prospect of walking
     # around. Three crossing variants must not buy a third vote against two.
-    keys=[e.span>0 ? :over : :around for e in estimates]
     raw=method_distribution(loop,candidates)
     probs=relational_candidate_distribution(loop,candidates,keys)
     for (candidate,p,q) in zip(candidates,raw,probs)
