@@ -1,5 +1,13 @@
 # 数値設定の配置と意味
 
+## 人物の視覚追跡（2026-12-30、局所試験のみ）
+
+[PEER_TRACKING_PROBE](../../src/lw/configured_paths/peer_tracking_probe.jl) は動きのつながりを見積もる仮の観測条件。
+予測方位との差は `bearing_margin` 以下（30度、通常視界の方角2区分）、観測距離帯の隙間は
+`range_speed`（3 LW距離単位/秒）×経過秒以下を比較範囲とする。範囲内で各差を上限で割り、二乗和を比較する。
+身体の移動限界とは独立。外見の解像度・可視要素・照合に必要な観測数は[既存の人物認識](../../src/lw/perception/peer_identity.jl)を使う。
+[交差試験](../../experiments/simple_language/APPEARANCE.md#peer-tracking)の観測間隔や本人確認の指定は試験入力に限る。
+
 ## 季節島で選べる従来の4人設定
 
 [island_human_profile](../../experiments/island_lw/life_human_profile.jl) の `ordinary` は、[通常LWの入力](../../experiments/fishing/inputs/shared-rod-20261207.json)にある認知側の設定値を再現する。

@@ -1,5 +1,8 @@
 # 簡易言語の局所接続試験（2026-11-15）
 
+2026-12-30追加　[見た目の似た二人の交差、追跡、再認識と処理負荷](APPEARANCE.md#peer-tracking)。
+通常LWの視界から匿名の観測を取り出す局所試験。通常の行動・取引には未接続。
+
 2026-12-01追加: [覚えた記号を要求・対価返答へ使う実験](../../docs/design/LW_Alphabet_Trade_Local_20261201.md)。
 `julia --startup-file=no --project=. experiments/simple_language/alphabet_trade_checks.jl`。
 B/Cが独立に学習して発話、既存worldで実物交換。通常LW未接続、4,400項目PASS。
