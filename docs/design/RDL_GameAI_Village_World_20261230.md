@@ -63,7 +63,9 @@
 
 **浜から貝を持ち帰った夕方、火に寄っていくか、家へ急ぐか。** そのわずかな違いで、顔を合わせる相手が変わる村にしたい。
 
-[季節島の海辺の拠点](../../experiments/island_lw/README.md#camp-selection)を想定した配置案。北が浜の方角。海は村の外にあり、浜から村口までの道は図の範囲に含めない。[現行の配置例](../../experiments/island_lw/encounters.json)で南に並ぶ四軒を、焚き火の周りに少しずつずらして置いてみる。LWの実際の配置はまだ変えていない。
+[季節島の海辺の拠点](../../experiments/island_lw/README.md#camp-selection)を想定した配置案。北が浜の方角。海は村の外にあり、浜から村口までの道は図の範囲に含めない。[従来の配置例](../../experiments/island_lw/encounters.json)で南に並ぶ四軒を、焚き火の周りに少しずつずらして置いてみる。
+
+季節島LWの新規生成で[四軒と西の目印を選択可能にした](../../experiments/island_lw/README.md#village-encounters)。家と入口は実際に移動する。作業場の屋根と神の像は外見のみ。道筋、軒先の飾り、東に貝殻が集まる様子は引き続き構想。従来の自動配置を既定とする。
 
 ```text
                        浜へ

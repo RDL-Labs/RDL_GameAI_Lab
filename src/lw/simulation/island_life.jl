@@ -44,7 +44,7 @@ function island_life_scene(window,ground,ecology,positions,lessons;berry_patches
         hazards=NamedTuple[],tree_visual_seed=land.seed,food=sites,typed_food=true,
         food_processing=true,food_facilities=facilities,food_batch_expiry=true,
         initial_inventory=zeros(Int,length(IDS)),reserve=fill(ISLAND_DISTRICT.initial_energy,length(IDS)))
-    (;scene,cells)
+    (;scene=island_village(scene,get(lessons,:village_layout,"auto")),cells)
 end
 
 function island_life_motion!(samples,life,land,stamp)

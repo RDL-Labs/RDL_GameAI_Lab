@@ -141,9 +141,31 @@ function district_camp_features(;shellfish=false)
     (;facilities,fire)
 end
 
+# Optional coastal plan. Units are LW from the fire (+x east, +z north).
+# The canopy marks the west side of the existing processing area. Neither
+# marker blocks a path, acts as a destination, or supplies a social reward.
+const ISLAND_VILLAGE = (
+    plots=((-3.4,2.),(-2.8,-2.8),(3.4,1.8),(2.8,-2.8)),
+    canopy=(dx=-2.2,dz=0.,radius=.7,height=.55,color="brown"),
+    statue=(dx=-4.2,dz=-.6,radius=.3,height=.65,color="gray"))
+
+function island_village(scene,layout)
+    layout=="auto" && return scene
+    layout=="four_houses" || throw(ArgumentError("unknown village layout: $layout"))
+    scene.personal_houses || throw(ArgumentError("village requires personal houses"))
+    village=ISLAND_VILLAGE
+    settings=merge(NamedTuple(get(scene,:personal_house_settings,(;))),(offsets=village.plots,))
+    markers=map((village.canopy,village.statue)) do site
+        (x=scene.home[1]+site.dx,z=scene.home[2]+site.dz,radius=site.radius,
+            height=site.height,color=site.color,solid=false,light_source=0.)
+    end
+    merge(scene,(personal_house_settings=settings,
+        visual_landmarks=[scene.visual_landmarks...,markers...]))
+end
+
 """Build a JSON-compatible human scene on the seasonal deer island."""
 function island_settlement(;seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed,
-        anchor=ISLAND_DISTRICT.anchor,side=ISLAND_DISTRICT.side,first_day=1)
+        anchor=ISLAND_DISTRICT.anchor,side=ISLAND_DISTRICT.side,first_day=1,village_layout="auto")
     cfg=ISLAND_DISTRICT
     deer=LWGrazing.DeerHerd
     island=deer.island_map(;seed)
@@ -163,5 +185,5 @@ function island_settlement(;seed=LWGrazing.DeerHerd.ISLAND_TERRAIN.seed,
         tree_visual_seed=seed,food=food,typed_food=true,food_processing=true,food_facilities=facilities,
         food_batch_expiry=true,initial_inventory=zeros(Int,length(IDS)),reserve=fill(cfg.initial_energy,length(IDS)))
     validate_district(scene,true,1,0)
-    scene
+    island_village(scene,village_layout)
 end

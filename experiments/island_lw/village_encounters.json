@@ -1,0 +1,1018 @@
+{
+    "input_sha256": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "seconds": 240,
+    "repeats": 6,
+    "home": [
+        0,
+        6
+    ],
+    "radius": 6,
+    "contact_distance": 1.25,
+    "near_distance": 4,
+    "totals": [
+        {
+            "start": "return",
+            "layout": "auto",
+            "passes": 24,
+            "joint_passes": 23,
+            "inactive_at_home": 1,
+            "mutual": 19,
+            "distinct_pair_trials": 15,
+            "pair_seconds": 23,
+            "one_way": 66,
+            "close_seconds": 113,
+            "both_active": 937,
+            "near_mutual": 35,
+            "near_seconds": 115
+        },
+        {
+            "start": "return",
+            "layout": "plots_only",
+            "passes": 46,
+            "joint_passes": 29,
+            "inactive_at_home": 15,
+            "mutual": 21,
+            "distinct_pair_trials": 15,
+            "pair_seconds": 26,
+            "one_way": 110,
+            "close_seconds": 240,
+            "both_active": 951,
+            "near_mutual": 36,
+            "near_seconds": 137
+        },
+        {
+            "start": "return",
+            "layout": "four_houses",
+            "passes": 34,
+            "joint_passes": 28,
+            "inactive_at_home": 5,
+            "mutual": 16,
+            "distinct_pair_trials": 12,
+            "pair_seconds": 20,
+            "one_way": 69,
+            "close_seconds": 155,
+            "both_active": 954,
+            "near_mutual": 35,
+            "near_seconds": 135
+        },
+        {
+            "start": "doors",
+            "layout": "auto",
+            "passes": 35,
+            "joint_passes": 28,
+            "inactive_at_home": 5,
+            "mutual": 19,
+            "distinct_pair_trials": 19,
+            "pair_seconds": 22,
+            "one_way": 99,
+            "close_seconds": 402,
+            "both_active": 614,
+            "near_mutual": 29,
+            "near_seconds": 71
+        },
+        {
+            "start": "doors",
+            "layout": "plots_only",
+            "passes": 46,
+            "joint_passes": 29,
+            "inactive_at_home": 13,
+            "mutual": 13,
+            "distinct_pair_trials": 12,
+            "pair_seconds": 17,
+            "one_way": 111,
+            "close_seconds": 212,
+            "both_active": 960,
+            "near_mutual": 40,
+            "near_seconds": 115
+        },
+        {
+            "start": "doors",
+            "layout": "four_houses",
+            "passes": 42,
+            "joint_passes": 25,
+            "inactive_at_home": 15,
+            "mutual": 17,
+            "distinct_pair_trials": 11,
+            "pair_seconds": 24,
+            "one_way": 110,
+            "close_seconds": 359,
+            "both_active": 894,
+            "near_mutual": 30,
+            "near_seconds": 112
+        }
+    ],
+    "rows": [
+        {
+            "start": "return",
+            "seed": 20261007,
+            "layout": "auto",
+            "passes": 2,
+            "joint_passes": 2,
+            "inactive_at_home": 0,
+            "mutual": 2,
+            "pair_seconds": 2,
+            "one_way": 14,
+            "close_seconds": 16,
+            "both_active": 127,
+            "met_pairs": [
+                "BC"
+            ],
+            "near_mutual": 5,
+            "near_seconds": 14,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261007,
+            "layout": "plots_only",
+            "passes": 4,
+            "joint_passes": 3,
+            "inactive_at_home": 1,
+            "mutual": 2,
+            "pair_seconds": 2,
+            "one_way": 15,
+            "close_seconds": 39,
+            "both_active": 148,
+            "met_pairs": [
+                "BD",
+                "CD"
+            ],
+            "near_mutual": 4,
+            "near_seconds": 8,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261007,
+            "layout": "four_houses",
+            "passes": 5,
+            "joint_passes": 5,
+            "inactive_at_home": 0,
+            "mutual": 1,
+            "pair_seconds": 1,
+            "one_way": 10,
+            "close_seconds": 15,
+            "both_active": 189,
+            "met_pairs": [
+                "CD"
+            ],
+            "near_mutual": 3,
+            "near_seconds": 14,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261008,
+            "layout": "auto",
+            "passes": 2,
+            "joint_passes": 2,
+            "inactive_at_home": 0,
+            "mutual": 1,
+            "pair_seconds": 1,
+            "one_way": 9,
+            "close_seconds": 11,
+            "both_active": 151,
+            "met_pairs": [
+                "CD"
+            ],
+            "near_mutual": 3,
+            "near_seconds": 8,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261008,
+            "layout": "plots_only",
+            "passes": 7,
+            "joint_passes": 2,
+            "inactive_at_home": 5,
+            "mutual": 2,
+            "pair_seconds": 4,
+            "one_way": 14,
+            "close_seconds": 32,
+            "both_active": 120,
+            "met_pairs": [
+                "CD"
+            ],
+            "near_mutual": 4,
+            "near_seconds": 19,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261008,
+            "layout": "four_houses",
+            "passes": 3,
+            "joint_passes": 2,
+            "inactive_at_home": 1,
+            "mutual": 2,
+            "pair_seconds": 3,
+            "one_way": 8,
+            "close_seconds": 15,
+            "both_active": 124,
+            "met_pairs": [
+                "CD"
+            ],
+            "near_mutual": 4,
+            "near_seconds": 15,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261009,
+            "layout": "auto",
+            "passes": 7,
+            "joint_passes": 7,
+            "inactive_at_home": 0,
+            "mutual": 6,
+            "pair_seconds": 9,
+            "one_way": 20,
+            "close_seconds": 36,
+            "both_active": 218,
+            "met_pairs": [
+                "AB",
+                "AC",
+                "BC",
+                "BD",
+                "CD"
+            ],
+            "near_mutual": 7,
+            "near_seconds": 36,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261009,
+            "layout": "plots_only",
+            "passes": 9,
+            "joint_passes": 9,
+            "inactive_at_home": 0,
+            "mutual": 6,
+            "pair_seconds": 7,
+            "one_way": 18,
+            "close_seconds": 38,
+            "both_active": 195,
+            "met_pairs": [
+                "AB",
+                "AC",
+                "BC",
+                "BD"
+            ],
+            "near_mutual": 7,
+            "near_seconds": 36,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261009,
+            "layout": "four_houses",
+            "passes": 11,
+            "joint_passes": 10,
+            "inactive_at_home": 1,
+            "mutual": 6,
+            "pair_seconds": 7,
+            "one_way": 20,
+            "close_seconds": 44,
+            "both_active": 207,
+            "met_pairs": [
+                "AB",
+                "AC",
+                "BC",
+                "BD"
+            ],
+            "near_mutual": 8,
+            "near_seconds": 38,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261010,
+            "layout": "auto",
+            "passes": 3,
+            "joint_passes": 3,
+            "inactive_at_home": 0,
+            "mutual": 2,
+            "pair_seconds": 2,
+            "one_way": 4,
+            "close_seconds": 6,
+            "both_active": 146,
+            "met_pairs": [
+                "AB",
+                "CD"
+            ],
+            "near_mutual": 7,
+            "near_seconds": 23,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261010,
+            "layout": "plots_only",
+            "passes": 10,
+            "joint_passes": 5,
+            "inactive_at_home": 5,
+            "mutual": 3,
+            "pair_seconds": 3,
+            "one_way": 21,
+            "close_seconds": 38,
+            "both_active": 190,
+            "met_pairs": [
+                "AC",
+                "BC",
+                "CD"
+            ],
+            "near_mutual": 9,
+            "near_seconds": 34,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261010,
+            "layout": "four_houses",
+            "passes": 8,
+            "joint_passes": 5,
+            "inactive_at_home": 2,
+            "mutual": 3,
+            "pair_seconds": 4,
+            "one_way": 9,
+            "close_seconds": 19,
+            "both_active": 158,
+            "met_pairs": [
+                "BC",
+                "CD"
+            ],
+            "near_mutual": 9,
+            "near_seconds": 32,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261011,
+            "layout": "auto",
+            "passes": 9,
+            "joint_passes": 8,
+            "inactive_at_home": 1,
+            "mutual": 7,
+            "pair_seconds": 8,
+            "one_way": 17,
+            "close_seconds": 39,
+            "both_active": 187,
+            "met_pairs": [
+                "AB",
+                "AC",
+                "AD",
+                "BC",
+                "CD"
+            ],
+            "near_mutual": 9,
+            "near_seconds": 28,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261011,
+            "layout": "plots_only",
+            "passes": 11,
+            "joint_passes": 7,
+            "inactive_at_home": 2,
+            "mutual": 5,
+            "pair_seconds": 6,
+            "one_way": 33,
+            "close_seconds": 77,
+            "both_active": 174,
+            "met_pairs": [
+                "AB",
+                "AC",
+                "AD"
+            ],
+            "near_mutual": 8,
+            "near_seconds": 27,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261011,
+            "layout": "four_houses",
+            "passes": 4,
+            "joint_passes": 4,
+            "inactive_at_home": 0,
+            "mutual": 3,
+            "pair_seconds": 4,
+            "one_way": 15,
+            "close_seconds": 24,
+            "both_active": 164,
+            "met_pairs": [
+                "AB",
+                "AC",
+                "AD"
+            ],
+            "near_mutual": 8,
+            "near_seconds": 27,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261012,
+            "layout": "auto",
+            "passes": 1,
+            "joint_passes": 1,
+            "inactive_at_home": 0,
+            "mutual": 1,
+            "pair_seconds": 1,
+            "one_way": 2,
+            "close_seconds": 5,
+            "both_active": 108,
+            "met_pairs": [
+                "AD"
+            ],
+            "near_mutual": 4,
+            "near_seconds": 6,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261012,
+            "layout": "plots_only",
+            "passes": 5,
+            "joint_passes": 3,
+            "inactive_at_home": 2,
+            "mutual": 3,
+            "pair_seconds": 4,
+            "one_way": 9,
+            "close_seconds": 16,
+            "both_active": 124,
+            "met_pairs": [
+                "AD",
+                "BC"
+            ],
+            "near_mutual": 4,
+            "near_seconds": 13,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "return",
+            "seed": 20261012,
+            "layout": "four_houses",
+            "passes": 3,
+            "joint_passes": 2,
+            "inactive_at_home": 1,
+            "mutual": 1,
+            "pair_seconds": 1,
+            "one_way": 7,
+            "close_seconds": 38,
+            "both_active": 112,
+            "met_pairs": [
+                "BC"
+            ],
+            "near_mutual": 3,
+            "near_seconds": 9,
+            "first_actions": [
+                "eat",
+                "eat",
+                "eat",
+                "eat"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261007,
+            "layout": "auto",
+            "passes": 2,
+            "joint_passes": 2,
+            "inactive_at_home": 0,
+            "mutual": 2,
+            "pair_seconds": 2,
+            "one_way": 3,
+            "close_seconds": 8,
+            "both_active": 67,
+            "met_pairs": [
+                "AD",
+                "CD"
+            ],
+            "near_mutual": 3,
+            "near_seconds": 6,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261007,
+            "layout": "plots_only",
+            "passes": 5,
+            "joint_passes": 2,
+            "inactive_at_home": 3,
+            "mutual": 2,
+            "pair_seconds": 2,
+            "one_way": 9,
+            "close_seconds": 15,
+            "both_active": 141,
+            "met_pairs": [
+                "AC",
+                "BD"
+            ],
+            "near_mutual": 6,
+            "near_seconds": 19,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261007,
+            "layout": "four_houses",
+            "passes": 5,
+            "joint_passes": 4,
+            "inactive_at_home": 1,
+            "mutual": 2,
+            "pair_seconds": 2,
+            "one_way": 23,
+            "close_seconds": 114,
+            "both_active": 136,
+            "met_pairs": [
+                "AD",
+                "BC"
+            ],
+            "near_mutual": 5,
+            "near_seconds": 18,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261008,
+            "layout": "auto",
+            "passes": 8,
+            "joint_passes": 8,
+            "inactive_at_home": 0,
+            "mutual": 4,
+            "pair_seconds": 5,
+            "one_way": 34,
+            "close_seconds": 112,
+            "both_active": 82,
+            "met_pairs": [
+                "AD",
+                "BC",
+                "BD",
+                "CD"
+            ],
+            "near_mutual": 6,
+            "near_seconds": 12,
+            "first_actions": [
+                "walk",
+                "walk",
+                "scan",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261008,
+            "layout": "plots_only",
+            "passes": 7,
+            "joint_passes": 5,
+            "inactive_at_home": 1,
+            "mutual": 3,
+            "pair_seconds": 4,
+            "one_way": 15,
+            "close_seconds": 47,
+            "both_active": 139,
+            "met_pairs": [
+                "AD",
+                "BD",
+                "CD"
+            ],
+            "near_mutual": 6,
+            "near_seconds": 13,
+            "first_actions": [
+                "walk",
+                "walk",
+                "scan",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261008,
+            "layout": "four_houses",
+            "passes": 4,
+            "joint_passes": 3,
+            "inactive_at_home": 0,
+            "mutual": 2,
+            "pair_seconds": 3,
+            "one_way": 12,
+            "close_seconds": 77,
+            "both_active": 88,
+            "met_pairs": [
+                "AB",
+                "CD"
+            ],
+            "near_mutual": 3,
+            "near_seconds": 8,
+            "first_actions": [
+                "walk",
+                "walk",
+                "scan",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261009,
+            "layout": "auto",
+            "passes": 7,
+            "joint_passes": 5,
+            "inactive_at_home": 1,
+            "mutual": 3,
+            "pair_seconds": 3,
+            "one_way": 12,
+            "close_seconds": 70,
+            "both_active": 95,
+            "met_pairs": [
+                "AB",
+                "AD",
+                "BC"
+            ],
+            "near_mutual": 5,
+            "near_seconds": 16,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261009,
+            "layout": "plots_only",
+            "passes": 16,
+            "joint_passes": 10,
+            "inactive_at_home": 3,
+            "mutual": 4,
+            "pair_seconds": 6,
+            "one_way": 47,
+            "close_seconds": 83,
+            "both_active": 245,
+            "met_pairs": [
+                "AC",
+                "BC",
+                "CD"
+            ],
+            "near_mutual": 10,
+            "near_seconds": 40,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261009,
+            "layout": "four_houses",
+            "passes": 14,
+            "joint_passes": 9,
+            "inactive_at_home": 5,
+            "mutual": 7,
+            "pair_seconds": 11,
+            "one_way": 31,
+            "close_seconds": 64,
+            "both_active": 237,
+            "met_pairs": [
+                "BD",
+                "CD"
+            ],
+            "near_mutual": 7,
+            "near_seconds": 39,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261010,
+            "layout": "auto",
+            "passes": 10,
+            "joint_passes": 6,
+            "inactive_at_home": 4,
+            "mutual": 5,
+            "pair_seconds": 6,
+            "one_way": 14,
+            "close_seconds": 40,
+            "both_active": 205,
+            "met_pairs": [
+                "AB",
+                "AC",
+                "AD",
+                "BC",
+                "CD"
+            ],
+            "near_mutual": 8,
+            "near_seconds": 21,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261010,
+            "layout": "plots_only",
+            "passes": 9,
+            "joint_passes": 5,
+            "inactive_at_home": 4,
+            "mutual": 1,
+            "pair_seconds": 1,
+            "one_way": 19,
+            "close_seconds": 34,
+            "both_active": 185,
+            "met_pairs": [
+                "CD"
+            ],
+            "near_mutual": 9,
+            "near_seconds": 20,
+            "first_actions": [
+                "scan",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261010,
+            "layout": "four_houses",
+            "passes": 8,
+            "joint_passes": 6,
+            "inactive_at_home": 1,
+            "mutual": 5,
+            "pair_seconds": 7,
+            "one_way": 17,
+            "close_seconds": 58,
+            "both_active": 154,
+            "met_pairs": [
+                "AB",
+                "BC",
+                "BD",
+                "CD"
+            ],
+            "near_mutual": 7,
+            "near_seconds": 22,
+            "first_actions": [
+                "scan",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261011,
+            "layout": "auto",
+            "passes": 2,
+            "joint_passes": 2,
+            "inactive_at_home": 0,
+            "mutual": 2,
+            "pair_seconds": 3,
+            "one_way": 12,
+            "close_seconds": 16,
+            "both_active": 95,
+            "met_pairs": [
+                "AB",
+                "CD"
+            ],
+            "near_mutual": 3,
+            "near_seconds": 9,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261011,
+            "layout": "plots_only",
+            "passes": 2,
+            "joint_passes": 1,
+            "inactive_at_home": 1,
+            "mutual": 0,
+            "pair_seconds": 0,
+            "one_way": 8,
+            "close_seconds": 10,
+            "both_active": 101,
+            "met_pairs": [
+            ],
+            "near_mutual": 4,
+            "near_seconds": 10,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261011,
+            "layout": "four_houses",
+            "passes": 4,
+            "joint_passes": 2,
+            "inactive_at_home": 2,
+            "mutual": 0,
+            "pair_seconds": 0,
+            "one_way": 12,
+            "close_seconds": 16,
+            "both_active": 105,
+            "met_pairs": [
+            ],
+            "near_mutual": 4,
+            "near_seconds": 12,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261012,
+            "layout": "auto",
+            "passes": 6,
+            "joint_passes": 5,
+            "inactive_at_home": 0,
+            "mutual": 3,
+            "pair_seconds": 3,
+            "one_way": 24,
+            "close_seconds": 156,
+            "both_active": 70,
+            "met_pairs": [
+                "AC",
+                "AD",
+                "CD"
+            ],
+            "near_mutual": 4,
+            "near_seconds": 7,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261012,
+            "layout": "plots_only",
+            "passes": 7,
+            "joint_passes": 6,
+            "inactive_at_home": 1,
+            "mutual": 3,
+            "pair_seconds": 4,
+            "one_way": 13,
+            "close_seconds": 23,
+            "both_active": 149,
+            "met_pairs": [
+                "AC",
+                "BC",
+                "BD"
+            ],
+            "near_mutual": 5,
+            "near_seconds": 13,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        },
+        {
+            "start": "doors",
+            "seed": 20261012,
+            "layout": "four_houses",
+            "passes": 7,
+            "joint_passes": 1,
+            "inactive_at_home": 6,
+            "mutual": 1,
+            "pair_seconds": 1,
+            "one_way": 15,
+            "close_seconds": 30,
+            "both_active": 174,
+            "met_pairs": [
+                "BC"
+            ],
+            "near_mutual": 4,
+            "near_seconds": 13,
+            "first_actions": [
+                "walk",
+                "walk",
+                "walk",
+                "walk"
+            ]
+        }
+    ]
+}

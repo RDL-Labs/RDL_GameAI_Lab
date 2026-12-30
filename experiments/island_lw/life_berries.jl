@@ -25,9 +25,12 @@ function berry_day_summary(joined,input,prior_eaten,berry_receipts)
 end
 
 function berry_life(source,output;anchor=SUMMER_CAMPS.coast,days::Int=10,human_profile="island",
+                    village_layout="auto",
                     edge_fraction::Real=Deer.BERRY_CROP.edge_fraction)
     0<days<180 || throw(ArgumentError("island life requires 1–179 days"))
     (;config,lessons)=island_human_profile(human_profile)
+    village_layout in ("auto","four_houses") || throw(ArgumentError("invalid village layout"))
+    village_layout=="auto" || (lessons=merge(lessons,(;village_layout)))
     ispath(output) && error("choose a new output directory")
     wall_start=time_ns()
     source_sha=bytes2hex(open(sha256,source))
@@ -154,7 +157,9 @@ function berry_shellfish_day(joined,before_expiry)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    length(ARGS)>=2 || error("life_berries.jl BERRY_EVE_JLS NEW_OUTPUT [--camp=coast|east|X,Z] [--days=10] [--berry-edge-fraction=0.125] [--human-profile=island|ordinary]")
+    length(ARGS)>=2 || error("life_berries.jl BERRY_EVE_JLS NEW_OUTPUT [--camp=coast|east|X,Z] [--days=10] [--berry-edge-fraction=0.125] [--human-profile=island|ordinary] [--village=auto|four_houses]")
+    villages=filter(arg->startswith(arg,"--village="),ARGS[3:end])
+    village_layout=isempty(villages) ? "auto" : chopprefix(only(villages),"--village=")
     profiles=filter(arg->startswith(arg,"--human-profile="),ARGS[3:end])
     human_profile=isempty(profiles) ? "island" : chopprefix(only(profiles),"--human-profile=")
     duration=filter(arg->startswith(arg,"--days="),ARGS[3:end])
@@ -163,8 +168,8 @@ if abspath(PROGRAM_FILE)==@__FILE__
     edge_fraction=isempty(density) ? Deer.BERRY_CROP.edge_fraction :
         parse(Float64,chopprefix(only(density),"--berry-edge-fraction="))
     remaining=filter(arg->!startswith(arg,"--days=") && !startswith(arg,"--berry-edge-fraction=") &&
-        !startswith(arg,"--human-profile="),ARGS[3:end])
+        !startswith(arg,"--human-profile=") && !startswith(arg,"--village="),ARGS[3:end])
     options=summer_options(isempty(remaining) ? ["--camp=coast"] : remaining)
     options.deer_enabled || error("the shared berry experiment requires deer")
-    berry_life(ARGS[1],ARGS[2];anchor=options.anchor,days,edge_fraction,human_profile)
+    berry_life(ARGS[1],ARGS[2];anchor=options.anchor,days,edge_fraction,human_profile,village_layout)
 end

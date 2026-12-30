@@ -707,6 +707,9 @@ cost_gain=4、repair_gain=2。局所候補の費用・修復価値の暫定係�
 `scene.personal_house_settings` で調整。新規標準地形はON、既存入力の省略はOFF。
 行動や帰還を固定しない。詳細は [個人宅](LW_Personal_Houses_20261126.md)。
 
+`scene.personal_house_settings.offsets` は拠点に対する各戸の中心（東、北）の列。単位はLW。指定した戸数の後は従来の自動配置を使う。指定地が既存の余白・乾燥地条件に違反する場合は開始時にエラーとする。
+[季節島の ISLAND_VILLAGE](../../src/lw/world/island_settlement.jl) は[四軒の配置案](RDL_GameAI_Village_World_20261230.md#four-houses)を10m単位に換算した世界設定。屋根の目印は（−2.2, 0）、半径0.7、高さ0.55、像は（−4.2, −0.6）、半径0.3、高さ0.65。どちらも光源・衝突なし。選択方法と松明への影響は[配置の比較](../../experiments/island_lw/README.md#village-encounters)を参照。
+
 ## 廃止した通常LW設定（2026-11-26）
 
 `home_rest_reward`（60秒で固定+5）と`movement_inertia`（旧観測比較H）は通常LWから撤去。
