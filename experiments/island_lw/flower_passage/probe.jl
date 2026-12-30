@@ -37,25 +37,27 @@ function segment_gap(p,a,b)
 end
 path_gap(p,points)=minimum(segment_gap(p,a,b) for (a,b) in zip(points,Iterators.drop(points,1)))
 
-function local_paths(reach,goal)
+function local_path(reach,goal,bend)
     # All three routes end at the same point, including the second half of the detour.
     # Use only the recorded span as the local goal. No future positions as observations.
     side=(cosd(goal),-sind(goal))
     finish=(reach*sind(goal),reach*cosd(goal))
-    map((-RULES.bend,0,RULES.bend)) do bend
-        middle=(finish .+ (reach*tand(bend)).*side)./2
-        points=((0.,0.),middle,finish)
-        (;points,length=distance(points[1],middle)+distance(middle,finish))
-    end
+    middle=(finish .+ (reach*tand(bend)).*side)./2
+    points=((0.,0.),middle,finish)
+    (;points,length=distance(points[1],middle)+distance(middle,finish))
 end
+const BENDS=(-RULES.bend,0,RULES.bend)
+local_paths(reach,goal)=map(bend->local_path(reach,goal,bend),BENDS)
 
-function expected_contact(points,patch;foot_half=RULES.foot_half,uncertainty=RULES.uncertainty)
-    isempty(patch) && return nothing
+function contact_from_gap(gap;foot_half=RULES.foot_half,uncertainty=RULES.uncertainty)
     # Ordinary pace assumes a uniform error of ± one paw half-width.
-    # A patch can be damaged once; more pixels do not multiply its value.
-    gap=minimum(path_gap(p,points) for p in patch)
     clearance=gap-foot_half-RULES.recalled_radius
     clamp(.5-clearance/(2*uncertainty),0.,1.)
+end
+function expected_contact(points,patch;kwargs...)
+    isempty(patch) && return nothing
+    # A patch can be damaged once; more pixels do not multiply its value.
+    contact_from_gap(minimum(path_gap(p,points) for p in patch);kwargs...)
 end
 
 function forecast(path,contact,bond;resistance=RULES.resistance,fragility=RULES.fragility,

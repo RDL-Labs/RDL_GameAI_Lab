@@ -89,6 +89,12 @@ i { display:inline-block; flex-shrink:0 }
 .metrics div+div { border-left:1px solid #ffffff38 }
 .metrics dt { color:#dcebd8; font-size:13px }
 .metrics dd { font-size:25px; font-weight:700; line-height:1.3 }
+.activation .numbers { grid-template-columns:.9fr 1fr 1fr 1fr 1.15fr }
+#lit { background:#edf1df; color:var(--green); padding:8px 0; margin:3px 0 }
+#lit[hidden] { display:none }
+#lit dt { color:var(--muted) }
+#lit dd { font-size:19px }
+#lit div+div { border-color:var(--edge) }
 #slow-rate { color:#ffd89b }
 footer { margin:10px 4px 0; line-height:1.65 }
 @media(max-width:1020px) {
@@ -164,8 +170,8 @@ footer { margin:10px 4px 0; line-height:1.65 }
           <figcaption>住人Bの視点　／　すべての条件で同じ画像</figcaption>
         </figure>
         <div>
-          <h2>迂回しながら、ゆっくり歩くことも</h2>
-          <p>3つの経路それぞれで、普通に歩く場合と花の近くで減速する場合を比べます。拘束が強いほど、花を傷める損失を重く見積もります。</p>
+          <h2 id="intro-title">迂回しながら、ゆっくり歩くことも</h2>
+          <p id="intro-text">3つの経路それぞれで、普通に歩く場合と花の近くで減速する場合を比べます。拘束が強いほど、花を傷める損失を重く見積もります。</p>
           <p>花のそばで<b>半速</b>にすると、足の間の隙間と足運びの誤差が半分になると仮定。余分な1秒に歩行距離0.1相当の費用がかかります。</p>
         </div>
       </section>
@@ -174,9 +180,16 @@ footer { margin:10px 4px 0; line-height:1.65 }
           <h2>どの経路を、どの速さで</h2>
           <div class="key"><span class="normal"><i></i>通常</span><span class="slow"><i></i>途中で減速</span></div>
         </div>
-        <p class="note">6候補の合計が100%。棒の長さは経路全体の確率、色は速さの内訳です。</p>
+        <dl id="lit" class="metrics" aria-live="polite" hidden>
+          <div><dt>平均候補数</dt><dd id="mean-candidates"></dd></div>
+          <div><dt>通常直進のみ</dt><dd id="only-walk"></dd></div>
+          <div><dt>減速が候補に</dt><dd id="slow-lit"></dd></div>
+          <div><dt>迂回が候補に</dt><dd id="detour-lit"></dd></div>
+        </dl>
+        <p class="note" id="probability-note">6候補の合計が100%。棒の長さは経路全体の確率、色は速さの内訳です。</p>
         <div class="cols labels"><span>経路と合計確率</span><div class="numbers" id="columns"><span>歩き方</span><span>選ぶ確率</span><span>所要時間</span><span>接触見込み</span></div></div>
         <div id="routes"></div>
+        <p id="slow-comparison" hidden></p>
         <p class="note" id="straight-note"></p>
         <div class="summary" aria-live="polite">
           <div><small>最有力経路　／　2種類の合計</small><b id="route"></b></div>
@@ -220,6 +233,16 @@ function controls(id,items,label,select){
 const angleSelected=controls('angles',report.scenarios,s=>s.angle?'右に'+s.angle+'°':'記録の方向',s=>{trial=s;});
 const bondSelected=controls('bonds',trial.rows.map(r=>r.bond),String,n=>{bond=n;});
 
+if(trial.rows[0].activation){
+  document.title='花の前で、どの歩き方が候補に浮かぶ？　四軒村の視覚実験';
+  el('intro-title').textContent='減速や迂回が候補に浮かぶのは？';
+  el('intro-text').innerHTML='通常直進に加え、<b>花との関係拘束 × 破損を減らせる見込み</b>が追加の時間や距離に見合うほど、減速や迂回が候補に浮かびます。';
+  el('probability-note').textContent='同時に複数の候補が点灯します。選択率は全試行が分母で合計100%。秒数と接触見込みは点灯しない案も含めた比較用です。';
+  el('lit').hidden=el('slow-comparison').hidden=false;
+  el('lit').parentElement.classList.add('activation');
+  el('columns').firstElementChild.insertAdjacentHTML('afterend','<span>点灯確率</span>');
+}
+
 function plot(index,pace){
   const path=trial.paths[index];
   const scale=86, x=u=>183+scale*u, y=v=>475-scale*v;
@@ -257,13 +280,16 @@ function plot(index,pace){
 
 function routeCard(path,index,row,best){
   const ordinary=row.probabilities[2*index], slow=row.probabilities[2*index+1];
-  const preferred=slow===ordinary?'同率':slow>ordinary?'減速が有力':'通常が有力';
+  const preferred=row.activation && row.activation[2*index]+row.activation[2*index+1]===0?'点灯なし':
+    slow===ordinary?'同率':slow>ordinary?'減速が有力':'通常が有力';
   const card=document.createElement('div');
   card.className='cols row'+(index===best?' best':'');
   const paceRows=[path.ordinary,path.slow].map((mode,j)=>{
     const speed=j?'slow':'normal';
+    const candidate=2*index+j;
     return '<div class="numbers '+speed+'"><span class="pace"><i></i>'+speeds[j]+'</span>'+
-      '<b>'+pct(row.probabilities[2*index+j])+'</b><span>'+mode.seconds.toFixed(2)+' 秒</span>'+
+      (row.activation?'<span>'+pct(row.activation[candidate])+'</span>':'')+
+      '<b>'+pct(row.probabilities[candidate])+'</b><span>'+mode.seconds.toFixed(2)+' 秒</span>'+
       '<span>'+mode.contact.toFixed(3)+'</span></div>';
   }).join('');
   card.innerHTML='<div><div class="route-title"><b>'+labels[index]+'</b><strong>'+pct(row.routes[index])+'</strong></div>'+
@@ -279,6 +305,14 @@ function draw(){
   angleSelected(trial);
   bondSelected(bond);
   el('routes').replaceChildren(...trial.paths.map((path,i)=>routeCard(path,i,row,best)));
+  if(row.activation){
+    el('mean-candidates').textContent=row.mean_candidates.toFixed(2)+' 通り';
+    el('only-walk').textContent=pct(row.only_walk);
+    el('slow-lit').textContent=pct(row.slow_lit);
+    el('detour-lit').textContent=pct(row.detour_lit);
+    el('slow-comparison').textContent='減速を選ぶ確率　常に6候補なら '+pct(row.baseline.slow_rate)+
+      '　点灯した候補から選ぶと '+pct(row.slow_rate);
+  }
   const baseline=trial.rows.find(r=>r.bond===0);
   el('straight-note').textContent='直進を選んだ場合の減速率　'+pct(row.slow_if_straight)+
     '　（拘束0では '+pct(baseline.slow_if_straight)+'）';

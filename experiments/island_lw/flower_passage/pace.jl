@@ -19,7 +19,7 @@ function subpath(points,lo,hi)
     lo<.5<hi ? XY[at(lo),m,at(hi)] : XY[at(lo),at(hi)]
 end
 
-function gait_paths(patch,reach,angle;gap_ratio=PACE.gap_ratio,error_ratio=PACE.error_ratio)
+function gait_band(patch,reach,angle;gap_ratio=PACE.gap_ratio,error_ratio=PACE.error_ratio)
     isempty(patch) && return nothing
     # Pad the observed band with the full reach of ordinary contact. This
     # bounds where slowing can help without consulting any stem positions.
@@ -30,31 +30,38 @@ function gait_paths(patch,reach,angle;gap_ratio=PACE.gap_ratio,error_ratio=PACE.
     # Only the gap between paws contracts. Neither paw gets smaller.
     foot_half=2*PACE.paw_half+(RULES.foot_half-2*PACE.paw_half)*gap_ratio
     uncertainty=RULES.uncertainty*error_ratio
+    (;lo,hi,foot_half,uncertainty)
+end
+
+function slow_segment(path,patch,band)
+    (;lo,hi,foot_half,uncertainty)=band
+    before=subpath(path.points,0.,lo)
+    zone=subpath(path.points,lo,hi)
+    after=subpath(path.points,hi,1.)
+    zone_length=sum(distance(a,b) for (a,b) in zip(zone,Iterators.drop(zone,1)))
+    delay=zone_length*(1/PACE.speed_ratio-1)
+    # The same patch is at risk once, even if adjacent segments overlap it.
+    contact=max(expected_contact(before,patch),expected_contact(after,patch),
+                expected_contact(zone,patch;foot_half,uncertainty))
+    slow=(seconds=path.length+delay,contact)
+    (;before,zone,after,foot_half,slow)
+end
+
+function gait_paths(patch,reach,angle;kwargs...)
+    band=gait_band(patch,reach,angle;kwargs...)
+    band===nothing && return nothing
     map(local_paths(reach,angle)) do path
-        before=subpath(path.points,0.,lo)
-        zone=subpath(path.points,lo,hi)
-        after=subpath(path.points,hi,1.)
-        zone_length=sum(distance(a,b) for (a,b) in zip(zone,Iterators.drop(zone,1)))
-        delay=zone_length*(1/PACE.speed_ratio-1)
         ordinary=(seconds=path.length,contact=expected_contact(path.points,patch))
-        # The same patch is at risk once, even if adjacent segments overlap it.
-        contact=max(expected_contact(before,patch),expected_contact(after,patch),
-                    expected_contact(zone,patch;foot_half,uncertainty))
-        slow=(seconds=path.length+delay,contact)
-        (;path...,before,zone,after,foot_half,ordinary,slow)
+        (;path...,ordinary,slow_segment(path,patch,band)...)
     end
 end
 
-function pace_choice(paths,bond;time_cost=PACE.time_cost)
-    paths===nothing && return nothing
+function grouped_walk(indices,estimates)
     candidates=D[]
     keys=String[]
-    estimates=NamedTuple[]
-    for (name,path) in zip(METHODS,paths), gait in GAITS
-        mode=getproperty(path,gait)
-        delay=time_cost*(mode.seconds-path.length)
-        est=forecast(path,mode.contact,bond;extra_time_cost=delay,horizon=PACE.horizon)
-        push!(estimates,(;est...,delay))
+    for (i,est) in zip(indices,estimates)
+        name=METHODS[cld(i,2)]
+        gait=GAITS[mod1(i,2)]
         push!(keys,name)
         push!(candidates,D("method"=>string(name,":",gait),"question"=>"walk_segment",
                            "priority"=>est.net))
@@ -68,6 +75,19 @@ function pace_choice(paths,bond;time_cost=PACE.time_cost)
         c["observation_log_prior"]=log(q/p)
     end
     @assert method_distribution(loop,candidates)≈probabilities
+    (;candidates,probabilities)
+end
+
+function pace_choice(paths,bond;time_cost=PACE.time_cost)
+    paths===nothing && return nothing
+    estimates=NamedTuple[]
+    for path in paths, gait in GAITS
+        mode=getproperty(path,gait)
+        delay=time_cost*(mode.seconds-path.length)
+        est=forecast(path,mode.contact,bond;extra_time_cost=delay,horizon=PACE.horizon)
+        push!(estimates,(;est...,delay))
+    end
+    (;candidates,probabilities)=grouped_walk(eachindex(estimates),estimates)
     routes=probabilities[1:2:end]+probabilities[2:2:end]
     (;estimates,candidates,probabilities,routes)
 end
