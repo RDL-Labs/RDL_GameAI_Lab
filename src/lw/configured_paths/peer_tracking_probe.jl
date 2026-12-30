@@ -21,3 +21,14 @@ function configured_peer_contact(memory; target=PEER_CONTACT_PROBE.target,
                                  loss=PEER_CONTACT_PROBE.loss, cost=PEER_CONTACT_PROBE.cost)
     PeerFocus(memory,target;loss,cost)
 end
+
+# 暫定固定。表情を確かめる用事の強さと注視費は人物確認と同じ尺度で仮置き。
+# 無効時は追加の注視なし。通常LWでは読み込まない。局所試験でのみ既存の9種類を
+# 近くで実演する。将来は日々の会話から用事と見本を得る。記録はpeer_face_result.json。
+const PEER_FACE_PROBE = (levels=(0.,.5,1.),loss=PEER_CONTACT_PROBE.loss,cost=PEER_CONTACT_PROBE.cost)
+function configured_peer_face_task(rho;active=true)
+    initial = rho === :coarse ? 1 : rho === :medium ? 2 : rho === :fine ? 3 :
+              throw(ArgumentError("unknown peer attention level"))
+    (;levels=PEER_FACE_PROBE.levels,initial,loss=active ? PEER_FACE_PROBE.loss : 0.,
+      cost=PEER_FACE_PROBE.cost)
+end

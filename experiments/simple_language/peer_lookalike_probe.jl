@@ -20,7 +20,7 @@ end
 # Observer approaches a stationary worker. Place is an observed context
 # supplied by the fixture. Processing has to pass through social_sight.
 function worker_encounter(;earlier=("ハル",),place="広場",working=true,
-                           knows_natsu=true,swap_ids=false)
+                           knows_natsu=true,swap_ids=false,face_probe=nothing)
     roster = lookalike_roster(DETAIL_PAIRS.fine;swap_ids)
     memory = LW.configured_peer_tracking_memory(OBSERVER,roster)
     knows_natsu || delete!(memory,"ナツ")
@@ -52,13 +52,15 @@ function worker_encounter(;earlier=("ハル",),place="広場",working=true,
         end
         row, silhouette = only(rows), only(silhouettes)
         look = only(focus.decisions)
+        face = face_probe === nothing ? nothing :
+            face_probe(world,heads,now,silhouette,look.rho)
         # Ground truth and exact pose are logged after the decision only.
         truth = roster[silhouette["ref"]]["name"]
         record = (;truth,distance,angle,place=location,activity=silhouette["activity"],
                    rho=look.rho,reason=look.reason,bins=row.glance.bins,
                    detail=first(row.glance.features),guess=row.guess,status=row.status,
                    confirmed=LW.confirmed_peer(row),H=row.rejected_H)
-        row,record
+        row,face === nothing ? record : merge(record,(;face))
     end
 
     encounters = NamedTuple[]

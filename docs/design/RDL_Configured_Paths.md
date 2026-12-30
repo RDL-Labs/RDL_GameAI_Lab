@@ -1,5 +1,11 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-30　[表情の見本と注視](../../experiments/simple_language/APPEARANCE.md#peer-face)。
+通常LWでは無効。表情の意味を学ぶ前に形の照合を試すため、[局所試験](../../experiments/simple_language/peer_face_probe.jl)で
+既存の9種類の表情を正面で実演し、[configured_peer_face_task](../../src/lw/configured_paths/peer_tracking_probe.jl)で反応を確かめる用事と費用を与える。
+`active=false` では表情のための追加注視を行わない。実際のρと照合は[結果](../../experiments/simple_language/peer_face_result.json)に記録。
+将来は普段の会話から見本と確認の必要性を得る。既存の聞き返しや援助判断は変更しない。
+
 2026-12-30　[用事に応じた人物の注視](../../experiments/simple_language/APPEARANCE.md#peer-attention)。
 通常LWでは無効。下記の交差試験と同じ教材で、注視時刻の指定を外す。
 交渉の進行から確認目的が生まれる部分を切り離すため、[configured_peer_contact](../../src/lw/configured_paths/peer_tracking_probe.jl)

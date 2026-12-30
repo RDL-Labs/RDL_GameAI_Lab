@@ -2,6 +2,10 @@
 
 ## 人物の視覚追跡（2026-12-30、局所試験のみ）
 
+[PEER_FACE_PROBE](../../src/lw/configured_paths/peer_tracking_probe.jl) は[表情の形を見分ける試験](../../experiments/simple_language/APPEARANCE.md#peer-face)の仮設定。
+人物確認の粗・中・細を既存の表情センサーのρ 0・0.5・1に等間隔で対応させ、損失と1段分の追加費は下の人物確認から借りる。
+表情の距離減衰、顔の向き、明るさ、6要素の観測限界、丸め精度は[既存の表情観測](../../src/lw/configured_paths/communication_expression.jl)に従う。
+
 [PEER_CONTACT_PROBE](../../src/lw/configured_paths/peer_tracking_probe.jl) は[自主的な注視の試験](../../experiments/simple_language/APPEARANCE.md#peer-attention)で使う。
 確認を逃す損失 `loss=1` を基準とし、輪郭ごとに外見の区分数を倍にする費用 `cost=0.04` は表情の確認費を暫定流用。
 見分けられる場合の回避見込みは「損失÷粗い外見の一致人数」。同点なら追加の注視を控える。単位は判断用の相対値で、身体の消費量には加えない。
