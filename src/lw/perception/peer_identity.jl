@@ -1,17 +1,20 @@
 # Same provisional five-feature quantization as the local appearance probe.
 const PEER_IDENTITY_RULES=(near=2.,middle=4.,front=45.,side=120.,minimum=3,records=32)
+peer_identity_bins(distance,rho) = min(
+    distance<=PEER_IDENTITY_RULES.near ? 8 : distance<=PEER_IDENTITY_RULES.middle ? 4 : 2,
+    rho=="fine" ? 8 : rho=="medium" ? 4 : 2)
+peer_identity_code(value,bins) = min(bins-1,floor(Int,value*bins))
 function peer_identity_patch(features,distance,angle,rho)
     length(features)==5 && all(x->isfinite(x) && 0<=x<=1,features) || error("identity features")
-    bins=min(distance<=PEER_IDENTITY_RULES.near ? 8 : distance<=PEER_IDENTITY_RULES.middle ? 4 : 2,
-        rho=="fine" ? 8 : rho=="medium" ? 4 : 2)
+    bins=peer_identity_bins(distance,rho)
     a=abs(mod(angle+180,360)-180)
     mask=a<=PEER_IDENTITY_RULES.front ? (true,true,true,true,true) :
         a<=PEER_IDENTITY_RULES.side ? (false,true,true,true,false) : (false,false,true,false,false)
-    (features=ntuple(i->mask[i] ? min(bins-1,floor(Int,features[i]*bins)) : nothing,5),bins=bins)
+    (features=ntuple(i->mask[i] ? peer_identity_code(features[i],bins) : nothing,5),bins=bins)
 end
 function peer_identity_match(memory,patch)
     candidates=sort!([String(peer) for (peer,features) in memory if all(i->patch.features[i]===nothing ||
-        min(patch.bins-1,floor(Int,features[i]*patch.bins))==patch.features[i],1:5)])
+        peer_identity_code(features[i],patch.bins)==patch.features[i],1:5)])
     observed=count(!isnothing,patch.features)
     status=observed<PEER_IDENTITY_RULES.minimum ? "insufficient_observation" :
         isempty(candidates) ? "unknown" : length(candidates)>1 ? "ambiguous" : "recognized"

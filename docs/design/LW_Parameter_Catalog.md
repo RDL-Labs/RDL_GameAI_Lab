@@ -2,6 +2,10 @@
 
 ## 人物の視覚追跡（2026-12-30、局所試験のみ）
 
+[PEER_CONTACT_PROBE](../../src/lw/configured_paths/peer_tracking_probe.jl) は[自主的な注視の試験](../../experiments/simple_language/APPEARANCE.md#peer-attention)で使う。
+確認を逃す損失 `loss=1` を基準とし、輪郭ごとに外見の区分数を倍にする費用 `cost=0.04` は表情の確認費を暫定流用。
+見分けられる場合の回避見込みは「損失÷粗い外見の一致人数」。同点なら追加の注視を控える。単位は判断用の相対値で、身体の消費量には加えない。
+
 [PEER_TRACKING_PROBE](../../src/lw/configured_paths/peer_tracking_probe.jl) は動きのつながりを見積もる仮の観測条件。
 予測方位との差は `bearing_margin` 以下（30度、通常視界の方角2区分）、観測距離帯の隙間は
 `range_speed`（3 LW距離単位/秒）×経過秒以下を比較範囲とする。範囲内で各差を上限で割り、二乗和を比較する。

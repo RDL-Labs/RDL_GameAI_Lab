@@ -109,7 +109,7 @@ function peer_prediction_H(expected, seen)
         value = seen.features[i]
         value === nothing && continue
         observed += 1
-        mismatched += min(seen.bins-1, floor(Int, expected[i]*seen.bins)) != value
+        mismatched += peer_identity_code(expected[i],seen.bins) != value
     end
     mismatched == 0 && return 0.
     # A contradicted hypothesis ends here. Reuse the common difference rule
@@ -163,7 +163,8 @@ Pass an empty frame after losing sight, or continuous=false at reacquisition.
 memory uses observer-local keys. support, if provided, holds observer-local
 encounter counts for the currently observed context, per silhouette."""
 function track_peers!(tracker::PeerTracker, memory, glances::Vector{PeerGlance}, now_us;
-                      motion, identify=false, support=nothing, complete=true, continuous=true, full_scan=false)
+                      motion, identify=false, support=nothing, complete=true, continuous=true, full_scan=false,
+                      inspect=nothing)
     now_us >= 0 && now_us > tracker.last_us || error("peer tracking requires a fresh observation")
     motion.range_speed > 0 && motion.bearing_margin > 0 || error("invalid peer motion envelope")
     elapsed = (now_us - tracker.last_us) / 1e6
@@ -179,7 +180,10 @@ function track_peers!(tracker::PeerTracker, memory, glances::Vector{PeerGlance},
         previous = linked ? tracker.previous[i] : nothing
         prior = linked ? previous.guess : nothing
         evidence = support === nothing ? nothing : support[j]
-        guess, status, rejected_H = peer_read!(tracker, memory, seen, prior, identify, evidence, full_scan)
+        # Associate motion once. Refinement of this silhouette is part of the
+        # same observation, never another step of motion or another H update.
+        seen, check_identity = inspect === nothing ? (seen,identify) : inspect(j,seen,linked ? i : 0)
+        guess, status, rejected_H = peer_read!(tracker, memory, seen, prior, check_identity, evidence, full_scan)
         speed = linked && rejected_H == 0 ? wrap_angle(seen.heading - previous.glance.heading) / elapsed : 0.
         push!(tracker.current, PeerTrack(seen, speed, guess, status, rejected_H))
     end

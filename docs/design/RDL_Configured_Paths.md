@@ -1,5 +1,12 @@
 # 設定経路・埋め込みMB・学習経路の区別
 
+2026-12-30　[用事に応じた人物の注視](../../experiments/simple_language/APPEARANCE.md#peer-attention)。
+通常LWでは無効。下記の交差試験と同じ教材で、注視時刻の指定を外す。
+交渉の進行から確認目的が生まれる部分を切り離すため、[configured_peer_contact](../../src/lw/configured_paths/peer_tracking_probe.jl)
+で相手をハル、確認を逃す損失を1、ρを1段上げる費用を0.04と仮置き。試験の `focus=nothing` で用事なし。
+本人が予測した識別可能性と費用で各輪郭のρを選び、[交差記録](../../experiments/simple_language/peer_attention_result.json)に残す。
+将来は交渉相手と失敗の損失見込み、本人の余裕から渡す。実物の引き渡しは行わない。
+
 2026-12-30　[似た外見の二人を追う局所試験](../../experiments/simple_language/APPEARANCE.md#peer-tracking)。
 [peer_tracking_probe.jl](../../src/lw/configured_paths/peer_tracking_probe.jl) は試験からだけ読み込む暫定固定。通常LWでは無効。
 同じ観測条件で追跡だけを比較するため、既知の外見と呼称を教材から渡し、確認を求めた観測を細かいρ、それ以外を粗いρにする。

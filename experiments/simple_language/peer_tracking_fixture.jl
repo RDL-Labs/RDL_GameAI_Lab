@@ -39,9 +39,13 @@ function sight_frame(world, heads, identify, now; roster=ROSTER)
     glances, sight
 end
 
+function crossing_roster(swap_ids)
+    Dict(key=>ROSTER[swap_ids && key==HARU ? NATSU : swap_ids && key==NATSU ? HARU : key] for key in LW.IDS)
+end
+
 function crossing_frames(path; swap_ids=false, observer_yaw=0., requests=CHECK_IDENTITY)
     world = crossing_world()
-    roster = Dict(key=>ROSTER[swap_ids && key==HARU ? NATSU : swap_ids && key==NATSU ? HARU : key] for key in LW.IDS)
+    roster = crossing_roster(swap_ids)
     map(eachindex(path)) do step
         identify = requests[step]
         heads = crossing_frame!(world, path[step], DEPTH[step]; swap_ids, observer_yaw)
