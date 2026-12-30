@@ -121,7 +121,7 @@ function peer_cost(track,step,rules,terrain)
     max(obstacle,predicted)
 end
 
-function gradient_choices(tracks,heading,span,terrain,rules;climbs=nothing)
+function gradient_choices(tracks,heading,span,terrain,rules;climbs=nothing,observe_option=nothing)
     # The original walk already contains the terrain correction. Charge
     # only additional surface cost or lost road support for changing it.
     function surface(point)
@@ -137,7 +137,9 @@ function gradient_choices(tracks,heading,span,terrain,rules;climbs=nothing)
         risk=sum(t->peer_cost(t,step,rules,terrain),tracks;init=0.)
         extra=max(0.,surface(step)-original)
         field=LW.relational_transition(0.,span*pace*cosd(turn);cost=risk+extra)
-        (;field...,risk,extra)
+        result=(;field...,risk,extra)
+        observe_option===nothing || observe_option(option,step,result)
+        result
     end
     if climbs!==nothing
         # A jump cannot stop midway. An unavailable side is no better
@@ -159,7 +161,7 @@ end
 
 # Keep the learned side only as a preference between useful alternatives.
 # Continue evaluating every visible step, even while a pass is in progress.
-function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules)
+function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules;observe_distribution=nothing)
     state=outing[]
     straight=choices.straight
     best=max(choices.left.field.expected,choices.right.field.expected)
@@ -183,7 +185,7 @@ function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules)
         end
         return selected
     end
-    name=choose_method!(side.loop,options,sec)["method"]
+    name=choose_method!(side.loop,options,sec;observe_distribution)["method"]
     stats=side.experience[name]
     attempt=(;side=name,source=sec,expected=(1+stats.passed)/(2+stats.executed))
     selected=choices[Symbol(name)]
@@ -194,7 +196,7 @@ function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules)
 end
 
 function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,rules=gradient_rules,
-                        motion=movement_intent(plan,rules))
+                        motion=movement_intent(plan,rules),observe_option=nothing,observe_distribution=nothing)
     state=outing[]
     tracks=observed_peers!(a,sight,receipt,rules)
     pending=get(state.pending,a,nothing)
@@ -218,8 +220,9 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,ru
     risk=sum(pressures)
     peer=tracks[argmax(pressures)]
     if risk>0
-        choices=gradient_choices(tracks,heading,span,terrain,rules;climbs)
-        selected=gradient_choice!(a,sec,choices,state.people[a].side,span,heading,yaw,peer,rules)
+        choices=gradient_choices(tracks,heading,span,terrain,rules;climbs,observe_option)
+        selected=gradient_choice!(a,sec,choices,state.people[a].side,span,heading,yaw,peer,rules;
+            observe_distribution)
         turn,pace=selected.candidate
         if climbs===nothing
             turn!=0 && (plan["approach_angle"]=heading+turn)
