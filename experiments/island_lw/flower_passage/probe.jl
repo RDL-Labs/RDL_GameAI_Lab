@@ -49,23 +49,25 @@ function local_paths(reach,goal)
     end
 end
 
-function expected_contact(points,patch)
+function expected_contact(points,patch;foot_half=RULES.foot_half,uncertainty=RULES.uncertainty)
     isempty(patch) && return nothing
-    # Uniform uncertainty of ± one paw half-width in the estimated clearance.
+    # Ordinary pace assumes a uniform error of ± one paw half-width.
     # A patch can be damaged once; more pixels do not multiply its value.
     gap=minimum(path_gap(p,points) for p in patch)
-    clearance=gap-RULES.foot_half-RULES.recalled_radius
-    clamp(.5-clearance/(2*RULES.uncertainty),0.,1.)
+    clearance=gap-foot_half-RULES.recalled_radius
+    clamp(.5-clearance/(2*uncertainty),0.,1.)
 end
 
-function forecast(path,contact,bond;resistance=RULES.resistance,fragility=RULES.fragility)
+function forecast(path,contact,bond;resistance=RULES.resistance,fragility=RULES.fragility,
+                  extra_time_cost=0.,horizon=RULES.horizon)
     contact===nothing && return nothing # lack of evidence is not a zero-cost clear path
     @assert 0<=contact<=1 && 0<=fragility<=1 && bond>=0 && resistance>=0
     # One branch cost for walking through; an independent loss for damaging the patch.
     # Arrival benefit is common. No additional reward, parent H or failure adjustment.
-    estimate=OutcomeForecast("B",3_000_000,RULES.horizon,:walk_equivalent,
+    estimate=OutcomeForecast("B",3_000_000,horizon,:walk_equivalent,
         (OutcomeBranch(:contact,contact;losses=(damage=bond*fragility,)),
-         OutcomeBranch(:clear,1-contact));costs=(travel=path.length,drag=resistance*contact))
+         OutcomeBranch(:clear,1-contact));costs=(travel=path.length,drag=resistance*contact,
+                                                delay=extra_time_cost))
     value=outcome_value(estimate)
     (drag=estimate.costs.drag,damage=value.loss,net=value.net)
 end
@@ -82,17 +84,18 @@ end
 
 # World audit only. A different branch never inherits broken stems from another.
 # A touching stem can be flattened, but does not block completion of this segment.
-function verify_path(points,stems)
-    [i for (i,stem) in enumerate(stems) if path_gap(stem,points)<=RULES.foot_half+stem[3]]
+function verify_path(points,stems;foot_half=RULES.foot_half)
+    [i for (i,stem) in enumerate(stems) if path_gap(stem,points)<=foot_half+stem[3]]
 end
 
 function replay_choices(candidates)
     # Replay the same draw stream for each condition. No memory or RNG from the recording.
     loop=BasicLoop("walk_segment";probabilistic=true,seed=RULES.seed)
+    names=[c["method"] for c in candidates]
     counts=zeros(Int,length(candidates))
     for trial in 1:RULES.repetitions
         pick=choose_method!(loop,candidates,trial)
-        counts[findfirst(==(pick["method"]),METHODS)]+=1
+        counts[findfirst(==(pick["method"]),names)]+=1
         # No post-contact perception recorded; a local move cannot resolve the parent.
         resolve_method!(loop,trial,true,nothing;creditable=false)
     end

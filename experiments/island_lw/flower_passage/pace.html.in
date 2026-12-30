@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>花の前で、どう歩く？　四軒村の視覚実験</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  color-scheme:light;
+  --paper:#fffdf4; --ink:#233f34; --muted:#54695b; --edge:#d3ddc6;
+  --green:#246447; --normal:#307e59; --slow:#d87a32; --rust:#9a451c;
+  font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+}
+body {
+  margin:0; color:var(--ink); font-size:14px; line-height:1.5;
+  background:radial-gradient(ellipse at 18% 0,#fff7df,transparent 62%),#e8eddd;
+  min-height:100vh; font-variant-numeric:tabular-nums;
+}
+main { width:min(1160px,96%); margin:auto; padding:20px 0 12px }
+h1,h2,p,figure,dl,dd { margin:0 }
+h1 { font-size:clamp(25px,3vw,34px); line-height:1.38; letter-spacing:.025em }
+h2 { font-size:17px; line-height:1.35 }
+small,.note,footer,figcaption { color:var(--muted); font-size:12px }
+header,.heading,.controls,.options,.key,.legend,.route-title,.summary,.pace { display:flex; align-items:center }
+header,.heading,.route-title,.summary { justify-content:space-between; gap:8px }
+header { margin:0 3px 15px; flex-wrap:wrap }
+.kicker { font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--green); margin-bottom:3px }
+.controls { gap:14px; flex-wrap:wrap }
+.controls p { font-size:12px; font-weight:700; margin:0 0 4px 5px }
+.options { padding:4px; gap:3px; background:#dae4ce; border-radius:14px }
+button {
+  min-width:48px; padding:8px 10px; color:inherit; cursor:pointer;
+  font:inherit; font-weight:700; border:none; background:none; border-radius:10px;
+}
+button:hover { background:#fffbed }
+button[aria-pressed=true] { color:white; background:var(--green); box-shadow:0 2px 4px #1f43271f }
+button:focus-visible { outline:3px solid var(--slow); outline-offset:2px }
+.layout { display:grid; grid-template-columns:33% minmax(0,1fr); gap:15px }
+section,.map { border:1px solid var(--edge); background:var(--paper); border-radius:21px; box-shadow:0 4px 16px #5260400a }
+.map { padding:16px; display:flex; flex-direction:column; gap:9px; min-width:0 }
+.heading { flex-wrap:wrap }
+.map .heading { margin:0 3px }
+#field { display:block; width:100%; height:490px; margin:auto }
+.legend { justify-content:center; flex-wrap:wrap; gap:6px 16px; color:var(--muted); font-size:12px }
+.legend span,.key span,.pace { display:inline-flex; align-items:center; gap:6px }
+i { display:inline-block; flex-shrink:0 }
+.petal,.stem { width:10px; height:10px; border-radius:50%; background:white; border:1px solid #708967 }
+.stem { background:#963e26; border:2px solid #fffdf1; outline:1px solid #963e26 }
+.line { width:16px; height:4px; border-radius:5px; background:var(--normal) }
+.amber { background:var(--slow) }
+.map figcaption { text-align:center }
+.right { display:grid; grid-template-rows:auto 1fr auto; gap:12px; min-width:0 }
+.intro { display:grid; grid-template-columns:45% 1fr; align-items:center; gap:20px; padding:14px 18px }
+.intro img { display:block; width:100%; aspect-ratio:2; object-fit:contain; border-radius:12px; image-rendering:pixelated; background:#e7ecd9 }
+.intro figcaption { margin-top:5px }
+.intro p { font-size:13px; margin-top:7px; line-height:1.65 }
+.intro b { color:var(--rust) }
+.report { display:flex; flex-direction:column; gap:6px; padding:13px 18px }
+.key { color:var(--muted); font-size:12px; gap:14px }
+.key i { height:10px; width:15px; border-radius:3px }
+.normal i,.bar i:first-child { background:var(--normal) }
+.slow i,.bar i:last-child { background:var(--slow) }
+.cols { display:grid; grid-template-columns:minmax(156px,1fr) minmax(290px,1.22fr); gap:18px; align-items:center }
+.numbers { display:grid; grid-template-columns:1fr 1fr 1fr 1.15fr; align-items:center; text-align:right; gap:5px }
+.numbers span:first-child { text-align:left }
+.labels { padding:0 12px; font-size:12px; color:var(--muted) }
+#routes { display:grid; gap:6px }
+.row { padding:8px 12px; border-radius:12px; background:#f3f3e8 }
+.row.best { background:#e4efda; box-shadow:inset 3px 0 var(--green) }
+.route-title b { font-size:15px }
+.route-title strong { font-size:19px; line-height:1.25 }
+.bar { width:100%; height:11px; display:flex; border-radius:5px; overflow:hidden; background:#d8dfd0; margin:4px 0 2px }
+.route-note { color:var(--muted); font-size:12px }
+.route-note b { color:var(--green) }
+.route-note b.slow { color:var(--rust) }
+.pair { display:grid; gap:4px }
+.pace i { width:8px; height:8px; border-radius:50% }
+.pair .numbers { font-size:14px; line-height:1.78 }
+.pair .numbers b { font-size:15px }
+.pair .normal b { color:var(--green) }
+.pair .slow b { color:var(--rust) }
+.pair .labels { display:none }
+.summary { border-top:1px solid #d4dcc9; padding:10px 0 0; margin-top:auto; align-items:flex-start }
+.summary div { width:50% }
+.summary div+div { border-left:1px solid #d4dcc9; padding-left:16px }
+.summary b { display:block; font-size:16px; margin-top:2px }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:0; padding:13px 0; color:#fffef0; background:#214c39; border-radius:17px }
+.metrics div { padding:0 15px }
+.metrics div+div { border-left:1px solid #ffffff38 }
+.metrics dt { color:#dcebd8; font-size:13px }
+.metrics dd { font-size:25px; font-weight:700; line-height:1.3 }
+#slow-rate { color:#ffd89b }
+footer { margin:10px 4px 0; line-height:1.65 }
+@media(max-width:1020px) {
+  .layout { grid-template-columns:31% minmax(0,1fr); gap:10px }
+  .intro,.report,.map { padding:12px }
+  .intro { gap:12px }
+  .controls { gap:8px }
+  button { min-width:42px; padding:8px }
+  .cols { gap:10px }
+  .metrics div { padding:0 10px }
+  .metrics dt { font-size:12px }
+  .metrics dd { font-size:22px }
+  .summary b { font-size:14px }
+}
+@media(max-width:830px) {
+  main { width:min(96%,675px); padding-top:14px }
+  .layout { display:flex; flex-direction:column }
+  .right { display:contents }
+  .intro { order:-3 }
+  .report { order:-2 }
+  .metrics { order:-1 }
+  .controls { gap:8px 16px }
+  .heading { gap:6px }
+}
+@media(max-width:560px) {
+  header { margin-bottom:10px }
+  .controls,.controls>div { width:100% }
+  button { flex:1; min-width:0; font-size:13px; padding:8px 1px }
+  .intro { grid-template-columns:1fr; gap:8px }
+  .intro img { max-height:170px; width:auto; max-width:100%; margin:auto }
+  .intro figcaption { text-align:center }
+  .cols { grid-template-columns:1fr; gap:5px }
+  .report>.labels { display:none }
+  .pair .labels { display:grid; padding:0; font-size:11px }
+  .row { padding:9px 10px }
+  .pair { gap:2px }
+  .pair .numbers { font-size:13px }
+  .pair .numbers b { font-size:14px }
+  .route-note { margin:3px 0 }
+  .summary div+div { padding-left:9px }
+  .summary small { font-size:11px }
+  .metrics { grid-template-columns:repeat(2,1fr); row-gap:12px }
+  .metrics div { padding:0 15px }
+  .metrics div:nth-child(3) { border:none }
+  #field { height:auto; max-height:490px }
+}
+</style>
+<main>
+  <header>
+    <div>
+      <div class="kicker">四軒村　／　Bの帰路　03秒　・　仮説比較</div>
+      <h1>花の前で、どう歩く？</h1>
+    </div>
+    <div class="controls">
+      <div><p>向かう先</p><div id="angles" class="options" role="group" aria-label="目標の向き"></div></div>
+      <div><p>花との関係拘束　弱 → 強</p><div id="bonds" class="options" role="group" aria-label="花との関係拘束"></div></div>
+    </div>
+  </header>
+  <div class="layout">
+    <figure class="map">
+      <div class="heading"><h2>最有力経路</h2><b id="map-title"></b></div>
+      <svg id="field" viewBox="0 0 366 524" role="img" aria-label="住人Bを下に、前方を上に描いた経路図"></svg>
+      <div class="legend">
+        <span><i class="line"></i>通常の区間</span><span><i class="line amber"></i>減速する区間</span>
+        <span><i class="petal"></i>花びらの推定位置</span><span><i class="stem"></i>検算用の茎</span>
+      </div>
+      <figcaption>その経路で有力な歩き方を色で表示。<br>薄い帯は通常時の足の通り幅を示す目安です。</figcaption>
+    </figure>
+    <div class="right">
+      <section class="intro">
+        <figure>
+          <img src="__B3_PNG__" alt="村の広場に向かう住人Bが見た白い花">
+          <figcaption>住人Bの視点　／　すべての条件で同じ画像</figcaption>
+        </figure>
+        <div>
+          <h2>迂回しながら、ゆっくり歩くことも</h2>
+          <p>3つの経路それぞれで、普通に歩く場合と花の近くで減速する場合を比べます。拘束が強いほど、花を傷める損失を重く見積もります。</p>
+          <p>花のそばで<b>半速</b>にすると、足の間の隙間と足運びの誤差が半分になると仮定。余分な1秒に歩行距離0.1相当の費用がかかります。</p>
+        </div>
+      </section>
+      <section class="report">
+        <div class="heading">
+          <h2>どの経路を、どの速さで</h2>
+          <div class="key"><span class="normal"><i></i>通常</span><span class="slow"><i></i>途中で減速</span></div>
+        </div>
+        <p class="note">6候補の合計が100%。棒の長さは経路全体の確率、色は速さの内訳です。</p>
+        <div class="cols labels"><span>経路と合計確率</span><div class="numbers" id="columns"><span>歩き方</span><span>選ぶ確率</span><span>所要時間</span><span>接触見込み</span></div></div>
+        <div id="routes"></div>
+        <p class="note" id="straight-note"></p>
+        <div class="summary" aria-live="polite">
+          <div><small>最有力経路　／　2種類の合計</small><b id="route"></b></div>
+          <div><small>最有力候補　／　6候補のうち</small><b id="choice"></b></div>
+        </div>
+      </section>
+      <dl class="metrics" aria-live="polite">
+        <div><dt>左右に迂回</dt><dd id="detour-rate"></dd></div>
+        <div><dt>途中で減速</dt><dd id="slow-rate"></dd></div>
+        <div><dt>迂回と減速の両方</dt><dd id="both-rate"></dd></div>
+        <div><dt>茎に接触（検算）</dt><dd id="hit-rate"></dd></div>
+      </dl>
+    </div>
+  </div>
+  <footer>
+    接触見込みは画像から推定した値（0〜1）です。実際の茎の位置は選択後の検算だけに使います。図の目盛りは描画座標です。<br>
+    この局所試験は同じ場面での仮説比較です。確率は計算値で、Bが歩き方を学習したことや実際に花を踏んだ回数を示すものではありません。
+  </footer>
+</main>
+<script>
+'use strict';
+const report=__RESULT_JSON__;
+const el=id=>document.getElementById(id);
+const labels=['左迂回','直進','右迂回'];
+const speeds=['通常','減速'];
+const pct=value=>(100*value).toFixed(1)+'%';
+const highest=values=>values.indexOf(Math.max(...values));
+let trial=report.scenarios.find(s=>s.angle===0), bond=.75;
+
+function controls(id,items,label,select){
+  const buttons=items.map(item=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label(item);
+    button.onclick=()=>{ select(item); draw(); };
+    el(id).append(button);
+    return button;
+  });
+  return value=>buttons.forEach((button,i)=>button.setAttribute('aria-pressed',items[i]===value));
+}
+const angleSelected=controls('angles',report.scenarios,s=>s.angle?'右に'+s.angle+'°':'記録の方向',s=>{trial=s;});
+const bondSelected=controls('bonds',trial.rows.map(r=>r.bond),String,n=>{bond=n;});
+
+function plot(index,pace){
+  const path=trial.paths[index];
+  const scale=86, x=u=>183+scale*u, y=v=>475-scale*v;
+  const point=([u,v])=>x(u)+','+y(v);
+  const line=(points,style)=>'<polyline points="'+points.map(point).join(' ')+'" stroke-linecap="round" stroke-linejoin="round" fill="none" '+style+'/>';
+  let svg='<rect width="366" height="524" rx="15" fill="#ebf0dd"/>';
+  for(let z=0;z<=5;z++){
+    svg+='<path d="M27 '+y(z)+'H350" stroke="#cfd9bf"/><text x="14" y="'+(y(z)+4)+'" fill="#5a725a" font-size="12" text-anchor="middle">'+z+'</text>';
+  }
+  for(const u of [-1,0,1]){
+    svg+='<path d="M'+x(u)+' 14V490" stroke="#bccca9" stroke-dasharray="3 5"/>';
+  }
+  svg+='<text x="97" y="506" text-anchor="middle" font-size="13" fill="#587054">左</text><text x="269" y="506" text-anchor="middle" font-size="13" fill="#587054">右</text>';
+  svg+=line(path.points,'stroke="#52915e" stroke-opacity=".21" stroke-width="'+2*report.rules.foot_half*scale+'"');
+  trial.paths.forEach((other,i)=>{
+    if(i!==index)svg+=line(other.points,'stroke="#738375" stroke-dasharray="5 6" stroke-width="2.1"');
+  });
+  svg+=line(path.points,'stroke="#276644" stroke-width="4"');
+  if(pace===1 && path.zone.length>1){
+    svg+=line(path.zone,'stroke="#fff8df" stroke-width="8"');
+    svg+=line(path.zone,'stroke="#d87a32" stroke-width="5"');
+  }
+  for(const [u,v] of report.petals){
+    svg+='<circle cx="'+x(u)+'" cy="'+y(v)+'" r="2.5" fill="#fff" stroke="#68895f" stroke-width=".65"/>';
+  }
+  for(const [u,v,r] of report.stems){
+    svg+='<circle cx="'+x(u)+'" cy="'+y(v)+'" r="'+(scale*r+1.3)+'" fill="#fff8df"/><circle cx="'+x(u)+'" cy="'+y(v)+'" r="'+scale*r+'" fill="#963e26"/>';
+  }
+  const [u,v]=path.points.at(-1);
+  svg+='<circle cx="'+x(u)+'" cy="'+y(v)+'" r="6" fill="#fff4b6" stroke="#264736" stroke-width="2"/><text x="'+x(u)+'" y="'+(y(v)-13)+'" fill="#284d38" text-anchor="middle" font-weight="bold" font-size="13">目標</text>';
+  svg+='<circle cx="183" cy="475" r="14" fill="#204d39" stroke="#fffdf0" stroke-width="2"/><text x="183" y="480" fill="#fffdf0" text-anchor="middle" font-weight="bold">B</text>';
+  el('field').innerHTML=svg;
+  el('map-title').textContent=labels[index]+' ・ '+(pace===1?'途中で減速':'通常');
+}
+
+function routeCard(path,index,row,best){
+  const ordinary=row.probabilities[2*index], slow=row.probabilities[2*index+1];
+  const preferred=slow===ordinary?'同率':slow>ordinary?'減速が有力':'通常が有力';
+  const card=document.createElement('div');
+  card.className='cols row'+(index===best?' best':'');
+  const paceRows=[path.ordinary,path.slow].map((mode,j)=>{
+    const speed=j?'slow':'normal';
+    return '<div class="numbers '+speed+'"><span class="pace"><i></i>'+speeds[j]+'</span>'+
+      '<b>'+pct(row.probabilities[2*index+j])+'</b><span>'+mode.seconds.toFixed(2)+' 秒</span>'+
+      '<span>'+mode.contact.toFixed(3)+'</span></div>';
+  }).join('');
+  card.innerHTML='<div><div class="route-title"><b>'+labels[index]+'</b><strong>'+pct(row.routes[index])+'</strong></div>'+
+    '<div class="bar" aria-hidden="true"><i style="width:'+100*ordinary+'%"></i><i style="width:'+100*slow+'%"></i></div>'+
+    '<div class="route-note"><b class="'+(slow>ordinary?'slow':'')+'">'+preferred+'</b></div></div>'+
+    '<div class="pair"><div class="numbers labels">'+el('columns').innerHTML+'</div>'+paceRows+'</div>';
+  return card;
+}
+function draw(){
+  const row=trial.rows.find(item=>item.bond===bond);
+  const best=highest(row.routes), candidate=highest(row.probabilities);
+  const probs=row.probabilities;
+  angleSelected(trial);
+  bondSelected(bond);
+  el('routes').replaceChildren(...trial.paths.map((path,i)=>routeCard(path,i,row,best)));
+  const baseline=trial.rows.find(r=>r.bond===0);
+  el('straight-note').textContent='直進を選んだ場合の減速率　'+pct(row.slow_if_straight)+
+    '　（拘束0では '+pct(baseline.slow_if_straight)+'）';
+  el('route').textContent=labels[best]+'　'+pct(row.routes[best]);
+  el('choice').textContent=labels[Math.floor(candidate/2)]+'・'+speeds[candidate%2]+'　'+pct(probs[candidate]);
+  el('detour-rate').textContent=pct(row.routes[0]+row.routes[2]);
+  el('slow-rate').textContent=pct(row.slow_rate);
+  el('both-rate').textContent=pct(probs[1]+probs[5]);
+  el('hit-rate').textContent=pct(row.hit_rate);
+  plot(best,probs[2*best+1]>probs[2*best]?1:0);
+}
+draw();
+</script>
+</html>
