@@ -1,15 +1,15 @@
-// An art-directed shoreline around the four LW plots. No navigation or
-// collision rules live here. The beach is foreshortened for the village view.
+// Detailed village overlay on the day 435 district. The local shore and
+// resource positions now use the same coordinates as the recorded walkers.
 function buildIsland(T, kit, homes) {
   const {scene, rand, group, mesh, ball, beam} = kit;
   const range=(a,b)=>a+(b-a)*rand();
   const pick=arr=>arr[Math.floor(rand()*arr.length)];
   const circle=Math.PI*2;
-  const coast=x=>-9.9+Math.cos(x*.63)*.52-Math.sin(x*1.2)*.24-Math.min(5,Math.max(0,Math.abs(x)-6)*.46);
+  const coast=shoreAt;
   const n=2048, scale=n/36;
   const paint=document.createElement('canvas');
   paint.width=paint.height=n;
-  const brush=paint.getContext('2d');
+  const brush=paint.getContext('2d',{willReadFrequently:true});
   brush.translate(n/2,n/2); brush.scale(scale,scale);
   const oval=(x,z,w,h,angle,color)=>{
     brush.fillStyle=color;
@@ -30,11 +30,6 @@ function buildIsland(T, kit, homes) {
   for(let i=0;i<36000;i++)
     oval(range(-16,16),range(-12,16),range(.035,.135),range(.012,.065),range(0,circle),
       pick(['#e1ed9d52','#eef68e39','#71a6484a','#60884035','#47793631']));
-  for(let j=0;j<12;j++){
-    brush.beginPath();brush.moveTo(-19,-18);
-    for(let x=-19;x<=19;x+=.08)brush.lineTo(x,coast(x)+2.8-j*.14+range(-.15,.15));
-    brush.lineTo(19,-18);brush.fillStyle='rgba(255,221,150,.36)';brush.fill();
-  }
   const paths=[
     [[0,-11],[0,-7.2],[-2,-4.8],[-2.2,-2.4],[-1.6,-.8],[-1.2,1.2],[1.2,2.4],[3.2,3.4],[4.8,4.8]],
     [[0,-7.2],[3.2,-5.6],[4.2,-3.2],[4.6,-1.6],[5.2,.8],[4.8,2.8],[4.8,4.8]],
@@ -88,7 +83,7 @@ function buildIsland(T, kit, homes) {
   function tree(x,z,s,pine=false,fruit=false) {
     const tree=group(scene,x,0,z);
     tree.scale.setScalar(s); tree.rotation.y=rand()*circle;
-    patch(x,z,s*2,'#1d3919bd');
+    if(Math.abs(x)<17&&Math.abs(z)<17)patch(x,z,s*2,'#1d3919bd');
     const trunk=mesh(tree,new T.CylinderGeometry(.16,.305,2.2,9),0x955631,0,1.1,0);
     trunk.rotation.z=.04;
     for(let i=0;i<4;i++) {
@@ -135,12 +130,7 @@ function buildIsland(T, kit, homes) {
     [-10.35,4,.88,0,1],[10.35,4.5,1,0,1],[-9.2,8.55,.97,1],[9.4,8.6,.93,1],
     [-7.5,-7,1.1,1],[7.4,-7.1,1.12,1],[-4.2,-7.3,1.04],[4.4,-7.5,1.12,0,1],
     [-3.2,11.4,.8],[3.6,11.2,.7,1]]) tree(...p);
-  for(let x=-66;x<67;x+=3.25) {
-    for(let z=-8;z<=29;z+=3.45){
-      if((Math.abs(x)<12&&z<11.5)||rand()<.46)continue;
-      tree(x+rand(),z+rand(),range(.68,1.06),rand()<.5,rand()<.35);
-    }
-  }
+  const updateField=buildOutskirts(T,kit,tree,trees);
   function clump(x,z,s) {
     patch(x,z,s*1.35,'#2f48187f');
     for(let i=0;i<5;i++) {
@@ -186,22 +176,20 @@ function buildIsland(T, kit, homes) {
   }
   bakeVillage(T,detail,false);
   bakeVillage(T,foliage);
-  // Blend out the edges of the detailed ground into the outer terrain.
-  for(const side of [-1,1]){
-    const edge=brush.createLinearGradient(14*side,0,18*side,0);
-    edge.addColorStop(0,'#91b95000');edge.addColorStop(1,'#91b950');
-    brush.fillStyle=edge;brush.fillRect(14*side,-18,4*side,36);
+  // Fade the local ground into the field across all four edges.
+  brush.globalCompositeOperation='destination-out';
+  for(let i=0;i<4;i++){
+    const edge=brush.createLinearGradient(10,0,16,0);
+    edge.addColorStop(0,'#00000000');edge.addColorStop(1,'#000000');
+    brush.fillStyle=edge;brush.fillRect(10,-18,8,36);
+    brush.rotate(Math.PI/2);
   }
-  const south=brush.createLinearGradient(0,14,0,18);
-  south.addColorStop(0,'#91b95000');south.addColorStop(1,'#91b950');
-  brush.fillStyle=south;brush.fillRect(-18,14,36,4);
   const tex=new T.CanvasTexture(paint);
   tex.colorSpace=T.SRGBColorSpace;
   tex.anisotropy=4;
-  const floor=mesh(scene,new T.PlaneGeometry(36,36),new T.MeshStandardMaterial({map:tex,roughness:1}),0,0,0);
+  const floor=mesh(scene,new T.PlaneGeometry(36,36),new T.MeshStandardMaterial({map:tex,roughness:1,transparent:true,depthWrite:false}),0,0,0);
   floor.rotation.x=-Math.PI/2; floor.castShadow=false;
-  const terrain=mesh(scene,new T.PlaneGeometry(230,117),0x91b950,0,-.025,40.63);
-  terrain.rotation.x=-Math.PI/2;terrain.castShadow=false;
+  floor.renderOrder=-1;
   const waves=group(scene);
   function band(base,width,color,y,variation=0) {
     const p=[],idx=[];
@@ -217,13 +205,14 @@ function buildIsland(T, kit, homes) {
   const ocean=band(0,110,0x39bdd0,.03);
   const surf=band(0,1.7,0x73dfd2,.04);
   const foam=band(.1,.21,0xf7ffec,.045,.11);
-  for(let i=0;i<230;i++) {
-    const x=range(-38,38);const s=range(.035,.4);
+  for(let i=0;i<680;i++) {
+    const x=range(-87,50);const s=range(.035,.4);
     bud(waves,leaf,0xb4f8eb,x,.07,coast(x)-range(.38,14),s,.012,.025);
   }
   bakeVillage(T,waves,false);
   let replaying=false;
-  return (t,night,subjects,tilt)=>{
+  const animate=(t,night,subjects,tilt)=>{
+    updateField(t,night);
     foam.position.z=.165*Math.sin(t*1.6);waves.position.x=.19*Math.cos(t*1.2);
     ocean.material.color.set(night?0x1d4367:0x39bdd0);
     surf.material.color.set(night?0x296477:0x73dfd2);
@@ -233,7 +222,7 @@ function buildIsland(T, kit, homes) {
     const offset=1/Math.tan(tilt);
     for(const {x,z,s,meshTree} of trees){
       const fade=replaying && subjects.some(({root:{position:p}})=>
-        Math.abs(p.x-x)<s*2+.45 && z-p.z> -1.3 && z-p.z<offset*s*4+1);
+        Math.abs(p.x-x)<s*1.68+.17 && z-p.z>-.35 && z-p.z<offset*s*3.5+.65);
       const mat=meshTree.material;
       if(mat.transparent!==fade){
         mat.transparent=fade;mat.opacity=fade?.12:1;
@@ -241,4 +230,6 @@ function buildIsland(T, kit, homes) {
       }
     }
   };
+  animate.trees=trees;
+  return animate;
 }

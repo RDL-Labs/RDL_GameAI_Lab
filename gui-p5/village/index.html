@@ -27,6 +27,10 @@
     <span id="day">夏　8日目</span><time id="hour">16:30</time>
   </button>
   <div class="tools">
+    <button id="outside" title="旅人として村の外を歩く">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="m23 9-4 10-10 4 4-10zM13 13l6 6"/></svg>
+      <span>散策</span>
+    </button>
     <button id="reset" title="村の全景に戻す（R）" aria-label="村の全景に戻す">
       <svg viewBox="0 0 32 32"><path d="M4 13 16 3l12 10M7 12v15h6v-8h6v8h6V12"/></svg>
     </button>
@@ -36,6 +40,12 @@
   </div>
 </header>
 <div id="watch" hidden><span></span><button aria-label="追跡を終了">×</button></div>
+<div id="location" hidden><strong></strong><small></small></div>
+<div id="steps" hidden>
+  <button id="previous" aria-label="前の場所">‹</button>
+  <button id="regions">散策地図</button>
+  <button id="next" aria-label="次の場所">›</button>
+</div>
 <div id="modeBar">
   <button id="mode" title="村の風景と、実験で記録した行動を切り替える">
     <svg viewBox="0 0 28 28"><path d="M3 14a11 11 0 1 0 3-8L2 10M2 3v7h7"/><path d="M12 10v8l6-4Z" fill="currentColor"/></svg>
@@ -82,7 +92,8 @@
   <section id="map" hidden>
     <h2>村と周辺</h2>
     <canvas id="chart" width="560" height="420" aria-label="現在地を示す地図、上が北"></canvas>
-    <p>点を選ぶと住人を追跡します。家と焚き火の位置はLWに合わせています。</p>
+    <p id="mapHint">点を選ぶと住人を追跡します。</p>
+    <div id="places"></div>
     <button id="center">村の全景に戻す</button>
   </section>
 </aside>
@@ -91,9 +102,14 @@
 <script src="huts.js"></script>
 <script src="residents.js"></script>
 <script src="props.js"></script>
+<script src="district.js"></script>
+<script src="shore.js"></script>
+<script src="orchard.js"></script>
+<script src="outskirts.js"></script>
 <script src="island.js"></script>
 <script src="recorded.js"></script>
 <script src="recording.js"></script>
+<script src="ramble.js"></script>
 <script src="village.js"></script>
 </body>
 </html>

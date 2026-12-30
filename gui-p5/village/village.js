@@ -75,6 +75,13 @@
     return {...actor,shadow,name,home};
   });
   renderer.shadowMap.needsUpdate=true;
+  const visitor=visitorState(T,kit,homes,shade,landscape.trees);
+  visitor.actor.root.traverse(n=>n.layers.set(1));
+  let trackVisitor=false;
+  const travelParty=[visitor.actor];
+  // Refresh sunlight only after the camera crosses a local shadow tile.
+  scene.add(sun.target);
+  let lightX=0,lightZ=0;
 
   let replay=false,paused=false,elapsed=0,cursor=0,rate=1;
   let follow=-1,panel='',night=false;
@@ -86,9 +93,18 @@
     renderer.setSize(innerWidth,innerHeight,false);
   }
   function frameCamera(){
-    if(follow>=0){
+    if(visitor.active&&trackVisitor){
+      centerX=visitor.position.x;
+      centerZ=visitor.position.z;
+    } else if(follow>=0){
       const p=people[follow].root.position;
       centerX=p.x;centerZ=p.z;
+    }
+    if(Math.abs(centerX-lightX)>5||Math.abs(centerZ-lightZ)>5){
+      lightX=centerX;lightZ=centerZ;
+      sun.position.set(lightX-9,14,lightZ-5);
+      sun.target.position.set(lightX,0,lightZ);
+      renderer.shadowMap.needsUpdate=true;
     }
     const aspect=innerWidth/innerHeight;
     const w=Math.min(25,Math.max(11.8,Math.min(20.6,aspect*17),aspect*11.7))/zoom;
@@ -134,7 +150,7 @@
     // Houses are open sites in LW. Fade the illustration when occupied.
     cabins.forEach((hut,i)=>{
       const home=homes[i];
-      const fade=replay&&people.some(({root:{position:p}})=>
+      const fade=(replay?people:visitor.active?travelParty:[]).some(({root:{position:p}})=>
         Math.abs(p.x-home.x)<2.22 && p.z-home.z<1.45 && p.z-home.z> -3.6);
       if(hut.material.transparent!==fade){
         hut.material.transparent=fade;hut.material.opacity=fade?.11:1;
@@ -158,6 +174,11 @@
     if(focusedEncounter && Math.floor(cursor)!==focusedEncounter.sec)watch(-1);
     if(follow>=0)$('watch').firstElementChild.textContent='住人 '+homes[follow].id+'　'+people[follow].action;
     if(panel==='map')drawMap();
+    if(visitor.active){
+      const [area,hint,meters]=visitor.location();
+      $('location').firstElementChild.textContent=area;
+      $('location').lastElementChild.textContent='焚き火まで '+meters+' m　'+hint;
+    }
     if(replay)syncClock();
   }
   function syncClock(){
@@ -167,12 +188,12 @@
   function render(){
     poseActors();
     frameCamera();
-    landscape(elapsed,night,replay?people:null,tilt);updateProps(elapsed);
+    landscape(elapsed,night,replay?people:visitor.active?travelParty:null,tilt);updateProps(elapsed);
     ember.intensity=(night?8:2.9)*(1+.12*Math.sin(9*elapsed)+.1*Math.cos(14*elapsed));
     renderer.render(scene,camera);
     // Only LW controls the path. In the recording, render figures over
     // decorative trees and props so observers never lose a tracked resident.
-    if(replay){
+    if(replay||visitor.active){
       const bg=scene.background;
       scene.background=null;
       renderer.autoClear=false;
@@ -196,7 +217,10 @@
         if(cursor===end)setPaused(true);
       }
     }
-    if(!paused||dirty){render();dirty=false;}
+    if(!paused||dirty){
+      visitor.update(elapsed,paused?0:delta);
+      render();dirty=false;
+    }
     $('startup').hidden=true;
     requestAnimationFrame(loop);
   }
@@ -223,6 +247,7 @@
     dirty=true;
   }
   function watch(i) {
+    if(i>=0&&visitor.active)leaveField();
     follow=i;
     focusedEncounter=null;
     $('watch').hidden=i<0;
@@ -230,19 +255,21 @@
     dirty=true;
   }
   function reset() {
+    if(visitor.active)leaveField();
     watch(-1);setPanel('');
     zoom=1;centerX=0;centerZ=0;tilt=.619;
   }
   function lighting(value) {
     night=value;
     $('clock').classList.toggle('night',night);
-    if(!replay)$('hour').textContent=night?'20:00':'16:30';
+    if(!replay)$('hour').textContent=visitor.active?(night?'夜':'夕方'):(night?'20:00':'16:30');
     sky.color.set(night?0x8f9dff:0xfff5df);sky.intensity=night?.77:1.86;
     sun.color.set(night?0xa7c9ff:0xffebbf);sun.intensity=night?.52:2.3;
     fill.intensity=night?.19:.58;
     dirty=true;
   }
   function switchMode(value){
+    if(visitor.active)leaveField();
     replay=value;
     track=villageTrack(records[$('trial').value]);
     end=track.length-1;
@@ -261,6 +288,44 @@
     reset();setPaused(false);
   }
   $('mode').onclick=()=>switchMode(!replay);
+  function leaveField(){
+    visitor.activate(false);
+    $('day').textContent='夏　8日目';
+    lighting(night);
+    document.body.classList.remove('walking');
+    $('outside').querySelector('span').textContent='散策';
+    $('outside').title='旅人として村の外を歩く';
+    $('location').hidden=$('steps').hidden=true;
+    trackVisitor=false;
+  }
+  function visit(i){
+    if(replay)switchMode(false);
+    watch(-1);setPanel('');
+    visitor.arrive(i);
+    $('day').textContent='島 435日目';
+    lighting(night);
+    document.body.classList.add('walking');
+    $('outside').querySelector('span').textContent='村へ';
+    $('outside').title='村の風景に戻る';
+    $('location').hidden=$('steps').hidden=false;
+    $('places').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===visitor.stop)));
+    trackVisitor=true;tilt=.7;
+    zoom=innerWidth<700?1.27:1.42;
+    // A tap immediately after a jump must project from the new camera.
+    frameCamera();
+    setPaused(false);
+    canvas.focus();
+  }
+  $('outside').onclick=()=>visitor.active?reset():visit(0);
+  $('previous').onclick=()=>visit(visitor.stop-1);
+  $('next').onclick=()=>visit(visitor.stop+1);
+  $('regions').onclick=()=>setPanel(panel==='map'?'':'map');
+  villageStops.forEach((p,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=p.name;
+    btn.onclick=()=>visit(i);
+    $('places').append(btn);
+  });
   $('clock').onclick=()=>{if(replay){cursor=0;dirty=true;}else lighting(!night);};
   $('pause').onclick=()=>setPaused(!paused);
   $('reset').onclick=$('center').onclick=reset;
@@ -327,15 +392,23 @@
   // The map shows the recorded path up to the playback cursor only.
   const map=$('chart'), brush=map.getContext('2d');
   const pins=[];
+  const terrainMap=document.createElement('canvas');
+  terrainMap.width=terrainMap.height=64;
+  const ink=terrainMap.getContext('2d');
+  villageDistrict.cells.forEach((row,j)=>[...row].forEach((c,i)=>{
+    ink.fillStyle=({'3':'#689959','5':'#b6ca78','6':'#63bacc'})[c];
+    ink.fillRect(i,j,1,1);
+  }));
   function drawMap(){
     const positions=people.map(p=>p.root.position);
+    $('mapHint').textContent=visitor.active?'白い点が旅人です。地図の地点名を選ぶと移動します。':
+      '丸印で住人を追跡。下の地名を選ぶと旅人になって散策できます。';
     const points=replay?track.slice(0,Math.floor(cursor)+1).flat().concat(positions):positions;
-    const left=Math.min(-11,...points.map(p=>p.x-4));
-    const right=Math.max(11,...points.map(p=>p.x+4));
-    const unit=Math.min(560/(right-left),420/Math.max(18,Math.max(...points.map(p=>Math.abs(p.z)))*2+5));
-    const u=x=>280+(x-(left+right)/2)*unit,w=z=>210+z*unit;
-    brush.fillStyle='#b6ca78';brush.fillRect(0,0,560,420);
-    brush.fillStyle='#67cbd4';brush.fillRect(0,0,560,Math.max(0,w(-14)));
+    const left=visitor.active?-76:Math.min(-11,...points.map(p=>p.x-4));
+    const right=visitor.active?36:Math.max(11,...points.map(p=>p.x+4));
+    const unit=visitor.active?4.78:Math.min(560/(right-left),420/Math.max(18,Math.max(...points.map(p=>Math.abs(p.z)))*2+5));
+    const u=x=>280+(x-(left+right)/2)*unit,w=z=>210+(z+(visitor.active?11:0))*unit;
+    brush.drawImage(terrainMap,u(-128),w(-128),256*unit,256*unit);
     function dot(x,y,r,c) {
       brush.fillStyle=c;brush.beginPath();brush.arc(x,y,r,0,2*Math.PI);brush.fill();
     }
@@ -345,6 +418,29 @@
       dot(u(h.x),w(h.z),unit*1.57,'#f6d991');
       dot(u(h.x),w(h.z),unit*1.12,'#'+h.color.toString(16));
     }
+    for(const [x,z,kind,stock] of fieldSites){
+      if(stock>0)dot(u(x),w(z),5,siteColors[kind]);
+    }
+    if(visitor.active){
+      brush.lineCap='round';brush.lineWidth=4;brush.strokeStyle='#efda94';
+      for(const line of fieldPaths){
+        brush.beginPath();for(const [x,z] of line)brush.lineTo(u(x),w(z));
+        brush.stroke();
+      }
+      pins.length=0;
+      brush.font='bold 18px "Yu Gothic UI",sans-serif';brush.textAlign='center';
+      villageStops.forEach(({x,z,name},i)=>{
+        const a=u(x),b=w(z),y=b+([1,2,4].includes(i)?28:-28);
+        pins[i]=[a,y];
+        dot(a,b,9,'#8d5028');
+        brush.lineWidth=5;brush.strokeStyle='#fff0cd';brush.strokeText(name,a,y+5);
+        brush.fillStyle='#553821';brush.fillText(name,a,y+5);
+      });
+      dot(u(visitor.position.x),w(visitor.position.z),12,'#764228');
+      dot(u(visitor.position.x),w(visitor.position.z),9,'#fff');
+      return;
+    }
+    pins.length=0;
     if(replay)homes.forEach((home,i)=>{
       brush.strokeStyle=home.accent;brush.lineWidth=3;brush.beginPath();
       for(let k=0;k<=Math.floor(cursor);k++)brush.lineTo(u(track[k][i].x),w(track[k][i].z));
@@ -359,13 +455,23 @@
     brush.fillStyle='#524632';brush.fillText('↑ 北',509,39);
   }
   map.onclick=e=>{
-    const x=e.offsetX*560/map.clientWidth,y=e.offsetY*420/map.clientHeight;
+    const scale=Math.min(map.clientWidth/560,map.clientHeight/420);
+    const x=(e.offsetX-map.clientWidth/2)/scale+280,y=(e.offsetY-map.clientHeight/2)/scale+210;
     const dist=pins.map(([u,v])=>Math.hypot(x-u,y-v));
-    if(Math.min(...dist)<35)watch(dist.indexOf(Math.min(...dist)));
+    const j=dist.indexOf(Math.min(...dist));
+    if(visitor.active){if(dist[j]<52)visit(j);}
+    else if(j>=0&&dist[j]<35)watch(j);
   };
   function pick(x,y){
     if(panel){setPanel('');return;}
+    frameCamera();
     const unit=innerWidth/(2*camera.right);
+    if(visitor.active){
+      const [cx,cy]=pixel(0,0,0);
+      visitor.moveTo((x-cx)/unit,(y-cy)/(unit*Math.sin(tilt)));
+      trackVisitor=true;setPaused(false);
+      return;
+    }
     let best=Infinity, who=-1;
     people.forEach(({root},i)=>{
       const [u,w]=pixel(root.position.x,.87,root.position.z);
@@ -401,9 +507,10 @@
     if(e.shiftKey)tilt=clamp(tilt+dy*.006,.42,1.36);
     else {
       watch(-1);
+      trackVisitor=false;
       const unit=2*camera.right/innerWidth;
-      centerX=clamp(centerX-dx*unit,-65,65);
-      centerZ=clamp(centerZ-dy*unit/Math.sin(tilt),-13,22);
+      centerX=clamp(centerX-dx*unit,villageBounds.west,villageBounds.east);
+      centerZ=clamp(centerZ-dy*unit/Math.sin(tilt),villageBounds.north,villageBounds.south);
     }
     dirty=true;
   };
@@ -413,14 +520,20 @@
   };
   canvas.onpointercancel=e=>touches.delete(e.pointerId);
   canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0013));};
+  addEventListener('blur',()=>visitor.clear());
+  addEventListener('keyup',e=>visitor.release(e.code));
   addEventListener('keydown',e=>{
     if(e.key==='Escape'){if(panel)setPanel('');else reset();}
+    if(e.target.tagName==='SELECT')return;
+    if(/^[1-4]$/.test(e.key)){watch(Number(e.key)-1);return;}
     if(e.target.tagName==='INPUT')return;
+    if(!panel && !e.ctrlKey && !e.altKey && !e.metaKey && visitor.press(e.code)){
+      trackVisitor=true;e.preventDefault();setPaused(false);return;
+    }
     if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();setPaused(!paused);}
     if(e.code==='KeyR')reset();
     if(e.key==='+'||e.key==='=')magnify(1.2);
     if(e.key==='-')magnify(1/1.2);
-    if(/^[1-4]$/.test(e.key))watch(Number(e.key)-1);
   });
   addEventListener('resize',()=>{resize();dirty=true;});
   document.addEventListener('visibilitychange',()=>last=0);

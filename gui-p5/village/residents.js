@@ -2,11 +2,13 @@
 // only. In particular, props in the illustration never enter an LW inventory.
 function makeResident(T, kit, index) {
   const {scene, group, mesh, ball, cyl, beam} = kit;
+  const visitor = index === 4; // Optional walkaround avatar, outside the LW roster.
   const [coat, crown, paw, lining, scarf, brow] = [
     [0xffe8b9, 0xbb7141, 0x874625, 0xf6aa87, 0xc7382a, 0xba7042],
     [0x706171, 0x514454, 0x423744, 0xd59686, 0x517fac, 0xffedbe],
     [0xe5c49e, 0x887060, 0x684f44, 0xeaa287, 0x438463, 0xffedce],
-    [0xf4a353, 0xc57632, 0x9d5727, 0xffbb92, 0x366699, 0xffedca]
+    [0xf4a353, 0xc57632, 0x9d5727, 0xffbb92, 0x366699, 0xffedca],
+    [0xa7e5ce, 0x328e80, 0x335f58, 0xffba91, 0xffbb16, 0x28594e]
   ][index];
   const root = group(scene);
   root.userData.keep = true; // Keep the pose hierarchy out of the static village mesh.
@@ -15,7 +17,7 @@ function makeResident(T, kit, index) {
   const ink = 0x301a1c;
   const css = color => '#' + color.toString(16).padStart(6, '0');
 
-  // Paint directly on the model's UVs. All four share the same proportions,
+  // Paint directly on the model's UVs. All share the same proportions,
   // so a slight difference in coat pattern can be read without a name tag.
   function fabric(width, height, draw) {
     const canvas = document.createElement('canvas');
@@ -42,13 +44,17 @@ function makeResident(T, kit, index) {
     c.moveTo(0, 0);
     for (let x = 0; x <= 1024; x += 2) {
       const center = Math.exp(-Math.pow((x - 512) / 140, 2));
-      const part = [115, 55, 72, 90][index] * center;
+      const part = [115, 55, 72, 90, 84][index] * center;
       c.lineTo(x, 230 - part + 14 * Math.cos(x * Math.PI / 64) + 5 * Math.sin(x * Math.PI / 16));
     }
     c.lineTo(1024, 0);
     c.fill();
     if (index === 3) oval(512, 341, 84, 78, '#ffdb9f');
     if (index === 0) oval(685, 191, 42, 60, css(crown));
+    if (visitor) {
+      oval(512, 350, 113, 81, '#fff2cc');
+      oval(512, 290, 42, 43, '#fff2cc');
+    }
     for (const side of [-1, 1]) {
       const blush = index === 1 ? '#fa9d84' : '#df6c57';
       oval(512 + side * 107, 275, 20, 7, blush, side * .12);
@@ -126,6 +132,16 @@ function makeResident(T, kit, index) {
     beam(stem, 0xd6dd68, [0,.02,.025], [0,length*.8,.027], .007, 5);
   }
   sprout.rotation.y = (index - 1.5) * .55;
+  if (visitor) {
+    const hat = group(head, 0, .345, .074);
+    hat.rotation.z = -.085;
+    ball(hat, 0xe8ab56, 0, 0, .059, .334, .038, .343);
+    ball(hat, 0xffd787, 0, .017, 0, .262, .174, .254);
+    cyl(hat, 0x875237, 0, .058, 0, .245, .268, .055, 24);
+    ball(hat, scarf, 0, .067, .264, .043, .043, .018);
+    sprout.position.set(.012, .512, .074);
+    sprout.rotation.y = -.25;
+  }
 
   const tunic = fabric(512, 128, c => {
     c.fillStyle = '#ffe7b3';
@@ -151,6 +167,21 @@ function makeResident(T, kit, index) {
   const tail = group(body, 0, .31, -.194);
   line(tail, coat, [[0,0,0],[-.12,.017,-.153],[-.241,.083,-.22],[-.269,.165,-.225]], .073);
   ball(tail, crown, -.269, .16, -.225, .079,.092,.076);
+
+  if (visitor) {
+    // Attach the pack and its rolled blanket to the same moving torso.
+    const pack = group(body, 0, .442, -.331);
+    ball(pack, 0x904e31, 0, 0, 0, .222, .204, .133);
+    ball(pack, 0xc57b3f, 0, .051, -.065, .219, .122, .089);
+    ball(pack, 0xffce53, 0, .005, -.152, .034, .034, .016);
+    beam(pack, 0x5caeb1, [-.248,.17,0], [.248,.17,0], .073, 16);
+    for (const side of [-1, 1]) {
+      const x = side * .142;
+      beam(pack, 0x774329, [x-.018,.17,0], [x+.018,.17,0], .078, 16);
+      line(body, 0x875237, [[x,.468,-.327], [x*1.54,.574,-.117],
+        [x*1.49,.569,.123], [x,.306,.232]], .021);
+    }
+  }
 
   // The two held objects are visible only in the concept scene.
   const fish = group(arms[1], 0, -.268, 0);
