@@ -110,3 +110,13 @@ function configured_peer_gradient(body_action,radius;enabled=false,body_obstacle
     (;step,body_obstacle,diameter=2radius,angles=(11.25,22.5,33.75,45.),paces=(1.,.5,0.),
       loss=2step,lookahead=2.,bearing_half_bin=7.5)
 end
+
+# 暫定固定・四軒村の接触試験だけ。通常LW・既定は無効。身体接触が
+# 移動費用へ届く経路がないため、enabled で世界の非貫通を接続し、
+# pain で直前の1秒の身体感覚を次の一歩の費用に接続する。押し合う
+# 速さを通常歩速（LW/秒）で規格化。向きや停止を指定しない。
+# 持続は今後の身体モデルで置換。記録は outputs/peer-passage/pain.json。
+function configured_body_contact(body_action;enabled=false,pain=false)
+    enabled || return nothing
+    (;pain,reference_speed=body_action.walk_distance)
+end

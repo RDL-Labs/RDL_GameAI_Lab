@@ -83,12 +83,18 @@ function outing_feedback!(state,sec,positions)
         r0=before[j].-before[i]
         r1=positions[peer].-positions[actor]
         travel=sec==attempt.source ? distance_between(positions[actor],before[i]) : pending.travel
+        # A sliding path can touch and leave the surface within one second.
+        # With the contact solver, use actual impacts, not an endpoint chord.
+        touches=get(state,:touches,nothing)
         status=if iszero(travel)
+            # Pressure is felt even if there was no executed side to score.
             :blocked
+        elseif touches!==nothing && (actor,peer) in touches
+            :touch
         elseif gradient && sec==attempt.source && hypot(r0...)<=2HUMAN_COLLISION_RADIUS
             # An existing overlap cannot establish a new contact.
             :unknown
-        elseif passage_gap(r0,r1)<=2HUMAN_COLLISION_RADIUS
+        elseif touches===nothing && passage_gap(r0,r1)<=2HUMAN_COLLISION_RADIUS
             :touch
         elseif sum(r1.*axis)<=0
             :passed
