@@ -69,3 +69,29 @@ function configured_peer_mixing(body_action;enabled=false)
     training=configured_peer_passage(body_action;enabled=true)
     (;training,cycles=120,extension=10,contacts=(:all,:occasional),seed=training.seed+training.villages)
 end
+
+# 暫定固定・四軒村の外出試験だけ。通常LWは未接続、既定で無効。
+# 歩く先の近接人物を避ける既存操作がないため、本人が見た接触帯の角度と
+# 予定歩行角から、一歩の横ずれ（前試験の半歩）以内にいる一人に限って
+# 左右を比較する。進路変更はその一歩のみ。行き先・帰還時刻は指定しない。
+# 記録は outputs/peer-passage/outing.json。将来は停止・減速と同じ場で比較。
+function configured_outing_passage(body_action;enabled=false)
+    enabled || return nothing
+    probe=configured_peer_passage(body_action;enabled=true)
+    # 半歩ならちょうど30度。asind の丸めで30度の境界を内側に含めない。
+    (;sides=probe.sides,turn=round(asind(probe.offset/body_action.walk_distance)))
+end
+
+function configured_outing_peer(setting,plan,sight,heading)
+    (setting===nothing || sight===nothing || plan["action"]!="walk") && return nothing
+    any(k->haskey(plan,k),("learning_target","camp_trade_target","house_target","social_peer")) && return nothing
+    get(plan,"safety",false) && return nothing
+    peer=nothing
+    for visible in sight["peers"]
+        visible["contact"] || continue
+        abs(rem(visible["angle"]-heading,360,RoundNearest))<setting.turn || continue
+        peer===nothing || return nothing
+        peer=visible["ref"]
+    end
+    peer
+end

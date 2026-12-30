@@ -2,16 +2,18 @@
 # the original clock, without changing the day length or drawing extra choices.
 using JSON3
 include("life_probe_copy.jl")
-load_life_probe((
+function load_village_probe(hooks=())
+    load_life_probe((
     "tick_time=lw_tick_time(clock,world_offset+sec*1_000_000,world_offset)" =>
         "sec==Main.trial_seconds[] && throw(Main.EndOfSample())\n        ",
     "w.seconds=sec+1" =>
-        "Main.village_frame!(sec,w,plans,social_views)\n        "))
+        "Main.village_frame!(sec,w,plans,social_views)\n        ",hooks...))
+end
 
 struct EndOfSample <: Exception end
 const trial_seconds=Ref(0)
 const frames=NamedTuple[]
-const pairs4=[(a,b) for a in LW.IDS for b in LW.IDS if a<b]
+const pairs4=[(i,j) for i in 1:4 for j in i+1:4]
 
 function village_frame!(sec,w,plans,views)
     @assert sec==length(frames) && views!==nothing
@@ -19,7 +21,7 @@ function village_frame!(sec,w,plans,views)
     action(a)=haskey(plans,a) ? get(plans[a],"action","other") : "inactive"
     push!(frames,(;sec,positions=[w.positions[a] for a in LW.IDS],
         active=[haskey(views,a) for a in LW.IDS],actions=action.(LW.IDS),
-        sight=[Int(seen(a,b))+2Int(seen(b,a)) for (a,b) in pairs4]))
+        sight=[Int(seen(LW.IDS[i],LW.IDS[j]))+2Int(seen(LW.IDS[j],LW.IDS[i])) for (i,j) in pairs4]))
 end
 
 function village_trial(base,layout,start,seed,seconds)
@@ -75,5 +77,6 @@ function village_compare(source,output,seconds,repeats)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
+    load_village_probe()
     village_compare(ARGS[1],ARGS[2],parse(Int,ARGS[3]),parse(Int,ARGS[4]))
 end

@@ -437,6 +437,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [四軒村の住人視点と花を踏む損失の比較（Bの帰路3秒目）](../experiments/island_lw/flower_passage/README.md)
 - [四軒村のすれ違いで個人の左右の癖が生まれるか（BとCの帰路11秒目）](../experiments/island_lw/peer_passage/README.md)
 - [左寄り4人と右寄り4人を混ぜたときの統一と逆転](../experiments/island_lw/peer_passage/README.md#mixing)
+- [四軒村の玄関から探索・帰還して食料を持ち帰れるか](../experiments/island_lw/peer_passage/README.md#outing)
 - [ゲームの世界観案　季節の島に暮らす、小さな村（2026-12-30）](design/RDL_GameAI_Village_World_20261230.md)
 - [RDL Game AI Lab の基礎設計と到達点（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md)
 - [Design Document Status](design/DOCUMENT_STATUS.md)
