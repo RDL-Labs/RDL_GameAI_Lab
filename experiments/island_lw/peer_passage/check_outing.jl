@@ -1,5 +1,6 @@
 using Test
 include("outing.jl")
+load_outing_probe()
 
 @testset "Use only a single observed peer on the planned walk" begin
     config=configured_outing_passage(BODY_ACTION;enabled=true)

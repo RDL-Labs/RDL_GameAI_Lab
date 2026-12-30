@@ -3,13 +3,13 @@
 using SHA
 include("run.jl")
 include("../village_encounters.jl")
-load_village_probe((
+load_outing_probe(hooks=())=load_village_probe((
     "if get(spec,:gradient_roll,false) && !approaching_food && basic_loop" =>
         "Main.outing_turn!(a,sec,plan,yaw[a],get(social_views,a,nothing))\n            ",
     "sig=(phase,leg,action,get(plan,\"target\",nothing),status," =>
         "Main.outing_receipt!(sec,a,action,status,op,delivered,plan,food,w.positions[a])\n            ",
     "if island_life!==nothing && get(island_life,:observe_tick,nothing)!==nothing" =>
-        "Main.outing_frame!(sec,w,previous,storage_stats[\"home_activity\"],cargo)\n        "))
+        "Main.outing_frame!(sec,w,previous,storage_stats[\"home_activity\"],cargo)\n        ",hooks...))
 
 const OUTING_MODE=only(mode for mode in CONDITIONS if mode.practice && mode.residual)
 const outing=Ref{NamedTuple}()
@@ -191,5 +191,6 @@ function outing_report(source,output;seconds=600,seeds=20261007:20261012,example
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
+    load_outing_probe()
     outing_report(ARGS[1],get(ARGS,2,joinpath(@__DIR__,"../../../outputs/peer-passage/outing.json")))
 end
