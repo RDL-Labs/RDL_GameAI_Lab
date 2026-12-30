@@ -3,8 +3,9 @@ Base.include(LW,joinpath(@__DIR__,"../../src/lw/decision/peer_attention.jl"))
 
 # Only this visual adapter holds refs. The planner can ask for the same slot
 # at a different resolution only after examining its anonymous coarse sample.
-function attend_frame!(tracker, focus, world, heads, now; roster=ROSTER, reversed=false)
-    coarse, sight = sight_frame(world,heads,false,now;roster)
+function attend_frame!(tracker, focus, world, heads, now; roster=ROSTER, reversed=false,
+                       history=nothing, place=nothing, activities=nothing)
+    coarse, sight = sight_frame(world,heads,false,now;roster,activities)
     silhouettes = sight["peers"]
     if reversed
         reverse!(coarse)
@@ -17,15 +18,17 @@ function attend_frame!(tracker, focus, world, heads, now; roster=ROSTER, reverse
     rows = if focus === nothing
         LW.track_peers!(tracker,TRACK_MEMORY,coarse,now;motion=MOTION,complete)
     else
-        LW.attend_peers!(tracker,focus,coarse,now,refine;motion=MOTION,complete)
+        support = history === nothing ? nothing :
+            [LW.peer_support(history,place,row["activity"]) for row in silhouettes]
+        LW.attend_peers!(tracker,focus,coarse,now,refine;motion=MOTION,complete,support)
     end
     rows, silhouettes
 end
 
 function attention_trace(path; depths=DEPTH, observer_yaw=0., swap_ids=false, reverse_order=false,
-                         focus=LW.configured_peer_contact(TRACK_MEMORY))
+                         roster=crossing_roster(swap_ids),
+                         focus=LW.configured_peer_contact(LW.configured_peer_tracking_memory(OBSERVER,roster)))
     world = crossing_world()
-    roster = crossing_roster(swap_ids)
     tracker = LW.PeerTracker()
     trace = NamedTuple[]
     for step in eachindex(path)

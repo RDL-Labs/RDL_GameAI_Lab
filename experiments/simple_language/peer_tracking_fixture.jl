@@ -31,8 +31,8 @@ function crossing_frame!(world, bearing, depth; swap_ids=false, observer_yaw=0.)
     heads
 end
 
-function sight_frame(world, heads, identify, now; roster=ROSTER)
-    sight = LW.social_sight(world, OBSERVER, heads[OBSERVER], now; illumination=1.)
+function sight_frame(world, heads, identify, now; roster=ROSTER, activities=nothing)
+    sight = LW.social_sight(world, OBSERVER, heads[OBSERVER], now; illumination=1.,activities)
     rho = LW.configured_peer_tracking_rho(identify)
     glances = LW.PeerGlance[LW.peer_glance(row, world.positions, OBSERVER, heads, roster, rho)
                             for row in sight["peers"]]
@@ -40,7 +40,9 @@ function sight_frame(world, heads, identify, now; roster=ROSTER)
 end
 
 function crossing_roster(swap_ids)
-    Dict(key=>ROSTER[swap_ids && key==HARU ? NATSU : swap_ids && key==NATSU ? HARU : key] for key in LW.IDS)
+    # Preserve every remembered profile, even when that person is offstage.
+    Dict(key=>ROSTER[swap_ids && key==HARU ? NATSU : swap_ids && key==NATSU ? HARU : key]
+         for key in String.(keys(ROSTER)))
 end
 
 function crossing_frames(path; swap_ids=false, observer_yaw=0., requests=CHECK_IDENTITY)

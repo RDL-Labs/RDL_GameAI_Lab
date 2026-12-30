@@ -105,6 +105,14 @@ function attend_peers!(tracker, focus::PeerFocus, glances, now_us, refine;
                 error("inspection changed silhouette or resolution")
             return detail,true
         end
+        # At this resolution several people fit. A past encounter can
+        # suggest one of them, but cannot confirm the person or raise rho.
+        # Let a continuous track carry its own hypothesis until contradicted.
+        if plan.reason === :no_split && support !== nothing &&
+           (link == 0 || tracker.previous[link].guess === nothing)
+            evidence = support[j]
+            return seen,evidence !== nothing && !isempty(evidence)
+        end
         seen,plan.reason === :already_distinct
     end
     rows = track_peers!(tracker,focus.memory,glances,now_us;motion,complete,continuous,support,inspect)
