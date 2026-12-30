@@ -1,9 +1,9 @@
 # Replay the six outings. Geometry is audit only.
 include("gradient_compare.jl")
 include("gradient_probe.jl")
-load_outing_probe(;steering="""
+load_gradient_probe(;steering="""
     Main.visibility_walk!(a,sec,now,plan,yaw[a],social_views,get(ground_receipts,a,nothing),
-        ground_models[a]["structures"],w,high,houses,visual_illumination,local_lighting)
+        ground_models[a]["structures"],w,high,houses,visual_illumination,local_lighting,peer_motion)
     """)
 
 const visible_steps=NamedTuple[]
@@ -41,11 +41,20 @@ function fresh_pass(side,sec,choices,pending,span)
     choose_method!(side.loop,options,sec)["method"]
 end
 
-function visibility_walk!(a,sec,now,plan,yaw,views,receipt,structures,w,high,houses,illumination,lighting)
+function movement_class(plan)
+    plan["action"]=="walk" || return plan["action"]
+    get(plan,"safety",false) && return "safety"
+    for key in ("learning_target","camp_trade_target","house_target","social_peer")
+        haskey(plan,key) && return key
+    end
+    "walk"
+end
+
+function visibility_walk!(a,sec,now,plan,yaw,views,receipt,structures,w,high,houses,illumination,lighting,motion)
     sight=get(views,a,nothing)
     ids=sight===nothing ? String[] : [p["ref"] for p in sight["peers"]]
     pending=get(outing[].pending,a,nothing)
-    eligible=configured_gradient_walk(gradient_rules,plan) && get(plan,"approach_span",gradient_rules.step)>0
+    eligible=motion!==nothing
     lost=pending!==nothing && !(pending.peer in ids)
     person=outing[].people[a]
     shadow=lost && eligible && !isempty(ids) ? deepcopy(person.side) : nothing
@@ -72,9 +81,10 @@ function visibility_walk!(a,sec,now,plan,yaw,views,receipt,structures,w,high,hou
             @assert fresh==selected==current.attempt.side
             (;previous=pending.peer,prior=pending.attempt.side,selected,fresh)
         end
-        push!(visible_steps,(;step...,changed,lost,replacement,main,neighbors))
+        push!(visible_steps,(;step...,changed,lost,replacement,main,neighbors,
+            movement=movement_class(plan),method=get(plan,"method",nothing),motion.heading,span))
     end
-    gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=record)
+    gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=record,motion)
     @assert length(peer_steps)-before==Int(eligible && !isempty(ids))
     if lost
         closed=last(person.turns)
@@ -83,7 +93,7 @@ function visibility_walk!(a,sec,now,plan,yaw,views,receipt,structures,w,high,hou
     end
     if eligible && isempty(ids)
         @assert isequal(original,plan) && !haskey(peer_observations,a)
-        push!(blind_steps,(;a,t=sec+1,pending=pending!==nothing))
+        push!(blind_steps,(;a,t=sec+1,pending=pending!==nothing,movement=movement_class(plan)))
     end
 end
 
@@ -104,14 +114,15 @@ function visibility_summary(seed)
 end
 
 function visibility_audit(source)
-    label=gradient_rules.body_obstacle ? "body" : "release"
+    label="movement"
     ref=JSON3.read(read(joinpath(@__DIR__,"gradient.json")))
     @assert bytes2hex(open(sha256,source))==ref.source_sha
     base=JSON3.read(read(source))
     mkpath(gradient_dir)
     runs=NamedTuple[]
+    movements=NamedTuple[]
     println("Four houses, doors, same 6 gradient seeds, 600 seconds, no deer/trade/training, ",
-        "configured_peer_gradient enabled, release lost peer before steering")
+        "configured_peer_gradient enabled for all movement, release lost peer before steering")
     println(gradient_rules)
     flush(stdout)
     for run in ref.runs
@@ -125,6 +136,11 @@ function visibility_audit(source)
         positions=[f.positions for f in trial]
         push!(positions,[last(state.people[a].path)[2:3] for a in LW.IDS])
         changes=gradient_summary(positions)
+        for movement in union([s.movement for s in visible_steps],[s.movement for s in blind_steps])
+            matches=[s for s in visible_steps if s.movement==movement]
+            push!(movements,(;run.seed,movement,visible=length(matches),changed=count(s->s.changed,matches),
+                blind=count(s->s.movement==movement,blind_steps)))
+        end
         metrics=encounter_metrics(positions,LW.IDS,ref.diameter)
         @assert length(visible_steps)==length(peer_steps)
         write(joinpath(gradient_dir,"$label-$(run.seed).json"),JSON3.write(visible_steps))
@@ -144,7 +160,7 @@ function visibility_audit(source)
     totals=NamedTuple(k=>sum(r->r[k],runs) for k in keys(first(runs)) if k!=:seed)
     println(totals)
     write(joinpath(gradient_dir,"$label.json"),
-        JSON3.write((;ref.source_sha,ref.seconds,image_half_angle,settings=gradient_rules,runs,totals))*"\n")
+        JSON3.write((;ref.source_sha,ref.seconds,image_half_angle,settings=gradient_rules,runs,totals,movements))*"\n")
     @assert totals.invalid==0
 end
 

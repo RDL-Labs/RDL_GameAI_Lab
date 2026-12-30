@@ -3,14 +3,15 @@
 using SHA
 include("run.jl")
 include("../village_encounters.jl")
-function load_outing_probe(hooks=();steering="Main.outing_turn!(a,sec,plan,yaw[a],get(social_views,a,nothing))")
+function load_outing_probe(hooks=();steering="Main.outing_turn!(a,sec,plan,yaw[a],get(social_views,a,nothing))",
+                           before_load="")
     load_village_probe((
     "if get(spec,:gradient_roll,false) && !approaching_food && basic_loop" =>
         steering*"\n            ",
     "sig=(phase,leg,action,get(plan,\"target\",nothing),status," =>
         "Main.outing_receipt!(sec,a,action,status,op,delivered,plan,food,w.positions[a])\n            ",
     "if island_life!==nothing && get(island_life,:observe_tick,nothing)!==nothing" =>
-        "Main.outing_frame!(sec,w,previous,storage_stats[\"home_activity\"],cargo)\n        ",hooks...))
+        "Main.outing_frame!(sec,w,previous,storage_stats[\"home_activity\"],cargo)\n        ",hooks...);before_load)
 end
 
 const OUTING_MODE=only(mode for mode in CONDITIONS if mode.practice && mode.residual)
@@ -124,7 +125,7 @@ function outing_frame!(sec,w,previous,activity,cargo)
         p!=frames[end].positions[i] && push!(person.path,(sec+1,p...))
         sig=get(previous,a,())
         open_trip=!isempty(person.trips) && last(person.trips).arrival===nothing
-        if !open_trip && length(sig)>=5 && sig[2]=="food" && sig[3] in ("walk","run") &&
+        if !open_trip && length(sig)>=5 && sig[2]=="food" && sig[3] in ("walk","run","climb") &&
              sig[5]=="performed" && p!=frames[end].positions[i] &&
              distance_between(p,LW.ISLAND_DISTRICT.local_home)>LW.ISLAND_DISTRICT.clearing
             push!(person.trips,(depart=sec+1,arrival=nothing,load=0))

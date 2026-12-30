@@ -5,9 +5,18 @@ include("gradient_probe.jl")
 const prediction_only=configured_peer_gradient(BODY_ACTION,HUMAN_COLLISION_RADIUS;
     enabled=true,body_obstacle=false)
 const switch_at=Ref(0)
-load_outing_probe(;steering="""
+
+# Frozen eligibility for the earlier walk-only control (2efd77ad).
+function ordinary_walk_intent(plan)
+    plan["action"]=="walk" && !get(plan,"safety",false) || return nothing
+    any(k->haskey(plan,k),("learning_target","camp_trade_target","house_target","social_peer")) &&
+        return nothing
+    movement_intent(plan,gradient_rules)
+end
+load_body_comparison()=load_outing_probe(;steering="""
     Main.gradient_walk!(a,sec,plan,yaw[a],get(social_views,a,nothing),
         get(ground_receipts,a,nothing),ground_models[a]["structures"];
+        motion=Main.ordinary_walk_intent(plan),
         rules=sec+1<Main.switch_at[] ? Main.prediction_only : Main.gradient_rules)
     """)
 
@@ -55,5 +64,6 @@ function compare_contact(source)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
+    load_body_comparison()
     compare_contact(ARGS[1])
 end

@@ -7,11 +7,53 @@ function reset_gradient!()
     empty!(peer_steps)
 end
 
-function load_gradient_probe()
-    load_outing_probe(;steering="""
-        Main.gradient_walk!(a,sec,plan,yaw[a],get(social_views,a,nothing),
-            get(ground_receipts,a,nothing),ground_models[a]["structures"])
+# Only in the disposable copy: finish the three late target steering
+# adjustments before peer steering, so forecasts see the executed direction.
+function order_peer_steering!(root)
+    path=joinpath(root,"src/lw/simulation/day.jl")
+    code=read(path,String)
+    anchor(s)=first(only(findall(s,code)))
+    hook=anchor("# Four-house peer steering")
+    targets=anchor("            if haskey(plan,\"learning_target\")")
+    finish=first(findprev("        end",code,anchor("# Ordered action resolution")))
+    @assert hook < anchor("plans[a]=plan") < targets < finish
+    block=code[targets:prevind(code,finish)]
+    @assert all(occursin(k,block) for k in ("camp_trade_target","house_target"))
+    write(path,code[1:prevind(code,hook)],"\n",block,code[hook:prevind(code,targets)],code[finish:end])
+end
+
+function load_gradient_probe(;steering="""
+    Main.gradient_walk!(a,sec,plan,yaw[a],get(social_views,a,nothing),
+        get(ground_receipts,a,nothing),ground_models[a]["structures"];motion=peer_motion)
+    """)
+    load_outing_probe(;before_load="order_peer_steering!(trial_root)\n",steering="""
+        # Four-house peer steering
+        peer_motion=Main.movement_intent(plan,Main.gradient_rules,
+            climbs===nothing ? nothing : climbs[a],w.bodies[a].damage)
+        $steering
         """)
+end
+
+# The physical action determines stride and steering capabilities. Purpose
+# and target never exempt a moving actor. Climbing has discrete landings.
+function movement_intent(plan,rules,climbs=nothing,damage=0.)
+    rules===nothing && return nothing
+    action=plan["action"]
+    if action=="climb"
+        climbs===nothing && return nothing
+        i=plan["direction"]+1
+        row=climbs[i]
+        row["clear"] && row["cost"]!==nothing && row["distance"]>0 || return nothing
+        return (heading=LW.ANGLES[i],span=row["distance"],climbs=climbs)
+    end
+    action in ("walk","run") || return nothing
+    # Use the proposed step checked by day.jl, as in the walk-only trial.
+    # The body still applies mobility exactly once during execution.
+    full=action=="run" ? BODY_ACTION.run_distance*(1-damage) : rules.step
+    span=min(full,get(plan,"approach_span",Inf))
+    span>0 || return nothing
+    heading=get(plan,"approach_angle",LW.ANGLES[plan["direction"]+1])
+    (;heading,span,climbs=nothing)
 end
 
 # Positions and velocities are in the observer's (right, forward) frame.
@@ -79,7 +121,7 @@ function peer_cost(track,step,rules,terrain)
     max(obstacle,predicted)
 end
 
-function gradient_choices(tracks,heading,span,terrain,rules)
+function gradient_choices(tracks,heading,span,terrain,rules;climbs=nothing)
     # The original walk already contains the terrain correction. Charge
     # only additional surface cost or lost road support for changing it.
     function surface(point)
@@ -96,6 +138,18 @@ function gradient_choices(tracks,heading,span,terrain,rules)
         extra=max(0.,surface(step)-original)
         field=LW.relational_transition(0.,span*pace*cosd(turn);cost=risk+extra)
         (;field...,risk,extra)
+    end
+    if climbs!==nothing
+        # A jump cannot stop midway. An unavailable side is no better
+        # than the original landing and cannot enter the side lottery.
+        straight=LW.relational_best(evaluate,((0.,1.),))
+        function landing(sign)
+            options=((LW.ANGLES[r["direction"]+1]-heading,1.) for r in climbs
+                if r["clear"] && r["cost"]!==nothing && r["distance"]==span &&
+                   sign*(LW.ANGLES[r["direction"]+1]-heading) in rules.angles)
+            something(LW.relational_best(evaluate,options),straight)
+        end
+        return (;straight,left=landing(-1),right=landing(1))
     end
     straight=LW.relational_best(evaluate,((0.,pace) for pace in rules.paces))
     lateral(sign)=LW.relational_best(evaluate,((sign*turn,pace) for turn in rules.angles
@@ -139,7 +193,8 @@ function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules)
     selected
 end
 
-function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,rules=gradient_rules)
+function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,rules=gradient_rules,
+                        motion=movement_intent(plan,rules))
     state=outing[]
     tracks=observed_peers!(a,sight,receipt,rules)
     pending=get(state.pending,a,nothing)
@@ -153,10 +208,8 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,ru
         end
     end
     isempty(tracks) && return
-    configured_gradient_walk(rules,plan) || return
-    heading=get(plan,"approach_angle",LW.ANGLES[plan["direction"]+1])
-    span=min(rules.step,get(plan,"approach_span",rules.step))
-    span>0 || return
+    motion===nothing && return
+    (;heading,span,climbs)=motion
     intended=span.*sincosd(heading)
     terrain=if haskey(plan,"rho_source") && structures!==nothing
         LW.rho_local_field(structures["observation"];span)
@@ -165,11 +218,15 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,ru
     risk=sum(pressures)
     peer=tracks[argmax(pressures)]
     if risk>0
-        choices=gradient_choices(tracks,heading,span,terrain,rules)
+        choices=gradient_choices(tracks,heading,span,terrain,rules;climbs)
         selected=gradient_choice!(a,sec,choices,state.people[a].side,span,heading,yaw,peer,rules)
         turn,pace=selected.candidate
-        turn!=0 && (plan["approach_angle"]=heading+turn)
-        pace!=1 && (plan["approach_span"]=span*pace)
+        if climbs===nothing
+            turn!=0 && (plan["approach_angle"]=heading+turn)
+            pace!=1 && (plan["approach_span"]=span*pace)
+        elseif turn!=0
+            plan["direction"]=findfirst(==(heading+turn),LW.ANGLES)-1
+        end
         remaining=selected.field.risk
     else
         turn,pace,remaining=0.,1.,0.

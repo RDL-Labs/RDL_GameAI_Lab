@@ -2,12 +2,12 @@
 # the original clock, without changing the day length or drawing extra choices.
 using JSON3
 include("life_probe_copy.jl")
-function load_village_probe(hooks=())
+function load_village_probe(hooks=();before_load="")
     load_life_probe((
     "tick_time=lw_tick_time(clock,world_offset+sec*1_000_000,world_offset)" =>
         "sec==Main.trial_seconds[] && throw(Main.EndOfSample())\n        ",
     "w.seconds=sec+1" =>
-        "Main.village_frame!(sec,w,plans,social_views)\n        ",hooks...))
+        "Main.village_frame!(sec,w,plans,social_views)\n        ",hooks...);before_load)
 end
 
 struct EndOfSample <: Exception end

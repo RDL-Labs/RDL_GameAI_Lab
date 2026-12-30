@@ -97,21 +97,16 @@ function configured_outing_peer(setting,plan,sight,heading)
 end
 
 # 暫定固定・四軒村だけ。通常LWは未接続、既定無効。既存の操舵が人の
-# 接近を評価しないため、通常歩行で自分の社会視野と移動記録から得た
+# 接近を評価しないため、移動時に自分の社会視野と移動記録から得た
 # 接近損失を合成する。body_obstacle は視認した身体表面にも障害物の
 # 距離反発を適用し、予測との大きい方を使う。false は接近予測のみの比較用。
-# 操舵角はρの刻み。歩幅・静止を同じ歩行の中で
-# 比べ、行き先・発動距離・左右は指定しない。時間尺度と損失は今後
-# 本人の経験から推定。記録は outputs/peer-passage/ の gradient.json、
-# body.json と body_contact.json。
+# 操舵角はρの刻み。歩行・走行は同じ動作内で進む量を比べ、登攀は
+# 実行できる着地方向だけを比べる。行き先・発動距離・左右は指定しない。
+# 時間尺度と損失は今後本人の経験から推定。記録は
+# outputs/peer-passage/ の movement.json と movement_follow.json。
 function configured_peer_gradient(body_action,radius;enabled=false,body_obstacle=true)
     enabled || return nothing
     step=body_action.walk_distance
     (;step,body_obstacle,diameter=2radius,angles=(11.25,22.5,33.75,45.),paces=(1.,.5,0.),
       loss=2step,lookahead=2.,bearing_half_bin=7.5)
-end
-
-function configured_gradient_walk(rules,plan)
-    rules!==nothing && plan["action"]=="walk" && !get(plan,"safety",false) &&
-        !any(k->haskey(plan,k),("learning_target","camp_trade_target","house_target","social_peer"))
 end

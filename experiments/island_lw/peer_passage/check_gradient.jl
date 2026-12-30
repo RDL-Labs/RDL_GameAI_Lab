@@ -65,6 +65,51 @@ end
     @test peer_cost(still,(-.5,0.),rules,nothing)==peer_cost(still,(.5,0.),rules,nothing)
 end
 
+@testset "Steering is independent of the parent and movement purpose" begin
+    a,b=LW.IDS[1:2]
+    sight=D("capture_us"=>0,"peers"=>[D("angle"=>0.,"distance"=>3.,"range_lower"=>2.,
+        "range_upper"=>4.,"contact"=>false,"ref"=>b)])
+    for extra in (D("safety"=>true),D("learning_target"=>D()),D("house_target"=>D()),
+                  D("camp_trade_target"=>D()),D("social_peer"=>b),D("action"=>"run"))
+        outing[]=outing_state(20261009,false)
+        reset_gradient!()
+        plan=merge(D("action"=>"walk","direction"=>2,"method"=>"chosen"),extra)
+        before=deepcopy(plan)
+        gradient_walk!(a,0,plan,0.,nothing,nothing,nothing)
+        @test plan==before && isempty(peer_steps)
+        gradient_walk!(a,0,plan,0.,sight,nothing,nothing)
+        s=only(peer_steps)
+        @test s.risk>s.remaining && (s.turn!=0 || s.pace!=1)
+        @test all(plan[k]==v for (k,v) in before)
+        span=plan["action"]=="run" ? BODY_ACTION.run_distance : BODY_ACTION.walk_distance
+        @test s.risk≈peer_cost((position=(0.,3.),velocity=(0.,0.)),(0.,span),gradient_rules,nothing)
+        @test movement_intent(before,gradient_rules,nothing,.5).span==
+            (plan["action"]=="run" ? span/2 : span)
+        @test movement_intent(merge(before,D("approach_span"=>.125)),gradient_rules).span==.125
+    end
+    @test movement_intent(D("action"=>"walk","approach_span"=>0.),gradient_rules)===nothing
+end
+
+@testset "Only feasible observed landings can divert a climb" begin
+    a,b=LW.IDS[1:2]
+    sight=D("capture_us"=>0,"peers"=>[D("angle"=>0.,"distance"=>1.,"range_lower"=>.75,
+        "range_upper"=>1.25,"contact"=>true,"ref"=>b)])
+    for right in (false,true)
+        outing[]=outing_state(20261009,false)
+        reset_gradient!()
+        plan=D("action"=>"climb","direction"=>2,"method"=>"climb_0")
+        rows=[D("direction"=>i,"clear"=>i==2 || (i==3 && right),
+            "cost"=>i==1 ? nothing : 1.,"distance"=>1.) for i in 0:4]
+        rows[2]["clear"]=true # left landing clear but beyond body capacity
+        motion=movement_intent(plan,gradient_rules,rows)
+        gradient_walk!(a,0,plan,0.,sight,nothing,nothing;motion)
+        s=only(peer_steps)
+        @test plan==D("action"=>"climb","direction"=>(right ? 3 : 2),"method"=>"climb_0")
+        @test s.pace==1 && s.turn==(right ? 45 : 0)
+        @test s.risk>0 && (s.remaining<s.risk)==right
+    end
+end
+
 @testset "Movement remains the parent's walk" begin
     a=first(LW.IDS)
     state=outing[]=outing_state(20261009,false)
@@ -72,8 +117,7 @@ end
     plan=D("action"=>"walk","method"=>"step_0","direction"=>2,"approach_angle"=>0.)
     sight=D("capture_us"=>0,"peers"=>[D("angle"=>0.,"distance"=>3.,"range_lower"=>2.,
         "range_upper"=>4.,"contact"=>false,"ref"=>LW.IDS[2])])
-    for protected in (merge(plan,D("safety"=>true)),merge(plan,D("house_target"=>D())),
-                      merge(plan,D("action"=>"run")),merge(plan,D("action"=>"rest")))
+    for protected in (merge(plan,D("action"=>"rest")),merge(plan,D("action"=>"deposit")))
         before=copy(protected)
         gradient_walk!(a,0,protected,0.,sight,nothing,nothing)
         @test protected==before
@@ -154,8 +198,36 @@ end
     end
 end
 
+# A visibility audit keeps detailed records per seed outside the repository.
+# Check those receipts directly alongside the archived single-turn control.
+function gradient_report(path)
+    isdir(path) || return JSON3.read(read(path))
+    report=JSON3.read(read(joinpath(path,"movement.json")))
+    old=JSON3.read(read(joinpath(@__DIR__,"gradient.json")))
+    @test old.source_sha==report.source_sha && old.seconds==report.seconds
+    runs=Any[r for r in old.runs if r.mode=="turn"]
+    for r in report.runs
+        trial=JSON3.read(read(joinpath(path,"movement-outing-$(r.seed).json")))
+        @test trial.seed==r.seed && length(trial.episodes)==r.contacts
+        @test trial.pair_seconds==r.pair_seconds
+        @test r.invalid==r.different==0
+        trips=[t for p in trial.people for t in p.trips]
+        @test length(trips)==r.trips && count(t->t.arrival!==nothing,trips)==r.returns
+        @test count(t->t.arrival!==nothing && t.load>0,trips)==r.loaded
+        @test sum(p->length(p.pickups),trial.people)==r.pickups
+        @test sum(p->p.unloaded,trial.people)==r.deposits
+        classes=[m for m in report.movements if m.seed==r.seed]
+        @test sum(m->m.visible,classes)==r.visible==trial.changes.visible
+        @test sum(m->m.changed,classes)==r.changed==trial.changes.changed
+        @test sum(m->m.blind,classes)==r.empty
+        push!(runs,(;trial...,mode="gradient"))
+    end
+    @test all(v==sum(r->r[k],report.runs) for (k,v) in pairs(report.totals))
+    (;report.source_sha,report.seconds,report.settings,diameter=report.settings.diameter,runs)
+end
+
 @testset "Matched seeds, independent contacts and delivery receipts" begin
-    report=JSON3.read(read(get(ARGS,1,joinpath(@__DIR__,"gradient.json"))))
+    report=gradient_report(get(ARGS,1,joinpath(@__DIR__,"gradient.json")))
     @test report.source_sha==gradient_reference.source_sha
     @test report.seconds==gradient_reference.seconds
     @test report.diameter==gradient_rules.diameter

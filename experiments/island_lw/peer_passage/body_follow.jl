@@ -19,8 +19,8 @@ function contact_start(trial,positions,event)
     (;event.start,event.stop,event.closest,first=side(i,1),second=side(j,2))
 end
 
-function follow_body(source;horizon=1800)
-    report=JSON3.read(read(joinpath(gradient_dir,"body.json")))
+function follow_body(source;horizon=1800,label="body")
+    report=JSON3.read(read(joinpath(gradient_dir,"$label.json")))
     @assert bytes2hex(open(sha256,source))==report.source_sha
     @assert JSON3.read(JSON3.write(gradient_rules))==report.settings
     base=JSON3.read(read(source))
@@ -30,7 +30,7 @@ function follow_body(source;horizon=1800)
     switch_at[]=1
     for run in report.runs
         seed=run.seed
-        recorded=JSON3.read(read(joinpath(gradient_dir,"body-outing-$seed.json")))
+        recorded=JSON3.read(read(joinpath(gradient_dir,"$label-outing-$seed.json")))
         duration=run.trips==run.returns ? report.seconds : horizon
         reset_gradient!()
         state=outing[]=outing_state(seed,false)
@@ -41,7 +41,7 @@ function follow_body(source;horizon=1800)
         metrics=encounter_metrics(positions,LW.IDS,gradient_rules.diameter)
         @assert JSON3.read(JSON3.write(metrics.episodes))==recorded.episodes
         prefix=filter(s->s.t<=report.seconds,peer_steps)
-        rows=JSON3.read(read(joinpath(gradient_dir,"body-$seed.json")))
+        rows=JSON3.read(read(joinpath(gradient_dir,"$label-$seed.json")))
         @assert length(prefix)==length(rows) && all(all(s[k]==r[k] for k in keys(s))
             for (s,r) in zip(prefix,rows))
         contacts=[contact_start(trial,positions,e) for e in metrics.episodes]
@@ -59,9 +59,10 @@ function follow_body(source;horizon=1800)
         flush(stdout)
         push!(results,row)
     end
-    write(joinpath(gradient_dir,"body_follow.json"),JSON3.write(results)*"\n")
+    write(joinpath(gradient_dir,"$(label)_follow.json"),JSON3.write(results)*"\n")
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
+    load_body_comparison()
     follow_body(ARGS[1])
 end
