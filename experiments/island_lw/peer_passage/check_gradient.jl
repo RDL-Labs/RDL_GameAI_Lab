@@ -70,6 +70,30 @@ end
     @test snapshot(state.people[a].side,OUTING_MODE).right_probability==.5
 end
 
+@testset "Losing sight during a pass" begin
+    a,b=LW.IDS[1:2]
+    for absent in (nothing,D("capture_us"=>1_000_000,"peers"=>Any[]))
+        state=outing[]=outing_state(20261009,false)
+        reset_gradient!()
+        intent=D("action"=>"walk","direction"=>2,"approach_angle"=>0.)
+        sight=D("capture_us"=>0,"peers"=>[D("angle"=>0.,"distance"=>3.,
+            "range_lower"=>2.,"range_upper"=>4.,"contact"=>false,"ref"=>b)])
+        gradient_walk!(a,0,copy(intent),0.,sight,nothing,nothing)
+        @test state.pending[a].peer==b && only(peer_steps).risk>0
+        empty!(frames)
+        push!(frames,(positions=[(0.,0.),(0.,3.),(1.,0.),(2.,0.)],))
+        outing_feedback!(state,0,Dict(a=>(0.,.5),b=>(0.,3.)))
+        @test state.pending[a].travel>0
+        next_plan=copy(intent)
+        gradient_walk!(a,1,next_plan,0.,absent,nothing,nothing)
+        @test next_plan==intent && length(peer_steps)==1
+        @test !haskey(peer_observations,a) && !haskey(state.near,a)
+        push!(frames,(positions=[(0.,.5),(0.,3.),(1.,0.),(2.,0.)],))
+        outing_feedback!(state,1,Dict(a=>(0.,1.),b=>(0.,3.)))
+        @test !haskey(state.pending,a) && only(state.people[a].turns).status==:unknown
+    end
+end
+
 @testset "Matched seeds, independent contacts and delivery receipts" begin
     report=JSON3.read(read(get(ARGS,1,joinpath(@__DIR__,"gradient.json"))))
     @test report.source_sha==gradient_reference.source_sha

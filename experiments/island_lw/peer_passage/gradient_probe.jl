@@ -127,7 +127,7 @@ function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules)
     selected
 end
 
-function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures)
+function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing)
     rules=gradient_rules
     state=outing[]
     tracks=observed_peers!(a,sight,receipt,rules)
@@ -158,6 +158,7 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures)
     end
     push!(peer_steps,(;a,t=sec+1,turn,pace,risk,remaining,near=peer.near,
         multiple=length(tracks)>1,velocity=any(t->hypot(t.velocity...)>0,tracks)))
+    audit===nothing || audit(tracks,pressures,peer,risk>0 ? choices : nothing,span)
 end
 
 function gradient_summary(positions)
