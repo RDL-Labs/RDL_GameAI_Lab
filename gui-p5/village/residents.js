@@ -269,5 +269,6 @@ function makeResident(T, kit, index) {
   function eyePoint(){
     return eyes[0].getWorldPosition(new T.Vector3()).lerp(eyes[1].getWorldPosition(new T.Vector3()),.5);
   }
-  return {root, animate, eyePoint};
+  // Optional posing for the local movement viewer, after the usual walk cycle.
+  return {root, animate, eyePoint, rig:{body, head, legs, arms, tail, sprout}};
 }

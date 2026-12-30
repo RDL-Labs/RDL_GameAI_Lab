@@ -4,6 +4,18 @@
 
 ![Bの視点、推定した障害物と経路、5候補の費用](comparison.png)
 
+## 5候補の動きを見比べる
+
+リポジトリ直下で `node experiments/island_lw/log_passage/animate.cjs` を実行し、`outputs/log-b5/animation.html` をWebGL対応のブラウザで開く。村の3Dモデルと結果を埋め込んだ1ファイルで、オフラインでも動く。
+
+動作ボタンで切り替え、斜め・真横・上空から見る。時間バーを動かすと一時停止する。0.25倍まで減速でき、連続再生を切ると一つの候補だけを繰り返す。白点はBの移動候補を地面に投影した経路、輪は共通の到達点を示す。
+
+[描画側](motions.js)が[観測値の5候補](result.json)の経路、到達秒数、消費見込み、選択率を読み、5秒目のBの位置と向きから各手段が成功した場合を描く。実際の帰路記録は5秒目までが参照範囲。表示中の動作を順に選んだ事実や、転倒しなかった実績は生じない。別に生成した結果を使う場合は `animate.cjs 出力先 result.jsonのあるディレクトリ` を指定する。
+
+片足を丸太の上に置く、踏み切って空中を進む、両手を掛けてから身体を引き上げる、という違いを手付けで表現した。足場の位置合わせには村の丸太の配置を使う。真横からの画面では手前のD宅を隠し、他の住人は全視点で省略した。表示用の姿勢と影は認知・判断・身体へ返さない。手足の接触や関節の可動域の物理検証は行わない。
+
+PlaywrightとChromiumで `node experiments/island_lw/log_passage/check-animation.cjs` を実行すると、始点と終点、視点、再生操作、スマホ幅を検査する。動画用には `node experiments/island_lw/log_passage/frames.cjs` で `outputs/log-b5/frames` に24fpsの連番JPEGを出力する。各候補の末尾には区切り用の静止時間を加える。FFmpegがある環境では出力先で `ffmpeg -framerate 24 -i frames/%04d.jpg -pix_fmt yuv420p -movflags +faststart animation.mp4` で変換できる。
+
 ## 高さと追加消費を変えた結果
 
 [結果と抽選数](result.json)。表は共通選択関数による計算値。各条件4,096回の単発選択でも検査した。主条件では左右の迂回を合わせて2,490回だった。
