@@ -35,8 +35,34 @@ load_gradient_probe()
     @test options(track(3.;x=.25)).left.field.expected>options(track(3.;x=.25)).right.field.expected
     @test options(track(3.;x=-.25)).left.field.expected<options(track(3.;x=-.25)).right.field.expected
     @test options(track(3.),track(3.)).left.field.expected<options(track(3.)).left.field.expected
-    @test options(track(.1)).straight.candidate==(0.,0.)
+    previous=merge(rules,(body_obstacle=false,))
+    @test gradient_choices([track(.1)],0.,.5,nothing,previous).straight.candidate==(0.,0.)
     @test options(track(-1.)).straight.candidate==(0.,1.)
+end
+
+@testset "Visible body and sampled obstacle use the same surface cost" begin
+    rules=gradient_rules
+    previous=configured_peer_gradient(BODY_ACTION,HUMAN_COLLISION_RADIUS;
+        enabled=true,body_obstacle=false)
+    step=(0.,rules.step)
+    center=1.
+    surface=center-HUMAN_COLLISION_RADIUS
+    moving=(position=(0.,center),velocity=step)
+    still=(position=moving.position,velocity=(0.,0.))
+    @test peer_cost(moving,step,previous,nothing)==0.
+    for rho in ("coarse","fine")
+        obstacle=D("rho"=>rho,"groups"=>[D("kind"=>"obstacle","points"=>[(0.,surface)])])
+        terrain=LW.rho_local_field(obstacle;span=rules.step)
+        expected=LW.rho_local_potential(terrain,step,0.).repulsion
+        @test peer_cost(moving,step,rules,terrain)≈expected>0.
+        @test peer_cost(still,step,rules,terrain)≈max(expected,peer_pressure(still,step,rules))
+    end
+    @test peer_cost(moving,step,rules,nothing)>peer_cost(moving,(0.,0.),rules,nothing)>0.
+    far=(position=(0.,4.),velocity=(0.,0.))
+    @test peer_cost(far,step,rules,nothing)==peer_pressure(far,step,rules)>0.
+    @test peer_cost(merge(far,(velocity=step,)),step,rules,nothing)==0.
+    @test peer_cost(still,step,rules,nothing)>peer_cost(still,(-.5,0.),rules,nothing)
+    @test peer_cost(still,(-.5,0.),rules,nothing)==peer_cost(still,(.5,0.),rules,nothing)
 end
 
 @testset "Movement remains the parent's walk" begin
@@ -133,7 +159,10 @@ end
     @test report.source_sha==gradient_reference.source_sha
     @test report.seconds==gradient_reference.seconds
     @test report.diameter==gradient_rules.diameter
-    @test report.settings==JSON3.read(JSON3.write(gradient_rules))
+    # The original archived six-seed run predates the body_obstacle switch.
+    expected_settings=haskey(report.settings,:body_obstacle) ? gradient_rules :
+        Base.structdiff(gradient_rules,(body_obstacle=true,))
+    @test report.settings==JSON3.read(JSON3.write(expected_settings))
     for mode in ("turn","gradient")
         @test [r.seed for r in report.runs if r.mode==mode]==
             [r.seed for r in gradient_reference.runs if r.enabled]

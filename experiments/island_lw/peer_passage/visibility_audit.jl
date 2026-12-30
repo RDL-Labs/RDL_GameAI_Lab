@@ -1,4 +1,4 @@
-# Replay the six outings after releasing a lost peer. Geometry is audit only.
+# Replay the six outings. Geometry is audit only.
 include("gradient_compare.jl")
 include("gradient_probe.jl")
 load_outing_probe(;steering="""
@@ -104,6 +104,7 @@ function visibility_summary(seed)
 end
 
 function visibility_audit(source)
+    label=gradient_rules.body_obstacle ? "body" : "release"
     ref=JSON3.read(read(joinpath(@__DIR__,"gradient.json")))
     @assert bytes2hex(open(sha256,source))==ref.source_sha
     base=JSON3.read(read(source))
@@ -126,14 +127,14 @@ function visibility_audit(source)
         changes=gradient_summary(positions)
         metrics=encounter_metrics(positions,LW.IDS,ref.diameter)
         @assert length(visible_steps)==length(peer_steps)
-        write(joinpath(gradient_dir,"release-$(run.seed).json"),JSON3.write(visible_steps))
+        write(joinpath(gradient_dir,"$label-$(run.seed).json"),JSON3.write(visible_steps))
         trips=[t for p in people for t in p.trips]
         summary=(;visibility_summary(run.seed)...,contacts=length(metrics.episodes),metrics.pair_seconds,
             trips=length(trips),returns=count(t->t.arrival!==nothing,trips),
             loaded=count(t->t.arrival!==nothing && t.load>0,trips),
             pickups=sum(p->length(p.pickups),people),deposits=sum(p->p.unloaded,people))
         @assert changes.changed==summary.changed && changes.visible==summary.visible
-        write(joinpath(gradient_dir,"release-outing-$(run.seed).json"),
+        write(joinpath(gradient_dir,"$label-outing-$(run.seed).json"),
             JSON3.write((;run.seed,people,changes,metrics...)))
         println(summary)
         flush(stdout)
@@ -142,8 +143,8 @@ function visibility_audit(source)
     @assert length(runs)==6
     totals=NamedTuple(k=>sum(r->r[k],runs) for k in keys(first(runs)) if k!=:seed)
     println(totals)
-    write(joinpath(gradient_dir,"release.json"),
-        JSON3.write((;ref.source_sha,ref.seconds,image_half_angle,runs,totals))*"\n")
+    write(joinpath(gradient_dir,"$label.json"),
+        JSON3.write((;ref.source_sha,ref.seconds,image_half_angle,settings=gradient_rules,runs,totals))*"\n")
     @assert totals.invalid==0
 end
 

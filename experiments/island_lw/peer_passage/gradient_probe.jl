@@ -67,6 +67,18 @@ function peer_pressure(track,step,rules)
     rules.loss/((1+gap2/rules.diameter^2)^2*(1+(time/rules.lookahead)^2))
 end
 
+# A visible body has a surface even when extrapolation suggests it will
+# move away. Both estimates concern the same encounter, so count it once.
+function peer_cost(track,step,rules,terrain)
+    predicted=peer_pressure(track,step,rules)
+    rules.body_obstacle || return predicted
+    center=hypot((track.position.-step)...)
+    surface=max(0.,center-rules.diameter/2)
+    obstacle=terrain===nothing ? LW.rho_boundary_repulsion(surface) :
+        LW.rho_boundary_repulsion(surface,terrain.clearance,terrain.range)
+    max(obstacle,predicted)
+end
+
 function gradient_choices(tracks,heading,span,terrain,rules)
     # The original walk already contains the terrain correction. Charge
     # only additional surface cost or lost road support for changing it.
@@ -80,7 +92,7 @@ function gradient_choices(tracks,heading,span,terrain,rules)
     function evaluate(option)
         turn,pace=option
         step=span*pace.*sincosd(heading+turn)
-        risk=sum(t->peer_pressure(t,step,rules),tracks;init=0.)
+        risk=sum(t->peer_cost(t,step,rules,terrain),tracks;init=0.)
         extra=max(0.,surface(step)-original)
         field=LW.relational_transition(0.,span*pace*cosd(turn);cost=risk+extra)
         (;field...,risk,extra)
@@ -127,8 +139,7 @@ function gradient_choice!(a,sec,choices,side,span,heading,yaw,peer,rules)
     selected
 end
 
-function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing)
-    rules=gradient_rules
+function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,rules=gradient_rules)
     state=outing[]
     tracks=observed_peers!(a,sight,receipt,rules)
     pending=get(state.pending,a,nothing)
@@ -147,12 +158,12 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing)
     span=min(rules.step,get(plan,"approach_span",rules.step))
     span>0 || return
     intended=span.*sincosd(heading)
-    pressures=[peer_pressure(t,intended,rules) for t in tracks]
-    risk=sum(pressures)
-    peer=tracks[argmax(pressures)]
     terrain=if haskey(plan,"rho_source") && structures!==nothing
         LW.rho_local_field(structures["observation"];span)
     end
+    pressures=[peer_cost(t,intended,rules,terrain) for t in tracks]
+    risk=sum(pressures)
+    peer=tracks[argmax(pressures)]
     if risk>0
         choices=gradient_choices(tracks,heading,span,terrain,rules)
         selected=gradient_choice!(a,sec,choices,state.people[a].side,span,heading,yaw,peer,rules)

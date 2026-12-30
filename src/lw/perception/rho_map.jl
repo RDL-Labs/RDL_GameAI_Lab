@@ -112,7 +112,13 @@ function rho_boundary_range(map,clearance)
     isfinite(clearance) && clearance>0 || error("invalid rho clearance")
     get(map,"rho","coarse")=="fine" ? max(.35,clearance-1.5) : clearance
 end
-function rho_potential(map,point,heading;clearance=2.,water_weight=.35,road_weight=.15)
+# Distance is measured to the observed surface in LW units. The coarse
+# support equals the default clearance when no finer map is available.
+const RHO_DEFAULT_CLEARANCE=2.
+rho_boundary_repulsion(d,clearance=RHO_DEFAULT_CLEARANCE,boundary_range=clearance,weight=1.) =
+    weight*clearance*max(0.,1-d/boundary_range)^3
+
+function rho_potential(map,point,heading;clearance=RHO_DEFAULT_CLEARANCE,water_weight=.35,road_weight=.15)
     boundary_range=rho_boundary_range(map,clearance)
     x,z=point
     attraction=-(x*sind(heading)+z*cosd(heading))
@@ -122,7 +128,7 @@ function rho_potential(map,point,heading;clearance=2.,water_weight=.35,road_weig
         if g["kind"] in ("obstacle","water")
             d=haskey(g,"observed_bounds") ? rho_box_distance(g["observed_bounds"],point) : minimum(hypot(x-p[1],z-p[2]) for p in points)
             weight=g["kind"]=="water" ? water_weight : 1.
-            repulsion+=weight*clearance*max(0.,1-d/boundary_range)^3
+            repulsion+=rho_boundary_repulsion(d,clearance,boundary_range,weight)
         elseif g["kind"]=="worn_ground" && length(points)>=3
             # Only elongated observed groups supply an undirected road axis.
             mx=sum(p[1] for p in points)/length(points);mz=sum(p[2] for p in points)/length(points)
@@ -139,7 +145,7 @@ function rho_potential(map,point,heading;clearance=2.,water_weight=.35,road_weig
     (total=attraction+repulsion-road,attraction=attraction,repulsion=repulsion,road=road)
 end
 
-function rho_descent(angle,map;clearance=2.,span=.5)
+function rho_descent(angle,map;clearance=RHO_DEFAULT_CLEARANCE,span=.5)
     map["coverage"]=="complete" && !map["output_limited"] || return nothing
     # Deterministic local refinement of an upstream probabilistically chosen method.
     offsets=(0.,-11.25,11.25,-22.5,22.5,-33.75,33.75,-45.,45.)
@@ -157,7 +163,7 @@ end
 
 # Prepared once per candidate batch, never persisted across observations or actors.
 # A point beyond span + support cannot contribute to any endpoint in this batch.
-function rho_local_field(map;clearance=2.,span=.5,water_weight=.35,road_weight=.15)
+function rho_local_field(map;clearance=RHO_DEFAULT_CLEARANCE,span=.5,water_weight=.35,road_weight=.15)
     range=rho_boundary_range(map,clearance)
     radius=abs(span)+range
     radius+=16eps(max(1.,radius)) # Conservative floating-point boundary inclusion.
@@ -192,11 +198,11 @@ function rho_local_potential(field,point,heading)
     x,z=point;attraction=-(x*sind(heading)+z*cosd(heading));repulsion=0.;road=0.
     for (weight,points) in field.surfaces
         d=minimum(hypot(x-p[1],z-p[2]) for p in points)
-        repulsion+=weight*field.clearance*max(0.,1-d/field.range)^3
+        repulsion+=rho_boundary_repulsion(d,field.clearance,field.range,weight)
     end
     for (weight,bounds) in field.boxes
         d=rho_box_distance(bounds,point)
-        repulsion+=weight*field.clearance*max(0.,1-d/field.range)^3
+        repulsion+=rho_boundary_repulsion(d,field.clearance,field.range,weight)
     end
     for (gain,ux,uz) in field.roads
         road=max(road,gain*abs(x*ux+z*uz))
