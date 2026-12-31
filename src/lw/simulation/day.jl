@@ -464,6 +464,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         (village_layers!==nothing && house_idle_enabled && ground_perception && ground_continuity &&
          goal_arrival_enabled && rho_profile!="off")),"house_entry_requires_local_village_and_rho")
     house_lesson_actors=configured_house_lesson_roster(spec,house_entry_enabled)
+    house_stores=configured_house_stores(spec,house_by_actor,house_entry_enabled,shared_stores)
     check(!get(spec,:rho_box_boundaries,false) || (goal_arrival_enabled && ground_continuity && rho_profile!="off"),"rho_boxes_require_goal_arrival_structure_and_rho")
     check(!goal_arrival_enabled || mb_simulation,"goal_arrival_requires_mb")
     goal_arrival_enabled && foreach(a->(mb_maps[a]["goal_arrival"]=D(g=>goal_arrival_state() for g in ("home","food"))),IDS)
@@ -924,13 +925,21 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             occupied=union(Set(meeting_participants),Set(social_training_participants),trade_training_participants),
             visual_obstacles=high,illumination=visual_illumination,lighting=local_lighting) : ()
         house_paused_ids=Set{String}();house_woken_ids=Set{String}()
+        house_delivery_interrupts=isempty(house_stores) ? nothing : Set{String}()
         if house_idle_enabled
             for a in IDS
                 house_state=configured_house_state!(mb_maps[a]);house=house_by_actor[a]
+                if house_state["mode"]=="delivering" && w.inventory[a]==0
+                    configured_house_transition!(house_state,"active","cargo_no_longer_held",now)
+                end
                 house_inside=hypot(w.positions[a][1]-house.x,w.positions[a][2]-house.z)<=house.radius
                 house_notice=configured_social_notice(w,a,answered[a]) ||
                     (relations!==nothing && configured_identity_call_notice!(relations[a],now)!==nothing)
-                house_busy=(one_day_tasting && configured_one_day_tasting_house_busy(mb_maps[a],now,clock.day_us,bounds[3];sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))) || haskey(pending,a) || configured_house_obligation(states[a],incidental_items===nothing ? nothing : incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;
+                uses_house_store=haskey(house_stores,a)
+                house_pending=haskey(pending,a)
+                house_busy=(one_day_tasting && configured_one_day_tasting_house_busy(mb_maps[a],now,clock.day_us,bounds[3];sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))) ||
+                    (!uses_house_store && house_pending) ||
+                    configured_house_obligation(states[a],incidental_items===nothing ? nothing : incidental_items[a],relations===nothing ? nothing : relations[a],items,a,now;
                     include_camp=!configured_sleep_gate_active(learning[a],now,clock.day_us))
                 house_busy|=processing_teaching && configured_processing_teaching_house_busy(mb_maps[a],now,clock.day_us,bounds[3];
                     sleeping=a in capacity_sleep_ids || configured_sleep_gate_active(learning[a],now,clock.day_us))
@@ -943,7 +952,12 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 house_t=sec+div(world_offset,1_000_000)
                 house_danger=any(h->h.start<=house_t<h.stop && hypot(w.positions[a][1]-(h.x+h.vx*(house_t-h.start)),w.positions[a][2]-(h.z+h.vz*(house_t-h.start)))<=TASK_ATTENTION.motion_range,house_sources)
                 house_sleeping=configured_sleep_gate_active(learning[a],now,clock.day_us)
-                if configured_house_wake!(house_state,now,clock.day_us,body_demand(w.bodies[a]);inside=house_inside,notice=house_notice,busy=house_busy,danger=house_danger,sleeping=house_sleeping)
+                # A pending step prevents sleep. For delivery, check it again
+                # after outcome evaluation, keeping external interruptions.
+                if uses_house_store && (house_notice || house_busy || house_danger || house_sleeping || house_state["mode"]=="idle")
+                    push!(house_delivery_interrupts,a)
+                end
+                if configured_house_wake!(house_state,now,clock.day_us,body_demand(w.bodies[a]);inside=house_inside,notice=house_notice,busy=house_busy || house_pending,danger=house_danger,sleeping=house_sleeping)
                     push!(house_woken_ids,a)
                     house_sleeping && (learning[a]["sleep"]["external_gate"]["active"]=false)
                 elseif house_state["mode"]=="idle" && house_inside && mod(now,clock.day_us)<bounds[3] && !(a in collapsed_ids)
@@ -1253,6 +1267,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             integrate(a,now,obs[a]);o=obs[a];plan=nothing;home=homes[a]
             rho_profile=="home-distance" && observe_home_distance!(mb_maps[a]["home_distance"],home)
             at_home=home!==nothing && home["distance"]<=1.25
+            # Seeing the camp is still evidence of return, not access to a
+            # private room. Keep the two places separate for food and routes.
+            house_store=haskey(house_stores,a)
+            at_store=food_store_access(house_stores,a,w.positions[a],at_home)
             # Explicit tool lesson: observe the real object and own inventory;
             # unseen ownership is never obtained from the world dictionary.
             tool_view=fishing_rod_item_id===nothing ? nothing : item_visible(items,w,spec.home,a,yaw[a],now;
@@ -1260,8 +1278,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             configured_fishing_tool_observe!(mb_maps[a],tool_view,now;at_home)
             tool_blocked=configured_fishing_tool_blocked(mb_maps[a])
             fishing_lesson_active=fishing_training && configured_fishing_training_active(mb_maps[a]["fishing_training"]) && !tool_blocked
-            get(spec,:store_odor,false) && mb_simulation && store_odor_observe!(mb_maps[a],store_odor_signal(foods,w.positions[a],spec.home),now)
-            foods!==nothing && mb_simulation && food_condition_observe!(mb_maps[a],foods.inventory[a],shared_stores ? foods.shared : foods.personal[a],at_home,now,clock.day_us;foods,actor=a,shared_stores)
+            get(spec,:store_odor,false) && mb_simulation && store_odor_observe!(mb_maps[a],store_odor_signal(foods,w.positions[a],spec.home;house_stores),now)
+            foods!==nothing && mb_simulation && food_condition_observe!(mb_maps[a],foods.inventory[a],shared_stores ? foods.shared : foods.personal[a],at_store,now,clock.day_us;foods,actor=a,shared_stores)
             search_receipt=mb_simulation ? mb_maps[a]["receipt"] : nothing
             mb_simulation && mb_observe!(mb_maps[a],landmarks[a],now;home=at_home,food=any(f->f["distance"]<=1.25,moves[a]["visible"]))
             if mb_simulation && tree_resources !== nothing && any(f->haskey(f,"tree_view"),landmarks[a]["features"])
@@ -1325,14 +1343,14 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             replenishing=false;food_worried=relations!==nothing && food_anxiety(food_security(relations[a]))>0
             if get(spec,:hunger_forecast,true)
                 mb_maps[a]["hunger_forecast"]=hunger[a]
-                at_home && hunger_home_observe!(hunger[a],shared_stores ? shared : stores[a],now)
+                at_store && hunger_home_observe!(hunger[a],shared_stores ? shared : stores[a],now)
                 # Legacy latch is not a purpose selector on the forecast path.
                 configured_body_states[a]["replenishing"]=false
             end
             forecast_request_ready=relations!==nothing && food_request_ready(food_security(relations[a]),now)
             if body_purpose && !get(spec,:hunger_forecast,true)
-                parent_choice=configured_body_purpose!(configured_body_states[a],hunger[a],body_energy(w.bodies[a]),returning,at_home,
-                    at_home ? (shared_stores ? shared : stores[a]) : 0,now)
+                parent_choice=configured_body_purpose!(configured_body_states[a],hunger[a],body_energy(w.bodies[a]),returning,at_store,
+                    at_store ? (shared_stores ? shared : stores[a]) : 0,now)
                 returning=parent_choice.returning;replenishing=parent_choice.replenishing
             end
             configured_overrides=configured_body_overrides(replenishing,states[a]["pending"]!==nothing)
@@ -1345,9 +1363,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             predictability_enabled && predictability_perceive!(mb_maps[a],home,at_home,phase,now,clock.day_us,clock.phase_boundaries_us[3])
             edible_on_hand=foods===nothing ? w.inventory[a]>0 : food_has_edible(foods,a)
             configured_action=food_desire ? nothing : foods===nothing ? configured_body_action(replenishing,w.inventory[a],guts===nothing || can_ingest(guts[a]),
-                at_home,at_home ? (shared_stores ? shared : stores[a]) : 0) :
+                at_store,at_store ? (shared_stores ? shared : stores[a]) : 0) :
                 configured_food_preparation(foods,a,food_hungry,guts===nothing || can_ingest(guts[a]),
-                    at_home,at_home ? (shared_stores ? shared : stores[a]) : 0;
+                    at_home || at_store,at_store ? (shared_stores ? shared : stores[a]) : 0;
                     processing_feasible=food_processing_enabled && step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked",
                     processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]))
             provision_stay=false
@@ -1486,9 +1504,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 plan=training_plan
             elseif camp_processing && !observing && !food_hungry && (camp_preparation=configured_camp_processing_plan(incidental_items[a],mb_maps[a],w.bodies[a],guts===nothing ? nothing : guts[a],food_kitchen(a),now;items,at_home))!==nothing
                 plan=camp_preparation
-            elseif food_desire && (desire_plan=food_desire_plan!(mb_maps[a],loops[a]["food"],foods,a,guts===nothing ? nothing : guts[a],w.bodies[a],at_home,shared_stores ? foods.shared : foods.personal[a],facilities,w.positions[a],now;requested=food_hungry || (post_return_meal && at_home && configured_return_meal_due(mb_maps[a],now,clock.day_us)),processing=food_processing_enabled,items=items))!==nothing
+            elseif food_desire && (desire_plan=food_desire_plan!(mb_maps[a],loops[a]["food"],foods,a,guts===nothing ? nothing : guts[a],w.bodies[a],at_store,shared_stores ? foods.shared : foods.personal[a],facilities,w.positions[a],now;requested=food_hungry || (post_return_meal && at_store && configured_return_meal_due(mb_maps[a],now,clock.day_us)),processing=food_processing_enabled,items=items))!==nothing
                 plan=desire_plan
-            elseif !food_desire && post_return_meal && (meal_plan=configured_return_meal_plan(mb_maps[a],foods,a,now,clock.day_us,at_home,guts===nothing || can_ingest(guts[a]),shared_stores ? shared : stores[a];processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]),workable=step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked"))!==nothing
+            elseif !food_desire && post_return_meal && (meal_plan=configured_return_meal_plan(mb_maps[a],foods,a,now,clock.day_us,at_store,guts===nothing || can_ingest(guts[a]),shared_stores ? shared : stores[a];processing_enabled=food_processing_enabled && any(k->food_facility_for(facilities,w.positions[a],k)!==nothing,foods.inventory[a]),workable=step(w.bodies[a],"process_food",w.inventory[a])[2]=="worked"))!==nothing
                 plan=meal_plan
             elseif configured_action!==nothing
                 plan=D("action"=>configured_action)
@@ -1498,11 +1516,11 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             elseif !isempty(messages)
                 aid_response_deliberation=nothing
                 m=first(messages);current=merge(copy(o),D("messages"=>[m]))
-                aid_reply_kind=aid_response_food(aid_delivery_kinds,foods===nothing || relations===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],at_home)
+                aid_reply_kind=aid_response_food(aid_delivery_kinds,foods===nothing || relations===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],at_store)
                 if social_response || food_body || relations!==nothing
                     decision,trace=experienced_response(current,states[a]["records"],aid_view(a),a,"respond:$now:$a:$(m["id"])";retention=food_body ? retention_cost(current,hunger[a]) : 0.,relation=relations===nothing ? nothing : relations[a],now,available_food=aid_reply_kind>0,
                         map=mb_simulation ? mb_maps[a] : nothing,body=w.bodies[a],gut=guts===nothing ? nothing : guts[a],
-                        stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],kinds=aid_delivery_kinds,at_home,food_kind=aid_reply_kind,day_us=clock.day_us)
+                        stock=foods===nothing ? nothing : shared_stores ? foods.shared : foods.personal[a],kinds=aid_delivery_kinds,at_home=at_store,food_kind=aid_reply_kind,day_us=clock.day_us)
                     act,t,r=decision
                     trace!==nothing && (aid_response_deliberation=get(trace,"deliberation",nothing))
                     if trace!==nothing
@@ -1542,7 +1560,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             elseif (routine=configured_routine_priority(!food_desire && (food_body ? hunger_select(hunger[a]) : body_demand(w.bodies[a])>0),
                     edible_on_hand,guts===nothing || can_ingest(guts[a]),at_home,shared_stores ? shared : stores[a],
                     phase,local_us,clock.quiet_night_us,states[a]["pending"]!==nothing,configured_overrides;
-                    enabled=get(spec,:configured_routine_actions,true)))!==nothing
+                    enabled=get(spec,:configured_routine_actions,true),at_store))!==nothing
                 plan=routine
             elseif (relations!==nothing ? forecast_request_ready : (food_body ? hunger_select(hunger[a]) : body_demand(w.bodies[a])>0)) && !configured_overrides.suppress_repeat_request && states[a]["pending"]===nothing
                 forecast_request_ready && food_request_considered!(food_security(relations[a]),now)
@@ -1595,7 +1613,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             if plan===nothing && relations!==nothing && !observing && !(phase in ("night","orientation"))
                 kinds=foods===nothing ? fill(meal_kind,w.inventory[a]) : foods.inventory[a]
                 plan=visual_aid_plan!(relations[a],social_views[a],w.bodies[a],guts===nothing ? nothing : guts[a],
-                    shared_stores || foods===nothing ? nothing : foods.personal[a],kinds,now;at_home,contacts=o["others"],map=mb_maps[a],kitchen=food_kitchen(a),day_us=clock.day_us)
+                    shared_stores || foods===nothing ? nothing : foods.personal[a],kinds,now;at_home=at_store,contacts=o["others"],map=mb_maps[a],kitchen=food_kitchen(a),day_us=clock.day_us)
             end
             if plan===nothing && scene_items_enabled
                 plan=configured_item_plan(item_actions,a,now)
@@ -1608,7 +1626,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 plan===nothing && (plan=configured_camp_trade_approach(incidental_items[a],spec.home,w.positions[a],yaw[a],moves[a]["energy"]["rows"];sight=social_views===nothing ? nothing : get(social_views,a,nothing)))
             end
             if plan===nothing && get(spec,:store_odor,false) && mb_simulation && foods!==nothing && !observing
-                plan=store_odor_plan!(mb_maps[a],a,w.positions[a],spec.home,now)
+                if !house_store || at_store
+                    plan=store_odor_plan!(mb_maps[a],a,w.positions[a],house_store ? house_stores[a].rest_position : spec.home,now)
+                end
             end
             if plan===nothing && item_exchange_enabled && incidental_items!==nothing && !observing && !(phase in ("night","orientation")) && at_home && w.inventory[a]==0
                 waiting=trade_work_wait && get(get(incidental_items[a],"configured_work_wait",D()),"target",nothing)!==nothing
@@ -1662,17 +1682,21 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 house_trade_ready=!item_exchange_enabled || phase=="night" ||
                     (get(house_trade_gate,"day",-1)==div(now,clock.day_us) && get(house_trade_gate,"ready",false))
                 opportunity_home=camp_opportunity && incidental_items[a]["trade_opportunity"]["ready_home"]
+                carry_to_store=house_store && plan===nothing && configured_house_delivery(
+                    configured_house_state!(mb_maps[a]),w.inventory[a]>0,returning,at_home,at_store,get(spec,:configured_routine_actions,true))
                 entry_context=house_entry_enabled ? (world=w,actor=a,ground=base_resistance_at,resistance=resistance_at,
                     entry_memory=get(mb_maps[a],"house_entry_memory",nothing),
                     objects=high_objects,window=local_windows===nothing ? nothing : local_windows[a],
                     source=lateral_views[a]["source"],illumination=visual_illumination,lighting=local_lighting) : nothing
                 camp_break=configured_camp_break!(mb_maps[a],house_by_actor[a],spec.home,w.positions[a],yaw[a],
-                    moves[a]["energy"]["rows"],now,clock.day_us,w.bodies[a];enabled=get(spec,:fire_rest,false),at_home,entry_context,
+                    moves[a]["energy"]["rows"],now,clock.day_us,w.bodies[a];enabled=get(spec,:fire_rest,false),at_home,entry_context,carry_to_store,
                     available=returning || provision_stay || opportunity_home,returning,provision_stay,free=w.inventory[a]==0 && house_trade_ready,
-                    blocked=house_busy || a in house_woken_ids || haskey(pending,a),night=phase=="night",seed=choice_seed+findfirst(==(a),IDS))
+                    blocked=house_busy || haskey(pending,a) || (carry_to_store ? a in house_delivery_interrupts : a in house_woken_ids),
+                    night=phase=="night",seed=choice_seed+findfirst(==(a),IDS))
                 rest_deferred=camp_break.deferred
                 if rest_deferred || camp_break.plan!==nothing
                     plan=camp_break.plan
+                    carry_to_store && plan!==nothing && (returning=true)
                     if plan!==nothing && haskey(plan,"entry_view")
                         lateral_views[a]=pop!(plan,"entry_view")
                     end
@@ -1752,7 +1776,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 end
             end
             if plan===nothing
-                if (routine=configured_navigation_priority(returning,at_home,w.inventory[a],phase,configured_overrides;
+                if (routine=configured_navigation_priority(returning,at_home && !(house_store && w.inventory[a]>0),w.inventory[a],phase,configured_overrides;
                         enabled=get(spec,:configured_routine_actions,true),allow_rest=!rest_deferred))!==nothing
                     plan=routine
                 elseif !fatigue_continue || !body_alive(w.bodies[a]) || w.bodies[a].strain>=1
@@ -2223,7 +2247,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 d=min(d,get(plan,"approach_span",d))
                 w.positions[a]=(p[1]+s*d,p[2]+c*d);distance[a]+=d
             elseif action=="discard_food"
-                disposal_home=hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25
+                disposal_home=food_store_access(house_stores,a,p,hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25)
                 status=mb_simulation ? food_discard_observed!(mb_maps[a],foods,w,cargo,stores,facilities,a,plan["food_kind"],plan["food_quality"],disposal_home,shared_stores,op,now,clock.day_us) :
                     food_discard!(foods,w,cargo,stores,facilities,a,plan["food_kind"],plan["food_quality"],disposal_home,shared_stores,op,now)
                 shared_stores && (shared=sum(foods.shared))
@@ -2391,7 +2415,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     legal && foods!==nothing && food_pickup!(foods,a,j,f)
                     status=legal ? "picked_up" : "not_found"
                 elseif action in ("deposit","retrieve")
-                    legal=hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25
+                    legal=food_store_access(house_stores,a,p,hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25)
                     if legal && action=="deposit"
                         observer_unloaded_amount=w.inventory[a]
                         if foods!==nothing
@@ -2410,6 +2434,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                         end
                         w.inventory[a]=0
                         home_activity_unload!(storage_stats["home_activity"],a,observer_unloaded_amount,w.positions[a],now+1_000_000,clock.day_us)
+                        if haskey(house_stores,a) && observer_unloaded_amount>0
+                            configured_house_transition!(configured_house_state!(mb_maps[a]),"travelling","stored",now+1_000_000)
+                        end
                     elseif legal && (shared_stores ? shared : stores[a])>0 &&
                             food_can_retrieve(foods,a,shared_stores,get(plan,"food_kind",0))
                         foods!==nothing && food_retrieve!(foods,a,shared_stores,guts===nothing ? nothing : guts[a],body_energy(w.bodies[a]);kind=get(plan,"food_kind",0),quality=get(plan,"food_quality",0))
@@ -2584,7 +2611,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             predictability_enabled && predictability_result!(mb_maps[a],body_energy(repetition_before)-body_energy(w.bodies[a]),now;
                 plan,status,home_evidence=action=="rest" && status=="performed" &&
                     configured_sleep_gate_active(learning[a],now,clock.day_us) ? "known_home_sleep" : nothing)
-            post_return_meal && configured_return_meal_record!(mb_maps[a],action,status,hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=1.25,now+1_000_000,clock.day_us)
+            post_return_meal && configured_return_meal_record!(mb_maps[a],action,status,
+                food_store_access(house_stores,a,w.positions[a],hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=1.25),now+1_000_000,clock.day_us)
             trade_idle && status=="ate" && haskey(mb_maps[a],"configured_trade_idle") && (mb_maps[a]["configured_trade_idle"]["ready"]=false)
             food_desire && food_desire_result!(mb_maps[a],plan,status,eaten_kind,meal_liking,now+1_000_000)
             mb_simulation && action in ("pickup","recover") && mb_food_contact!(mb_maps[a],plan,status,

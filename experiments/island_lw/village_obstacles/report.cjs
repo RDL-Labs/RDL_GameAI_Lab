@@ -125,7 +125,7 @@ if(process.argv.includes('--check'))assert.equal(fs.readFileSync(reportFile,'utf
 else fs.writeFileSync(reportFile,json);
 console.log('PASS same initial poses, baseline replay, movement, visibility, results');
 
-if(process.argv.includes('--entry') || process.argv.includes('--lesson')){
+if(['--entry','--lesson','--house-store'].some(flag=>process.argv.includes(flag))){
   const compare=name=>{
     const raw=JSON.parse(read(name+'.json'));
     const views=JSON.parse(read(name+'-views.json'));
@@ -159,7 +159,8 @@ if(process.argv.includes('--entry') || process.argv.includes('--lesson')){
       const part=n=>obstacles.find(o=>o.id==='house:'+actor.at(-1).toUpperCase()+':'+n);
       const x=(part(4).x+part(24).x)/2,z=(part(4).z+part(24).z)/2;
       const entry=focus.filter(o=>o.actor===actor);
-      const start=unloadedAt??raw.seconds;
+      const start=name==='store-a' && actor==='npc_a'
+        ? raw.people[i].trips.find(t=>t.load>0).arrival : unloadedAt??raw.seconds;
       const at=raw.resolved.findIndex((step,t)=>{
         const [u,v]=step.paths[i].at(-1);
         return t>=start && Math.hypot(u-x,v-z)<=.48+1e-8;
@@ -170,6 +171,30 @@ if(process.argv.includes('--entry') || process.argv.includes('--lesson')){
     return {firstChangeA:firstChange<0?null:firstChange,people,impacts:audit.impacts,
       crossed:audit.travel.crossed,steps:focus.map(({actor,sec,entry,clear})=>({actor,sec,...entry,clear}))};
   };
+  function auditDoor(trial,start,arrival,training) {
+    // Geometry is available only to this offline audit. Check the actual
+    // path crossed between the two ends of A's wall on its way inside.
+    const {house,door,wall}=require('./house_a_geometry.cjs');
+    const {dx,dz}=training.memory.mouth;
+    const midpointErrorLW=Math.hypot(house[0]+dx-door[0],house[1]+dz-door[1]);
+    const jamb=wall(4);
+    const halfWidth=Math.hypot(jamb.x-door[0],jamb.z-door[1]);
+    const side=([x,z])=>(x-door[0])*(door[0]-house[0])+(z-door[1])*(door[1]-house[1]);
+    const crossings=[];
+    for(let sec=start;sec<arrival;sec++){
+      const path=trial.resolved[sec].paths[0];
+      for(let k=1;k<path.length;k++){
+        const p=path[k-1],q=path[k];
+        if(side(p)<=0 || side(q)>0)continue;
+        const fraction=side(p)/(side(p)-side(q));
+        const [x,z]=p.map((v,i)=>v+fraction*(q[i]-v));
+        const offsetLW=Math.hypot(x-door[0],z-door[1]);
+        if(offsetLW+margin+jamb.radius<halfWidth)crossings.push({sec,offsetLW});
+      }
+    }
+    assert.equal(crossings.length,1);
+    return {midpointErrorLW,entrance:crossings[0]};
+  }
   if(process.argv.includes('--lesson')){
     const {training,...trial}=JSON.parse(read('lesson-a.json'));
     const reference=JSON.parse(read('entry-a.json'));
@@ -202,34 +227,82 @@ if(process.argv.includes('--entry') || process.argv.includes('--lesson')){
       return {sec,openingAim:opening?.aim??null,recall,observationOnly,score,final};
     });
     assert.equal(observations.filter(step=>step.recall).length,3);
-    // Geometry is available only to this offline audit. Check the actual
-    // path crossed between the two ends of A's wall on its way inside.
-    const {house,door,wall}=require('./house_a_geometry.cjs');
-    const {dx,dz}=training.memory.mouth;
-    const midpointErrorLW=Math.hypot(house[0]+dx-door[0],house[1]+dz-door[1]);
-    const jamb=wall(4);
-    const halfWidth=Math.hypot(jamb.x-door[0],jamb.z-door[1]);
-    const side=([x,z])=>(x-door[0])*(door[0]-house[0])+(z-door[1])*(door[1]-house[1]);
-    const crossings=[];
-    for(let sec=resident.unloadedAt;sec<resident.arrival;sec++){
-      const path=trial.resolved[sec].paths[0];
-      for(let k=1;k<path.length;k++){
-        const p=path[k-1],q=path[k];
-        if(side(p)<=0 || side(q)>0)continue;
-        const fraction=side(p)/(side(p)-side(q));
-        const [x,z]=p.map((v,i)=>v+fraction*(q[i]-v));
-        const offsetLW=Math.hypot(x-door[0],z-door[1]);
-        if(offsetLW+margin+jamb.radius<halfWidth)crossings.push({sec,offsetLW});
-      }
-    }
-    assert.equal(crossings.length,1);
+    const door=auditDoor(trial,resident.unloadedAt,resident.arrival,training);
     const summary={source_sha,geometry_sha,seed:trial.seed,seconds:trial.seconds,
-      training,resident,obstacleCrossings:after.crossed,midpointErrorLW,entrance:crossings[0],observations};
+      training,resident,obstacleCrossings:after.crossed,...door,observations};
     const file=path.join(__dirname,'lesson_comparison.json');
     const encoded=JSON.stringify(summary,null,2)+'\n';
     if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n'),encoded);
     else fs.writeFileSync(file,encoded);
     console.log('PASS guided and independent entries, live recall, matched control trajectory and arrival');
+  }
+  if(process.argv.includes('--house-store')){
+    const raw=JSON.parse(read('store-a.json')), control=JSON.parse(read('lesson-a.json'));
+    const before=compare('lesson-a').people[0], after=compare('store-a');
+    const resident=after.people[0], a=raw.people[0], original=control.people[0];
+    assert.equal(a.actor,'npc_a');
+    assert.deepEqual(raw.training,control.training);
+    assert.deepEqual(a.pickups,original.pickups);
+    const trip=original.trips.find(t=>t.load>0);
+    const camp=trip.arrival;
+    assert.deepEqual(a.trips.find(t=>t.load>0),trip);
+    assert.deepEqual(raw.trial.slice(0,camp),control.trial.slice(0,camp));
+    assert.deepEqual(raw.resolved.slice(0,camp),control.resolved.slice(0,camp));
+    assert.deepEqual(raw.trial[camp].positions,control.trial[camp].positions);
+    assert.equal(a.deposits.length,1);
+    const [{t,refs}]=a.deposits;
+    assert.equal(t,resident.unloadedAt);
+    assert.equal(t,resident.arrival+1);
+    assert.equal(resident.unloaded,trip.load);
+    assert.deepEqual(refs,original.deposits[0].refs);
+    const cargo=refs.map(ref=>a.pickups.find(p=>p.op===ref));
+    assert.equal(cargo.length,trip.load);
+    assert(cargo.every(p=>p.kind==='木苺'));
+    const {midpointErrorLW,entrance}=auditDoor(raw,camp,resident.arrival,raw.training);
+    const recalled=after.steps.filter(s=>s.actor===a.actor && s.sec>=camp && s.sec<=entrance.sec && s.recall?.weight>0);
+    assert(recalled.length>0);
+    const rows=raw.storage.filter(o=>o.actor===a.actor && o.sec>=camp && o.sec<t);
+    const load=rows[0], end=rows.at(-1), start=rows.at(-2);
+    const dispatch=raw.delivery_gates[0], arrival=raw.delivery_gates.at(-1);
+    assert(dispatch.sec===camp && dispatch.at_home && !dispatch.at_store);
+    assert(dispatch.wake && !dispatch.pending && !dispatch.interrupted && !dispatch.busy);
+    assert(arrival.sec===resident.arrival && arrival.at_store && !arrival.at_home);
+    assert.equal(rows.length,2*(t-camp));
+    assert.equal(load.sec,camp);
+    assert.deepEqual(load.position,raw.trial[camp].positions[0]);
+    for(const r of rows.slice(0,-1)){
+      assert.deepEqual(r.sources,refs);
+      assert.equal(r.held,trip.load);
+      assert.equal(r.stored,load.stored);
+      assert(!r.closed && r.delivered===0);
+    }
+    assert.equal(start.stage,'before');
+    assert.equal(start.sec,resident.arrival);
+    assert.equal(end.stage,'after');
+    assert.equal(end.status,'performed');
+    assert.equal(end.method,'personal_house_deposit');
+    assert.equal(end.held,0);
+    assert.deepEqual(end.sources,[]);
+    assert.equal(end.stored-start.stored,trip.load);
+    assert.deepEqual(end.unload,{actor:a.actor,us:t*1e6,kind:'unload',position:end.position,amount:trip.load});
+    assert.deepEqual(end.position,raw.resolved[entrance.sec].paths[0].at(-1));
+    assert(!end.receipt.shared && end.receipt.us===start.sec*1e6);
+    assert.deepEqual(end.by_kind.map((v,i)=>v-start.by_kind[i]),end.receipt.by_kind);
+    assert(end.closed && end.delivered===trip.load);
+    assert.equal(raw.trial[t].actions[0],'rest');
+    assert(raw.trial.slice(t+1).every(f=>f.actions[0]==='inactive'));
+    const {house}=require('./house_a_geometry.cjs');
+    const distanceLW=Math.hypot(...house.map((v,i)=>v-end.position[i]));
+    assert(distanceLW<=.48+1e-8);
+    const summary={source_sha,geometry_sha,seed:raw.seed,seconds:raw.seconds,
+      actor:a.actor,trip,campPosition:load.position,cargo,before,resident,
+      obstacleCrossings:after.crossed,midpointErrorLW,entrance,distanceLW,
+      recall:recalled.map(({sec,recall})=>({sec,...recall})),dispatch,arrival,start,end};
+    const file=path.join(__dirname,'storage_comparison.json');
+    const encoded=JSON.stringify(summary,null,2)+'\n';
+    if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n'),encoded);
+    else fs.writeFileSync(file,encoded);
+    console.log('PASS matched return, doorway, cargo continuity, indoor deposit, inventory and daily goal');
   }
   if(process.argv.includes('--entry')){
     const result={source_sha,geometry_sha,seed:connected.seed,seconds:connected.seconds,

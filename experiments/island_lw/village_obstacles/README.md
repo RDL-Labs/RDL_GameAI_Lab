@@ -111,6 +111,37 @@ node experiments/island_lw/village_obstacles/report.cjs --lesson --check
 node gui-p5/village/bundle.cjs --obstacles outputs/village-obstacles/lesson-a.json
 ```
 
+<a id="house-store"></a>
+### 木苺を玄関の先まで運んでから荷下ろしできたか
+
+2026-12-31。基準は `cda15852` の自宅研修あり。四軒村、4人、seed 20261009、600秒、鹿・取引・通常研修なし。Aだけが同じ事前研修を受け、Aの個人食料庫だけを自宅内へ移した。[位置・採取元・在庫・計画の記録](storage_comparison.json)。
+
+| Aの行動 | 広場で入庫 | 自宅で入庫 |
+| --- | ---: | ---: |
+| 木苺2個を持って広場に戻る | 375秒 | 375秒 |
+| 玄関の記憶を照合 | 382〜384秒 | 378〜380秒 |
+| 玄関を横切った一歩 | 385→386秒 | 381→382秒 |
+| 荷下ろし完了 | 376秒 | 383秒 |
+| 室内で休息開始 | 386秒 | 383秒 |
+
+375秒の判断直前まで4人の記録済みの位置・行動・視認・実移動が一致。新条件では広場で休息を挟まず7歩で帰宅した。Aは研修時の2回の通過と今の観測を照合し、3回とも記憶の重みは2/3。実軌跡が玄関を外から内へ横切ったのは1回、開口中央から0.016 LW。4人の壁抜けは0件。研修なしでも入れるかはこの比較の対象外。
+
+77秒と325秒に採った木苺の識別番号を照合。382秒に家の中心から0.48 LWの地点で荷下ろしを開始するまで、手荷物2・個人在庫0・日次計画未完了。1回の入庫で手荷物0・個人在庫2となり、本人の食料MBに入庫内容が残り、日次計画の配達数は2で完了。世界側の `home_activity` に完了時刻383秒と室内の位置を記録。384秒から試行終了まで自宅で認知停止。
+
+- **暫定固定**　`scene.house_storage_actors`（既定は空）に指定した住人だけ、従来の広場での荷下ろし意図を自宅への荷運びに引き継ぐ。壁付き村、`house_entry_focus`、個人保管が必要。今回の比較では広場への帰還条件を揃えた。将来は本人の保管先MBから、広場経由と直接帰宅を比較する。家の中心は既知。玄関の正解座標は移動判断に渡さない。
+- 自宅の到着圏で入庫・取り出しを許可する。玄関の外、他人の家、広場からは不可。焚き火・加工場所・取引場所は移設していない。取引時の引き渡しや全員の長期生活は未検証。
+- 初回は直前の歩行結果の照合待ちが休息を止め、照合後の荷運びにも作用して600秒まで入庫できなかった。現在は照合後に未決処理を再確認する。375秒には起床扱いでも未決処理、用事、割り込みはいずれもなし。実際の呼びかけや危険は引き続き荷運びを中断できる。
+- 設定を外した研修ありの対照は保存済みの行動・観測の2ファイルとバイト一致。全内部状態や乱数器は未比較。
+
+上の研修試験の出力を残して実行する。
+
+```sh
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/village_obstacles/storage_checks.jl berries-ordinary/input.json
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/village_obstacles/run_entry.jl berries-ordinary/input.json --house-store --verify-lesson
+node experiments/island_lw/village_obstacles/report.cjs --house-store --check
+node gui-p5/village/bundle.cjs --obstacles outputs/village-obstacles/store-a.json
+```
+
 ### 視認の検査
 
 修正後の観測1792人秒で、同じ位置・向き・照度・在庫のまま旧遮蔽物でも照合。5方向の歩行検査8960本のうち新たに2211本が通行不可。旧配置で視野に入る相手が遮られた延べ670件（観測者・相手・秒）。最初は0秒のBからAへの視線を工房の柱が遮った。拠点の視認が外れたのは78人秒。旧配置の食料上位5件から外れたのは延べ140件で、候補の入れ替わりも含む。比較用に再計算した結果は判断や経験に戻さない。

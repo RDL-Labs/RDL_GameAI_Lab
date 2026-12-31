@@ -1,15 +1,27 @@
 # Sensory approximation, opt-in scene.store_odor (default false).
 # No kind, count, owner, or expiry timestamp crosses the smell boundary.
-# Current stores share the camp location; wind/occlusion are not modelled.
+# Stores at the same location share one source. Wind/occlusion are not modelled.
 const STORE_ODOR_RULE=(distance_scale=4.,threshold=.02,inspection_reach=1.25,
     review_us=64_000_000,inspection_us=300_000_000,inspection_cost=.05,history_limit=64)
-function store_odor_signal(foods,position,home)
+function store_odor_signal(foods,position,home;house_stores=())
     foods===nothing && return 0.
     spoiled=RDLBody.SPOILED_FOOD
-    amount=foods.shared[spoiled]+sum(counts[spoiled] for counts in values(foods.personal);init=0)
-    amount==0 && return 0.
-    distance=hypot(position[1]-home[1],position[2]-home[2])
-    strength=(amount/(1+amount))/(1+(distance/STORE_ODOR_RULE.distance_scale)^2)
+    amount=foods.shared[spoiled]
+    strength=0.
+    function signal(n,origin)
+        distance=hypot(position[1]-origin[1],position[2]-origin[2])
+        (n/(1+n))/(1+(distance/STORE_ODOR_RULE.distance_scale)^2)
+    end
+    for (owner,counts) in pairs(foods.personal)
+        counts[spoiled]>0 || continue
+        if !isempty(house_stores) && haskey(house_stores,owner)
+            strength+=signal(counts[spoiled],house_stores[owner].rest_position)
+        else
+            amount+=counts[spoiled]
+        end
+    end
+    amount>0 && (strength+=signal(amount,home))
+    strength=min(1.,strength)
     strength>=STORE_ODOR_RULE.threshold ? strength : 0.
 end
 function store_odor_observe!(map,strength,now)

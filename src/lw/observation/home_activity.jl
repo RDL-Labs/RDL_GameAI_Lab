@@ -1,5 +1,6 @@
 # Observer-only world metrics. Never read by policy, MB, reward, or RNG.
-# Same 1.25 world-unit radius as the existing deposit legality test; not a new rule.
+# This radius counts visits to the common camp. Unloading may happen later
+# in a private house and is counted from the actual transfer receipt.
 const HOME_ACTIVITY_RADIUS=1.25
 home_activity_inside(position,home)=hypot(position[1]-home[1],position[2]-home[2])<=HOME_ACTIVITY_RADIUS
 home_activity_counts()=D("returns"=>0,"departures"=>0,"unload_count"=>0,"unloaded_units"=>0)

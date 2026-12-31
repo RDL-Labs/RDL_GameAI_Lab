@@ -40,6 +40,10 @@ function load_contact_probe()
         if hasproperty(Main.outing[], :observe_geometry)
             focus_actor=get(Main.outing[].observe_geometry,:focus_actor,nothing)
             focus_actor!==nothing && a!=focus_actor && (entry_context=nothing)
+            if hasproperty(Main.outing[].observe_geometry,:delivery_gates) && carry_to_store
+                push!(Main.outing[].observe_geometry.delivery_gates,(;sec,actor=a,at_home,at_store,
+                    wake=a in house_woken_ids,pending=haskey(pending,a),busy=house_busy,interrupted=a in house_delivery_interrupts))
+            end
         end
         """,
         "if house_target[\"distance\"]<=HOUSE_IDLE_RULES.direct_range"=>"""
@@ -59,6 +63,16 @@ function load_contact_probe()
         "sample_span=get(plan,\"approach_span\","=>"""
         if hasproperty(Main.outing[], :observe_geometry)
             Main.outing[].observe_geometry.step(sec,a,p,q,clear,plan)
+        end
+        """,
+        "daily_cargo_before=w.inventory[a]"=>"""
+        if hasproperty(Main.outing[], :observe_geometry) && hasproperty(Main.outing[].observe_geometry,:storage)
+            Main.outing[].observe_geometry.storage(:before,sec,a,w,stores,foods,cargo,mb_maps,plan,nothing)
+        end
+        """,
+        "sig=(phase,leg,action,get(plan,\"target\",nothing),status,get(plan,\"method\",nothing)"=>"""
+        if hasproperty(Main.outing[], :observe_geometry) && hasproperty(Main.outing[].observe_geometry,:storage)
+            Main.outing[].observe_geometry.storage(:after,sec,a,w,stores,foods,cargo,mb_maps,plan,status,storage_stats["home_activity"])
         end
         """,
         "w.seconds=sec+1"=>

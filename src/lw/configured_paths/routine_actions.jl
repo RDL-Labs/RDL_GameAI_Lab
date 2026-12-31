@@ -3,10 +3,10 @@
 # 新規既定経路には使わず、身体限界とは区別する。
 configured_legacy_fatigue_continue(body)=body.strain<CONFIGURED_LIMITS.navigation_rest_strain && body_alive(body)
 configured_plan(action,rule;kwargs...)=D("action"=>action,"configured_rule"=>rule,(string(k)=>v for (k,v) in kwargs)...)
-function configured_routine_priority(hungry,edible,can_eat,at_home,stock,phase,local_us,quiet_us,pending,overrides;enabled=true)
+function configured_routine_priority(hungry,edible,can_eat,at_home,stock,phase,local_us,quiet_us,pending,overrides;enabled=true,at_store=at_home)
     enabled || return nothing
     hungry && edible && can_eat && return configured_plan("eat","immediate_meal")
-    at_home && hungry && stock>0 && return configured_plan("retrieve","hungry_store_retrieve")
+    at_store && hungry && stock>0 && return configured_plan("retrieve","hungry_store_retrieve")
     # 暫定固定: configured_routine_actions=true (既定)。観測済み拠点内だけで
     # clock.quiet_night_us以後の休息を優先する。外の帰還を時刻だけで止めない。
     # configured_rule=quiet_nightに記録。将来は安全経験・身体要求のMB選択へ置換。

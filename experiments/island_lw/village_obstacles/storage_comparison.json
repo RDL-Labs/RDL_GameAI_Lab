@@ -1,0 +1,196 @@
+{
+  "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+  "geometry_sha": "52d45f3e1ab23696e95088758dcd1735d8d69cc882c4c9e42de6e6adb45a3e06",
+  "seed": 20261009,
+  "seconds": 600,
+  "actor": "npc_a",
+  "trip": {
+    "depart": 54,
+    "arrival": 375,
+    "load": 2
+  },
+  "campPosition": [
+    -0.8226640923306475,
+    5.431472259964572
+  ],
+  "cargo": [
+    {
+      "t": 77,
+      "x": -14.026983260050406,
+      "z": 3.288018879610112,
+      "kind": "木苺",
+      "op": "op:76000000:npc_a"
+    },
+    {
+      "t": 325,
+      "x": -20.000243245995527,
+      "z": 9.02205522211273,
+      "kind": "木苺",
+      "op": "op:324000000:npc_a"
+    }
+  ],
+  "before": {
+    "actor": "npc_a",
+    "unloadedAt": 376,
+    "unloaded": 2,
+    "homeWalks": 7,
+    "afterUnloadLW": 3.28,
+    "arrival": 386,
+    "focus": 4,
+    "approaches": 3
+  },
+  "resident": {
+    "actor": "npc_a",
+    "unloadedAt": 383,
+    "unloaded": 2,
+    "homeWalks": 7,
+    "afterUnloadLW": 0,
+    "arrival": 382,
+    "focus": 4,
+    "approaches": 3
+  },
+  "obstacleCrossings": 0,
+  "midpointErrorLW": 0.05080146736000824,
+  "entrance": {
+    "sec": 381,
+    "offsetLW": 0.015790360091675507
+  },
+  "distanceLW": 0.48000000000000026,
+  "recall": [
+    {
+      "sec": 378,
+      "angle": -31.96565918883485,
+      "distance": 1.55185611724513,
+      "H": 0,
+      "weight": 0.6666666666666666,
+      "passages": 2
+    },
+    {
+      "sec": 379,
+      "angle": 0.785576270192381,
+      "distance": 1.0555741672789416,
+      "H": 0,
+      "weight": 0.6666666666666666,
+      "passages": 2
+    },
+    {
+      "sec": 380,
+      "angle": 1.4825889594438992,
+      "distance": 0.5593597428845569,
+      "H": 0,
+      "weight": 0.6666666666666666,
+      "passages": 2
+    }
+  ],
+  "dispatch": {
+    "sec": 375,
+    "actor": "npc_a",
+    "at_home": true,
+    "at_store": false,
+    "wake": true,
+    "pending": false,
+    "busy": false,
+    "interrupted": false
+  },
+  "arrival": {
+    "sec": 382,
+    "actor": "npc_a",
+    "at_home": false,
+    "at_store": true,
+    "wake": false,
+    "pending": false,
+    "busy": false,
+    "interrupted": false
+  },
+  "start": {
+    "sec": 382,
+    "stage": "before",
+    "actor": "npc_a",
+    "position": [
+      -2.992091278152992,
+      7.746997085706231
+    ],
+    "held": 2,
+    "stored": 0,
+    "sources": [
+      "op:76000000:npc_a",
+      "op:324000000:npc_a"
+    ],
+    "action": "deposit",
+    "method": "personal_house_deposit",
+    "status": null,
+    "mode": "delivering",
+    "by_kind": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unload": null,
+    "receipt": null,
+    "delivered": 0,
+    "closed": false
+  },
+  "end": {
+    "sec": 382,
+    "stage": "after",
+    "actor": "npc_a",
+    "position": [
+      -2.992091278152992,
+      7.746997085706231
+    ],
+    "held": 0,
+    "stored": 2,
+    "sources": [],
+    "action": "deposit",
+    "method": "personal_house_deposit",
+    "status": "performed",
+    "mode": "travelling",
+    "by_kind": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unload": {
+      "kind": "unload",
+      "us": 383000000,
+      "position": [
+        -2.992091278152992,
+        7.746997085706231
+      ],
+      "amount": 2,
+      "actor": "npc_a"
+    },
+    "receipt": {
+      "by_kind": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "us": 382000000,
+      "shared": false
+    },
+    "delivered": 2,
+    "closed": true
+  }
+}

@@ -5,6 +5,37 @@
 const HOUSE_IDLE_RULES=(max_demand=.35,wake_increase=.10,sleep_wake_demand=.80,
     records=64,arrival_fraction=.8,direct_range=1.25)
 
+# The arrival area is inside the doorway, not the wider rain/sleep area.
+# Allow only the rounding error of coordinates at the last partial stride.
+function house_arrived(house,position)
+    dist=hypot(house.x-position[1],house.z-position[2])
+    roundoff=8eps(max(1.,abs(house.x),abs(house.z),abs(position[1]),abs(position[2])))
+    dist<=house.radius*HOUSE_IDLE_RULES.arrival_fraction+roundoff
+end
+
+# 暫定固定: scene.house_storage_actors=[] が既定。壁付き局所村の個人食料庫。
+# 既存の広場経由の荷下ろし意図だけを、自宅へ運ぶ用事に引き継ぐ。
+# 休息先の抽選と入庫を分離し、移動は本人の通常の帰宅・入口観測を使う。
+# configured_house.records と home_activity の実入庫に記録。将来は本人の
+# 保管先MBから直接の持ち帰りと広場経由を比較する形に置換する。
+function configured_house_stores(spec,houses,entry_enabled,shared)
+    actors=get(spec,:house_storage_actors,())
+    check((actors isa Tuple || actors isa AbstractVector) && allunique(actors) &&
+        (isempty(actors) || (entry_enabled && !shared &&
+            all(a->haskey(houses,a) && houses[a].owner==houses[a].storage_owner==a,actors))),
+        "house_storage_requires_own_village_house")
+    Dict(a=>houses[a] for a in actors)
+end
+
+function food_store_access(house_stores,actor,position,camp_access)
+    store=get(house_stores,actor,nothing)
+    store===nothing ? camp_access : house_arrived(store,position)
+end
+
+function configured_house_delivery(state,loaded,returning,at_camp,at_store,routine_enabled)
+    loaded && (state["mode"]=="delivering" || (routine_enabled && returning && (at_camp || at_store)))
+end
+
 # 暫定固定 personal_house_idle の既存の最終接近。従来の開放型住居では
 # 1.25 LW 以内から中心へ直進していた。壁ありの局所試験では通常の
 # 通行判定を通った一歩だけを許し、遮られたら直前の候補を残す。
@@ -34,7 +65,7 @@ function configured_house_wake!(state,now,day_us,demand;inside,notice=false,busy
     reason=notice ? "communication" : busy ? "pending_work" : danger ? "danger" : !inside && state["mode"]=="idle" ? "left_house" :
         sleeping ? (demand>=HOUSE_IDLE_RULES.sleep_wake_demand ? "body" : nothing) :
         state["day"]!=div(now,day_us) ? "new_day" :
-        demand>min(HOUSE_IDLE_RULES.max_demand,state["demand"]+HOUSE_IDLE_RULES.wake_increase) ? "body" : nothing
+        state["mode"]!="delivering" && demand>min(HOUSE_IDLE_RULES.max_demand,state["demand"]+HOUSE_IDLE_RULES.wake_increase) ? "body" : nothing
     if reason!==nothing
         reason=="new_day" && (state["day"]=div(now,day_us))
         if state["mode"]!="active" || sleeping
@@ -56,21 +87,24 @@ function configured_house_obligation(social,incidental,relation,items,actor,now;
     items!==nothing && any(o->now<o["expires_us"] && (o["target"]==actor || o["proposer"]==actor),values(items["offers"]))
 end
 function configured_house_plan!(state,house,position,yaw,now,day_us,rows;
-        eligible=false,blocked=false,demand=0.,entry_context=nothing)
+        eligible=false,blocked=false,demand=0.,entry_context=nothing,delivery=false)
     blocked && return nothing
-    (eligible || state["mode"] in ("travelling","idle")) || return nothing
-    demand<=HOUSE_IDLE_RULES.max_demand || return nothing
-    if state["mode"]=="active"
+    (delivery || eligible || state["mode"] in ("travelling","idle")) || return nothing
+    # The demand limit gates optional rest, not an already chosen deposit.
+    delivery || demand<=HOUSE_IDLE_RULES.max_demand || return nothing
+    if delivery && state["mode"]!="delivering"
+        state["day"]=div(now,day_us);state["demand"]=demand
+        configured_house_transition!(state,"delivering","carry_to_storage",now)
+    elseif state["mode"]=="active"
         state["day"]=div(now,day_us);state["demand"]=demand
         configured_house_transition!(state,"travelling","chores_finished",now)
     end
     dx,dz=house.x-position[1],house.z-position[2];distance=hypot(dx,dz)
-    # Subtraction/addition at world coordinates can leave the final position a
-    # few ULP outside the requested stopping radius. This is numerical precision,
-    # not cognitive tolerance: do not charge another walk for an unrepresentable step.
-    arrival_radius=house.radius*HOUSE_IDLE_RULES.arrival_fraction
-    arrival_roundoff=8eps(max(1.,abs(house.x),abs(house.z),abs(position[1]),abs(position[2])))
-    if distance<=arrival_radius+arrival_roundoff
+    if house_arrived(house,position)
+        # Only the ordinary deposit executor transfers cargo. Keep thinking
+        # until it has succeeded. This is not a second camp-confirmation trial.
+        delivery && return D("action"=>"deposit","method"=>"personal_house_deposit",
+            "configured_rule"=>"personal_house_storage","configured_observation"=>true)
         if state["mode"]!="idle"
             state["entries"]+=1
             configured_house_transition!(state,"idle","arrived",now)
@@ -93,7 +127,7 @@ function configured_house_plan!(state,house,position,yaw,now,day_us,rows;
     end
     state["travel_ticks"]+=1
     plan=D("action"=>"walk","direction"=>direction,"method"=>"personal_house_return",
-        "configured_rule"=>"personal_house_idle","configured_observation"=>true,
+        "configured_rule"=>delivery ? "personal_house_storage" : "personal_house_idle","configured_observation"=>true,
         "house_target"=>target)
     if focus!==nothing
         plan["entry_view"]=focus.view
