@@ -70,6 +70,8 @@
 
 ## この村で既存のLWの暮らしを再現するには
 
+[主観画像を判断に使う局所試験](../../experiments/island_lw/village_rgbd/README.md)では、昼間の村のメッシュを取り出し、住人ごとに色と深度を計算する。記録した視野は `views.html`、その判断で実際に動いた経路は `image.html` で見られる。
+
 四軒村の配置は[季節島の新規生活試験](../../experiments/island_lw/README.md#village-encounters)でも選べる。島434日末の保存を使い、[生活実験](../../experiments/island_lw/life_berries.jl) に `--camp=coast --human-profile=ordinary --village=four_houses --berry-edge-fraction=0.50 --days=1` を指定する。鹿や日境界処理が入るため、上の600秒と同じ行動列になるとは限らない。
 
 上の収録版とは別に、[3Dの障害物をLWに接続した600秒試験](../../experiments/island_lw/village_obstacles/README.md)を実施。`node gui-p5/village/bundle.cjs --obstacles` で実験出力から専用の単体HTMLを生成できる。本の「行動選択」では、歩行を選択しても位置が変わらなかった区間へ移れる。

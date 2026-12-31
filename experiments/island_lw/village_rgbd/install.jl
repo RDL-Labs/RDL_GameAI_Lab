@@ -1,0 +1,79 @@
+# Install ONLY into four_actors.jl's disposable copy. Fail on a moved hook.
+# The two timed trials execute the same compiled driver. No rendered input
+# exists in the control. The pretrial guided lesson remains identical.
+function install_village_rgbd!(root)
+    source=joinpath(root,"src/lw")
+    # Keep the large shared day driver at the local trial's optimisation
+    # level. Only the separate sensor and small harness need optimisation.
+    entrypoint=joinpath(source,"LW.jl")
+    original=read(entrypoint,String)
+    @assert startswith(original,"module LW")
+    write(entrypoint,replace(original,"module LW"=>"module LW\nBase.Experimental.@optlevel 0";count=1))
+    day=joinpath(source,"simulation/day.jl")
+    code=replace(read(day,String),"\r\n"=>"\n")
+    function swap(old,new)
+        length(findall(old,code))==1 || error("RGB-D hook moved: "*old)
+        code=replace(code,old=>new)
+    end
+    function branch(firstpart,lastpart,expr)
+        pos=first(only(findall(firstpart,code)))
+        stop=last(findnext(lastpart,code,pos))
+        orig=code[pos:stop]
+        swap(orig,"(rgbd_on ? ($expr) : ($orig))")
+    end
+    anchor="local_windows=district_windows===nothing ? nothing :"
+    swap(anchor,"""rgbd_on=Main.VillageEyes.ENABLED[]
+        Main.VillageEyes.capture!(thinking_ids,w,yaw,food,stock,dry,wear,now)
+        $anchor""")
+    branch("lateral_obstacles(high_objects,w.positions[a]",".lateral)",
+        "Main.VillageEyes.lateral(Main.VillageEyes.CURRENT[a].obs,\"ob:\$now:\$a\")")
+    branch("ground_appearance(w,a,yaw,wear,now;",".physical)",
+        "Main.VillageEyes.ground(Main.VillageEyes.CURRENT[a].obs,a,now)")
+    # There is no sun/shadow signal in the albedo sensor. Never pass yaw as
+    # visual sky evidence. Only the two panels observe other residents.
+    swap("now,yaw[a],clock));end","now,yaw[a],clock;available=!rgbd_on));end")
+    swap("notice=get(fs,\"active\",false) && focus_enabled ? task_motion_notice(",
+        "notice=!Main.VillageEyes.ENABLED[] && get(fs,\"active\",false) && focus_enabled ? task_motion_notice(")
+    anchor="obs=Dict(a=>observe(w,a) for a in thinking_ids)"
+    swap(anchor,anchor*"""
+
+        if rgbd_on
+            for a in thinking_ids
+                empty!(obs[a]["others"])
+            end
+        end""")
+    branch("movement_observation(w,a,yaw,food,stock;food_points","food_sighting_refs(mb_maps[a]) : ())",
+        "Main.VillageEyes.movement(Main.VillageEyes.CURRENT[a],w,a,yaw[a],resistance_at,base_resistance_at,running)")
+    branch("social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions","lighting=local_lighting)",
+        "Main.VillageEyes.social(Main.VillageEyes.CURRENT[a].obs,a,now)")
+    branch("home_observation(w,a,yaw,spec.home;","lighting=local_lighting)",
+        "Main.VillageEyes.camp(Main.VillageEyes.CURRENT[a].obs)")
+    branch("landmark_fan(current_landmarks,w.positions[a]",".lights : nothing)",
+        "Main.VillageEyes.features(Main.VillageEyes.CURRENT[a].obs,\"ob:\$now:\$a\",false)")
+    branch("(!get(spec,:predictive_skyline,false)","enabled=true,illumination=visual_illumination,lighting=local_lighting))",
+        "Main.VillageEyes.features(Main.VillageEyes.CURRENT[a].obs,\"ob:\$now:\$a\",true)")
+    branch("climb_sample(w,a,yaw[a],i,low,high,base_resistance_at)", "base_resistance_at)",
+        "Main.VillageEyes.climb(Main.VillageEyes.CURRENT[a].obs,w,a,yaw[a],i,base_resistance_at)")
+    anchor="if skyline_views!==nothing\n"
+    swap(anchor,"""for eye_actor in thinking_ids
+            Main.VillageEyes.log_view!(eye_actor,sec,social_views,moves,homes,landmarks,get(rho_baselines,eye_actor,"coarse"))
+        end
+        $anchor""")
+    # Separate the private action binding from the actor's local track.
+    swap("j=plan[\"food_ref\"]+1;f=food[j]\n                    legal=island_life===nothing ?",
+        """j=rgbd_on ? Main.VillageEyes.reach(a,p,plan["food_ref"],food) : plan["food_ref"]+1
+                    f=j==0 ? nothing : food[j]
+                    legal=j==0 ? false : island_life===nothing ?""")
+    swap("if mb_simulation && action in (\"pickup\",\"recover\")",
+        "if !rgbd_on && mb_simulation && action in (\"pickup\",\"recover\")")
+    swap("Main.outing_receipt!(sec,a,action,status,op,delivered,plan,food,w.positions[a])",
+        """Main.outing_receipt!(sec,a,action,status,op,delivered,
+                rgbd_on && action=="pickup" && status=="picked_up" ? D("food_ref"=>j-1) : plan,food,w.positions[a])""")
+    write(day,code)
+    entry=joinpath(source,"configured_paths/house_entry.jl")
+    code=replace(read(entry,String),"\r\n"=>"\n")
+    swap("view=lateral_obstacles(objects,position,yaw,source;illumination,lighting,",
+        """view=Main.VillageEyes.ENABLED[] && !startswith(source,"house_lesson:") ?
+        Main.VillageEyes.focus(actor,source) : lateral_obstacles(objects,position,yaw,source;illumination,lighting,""")
+    write(entry,code)
+end

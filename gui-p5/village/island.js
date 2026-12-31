@@ -113,7 +113,7 @@ function buildIsland(T, kit, homes, onFlower) {
         if(i%2===0)beam(tree,0x8f5339,[0,1,0],[tx,y,tz],.145);
         bud(tree,tuft,pal[0],tx*.83,y,tz*.83,1.04,.88,1);
         bud(tree,tuft,pal[1],tx*.88,y+.44,tz*.88,range(.8,1.13),.86,1);
-        if(fruit&&i<6){
+        if(fruit&&i<6&&!kit.stockDriven){
           bud(tree,tuft,i%2?0xe34221:0xff7232,tx*1.77,y-.04,tz*1.77,.205,.23,.205);
           bud(tree,leaf,0x538831,tx*1.77+.06,y+.2,tz*1.77,.21,.08,.12).rotation.z=.4;
         }

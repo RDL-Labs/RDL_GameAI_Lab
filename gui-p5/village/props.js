@@ -69,6 +69,7 @@ function buildProps(T, kit) {
 
   // The fish and the split ends of the skewers tilt together.
   function skewer(parent, side) {
+    if(kit.stockDriven)return;
     const pole = group(parent, .79*side, .05, -.08);
     pole.rotation.z = side * .195;
     beam(pole, 0x62361d, [0,0,0], [0,1.55,0], .031);
@@ -267,6 +268,7 @@ function buildProps(T, kit) {
   puff(blueGem,0x33c8ff,.82,.85,true);
 
   function shell(x,z,size,rotation) {
+    if(kit.stockDriven)return;
     const whorl=group(scene,x,size*.088,z);
     whorl.rotation.y=rotation;
     whorl.scale.setScalar(size);

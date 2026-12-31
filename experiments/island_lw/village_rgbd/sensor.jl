@@ -1,0 +1,85 @@
+# Sensor lifecycle. A fresh instrument for every warmup and measured run.
+const ENABLED=Ref(false)
+const MESH=Ref{Cam.Mesh}()
+const PLANTS=Ref{Any}()
+const CURRENT=Dict{String,NamedTuple}()
+const TRACKS=Dict{String,Tracks}()
+const PREVIOUS=Dict{String,NTuple{2,Float64}}()
+const RESOLUTION=Dict{String,Int}()
+const SAMPLES=NamedTuple[]
+const SNAPSHOTS=Dict{String,Any}()
+const CAMERA_NS=Ref(UInt64(0))
+const READ_NS=Ref(UInt64(0))
+const FOCUS=Ref(0)
+
+function reset!(enabled)
+    ENABLED[]=enabled
+    for collection in (CURRENT,TRACKS,PREVIOUS,RESOLUTION,SAMPLES,SNAPSHOTS)
+        empty!(collection)
+    end
+    FOCUS[]=0
+    CAMERA_NS[]=READ_NS[]=0
+    PLANTS[]=nothing
+end
+
+function capture!(ids,w,yaw,food,stock,dry,wear,now)
+    empty!(CURRENT)
+    ENABLED[] || return
+    start=time_ns()
+    if isnothing(PLANTS[])
+        PLANTS[]=plant_parts.(food)
+    end
+    for a in ids
+        p=w.positions[a];heading=yaw[a]
+        width=get(RESOLUTION,a,first(WIDTHS))
+        images=render(MESH[],PLANTS[],stock,w.positions,a,p,heading,width,dry,wear)
+        tick=time_ns()
+        CAMERA_NS[]+=tick-start
+        obs=decode(images)
+        delta=p.-get(PREVIOUS,a,p)
+        PREVIOUS[a]=p
+        cues=edibles!(get!(Tracks,TRACKS,a),obs,delta,heading)
+        CURRENT[a]=(;obs,cues...)
+        t=now÷1_000_000
+        if t==0 || (!isempty(cues.visible) && !haskey(SNAPSHOTS,"food_"*a))
+            SNAPSHOTS[(t==0 ? "start_" : "food_")*a]=(;a,t,images)
+        end
+        start=time_ns()
+        READ_NS[]+=start-tick
+    end
+end
+
+function log_view!(a,sec,views,moves,homes,landmarks,rho)
+    # Carry the observer's own level into the next exposure, never peek at
+    # what a higher-resolution image would have contained.
+    RESOLUTION[a]=rho=="fine" ? last(WIDTHS) : first(WIDTHS)
+    move=moves[a]
+    s=views[a]
+    push!(SAMPLES,(;a,sec,food=length(move["visible"]),peers=length(s["peers"]),
+        flame=homes[a]!==nothing,marks=length(landmarks[a]["features"]),
+        blocked=count(row->!row["clear"],move["energy"]["rows"]),rho))
+end
+
+function focus(a,source)
+    FOCUS[]+=1
+    lateral(CURRENT[a].obs,source;fine=true)
+end
+
+# World action resolver. Aim at the visible estimate the actor selected.
+# Missing target or wrong aim is a failed action. No stock, true category or
+# site number gets fed back to the observation that originated the attempt.
+function reach(a,p,ref,food)
+    sight=get(TRACKS[a].seen,ref,nothing)
+    sight===nothing && return 0
+    x,z=p.+sight
+    best=.95
+    found=0
+    for (j,f) in enumerate(food)
+        miss=hypot(f.x-x,f.z-z)
+        if miss<best
+            best=miss
+            found=j
+        end
+    end
+    found
+end

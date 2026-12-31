@@ -1,0 +1,120 @@
+using JSON3, SHA
+include("camera.jl")
+include("vision.jl")
+include("install.jl")
+include("../village_obstacles/run.jl")
+
+function vision_probe(training,storage)
+    noop(args...)=nothing
+    function lesson(maps)
+        actor=maps["npc_a"]
+        training[]=deepcopy((lesson=actor["house_lesson"],memory=actor["house_entry_memory"]))
+        @assert training[].lesson["status"]=="complete"
+    end
+    function account(stage,sec,actor,w,stores,foods,cargo,maps,plan,status,activity=nothing)
+        stage==:after || return
+        @assert w.inventory[actor]==length(cargo[actor])==length(foods.inventory[actor])
+        @assert stores[actor]==sum(foods.personal[actor])
+        plan["action"] in ("pickup","deposit","eat","retrieve") || return
+        push!(storage,(;actor,sec,action=plan["action"],status,held=w.inventory[actor],
+            stored=stores[actor],position=w.positions[actor]))
+    end
+    (;view=noop,step=noop,direct=noop,legacy=false,focus_actor="npc_a",lesson,storage=account)
+end
+
+function save_eyes(out)
+    for (name,frame) in VillageEyes.SNAPSHOTS
+        # A sampled pair of raw camera exposures. Reading them for display
+        # is outside the benchmark and never feeds back into the run.
+        images=[(;rgb=collect(eachrow(i.rgb)),depth=collect(eachrow(i.depth))) for i in frame.images]
+        write(joinpath(out,name*".json"),JSON3.write((;frame.a,frame.t,images)))
+    end
+end
+
+function run_camera(base,geometry,enabled,seconds)
+    VillageEyes.reset!(enabled)
+    @assert Tuple(LW.IDS)==("npc_a","npc_b","npc_c","npc_d")
+    @assert all(f->f.appearance in VillageEyes.APP,base.scene.food)
+    scene=merge(NamedTuple(base.scene),(village_geometry=geometry,house_entry_focus=true,
+        house_lesson_actors=["npc_a"],house_storage_actors=["npc_a"]))
+    storage=NamedTuple[]
+    training=Ref{Any}(nothing)
+    probe=vision_probe(training,storage)
+    GC.gc()
+    timed=@timed trust_outing((;scene,base.clock,base.config),VILLAGE_SEED,VILLAGE_MODE,seconds;
+        observe_geometry=probe)
+    data=timed.value
+    stats=(;seconds,enabled,time=timed.time,gc=timed.gctime,alloc=timed.bytes,
+        compile=timed.compile_time,frames=length(VillageEyes.SAMPLES),
+        render=VillageEyes.CAMERA_NS[]*1e-9,read=VillageEyes.READ_NS[]*1e-9,
+        focus=VillageEyes.FOCUS[],picks=sum(length(p.pickups) for p in data.people),
+        unloaded=sum(p.unloaded for p in data.people))
+    println(stats)
+    flush(stdout)
+    (;stats,sample=(;data...,training=training[],storage))
+end
+
+function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1)
+    ispath(out) && error("Please use a fresh output directory")
+    mkdir(out)
+    source_sha=bytes2hex(open(sha256,file))
+    @assert source_sha==gradient_reference.source_sha==SPACE_REFERENCE.source_sha
+    path=joinpath(dir,"geometry.json")
+    geometry_sha=bytes2hex(open(sha256,path))
+    geometry=JSON3.read(read(path))
+    @assert geometry.schema==2
+    archived=JSON3.read(read(joinpath(dir,"store-a.json")))
+    @assert archived.geometry_sha==geometry_sha
+    meshpath=joinpath(dirname(out),"mesh.bin")
+    mesh_sha=bytes2hex(open(sha256,meshpath))
+    @assert split(read(meshpath*".geometry",String))==[geometry_sha,mesh_sha]
+    setup=@elapsed VillageEyes.MESH[]=RGBDCamera.load_mesh(meshpath)
+    conditions=(;seed=VILLAGE_SEED,mode=VILLAGE_MODE,actors=LW.IDS,source_sha,geometry_sha,mesh_sha,
+        layout=geometry.layout,setup,seconds,warm,repeat,threads=Threads.nthreads(),deer=false,trade=false,
+        house_pretrial="A only, same guided and solo lesson",house_store="A only",known_centres=true,
+        gates="original configured home, rest, step and contact rules",camera=VillageEyes.PANEL,
+        widths=VillageEyes.WIDTHS,classification="local daylight colour and height prototypes")
+    println(conditions)
+    flush(stdout)
+    for enabled in (false,true)
+        println("Warmup ",enabled)
+        run_camera(JSON3.read(read(file)),geometry,enabled,warm)
+    end
+    rows=NamedTuple[]
+    for n in 1:repeat, enabled in (isodd(n) ? (false,true) : (true,false))
+        name=(enabled ? "image" : "control")*(n==1 ? "" : "-$n")
+        println("Measured ",name)
+        flush(stdout)
+        trial=run_camera(JSON3.read(read(file)),geometry,enabled,seconds)
+        sample=trial.sample
+        if !enabled && seconds==600
+            for k in (:trial,:people,:resolved,:training)
+                @assert JSON3.read(JSON3.write(getproperty(sample,k)))==getproperty(archived,k) k
+            end
+        end
+        record=joinpath(out,name*".json")
+        if n>1
+            prev=JSON3.read(read(joinpath(out,(enabled ? "image" : "control")*".json")))
+            @assert JSON3.read(JSON3.write(sample.trial))==prev.trial
+        end
+        if enabled
+            prev=JSON3.read(read(joinpath(out,"control.json")))
+            @assert JSON3.read(JSON3.write(sample.training))==prev.training
+            @assert JSON3.read(JSON3.write(sample.trial[1].positions))==prev.trial[1].positions
+        end
+        data=(;source_sha,seed=VILLAGE_SEED,mode=VILLAGE_MODE,seconds,sample...,geometry_sha,layout=geometry.layout)
+        write_time=@elapsed begin
+            write(record,JSON3.write(data)*"\n")
+            write(joinpath(out,name*"-views.json"),JSON3.write(VillageEyes.SAMPLES))
+        end
+        push!(rows,(;name,trial.stats...,write_time))
+        write(joinpath(out,"timing.json"),JSON3.write((;conditions,rows)))
+        enabled && n==1 && save_eyes(out)
+    end
+    cp(path,joinpath(out,"geometry.json"))
+end
+
+if abspath(PROGRAM_FILE)==@__FILE__
+    compare_eyes(ARGS[1:3]...;seconds=length(ARGS)>3 ? parse(Int,ARGS[4]) : 600,
+        warm=length(ARGS)>4 ? parse(Int,ARGS[5]) : 16,repeat=length(ARGS)>5 ? parse(Int,ARGS[6]) : 1)
+end

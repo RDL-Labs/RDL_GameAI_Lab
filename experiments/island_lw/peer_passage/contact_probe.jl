@@ -77,7 +77,9 @@ function load_contact_probe()
         """,
         "w.seconds=sec+1"=>
         "Main.contact_frame!(sec,w,plans,yaw,base_resistance_at,resistance_at,low,high)\n        ",);
-        before_load="install_contact!(trial_root)\n",before_motion="""
+        before_load="""install_contact!(trial_root)
+        isdefined(Main,:install_village_rgbd!) && Main.install_village_rgbd!(trial_root)
+        """,before_motion="""
         Main.configured_running_step!(plan,a,sec+1,get(Main.outing[],:running,nothing))
         """,steering="""
         Main.contact_steer!(a,sec,plan,yaw[a],get(social_views,a,nothing),

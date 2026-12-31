@@ -1,6 +1,6 @@
 // The overhead viewer and the local eye experiment share one scene recipe.
 // Camera placement, observer-only fading and DOM labels belong to each viewer.
-function createVillageStage(T,renderer,onFlower,onObstacle,layout) {
+function createVillageStage(T,renderer,onFlower,onObstacle,layout,stockDriven=false) {
   const sites=villageSites(layout);
   const homes=[
     {id:'A',color:0x3970a3,fur:'クリーム',accent:'#b54430'},
@@ -32,6 +32,8 @@ function createVillageStage(T,renderer,onFlower,onObstacle,layout) {
   // The optional offline export samples static meshes before they are baked.
   // Retain the original door directions in all previous recordings.
   kit.onObstacle=onObstacle;
+  // The live eye renderer supplies its own food from the current LW stock.
+  kit.stockDriven=stockDriven;
   kit.sites=sites;
   kit.customLayout=!!layout;
   const lwDoors=!!layout || !!onObstacle || (typeof villageOuting!=='undefined' && !!villageOuting.geometry_sha);

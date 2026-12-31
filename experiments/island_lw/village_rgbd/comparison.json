@@ -1,0 +1,553 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "setup": 0.158566,
+    "seconds": 600,
+    "warm": 24,
+    "repeat": 2,
+    "threads": 1,
+    "deer": false,
+    "trade": false,
+    "house_pretrial": "A only, same guided and solo lesson",
+    "house_store": "A only",
+    "known_centres": true,
+    "gates": "original configured home, rest, step and contact rules",
+    "camera": {
+      "yaw": 45,
+      "hfov": 110,
+      "down": 17,
+      "far": 48
+    },
+    "widths": [
+      64,
+      128
+    ],
+    "classification": "local daylight colour and height prototypes"
+  },
+  "rows": [
+    {
+      "name": "control",
+      "seconds": 600,
+      "enabled": false,
+      "time": 9.9703067,
+      "gc": 0.1609161,
+      "alloc": 1769598289,
+      "compile": 4.5656911,
+      "frames": 1728,
+      "render": 0,
+      "read": 0,
+      "focus": 0,
+      "picks": 8,
+      "unloaded": 4,
+      "write_time": 0.3575801
+    },
+    {
+      "name": "image",
+      "seconds": 600,
+      "enabled": true,
+      "time": 25.4384566,
+      "gc": 0.2341999,
+      "alloc": 2340679075,
+      "compile": 0.6901417,
+      "frames": 2337,
+      "render": 18.9338784,
+      "read": 0.6854842,
+      "focus": 0,
+      "picks": 5,
+      "unloaded": 1,
+      "write_time": 0.0081984
+    },
+    {
+      "name": "image-2",
+      "seconds": 600,
+      "enabled": true,
+      "time": 24.7110173,
+      "gc": 0.205914,
+      "alloc": 2205747836,
+      "compile": 0,
+      "frames": 2337,
+      "render": 18.936756300000003,
+      "read": 0.6894194,
+      "focus": 0,
+      "picks": 5,
+      "unloaded": 1,
+      "write_time": 0.0077127
+    },
+    {
+      "name": "control-2",
+      "seconds": 600,
+      "enabled": false,
+      "time": 5.2781091,
+      "gc": 0.0474079,
+      "alloc": 1158635421,
+      "compile": 0,
+      "frames": 1728,
+      "render": 0,
+      "read": 0,
+      "focus": 0,
+      "picks": 8,
+      "unloaded": 4,
+      "write_time": 0.008248
+    }
+  ],
+  "actors": {
+    "control": [
+      {
+        "actor": "npc_a",
+        "actions": {
+          "scan": 16,
+          "walk": 220,
+          "rest": 2,
+          "pickup": 2,
+          "eat": 1,
+          "deposit": 1,
+          "inactive": 358
+        },
+        "moved": 220,
+        "stationaryMoves": 0,
+        "views": 242,
+        "eaten": 1,
+        "held": 0,
+        "failedPicks": 0,
+        "foodViews": 41,
+        "firstFood": 2,
+        "hearthViews": 61,
+        "peerViews": 165,
+        "trips": [
+          {
+            "depart": 2,
+            "arrival": 14,
+            "load": 0
+          },
+          {
+            "depart": 44,
+            "arrival": 225,
+            "load": 1
+          }
+        ],
+        "arrived": 2,
+        "loaded": 1,
+        "harvested": [
+          [
+            169,
+            "木苺"
+          ],
+          [
+            179,
+            "木苺"
+          ]
+        ],
+        "unloaded": 1,
+        "deposits": [
+          [
+            241,
+            1
+          ]
+        ],
+        "maxRadius": 20.37
+      },
+      {
+        "actor": "npc_b",
+        "actions": {
+          "rest": 11,
+          "walk": 556,
+          "pickup": 1,
+          "eat": 1,
+          "scan": 31
+        },
+        "moved": 554,
+        "stationaryMoves": 2,
+        "views": 600,
+        "eaten": 1,
+        "held": 0,
+        "failedPicks": 0,
+        "foodViews": 93,
+        "firstFood": 9,
+        "hearthViews": 81,
+        "peerViews": 250,
+        "trips": [
+          {
+            "depart": 2,
+            "arrival": 175,
+            "load": 0
+          },
+          {
+            "depart": 194,
+            "arrival": 331,
+            "load": 0
+          },
+          {
+            "depart": 351,
+            "arrival": null,
+            "load": 0
+          }
+        ],
+        "arrived": 2,
+        "loaded": 0,
+        "harvested": [
+          [
+            26,
+            "木苺"
+          ]
+        ],
+        "unloaded": 0,
+        "deposits": [],
+        "maxRadius": 20.41
+      },
+      {
+        "actor": "npc_c",
+        "actions": {
+          "walk": 466,
+          "scan": 56,
+          "rest": 74,
+          "pickup": 2,
+          "eat": 1,
+          "deposit": 1
+        },
+        "moved": 465,
+        "stationaryMoves": 1,
+        "views": 537,
+        "eaten": 1,
+        "held": 0,
+        "failedPicks": 0,
+        "foodViews": 45,
+        "firstFood": 68,
+        "hearthViews": 183,
+        "peerViews": 300,
+        "trips": [
+          {
+            "depart": 1,
+            "arrival": 114,
+            "load": 0
+          },
+          {
+            "depart": 364,
+            "arrival": 469,
+            "load": 1
+          }
+        ],
+        "arrived": 2,
+        "loaded": 1,
+        "harvested": [
+          [
+            87,
+            "木苺"
+          ],
+          [
+            421,
+            "ドングリ"
+          ]
+        ],
+        "unloaded": 1,
+        "deposits": [
+          [
+            470,
+            1
+          ]
+        ],
+        "maxRadius": 20.177
+      },
+      {
+        "actor": "npc_d",
+        "actions": {
+          "walk": 331,
+          "rest": 4,
+          "scan": 9,
+          "pickup": 3,
+          "eat": 1,
+          "deposit": 1,
+          "inactive": 251
+        },
+        "moved": 327,
+        "stationaryMoves": 4,
+        "views": 349,
+        "eaten": 1,
+        "held": 0,
+        "failedPicks": 0,
+        "foodViews": 96,
+        "firstFood": 72,
+        "hearthViews": 55,
+        "peerViews": 170,
+        "trips": [
+          {
+            "depart": 1,
+            "arrival": 69,
+            "load": 0
+          },
+          {
+            "depart": 84,
+            "arrival": 218,
+            "load": 2
+          }
+        ],
+        "arrived": 2,
+        "loaded": 1,
+        "harvested": [
+          [
+            104,
+            "木苺"
+          ],
+          [
+            116,
+            "ドングリ"
+          ],
+          [
+            136,
+            "ドングリ"
+          ]
+        ],
+        "unloaded": 2,
+        "deposits": [
+          [
+            219,
+            2
+          ]
+        ],
+        "maxRadius": 27.118
+      }
+    ],
+    "image": [
+      {
+        "actor": "npc_a",
+        "actions": {
+          "scan": 167,
+          "walk": 407,
+          "rest": 9,
+          "pickup": 3,
+          "eat": 1,
+          "climb": 13
+        },
+        "moved": 405,
+        "stationaryMoves": 15,
+        "views": 600,
+        "eaten": 1,
+        "held": 2,
+        "failedPicks": 0,
+        "foodViews": 419,
+        "firstFood": 2,
+        "hearthViews": 30,
+        "peerViews": 70,
+        "trips": [
+          {
+            "depart": 2,
+            "arrival": 29,
+            "load": 0
+          },
+          {
+            "depart": 48,
+            "arrival": 83,
+            "load": 0
+          },
+          {
+            "depart": 96,
+            "arrival": null,
+            "load": 0
+          }
+        ],
+        "arrived": 2,
+        "loaded": 0,
+        "harvested": [
+          [
+            59,
+            "木苺"
+          ],
+          [
+            113,
+            "木苺"
+          ],
+          [
+            174,
+            "木苺"
+          ]
+        ],
+        "unloaded": 0,
+        "deposits": [],
+        "maxRadius": 33.616
+      },
+      {
+        "actor": "npc_b",
+        "actions": {
+          "scan": 96,
+          "rest": 42,
+          "walk": 435,
+          "pickup": 1,
+          "eat": 1,
+          "climb": 25
+        },
+        "moved": 431,
+        "stationaryMoves": 29,
+        "views": 600,
+        "eaten": 1,
+        "held": 0,
+        "failedPicks": 0,
+        "foodViews": 144,
+        "firstFood": 202,
+        "hearthViews": 80,
+        "peerViews": 171,
+        "trips": [
+          {
+            "depart": 4,
+            "arrival": 135,
+            "load": 0
+          },
+          {
+            "depart": 206,
+            "arrival": 355,
+            "load": 0
+          },
+          {
+            "depart": 374,
+            "arrival": null,
+            "load": 0
+          }
+        ],
+        "arrived": 2,
+        "loaded": 0,
+        "harvested": [
+          [
+            225,
+            "木苺"
+          ]
+        ],
+        "unloaded": 0,
+        "deposits": [],
+        "maxRadius": 23.02
+      },
+      {
+        "actor": "npc_c",
+        "actions": {
+          "walk": 527,
+          "rest": 10,
+          "scan": 63
+        },
+        "moved": 527,
+        "stationaryMoves": 0,
+        "views": 600,
+        "eaten": 0,
+        "held": 0,
+        "failedPicks": 0,
+        "foodViews": 0,
+        "firstFood": null,
+        "hearthViews": 32,
+        "peerViews": 117,
+        "trips": [
+          {
+            "depart": 1,
+            "arrival": 95,
+            "load": 0
+          },
+          {
+            "depart": 107,
+            "arrival": null,
+            "load": 0
+          }
+        ],
+        "arrived": 1,
+        "loaded": 0,
+        "harvested": [],
+        "unloaded": 0,
+        "deposits": [],
+        "maxRadius": 26.678
+      },
+      {
+        "actor": "npc_d",
+        "actions": {
+          "rest": 95,
+          "scan": 146,
+          "walk": 357,
+          "pickup": 1,
+          "deposit": 1
+        },
+        "moved": 353,
+        "stationaryMoves": 4,
+        "views": 537,
+        "eaten": 0,
+        "held": 0,
+        "failedPicks": 0,
+        "foodViews": 21,
+        "firstFood": 335,
+        "hearthViews": 55,
+        "peerViews": 182,
+        "trips": [
+          {
+            "depart": 6,
+            "arrival": 191,
+            "load": 0
+          },
+          {
+            "depart": 258,
+            "arrival": 403,
+            "load": 1
+          }
+        ],
+        "arrived": 2,
+        "loaded": 1,
+        "harvested": [
+          [
+            358,
+            "貝"
+          ]
+        ],
+        "unloaded": 1,
+        "deposits": [
+          [
+            404,
+            1
+          ]
+        ],
+        "maxRadius": 22.094
+      }
+    ]
+  }
+}
