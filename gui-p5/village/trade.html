@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>焚き火のそばで ｜ 四軒村</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3e9;color:#233f37;font:15px/1.5 "Yu Gothic UI","Meiryo",sans-serif}
+main{width:min(1200px,97vw);margin:auto;padding:16px 0}
+header,.bar,.actions,footer,.tag{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:clamp(18px,2vw,24px);letter-spacing:.04em;margin:0}
+h1 small{font-size:13px;color:#617469;display:block;letter-spacing:.13em}
+select,button{border:1px solid #cdcfc1;font:inherit;font-weight:600;color:inherit;border-radius:10px;background:#fffef8;padding:8px 9px;cursor:pointer}
+select:hover,button:hover{border-color:#648657}
+#play{background:#266754;color:white;width:6.5em;border:none}
+.views{display:grid;grid-template-columns:1.83fr 1fr;grid-template-rows:1fr 1fr;gap:9px;height:clamp(360px,43vw,548px)}
+figure{margin:0;position:relative;overflow:hidden;border-radius:16px;background:#c1d5b3;min-width:0;min-height:0}
+figure:first-child{grid-row:span 2}
+canvas{width:100%;height:100%;display:block}
+.tag,#outcome{position:absolute;top:10px;left:10px;background:#132f2feb;border-radius:10px;color:#fff;padding:5px 10px;font-weight:600;font-size:14px}
+#outcome{top:auto;bottom:12px;left:12px;background:#fffdf5f2;color:#1b3b34;font-size:16px;padding:10px 14px}
+#contact{color:#ffdf9b}
+.tag strong,.badge{display:inline-grid;place-items:center;font-weight:700;background:#b54d36;color:#fff;border-radius:100%;height:1.7em;width:1.7em}
+figure:last-child strong,.badge.b{background:#356d94}
+figure .badge{position:absolute;transform:translate(-50%,-100%);border:2px solid #fffdf5;box-shadow:0 1px 5px #15222055}
+.miss{color:#ffe387}
+.actions{padding:12px 3px;gap:20px}
+.actions section{display:flex;align-items:center;gap:8px;flex:1}
+.actions small{margin-left:auto;color:#53655e;font-size:14px}
+.bar{background:#e8e8dc;padding:10px 12px;border-radius:14px;font-variant-numeric:tabular-nums}
+input{flex:1;min-width:20px;accent-color:#21614b;cursor:pointer}
+footer{font-size:13px;color:#57695c;flex-wrap:wrap;gap:7px 18px;margin-top:13px}
+details{margin-top:14px;color:#526559;font-size:14px}
+summary{cursor:pointer}
+@media(max-width:810px){
+ header,header .bar{gap:6px}header .bar{flex-wrap:wrap}
+ select,button{padding:6px 4px;font-size:13px}
+ .actions section{flex-wrap:wrap}.actions small{width:100%;font-size:12px}
+ .tag{font-size:12px;gap:4px;left:6px;top:6px;padding:4px 7px}
+}
+@media(max-width:620px){
+ .views{grid-template-columns:1fr 1fr;grid-template-rows:61vw 35vw;height:auto;gap:5px}
+ figure:first-child{grid-column:span 2;grid-row:auto}
+ #outcome{font-size:13px;bottom:5px;left:5px;padding:6px}
+ .bar{padding:6px;gap:4px;font-size:13px}
+ #play{width:4.8em}.actions{gap:3px;font-size:13px}
+ .actions small{font-size:11px}
+ .tag{font-size:11px}
+ figure:first-child .tag{left:50%;transform:translateX(-50%);white-space:nowrap}
+ figure .badge{font-size:12px}
+}
+</style>
+<main>
+<header>
+<h1><small>四軒村　／　取引の観察</small>焚き火のそばで</h1>
+<div class="bar">
+<select id="scene" aria-label="初期配置">
+<option value="turn">Bが振り向く</option><option value="face">向かい合う</option>
+<option value="mistake">青い布の見間違い</option><option value="away">背中合わせ</option>
+<option value="fire">焚き火を挟む</option>
+</select>
+<select id="gate" aria-label="取引判断に拠点の視認が必要か">
+<option value="true">拠点の視認が必要</option><option value="false">視認条件を外す</option>
+</select>
+<select id="scan" aria-label="取引待機中の動作">
+<option value="true">待機中に見回す</option><option value="false">その場で待つ</option>
+</select></div>
+</header>
+<div class="views">
+<figure><canvas></canvas><div class="tag">二人の距離 <span id="dist"></span><span id="contact"></span></div>
+<span class="badge">A</span><span class="badge b">B</span><div id="outcome"></div></figure>
+<figure><canvas></canvas><div class="tag"><strong>A</strong> の目線 <span id="a"></span></div></figure>
+<figure><canvas></canvas><div class="tag"><strong>B</strong> の目線 <span id="b"></span></div></figure>
+</div>
+<div class="actions">
+<section><span class="badge">A</span><b></b><small></small></section>
+<section><span class="badge b">B</span><b></b><small></small></section>
+</div>
+<div class="bar">
+<button id="play">▶ 再生</button>
+<button id="prev" aria-label="1秒戻す">−1秒</button>
+<input id="time" aria-label="経過時間" type="range" min="0" step=".01" value="0">
+<button id="next" aria-label="1秒進める">＋1秒</button>
+<output id="clock"></output>
+<select aria-label="速度" id="speed"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>等速</option></select>
+</div>
+<footer><span>距離はLW内の単位</span><span>首の角度は身体の正面が0°</span><span>判定と角度は毎秒の観測時点</span></footer>
+<details><summary>この再生で分かること</summary>
+<p>Aに焼き魚8個、Bに果実8個を用意し、開始時にAだけに呼びかけの機会を与えた。名前と味は既知。発話・提示・受諾は取引処理の記録から表示する。CとDは交渉に参加しない。試験は最長12秒。別の生活行動や再呼びかけは再現しない。</p>
+<p>主観画面は観測方向からの再描画。判断に使う左右2枚の広角画像そのものではない。相手の服を検出した方角に首を向け、位置と向きは観測の間を補間する。相手を消しても同じ方向と距離帯で検出が残り、実際の相手が画角外のときは誤認と表示する。</p>
+<p>認識用の仮の服色はAが青、Bが緑。再生用の住人の衣装とは異なる。BがAと誤認する青い布はC宅に干してある。</p>
+<p>拠点の視認条件は炎の画像から中心まで1.25以内と判断できたかを示す。見回しは取引待ちでほかに動作がないときの60°の回転。受け渡し圏は両者の位置・距離・遮蔽・聴覚の条件で、相互の注視は含まない。</p>
+</details>
+</main>
+<!--VILLAGE-->
+<script>
+(()=>{
+  const el=id=>document.getElementById(id);
+  const ui=Object.fromEntries(['scene','gate','scan','time','clock','play','speed','prev','next',
+    'outcome','dist','contact'].map(id=>[id,el(id)]));
+  const views=Array.from(document.querySelectorAll('canvas'),c=>createTradeCameras(THREE,c,tradeLog.layout));
+  const modes=['pair','A','B'];
+  const labels=['A','B'];
+  const rows=document.querySelectorAll('.actions section');
+  const marks=document.querySelectorAll('figure .badge');
+  const actions={walk:'接近',wait:'待機',scan:'見回す',call:'名前を呼ぶ',answer:'呼び声に応じる',
+    offer:'交換を提示',counter:'逆提案',accept:'受諾',decline:'拒否'};
+  const food=(kind,n)=>((kind===7?'焼き魚':kind===1?'果実':'食料')+(n===undefined?'':n+'個'));
+  const terms=xs=>xs.map((n,i)=>n?food(i+1,n):'').filter(Boolean).join('と');
+  const mix=(a,b,k)=>a+(b-a)*k;
+  const turn=(a,b,k)=>a+((b-a+540)%360-180)*k;
+  let trial,t=0,playing=false,last=0,request=0;
+  function pose(p,q,phase){
+    const body=turn(p.yaw,p.endYaw,phase);
+    return {...p,phase,yaw:body,neck:mix(p.neck,q?.neck??p.neck,phase),down:mix(p.down,q?.down??p.down,phase),
+      pos:p.pos.map((x,i)=>mix(x,p.endPos[i],phase))};
+  }
+  function caption(f){
+    if(!trial.request)return '拠点を認識できず、呼びかけなし';
+    if(f.t===0)return 'A が'+food(trial.request)+'を求めて呼びかける';
+    const pair=f.people.slice(0,2);
+    if(pair.some(p=>p.status==='exchanged')){
+      const n=f.stock[0];
+      return '交換成立　A から'+food(7,trial.stock0[0].fish-n.fish)+'　B から'+food(1,n.fruit-trial.stock0[0].fruit);
+    }
+    const offer=pair.findIndex(p=>p.action==='offer'||p.action==='counter');
+    if(offer>=0)return labels[offer]+' が提示　'+terms(pair[offer].give)+' と '+terms(pair[offer].want);
+    if(pair.some(p=>p.action==='decline'))return '提示を断る';
+    if(f.replied && !trial.frames[f.t-1].replied)return 'B が呼びかけに返答';
+    if(pair.some(p=>p.action==='walk'))return '受け渡せる位置へ移動';
+    if(trial.require_home && f.contact && pair.some(p=>!p.home_seen))
+      return pair.filter(p=>!p.home_seen).length===2?'双方が拠点を認識できず待機':
+        labels[pair.findIndex(p=>!p.home_seen)]+' が拠点を認識できず、交渉が止まる';
+    return '呼び声で相手を確認中';
+  }
+  function render(value){
+    const {frames,center}=trial;
+    t=Math.max(0,Math.min(frames.length,value));
+    const tick=Math.min(Math.floor(t),frames.length-1);
+    const f=frames[tick];
+    const people=f.people.map((p,i)=>pose(p,frames[tick+1]?.people[i],t-tick));
+    const frame={t,center,people};
+    views[0].draw(frame,modes[0])?.forEach(([x,y],i)=>{
+      marks[i].style.left=x+'%';
+      marks[i].style.top=y+'%';
+    });
+    for(let i=1;i<views.length;i++)views[i].draw(frame,modes[i]);
+    ui.time.value=t;
+    ui.clock.textContent=t.toFixed(1)+' / '+frames.length+' 秒';
+    ui.dist.textContent=f.distance.toFixed(2);
+    ui.contact.textContent=f.contact?'受け渡し圏内':'圏外';
+    ui.outcome.textContent=t===frames.length && trial.request && !f.people.some(p=>p.status==='exchanged')
+      ? '試験終了　期間内の受け渡しなし' : caption(f);
+    rows.forEach((section,i)=>{
+      const p=f.people[i],tag=el(i?'b':'a'),peer=labels[1-i];
+      const falseHit=p.persists&&!p.in_front;
+      tag.className=falseHit?'miss':'';
+      tag.textContent=falseHit?'誤認'+(p.seen?'　ずれ'+Math.round(Math.abs(p.error_deg))+'°':''):
+        p.seen?peer+' を注視':p.visible?peer+' を検出':peer+' は未検出';
+      section.querySelector('b').textContent=actions[p.action]??p.action;
+      section.querySelector('small').textContent='首 '+(p.neck>0?'右 ':p.neck<0?'左 ':'')+
+        Math.abs(p.neck)+'°　'+(p.home_seen?'拠点を認識':'拠点未確認');
+    });
+    ui.play.textContent=playing?'Ⅱ 停止':t===frames.length?'↺ 最初へ':'▶ 再生';
+  }
+  function pause(){
+    if(playing)cancelAnimationFrame(request);
+    playing=false;
+  }
+  function animate(ms){
+    const time=t+Math.min(.2,(ms-last)/1000)*Number(ui.speed.value);
+    last=ms;
+    if(time>=trial.frames.length)pause();
+    render(time);
+    if(playing)request=requestAnimationFrame(animate);
+  }
+  function toggle(){
+    if(playing){pause();render(t);return;}
+    playing=true;
+    render(t===trial.frames.length?0:t);
+    last=performance.now();
+    request=requestAnimationFrame(animate);
+  }
+  function change(){
+    pause();
+    trial=tradeLog.trials.find(s=>s.name===ui.scene.value &&
+      String(s.wait_scan)===ui.scan.value && String(s.require_home)===ui.gate.value);
+    ui.time.max=trial.frames.length;
+    render(0);
+  }
+  for(const menu of [ui.scene,ui.scan,ui.gate])menu.onchange=change;
+  ui.time.oninput=()=>{pause();render(Number(ui.time.value));};
+  ui.prev.onclick=()=>{pause();render(Math.ceil(t)-1);};
+  ui.next.onclick=()=>{pause();render(Math.floor(t)+1);};
+  ui.play.onclick=toggle;
+  window.addEventListener('resize',()=>render(t));
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle();}
+  });
+  change();
+})();
+</script>
+</html>
