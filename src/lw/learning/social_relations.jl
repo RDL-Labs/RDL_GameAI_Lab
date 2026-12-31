@@ -3,6 +3,7 @@
 # adapter; the current candidate loop retains selection authority.
 const SOCIAL_RELATION_CONTEXTS=("request","give","trade_offer","trade_response")
 const SOCIAL_RELATION_OUTCOMES=Dict(
+    "passage"=>("touch","clear"),
     "aid_received"=>("given","refuse","no_response_observed","request_not_executed"),
     "aid_given"=>("transferred","refuse","unavailable"),
     "trade_offer"=>("exchanged","declined","expired","unavailable"),
@@ -26,6 +27,7 @@ function social_relation_peer()
         "trade_positive"=>0,"trade_negative"=>0,"trade_neutral"=>0,
         "receipts"=>D(),"source_refs"=>String[])
     for (channel,outcomes) in SOCIAL_RELATION_OUTCOMES
+        channel=="passage" && continue # opt-in, including for saved peers
         p[channel]=D(outcome=>0 for outcome in outcomes)
     end
     p
@@ -85,6 +87,9 @@ function social_relation_event!(s,other,channel,source,now;outcome,value=0.,cont
         t<=previous["us"] && return false
     end
     p=get!(social_relation_peer,s["peers"],other)
+    if channel=="passage" && !haskey(p,channel)
+        p[channel]=D(k=>0 for k in SOCIAL_RELATION_OUTCOMES[channel])
+    end
     p[channel][outcome]+=1
     if exchange
         p["trade_value_sum"]+=Float64(value);p["trade_value_samples"]+=1
@@ -97,6 +102,32 @@ function social_relation_event!(s,other,channel,source,now;outcome,value=0.,cont
     trade_investment_observe!(s,event)
     social_mb_record!(s,event)
     true
+end
+
+# Optional passage evidence from the observer's own one-second avoidance trial.
+# The touch has no identity. Associate the encounter, never assign blame.
+function social_passage_outcome!(s,sight,receipt;following=nothing)
+    social_relational(s) && sight!==nothing || return false
+    check(sight["actor"]==s["actor"],"social_passage_owner")
+    now=receipt.source*1_000_000
+    sight["capture_us"]==now-1_000_000 && sight["coverage"]=="complete" || return false
+    length(sight["peers"])==1 || return false
+    peer=only(sight["peers"])
+    peer["contact"] || return false # the near band alone cannot establish touch
+    if receipt.evidence==:touch
+        outcome="touch"
+    elseif receipt.evidence==:sight && following!==nothing
+        # Require visible separation outside the initial near band.
+        # A lost track is not a successful passage.
+        following["actor"]==s["actor"] && following["capture_us"]==now &&
+            following["coverage"]=="complete" || return false
+        any(p->p["ref"]==peer["ref"] && p["range_lower"]>=peer["range_upper"],
+            following["peers"]) || return false
+        outcome="clear"
+    else
+        return false
+    end
+    social_relation_event!(s,peer["ref"],"passage",sight["source"],now;outcome)
 end
 
 function social_relation_profile(s,other;situation=nothing,H=0.)

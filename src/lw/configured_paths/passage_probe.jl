@@ -146,3 +146,13 @@ function configured_running_step!(plan,actor,t,setting)
     delete!(plan,"approach_span")
     true
 end
+
+# 暫定固定・四軒村の相手別比較だけ。既定無効。自由行動ではBとの接触と
+# 果実譲渡の機会を独立にそろえられないため、過去の一歩と譲渡操作を
+# 各4回まで再現する。受領の成否は世界、接触の認識は本人の観測による。
+# 次の移動案・援助先は指定しない。自然な履歴に置換するまでの設定。
+# 記録先 outputs/peer-passage/passage_trust.json。
+function configured_passage_history(;enabled=false)
+    enabled || return nothing
+    (;seed=20261007,t=25,rounds=4)
+end

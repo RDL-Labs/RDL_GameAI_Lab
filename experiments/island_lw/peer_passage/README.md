@@ -632,3 +632,33 @@ node experiments/island_lw/peer_passage/plot_space_outings.cjs
 julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/peer_passage/relative_motion.jl berries-ordinary/input.json
 julia --project=. experiments/island_lw/peer_passage/check_relative_motion.jl
 ```
+
+<a id="passage-trust"></a>
+
+## 何度もぶつかるBが、食料も分けてくれたら
+
+2026-12-31。**Aは歩くときにはBから距離を取り、食料に困ったときにはBを頼りやすくなった。** 同じ人との経験を、移動と援助の目的ごとに取り出す[局所比較](passage_trust.jl)。[全条件の数値と移動案](passage_trust.json)を保存した。
+
+| Aから見たBとの経験 | 反発範囲に足す幅（LW） | 正面1.5 LWでよける角度 | 分けてもらえる見込み | 援助先にBを選ぶ確率 |
+| --- | ---: | ---: | ---: | ---: |
+| どちらも未経験 | 0.500 | 33.75° | 50.0% | 28.1% |
+| 接触4回 | 0.833 | 45° | 50.0% | 28.1% |
+| 果実を4回受領 | 0.500 | 33.75° | 83.3% | 36.4% |
+| 接触4回と受領4回 | 0.833 | 45° | 83.3% | 36.4% |
+
+距離1・1.5・3 LW、正面から左右90度まで15度刻みの計39場面で次の一歩を比較。接触経験があると33場面で直進時の反発が強まり、5場面で旋回角が広がった。変わったのは距離1.5 LWの正面、左右15度、左右90度。果実の受領だけを変えた比較では全39場面の反発・角度・歩幅が一致した。連続した歩行中の接触率は未計測。
+
+援助の候補はB・C・今の活動を続ける、の3つ。両方を経験したAの選択確率は順に36.4%、24.8%、38.7%。C自身への見込みは変わらず、Bの重みが増えて選択の配分が変わった。表の見込みはAの予測、選択確率は同じ身体条件で [select_target](../../../src/lw/decision/social_target.jl) が出した分布。Bが自発的に分ける頻度やAが実際に頼んだ割合は測っていない。
+
+### どの経験を残したか
+
+- [前の接触記録](relative_motion.json)のシード20261007、双方歩行、速度と身体表面の反発を併用した25秒目。AとBだけを取り出し、位置と移動案から接触を毎回計算し直した。[暫定固定](../../../src/lw/configured_paths/passage_probe.jl)は比較用の一歩とBからAへの譲渡操作。4回は同じ状況を時刻を変えて再現した回数。通常LWは既定無効で、自然な遭遇と譲渡の履歴が得られたら置き換える。
+- [本人の観測](../../../src/lw/learning/social_relations.jl)から、直前に一人だけ見えていて近距離帯にいた場合に限り、身体に触れたか、触れずにその相手が次の距離帯以遠へ離れたかを `passage` に記録する。視野の欠落、複数人、見失い、近距離帯にとどまるだけの視認は保留。触覚は匿名で、見えない第三者がいた場合には誤認の余地がある。責任や意図は推定しない。
+- 果実は `communicate!` でBの在庫からAへ移し、受領を確認したメッセージを `aid_received` に記録する。移動では[接触の見込みに応じた幅](../../../src/lw/decision/personal_space.jl)を使い、以前の援助経験で距離を縮める式はこの比較に併用しない。[計算と単位](../../../docs/design/LW_Parameter_Catalog.md)。
+- 次の対面へ渡すのはAの関係MB。直後の痛み、動作別H、左右の癖の影響を分けるため、各場面は同じ初期条件から始めた。関係MBの睡眠整理前後で見込みと援助先の分布が一致した。別検査では果実受領1回、接触1回の後に安全な離隔を1回確認し、追加幅が0.667から0.500 LWへ戻った。援助の見込みは66.7%のまま。未経験時と同じ幅になっても接触と離隔の2件は残る。
+
+[検査](check_passage_trust.jl)は同梱の一歩から全条件を再計算し、`outputs/peer-passage/passage_trust.json` を出力する。
+
+```text
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/peer_passage/check_passage_trust.jl
+```

@@ -82,6 +82,7 @@ function social_mb_groups(m)
     frozen=m["frozen"]
     frozen===nothing ? (m["nodes"],m["pending"]) : (m["nodes"],m["pending"],frozen["candidates"])
 end
+social_mb_success(outcome)=outcome in ("given","transferred","exchanged","clear")
 function social_mb_record!(s,event)
     social_relational(s) || return
     m=s["mb"];m["events"]+=1
@@ -90,7 +91,7 @@ function social_mb_record!(s,event)
         m["unknown"]+=1;return
     end
     other=event["other"];channel=event["channel"];context=event["context"]
-    success=outcome in ("given","transferred","exchanged")
+    success=social_mb_success(outcome)
     # Reuse the navigation correspondence metric's bounded update rule. The
     # teacher is an actually observed outcome/value, not our predicted identity.
     examples=Any[]
@@ -100,7 +101,7 @@ function social_mb_record!(s,event)
     sort!(examples,by=n->(-n["samples"],n["first_us"]))
     for previous in Iterators.take(examples,8)
         parts=social_mb_parts(context,previous["context"]);parts===nothing && continue
-        previous_success=previous["last_outcome"] in ("given","transferred","exchanged")
+        previous_success=social_mb_success(previous["last_outcome"])
         same=previous_success==success && (!success || abs(previous["last_value"]-event["value"])<=.25)
         mb_metric_update!(m["metric"],parts,same ? 1. : 0.,event["source"])
     end
@@ -110,7 +111,7 @@ function social_mb_record!(s,event)
     end
     node=get!(() -> social_mb_node(other,channel,context,event["source"],event["us"]),m["pending"],key)
     node["samples"]+=1;node["successes"]+=Int(success)
-    if success
+    if success && channel!="passage"
         node["value_samples"]+=1;node["value_sum"]+=event["value"]
         kind=event["food_kind"]
         kind>0 && (node["food_kinds"][kind]=get(node["food_kinds"],kind,0)+1)
