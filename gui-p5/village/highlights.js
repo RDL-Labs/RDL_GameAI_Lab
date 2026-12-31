@@ -6,20 +6,28 @@ function villageInterior(x,z,home) {
 
 function villageHighlights(recording,index=villageActivities(recording)) {
   const shots=[], {people,cognition,layout,frames}=recording;
-  const entries=people.flatMap(({pickups},i)=>pickups.map(p=>({...p,i})));
-  // One example per food. Prefer ground pickup as the opening close-up.
-  entries.sort((a,b)=>Number(b.kind==='ドングリ')-Number(a.kind==='ドングリ')||a.i-b.i||a.t-b.t);
+  // Prefer a short continuous shot containing a recorded approach and a
+  // pickup of that kind. The edit does not identify a particular fruit.
+  const maxLeadSeconds=6;
+  const entries=people.flatMap(({pickups,approaches=[]},i)=>pickups.map(p=>{
+    const cue=villageLatest(approaches,p.t-1);
+    const discovery=cue && p.t-cue.sec<=maxLeadSeconds && approachFoods.get(cue.appearance)===p.kind;
+    return {...p,i,notice:discovery ? cue.sec : null};
+  }));
+  entries.sort((a,b)=>Number(b.kind==='ドングリ')-Number(a.kind==='ドングリ')||
+    Number(b.notice!==null)-Number(a.notice!==null)||a.i-b.i||a.t-b.t);
   const shown=new Set();
   const name=i=>String.fromCharCode(65+i);
-  function clip(i,title,start,end,speed,cover,view,orbit=0) {
+  function clip(i,title,start,end,speed,cover,view,orbit=0,discovery=false) {
     shots.push({i,title,start:Math.max(0,start),end:Math.min(end,frames.length),
-      speed,cover,view,orbit});
+      speed,cover,view,orbit,discovery});
   }
-  for(const {kind,i,t} of entries){
+  for(const {kind,i,t,notice} of entries){
     if(shown.has(kind))continue;
     shown.add(kind);
     clip(i,name(i)+'　'+kind+(['木苺','果実'].includes(kind)?'を摘む':'を拾う'),
-      t-1.68,t+.26,.4,t-.26,'reach',kind==='ドングリ'?-1.12:.48);
+      notice??t-1.68,t+.26,notice===null?.4:.6,notice===null?t-.26:notice+.8,
+      'reach',kind==='ドングリ'?(notice===null?-1.12:.36):.48,notice!==null);
   }
   const store=people.flatMap(({deposits},i)=>deposits.map(d=>({...d,i})))
     .filter(d=>d.refs.length).sort((a,b)=>b.refs.length-a.refs.length||a.t-b.t)[0];

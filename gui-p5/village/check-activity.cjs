@@ -5,9 +5,9 @@ const path=require('node:path');
 const vm=require('node:vm');
 const {extractObstacles}=require('./extract-outing.cjs');
 const read=name=>fs.readFileSync(path.join(__dirname,name+'.js'),'utf8');
-const {villageActivities,villageActivity,villageOuting,villageInterior,villageHighlights}=
+const {villageActivities,villageActivity,villageOuting,villageInterior,villageHighlights,villageCue}=
   vm.runInNewContext(['layout','recording','outing-data','highlights'].map(read).join('\n')+
-    '\n({villageActivities,villageActivity,villageOuting,villageInterior,villageHighlights})');
+    '\n({villageActivities,villageActivity,villageOuting,villageInterior,villageHighlights,villageCue})');
 
 const short=villageActivities(villageOuting);
 assert.equal(villageActivity(short,1,20.5).state,null);
@@ -16,6 +16,26 @@ assert.equal(villageActivity(short,1,600).gesture,null);
 assert.ok(villageHighlights(villageOuting,short).every(s=>s.view==='reach'));
 assert.ok(villageInterior(2.8,-4,{x:2,z:-4}));
 assert.ok(!villageInterior(3.2,-4,{x:2,z:-4})); // doorstep
+assert.equal(villageCue(villageOuting.people[1],20.5),null); // receipt alone gives no cue
+const observer={approaches:[
+  {sec:333,appearance:'brown_capped_ovoid'},
+  {sec:334,appearance:'red_berry_cluster'},
+  {sec:336,appearance:'red_round_fruit'},
+  {sec:338,appearance:'ridged_shell'},
+  {sec:340,appearance:'unclear'}
+]};
+const icon=t=>villageCue(observer,t)?.icon;
+assert.equal(icon(332.99),undefined);
+assert.equal(icon(333),'！');
+assert.equal(icon(333.45),'ドングリ');
+assert.equal(icon(334),'！'); // new target replaces a still-visible icon
+assert.equal(icon(334.8),'木苺');
+assert.equal(icon(335.65),undefined);
+assert.equal(icon(336.8),'果実');
+assert.equal(icon(338.8),'貝');
+assert.equal(icon(340),'！');
+assert.equal(icon(340.8),undefined);
+assert.equal(icon(333.7),'ドングリ'); // rewind with no pickup recorded
 
 const sample={frames:['pickup','pickup','deposit','pickup','deposit'].map(action=>({actions:[action]})),
   people:[{actor:'a',pickups:[{op:'a',kind:'貝',t:1},{op:'b',kind:'果実',t:2}],
@@ -42,9 +62,10 @@ if(process.argv[2]){
   const before=JSON.stringify(day);
   const activities=villageActivities(day);
   const shots=villageHighlights(day,activities);
-  for(const {start,end,cover,i,view} of shots){
+  for(const {start,end,cover,i,view,discovery} of shots){
     assert.ok(0<=start && start<=cover && cover<end && end<=day.frames.length);
-    if(view==='reach')assert.equal(villageActivity(activities,i,cover).gesture.success,true);
+    if(view==='reach')assert.equal(villageActivity(activities,i,end-.6).gesture.success,true);
+    if(discovery)assert.equal(villageCue(day.people[i],start).icon,'！');
     if(view==='village'||view==='night'){
       for(const j of activities.keys())
         assert.equal(villageActivity(activities,j,cover).state,view==='night'?'sleeping':'house_pause');
@@ -52,6 +73,9 @@ if(process.argv[2]){
   }
   console.log('Tracked shots:',shots.map(s=>s.view+'@'+s.cover).join(', '));
   for(const [i,{actor,pickups,deposits}] of raw.people.entries()){
+    const entries=(raw.approaches??[]).filter(e=>e.actor===actor);
+    assert.deepEqual(day.people[i].approaches??[],entries.map(({actor,...e})=>e));
+    for(const {sec} of entries)assert.equal(villageCue(day.people[i],sec).icon,'！');
     const history=raw.cognition[actor];
     const records=raw.storage.filter(s=>s.actor===actor);
     for(let t=raw.seconds;t>=0;t--){

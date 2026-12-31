@@ -4,6 +4,19 @@ include("vision.jl")
 include("install.jl")
 include("../village_obstacles/run.jl")
 
+# First active observation per actor and approach episode. The target ref
+# belongs to the observer's tracks, not to the village's stock table.
+function approach_probe()
+    approaches=NamedTuple[]
+    last_episode=Dict{String,Int}()
+    function approach(sec,actor,episode,observed)
+        get(last_episode,actor,nothing)==episode && return
+        last_episode[actor]=episode
+        push!(approaches,(;sec,actor,episode,ref=observed["ref"],appearance=observed["appearance"]))
+    end
+    (;approach,approaches)
+end
+
 function vision_probe(training,storage;progress=false)
     noop(args...)=nothing
     function report(sec,args...)
@@ -42,7 +55,7 @@ function vision_probe(training,storage;progress=false)
         end
     end
     (;view=progress ? report : noop,step=noop,direct=noop,legacy=false,focus_actor="npc_a",lesson,
-        storage=account,record=progress ? record : nothing,states)
+        storage=account,record=progress ? record : nothing,states,approach_probe()...)
 end
 
 function save_eyes(out)
@@ -78,7 +91,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=id
         unloaded=sum(p.unloaded for p in data.people))
     println(stats)
     flush(stdout)
-    sample=(;data...,training=training[],storage)
+    sample=(;data...,training=training[],storage,probe.approaches)
     isdefined(Main,:acorn_report) && (sample=merge(sample,(;acorn=acorn_report())))
     probe.record===nothing || (sample=merge(sample,(;cognition=probe.states)))
     (;stats,sample)

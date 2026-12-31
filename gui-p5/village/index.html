@@ -7,6 +7,52 @@
   <link rel="stylesheet" href="village.css">
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="cue-！" viewBox="0 0 64 64">
+      <path fill="#ff6234" d="M25 14Q24 6 32 6T39 14L36 39Q32 43 28 39Z"/>
+      <circle fill="#ff6234" cx="32" cy="51" r="6"/>
+      <path fill="none" stroke="#ffcb47" stroke-width="4" d="m12 16 5 7m35-7-5 7"/>
+    </symbol>
+    <symbol id="cue-ドングリ" viewBox="0 0 64 64">
+      <g transform="rotate(24 32 32)">
+        <path fill="#e6882e" d="M15 27Q12 49 32 59Q52 49 49 27Z"/>
+        <path stroke="none" fill="#bd571f" d="M17 30Q19 49 32 56Q22 42 27 30"/>
+        <path fill="#92502a" d="M30 16Q28 8 34 4L38 7Q34 11 35 16Q53 18 53 31Q31 35 11 31Q10 19 30 16Z"/>
+        <path fill="none" stroke="#c58145" d="m21 25 3-3m4 5 3-3m5 1 2-2"/>
+        <path stroke="#ffdc86" stroke-width="4" d="m41 37-2 6"/>
+      </g>
+    </symbol>
+    <symbol id="cue-木苺" viewBox="0 0 64 64">
+      <path fill="#76ae3e" d="M31 24Q8 23 9 9Q26 8 31 20Q36 6 54 8Q51 24 31 24Z"/>
+      <g fill="#ed4051">
+        <circle cx="24" cy="27" r="11"/><circle cx="41" cy="27" r="11"/>
+        <circle cx="32" cy="48" r="10"/><circle cx="17" cy="39" r="9"/>
+        <circle cx="47" cy="39" r="9"/><circle cx="32" cy="36" r="10"/>
+      </g>
+      <path fill="none" stroke="#ffad9a" stroke-width="4" d="m20 24 2-2m6 12 2-2"/>
+    </symbol>
+    <symbol id="cue-果実" viewBox="0 0 64 64">
+      <path fill="#7db943" d="M31 23Q34 5 53 7Q49 22 31 20Z"/>
+      <path fill="none" stroke-width="4" d="M31 25Q31 15 25 10"/>
+      <path fill="#ff7130" d="M31 22C4 9 5 51 24 56Q32 59 41 55C59 44 55 11 31 22Z"/>
+      <path fill="none" stroke="#ffe195" stroke-width="5" d="M18 34q0-5 5-6"/>
+    </symbol>
+    <symbol id="cue-貝" viewBox="0 0 64 64">
+      <path fill="#ffba8e" d="M19 48Q-5 27 12 22Q13 11 23 14Q32 3 41 14Q51 11 52 22Q69 27 45 48L46 54H18Z"/>
+      <path stroke="#c66d4d" fill="none" d="M12 23L24 44M23 15L29 44M41 15L35 44M52 23L40 44M20 48H44"/>
+    </symbol>
+  </defs>
+</svg>
+<template id="cue">
+  <div class="cue" hidden>
+    <svg viewBox="0 0 88 84">
+      <path fill="#fffbee" stroke="#7a4526" stroke-width="2.6" stroke-linejoin="round"
+        d="M44 3C68 3 84 16 84 35S72 64 56 67Q51 75 39 80Q42 73 41 68C18 67 4 55 4 35S20 3 44 3Z"/>
+      <use x="16" y="7" width="56" height="56" stroke="#713a22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</template>
 <main id="view" aria-label="海辺の四軒村の3D画面">
   <canvas id="world" tabindex="0" aria-label="ドラッグで移動、ホイールで拡大。住人や家を選択できます。"></canvas>
   <div id="vignette"></div>
@@ -100,7 +146,7 @@
       </select>
       <button id="begin">最初から</button>
     </div>
-    <div id="filters"><button id="outcomes">採取と帰還</button><button id="meet">相互視認</button><button id="work">行動選択</button></div>
+    <div id="filters"><button id="outcomes">採取と帰還</button><button id="discover" hidden>発見</button><button id="meet">相互視認</button><button id="work">行動選択</button></div>
     <p id="definition"></p>
     <div id="events"></div>
   </section>

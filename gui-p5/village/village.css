@@ -13,6 +13,11 @@ main,#world,#vignette,#markers{position:fixed;inset:0;width:100%;height:100%;ove
   filter:drop-shadow(0 2px 3px #64342160);color:#7b4a25}
 #speech:after{content:"";position:absolute;bottom:-6px;left:22%;border-top:13px solid var(--paper);border-right:15px solid transparent;transform:rotate(14deg)}
 #speech svg{width:100%;display:block}
+.cue{position:absolute;width:clamp(43px,7dvh,65px);transform-origin:50% 100%;
+  filter:drop-shadow(0 3px 3px #48280e55)}
+.cue svg{display:block;width:100%}
+body.scenes .cue{width:clamp(60px,13dvh,108px)}
+@media(max-height:440px){body.scenes .cue{width:50px}}
 .marker {padding:1px 8px;white-space:nowrap;color:white;text-shadow:0 1px #0005;
   font:700 14px/1.7 "Yu Gothic UI",sans-serif;border:2px solid #fff2cb;box-shadow:0 2px 6px #0003;border-radius:24px}
 #startup,button,aside,#watch,#timeline{font:inherit;color:var(--ink);background:linear-gradient(#fff6df,#ffe9bf);
@@ -67,7 +72,7 @@ p{margin:8px 0 12px;color:#835738;font-size:.88rem}
 #journal strong{font-weight:700}
 #cards small{color:#98643a;margin-left:auto}
 #cards b{width:30px;line-height:30px;border-radius:50%;color:white}
-#filters{gap:4px}
+#filters{gap:4px;flex-wrap:wrap}
 #sources{display:flex;gap:6px;margin-bottom:10px}
 #trial,#begin{border:0;box-shadow:none;border-radius:12px;padding:.55em;font:inherit;font-size:.86rem}
 #trial{flex:1;min-width:0;background:#fffaf0;color:var(--ink)}

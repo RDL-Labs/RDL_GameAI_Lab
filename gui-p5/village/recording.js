@@ -78,25 +78,46 @@ function villageActivities({frames,people,cognition}) {
   });
 }
 
+function villageLatest(rows,sec) {
+  let lo=0,hi=rows.length;
+  while(lo<hi){
+    const mid=(lo+hi)>>>1;
+    if(rows[mid].sec<=sec)lo=mid+1;
+    else hi=mid;
+  }
+  return rows[lo-1];
+}
+
+// Observer-only timings, in seconds on the recording clock. One brief beat
+// for surprise followed by enough time to see the shape at normal speed.
+const approachCueTime={alert:.45,hold:1.2,pop:.16,fade:.2};
+const approachFoods=new Map([
+  ['brown_capped_ovoid','ドングリ'],['red_berry_cluster','木苺'],
+  ['red_round_fruit','果実'],['ridged_shell','貝']
+]);
+function villageCue(person,seconds) {
+  const entry=person.approaches && villageLatest(person.approaches,seconds);
+  if(!entry)return null;
+  const {alert,hold,pop,fade}=approachCueTime;
+  const change=entry.sec+alert,finish=entry.sec+(alert+hold);
+  if(seconds>=finish)return null;
+  const noticed=seconds>=change;
+  const icon=noticed ? approachFoods.get(entry.appearance) : '！';
+  if(!icon)return null;
+  const phase=Math.min(1,(seconds-(noticed?change:entry.sec))/pop);
+  return {icon,phase,opacity:Math.min(1,(finish-seconds)/fade)};
+}
+
 function villageActivity(index,actorIndex,seconds) {
   const {frames,changes,failures,receipts}=index[actorIndex];
   const sec=Math.floor(seconds);
   // Independent of playback order, including backwards scrubbing. At the
   // terminal pose retain the last state but never start a new gesture.
-  function latest(rows){
-    let lo=0,hi=rows.length;
-    while(lo<hi){
-      const mid=(lo+hi)>>>1;
-      if(rows[mid].sec<=sec)lo=mid+1;
-      else hi=mid;
-    }
-    return rows[lo-1];
-  }
-  const state=latest(changes)?.state??null;
+  const state=villageLatest(changes,sec)?.state??null;
   const action=frames[sec]?.actions[actorIndex];
   if(action!=='pickup' && action!=='deposit')return {state,gesture:null};
   const receipt=receipts.get(sec);
-  const success=receipt?.action===action ? true : sec<latest(failures)?.end ? false : null;
+  const success=receipt?.action===action ? true : sec<villageLatest(failures,sec)?.end ? false : null;
   return {state,gesture:{phase:seconds-sec,item:success ? receipt.item??null : null,success}};
 }
 

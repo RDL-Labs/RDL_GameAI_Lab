@@ -51,6 +51,14 @@ function install_village_rgbd!(root)
         end""")
     branch("movement_observation(w,a,yaw,food,stock;food_points","food_sighting_refs(mb_maps[a]) : ())",
         "Main.VillageEyes.movement(Main.VillageEyes.CURRENT[a],w,a,yaw[a],resistance_at,base_resistance_at,running)")
+    # Only the actor's effective, visible approach. A candidate, a match to
+    # bark or a later successful pickup cannot establish this transition.
+    anchor="food_arrival[\"mode\"]==\"approach\" && food_arrival[\"target\"]==arrival_food[\"ref\"]"
+    swap(anchor,anchor*"""
+
+                if rgbd_on && approaching_food
+                    Main.outing[].observe_geometry.approach(sec,a,food_arrival["entries"],arrival_food)
+                end""")
     branch("social_sight(w,a,yaw[a],now;visual_obstacles=high,expressions","lighting=local_lighting)",
         "Main.VillageEyes.social(Main.VillageEyes.CURRENT[a].obs,a,now)")
     branch("home_observation(w,a,yaw,spec.home;","lighting=local_lighting)",

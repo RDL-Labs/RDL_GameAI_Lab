@@ -53,6 +53,17 @@ function extractObstacles(raw) {
   // Full-day RGBD recordings include cognitive state changes for all actors.
   // Keep the 600-second contract for the original obstacle recordings.
   const recording = {...extractRecording(raw, raw.cognition ? 17280 : 600), geometry_sha: raw.geometry_sha};
+  // Unrecorded approaches stay unknown. Never infer them from later receipts.
+  for (const {actor, sec, episode, ref, appearance} of raw.approaches ?? []) {
+    const person = recording.people.find(p=>p.actor===actor);
+    assert.ok(person && Number.isInteger(sec) && sec>=0 && sec<raw.seconds);
+    const entries = person.approaches ??= [];
+    const last = entries.at(-1);
+    assert.ok(Number.isInteger(episode) && episode>0 && Number.isInteger(ref) && ref>=0);
+    assert.ok(!last || (sec>last.sec && episode>last.episode));
+    assert.equal(typeof appearance,'string');
+    entries.push({sec,episode,ref,appearance});
+  }
   // Keep actual state transitions, not one copy of the state per frame.
   // A resident can be inactive outside. This is not an indoor flag.
   if (raw.cognition) {

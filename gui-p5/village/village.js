@@ -19,6 +19,8 @@
   }
   const outcomes=villageOutcomes(villageOuting.people);
   const activities=villageActivities(villageOuting);
+  const discoveries=villageOuting.people.flatMap(({approaches=[]},i)=>
+    approaches.map(row=>({...row,i}))).sort((a,b)=>a.sec-b.sec);
   const highlights=villageHighlights(villageOuting,activities);
   let playingTrial=null;
   let track=villageTrack(villageRecording);
@@ -47,6 +49,9 @@
     name.className='marker';name.style.background=p.home.accent;
     $('markers').append(name);
     p.name=name;
+    const cue=$('cue').content.firstElementChild.cloneNode(true);
+    $('markers').append(cue);
+    p.cue=cue;
   });
   const visitor=visitorState(T,kit,homes,shade,landscape.trees);
   visitor.actor.root.traverse(n=>n.layers.set(1));
@@ -89,17 +94,18 @@
     if(kit.customLayout && follow<0 && !visitor.active){
       w=Math.max(w,2*Math.max(extentX+2.7,aspect*(extentZ*Math.sin(tilt)+4))/zoom);
     }
-    if(shot?.view==='reach')w=Math.max(3.4,aspect*3.55);
+    if(shot?.view==='reach')w=Math.max(3.4,aspect*(shot.discovery?4:3.55));
     if(shot?.view==='door')w=Math.max(8,aspect*7);
     if(shot?.i===-1)w=2*Math.max(extentX+3.1,aspect*(extentZ*Math.sin(tilt)+4.4));
     camera.right=w/2;camera.left=-w/2;
     camera.top=w/(2*aspect);camera.bottom=-camera.top;
-    const height=shot?.view==='door'?1.25:.74;
+    const height=shot?.view==='door'?1.25:shot?.discovery?1:.74;
     const orbit=shot?.view==='reach'?track[Math.floor(shot.cover)][shot.i].angle+shot.orbit:0;
     camera.position.set(centerX+50*Math.cos(tilt)*Math.sin(orbit),
       height+50*Math.sin(tilt),centerZ+50*Math.cos(tilt)*Math.cos(orbit));
     camera.lookAt(centerX,height,centerZ);
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    return orbit;
   }
   function pixel(x,y,z) {
     v.set(x,y,z).project(camera);
@@ -170,7 +176,21 @@
     if(!$('speech').hidden)pin($('speech'),-1.37,2.29+Math.sin(elapsed*2.7)*.048,.67);
     people.forEach((p,i)=>{
       const pos=p.root.position;
-      p.name.hidden=!replay || !p.root.visible || !!shot;
+      const cue=playingTrial==='outing' && p.root.visible && (!shot||shot.i===i) &&
+        villageCue(villageOuting.people[i],cursor);
+      p.cue.hidden=!cue;
+      if(cue){
+        if(p.cue.dataset.icon!==cue.icon){
+          p.cue.dataset.icon=cue.icon;
+          p.cue.querySelector('use').setAttribute('href','#cue-'+cue.icon);
+        }
+        const scale=1-.38*(1-cue.phase)+.17*Math.sin(Math.PI*cue.phase);
+        const lift=cue.icon==='！'?0:5*cue.phase;
+        p.cue.style.transform='translate(-50%,calc(-100% - '+lift+'px)) scale('+scale+')';
+        p.cue.style.opacity=cue.opacity;
+        pin(p.cue,pos.x,1.85+.4*Math.tan(tilt),pos.z);
+      }
+      p.name.hidden=!replay || !p.root.visible || !!shot || !!cue;
       if(!p.name.hidden){
         p.name.textContent=p.home.id;
         pin(p.name,pos.x,1.85+.4*Math.tan(tilt),pos.z);
@@ -227,8 +247,8 @@
       if(night!==dark)lighting(dark);
     }
     poseActors();
-    frameCamera();
-    landscape(elapsed,night,replay?outdoors:visitor.active?travelParty:null,tilt);updateProps(elapsed);
+    const orbit=frameCamera();
+    landscape(elapsed,night,replay?outdoors:visitor.active?travelParty:null,tilt,orbit);updateProps(elapsed);
     ember.intensity=(night?8:2.9)*(1+.12*Math.sin(9*elapsed)+.1*Math.cos(14*elapsed));
     renderer.render(scene,camera);
     // Only LW controls the path. In the recording, render figures over
@@ -284,7 +304,7 @@
     setPanel('');
     watch(shot.i);
     centerX=centerZ=0;
-    tilt=shot.view==='reach'?.39:shot.view==='door'?.55:.65;
+    tilt=shot.view==='reach'?(shot.discovery?.51:.39):shot.view==='door'?.55:.65;
     cover=!play;
     cursor=cover?shot.cover:shot.start;
     last=0;
@@ -441,10 +461,13 @@
     const outing=frames===villageOuting.frames;
     $('period').textContent='島の435日目・最初の'+frames.length+'秒間';
     $('outcomes').hidden=!outing;
-    for(const id of ['meet','work','outcomes'])$(id).setAttribute('aria-pressed',String(tab===id));
+    $('discover').hidden=!outing||!discoveries.length;
+    for(const id of ['meet','work','outcomes','discover'])$(id).setAttribute('aria-pressed',String(tab===id));
     $('events').replaceChildren();
     $('definition').textContent=tab==='outcomes'?
       '出発・採取・帰還・荷下ろしの実績です。荷下ろしには、持ち帰った品を採った時刻を添えています。':
+      tab==='discover'?
+      '住人が食料を見つけて近づき始めた場面です。絵は本人の見立てです。時刻を押すと再生します。':
       tab==='meet'?
       '村内で12.5m以内に近づき、互いが視界に入った場面。会話や人物の特定は未確認です。':
       villageOuting.geometry_sha?
@@ -463,7 +486,7 @@
       btn.append(time,label);
       btn.onclick=()=>{
         switchMode(true);
-        cursor=preview?sec-1:sec;syncClock();setPaused(true);setPanel('');
+        cursor=preview && tab!=='discover'?sec-1:sec;syncClock();setPaused(true);setPanel('');
         watch(i);
         if(preview){
           rate=.5;$('speed').textContent='0.5×';
@@ -486,6 +509,9 @@
       for(const {sec,i,text,sources,kind} of outcomes)
         entry(sec,i,homes[i].id+'　'+text,null,sources&&'採取 '+sources.map(p=>fmt(p.t)).join('・'),
           kind==='pickup'||kind==='deposit');
+    } else if(tab==='discover'){
+      for(const {sec,i,appearance} of discoveries)
+        entry(sec,i,homes[i].id+'　'+(approachFoods.get(appearance)||'食料')+'に接近',null,null,true);
     } else if(tab==='meet') {
       for(const {sec,i,j} of villageEncounters(frames))
         entry(sec,i,homes[i].id+' と '+homes[j].id+' が互いに視認',j);
@@ -508,7 +534,7 @@
       }));
     }
   }
-  for(const id of ['meet','work','outcomes'])$(id).onclick=()=>notebook(id);
+  for(const id of ['meet','work','outcomes','discover'])$(id).onclick=()=>notebook(id);
   $('trial').onchange=()=>notebook($('trial').value==='outing'?'outcomes':'meet');
   $('begin').onclick=()=>switchMode(true);
   $('trial').onchange();

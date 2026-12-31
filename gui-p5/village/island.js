@@ -232,7 +232,7 @@ function buildIsland(T, kit, homes, onFlower) {
   }
   bakeVillage(T,waves,false);
   let replaying=false;
-  const animate=(t,night,subjects,tilt)=>{
+  const animate=(t,night,subjects,tilt,orbit=0)=>{
     updateField(t,night);
     foam.position.z=.165*Math.sin(t*1.6);waves.position.x=.19*Math.cos(t*1.2);
     ocean.material.color.set(night?0x1d4367:0x39bdd0);
@@ -240,13 +240,18 @@ function buildIsland(T, kit, homes, onFlower) {
     foam.material.color.set(night?0x87abb4:0xf7ffec);
     if(!subjects && !replaying)return;
     replaying=!!subjects;
-    const offset=1/Math.tan(tilt);
+    const offset=1/Math.tan(tilt),sin=Math.sin(orbit),cos=Math.cos(orbit);
     for(const {x,z,s,meshTree} of trees){
-      const fade=replaying && subjects.some(({root:{position:p}})=>
-        Math.abs(p.x-x)<s*1.68+.17 && z-p.z>-.35 && z-p.z<offset*s*3.5+.65);
+      // Close-ups orbit the actor. Test intervening trees in camera axes.
+      const fade=replaying && subjects.some(({root:{position:p}})=>{
+        const dx=x-p.x,dz=z-p.z,along=dx*sin+dz*cos;
+        return Math.abs(dx*cos-dz*sin)<s*1.68+.17 && along>-.35 && along<offset*s*3.5+.65;
+      });
       const mat=meshTree.material;
+      if(fade)mat.opacity=orbit ? .025 : .12;
       if(mat.transparent!==fade){
-        mat.transparent=fade;mat.opacity=fade?.12:1;
+        mat.transparent=fade;
+        if(!fade)mat.opacity=1;
         mat.depthWrite=!fade;mat.needsUpdate=true;
       }
     }
