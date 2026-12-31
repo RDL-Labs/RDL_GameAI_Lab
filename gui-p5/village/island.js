@@ -1,3 +1,7 @@
+// Provisional lower edge of branches and foliage in village drawing units.
+// 1.5 = 0.75 LW, just above the resident head and the 0.70 LW walking band.
+const VILLAGE_CROWN_BASE=1.5;
+
 // Detailed village overlay on the day 435 district. The local shore and
 // resource positions now use the same coordinates as the recorded walkers.
 function buildIsland(T, kit, homes, onFlower) {
@@ -89,6 +93,9 @@ function buildIsland(T, kit, homes, onFlower) {
     for(let i=0;i<4;i++) {
       const a=i*1.57;beam(tree,0x844427,[0,.34,0],[Math.sin(a)*.46,.01,Math.cos(a)*.46],.115);
     }
+    // Measure in tree-local coordinates before applying the individual size.
+    // Keeping the trunk and roots separate preserves the collision cylinder.
+    const crown=new T.Group();
     if(pine) {
       for(let i=0;i<4;i++){
         const r=1.5-i*.27;
@@ -101,7 +108,7 @@ function buildIsland(T, kit, homes, onFlower) {
           if(!bottom){p.setX(k,p.getX(k)*.87);p.setZ(k,p.getZ(k)*.87);}
         }
         g.computeVertexNormals();
-        const m=mesh(tree,g,[0x296c57,0x30815c,0x439658,0x78af54][i],0,1.65+i*.78,0);
+        const m=mesh(crown,g,[0x296c57,0x30815c,0x439658,0x78af54][i],0,1.65+i*.78,0);
         m.rotation.y=i*.42;
       }
     }else{
@@ -110,16 +117,27 @@ function buildIsland(T, kit, homes, onFlower) {
         const a=i*1.047;
         const tx=Math.cos(a), tz=Math.sin(a);
         const y=range(2.12,2.48);
-        if(i%2===0)beam(tree,0x8f5339,[0,1,0],[tx,y,tz],.145);
-        bud(tree,tuft,pal[0],tx*.83,y,tz*.83,1.04,.88,1);
-        bud(tree,tuft,pal[1],tx*.88,y+.44,tz*.88,range(.8,1.13),.86,1);
+        if(i%2===0)beam(crown,0x8f5339,[0,1,0],[tx,y,tz],.145);
+        bud(crown,tuft,pal[0],tx*.83,y,tz*.83,1.04,.88,1);
+        bud(crown,tuft,pal[1],tx*.88,y+.44,tz*.88,range(.8,1.13),.86,1);
         if(fruit&&i<6&&!kit.stockDriven){
-          bud(tree,tuft,i%2?0xe34221:0xff7232,tx*1.77,y-.04,tz*1.77,.205,.23,.205);
-          bud(tree,leaf,0x538831,tx*1.77+.06,y+.2,tz*1.77,.21,.08,.12).rotation.z=.4;
+          bud(crown,tuft,i%2?0xe34221:0xff7232,tx*1.77,y-.04,tz*1.77,.205,.23,.205);
+          bud(crown,leaf,0x538831,tx*1.77+.06,y+.2,tz*1.77,.21,.08,.12).rotation.z=.4;
         }
       }
-      bud(tree,tuft,pal[2],0,3.17,0,1.4,1.02,1.39);
+      bud(crown,tuft,pal[2],0,3.17,0,1.4,1.02,1.39);
     }
+    // Fit only the vertical extent, anchored at the existing tip. The trunk
+    // must still reach the crown even on the smallest tree.
+    const floor=(kit.crownBase ?? VILLAGE_CROWN_BASE)/s;
+    const {min,max}=new T.Box3().setFromObject(crown,true);
+    if(min.y<floor){
+      if(floor>=max.y || floor>trunk.geometry.parameters.height)
+        throw Error('Tree is too small for the village crown clearance');
+      crown.scale.y=(max.y-floor)/(max.y-min.y);
+      crown.position.y=max.y*(1-crown.scale.y);
+    }
+    tree.add(crown);
     // Keep separate bounds for culling and for looking through a canopy
     // that would otherwise cover the current subject in a recording.
     const meshTree=bakeVillage(T,tree);

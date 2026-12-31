@@ -11,9 +11,10 @@ from plot import BG, GRAY, INK, S, box, px, text
 GREEN, RED, GOLD = "#00785e", "#b8392d", "#995318"
 
 
-def exposure(directory, name, sec):
+def exposure(directory, name, sec=None):
     # Each RGB grid is indexed by row, then column. No colour normalization.
-    sample = json.loads((directory / f"{name}_{sec}.json").read_bytes())
+    stem = name if sec is None else f"{name}_{sec}"
+    sample = json.loads((directory / f"{stem}.json").read_bytes())
     width = sample["width"]
     panels = Image.new("RGB", (2 * width, width // 2))
     for side, im in enumerate(sample["images"]):

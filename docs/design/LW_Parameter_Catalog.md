@@ -2,6 +2,8 @@
 
 ## 四軒村の主観画像（2026-12-31、昼間の局所試験のみ）
 
+[背景の木](../../gui-p5/village/island.js)の `VILLAGE_CROWN_BASE` は枝葉の最低高。暫定で描画1.5単位（0.75 LW）とし、通行の高さ帯の上端0.70 LWを越え、最小木の幹にも届く範囲に置く。樹頂と幹は維持。採取用の木には適用しない。過去のメッシュ再生成は `--original-crowns` で引き上げを省く。[Cの停止位置での比較](../../experiments/island_lw/village_rgbd/README.md#raised-crown)。
+
 [カメラ](../../experiments/island_lw/village_rgbd/camera.jl)と[認識](../../experiments/island_lw/village_rgbd/vision.jl)の寸法はLW単位。目の高さ0.64、左右の向きは正面から各45°、下向き17°、片側の水平画角110°。奥行き0.025〜48を対象とし、左右の重複を除いて前方180°を読む。初回と通常は片側64×32画素、直前のρが細かければ128×64画素。地表の色は1 LW区画。段差や梁も画面に写るため、歩行時は高さ0.17〜0.70の面を身体半径0.2で調べる。横方向の障害物は高さ0.49〜0.70を使う。
 
 12 LW以内の色・高さの許容幅は `appearance`、同じ色の断片を一つにまとめる幅は `accumulate!` に集約。採取点の距離は手前の面までの距離に、木苺0.49、ドングリ0.87、果実0.89、貝0.24の見た目ごとの代表半径を足して見積もる。[観測の変換](../../experiments/island_lw/village_rgbd/channels.jl)で同種かつ前回の推定位置から1未満のものを照合。炎は6以内で拠点候補にする。[採取時](../../experiments/island_lw/village_rgbd/sensor.jl)の照準誤差は0.95未満、実際に手が届く距離は従来の1.25以下。色と寸法は昼間用の暫定の知識で、学習値には含めない。[条件・比較手順](../../experiments/island_lw/village_rgbd/README.md)。

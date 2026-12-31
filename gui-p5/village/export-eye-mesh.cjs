@@ -1,4 +1,4 @@
-// node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/mesh.bin [--check]
+// node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/mesh.bin [--check] [--original-crowns]
 // Local daylight eye sensor only. Each little-endian record is 10 Float32s:
 // three absolute (east,up,north) points in LW units, then numeric 0xRRGGBB.
 // No identities, instance numbers, collision radii or semantic channels.
@@ -7,9 +7,9 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const T=require('./vendor/three.min.js');
 const {villageLayout}=require('./layout.js');
-const [input,output,mode]=process.argv.slice(2);
-assert(input && output && (process.argv.length===4 || process.argv.length===5 && mode==='--check'),
-  'Expected geometry.json and a fresh output file or --check');
+const [input,output,...flags]=process.argv.slice(2);
+assert(input && output && flags.every(f=>['--check','--original-crowns'].includes(f)),
+  'Expected geometry.json and a fresh output file [--check] [--original-crowns]');
 const geometryBytes=fs.readFileSync(input);
 const geometry=JSON.parse(geometryBytes);
 const digest=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
@@ -29,8 +29,8 @@ const document={createElement(tag){
 const files=['kit','layout','recording','district','outskirts','orchard','shore','island',
   'huts','props','residents','stage'];
 const source=files.map(file=>fs.readFileSync(path.join(__dirname,file+'.js'),'utf8')).join('\n');
-const {createVillageStage,villagePoint}=vm.runInNewContext(
-  source+'\n({createVillageStage,villagePoint})',{document});
+const {createVillageStage,villagePoint,VILLAGE_CROWN_BASE}=vm.runInNewContext(
+  source+'\n({createVillageStage,villagePoint,VILLAGE_CROWN_BASE})',{document});
 const [originX,originZ]=villagePoint([0,0]),scale=villagePoint([1,0])[0]-originX;
 assert.equal(originZ-villagePoint([0,1])[1],scale);
 
@@ -109,7 +109,9 @@ function capture(kind,object,parts){
   if(kind==='house')houses.push([object.parent,parts.opening.scale.x/2]);
   if(kind==='fire')props=parts.wood.parent;
 }
-const stage=createVillageStage(T,{shadowMap:{}},null,capture,layout,true);
+// Archived RGB-D recordings used the original, sometimes eye-level crowns.
+const stage=createVillageStage(T,{shadowMap:{}},null,capture,layout,true,
+  flags.includes('--original-crowns') ? 0 : undefined);
 stage.updateProps(0);
 assert.equal(houses.length,4);
 assert.equal(rocks,geometry.obstacles.filter(o=>o.kind==='rock').length);
@@ -120,7 +122,7 @@ for(const {meshTree} of stage.landscape.trees)if(!meshTree.userData.forage)emit(
 for(const rgb of [0xf5d49e,0xff7819,0xffad13,0x955631,0x435d84])assert(palette.has(rgb));
 const bytes=Buffer.concat([...chunks,block.subarray(0,used)]);
 assert.equal(bytes.length,40*Object.values(counts).reduce((a,b)=>a+b));
-if(mode==='--check'){
+if(flags.includes('--check')){
   assert(bytes.equals(fs.readFileSync(output)),'Eye mesh differs from regenerated data');
   assert.equal(fs.readFileSync(output+'.geometry','utf8').trim(),digest(geometryBytes)+' '+digest(bytes));
   // Check the actual serialized doorway faces, independently of the Julia
@@ -129,6 +131,18 @@ if(mode==='--check'){
   const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),intersection=new T.Vector3();
   const housesStart=counts.rock*40,housesEnd=housesStart+counts.houses*40;
   assert.deepEqual(Object.keys(counts),['rock','houses','props','trees']);
+  if(!flags.includes('--original-crowns')){
+    // Check actual exported vertices after scaling and baking, including
+    // conifers. Only the trunk and roots are allowed below the crown.
+    const crownFloorLW=VILLAGE_CROWN_BASE/scale;
+    assert(crownFloorLW>.70,'Canopy enters the LW walking band');
+    for(let off=housesEnd+counts.props*40;off<bytes.length;off+=40){
+      const color=bytes.readFloatLE(off+36);
+      if(color===0x955631 || color===0x844427)continue;
+      for(const dy of [4,16,28])assert(bytes.readFloatLE(off+dy)>=crownFloorLW-1e-6,
+        'Low branch or foliage in the eye mesh');
+    }
+  }
   function firstWall(origin,direction){
     const ray=new T.Ray(origin,direction);
     let nearest=Infinity;

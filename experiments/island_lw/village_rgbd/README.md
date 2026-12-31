@@ -158,13 +158,43 @@ node experiments/island_lw/village_rgbd/audit_passage.cjs DAY OUT
 python experiments/island_lw/village_rgbd/plot_passage.py OUT
 ```
 
+<a id="raised-crown"></a>
+## 枝を頭上に上げたときのC（2026-12-31）
+
+[四軒村の背景樹木](../../../gui-p5/village/island.js)の広葉樹と針葉樹、計280本で枝葉の下端を暫定0.75 LW以上にした。大きさの異なる各木の枝葉の範囲を測り、頂点の高さを樹頂基準で縮める。上端、幹と根、採取用の木、乱数の順序は維持。標準・広めの両配置で516個の障害物の書き出しがそれぞれ旧版と一致。視覚用メッシュの三角形数は変わらず、旧版とのバイナリ比較で高さ以外の変化は0件。通常の村の描画と新たに書き出すメッシュに適用。既存のメッシュや保存済みのHTMLは変化しない。
+
+同じ4人を旧版で開始し、Cが停止した2,040秒目の撮影から全員の描画を新版に切り替え、120秒間の実際の行動を比較した。時刻指定での切替はこの局所診断だけ。2,040秒直前までの4人の位置、行動、移動区間、所持品操作、観測集計と研修が元の1日試行に一致。切替時のCの位置・向き・解像度も一致。切替後はGPUとCPUの色と深度3,489,792画素が地表着色前に一致した。本人の判断、通行規則、ρの変更はない。
+
+| Cの120秒 | 元の木 | 枝を上げた木 |
+|---|---:|---:|
+| 開始時に通れると見た方向 | なし | 左・右 |
+| 5方向とも塞がった観測 | 120 | 3 |
+| 食料候補が見えた観測 | 0 | 117 |
+| 見回し | 95 | 48 |
+| 実際に位置が変わった秒数 | 0 | 64 |
+| 移動距離（LW） | 0 | 30.31 |
+| 停止地点からの最大距離（LW） | 0 | 3.53 |
+| 採取 | 0 | 0 |
+
+2,044秒目に自力で動き始めた。開始時点で実際に通れる左前は依然として不可と判定し、付近での反復も残った。[集計](raised_result.json)。新しい木で初めからの1日試行は未実施。
+
+以下は旧版で取得した `DAY`（1日分）を照合元に使う。`OUT` は新しい試行ディレクトリ。新規の通常試行には `raised/mesh.bin` を作り、その隣に出力先を指定する。
+
+```sh
+node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/raised/mesh.bin
+node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/raised/mesh.bin --check
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/raised_passage.jl berries-ordinary/input.json DAY outputs/village-rgbd/raised/mesh.bin OUT
+node experiments/island_lw/village_rgbd/raised_passage.cjs DAY OUT
+python experiments/island_lw/village_rgbd/plot_raised.py OUT
+```
+
 ## 再現方法
 
 リポジトリ直下から実行。[元の試行](../village_obstacles/README.md#layout)の `geometry.json` と `store-a.json` を使う。入力名は同じ島435日目の入力に置き換える。メッシュ作成・本試験とも新しい出力先を指定する。過去の試行を上書きしない。
 
 ```sh
-node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/sensor/mesh.bin
-node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/sensor/mesh.bin --check
+node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/sensor/mesh.bin --original-crowns
+node gui-p5/village/export-eye-mesh.cjs outputs/village-spacious/geometry.json outputs/village-rgbd/sensor/mesh.bin --original-crowns --check
 julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/checks.jl
 julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/run.jl berries-ordinary/input.json outputs/village-spacious outputs/village-rgbd/sensor/example 600 24 2
 ```
