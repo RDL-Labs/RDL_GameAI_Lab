@@ -90,7 +90,7 @@ function panel_image(::Nothing,mesh,index,p,heading,width,parts)
     Cam.capture(mesh,p,heading,parts;width,hfov=PANEL.hfov,down=PANEL.down,eye=EYE,far=PANEL.far)
 end
 
-function render(mesh,plants,stock,people,a,p,yaw,width,dry,wear,backend=nothing,index=1)
+function visible_parts(plants,stock,people,a)
     parts=Ball[]
     for i in eachindex(plants)
         plant=plants[i]
@@ -103,6 +103,11 @@ function render(mesh,plants,stock,people,a,p,yaw,width,dry,wear,backend=nothing,
         push!(parts,Ball(x,.17,z,.158,0x654635),Ball(x,.38,z,.202,SHIRTS[i]),
             Ball(x,.635,z,.208,0xf1c38f))
     end
+    parts
+end
+
+function render(mesh,plants,stock,people,a,p,yaw,width,dry,wear,backend=nothing,index=1)
+    parts=visible_parts(plants,stock,people,a)
     ntuple(2) do side
         heading=yaw+(side==1 ? -PANEL.yaw : PANEL.yaw)
         image=panel_image(backend,mesh,2index-2+side,p,heading,width,parts)

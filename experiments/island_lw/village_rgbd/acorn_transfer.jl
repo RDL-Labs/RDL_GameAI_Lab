@@ -70,14 +70,14 @@ end
 
 function grove_walk!(scene,heading)
     w=scene.world
-    p=w.positions[PUPIL]
-    body=w.bodies[PUPIL]
-    loaded=w.inventory[PUPIL]
+    p=w.positions[scene.pupil]
+    body=w.bodies[scene.pupil]
+    loaded=w.inventory[scene.pupil]
     endpoint=p.+GROVE_STRIDE.*grove_axis(heading)
     clear=LW.movement_clear(w,p,endpoint,nothing)
     updated,status,distance,_=LW.step(body,"walk",loaded,1.,clear)
-    w.bodies[PUPIL]=updated
-    w.positions[PUPIL]=p.+distance.*grove_axis(heading)
+    w.bodies[scene.pupil]=updated
+    w.positions[scene.pupil]=p.+distance.*grove_axis(heading)
     (;status,distance,energy=max(0.,LW.body_energy(body)-LW.body_energy(updated)))
 end
 
@@ -98,7 +98,7 @@ function grove_run!(memory,scene;on_photo=nothing)
         now=max(round(Int,scene.world.seconds*GROVE_SECOND),get(memory,"grove_us",0))+GROVE_SECOND
         memory["grove_us"]=now
         scene.world.seconds+=1
-        position=scene.world.positions[PUPIL]
+        position=scene.world.positions[scene.pupil]
         photo=grove_photo(GROVE_MESH,grove_balls(scene),position,heading;focus=focused)
         reading=grove_read(photo)
         on_photo===nothing || on_photo(tick,photo)
@@ -123,7 +123,7 @@ function grove_run!(memory,scene;on_photo=nothing)
             stems=[(bound_ref,argmin(gap,matches))]
         end
         rows=grove_options(memory,reading,stems,focused,trial)
-        source="ob:$now:$PUPIL"
+        source="ob:$now:$(scene.pupil)"
         choice=LW.choose_method!(loop,rows,source)
         act=choice["act"]
         stem=get(choice,"stem",nothing)
@@ -159,7 +159,7 @@ function grove_run!(memory,scene;on_photo=nothing)
             heading+=grove_angle(stem.point)
             trial["look_expected"]=choice["expected"]
         elseif act=="pickup"
-            picked=grove_grasp!(scene,PUPIL,heading,choice["fruit"])
+            picked=grove_grasp!(scene,scene.pupil,heading,choice["fruit"])
             local_ok=picked!==nothing
             LW.acquisition_result!(memory,"pickup",bound_ref,choice["seconds"],1.,local_ok;now)
             local_ok || LW.acquisition_finish!(memory,"failed","not_found")
@@ -187,5 +187,5 @@ function grove_run!(memory,scene;on_photo=nothing)
     end
     trial===nothing || LW.action_trial_close!(trial,"interrupted","end_of_sample")
     LW.food_audit!(scene.foods,scene.world,scene.stock,0,scene.stores)
-    (;trace,trial,picked,stock=copy(scene.stock),inventory=copy(scene.foods.inventory[PUPIL]))
+    (;trace,trial,picked,stock=copy(scene.stock),inventory=copy(scene.foods.inventory[scene.pupil]))
 end

@@ -92,6 +92,16 @@ function install_village_rgbd!(root)
             end
 $anchor""")
     end
+    if isdefined(Main,:ACORN_DAY) && Main.ACORN_DAY
+        anchor="Main.VillageEyes.capture!(thinking_ids,w,yaw,food,stock,dry,wear,now)"
+        swap(anchor,"""sec==0 && Main.acorn_prepare!(mb_maps)
+        $anchor
+        Main.acorn_focus!(thinking_ids,mb_maps,w.positions,yaw,stock,now)""")
+        anchor="candidates=search_candidates(moves[a],target,s)"
+        swap(anchor,anchor*"""
+
+                            family=="food" && target===nothing && Main.acorn_directions!(a,candidates)""")
+    end
     write(day,code)
     entry=joinpath(source,"configured_paths/house_entry.jl")
     code=replace(read(entry,String),"\r\n"=>"\n")

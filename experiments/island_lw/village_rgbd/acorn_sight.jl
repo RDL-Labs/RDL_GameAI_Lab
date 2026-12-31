@@ -44,12 +44,15 @@ function grove_fruits!(mask,points)
     sort!(fruits;by=f->grove_norm(f.point))
 end
 
-function grove_read(photo)
+function grove_read(photo;field=false)
     (;image,down,hfov)=photo
     rows,cols=size(image.depth)
     fruit_mask=falses(rows,cols)
     points=Matrix{NTuple{2,Float64}}(undef,rows,cols)
-    stem_groups=Vector{NamedTuple}[]
+    # Keep the per-pixel samples concrete even when a nearby wall fills the view.
+    stem_groups=Vector{@NamedTuple{point::NTuple{2,Float64},color::UInt32,depth::Float32}}[]
+    extent=tand(hfov/2)
+    tilt_sin,tilt_cos=sincosd(down)
     peer=false
     reaching=false
     raised_pixels=0
@@ -58,7 +61,13 @@ function grove_read(photo)
         t=image.depth[row,col]
         t>0 || continue
         color=image.rgb[row,col]
-        x,y,z=GroveCam.ray((col-.5)/cols,(row-.5)/rows;hfov,down)
+        # Forward village views need only bark and individual nuts here.
+        # The full reader still handles floor, gesture and held item evidence.
+        if field && GroveEye.rgbdiff(color,GROVE_OPTICS.bark)>=GROVE_OPTICS.bark_delta^2 &&
+                GroveEye.appearance(color,0.)!=2
+            continue
+        end
+        x,y,z=GroveCam.pixel_ray((col-.5)/cols,(row-.5)/rows,extent,tilt_sin,tilt_cos)
         height=GroveEye.EYE+y*t
         point=(x*t,z*t)
         if color==GroveCam.GROUND_COLOR
@@ -66,7 +75,7 @@ function grove_read(photo)
         elseif GROVE_OPTICS.trunk_band[1]<height<GROVE_OPTICS.trunk_band[2] &&
                 GroveEye.rgbdiff(color,GROVE_OPTICS.bark)<GROVE_OPTICS.bark_delta^2
             group=findfirst(g->grove_norm(first(g).point.-point)<GROVE_OPTICS.stem_span,stem_groups)
-            group===nothing && (push!(stem_groups,NamedTuple[]);group=length(stem_groups))
+            group===nothing && (push!(stem_groups,eltype(stem_groups)());group=length(stem_groups))
             push!(stem_groups[group],(;point,color,depth=t))
         elseif color==first(GroveEye.SHIRTS)
             peer=true

@@ -1,10 +1,10 @@
 # Local daylight experiment. The three layers are the finite world, an
 # RGB-D packet, and the learner's observations. Never pass sites to a scorer.
 using JSON3
-include("../../../src/lw/LW.jl")
+isdefined(@__MODULE__,:LW) || include("../../../src/lw/LW.jl")
 include("../../../src/lw/configured_paths/acorn_lesson.jl")
-include("camera.jl")
-include("vision.jl")
+isdefined(@__MODULE__,:RGBDCamera) || include("camera.jl")
+isdefined(@__MODULE__,:VillageEyes) || include("vision.jl")
 include("acorn_sight.jl")
 
 const PUPIL="npc_c"
@@ -25,14 +25,16 @@ function grove_tree(pos;stock=0,bark=GROVE_OPTICS.bark,thin=false)
     (;site,bare,plant.crop)
 end
 
-function grove_scene(trees,start)
+function grove_scene(trees,start;pupil=PUPIL)
     world=LW.world(true)
     inventories=[Int[] for _ in LW.IDS]
     stores=Dict(a=>0 for a in LW.IDS)
     for a in LW.IDS
         world.inventory[a]=0
     end
-    world.positions[PUPIL]=start
+    # A spare body slot renders the external instructor in this separate plot.
+    mentor=first(a for a in LW.IDS if a!=pupil)
+    world.positions[pupil]=start
     trunks=Dict((t.site.x,t.site.z)=>LW.RDLMigrationProbe.Circle(t.site.x,t.site.z,
         Float64(first(t.bare).radius)) for t in trees)
     append!(world.obstacles,values(trunks))
@@ -40,7 +42,7 @@ function grove_scene(trees,start)
     stock=Int[t.site.stock for t in trees]
     foods=LW.food_resources((typed_food=true,initial_inventory_kinds=inventories),
         world,sites,stock,0,stores)
-    (;world,foods,stock,sites,trees,stores)
+    (;world,foods,stock,sites,trees,stores,pupil,mentor)
 end
 
 function grove_balls(scene;teacher=nothing)
@@ -50,12 +52,12 @@ function grove_balls(scene;teacher=nothing)
         scene.stock[i]>0 && append!(balls,tree.crop)
     end
     if teacher!==nothing
-        x,z=scene.world.positions[MENTOR]
+        x,z=scene.world.positions[scene.mentor]
         push!(balls,GroveCam.Ball(x,.38,z,.20,first(GroveEye.SHIRTS)),
             GroveCam.Ball(x,.64,z,.20,0xf1c38f))
         hand_y=teacher===:reach ? .15 : .40
         push!(balls,GroveCam.Ball(x-.22,hand_y,z,.08,GROVE_OPTICS.hand))
-        if teacher===:display && ACORN_PRESET in scene.foods.inventory[MENTOR]
+        if teacher===:display && ACORN_PRESET in scene.foods.inventory[scene.mentor]
             push!(balls,GroveCam.Ball(x-.32,hand_y,z,.087,0xd38230))
         end
     end
@@ -92,15 +94,16 @@ end
 # demonstration cannot turn the indicated stem into a food source.
 function grove_lesson!(memory,lesson;hide=nothing,bark=GROVE_OPTICS.bark,on_photo=nothing)
     lesson===nothing && return nothing
-    scene=grove_scene([grove_tree(lesson.tree;stock=2,bark),grove_tree((-3.,4.);thin=true)],lesson.pupil_far)
-    scene.world.positions[MENTOR]=lesson.teacher
+    pupil=memory["actor"]
+    scene=grove_scene([grove_tree(lesson.tree;stock=2,bark),grove_tree((-3.,4.);thin=true)],lesson.pupil_far;pupil)
+    scene.world.positions[scene.mentor]=lesson.teacher
     frames=NamedTuple[]
     indicated=nothing
     for (i,gesture) in enumerate(lesson.sequence)
         now=i*GROVE_SECOND
         far=gesture===:point
         pose=far ? lesson.pupil_far : lesson.pupil_near
-        scene.world.positions[PUPIL]=pose
+        scene.world.positions[pupil]=pose
         photo=grove_photo(GROVE_MESH,grove_balls(scene;teacher=gesture),pose,0.;focus=!far)
         reading=grove_read(photo)
         on_photo===nothing || on_photo(gesture,photo)
@@ -115,7 +118,7 @@ function grove_lesson!(memory,lesson;hide=nothing,bark=GROVE_OPTICS.bark,on_phot
             continue
         end
         visible=attending && indicated!==nothing && (reading.held || !isempty(reading.fruits))
-        packet=visible ? LW.D("observer"=>PUPIL,"peer"=>MENTOR,"source"=>"ob:$now:$PUPIL",
+        packet=visible ? LW.D("observer"=>pupil,"peer"=>"instructor","source"=>"ob:$now:$pupil",
             "capture_us"=>now,"place"=>"stem_base","appearance"=>reading.held ? "held_nut" : "ground_nut",
             "activity"=>reading.reaching ? "processing" : "not_processing") : nothing
         key=LW.craft_observe!(memory,packet,now;action=GATHER,
@@ -128,11 +131,11 @@ function grove_lesson!(memory,lesson;hide=nothing,bark=GROVE_OPTICS.bark,on_phot
         end
         if gesture===:reach
             yaw=grove_angle(lesson.tree.-lesson.teacher)
-            grove_attempt!(scene,MENTOR,yaw)
+            grove_attempt!(scene,scene.mentor,yaw)
         end
     end
     scene.world.seconds=length(frames)
     memory["grove_us"]=length(frames)*GROVE_SECOND
     LW.food_audit!(scene.foods,scene.world,scene.stock,0,scene.stores)
-    (;scene,frames,indicated,teacher_count=scene.world.inventory[MENTOR])
+    (;scene,frames,indicated,teacher_count=scene.world.inventory[scene.mentor])
 end

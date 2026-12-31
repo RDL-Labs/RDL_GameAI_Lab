@@ -14,6 +14,7 @@ const READ_ONLY=UInt64(4)
 const WRITE_ONLY=UInt64(2)
 const COPY_HOST_PTR=UInt64(32)
 npixels(width)=width*(width÷2)
+const FOOT_OFFSET=sum(npixels,Eyes.WIDTHS) # zero-based ray index after both ordinary widths
 
 mutable struct Renderer
     device::String
@@ -27,6 +28,7 @@ mutable struct Renderer
     views::Matrix{Float32}
     pixels::Vector{UInt32}
     offsets::Dict{Int,Int}
+    foot_projection::Union{Nothing,Tuple{Int,Float64,Float64}}
     dispatches::Int
     panels::Int
     verify::Bool
@@ -67,20 +69,26 @@ function compile!(r,d)
     check(err[])
 end
 
-# CPU optics computed once in the same precision/order as Cam.capture.
+# CPU optics computed in the same precision/order as Cam.capture.
+function panel_rays(w,down,hfov)
+    extent=tand(hfov/2)
+    sd,cd=Float32.(sincosd(down))
+    [begin
+        x,y,z=Float32.(Cam.pixel_ray((col-.5)/w,(row-.5)/(w÷2),extent,sd,cd))
+        ground=y<0 ? -Float32(Eyes.EYE)/y : Inf32
+        t=Cam.OPTICS.near<=ground<Eyes.PANEL.far ? ground : Float32(Eyes.PANEL.far)
+        (x,y,z,t)
+    end for row in 1:w÷2,col in 1:w]
+end
+
 function rays!(offsets)
     rays=NTuple{4,Float32}[]
-    extent=tand(Eyes.PANEL.hfov/2)
-    sd,cd=Float32.(sincosd(Eyes.PANEL.down))
     for w in Eyes.WIDTHS
         offsets[w]=length(rays)
-        for col in 1:w,row in 1:w÷2
-            x,y,z=Float32.(Cam.pixel_ray((col-.5)/w,(row-.5)/(w÷2),extent,sd,cd))
-            ground=y<0 ? -Float32(Eyes.EYE)/y : Inf32
-            t=Cam.OPTICS.near<=ground<Eyes.PANEL.far ? ground : Float32(Eyes.PANEL.far)
-            push!(rays,(x,y,z,t))
-        end
+        append!(rays,vec(panel_rays(w,Eyes.PANEL.down,Eyes.PANEL.hfov)))
     end
+    # Reserve a separate slot. Only foot_image! computes and uploads its optics.
+    append!(rays,fill((0f0,0f0,0f0,0f0),npixels(maximum(Eyes.WIDTHS))))
     rays
 end
 
@@ -109,7 +117,7 @@ function Renderer(mesh;verify=false)
     fp[] & 128 != 0 || error("This GPU lacks correctly rounded Float32 division")
     r=Renderer(info(d,0x102b),info(d,0x102d),C_NULL,C_NULL,C_NULL,C_NULL,Handle[],mesh,
         zeros(Float32,8,MAX_PANELS),zeros(UInt32,2MAX_PANELS*npixels(maximum(Eyes.WIDTHS))),
-        Dict{Int,Int}(),0,0,verify,0)
+        Dict{Int,Int}(),nothing,0,0,verify,0)
     err=Ref{Int32}(0)
     try
         r.context=ccall((:clCreateContext,CL),Handle,(Handle,UInt32,Ref{Handle},Handle,Handle,Ref{Int32}),
@@ -140,35 +148,68 @@ function Eyes.prepare!(r::Renderer,ids,people,yaw,widths)
     n<=MAX_PANELS || error("Too many panels for the four-resident trial")
     r.panels=n
     n==0 && return
-    count=0
+    pixel_count=0
     largest=0
     for (i,a) in enumerate(ids)
         p=people[a]
         width=get(widths,a,first(Eyes.WIDTHS))
-        size=npixels(width)
-        largest=max(largest,size)
+        panel_pixels=npixels(width)
+        largest=max(largest,panel_pixels)
         for side in 1:2
             sy,cy=Float32.(sincosd(yaw[a]+(side==1 ? -Eyes.PANEL.yaw : Eyes.PANEL.yaw)))
-            r.views[:,2i-2+side].=(p[1],Eyes.EYE,p[2],sy,cy,size,r.offsets[width],count)
-            count+=size
+            r.views[:,2i-2+side].=(p[1],Eyes.EYE,p[2],sy,cy,panel_pixels,r.offsets[width],pixel_count)
+            pixel_count+=panel_pixels
         end
     end
+    dispatch!(r,n,largest,pixel_count)
+    r.dispatches+=1
+    nothing
+end
+
+function dispatch!(r,n,largest,pixel_count)
     check(ccall((:clEnqueueWriteBuffer,CL),Int32,(Handle,Handle,UInt32,Csize_t,Csize_t,Handle,UInt32,Handle,Handle),
         r.queue,r.buffers[4],1,0,8n*sizeof(Float32),r.views,0,C_NULL,C_NULL))
     grid=Ref((Csize_t(largest),Csize_t(n)))
     check(ccall((:clEnqueueNDRangeKernel,CL),Int32,(Handle,Handle,UInt32,Handle,Ref{NTuple{2,Csize_t}},Handle,UInt32,Handle,Handle),
         r.queue,r.kernel,2,C_NULL,grid,C_NULL,0,C_NULL,C_NULL))
     check(ccall((:clEnqueueReadBuffer,CL),Int32,(Handle,Handle,UInt32,Csize_t,Csize_t,Handle,UInt32,Handle,Handle),
-        r.queue,r.buffers[5],1,0,2count*sizeof(UInt32),r.pixels,0,C_NULL,C_NULL))
-    r.dispatches+=1
+        r.queue,r.buffers[5],1,0,2pixel_count*sizeof(UInt32),r.pixels,0,C_NULL,C_NULL))
     nothing
 end
 
 function Eyes.panel_image(r::Renderer,mesh,index,p,heading,width,parts)
     mesh===r.mesh && 1<=index<=r.panels && r.views[6,index]==npixels(width) || error("Mismatched GPU view")
+    finish_image!(r,index,p,heading,width,parts,Eyes.PANEL.down,Eyes.PANEL.hfov)
+end
+
+# One supplemental straight-ahead exposure after consuming the ordinary batch.
+# The default pitch in degrees matches GROVE_OPTICS.down in acorn_sight.jl.
+# Reuse the same mesh and scratch buffers. Only prepare! counts as a batch.
+function foot_image!(r::Renderer,position,yaw_deg,balls;
+        width=last(Eyes.WIDTHS),down=52.,hfov=Eyes.PANEL.hfov)
+    r.kernel!=C_NULL || error("Closed GPU renderer")
+    width isa Integer && iseven(width) && 2<=width<=maximum(Eyes.WIDTHS) &&
+        isfinite(down) && 0<hfov<180 || error("Invalid GPU foot projection")
+    width,down,hfov=Int(width),Float64(down),Float64(hfov)
+    projection=(width,down,hfov)
+    if projection!=r.foot_projection
+        rays=panel_rays(projection...)
+        check(ccall((:clEnqueueWriteBuffer,CL),Int32,(Handle,Handle,UInt32,Csize_t,Csize_t,Handle,UInt32,Handle,Handle),
+            r.queue,r.buffers[3],1,FOOT_OFFSET*sizeof(eltype(rays)),sizeof(rays),rays,0,C_NULL,C_NULL))
+        r.foot_projection=projection
+    end
+    sy,cy=Float32.(sincosd(yaw_deg))
+    pixel_count=npixels(width)
+    r.panels=0 # the previous batch is no longer readable
+    r.views[:,1].=(position[1],Eyes.EYE,position[2],sy,cy,pixel_count,FOOT_OFFSET,0)
+    dispatch!(r,1,pixel_count,pixel_count)
+    finish_image!(r,1,position,yaw_deg,width,balls,down,hfov)
+end
+
+function finish_image!(r,index,p,heading,width,parts,down,hfov)
     origin=(Float32(p[1]),Float32(Eyes.EYE),Float32(p[2]))
     sy,cy=Float32.(sincosd(heading))
-    sd,cd=Float32.(sincosd(Eyes.PANEL.down))
+    sd,cd=Float32.(sincosd(down))
     rgb=Matrix{UInt32}(undef,width÷2,width)
     depth=Matrix{Float32}(undef,width÷2,width)
     offset=Int(r.views[8,index])
@@ -176,10 +217,10 @@ function Eyes.panel_image(r::Renderer,mesh,index,p,heading,width,parts)
         rgb[i]=r.pixels[2(offset+i)-1]
         depth[i]=reinterpret(Float32,r.pixels[2(offset+i)])
     end
-    image=Cam.finish!(rgb,depth,origin,sy,cy,sd,cd,tand(Eyes.PANEL.hfov/2),Float32(Eyes.PANEL.far),parts)
+    image=Cam.finish!(rgb,depth,origin,sy,cy,sd,cd,tand(hfov/2),Float32(Eyes.PANEL.far),parts)
     if r.verify
         # Optional exact shadow rendering is excluded from timing trials.
-        cpu=Eyes.panel_image(nothing,mesh,index,p,heading,width,parts)
+        cpu=Cam.capture(r.mesh,p,heading,parts;width,hfov,down,eye=Eyes.EYE,far=Eyes.PANEL.far)
         for field in (:rgb,:depth)
             x,y=getproperty(cpu,field),getproperty(image,field)
             if !isequal(x,y)

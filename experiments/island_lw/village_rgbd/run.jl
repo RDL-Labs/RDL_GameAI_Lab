@@ -23,6 +23,7 @@ function vision_probe(training,storage;progress=false)
     end
     function account(stage,sec,actor,w,stores,foods,cargo,maps,plan,status,activity=nothing)
         stage==:after || return
+        isdefined(Main,:acorn_receipt!) && acorn_receipt!(actor,maps[actor],plan,status,foods,sec)
         @assert w.inventory[actor]==length(cargo[actor])==length(foods.inventory[actor])
         @assert stores[actor]==sum(foods.personal[actor])
         plan["action"] in ("pickup","deposit","eat","retrieve") || return
@@ -55,6 +56,7 @@ end
 
 function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity)
     VillageEyes.reset!(enabled,backend)
+    isdefined(Main,:acorn_reset!) && acorn_reset!()
     dispatch_start=isnothing(backend) ? 0 : backend.dispatches
     @assert Tuple(LW.IDS)==("npc_a","npc_b","npc_c","npc_d")
     @assert all(f->f.appearance in VillageEyes.APP,base.scene.food)
@@ -77,6 +79,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=id
     println(stats)
     flush(stdout)
     sample=(;data...,training=training[],storage)
+    isdefined(Main,:acorn_report) && (sample=merge(sample,(;acorn=acorn_report())))
     probe.record===nothing || (sample=merge(sample,(;cognition=probe.states)))
     (;stats,sample)
 end
@@ -103,6 +106,10 @@ function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1,gpu_factory=noth
         gates="original configured home, rest, step and contact rules",camera=VillageEyes.PANEL,
         widths=VillageEyes.WIDTHS,classification="local daylight colour and height prototypes")
     clock=JSON3.read(read(file)).clock
+    if isdefined(Main,:acorn_report)
+        conditions=merge(conditions,(;acorn_lesson=true,acorn_training="independent pretrial RGB-D demonstration and practice, relations only",
+            grove_optics=GROVE_OPTICS,grove_match=GROVE_MATCH))
+    end
     if gpu_only && seconds*1_000_000==clock.day_us
         conditions=merge(conditions,(;day_us=clock.day_us,phase_boundaries_us=clock.phase_boundaries_us,
             quiet_night_us=clock.quiet_night_us,night_appearance="same unlit material colours as day"))

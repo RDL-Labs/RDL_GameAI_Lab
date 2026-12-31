@@ -13,7 +13,7 @@ function histogram(labels){
   return counts;
 }
 
-function load(dir,seconds){
+function load(dir,seconds=daySeconds){
   const {conditions,rows}=read(dir,'timing');
   assert.deepEqual(rows.map(r=>r.name),['gpu']);
   const [timing]=rows;
@@ -146,6 +146,10 @@ function actorSummary(run,p,i){
 function summarize(dir,reference,seconds=daySeconds){
   const run=load(dir,seconds);
   const prefix=reference?checkPrefix(run,load(reference,referenceSeconds)):null;
+  return summarizeRun(run,prefix);
+}
+
+function summarizeRun(run,prefix=null){
   const actors=run.people.map((p,i)=>actorSummary(run,p,i));
   const totals={};
   for(const key of ['views','foodViews','moved','trips','arrived','loaded','harvested','unloaded','eaten','retrieved'])
@@ -171,3 +175,5 @@ if(require.main===module){
     ({actor,...c.seconds,finalState:c.finalState,sinceSec:c.sinceSec})));
 }
 module.exports=summarize;
+module.exports.load=load;
+module.exports.summarizeRun=summarizeRun;

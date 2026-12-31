@@ -3,6 +3,7 @@ using Test
 include("camera.jl")
 include("vision.jl")
 include("gpu.jl")
+include("acorn_sight.jl")
 const Eyes=VillageEyes
 
 function gpu_checks(mesh)
@@ -32,6 +33,31 @@ function gpu_checks(mesh)
                 @test all(isfinite,image.depth)
                 expected+=length(image.depth)
             end
+            # Consume all ordinary panels first. Verify a fresh single exposure
+            # against the lesson's CPU camera, including the fruit and its cap.
+            observer=first(ids)
+            position=people[observer]
+            heading=yaw[observer]
+            x,z=position .+ .48 .* sincosd(heading)
+            balls=RGBDCamera.Ball[RGBDCamera.Ball(x,.08,z,.087,0xd38230),
+                                 RGBDCamera.Ball(x,.14,z,.063,0x6e3926)]
+            foot=VillageGPU.foot_image!(r,position,heading,balls)
+            reference=grove_photo(mesh,balls,position,heading;focus=true)
+            @test isequal(foot,reference.image)
+            @test size(foot.depth)==(64,128)
+            if isempty(mesh.nodes)
+                @test 0xd38230 in foot.rgb && 0x6e3926 in foot.rgb
+            end
+            expected+=length(foot.depth)
+            if round==1
+                # Swap optics, then recover the default rays on the next batch.
+                alternate=VillageGPU.foot_image!(r,position,heading,balls;width=64,down=40.,hfov=95.)
+                @test size(alternate.depth)==(32,64)
+                expected+=length(alternate.depth)
+                @test_throws ErrorException VillageGPU.foot_image!(r,position,heading,balls;width=256)
+            end
+            @test r.dispatches==round
+            @test_throws ErrorException Eyes.panel_image(r,mesh,1,position,heading,128,balls)
         end
         @test r.checked==expected
         @test r.dispatches==12
@@ -41,6 +67,7 @@ function gpu_checks(mesh)
     end
     close(r)
     @test_throws ErrorException Eyes.prepare!(r,Int[],start,zeros(4),Dict())
+    @test_throws ErrorException VillageGPU.foot_image!(r,first(start),0.,RGBDCamera.Ball[])
 end
 
 @testset "CPU/OpenCL RGB and depth parity" begin

@@ -49,6 +49,7 @@ function capture_batch!(backend,ids,w,yaw,food,stock,dry,wear,now)
         obs=decode(images)
         delta=p.-get(PREVIOUS,a,p)
         PREVIOUS[a]=p
+        isdefined(Main,:acorn_capture!) && Main.acorn_capture!(a,images,obs,delta,heading)
         cues=edibles!(get!(Tracks,TRACKS,a),obs,delta,heading)
         CURRENT[a]=(;obs,cues...)
         t=now÷1_000_000
