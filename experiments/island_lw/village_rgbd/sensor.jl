@@ -11,9 +11,14 @@ const SNAPSHOTS=Dict{String,Any}()
 const CAMERA_NS=Ref(UInt64(0))
 const READ_NS=Ref(UInt64(0))
 const FOCUS=Ref(0)
+const PIXELS=Ref(0)
+const BACKEND=Ref{Any}(nothing)
+prepare!(::Nothing,ids,people,yaw,widths)=nothing
 
-function reset!(enabled)
+function reset!(enabled,backend=nothing)
     ENABLED[]=enabled
+    BACKEND[]=backend
+    PIXELS[]=0
     for collection in (CURRENT,TRACKS,PREVIOUS,RESOLUTION,SAMPLES,SNAPSHOTS)
         empty!(collection)
     end
@@ -25,14 +30,20 @@ end
 function capture!(ids,w,yaw,food,stock,dry,wear,now)
     empty!(CURRENT)
     ENABLED[] || return
+    capture_batch!(BACKEND[],ids,w,yaw,food,stock,dry,wear,now)
+end
+
+function capture_batch!(backend,ids,w,yaw,food,stock,dry,wear,now)
     start=time_ns()
     if isnothing(PLANTS[])
         PLANTS[]=plant_parts.(food)
     end
-    for a in ids
+    prepare!(backend,ids,w.positions,yaw,RESOLUTION)
+    for (index,a) in enumerate(ids)
         p=w.positions[a];heading=yaw[a]
         width=get(RESOLUTION,a,first(WIDTHS))
-        images=render(MESH[],PLANTS[],stock,w.positions,a,p,heading,width,dry,wear)
+        PIXELS[]+=width^2
+        images=render(MESH[],PLANTS[],stock,w.positions,a,p,heading,width,dry,wear,backend,index)
         tick=time_ns()
         CAMERA_NS[]+=tick-start
         obs=decode(images)

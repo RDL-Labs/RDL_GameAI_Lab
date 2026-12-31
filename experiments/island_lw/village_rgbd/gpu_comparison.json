@@ -1,0 +1,310 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "setup": 0.1610321,
+    "seconds": 600,
+    "warm": 24,
+    "repeat": 2,
+    "threads": 1,
+    "deer": false,
+    "trade": false,
+    "house_pretrial": "A only, same guided and solo lesson",
+    "house_store": "A only",
+    "known_centres": true,
+    "gates": "original configured home, rest, step and contact rules",
+    "camera": {
+      "yaw": 45,
+      "hfov": 110,
+      "down": 17,
+      "far": 48
+    },
+    "widths": [
+      64,
+      128
+    ],
+    "classification": "local daylight colour and height prototypes",
+    "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "driver": "32.0.101.8724",
+    "gpu_setup": 0.4416907,
+    "julia": "1.13.1",
+    "backend": "CPU vs OpenCL static mesh",
+    "verification": "separate full replay"
+  },
+  "rows": [
+    {
+      "name": "cpu",
+      "seconds": 600,
+      "enabled": true,
+      "time": 28.9587844,
+      "gc": 0.2905622,
+      "alloc": 2953975958,
+      "compile": 4.9580426,
+      "frames": 2337,
+      "panels": 4674,
+      "pixels": 17620992,
+      "dispatches": 0,
+      "render": 18.2901588,
+      "read": 0.6634619,
+      "focus": 0,
+      "picks": 5,
+      "unloaded": 1,
+      "write_time": 0.9974814
+    },
+    {
+      "name": "gpu",
+      "seconds": 600,
+      "enabled": true,
+      "time": 10.1498428,
+      "gc": 0.212409,
+      "alloc": 2217452812,
+      "compile": 0.0477421,
+      "frames": 2337,
+      "panels": 4674,
+      "pixels": 17620992,
+      "dispatches": 600,
+      "render": 4.4956658,
+      "read": 0.6626944,
+      "focus": 0,
+      "picks": 5,
+      "unloaded": 1,
+      "write_time": 0.008332
+    },
+    {
+      "name": "gpu-2",
+      "seconds": 600,
+      "enabled": true,
+      "time": 10.2723213,
+      "gc": 0.1983118,
+      "alloc": 2207505418,
+      "compile": 0,
+      "frames": 2337,
+      "panels": 4674,
+      "pixels": 17620992,
+      "dispatches": 600,
+      "render": 4.565064700000001,
+      "read": 0.6702527,
+      "focus": 0,
+      "picks": 5,
+      "unloaded": 1,
+      "write_time": 0.0074821
+    },
+    {
+      "name": "cpu-2",
+      "seconds": 600,
+      "enabled": true,
+      "time": 24.0966225,
+      "gc": 0.2052131,
+      "alloc": 2205988514,
+      "compile": 0,
+      "frames": 2337,
+      "panels": 4674,
+      "pixels": 17620992,
+      "dispatches": 0,
+      "render": 18.403707700000002,
+      "read": 0.6739054,
+      "focus": 0,
+      "picks": 5,
+      "unloaded": 1,
+      "write_time": 0.0071852
+    }
+  ],
+  "verification": {
+    "checked_pixels": 17620992,
+    "panels": 4674,
+    "dispatches": 600,
+    "matched_trial": true,
+    "matched_color": true,
+    "matched_depth": true
+  },
+  "repeatIdentical": {
+    "cpu": true,
+    "gpu": true
+  },
+  "cpuGpuIdentical": {
+    "trial": true,
+    "people": true,
+    "resolved": true,
+    "storage": true,
+    "training": true,
+    "views": true,
+    "events": true,
+    "readings": true
+  },
+  "firstDifferences": {},
+  "cpuOverGpu": {
+    "first": {
+      "time": 2.853126395218653,
+      "render": 4.068398233694328,
+      "read": 1.0011581507252816,
+      "renderPerPixel": 4.068398233694328
+    },
+    "second": {
+      "time": 2.345781619973277,
+      "render": 4.031423191000995,
+      "read": 1.0054497355997223,
+      "renderPerPixel": 4.031423191000994
+    },
+    "compileFree": "second"
+  },
+  "actors": {
+    "cpu": [
+      {
+        "actor": "npc_a",
+        "moved": 405,
+        "views": 600,
+        "foodViews": 419,
+        "harvested": 3,
+        "eaten": 1,
+        "held": 2,
+        "unloaded": 0,
+        "trips": 3,
+        "arrived": 2,
+        "loaded": 0
+      },
+      {
+        "actor": "npc_b",
+        "moved": 431,
+        "views": 600,
+        "foodViews": 144,
+        "harvested": 1,
+        "eaten": 1,
+        "held": 0,
+        "unloaded": 0,
+        "trips": 3,
+        "arrived": 2,
+        "loaded": 0
+      },
+      {
+        "actor": "npc_c",
+        "moved": 527,
+        "views": 600,
+        "foodViews": 0,
+        "harvested": 0,
+        "eaten": 0,
+        "held": 0,
+        "unloaded": 0,
+        "trips": 2,
+        "arrived": 1,
+        "loaded": 0
+      },
+      {
+        "actor": "npc_d",
+        "moved": 353,
+        "views": 537,
+        "foodViews": 21,
+        "harvested": 1,
+        "eaten": 0,
+        "held": 0,
+        "unloaded": 1,
+        "trips": 2,
+        "arrived": 2,
+        "loaded": 1
+      }
+    ],
+    "gpu": [
+      {
+        "actor": "npc_a",
+        "moved": 405,
+        "views": 600,
+        "foodViews": 419,
+        "harvested": 3,
+        "eaten": 1,
+        "held": 2,
+        "unloaded": 0,
+        "trips": 3,
+        "arrived": 2,
+        "loaded": 0
+      },
+      {
+        "actor": "npc_b",
+        "moved": 431,
+        "views": 600,
+        "foodViews": 144,
+        "harvested": 1,
+        "eaten": 1,
+        "held": 0,
+        "unloaded": 0,
+        "trips": 3,
+        "arrived": 2,
+        "loaded": 0
+      },
+      {
+        "actor": "npc_c",
+        "moved": 527,
+        "views": 600,
+        "foodViews": 0,
+        "harvested": 0,
+        "eaten": 0,
+        "held": 0,
+        "unloaded": 0,
+        "trips": 2,
+        "arrived": 1,
+        "loaded": 0
+      },
+      {
+        "actor": "npc_d",
+        "moved": 353,
+        "views": 537,
+        "foodViews": 21,
+        "harvested": 1,
+        "eaten": 0,
+        "held": 0,
+        "unloaded": 1,
+        "trips": 2,
+        "arrived": 2,
+        "loaded": 1
+      }
+    ]
+  }
+}

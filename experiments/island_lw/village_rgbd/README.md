@@ -49,6 +49,49 @@ Julia 1.13.1、CPU 1スレッド、`-O1`。大きな日内処理の初回コン�
 - 次の600秒は採取3個、入庫1個。Bは貝に403回手を伸ばしたが、実際の採取点まで1.360または1.270 LWあった。画面の手前の面までの距離を使うと、LWで手が届く1.25 LW以内に入ったと誤認する。AとDも含めた採取失敗429件は4地点に集中した。そこで、見えた断片のうち最も近い点までの水平距離に、その見た目の代表半径を加え、方向には断片の平均を使った。実際の採取判定は変更していない。部分遮蔽や同色の物体が近接すると、引き続き取り違え得る。
 - [局所検査](checks.jl)には失敗した4地点の相対位置、手の届く対照、玄関の高さ、画像が空の方向を奥まで見通せたと扱わない検査を含めた。光学条件と見た目の値は[数値設定の一覧](../../../docs/design/LW_Parameter_Catalog.md)を参照。
 
+<a id="gpu"></a>
+## 静的な地形をGPUで描く比較
+
+同じ主観画像を生成するCPU版とGPU併用版を比較する。上の「従来のLW視覚」とは比較対象が異なる。通常のLW、`run.jl` の既定の処理、ρ、観測対象、食料判定と行動選択はそのまま。GPUを明示した実験だけがWindowsのOpenCLを使う。
+
+[実行側](gpu.jl)は、静的な三角形、探索木、各解像度の画素方向を最初にGPUへ転送する。同じ時刻に観測する住人の左右の画面を1回の呼び出しにまとめる。解像度の異なる画面も混在でき、休止した住人の画面は描かない。[カーネル](trace.cl)はCPUと同じ順序で三角形をたどる。1画素ごとに色と深度を読み戻し、動く人物と実の重ね合わせ、地表色、画素の読み取りとLWの判断は共通のCPU処理を通す。
+
+GPUはこの4人用の最大8画面を確保する。単精度の正確な除算をサポートするOpenCL GPUが必要。非対応の場合やコンパイルに失敗した場合は比較を停止する。CPU単独の試行は引き続き下の手順で実行できる。
+
+### 4人で600秒の計測（2026-12-31）
+
+Intel Arc 140V、ドライバー32.0.101.8724、Julia 1.13.1。上の画像版と同じ初期状態・シードで計測。1スレッドで両方式を交互に実行した。[最終比較の記録](gpu_comparison.json)には保存時間・割当・GC・個人別結果も含めた。
+
+| 計測 | CPUのみ | GPU併用 |
+|---|---:|---:|
+| 1回目の全体 | 28.959秒 | 10.150秒 |
+| うちコンパイル | 4.958秒 | 0.048秒 |
+| 2回目の全体（コンパイル計上なし） | 24.097秒 | 10.272秒 |
+| 2回目の描画・転送・地表処理 | 18.404秒 | 4.565秒 |
+| 2回目の画素読取・食料対応付け | 0.674秒 | 0.670秒 |
+
+2回目は全体で57.4%短縮、描画などの区間で75.2%短縮。GPU初期化と静的データ転送0.442秒、結果保存（2回目は各0.008秒未満）は別計測。Julia側の累積割当はどちらも約2.21 GB。GPUのメモリ使用量は含まない。単独起動オプションの追加前にも同条件で計測し、コンパイル計上のない回は23.902秒と9.800秒だった。全て同じPC・同じ1シードでの局所比較。
+
+2,337回の観測を600回にまとめた。照合専用の試行では、左右計4,674画面（64×32が3,364画面、128×64が1,310画面）の17,620,992画素について、動体の重ね合わせ後、共通の地表着色前の色と深度が一致した。位置・行動・移動区間・採取と入庫・研修・観測集計・接触記録も一致。採取5個、帰還7/10回、入庫はDの貝1個。内部のMB全体や乱数状態までは照合していない。
+
+### GPU比較の実行
+
+下の再現方法にあるメッシュ作成を先に済ませ、同じディレクトリの下に新しい出力先を指定する。**GPUで600秒だけ回す**場合は末尾に `--only` を付ける。準備用の短い試行、CPUとの比較、画素の再照合を省くので、初回の計測にはJuliaのコンパイルも含まれる。
+
+```sh
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/run_gpu.jl berries-ordinary/input.json outputs/village-spacious outputs/village-rgbd/sensor/standalone --only
+node experiments/island_lw/village_rgbd/views.cjs outputs/village-rgbd/sensor/standalone
+node gui-p5/village/bundle.cjs --obstacles outputs/village-rgbd/sensor/standalone/gpu.json
+```
+
+**速度と認識を比較する**場合は次の順で実行する。CPU→GPU→GPU→CPUの後に、各観測でCPUの画像も生成する照合専用の600秒を追加する。この間の時間は速度比較から除く。`report_gpu.cjs` は照合の完了と反復ごとの一致を確認し、両方式の差があれば最初の相違点を出力する。
+
+```sh
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/gpu_checks.jl outputs/village-rgbd/sensor/mesh.bin
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/run_gpu.jl berries-ordinary/input.json outputs/village-spacious outputs/village-rgbd/sensor/gpu-example
+node experiments/island_lw/village_rgbd/report_gpu.cjs outputs/village-rgbd/sensor/gpu-example
+```
+
 ## 再現方法
 
 リポジトリ直下から実行。[元の試行](../village_obstacles/README.md#layout)の `geometry.json` と `store-a.json` を使う。入力名は同じ島435日目の入力に置き換える。メッシュ作成・本試験とも新しい出力先を指定する。過去の試行を上書きしない。

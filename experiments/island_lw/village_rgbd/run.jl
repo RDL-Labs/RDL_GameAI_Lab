@@ -31,8 +31,9 @@ function save_eyes(out)
     end
 end
 
-function run_camera(base,geometry,enabled,seconds)
-    VillageEyes.reset!(enabled)
+function run_camera(base,geometry,enabled,seconds;backend=nothing)
+    VillageEyes.reset!(enabled,backend)
+    dispatch_start=isnothing(backend) ? 0 : backend.dispatches
     @assert Tuple(LW.IDS)==("npc_a","npc_b","npc_c","npc_d")
     @assert all(f->f.appearance in VillageEyes.APP,base.scene.food)
     scene=merge(NamedTuple(base.scene),(village_geometry=geometry,house_entry_focus=true,
@@ -46,6 +47,8 @@ function run_camera(base,geometry,enabled,seconds)
     data=timed.value
     stats=(;seconds,enabled,time=timed.time,gc=timed.gctime,alloc=timed.bytes,
         compile=timed.compile_time,frames=length(VillageEyes.SAMPLES),
+        panels=enabled ? 2length(VillageEyes.SAMPLES) : 0,pixels=VillageEyes.PIXELS[],
+        dispatches=isnothing(backend) ? 0 : backend.dispatches-dispatch_start,
         render=VillageEyes.CAMERA_NS[]*1e-9,read=VillageEyes.READ_NS[]*1e-9,
         focus=VillageEyes.FOCUS[],picks=sum(length(p.pickups) for p in data.people),
         unloaded=sum(p.unloaded for p in data.people))
@@ -54,7 +57,8 @@ function run_camera(base,geometry,enabled,seconds)
     (;stats,sample=(;data...,training=training[],storage))
 end
 
-function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1)
+function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1,gpu_factory=nothing,gpu_only=false)
+    gpu_only && isnothing(gpu_factory) && error("GPU-only execution needs a renderer")
     ispath(out) && error("Please use a fresh output directory")
     mkdir(out)
     source_sha=bytes2hex(open(sha256,file))
@@ -74,18 +78,43 @@ function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1)
         house_pretrial="A only, same guided and solo lesson",house_store="A only",known_centres=true,
         gates="original configured home, rest, step and contact rules",camera=VillageEyes.PANEL,
         widths=VillageEyes.WIDTHS,classification="local daylight colour and height prototypes")
+    gpu=nothing
+    try
+        if !isnothing(gpu_factory)
+            gpu_setup=@elapsed gpu=gpu_factory(VillageEyes.MESH[])
+            conditions=merge(conditions,(;device=gpu.device,driver=gpu.driver,gpu_setup,julia=string(VERSION),
+                backend=gpu_only ? "OpenCL static mesh" : "CPU vs OpenCL static mesh",
+                verification=gpu_only ? "none" : "separate full replay"))
+        end
+        measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only)
+    finally
+        VillageEyes.BACKEND[]=nothing
+        isnothing(gpu) || close(gpu)
+    end
+end
+
+function measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only)
+    (;source_sha,geometry_sha,seconds,warm,repeat)=conditions
     println(conditions)
     flush(stdout)
-    for enabled in (false,true)
-        println("Warmup ",enabled)
-        run_camera(JSON3.read(read(file)),geometry,enabled,warm)
+    cases=if isnothing(gpu)
+        (("control",false,nothing),("image",true,nothing))
+    elseif gpu_only
+        (("gpu",true,gpu),)
+    else
+        (("cpu",true,nothing),("gpu",true,gpu))
+    end
+    for (label,enabled,backend) in cases
+        warm==0 && break
+        println("Warmup ",label)
+        run_camera(JSON3.read(read(file)),geometry,enabled,warm;backend)
     end
     rows=NamedTuple[]
-    for n in 1:repeat, enabled in (isodd(n) ? (false,true) : (true,false))
-        name=(enabled ? "image" : "control")*(n==1 ? "" : "-$n")
+    for n in 1:repeat, (label,enabled,backend) in (isodd(n) ? cases : reverse(cases))
+        name=label*(n==1 ? "" : "-$n")
         println("Measured ",name)
         flush(stdout)
-        trial=run_camera(JSON3.read(read(file)),geometry,enabled,seconds)
+        trial=run_camera(JSON3.read(read(file)),geometry,enabled,seconds;backend)
         sample=trial.sample
         if !enabled && seconds==600
             for k in (:trial,:people,:resolved,:training)
@@ -94,11 +123,11 @@ function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1)
         end
         record=joinpath(out,name*".json")
         if n>1
-            prev=JSON3.read(read(joinpath(out,(enabled ? "image" : "control")*".json")))
+            prev=JSON3.read(read(joinpath(out,label*".json")))
             @assert JSON3.read(JSON3.write(sample.trial))==prev.trial
         end
-        if enabled
-            prev=JSON3.read(read(joinpath(out,"control.json")))
+        if !gpu_only && label==last(cases)[1]
+            prev=JSON3.read(read(joinpath(out,first(cases)[1]*".json")))
             @assert JSON3.read(JSON3.write(sample.training))==prev.training
             @assert JSON3.read(JSON3.write(sample.trial[1].positions))==prev.trial[1].positions
         end
@@ -109,9 +138,21 @@ function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1)
         end
         push!(rows,(;name,trial.stats...,write_time))
         write(joinpath(out,"timing.json"),JSON3.write((;conditions,rows)))
-        enabled && n==1 && save_eyes(out)
+        label==last(cases)[1] && n==1 && save_eyes(out)
     end
     cp(path,joinpath(out,"geometry.json"))
+    if !isnothing(gpu) && !gpu_only
+        println("Checking every rendered panel against CPU outside the benchmark")
+        gpu.verify=true
+        gpu.checked=0
+        verified=run_camera(JSON3.read(read(file)),geometry,true,seconds;backend=gpu)
+        prev=JSON3.read(read(joinpath(out,"gpu.json")))
+        @assert JSON3.read(JSON3.write(verified.sample.trial))==prev.trial
+        @assert gpu.checked==verified.stats.pixels==rows[2].pixels>0
+        verification=(;checked_pixels=gpu.checked,panels=verified.stats.panels,dispatches=verified.stats.dispatches,
+            matched_trial=true,matched_color=true,matched_depth=true)
+        write(joinpath(out,"timing.json"),JSON3.write((;conditions,rows,verification)))
+    end
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__

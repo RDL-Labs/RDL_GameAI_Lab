@@ -244,7 +244,12 @@ function capture(mesh,position,yaw_deg,balls; width=OPTICS.width,hfov=OPTICS.hfo
         rgb[row,col]=color
         depth[row,col]=t
     end
-    focal=Float32(width/(2extent))
+    finish!(rgb,depth,origin,sy,cy,sd,cd,extent,far_plane,balls)
+end
+
+# Same depth test and drawing order for dynamic objects on either backend.
+function finish!(rgb,depth,origin,sy,cy,sd,cd,extent,far_plane,balls)
+    focal=Float32(size(depth,2)/(2extent))
     for ball in balls
         draw_ball!(rgb,depth,ball,origin,sy,cy,sd,cd,focal)
     end
