@@ -1267,6 +1267,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             integrate(a,now,obs[a]);o=obs[a];plan=nothing;home=homes[a]
             rho_profile=="home-distance" && observe_home_distance!(mb_maps[a]["home_distance"],home)
             at_home=home!==nothing && home["distance"]<=1.25
+            # Only the current trade may use a remembered hearth. Keep the
+            # ordinary home evidence (learning, sleep, storage) unchanged.
+            trade_at_home=camp_calls && configured_camp_trade_busy(incidental_items[a]) ?
+                camp_trade_place!(incidental_items[a],home) : at_home
             # Seeing the camp is still evidence of return, not access to a
             # private room. Keep the two places separate for food and routes.
             house_store=haskey(house_stores,a)
@@ -1491,7 +1495,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 plan=processing_lesson
             elseif guide_frame===nothing && one_day_tasting && (!processing_teaching || !configured_processing_teaching_engaged(mb_maps[a])) && phase!="night" && !(capacity_mode in ("sleep_then_home","sleep_here")) && (taste_lesson=configured_one_day_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,now))!==nothing
                 plan=taste_lesson
-            elseif camp_calls && item_exchange_enabled && !observing && at_home && !(a in sleeping_ids) && (processing_reply=configured_processing_reply(incidental_items[a],items,w,foods,spec.home,a,yaw[a],now;
+            elseif camp_calls && item_exchange_enabled && !observing && trade_at_home && !(a in sleeping_ids) && (processing_reply=configured_processing_reply(incidental_items[a],items,w,foods,spec.home,a,yaw[a],now;
                     map=mb_maps[a],gut=guts===nothing ? nothing : guts[a],kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],visual_obstacles=high,open_stores,illumination=visual_illumination,lighting=local_lighting))!==nothing
                 plan=processing_reply
             elseif get(spec,:configured_tasting_training,false) && (taste_lesson=configured_tasting_plan(mb_maps[a],foods,a,guts===nothing || can_ingest(guts[a]),at_home,day))!==nothing
@@ -1623,14 +1627,15 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     plan=configured_meeting_call_local(incidental_items[a],relations[a],social_views[a],yaw[a],now,clock.day_us;
                         busy=haskey(pending,a) || configured_camp_trade_working(mb_maps[a]))
                 end
-                plan===nothing && (plan=configured_camp_trade_approach(incidental_items[a],spec.home,w.positions[a],yaw[a],moves[a]["energy"]["rows"];sight=social_views===nothing ? nothing : get(social_views,a,nothing)))
+                plan===nothing && (plan=configured_camp_trade_approach(incidental_items[a],spec.home,w.positions[a],yaw[a],moves[a]["energy"]["rows"];
+                    sight=social_views===nothing ? nothing : get(social_views,a,nothing),look=camp_trade_look(incidental_items[a],now)))
             end
             if plan===nothing && get(spec,:store_odor,false) && mb_simulation && foods!==nothing && !observing
                 if !house_store || at_store
                     plan=store_odor_plan!(mb_maps[a],a,w.positions[a],house_store ? house_stores[a].rest_position : spec.home,now)
                 end
             end
-            if plan===nothing && item_exchange_enabled && incidental_items!==nothing && !observing && !(phase in ("night","orientation")) && at_home && w.inventory[a]==0
+            if plan===nothing && item_exchange_enabled && incidental_items!==nothing && !observing && !(phase in ("night","orientation")) && trade_at_home && w.inventory[a]==0
                 waiting=trade_work_wait && get(get(incidental_items[a],"configured_work_wait",D()),"target",nothing)!==nothing
                 item_view=(waiting || (camp_calls && configured_camp_trade_busy(incidental_items[a]))) && item_attention_enabled ? item_visible(items,w,spec.home,a,yaw[a],now;visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination,lighting=local_lighting) : item_attention_enabled ? item_attention_view!(incidental_items[a],items,w,spec.home,a,yaw[a],now;
                     purpose=:trade,allow_start=trade_start_available(states[a],now,clock.day_us),visual_obstacles=high,open_stores,foods=shared_stores ? nothing : foods,illumination=visual_illumination,lighting=local_lighting) : get(o,"items",nothing)
@@ -1652,9 +1657,13 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 end
                 (trade_idle || house_idle_enabled) && configured_trade_idle_considered!(mb_maps[a],incidental_items[a],item_view,plan,now,clock.day_us;allow_start=trade_start_available(states[a],now,clock.day_us))
                 if plan===nothing && camp_calls
-                    configured_camp_trade_call!(incidental_items[a],mb_maps[a],w.bodies[a],guts===nothing ? nothing : guts[a],foods.personal[a],now,clock.day_us;
+                    trade_call=configured_camp_trade_call!(incidental_items[a],mb_maps[a],w.bodies[a],guts===nothing ? nothing : guts[a],foods.personal[a],now,clock.day_us;
                         kitchen=food_kitchen(a),relation=relations===nothing ? nothing : relations[a],allow_start=trade_start_available(states[a],now,clock.day_us),processing_requests=camp_processing,items,surplus_calls=camp_surplus)
-                    configured_camp_trade_busy(incidental_items[a]) && (plan=D("action"=>"scan","direction"=>0,"method"=>"camp_trade_wait","configured_observation"=>true))
+                    trade_call===nothing || camp_trade_place!(incidental_items[a],home)
+                    if configured_camp_trade_busy(incidental_items[a])
+                        plan=configured_camp_trade_wait(incidental_items[a],social_views===nothing ? nothing : get(social_views,a,nothing);
+                            look=camp_trade_look(incidental_items[a],now))
+                    end
                     if camp_opportunity
                         gate=get!(mb_maps[a],"configured_trade_idle",D())
                         gate["day"]=div(now,clock.day_us)
@@ -2473,6 +2482,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
             if ground_wear && action=="walk" && status=="performed"
                 tread!(wear,op,a,p,w.positions[a],wear_offset+now;walkable=dry)
+            end
+            if camp_calls && configured_camp_trade_busy(incidental_items[a])
+                camp_trade_motion!(incidental_items[a],social_views===nothing ? nothing : get(social_views,a,nothing),now,
+                    w.positions[a][1]-p[1],w.positions[a][2]-p[2],before_yaw,yaw[a])
             end
             if ground_continuity
                 dx=w.positions[a][1]-p[1];dz=w.positions[a][2]-p[2];sn,cs=sincosd(before_yaw)

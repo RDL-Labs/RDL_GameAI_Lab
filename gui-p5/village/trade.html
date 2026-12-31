@@ -33,8 +33,9 @@ input{flex:1;min-width:20px;accent-color:#21614b;cursor:pointer}
 footer{font-size:13px;color:#57695c;flex-wrap:wrap;gap:7px 18px;margin-top:13px}
 details{margin-top:14px;color:#526559;font-size:14px}
 summary{cursor:pointer}
+header .bar{flex-wrap:wrap}
 @media(max-width:810px){
- header,header .bar{gap:6px}header .bar{flex-wrap:wrap}
+ header,header .bar{gap:6px}
  select,button{padding:6px 4px;font-size:13px}
  .actions section{flex-wrap:wrap}.actions small{width:100%;font-size:12px}
  .tag{font-size:12px;gap:4px;left:6px;top:6px;padding:4px 7px}
@@ -47,7 +48,7 @@ summary{cursor:pointer}
  #play{width:4.8em}.actions{gap:3px;font-size:13px}
  .actions small{font-size:11px}
  .tag{font-size:11px}
- figure:first-child .tag{left:50%;transform:translateX(-50%);white-space:nowrap}
+ figure:first-child .tag{top:4px;left:4px;display:grid;gap:0;padding:4px 6px}
  figure .badge{font-size:12px}
 }
 </style>
@@ -59,6 +60,9 @@ summary{cursor:pointer}
 <option value="turn">Bが振り向く</option><option value="face">向かい合う</option>
 <option value="mistake">青い布の見間違い</option><option value="away">背中合わせ</option>
 <option value="fire">焚き火を挟む</option>
+</select>
+<select id="focus" aria-label="取引時の視線と拠点の認識" hidden>
+<option value="true">追視と拠点の記憶</option><option value="false">従来の条件</option>
 </select>
 <select id="gate" aria-label="取引判断に拠点の視認が必要か">
 <option value="true">拠点の視認が必要</option><option value="false">視認条件を外す</option>
@@ -87,17 +91,17 @@ summary{cursor:pointer}
 </div>
 <footer><span>距離はLW内の単位</span><span>首の角度は身体の正面が0°</span><span>判定と角度は毎秒の観測時点</span></footer>
 <details><summary>この再生で分かること</summary>
-<p>Aに焼き魚8個、Bに果実8個を用意し、開始時にAだけに呼びかけの機会を与えた。名前と味は既知。発話・提示・受諾は取引処理の記録から表示する。CとDは交渉に参加しない。試験は最長12秒。別の生活行動や再呼びかけは再現しない。</p>
-<p>主観画面は観測方向からの再描画。判断に使う左右2枚の広角画像そのものではない。相手の服を検出した方角に首を向け、位置と向きは観測の間を補間する。相手を消しても同じ方向と距離帯で検出が残り、実際の相手が画角外のときは誤認と表示する。</p>
-<p>認識用の仮の服色はAが青、Bが緑。再生用の住人の衣装とは異なる。BがAと誤認する青い布はC宅に干してある。</p>
-<p>拠点の視認条件は炎の画像から中心まで1.25以内と判断できたかを示す。見回しは取引待ちでほかに動作がないときの60°の回転。受け渡し圏は両者の位置・距離・遮蔽・聴覚の条件で、相互の注視は含まない。</p>
+<p id="comparison" hidden>条件を切り替えると同じ配置・時刻で比較できます。「追視」は直前の画像を頼りに首を向け直す動作。「拠点を記憶」は自分の移動を加味して拠点内にいると見込んだ状態です。</p>
+<p>Aは焼き魚8個、Bは果実8個を持ち、開始時にAだけが呼びかけられます。試験は最長12秒。受け渡し圏は二人の位置・距離・遮蔽・聴覚で決まります。</p>
+<p>目線の映像は観測の間を補間した再描画です。判断には左右の広角画像を使います。認識用の服色はAが青、Bが緑。相手が画角外にいて、相手を消しても検出が残るときは「誤認」と表示します。</p>
+<p>拠点の視認は炎の画像から中心まで1.25以内と判断できたかを示します。従来の見回しは取引待ちでほかに動作がないときの60°の回転です。</p>
 </details>
 </main>
 <!--VILLAGE-->
 <script>
 (()=>{
   const el=id=>document.getElementById(id);
-  const ui=Object.fromEntries(['scene','gate','scan','time','clock','play','speed','prev','next',
+  const ui=Object.fromEntries(['scene','focus','gate','scan','time','clock','play','speed','prev','next',
     'outcome','dist','contact'].map(id=>[id,el(id)]));
   const views=Array.from(document.querySelectorAll('canvas'),c=>createTradeCameras(THREE,c,tradeLog.layout));
   const modes=['pair','A','B'];
@@ -113,7 +117,8 @@ summary{cursor:pointer}
   let trial,t=0,playing=false,last=0,request=0;
   function pose(p,q,phase){
     const body=turn(p.yaw,p.endYaw,phase);
-    return {...p,phase,yaw:body,neck:mix(p.neck,q?.neck??p.neck,phase),down:mix(p.down,q?.down??p.down,phase),
+    const endNeck=q?.neck??(p.method==='camp_trade_wait' && p.seen && trial.focus?0:p.neck);
+    return {...p,phase,yaw:body,neck:mix(p.neck,endNeck,phase),down:mix(p.down,q?.down??p.down,phase),
       pos:p.pos.map((x,i)=>mix(x,p.endPos[i],phase))};
   }
   function caption(f){
@@ -129,9 +134,10 @@ summary{cursor:pointer}
     if(pair.some(p=>p.action==='decline'))return '提示を断る';
     if(f.replied && !trial.frames[f.t-1].replied)return 'B が呼びかけに返答';
     if(pair.some(p=>p.action==='walk'))return '受け渡せる位置へ移動';
-    if(trial.require_home && f.contact && pair.some(p=>!p.home_seen))
-      return pair.filter(p=>!p.home_seen).length===2?'双方が拠点を認識できず待機':
-        labels[pair.findIndex(p=>!p.home_seen)]+' が拠点を認識できず、交渉が止まる';
+    if(trial.require_home && f.contact){
+      const missing=labels.filter((_,i)=>!pair[i].home_seen && !pair[i].home_held);
+      if(missing.length)return (missing.length===2?'双方':missing[0])+' が拠点を確認できず待機';
+    }
     return '呼び声で相手を確認中';
   }
   function render(value){
@@ -143,7 +149,7 @@ summary{cursor:pointer}
     const frame={t,center,people};
     views[0].draw(frame,modes[0])?.forEach(([x,y],i)=>{
       marks[i].style.left=x+'%';
-      marks[i].style.top=y+'%';
+      marks[i].style.top='max(23px,'+y+'%)';
     });
     for(let i=1;i<views.length;i++)views[i].draw(frame,modes[i]);
     ui.time.value=t;
@@ -157,10 +163,13 @@ summary{cursor:pointer}
       const falseHit=p.persists&&!p.in_front;
       tag.className=falseHit?'miss':'';
       tag.textContent=falseHit?'誤認'+(p.seen?'　ずれ'+Math.round(Math.abs(p.error_deg))+'°':''):
-        p.seen?peer+' を注視':p.visible?peer+' を検出':peer+' は未検出';
-      section.querySelector('b').textContent=actions[p.action]??p.action;
-      section.querySelector('small').textContent='首 '+(p.neck>0?'右 ':p.neck<0?'左 ':'')+
-        Math.abs(p.neck)+'°　'+(p.home_seen?'拠点を認識':'拠点未確認');
+        p.visible?(p.tracking?peer+' を再検出':p.seen?peer+' を注視':peer+' を検出'):
+        p.tracking?'追視・未確認':peer+' は未検出';
+      section.querySelector('b').textContent=trial.focus && p.method==='camp_trade_wait' ?
+        (p.seen?'相手を見て待つ':p.tracking?'相手を探す':'向きを保つ'):(actions[p.action]??p.action);
+      const neck=Math.round(p.neck);
+      section.querySelector('small').textContent='首 '+(neck>0?'右 ':neck<0?'左 ':'')+
+        Math.abs(neck)+'°　'+(p.home_seen?'拠点を視認':p.home_held?'拠点を記憶':'拠点未確認');
     });
     ui.play.textContent=playing?'Ⅱ 停止':t===frames.length?'↺ 最初へ':'▶ 再生';
   }
@@ -182,14 +191,24 @@ summary{cursor:pointer}
     last=performance.now();
     request=requestAnimationFrame(animate);
   }
+  const hasFocus=tradeLog.trials.some(s=>s.focus===true);
+  ui.focus.hidden=el('comparison').hidden=!hasFocus;
+  ui.focus.value=String(hasFocus);
+  if(hasFocus){
+    ui.scene.value='fire';
+    ui.scan.value='true';
+  }
   function change(){
     pause();
-    trial=tradeLog.trials.find(s=>s.name===ui.scene.value &&
-      String(s.wait_scan)===ui.scan.value && String(s.require_home)===ui.gate.value);
+    const focus=ui.focus.value==='true';
+    const sameScene=trial?.name===ui.scene.value;
+    ui.gate.hidden=ui.scan.hidden=focus;
+    trial=tradeLog.trials.find(s=>s.name===ui.scene.value && (s.focus===true)===focus &&
+      (focus || (String(s.wait_scan)===ui.scan.value && String(s.require_home)===ui.gate.value)));
     ui.time.max=trial.frames.length;
-    render(0);
+    render(sameScene?t:0);
   }
-  for(const menu of [ui.scene,ui.scan,ui.gate])menu.onchange=change;
+  for(const menu of [ui.scene,ui.focus,ui.scan,ui.gate])menu.onchange=change;
   ui.time.oninput=()=>{pause();render(Number(ui.time.value));};
   ui.prev.onclick=()=>{pause();render(Math.ceil(t)-1);};
   ui.next.onclick=()=>{pause();render(Math.floor(t)+1);};

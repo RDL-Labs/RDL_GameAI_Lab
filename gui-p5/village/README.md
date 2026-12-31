@@ -12,7 +12,7 @@
 node gui-p5/village/bundle-trade.cjs experiments/island_lw/village_rgbd/trade_result.json outputs/village-trade/replay.html
 ```
 
-俯瞰・A・Bの三画面を同時に再生する。「向かい合う」の4～5秒目で、待機中に見回す場合とその場で待つ場合を比べられる。「青い布の見間違い」は1秒目のBに注目。首の角度と認識は毎秒の判定、主観はその方向の再描画。[局所試験の条件と限界](../../experiments/island_lw/village_rgbd/README.md#trade-look)も参照。
+俯瞰・A・Bの三画面を同時に再生する。「焚き火を挟む」の4秒目のBの首、6秒目の両者の拠点の記憶に注目。「追視と拠点の記憶」を「従来の条件」に切り替えると同じ時刻で比較できる。「向かい合う」の4～5秒目では、従来の見回しと静止の違いも確認できる。首の角度と認識は毎秒の判定、主観はその方向の再描画。[局所試験の条件と限界](../../experiments/island_lw/village_rgbd/README.md#trade-focus)も参照。
 
 <a id="pov"></a>
 ## 住人の目線で村を見る

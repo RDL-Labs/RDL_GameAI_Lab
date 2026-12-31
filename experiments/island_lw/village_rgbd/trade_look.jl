@@ -55,7 +55,7 @@ pair_stock(f)=[(fruit=f.foods.personal[a][1],fish=f.foods.personal[a][7]) for a 
 pair_range(w)=hypot((w.positions[PairIds[1]].-w.positions[PairIds[2]])...)
 pair_wrap(yaw)=mod(yaw+180,360)-180
 
-function pair_picture(mesh,f,a,now;omit_partner=false)
+function pair_picture(mesh,f,a,now;omit_partner=false,neck=0.)
     (;w,yaw)=f
     parts=PairEyes.visible_parts([],Int[],w.positions,a)
     if omit_partner
@@ -66,9 +66,15 @@ function pair_picture(mesh,f,a,now;omit_partner=false)
     end
     panel=PairEyes.PANEL
     images=ntuple(i->PairEyes.panel_image(nothing,mesh,i,w.positions[a],
-        yaw[a]+(i==1 ? -panel.yaw : panel.yaw),last(PairEyes.WIDTHS),parts),2)
+        yaw[a]+neck+(i==1 ? -panel.yaw : panel.yaw),last(PairEyes.WIDTHS),parts),2)
     obs=PairEyes.decode(images)
     sight=PairEyes.social(obs,a,now)
+    # Report bearings in the body frame even when the head turned.
+    if !iszero(neck)
+        for row in sight["peers"]
+            row["angle"]=pair_wrap(neck+row["angle"])
+        end
+    end
     (;obs,sight,images)
 end
 
@@ -94,26 +100,37 @@ function pair_control_pixels(picture,peer)
     colors
 end
 
-function pair_capture(mesh,f,a,now)
-    (;w,yaw)=f
+function pair_capture(mesh,f,a,now,focus)
+    (;w,yaw,states)=f
     (;obs,sight)=pair_picture(mesh,f,a,now)
     move=PairEyes.movement((;obs,visible=Any[],coverage="complete"),w,a,yaw[a],p->1.,p->1.,false)
     camp=PairEyes.camp(obs)
-    (;obs,sight,rows=move["energy"]["rows"],home_seen=camp!==nothing && camp["distance"]<=1.25)
+    # Preserve the ordinary forward image for obstacles and the hearth.
+    # Only a missed partner can trigger another look. A prediction cannot
+    # stand in for a current shirt detection, or reveal other bystanders.
+    look=focus ? LW.camp_trade_look(states[a],now) : nothing
+    tracking=look!==nothing && LW.camp_trade_peer(states[a],sight)===nothing && !iszero(look)
+    camera_neck=tracking ? clamp(look,-90.,90.) : 0.
+    if tracking
+        aimed=pair_picture(mesh,f,a,now;neck=camera_neck)
+        peer=LW.camp_trade_peer(states[a],aimed.sight)
+        peer===nothing || push!(sight["peers"],peer)
+    end
+    home_seen=camp!==nothing && camp["distance"]<=LW.CAMP_TRADE_NEAR
+    home_held=focus && LW.camp_trade_place!(states[a],camp) && !home_seen
+    (;obs,sight,rows=move["energy"]["rows"],camp,home_seen,home_held,tracking,camera_neck,look)
 end
 
 # Observe the *announced meeting partner* only. A call heard from behind
-# is not a visual observation. The head pose is a display of attention,
-# not an extra world sensor or an extra condition on the transaction.
-function pair_look(state,sight)
+# is not a visual observation. Limit the neck, not the observed direction.
+function pair_look(state,observed)
     meeting=LW.configured_camp_trade_state!(state)["meeting"]
-    blank=(seen=false,neck=0.,down=0.,peer=nothing)
+    blank=(seen=false,neck=observed.camera_neck,down=0.,peer=nothing)
     meeting===nothing && return blank
     peer=meeting["peer"]
-    idx=findfirst(p->p["ref"]==peer,sight["peers"])
-    idx===nothing && return (;blank...,peer)
-    row=sight["peers"][idx]
-    (;seen=true,neck=row["angle"],down=atand(PairEyes.EYE-.635,row["distance"]),peer)
+    row=LW.camp_trade_peer(state,observed.sight)
+    row===nothing && return (;blank...,peer)
+    (;seen=true,neck=clamp(row["angle"],-90.,90.),down=atand(PairEyes.EYE-.635,row["distance"]),peer)
 end
 
 function pair_plan(f,a,obs,now,day_us,at_home)
@@ -121,7 +138,7 @@ function pair_plan(f,a,obs,now,day_us,at_home)
     state=states[a]
     plan=LW.configured_meeting_call_local(state,relations[a],obs.sight,yaw[a],now,day_us)
     plan===nothing || return plan
-    plan=LW.configured_camp_trade_approach(state,home,w.positions[a],yaw[a],obs.rows;sight=obs.sight)
+    plan=LW.configured_camp_trade_approach(state,home,w.positions[a],yaw[a],obs.rows;sight=obs.sight,look=obs.look)
     if plan!==nothing
         if plan["action"]=="walk"
             target=plan["camp_trade_target"]
@@ -181,7 +198,7 @@ function pair_execute!(f,a,plan,now)
         give=get(plan,"give_food",empty_food),want=get(plan,"want_food",empty_food))
 end
 
-function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=true,require_home=true)
+function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=true,require_home=true,focus=false)
     f=pair_start(world,home,roster,case,seed)
     (;w,states,maps,foods,yaw)=f
     a,b=PairIds
@@ -195,37 +212,43 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
         w.seconds=tick
         tick>0 && LW.configured_camp_trade_tick!(states,maps,w,foods,nothing,nothing,now,
             in_camp,id->false,id->false;items=f.items)
-        observed=Dict(id=>pair_capture(mesh,f,id,now) for id in PairIds)
-        at_home=id->!require_home || observed[id].home_seen
+        observed=Dict(id=>pair_capture(mesh,f,id,now,focus) for id in PairIds)
+        at_home=id->!require_home || observed[id].home_seen || observed[id].home_held
         if tick==0 && at_home(a)
             announcement=LW.configured_camp_trade_call!(states[a],maps[a],w.bodies[a],nothing,foods.personal[a],0,day_us)
+            focus && announcement!==nothing && LW.camp_trade_place!(states[a],observed[a].camp)
         end
         people=map(LW.IDS) do id
             sight=id in PairIds ? observed[id].sight : TradeD("peers"=>Any[])
-            look=pair_look(states[id],sight)
+            camera=id in PairIds ? observed[id] : (;sight,camera_neck=0.,tracking=false,home_held=false)
+            look=pair_look(states[id],camera)
             other=id==a ? b : a
             target=findfirst(p->p["ref"]==other,sight["peers"])
             visible=target!==nothing
             # A control render removes the partner, never an input to a plan.
-            control=visible ? pair_picture(mesh,f,id,now;omit_partner=true) : nothing
+            control=visible ? pair_picture(mesh,f,id,now;omit_partner=true,neck=camera.camera_neck) : nothing
             persists=visible && sight["peers"][target] in control.sight["peers"]
             home_seen=id in PairIds && observed[id].home_seen
             # Only diagnostics may consult the true pose for an angular error.
             bearing=atand((w.positions[other].-w.positions[id])...)
             error_deg=look.seen ? pair_wrap(bearing-yaw[id]-look.neck) : nothing
-            in_front=id in PairIds && abs(pair_wrap(bearing-yaw[id]))<=90
+            in_front=id in PairIds && abs(pair_wrap(bearing-yaw[id]-camera.camera_neck))<=90
             pixels=persists && !in_front ? pair_control_pixels(control,other) : nothing
-            (;pos=w.positions[id],yaw=yaw[id],look...,visible,error_deg,persists,in_front,home_seen,pixels)
+            extra=focus ? (;camera.home_held,camera.tracking,camera.camera_neck) : (;)
+            (;pos=w.positions[id],yaw=yaw[id],look...,visible,error_deg,persists,in_front,home_seen,pixels,extra...)
         end
         distance=pair_range(w)
         contact=LW.item_trade_contact(w,home,a,b)
         plans=Dict{String,Any}()
         for id in PairIds
             plan=tick>0 && in_camp(id) ? pair_plan(f,id,observed[id],now,day_us,at_home(id)) : nothing
-            # Temporary fixture only. Isolate day.jl's existing busy-channel
-            # scan from unrelated daily actions. Retire with a full day replay.
-            if wait_scan && at_home(id) && plan===nothing && LW.configured_camp_trade_busy(states[id])
-                plan=TradeD("action"=>"scan","direction"=>0,"method"=>"camp_trade_wait","configured_observation"=>true)
+            if at_home(id) && plan===nothing && LW.configured_camp_trade_busy(states[id])
+                if focus
+                    plan=LW.configured_camp_trade_wait(states[id],observed[id].sight;look=observed[id].look)
+                elseif wait_scan
+                    # Historical control only, matching f93f00c4's default turn.
+                    plan=TradeD("action"=>"scan","direction"=>0,"method"=>"camp_trade_wait","configured_observation"=>true)
+                end
             end
             plans[id]=plan
         end
@@ -236,6 +259,12 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
         after=pair_stock(f)
         @assert sum(s.fish for s in after)==8 && sum(s.fruit for s in after)==8
         actors=[(;people[i]...,moves[i]...,endPos=w.positions[id],endYaw=yaw[id]) for (i,id) in enumerate(LW.IDS)]
+        if focus
+            for (i,id) in enumerate(PairIds)
+                p=actors[i]
+                LW.camp_trade_motion!(states[id],observed[id].sight,now,(p.endPos.-p.pos)...,p.yaw,p.endYaw)
+            end
+        end
         replied=LW.configured_camp_trade_state!(states[b])["replied"]
         push!(frames,(;t=tick,people=actors,distance,contact,stock=after,replied))
         announcement===nothing && break
@@ -248,7 +277,8 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
         end
     end
     request=announcement===nothing ? nothing : announcement["kind"]
-    (;name=case.name,seed,center,stock0,request,wait_scan,require_home,frames)
+    old=(;name=case.name,seed,center,stock0,request,wait_scan,require_home,frames)
+    focus ? (;old...,focus) : old
 end
 
 function check_pair(trial)
@@ -258,13 +288,18 @@ function check_pair(trial)
         @test frame.t==i-1
         for (j,p) in enumerate(frame.people[1:2])
             @test !p.seen || (p.visible && p.peer==PairIds[3-j])
-            @test p.seen || (p.neck==0 && p.error_deg===nothing)
+            @test p.seen || ((p.neck==0 || get(p,:tracking,false)) && p.error_deg===nothing)
+            if get(trial,:focus,false)
+                @test !(p.home_seen && p.home_held)
+                @test abs(p.neck)<=90
+                @test p.method!="camp_trade_wait" || p.seen || p.tracking || p.endYaw==p.yaw
+            end
             if i>1
                 prev=trial.frames[i-1].people[j]
                 @test p.pos==prev.endPos && p.yaw==prev.endYaw
             end
             if p.action in ("offer","counter","accept","decline")
-                @test !trial.require_home || p.home_seen
+                @test !trial.require_home || p.home_seen || get(p,:home_held,false)
             end
         end
         if any(p->p.status=="exchanged",frame.people)
@@ -294,18 +329,19 @@ function main(input,geometry_file,mesh_file,out)
            (name="fire",offsets=((-1.,0.),(1.,0.)),yaws=(90.,-90.))]
     println((;home,cases,seed=PairSeed,seconds_limit=TrialTicks,stock="A 8 grilled fish, B 8 fruit",
         opportunity="A, tick 0",names=true,meeting_name_calls=true,wait_scan=(true,false),open_stores=false,actors=PairIds,
-        require_home=(true,false),collision="spacious",images="raised RGB-D CPU",panels=PairEyes.PANEL,width=last(PairEyes.WIDTHS)))
-    trials=[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan,require_home)
+        require_home=(true,false),focus="plus 5 with place memory and gaze",collision="spacious",images="raised RGB-D CPU",panels=PairEyes.PANEL,width=last(PairEyes.WIDTHS)))
+    trials=NamedTuple[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan,require_home)
         for require_home in (true,false) for wait_scan in (true,false) for case in cases]
+    append!(trials,[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan=false,focus=true) for case in cases])
     @testset "Trade poses, decision gates and transfers" begin
         foreach(check_pair,trials)
     end
     mkpath(out)
     write(joinpath(out,"trade.json"),JSON3.write((;geometry_sha,layout=geometry.layout,home,trials)))
-    @assert length(trials)==length(cases)*4
+    @assert length(trials)==length(cases)*5
     for trial in trials
         last_tick=last(trial.frames)
-        println(trial.name," home=",trial.require_home," scan=",trial.wait_scan," t=",last_tick.t,
+        println(trial.name," focus=",get(trial,:focus,false)," home=",trial.require_home," scan=",trial.wait_scan," t=",last_tick.t,
                 " ",last_tick.stock[1]," distance=",round(last_tick.distance;digits=2))
     end
 end

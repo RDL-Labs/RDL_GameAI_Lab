@@ -158,6 +158,104 @@ function configured_camp_trade_interest(event,state,map,body,gut,stock,now;kitch
 end
 configured_camp_trade_busy(state)=state!==nothing && haskey(state,"camp_trade") &&
     (state["camp_trade"]["outgoing"]!==nothing || state["camp_trade"]["meeting"]!==nothing)
+
+# Use the same near-centre criterion as the observed home in day.jl. This is
+# private to one call, never an observation for navigation or a transfer permit.
+const CAMP_TRADE_NEAR=1.25
+function camp_trade_event(channel)
+    meeting=channel["meeting"]
+    meeting!==nothing && return get(meeting,"call_event",nothing)
+    pending=channel["outgoing"]
+    pending===nothing ? nothing : pending["id"]
+end
+
+function camp_trade_place!(state,home)
+    channel=configured_camp_trade_state!(state)
+    event=camp_trade_event(channel)
+    place=get(channel,"place_cue",nothing)
+    if event===nothing || (place!==nothing && place["event"]!=event)
+        pop!(channel,"place_cue",nothing)
+        place=nothing
+    end
+    if home!==nothing
+        near=home["distance"]<=CAMP_TRADE_NEAR
+        if near && event!==nothing
+            channel["place_cue"]=D("event"=>event,"right"=>home["right"],"forward"=>home["forward"])
+        else
+            pop!(channel,"place_cue",nothing)
+        end
+        return near
+    end
+    place!==nothing
+end
+
+function camp_trade_peer(state,sight)
+    sight===nothing && return nothing
+    meeting=configured_camp_trade_state!(state)["meeting"]
+    meeting===nothing && return nothing
+    for row in sight["peers"]
+        row["ref"]==meeting["peer"] && return row
+    end
+    nothing
+end
+
+# Advance the observed vectors by the actor's own executed step. A moving
+# partner is only a direction for the next look, never evidence of contact.
+# The stationary place can be retained while still estimated inside.
+function camp_trade_motion!(state,sight,now,dx,dz,before_yaw,after_yaw)
+    channel=configured_camp_trade_state!(state)
+    event=camp_trade_event(channel)
+    place=get(channel,"place_cue",nothing)
+    if event===nothing || (place!==nothing && place["event"]!=event)
+        pop!(channel,"place_cue",nothing)
+        place=nothing
+    end
+    event===nothing && return
+    sn,cs=sincosd(before_yaw)
+    right=dx*cs-dz*sn
+    forward=dx*sn+dz*cs
+    st,ct=sincosd(after_yaw-before_yaw)
+    function advance(r,f)
+        ((r-right)*ct-(f-forward)*st,(f-forward)*ct+(r-right)*st)
+    end
+    if place!==nothing
+        r,f=advance(place["right"],place["forward"])
+        if hypot(r,f)<=CAMP_TRADE_NEAR
+            place["right"]=r
+            place["forward"]=f
+        else
+            pop!(channel,"place_cue",nothing)
+        end
+    end
+    meeting=channel["meeting"]
+    meeting===nothing && return
+    pop!(meeting,"next_look",nothing)
+    row=camp_trade_peer(state,sight)
+    row===nothing && return
+    sr,cf=sincosd(row["angle"])
+    r,f=advance(row["distance"]*sr,row["distance"]*cf)
+    iszero(hypot(r,f)) && return
+    meeting["next_look"]=D("peer"=>row["ref"],"capture_us"=>now,"angle"=>atand(r,f))
+end
+
+function camp_trade_look(state,now)
+    meeting=configured_camp_trade_state!(state)["meeting"]
+    meeting===nothing && return nothing
+    cue=get(meeting,"next_look",nothing)
+    # One LW tick, as in food pursuit. No re-use after a gap in observations.
+    cue!==nothing && cue["peer"]==meeting["peer"] && now==cue["capture_us"]+1_000_000 || return nothing
+    cue["angle"]
+end
+
+function configured_camp_trade_wait(state,sight;look=nothing)
+    row=camp_trade_peer(state,sight)
+    # Keep the existing observation action and its cost. Never inherit the
+    # generic 60 degree turn when there is no partner to look towards.
+    angle=row===nothing ? something(look,0.) : row["angle"]
+    D("action"=>"scan","direction"=>0,"method"=>"camp_trade_wait","scan_angle"=>angle,
+        "configured_observation"=>true)
+end
+
 function configured_camp_trade_working(map)
     focus=get(map,"task_focus",D())
     get(focus,"active",false) && get(get(focus,"plan",D()),"action",nothing) in ("fish","process_food")
@@ -337,7 +435,7 @@ function configured_camp_trade_view(state,view,now)
 end
 
 # Temporary known communal meeting point, using the ordinary movement executor.
-function configured_camp_trade_approach(state,home,position,yaw,rows;sight=nothing)
+function configured_camp_trade_approach(state,home,position,yaw,rows;sight=nothing,look=nothing)
     meeting=configured_camp_trade_state!(state)["meeting"]
     meeting===nothing && return nothing
     dx,dz=home[1]-position[1],home[2]-position[2];distance=hypot(dx,dz)
@@ -345,17 +443,16 @@ function configured_camp_trade_approach(state,home,position,yaw,rows;sight=nothi
     # 既存camp_trade_callsの暫定集合経路。初期既知の中心への接近を残し、
     # 中心付近では実観測の相手へ接近する。未観測相手の真の座標は参照しない。
     # 将来は共通の人物目標MBへ置換。距離/接触の世界条件は変更しない。
-    peer_seen=sight===nothing ? nothing : findfirst(p->p["ref"]==meeting["peer"],sight["peers"])
     method="camp_trade_meeting"
-    if distance<=1.25
-        peer_seen===nothing && return nothing
-        peer=sight["peers"][peer_seen]
+    if distance<=CAMP_TRADE_NEAR
+        peer=camp_trade_peer(state,sight)
+        peer===nothing && return nothing
         peer["contact"] && return nothing
         distance=peer["distance"];forward=distance*cosd(peer["angle"]);right=distance*sind(peer["angle"])
         method="camp_trade_peer_approach"
     end
     viable=filter(r->r["cost"]!==nothing && r["clear"],rows)
-    isempty(viable) && return D("action"=>"scan","direction"=>0,"method"=>"camp_trade_wait","configured_observation"=>true)
+    isempty(viable) && return configured_camp_trade_wait(state,sight;look)
     row=viable[argmin([hypot(forward-cosd(ANGLES[parse(Int,r["ref"])+1]),right-sind(ANGLES[parse(Int,r["ref"])+1])) for r in viable])]
     D("action"=>"walk","direction"=>parse(Int,row["ref"]),"method"=>method,
         "configured_rule"=>"camp_trade_calls","configured_observation"=>true,
