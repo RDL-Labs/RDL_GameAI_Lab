@@ -27,6 +27,7 @@
     <span id="day">夏　8日目</span><time id="hour">16:30</time>
   </button>
   <div class="tools">
+    <button id="highlights" hidden title="採取や帰宅の場面を順に見る">見どころ</button>
     <button id="outside" title="旅人として村の外を歩く">
       <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="m23 9-4 10-10 4 4-10zM13 13l6 6"/></svg>
       <span>散策</span>
@@ -40,6 +41,12 @@
   </div>
 </header>
 <div id="watch" hidden><span></span><button aria-label="追跡を終了">×</button></div>
+<div id="reel" hidden role="group" aria-label="見どころの連続再生">
+  <button id="backScene" aria-label="前の場面">‹</button>
+  <button id="playScene"><small></small><strong></strong></button>
+  <button id="nextScene" aria-label="次の場面">›</button>
+  <button id="closeScene" aria-label="通常の記録再生に戻る" title="通常の記録再生に戻る">×</button>
+</div>
 <div id="harvest" hidden>
   <button id="earlier" aria-label="この住人の前の実績" title="前の実績">‹</button>
   <button id="journal" title="採取と帰還の記録を開く">
@@ -119,6 +126,7 @@
 <script src="recorded.js"></script>
 <script src="outing-data.js"></script>
 <script src="recording.js"></script>
+<script src="highlights.js"></script>
 <script src="ramble.js"></script>
 <script src="stage.js"></script>
 <script src="village.js"></script>

@@ -170,6 +170,7 @@ function buildHuts(T, kit, homes, lwDoors=false) {
       const pane=cyl(w,glass,.223,.223,0,.084,22);
       pane.rotation.x=pi/2;
       pane.userData.keep=true;
+      pane.userData.homeWindow=owner;
       pane.castShadow=false;
       pane.position.z=.009;
       mesh(w, new T.TorusGeometry(.233,.047,6,24), bark, 0,0,.037);
@@ -281,4 +282,52 @@ function buildHuts(T, kit, homes, lwDoors=false) {
       basket(hut,-.945,1.95,.905,home.color,false);
     }
   }
+}
+
+// Called only by the overhead viewer, after baking. Reuse all three panes
+// and give just the camera-facing one a soft glow. No scene lights or
+// shadows, and no change to what the LW eyes or obstacle exporter see.
+function makeHomeLights(T,kit,homes) {
+  const panes=new Map(homes.map(home=>[home.id,[]]));
+  kit.scene.traverse(node=>panes.get(node.userData.homeWindow)?.push(node));
+  const dark=new T.MeshBasicMaterial({color:0x394250});
+  const warm=new T.MeshBasicMaterial({color:0xffed91});
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=64;
+  const ctx=canvas.getContext('2d');
+  const gradient=ctx.createRadialGradient(32,32,0,32,32,32);
+  gradient.addColorStop(0,'rgba(255,216,87,.68)');
+  gradient.addColorStop(.4,'rgba(255,170,44,.40)');
+  gradient.addColorStop(1,'rgba(255,147,25,0)');
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,64,64);
+  const map=new T.CanvasTexture(canvas);
+  map.colorSpace=T.SRGBColorSpace;
+  const halo=new T.SpriteMaterial({map,blending:T.AdditiveBlending,depthWrite:false});
+  const point=new T.Vector3();
+  return homes.map(home=>{
+    const windows=panes.get(home.id);
+    const original=windows[0].material;
+    // The camera looks from +Z. Use the actual rotated wall and window
+    // transforms so edited layouts and historical entrances both work.
+    const front=windows.reduce((a,b)=>
+      b.getWorldPosition(point).z>a.getWorldPosition(point).z ? b : a);
+    const glow=new T.Sprite(halo);
+    // Mounted on the pane so the viewer's roof fade hides the glow too.
+    glow.position.y=1.1;
+    glow.scale.set(1.36/front.scale.x,1.36/front.scale.y,1);
+    front.add(glow);
+    let current;
+    const control={
+      get visible(){return current;},
+      set visible(on){
+        if(current===on)return;
+        current=on;
+        glow.visible=on===true;
+        for(const pane of windows)pane.material=on==null ? original : on ? warm : dark;
+      }
+    };
+    control.visible=false;
+    return control;
+  });
 }

@@ -62,6 +62,44 @@ function villagePose(state,phase) {
   return {...part,x:part.x+part.dx*dt,z:part.z+part.dz*dt};
 }
 
+// Visual gestures occupy [t-1,t) of the original action. The outcome and
+// counters below still become public at t. Never mutate a recorded frame.
+function villageActivities({frames,people,cognition}) {
+  return people.map(({actor,pickups,deposits,failures=[]})=>{
+    const byOp=new Map(pickups.map(p=>[p.op,p.kind]));
+    const receipts=new Map();
+    for(const {t,kind} of pickups)receipts.set(t-1,{action:'pickup',item:kind});
+    for(const {t,refs} of deposits){
+      if(!refs.length)continue;
+      const items=new Set(refs.map(op=>byOp.get(op)));
+      receipts.set(t-1,{action:'deposit',item:items.size===1 ? byOp.get(refs[0]) : null});
+    }
+    return {frames,changes:cognition?.[actor]??[],failures,receipts};
+  });
+}
+
+function villageActivity(index,actorIndex,seconds) {
+  const {frames,changes,failures,receipts}=index[actorIndex];
+  const sec=Math.floor(seconds);
+  // Independent of playback order, including backwards scrubbing. At the
+  // terminal pose retain the last state but never start a new gesture.
+  function latest(rows){
+    let lo=0,hi=rows.length;
+    while(lo<hi){
+      const mid=(lo+hi)>>>1;
+      if(rows[mid].sec<=sec)lo=mid+1;
+      else hi=mid;
+    }
+    return rows[lo-1];
+  }
+  const state=latest(changes)?.state??null;
+  const action=frames[sec]?.actions[actorIndex];
+  if(action!=='pickup' && action!=='deposit')return {state,gesture:null};
+  const receipt=receipts.get(sec);
+  const success=receipt?.action===action ? true : sec<latest(failures)?.end ? false : null;
+  return {state,gesture:{phase:seconds-sec,item:success ? receipt.item??null : null,success}};
+}
+
 // Receipts belong to the end of an LW step. Never infer an outcome from
 // the selected action, current position, or initial food on the map.
 function villageOutcomes(people) {

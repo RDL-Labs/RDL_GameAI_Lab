@@ -18,10 +18,13 @@
     document.title='海辺の四軒村 ｜ LW・3D障害物あり';
   }
   const outcomes=villageOutcomes(villageOuting.people);
+  const activities=villageActivities(villageOuting);
+  const highlights=villageHighlights(villageOuting,activities);
   let playingTrial=null;
   let track=villageTrack(villageRecording);
   let end=track.length-1;
-  const fmt=sec=>[Math.floor(sec/60),Math.floor(sec%60)].map(v=>String(v).padStart(2,'0')).join(':');
+  const fmt=sec=>(sec>=3600?Math.floor(sec/3600)+':':'')+
+    [Math.floor(sec/60)%60,Math.floor(sec%60)].map(v=>String(v).padStart(2,'0')).join(':');
   let renderer;
   try {
     renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
@@ -31,6 +34,9 @@
   }
   const {scene,homes,sky,sun,fill,ember,kit,landscape,cabins,updateProps,shade,people}=
     createVillageStage(T,renderer,null,null,villageOuting.layout);
+  const lamps=makeHomeLights(T,kit,homes);
+  const outdoors=[];
+  const occupied=homes.map(()=>false),awake=homes.map(()=>false);
   const camera=new T.OrthographicCamera(-10,10,6,-6,.1,160);
   // Fit the full plot once. Panning should not move the zoom level.
   const sites=kit.customLayout ? Object.values(kit.sites) : [];
@@ -51,6 +57,10 @@
 
   let replay=false,paused=false,elapsed=0,cursor=0,rate=1;
   let follow=-1,panel='',night=false;
+  let reelIndex=-1,shot=null,cover=false;
+  const longDay=!!villageOuting.cognition;
+  const nightStart=villageOuting.nightStart??Infinity;
+  if(longDay)titles.outing='四軒村の一日';
   let focusedEncounter=null;
   let centerX=0,centerZ=0,zoom=1,tilt=.619;
   const v=new T.Vector3();
@@ -62,6 +72,8 @@
     if(visitor.active&&trackVisitor){
       centerX=visitor.position.x;
       centerZ=visitor.position.z;
+    } else if(shot?.view==='door'){
+      centerX=homes[shot.i].x;centerZ=homes[shot.i].z;
     } else if(follow>=0){
       const p=people[follow].root.position;
       centerX=p.x;centerZ=p.z;
@@ -77,10 +89,15 @@
     if(kit.customLayout && follow<0 && !visitor.active){
       w=Math.max(w,2*Math.max(extentX+2.7,aspect*(extentZ*Math.sin(tilt)+4))/zoom);
     }
+    if(shot?.view==='reach')w=Math.max(3.4,aspect*3.55);
+    if(shot?.view==='door')w=Math.max(8,aspect*7);
+    if(shot?.i===-1)w=2*Math.max(extentX+3.1,aspect*(extentZ*Math.sin(tilt)+4.4));
     camera.right=w/2;camera.left=-w/2;
     camera.top=w/(2*aspect);camera.bottom=-camera.top;
-    const height=.74;
-    camera.position.set(centerX,height+50*Math.sin(tilt),centerZ+50*Math.cos(tilt));
+    const height=shot?.view==='door'?1.25:.74;
+    const orbit=shot?.view==='reach'?track[Math.floor(shot.cover)][shot.i].angle+shot.orbit:0;
+    camera.position.set(centerX+50*Math.cos(tilt)*Math.sin(orbit),
+      height+50*Math.sin(tilt),centerZ+50*Math.cos(tilt)*Math.cos(orbit));
     camera.lookAt(centerX,height,centerZ);
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
   }
@@ -106,22 +123,40 @@
   function poseActors() {
     const step=Math.floor(cursor);
     const poses=replay ? track[step] : tableau(elapsed);
+    const outing=playingTrial==='outing';
+    const inVillage=outing && !!villageOuting.layout;
+    outdoors.length=0;
+    occupied.fill(false);awake.fill(false);
     people.forEach((p,i)=>{
       const state=replay ? villagePose(poses[i],cursor-step) : poses[i];
+      const activity=outing?villageActivity(activities,i,cursor):null;
       const {x,z}=state;
       p.root.position.set(x,0,z);
+      const indoor=inVillage?homes.findIndex(home=>villageInterior(x,z,home)):-1;
+      p.root.visible=p.shadow.visible=indoor<0;
+      if(indoor>=0){
+        occupied[indoor]=true;
+        const asleep=activity.state==='sleeping';
+        if(!asleep)awake[indoor]=true;
+        p.action=asleep?'就寝中':indoor===i?'在宅中':homes[indoor].id+'宅に滞在中';
+        return; // No pose, hand props, shadow or marker inside the house.
+      }
+      outdoors.push(p);
       p.root.rotation.y=state.angle;
       p.root.scale.setScalar(replay?1:1.29);
       p.shadow.position.set(x+.06,.016,z+.02);
       p.action=state.action==null?'記録終了':labels[state.action]||state.action;
       if(villageOuting.geometry_sha && replay && state.action==='walk' && state.speed===0)
         p.action='歩く（停止中）';
-      p.animate(replay?cursor:elapsed,state.speed,state.action,follow===i);
+      if(activity?.state==='sleeping')p.action='睡眠中';
+      if(state.action==='pickup'&&activity?.gesture?.item)p.action=activity.gesture.item+'を採取';
+      p.animate(replay?cursor:elapsed,state.speed,state.action,follow===i,activity?.gesture);
     });
     // Fade the illustration when the roof would cover a resident.
     cabins.forEach((hut,i)=>{
       const home=homes[i];
-      const fade=(replay?people:visitor.active?travelParty:[]).some(({root:{position:p}})=>
+      lamps[i].visible=inVillage&&longDay?awake[i]:null;
+      const fade=shot?.view!=='door' && !occupied[i] && (replay?outdoors:visitor.active?travelParty:[]).some(({root:{position:p}})=>
         Math.abs(p.x-home.x)<2.22 && p.z-home.z<1.45 && p.z-home.z> -3.6);
       if(hut.material.transparent!==fade){
         hut.material.transparent=fade;hut.material.opacity=fade?.11:1;
@@ -135,8 +170,8 @@
     if(!$('speech').hidden)pin($('speech'),-1.37,2.29+Math.sin(elapsed*2.7)*.048,.67);
     people.forEach((p,i)=>{
       const pos=p.root.position;
-      p.name.hidden=!replay;
-      if(replay){
+      p.name.hidden=!replay || !p.root.visible || !!shot;
+      if(!p.name.hidden){
         p.name.textContent=p.home.id;
         pin(p.name,pos.x,1.85+.4*Math.tan(tilt),pos.z);
       }
@@ -145,7 +180,7 @@
     if(focusedEncounter && Math.floor(cursor)!==focusedEncounter.sec)watch(-1);
     if(follow>=0){
       const action=people[follow].action;
-      const choice=playingTrial==='outing' && track[Math.floor(cursor)][follow].active;
+      const choice=people[follow].root.visible && playingTrial==='outing' && track[Math.floor(cursor)][follow].active;
       $('watch').firstElementChild.textContent='住人 '+homes[follow].id+'　'+(choice?'選択・':'')+action;
     }
     if(playingTrial==='outing')showProgress();
@@ -187,14 +222,18 @@
     $('trial').value='outing';notebook('outcomes');setPanel('book');
   };
   function render(){
+    if(playingTrial==='outing' && longDay){
+      const dark=cursor>=nightStart;
+      if(night!==dark)lighting(dark);
+    }
     poseActors();
     frameCamera();
-    landscape(elapsed,night,replay?people:visitor.active?travelParty:null,tilt);updateProps(elapsed);
+    landscape(elapsed,night,replay?outdoors:visitor.active?travelParty:null,tilt);updateProps(elapsed);
     ember.intensity=(night?8:2.9)*(1+.12*Math.sin(9*elapsed)+.1*Math.cos(14*elapsed));
     renderer.render(scene,camera);
     // Only LW controls the path. In the recording, render figures over
     // decorative trees and props so observers never lose a tracked resident.
-    if(replay||visitor.active){
+    if((replay&&outdoors.length)||visitor.active){
       const bg=scene.background;
       scene.background=null;
       renderer.autoClear=false;
@@ -214,8 +253,11 @@
     if(!paused){
       elapsed+=delta;
       if(replay) {
-        cursor=Math.min(end,cursor+rate*delta);
-        if(cursor===end)setPaused(true);
+        cursor=Math.min(end,cursor+(shot?shot.speed:rate)*delta);
+        if(shot&&cursor>=shot.end){
+          if(reelIndex+1<highlights.length)openScene(reelIndex+1,true);
+          else {cursor=shot.end;setPaused(true);}
+        }else if(cursor===end)setPaused(true);
       }
     }
     if(!paused||dirty){
@@ -227,6 +269,47 @@
   }
 
 
+  function sceneCaption(){
+    if(!shot)return;
+    const label=paused?(cursor>=shot.end?'もう一度':'再生'):'一時停止';
+    $('playScene').firstElementChild.textContent=(reelIndex+1)+' / '+highlights.length+
+      '　'+shot.speed+'×　'+(paused?'▶ ':'Ⅱ ')+label;
+    $('playScene').lastElementChild.textContent=shot.title;
+  }
+  function openScene(i,play=false){
+    reelIndex=(i+highlights.length)%highlights.length;
+    shot=highlights[reelIndex];
+    document.body.classList.add('scenes');
+    $('reel').hidden=false;
+    setPanel('');
+    watch(shot.i);
+    centerX=centerZ=0;
+    tilt=shot.view==='reach'?.39:shot.view==='door'?.55:.65;
+    cover=!play;
+    cursor=cover?shot.cover:shot.start;
+    last=0;
+    setPaused(!play);
+  }
+  function closeScene(){
+    if(!shot)return;
+    shot=null;reelIndex=-1;cover=false;
+    $('reel').hidden=true;
+    document.body.classList.remove('scenes');
+    reset();setPaused(true);
+  }
+  function togglePlayback(){
+    if(shot&&paused){
+      if(cursor>=shot.end){openScene(0,true);return;}
+      if(cover){cursor=shot.start;cover=false;}
+    }
+    setPaused(!paused);
+  }
+  $('highlights').onclick=()=>openScene(0,true);
+  $('backScene').onclick=()=>openScene(reelIndex-1,true);
+  $('nextScene').onclick=()=>openScene(reelIndex+1,true);
+  $('closeScene').onclick=closeScene;
+  $('playScene').onclick=togglePlayback;
+
   function setPaused(value) {
     if(!value && replay && cursor===end) cursor=0;
     paused=value;
@@ -234,6 +317,7 @@
     const title=paused?'再生':'一時停止';
     $('pause').title=title+'（スペース）';
     $('pause').setAttribute('aria-label',title);
+    sceneCaption();
     dirty=true;
   }
   function setPanel(tab) {
@@ -270,11 +354,13 @@
     dirty=true;
   }
   function switchMode(value){
+    closeScene();
     if(visitor.active)leaveField();
     replay=value;
     playingTrial=replay?$('trial').value:null;
     const outing=playingTrial==='outing';
     $('harvest').hidden=!outing;
+    $('highlights').hidden=!outing||!highlights.length;
     progressKey='';
     track=villageTrack(records[$('trial').value],outing?villageOuting.finalPositions:null);
     end=track.length-1;
@@ -331,14 +417,14 @@
     btn.onclick=()=>visit(i);
     $('places').append(btn);
   });
-  $('clock').onclick=()=>{if(replay){cursor=0;dirty=true;}else lighting(!night);};
-  $('pause').onclick=()=>setPaused(!paused);
+  $('clock').onclick=()=>{if(replay){closeScene();cursor=0;dirty=true;}else lighting(!night);};
+  $('pause').onclick=togglePlayback;
   $('reset').onclick=$('center').onclick=reset;
   $('watch').querySelector('button').onclick=reset;
   $('close').onclick=()=>setPanel('');
   $('seek').oninput=()=>{cursor=Number($('seek').value);setPaused(true);};
   $('speed').onclick=()=>{
-    rate=rate===4?1:rate*2;
+    rate=rate===4?.5:rate*2;
     $('speed').textContent=rate+'×';
   };
   for(const button of document.querySelectorAll('[data-tab]')){
@@ -364,7 +450,7 @@
       villageOuting.geometry_sha?
       '食料に関わる行動の選択と、歩行を選んでも位置が変わらなかった区間です。時刻を押すとその場面へ移ります。':
       '拾う・食べる・荷下ろし・渡すを選んだ時刻です。実際に完了したかは選択だけでは分かりません。';
-    function entry(sec,i,description,j,note){
+    function entry(sec,i,description,j,note,preview=false){
       const btn=document.createElement('button');
       const time=document.createElement('time');
       time.textContent=fmt(sec);
@@ -377,8 +463,13 @@
       btn.append(time,label);
       btn.onclick=()=>{
         switchMode(true);
-        cursor=sec;syncClock();setPaused(true);setPanel('');
+        cursor=preview?sec-1:sec;syncClock();setPaused(true);setPanel('');
         watch(i);
+        if(preview){
+          rate=.5;$('speed').textContent='0.5×';
+          zoom=innerWidth<700?2.45:4;
+          tilt=.47;setPaused(false);
+        }
         if(j!=null){
           watch(-1);
           focusedEncounter={sec};
@@ -392,8 +483,9 @@
       $('events').append(btn);
     }
     if(tab==='outcomes'){
-      for(const {sec,i,text,sources} of outcomes)
-        entry(sec,i,homes[i].id+'　'+text,null,sources&&'採取 '+sources.map(p=>fmt(p.t)).join('・'));
+      for(const {sec,i,text,sources,kind} of outcomes)
+        entry(sec,i,homes[i].id+'　'+text,null,sources&&'採取 '+sources.map(p=>fmt(p.t)).join('・'),
+          kind==='pickup'||kind==='deposit');
     } else if(tab==='meet') {
       for(const {sec,i,j} of villageEncounters(frames))
         entry(sec,i,homes[i].id+' と '+homes[j].id+' が互いに視認',j);
@@ -529,6 +621,7 @@
   };
   const magnify=factor=>{zoom=clamp(zoom*factor,.61,4);dirty=true;};
   canvas.onpointerdown=e=>{
+    if(shot)return;
     canvas.setPointerCapture(e.pointerId);
     touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
     moved=touches.size>1;
@@ -553,14 +646,22 @@
     dirty=true;
   };
   canvas.onpointerup=e=>{
+    if(shot)return;
     touches.delete(e.pointerId);
     if(!moved)pick(e.clientX,e.clientY);
   };
   canvas.onpointercancel=e=>touches.delete(e.pointerId);
-  canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0013));};
+  canvas.onwheel=e=>{e.preventDefault();if(!shot)magnify(Math.exp(-e.deltaY*.0013));};
   addEventListener('blur',()=>visitor.clear());
   addEventListener('keyup',e=>visitor.release(e.code));
   addEventListener('keydown',e=>{
+    if(shot){
+      if(e.key==='Escape')closeScene();
+      if(e.key==='ArrowLeft')openScene(reelIndex-1,true);
+      if(e.key==='ArrowRight')openScene(reelIndex+1,true);
+      if(e.code==='Space'){e.preventDefault();togglePlayback();}
+      return;
+    }
     if(e.key==='Escape'){if(panel)setPanel('');else reset();}
     if(e.target.tagName==='SELECT')return;
     if(/^[1-4]$/.test(e.key)){watch(Number(e.key)-1);return;}
@@ -568,7 +669,7 @@
     if(!panel && !e.ctrlKey && !e.altKey && !e.metaKey && visitor.press(e.code)){
       trackVisitor=true;e.preventDefault();setPaused(false);return;
     }
-    if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();setPaused(!paused);}
+    if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();togglePlayback();}
     if(e.code==='KeyR')reset();
     if(e.key==='+'||e.key==='=')magnify(1.2);
     if(e.key==='-')magnify(1/1.2);
@@ -576,11 +677,13 @@
   addEventListener('resize',()=>{resize();dirty=true;});
   document.addEventListener('visibilitychange',()=>last=0);
   resize();
-  if(location.hash==='#outing' || document.body.dataset.start==='outing'){
+  const startReel=location.hash==='#highlights'||(document.body.dataset.start==='highlights'&&!location.hash);
+  if(location.hash==='#outing' || document.body.dataset.start==='outing'||startReel){
     $('trial').value='outing';notebook('outcomes');
     switchMode(true);
     if(!kit.customLayout)watch(1);
     setPaused(true);
+    if(startReel&&highlights.length)openScene(0);
   }
   requestAnimationFrame(loop);
 })();

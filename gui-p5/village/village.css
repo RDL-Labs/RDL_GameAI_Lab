@@ -107,6 +107,24 @@ p{margin:8px 0 12px;color:#835738;font-size:.88rem}
 #location small{color:#89603c;font-weight:600}
 #steps{top:var(--pad);left:50%;transform:translateX(-50%);height:42px}
 #steps button{border:none;background:transparent;box-shadow:none;height:40px;padding:0 8px}
+#highlights{width:auto;padding:0 1em;background:#37684e;color:var(--paper);font-size:14px}
+#reel{position:fixed;bottom:var(--pad);left:50%;transform:translateX(-50%);display:flex;
+  align-items:center;gap:6px;max-width:calc(100% - 16px)}
+#reel button{height:40px;min-width:40px;font-size:24px}
+#reel #playScene{height:66px;flex-direction:column;padding:4px 22px;white-space:nowrap;
+  border-radius:22px;min-width:216px;font-size:16px}
+#reel small{font-size:12px;color:#386449;letter-spacing:.04em}
+#reel #closeScene{font-size:20px}
+body.scenes :is(#highlights,#modeBar,#watch,#harvest,nav,#outside,#reset){display:none}
+body.scenes #clock{font-size:16px;height:40px}
+@media(max-width:540px){
+  #reel{gap:4px}
+  #reel button{min-width:34px;height:34px}
+  #reel #playScene{height:58px;font-size:14px;padding:4px 10px;min-width:177px}
+  #reel small{font-size:11px}
+  .replay #outside{display:none}
+  #highlights{font-size:12px;padding:0 .65em}
+}
 #previous,#next{width:38px;font-size:1.65rem}
 body.walking #modeBar{display:none}
 #places{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
@@ -123,3 +141,4 @@ body.walking #modeBar{display:none}
   #chart{max-height:30dvh;object-fit:contain}
 }
 @media(max-width:360px){#clock svg{display:none}.tools{gap:4px}#location{max-width:calc(100vw - 170px)}}
+@media(max-width:410px){body.replay:not(.scenes) #day{display:none}}

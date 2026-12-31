@@ -7,6 +7,8 @@ const directory = path.join(__dirname, '../../outputs');
 const isEyes = process.argv.includes('--eyes');
 const isOuting = process.argv.includes('--outing');
 const obstacles = process.argv.indexOf('--obstacles');
+const highlights = process.argv.includes('--highlights');
+if (highlights && obstacles<0) throw Error('Use --obstacles recording.json --highlights');
 if ([isEyes, isOuting, obstacles >= 0].filter(Boolean).length > 1)
   throw Error('Choose --eyes, --outing or --obstacles');
 let outingScript;
@@ -17,6 +19,14 @@ if (obstacles >= 0) {
   const input = process.argv[obstacles+1] ?? path.join(directory, 'village-obstacles/connected.json');
   if (!/\.json$/i.test(input)) throw Error('Expected --obstacles [path/to/connected.json]');
   const outing = extractObstacles(JSON.parse(fs.readFileSync(input, 'utf8')));
+  const timing=path.join(path.dirname(input),'timing.json');
+  if(outing.cognition && fs.existsSync(timing)){
+    const c=JSON.parse(fs.readFileSync(timing,'utf8')).conditions;
+    const start=c?.phase_boundaries_us?.[2]/1e6;
+    if(c?.geometry_sha===outing.geometry_sha && c.source_sha===outing.source_sha &&
+       c.day_us===outing.frames.length*1e6 && start>0 && start<outing.frames.length)
+      outing.nightStart=start;
+  }
   const geometry = path.join(path.dirname(input), 'geometry.json');
   if (fs.existsSync(geometry)) {
     const bytes = fs.readFileSync(geometry);
@@ -40,11 +50,12 @@ if (obstacles >= 0) {
   }
   // Keep embedded JSON out of the HTML parser, including strings in trial data.
   outingScript = 'const villageOuting = ' + JSON.stringify(outing).replace(/</g, '\\u003c') + ';';
-  output = path.resolve(input.replace(/\.json$/i, '.html'));
+  output = path.resolve(input.replace(/\.json$/i, highlights ? '-scenes.html' : '.html'));
 }
 const css = isEyes ? 'eyes.css' : 'village.css';
 const html = read(isEyes ? 'eyes.html' : 'index.html')
-  .replace('<body>', isOuting || outingScript ? '<body data-start="outing">' : '<body>')
+  .replace('<body>', highlights ? '<body data-start="highlights">' :
+    isOuting || outingScript ? '<body data-start="outing">' : '<body>')
   .replace('<link rel="stylesheet" href="' + css + '">', () => '<style>\n' + read(css) + '</style>')
   .replace(/<script src="([^"]+)"><\/script>/g, (_, file) => {
     const license = file === 'vendor/three.min.js' ? '/*\n' + read('vendor/LICENSE') + '*/\n' : '';

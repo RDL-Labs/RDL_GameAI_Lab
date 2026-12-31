@@ -53,6 +53,33 @@ function extractObstacles(raw) {
   // Full-day RGBD recordings include cognitive state changes for all actors.
   // Keep the 600-second contract for the original obstacle recordings.
   const recording = {...extractRecording(raw, raw.cognition ? 17280 : 600), geometry_sha: raw.geometry_sha};
+  // Keep actual state transitions, not one copy of the state per frame.
+  // A resident can be inactive outside. This is not an indoor flag.
+  if (raw.cognition) {
+    recording.cognition = {};
+    for (const {actor} of recording.people) {
+      const changes = raw.cognition[actor];
+      assert.equal(changes[0].sec, 0);
+      recording.cognition[actor] = changes.map(({sec, state}, k) => {
+        assert.ok(Number.isInteger(sec) && sec < raw.seconds && (!k || changes[k-1].sec < sec));
+        assert.equal(typeof state, "string");
+        return {sec, state};
+      });
+    }
+  }
+  // Successful transfers already have receipts in people. Compact consecutive
+  // explicit failures, never infer failure from an absent or older record.
+  for (const {actor, sec, action, status} of raw.storage ?? []) {
+    if (!(action === "pickup" && status === "not_found" ||
+          action === "deposit" && status === "unavailable")) continue;
+    const i = recording.people.findIndex(p => p.actor === actor);
+    assert.equal(recording.frames[sec]?.actions[i], action);
+    const failures = recording.people[i].failures ??= [];
+    const last = failures.at(-1);
+    assert.ok(!last || sec >= last.end);
+    if (last?.end === sec) last.end++;
+    else failures.push({sec, end:sec+1});
+  }
   if (Object.hasOwn(raw, "layout")) {
     const {villageLayout} = require("./layout.js");
     assert.ok(raw.layout, "Missing obstacle recording layout");
