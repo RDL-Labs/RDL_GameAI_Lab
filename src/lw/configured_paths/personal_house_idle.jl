@@ -80,7 +80,7 @@ function configured_house_plan!(state,house,position,yaw,now,day_us,rows;
     sn,cs=sincosd(yaw);forward=dx*sn+dz*cs;right=dx*cs-dz*sn
     target=D("forward"=>forward,"right"=>right,"distance"=>distance)
     focus=entry_context!==nothing && distance-house.radius<=RHO_DEFAULT_CLEARANCE ?
-        configured_house_focus(entry_context,target,house.radius,position,yaw) : nothing
+        configured_house_focus(entry_context,target,house.radius,position,yaw;house_id=get(house,:id,nothing)) : nothing
     opening=focus===nothing ? nothing : focus.choice
     if opening===nothing
         viable=filter(r->r["cost"]!==nothing && r["clear"],rows)
@@ -100,6 +100,9 @@ function configured_house_plan!(state,house,position,yaw,now,day_us,rows;
         plan["entry_focus"]=(;distance,count=focus.count,rays=length(focus.view["samples"]),
             opening=opening===nothing ? nothing : opening.candidate,
             score=opening===nothing ? nothing : opening.field.expected)
+        if focus.recall!==nothing
+            plan["entry_focus"]=merge(plan["entry_focus"],(recall=focus.recall,))
+        end
         if opening!==nothing
             plan["approach_angle"]=opening.candidate.angle
             plan["approach_span"]=RDLBody.BODY_ACTION.walk_distance*(1-entry_context.world.bodies[entry_context.actor].damage)

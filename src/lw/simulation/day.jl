@@ -26,6 +26,7 @@ include(joinpath(@__DIR__, "../configured_paths/daily_delivery.jl"))
 include(joinpath(@__DIR__, "../configured_paths/post_return_idle.jl"))
 include(joinpath(@__DIR__, "../configured_paths/personal_house_idle.jl"))
 include(joinpath(@__DIR__, "../configured_paths/house_entry.jl"))
+include(joinpath(@__DIR__, "../configured_paths/house_lesson.jl"))
 include(joinpath(@__DIR__, "../perception/entry_depth.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_meeting.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_consensus_meeting.jl"))
@@ -462,6 +463,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     check(house_entry_enabled isa Bool && (!house_entry_enabled ||
         (village_layers!==nothing && house_idle_enabled && ground_perception && ground_continuity &&
          goal_arrival_enabled && rho_profile!="off")),"house_entry_requires_local_village_and_rho")
+    house_lesson_actors=configured_house_lesson_roster(spec,house_entry_enabled)
     check(!get(spec,:rho_box_boundaries,false) || (goal_arrival_enabled && ground_continuity && rho_profile!="off"),"rho_boxes_require_goal_arrival_structure_and_rho")
     check(!goal_arrival_enabled || mb_simulation,"goal_arrival_requires_mb")
     goal_arrival_enabled && foreach(a->(mb_maps[a]["goal_arrival"]=D(g=>goal_arrival_state() for g in ("home","food"))),IDS)
@@ -798,6 +800,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         day_us=clock.day_us,seed=choice_seed)
     incidental_items!==nothing && configured_symbol_requested_runtime_setup!(processing_teacher,incidental_items,
         symbol_requested_enabled;seed=choice_seed)
+    for learner in house_lesson_actors
+        configured_house_lesson!(mb_maps[learner],house_by_actor[learner],w,base_resistance_at,high_objects,high,clock.day_us)
+    end
     camp_radius=maximum([1.25;[hypot(h.x-spec.home[1],h.z-spec.home[2])+h.radius for h in values(house_by_actor)]])
     camp_inside(a)=hypot(w.positions[a][1]-spec.home[1],w.positions[a][2]-spec.home[2])<=camp_radius
     predictability_diagnostics && predictability_activity_attach!(storage_stats,w.positions,spec.home,camp_radius)
@@ -1658,6 +1663,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     (get(house_trade_gate,"day",-1)==div(now,clock.day_us) && get(house_trade_gate,"ready",false))
                 opportunity_home=camp_opportunity && incidental_items[a]["trade_opportunity"]["ready_home"]
                 entry_context=house_entry_enabled ? (world=w,actor=a,ground=base_resistance_at,resistance=resistance_at,
+                    entry_memory=get(mb_maps[a],"house_entry_memory",nothing),
                     objects=high_objects,window=local_windows===nothing ? nothing : local_windows[a],
                     source=lateral_views[a]["source"],illumination=visual_illumination,lighting=local_lighting) : nothing
                 camp_break=configured_camp_break!(mb_maps[a],house_by_actor[a],spec.home,w.positions[a],yaw[a],

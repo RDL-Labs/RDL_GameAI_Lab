@@ -125,7 +125,7 @@ if(process.argv.includes('--check'))assert.equal(fs.readFileSync(reportFile,'utf
 else fs.writeFileSync(reportFile,json);
 console.log('PASS same initial poses, baseline replay, movement, visibility, results');
 
-if(process.argv.includes('--entry')){
+if(process.argv.includes('--entry') || process.argv.includes('--lesson')){
   const compare=name=>{
     const raw=JSON.parse(read(name+'.json'));
     const views=JSON.parse(read(name+'-views.json'));
@@ -170,11 +170,74 @@ if(process.argv.includes('--entry')){
     return {firstChangeA:firstChange<0?null:firstChange,people,impacts:audit.impacts,
       crossed:audit.travel.crossed,steps:focus.map(({actor,sec,entry,clear})=>({actor,sec,...entry,clear}))};
   };
-  const result={source_sha,geometry_sha,seed:connected.seed,seconds:connected.seconds,
-    before:compare('connected'),onlyA:compare('entry-a'),all:compare('entry')};
-  const output=path.join(__dirname,'entry_comparison.json');
-  const data=JSON.stringify(result,null,2)+'\n';
-  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(output,'utf8').replaceAll('\r\n','\n'),data);
-  else fs.writeFileSync(output,data);
-  console.log('PASS focus, pre-approach replay, executed paths and arrivals');
+  if(process.argv.includes('--lesson')){
+    const {training,...trial}=JSON.parse(read('lesson-a.json'));
+    const reference=JSON.parse(read('entry-a.json'));
+    // No divergence in the recorded four-person movement of this fixture.
+    // Score/recall changes live in the separate observation log.
+    assert.deepEqual(trial,reference);
+    assert.equal(training.lesson.status,'complete');
+    assert.equal(training.memory.owner,'npc_a');
+    assert.equal(training.memory.passages,2);
+    const after=compare('lesson-a'), before=compare('entry-a');
+    assert.deepEqual(after.people,before.people);
+    const resident=after.people[0];
+    assert.equal(trial.trial[resident.arrival].actions[0],'rest');
+    assert(trial.trial.slice(resident.arrival+1).every(f=>f.actions[0]==='inactive'));
+    const withoutScores=rows=>rows.map(({entry,...r})=>{
+      if(!entry)return r;
+      const {score,recall,...other}=entry;
+      return {...r,entry:other};
+    });
+    assert.deepEqual(withoutScores(JSON.parse(read('lesson-a-views.json'))),
+      withoutScores(JSON.parse(read('entry-a-views.json'))));
+    const observations=after.steps.map((step,i)=>{
+      const {actor,sec,recall,score,opening,final}=step;
+      assert.equal(actor,'npc_a');
+      const observationOnly=before.steps[i].score;
+      if(opening){
+        assert(recall.weight>0 && recall.H===0);
+        assert.notEqual(score,observationOnly);
+      }
+      return {sec,openingAim:opening?.aim??null,recall,observationOnly,score,final};
+    });
+    assert.equal(observations.filter(step=>step.recall).length,3);
+    // Geometry is available only to this offline audit. Check the actual
+    // path crossed between the two ends of A's wall on its way inside.
+    const {house,door,wall}=require('./house_a_geometry.cjs');
+    const {dx,dz}=training.memory.mouth;
+    const midpointErrorLW=Math.hypot(house[0]+dx-door[0],house[1]+dz-door[1]);
+    const jamb=wall(4);
+    const halfWidth=Math.hypot(jamb.x-door[0],jamb.z-door[1]);
+    const side=([x,z])=>(x-door[0])*(door[0]-house[0])+(z-door[1])*(door[1]-house[1]);
+    const crossings=[];
+    for(let sec=resident.unloadedAt;sec<resident.arrival;sec++){
+      const path=trial.resolved[sec].paths[0];
+      for(let k=1;k<path.length;k++){
+        const p=path[k-1],q=path[k];
+        if(side(p)<=0 || side(q)>0)continue;
+        const fraction=side(p)/(side(p)-side(q));
+        const [x,z]=p.map((v,i)=>v+fraction*(q[i]-v));
+        const offsetLW=Math.hypot(x-door[0],z-door[1]);
+        if(offsetLW+margin+jamb.radius<halfWidth)crossings.push({sec,offsetLW});
+      }
+    }
+    assert.equal(crossings.length,1);
+    const summary={source_sha,geometry_sha,seed:trial.seed,seconds:trial.seconds,
+      training,resident,obstacleCrossings:after.crossed,midpointErrorLW,entrance:crossings[0],observations};
+    const file=path.join(__dirname,'lesson_comparison.json');
+    const encoded=JSON.stringify(summary,null,2)+'\n';
+    if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n'),encoded);
+    else fs.writeFileSync(file,encoded);
+    console.log('PASS guided and independent entries, live recall, matched control trajectory and arrival');
+  }
+  if(process.argv.includes('--entry')){
+    const result={source_sha,geometry_sha,seed:connected.seed,seconds:connected.seconds,
+      before:compare('connected'),onlyA:compare('entry-a'),all:compare('entry')};
+    const output=path.join(__dirname,'entry_comparison.json');
+    const data=JSON.stringify(result,null,2)+'\n';
+    if(process.argv.includes('--check'))assert.equal(fs.readFileSync(output,'utf8').replaceAll('\r\n','\n'),data);
+    else fs.writeFileSync(output,data);
+    console.log('PASS focus, pre-approach replay, executed paths and arrivals');
+  }
 }

@@ -27,6 +27,9 @@ end
 function load_contact_probe()
     load_gradient_probe(("sections=harvest_sleep ? Dict"=>
         """if hasproperty(Main.outing[], :observe_geometry)
+            if sec==0 && hasproperty(Main.outing[].observe_geometry,:lesson)
+                Main.outing[].observe_geometry.lesson(mb_maps)
+            end
             Main.outing[].observe_geometry.view(sec,w,yaw,high,food,stock,moves,social_views,homes,
                 base_resistance_at,visual_illumination,local_lighting,skyline_mode)
         end

@@ -2,7 +2,7 @@ include("run.jl")
 
 # Always start from the original input. The control must reproduce the two
 # previous files; write the focused run separately so they remain usable.
-function run_entry(source;control=false,focus_actor=nothing)
+function run_entry(source;control=false,focus_actor=nothing,lesson=false,verify=false)
     base=JSON3.read(read(source))
     geometry_file=joinpath(VILLAGE_OUTPUT,"geometry.json")
     geometry=JSON3.read(read(geometry_file))
@@ -11,6 +11,8 @@ function run_entry(source;control=false,focus_actor=nothing)
     @assert source_sha==gradient_reference.source_sha==SPACE_REFERENCE.source_sha
     seed,mode,seconds=VILLAGE_SEED,VILLAGE_MODE,VILLAGE_SECONDS
     scene=merge(NamedTuple(base.scene),(village_geometry=geometry,house_entry_focus=!control))
+    @assert !lesson || (!control && focus_actor=="npc_a")
+    lesson && (scene=merge(scene,(house_lesson_actors=[focus_actor],)))
     records=NamedTuple[]
     observer=geometry_observer(base.scene,records,false)
     # Step is called after all residents have selected and after peer steering.
@@ -23,19 +25,35 @@ function run_entry(source;control=false,focus_actor=nothing)
             rho=get(plan,"rho_profile",nothing),final=get(plan,"approach_angle",LW.ANGLES[plan["direction"]+1])))
         records[i]=merge(records[i],(;entry))
     end
-    name=control ? "connected" : focus_actor===nothing ? "entry" : "entry-a"
+    training=Ref{Any}(nothing)
+    function record_lesson(maps)
+        @assert [a for a in LW.IDS if haskey(maps[a],"house_entry_memory")]==[focus_actor]
+        taught=maps[focus_actor]
+        training[]=deepcopy((lesson=taught["house_lesson"],memory=taught["house_entry_memory"]))
+        @assert training[].lesson["status"]=="complete"
+        println(training[])
+        flush(stdout)
+    end
+    name=control ? "connected" : lesson ? "lesson-a" : focus_actor===nothing ? "entry" : "entry-a"
     println((;seed,mode,seconds,source_sha,geometry_sha,actors=LW.IDS,condition=name,focus_actor,
         house_entry_focus=!control,known_house_center=true,known_entrance=false,doors=true,
         focus_margin=LW.RHO_DEFAULT_CLEARANCE,rays=length(LW.HOUSE_ENTRY_ANGLES),
-        deer=false,trade=false,training=false,body_contact=true,pain=true,relative=true,method_H=true))
+        deer=false,trade=false,training=false,house_lesson_actors=get(scene,:house_lesson_actors,()),
+        pretrial_daylight=lesson,body_contact=true,pain=true,relative=true,method_H=true))
     flush(stdout)
+    probe=merge(observer,(;step=record_step,focus_actor))
+    lesson && (probe=merge(probe,(lesson=record_lesson,)))
     elapsed=@elapsed sample=trust_outing((;scene,base.clock,base.config),seed,mode,seconds;
-        observe_geometry=merge(observer,(;step=record_step,focus_actor)))
+        observe_geometry=probe)
     raw=(;source_sha,seed,mode,seconds,sample...,geometry_sha)
+    if lesson
+        @assert training[]!==nothing
+        raw=merge(raw,(;training=training[]))
+    end
     for (suffix,data) in ((".json",raw),("-views.json",records))
         encoded=JSON3.write(data)*"\n"
-        if control
-            @assert encoded==read(joinpath(VILLAGE_OUTPUT,"connected"*suffix),String)
+        if control || verify
+            @assert encoded==read(joinpath(VILLAGE_OUTPUT,name*suffix),String)
         else
             write(joinpath(VILLAGE_OUTPUT,name*suffix),encoded)
         end
@@ -45,7 +63,12 @@ function run_entry(source;control=false,focus_actor=nothing)
     flush(stdout)
 end
 if abspath(PROGRAM_FILE)==@__FILE__
-    run_entry(ARGS[1];focus_actor="npc_a")
+    if "--lesson" in ARGS
+        run_entry(ARGS[1];focus_actor="npc_a",lesson=true)
+        "--verify-entry" in ARGS && run_entry(ARGS[1];focus_actor="npc_a",verify=true)
+    else
+        run_entry(ARGS[1];focus_actor="npc_a",verify="--verify-entry" in ARGS)
+    end
     "--all" in ARGS && run_entry(ARGS[1])
     "--check-control" in ARGS && run_entry(ARGS[1];control=true)
 end

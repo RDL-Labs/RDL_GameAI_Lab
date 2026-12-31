@@ -1,0 +1,121 @@
+{
+  "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+  "geometry_sha": "52d45f3e1ab23696e95088758dcd1735d8d69cc882c4c9e42de6e6adb45a3e06",
+  "seed": 20261009,
+  "seconds": 600,
+  "training": {
+    "lesson": {
+      "observations": [
+        {
+          "stage": "guided",
+          "distance": 2.4,
+          "lo": -7.5,
+          "hi": 7.5,
+          "trace": {
+            "dx": 0.6187104854329597,
+            "dz": -0.3639473435248662
+          }
+        },
+        {
+          "stage": "solo",
+          "distance": 1.8999999999999988,
+          "lo": -12.5,
+          "hi": 12.5,
+          "trace": {
+            "dx": 0.6295471491346925,
+            "dz": -0.3703218513836396
+          }
+        }
+      ],
+      "teacher": "teacher_robot",
+      "status": "complete",
+      "exit": 3,
+      "guided": 4,
+      "practice": 3
+    },
+    "memory": {
+      "H": 0,
+      "owner": "npc_a",
+      "rested": true,
+      "passages": 2,
+      "mouth": {
+        "dx": 0.6241288172838261,
+        "dz": -0.3671345974542529
+      },
+      "taught": {
+        "camp": true,
+        "shelter": true,
+        "sleep": true,
+        "storage_owner": "npc_a"
+      },
+      "house": "house:npc_a"
+    }
+  },
+  "resident": {
+    "actor": "npc_a",
+    "unloadedAt": 376,
+    "unloaded": 2,
+    "homeWalks": 7,
+    "afterUnloadLW": 3.28,
+    "arrival": 386,
+    "focus": 4,
+    "approaches": 3
+  },
+  "obstacleCrossings": 0,
+  "midpointErrorLW": 0.05080146736000824,
+  "entrance": {
+    "sec": 385,
+    "offsetLW": 0.015787905963907625
+  },
+  "observations": [
+    {
+      "sec": 382,
+      "openingAim": -31.25,
+      "recall": {
+        "angle": -31.965731619735156,
+        "distance": 1.5518529735399138,
+        "H": 0,
+        "weight": 0.6666666666666666,
+        "passages": 2
+      },
+      "observationOnly": 0.48543048687860374,
+      "score": 0.48956325617383756,
+      "final": -32.5
+    },
+    {
+      "sec": 383,
+      "openingAim": 0,
+      "recall": {
+        "angle": 0.7854740002967483,
+        "distance": 1.0555663581292543,
+        "H": 0,
+        "weight": 0.6666666666666666,
+        "passages": 2
+      },
+      "observationOnly": 0.496201259624371,
+      "score": 0.4916654328425874,
+      "final": 0
+    },
+    {
+      "sec": 384,
+      "openingAim": 0,
+      "recall": {
+        "angle": 1.482423004741952,
+        "distance": 0.5593453866086828,
+        "H": 0,
+        "weight": 0.6666666666666666,
+        "passages": 2
+      },
+      "observationOnly": 0.4960547516212849,
+      "score": 0.48749516560439193,
+      "final": 0
+    },
+    {
+      "sec": 385,
+      "openingAim": null,
+      "observationOnly": null,
+      "score": null,
+      "final": -2.2935767025826483
+    }
+  ]
+}
