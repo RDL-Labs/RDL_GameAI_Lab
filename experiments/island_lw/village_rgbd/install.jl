@@ -28,6 +28,9 @@ function install_village_rgbd!(root)
             daily_probe(sec,thinking_ids,sleeping_ids,collapsed_ids,house_paused_ids,paused_ids,focused_ids)
         end
         Main.VillageEyes.capture!(thinking_ids,w,yaw,food,stock,dry,wear,now)
+        if hasproperty(Main.outing[].observe_geometry,:camera_audit)
+            Main.outing[].observe_geometry.camera_audit(sec,w,yaw,stock,dry,wear,base_resistance_at,resistance_at)
+        end
         $anchor""")
     branch("lateral_obstacles(high_objects,w.positions[a]",".lateral)",
         "Main.VillageEyes.lateral(Main.VillageEyes.CURRENT[a].obs,\"ob:\$now:\$a\")")

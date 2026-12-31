@@ -53,7 +53,7 @@ function save_eyes(out)
     end
 end
 
-function run_camera(base,geometry,enabled,seconds;backend=nothing)
+function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity)
     VillageEyes.reset!(enabled,backend)
     dispatch_start=isnothing(backend) ? 0 : backend.dispatches
     @assert Tuple(LW.IDS)==("npc_a","npc_b","npc_c","npc_d")
@@ -62,7 +62,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing)
         house_lesson_actors=["npc_a"],house_storage_actors=["npc_a"]))
     storage=NamedTuple[]
     training=Ref{Any}(nothing)
-    probe=vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us)
+    probe=probe_setup(vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us))
     GC.gc()
     timed=@timed trust_outing((;scene,base.clock,base.config),VILLAGE_SEED,VILLAGE_MODE,seconds;
         observe_geometry=probe)
