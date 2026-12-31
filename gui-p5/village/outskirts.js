@@ -1,6 +1,6 @@
-// Rendering coordinates, +Z south. The walk covers the two recorded routes
-// together with the adjacent tidal flats. The rest is scenery at the edges.
-const villageBounds={west:-72,east:32,north:-54,south:30};
+// Rendering coordinates, +Z south. Include C's southern outing and the
+// acorn sites on the next row of the same day-435 district.
+const villageBounds={west:-72,east:32,north:-54,south:34};
 const fieldSites=villageDistrict.sites.filter(([x,z,kind,stock])=>
   x>=villageBounds.west && x<=villageBounds.east && z>=villageBounds.north &&
   z<=villageBounds.south && (stock>0 || kind==='fruit'));
@@ -99,6 +99,10 @@ function buildOutskirts(T,kit,tree,trees){
   function room(x,z,r) {
     return !occupied.some(([a,b])=>Math.abs(x-a)<r&&Math.abs(z-b)<r&&(x-a)**2+(z-b)**2<r*r);
   }
+  // Keep the original scenery seed and rejection order. Reserving the new
+  // southern sites up front would move trees in the old eye experiments.
+  const originalSouth=30;
+  const extension=fieldSites.filter(([,z])=>z>originalSouth);
   for(const [x,z,kind,stock] of fieldSites){
     if(kind==='shell'){
       shoreUpdates.push(buildShore(T,kit,x,z));
@@ -107,9 +111,10 @@ function buildOutskirts(T,kit,tree,trees){
     const meshTree=buildForage(T,kit,kind==='fruit'&&!stock?'orchard':kind,x,z,Math.abs(417*x+53*z)+337);
     const s=kind==='berry'?.44:1;
     if(kind!=='berry')trees.push({x,z,s,meshTree});
-    occupied.push([x,z]);
+    if(z<=originalSouth)occupied.push([x,z]);
     spot(x,z,2.65*s,'#19351fcb');
   }
+  const backgroundStart=trees.length;
   for(const [x,z] of villageDistrict.trees)if(x>=-85 && z<=42 && x<42 && z>-60 && room(x,z,2))plant(x,z,false);
   // Additional background trees and wildflowers are illustrations. None are
   // added to LW's collision grid, stocks or speaker/observer lists.
@@ -124,6 +129,14 @@ function buildOutskirts(T,kit,tree,trees){
   for(const [x,z,pine] of [[-17,4,1],[-19,10,0],[-24,4,0],[-27,12,1],[10,-41,1],[-1,-40,0],
     [7.5,-14,1],[-5,-14,0],[18,-2,1],[25,-7,0],[-34,-4,1]]){
     if(room(x,z,2.3))plant(x,z,pine);
+  }
+  // Replace only overlapping background trees, including visitor barriers.
+  for(let i=trees.length-1;i>=backgroundStart;i--){
+    const {x,z,meshTree}=trees[i];
+    if(extension.some(([u,v])=>Math.hypot(x-u,z-v)<2.8)){
+      meshTree.parent.removeFromParent();
+      trees.splice(i,1);
+    }
   }
   // Low cost patches of petals, stones, ferns and grass blades. Draw only
   // the nearby tiles, without allocating a JS object per blade.

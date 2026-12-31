@@ -40,6 +40,13 @@
   </div>
 </header>
 <div id="watch" hidden><span></span><button aria-label="追跡を終了">×</button></div>
+<div id="harvest" hidden>
+  <button id="earlier" aria-label="この住人の前の実績" title="前の実績">‹</button>
+  <button id="journal" title="採取と帰還の記録を開く">
+    <small></small><strong></strong>
+  </button>
+  <button id="later" aria-label="この住人の次の実績" title="次の実績">›</button>
+</div>
 <div id="location" hidden><strong></strong><small></small></div>
 <div id="steps" hidden>
   <button id="previous" aria-label="前の場所">‹</button>
@@ -77,15 +84,16 @@
   </section>
   <section id="book" hidden>
     <h2>行動記録</h2>
-    <p>島の435日目・最初の240秒間</p>
+    <p id="period"></p>
     <div id="sources">
       <select id="trial" aria-label="実験の開始条件">
+        <option value="outing">食料を探して村へ帰る</option>
         <option value="doors">自宅の玄関から</option>
         <option value="return">果実を持って村の入口から</option>
       </select>
       <button id="begin">最初から</button>
     </div>
-    <div id="filters"><button id="meet">顔を合わせた場面</button><button id="work">暮らし</button></div>
+    <div id="filters"><button id="outcomes">採取と帰還</button><button id="meet">相互視認</button><button id="work">行動選択</button></div>
     <p id="definition"></p>
     <div id="events"></div>
   </section>
@@ -108,6 +116,7 @@
 <script src="outskirts.js"></script>
 <script src="island.js"></script>
 <script src="recorded.js"></script>
+<script src="outing-data.js"></script>
 <script src="recording.js"></script>
 <script src="ramble.js"></script>
 <script src="stage.js"></script>

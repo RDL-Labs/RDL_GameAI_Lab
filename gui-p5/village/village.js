@@ -6,7 +6,10 @@
   const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
   const labels={show_fish:'魚を見せる',cheer:'喜ぶ',pottery:'土いじり',basket:'籠を運ぶ',
     walk:'歩く',rest:'休む',scan:'見回す',pickup:'拾う',eat:'食べる',give:'渡す',deposit:'荷下ろし',inactive:'行動記録なし'};
-  const records={doors:villageRecording,return:villageReturnRecording};
+  const records={outing:villageOuting.frames,doors:villageRecording,return:villageReturnRecording};
+  const titles={outing:'食料探索',doors:'玄関から',return:'村の入口から'};
+  const outcomes=villageOutcomes(villageOuting.people);
+  let playingTrial=null;
   let track=villageTrack(villageRecording);
   let end=track.length-1;
   const fmt=sec=>[Math.floor(sec/60),Math.floor(sec%60)].map(v=>String(v).padStart(2,'0')).join(':');
@@ -93,7 +96,7 @@
       p.root.rotation.y=state.angle;
       p.root.scale.setScalar(replay?1:1.29);
       p.shadow.position.set(x+.06,.016,z+.02);
-      p.action=labels[state.action]||state.action;
+      p.action=state.action==null?'記録終了':labels[state.action]||state.action;
       p.animate(replay?cursor:elapsed,state.speed,state.action,follow===i);
     });
     // Houses are open sites in LW. Fade the illustration when occupied.
@@ -121,7 +124,12 @@
       if(panel==='people')$('action'+i).textContent=p.action;
     });
     if(focusedEncounter && Math.floor(cursor)!==focusedEncounter.sec)watch(-1);
-    if(follow>=0)$('watch').firstElementChild.textContent='住人 '+homes[follow].id+'　'+people[follow].action;
+    if(follow>=0){
+      const action=people[follow].action;
+      const choice=playingTrial==='outing' && track[Math.floor(cursor)][follow].active;
+      $('watch').firstElementChild.textContent='住人 '+homes[follow].id+'　'+(choice?'選択・':'')+action;
+    }
+    if(playingTrial==='outing')showProgress();
     if(panel==='map')drawMap();
     if(visitor.active){
       const [area,hint,meters]=visitor.location();
@@ -134,6 +142,31 @@
     $('hour').textContent=fmt(cursor);
     $('seek').value=cursor;
   }
+  // Rebuild from completed events when seeking backwards or changing residents.
+  let progressKey='';
+  function showProgress(){
+    const sec=Math.floor(cursor), key=follow+'/'+sec;
+    if(key===progressKey)return;
+    progressKey=key;
+    const {picked,unloaded,latest,prev,next}=villageProgress(outcomes,sec,follow);
+    const scope=follow<0?'村全体':homes[follow].id;
+    $('journal').firstElementChild.textContent=scope+'　採取 '+picked+'個　荷下ろし '+unloaded+'個';
+    $('journal').lastElementChild.textContent=latest?
+      fmt(latest.sec)+'　'+homes[latest.i].id+'　'+latest.text:
+      (follow<0?'住人を選んで追跡':'まだ出発していません');
+    $('earlier').hidden=$('later').hidden=follow<0;
+    $('earlier').disabled=!prev;
+    $('later').disabled=!next;
+  }
+  function stepResult(key){
+    const event=villageProgress(outcomes,Math.floor(cursor),follow)[key];
+    if(event){cursor=event.sec;setPaused(true);syncClock();}
+  }
+  $('earlier').onclick=()=>stepResult('prev');
+  $('later').onclick=()=>stepResult('next');
+  $('journal').onclick=()=>{
+    $('trial').value='outing';notebook('outcomes');setPanel('book');
+  };
   function render(){
     poseActors();
     frameCamera();
@@ -220,14 +253,18 @@
   function switchMode(value){
     if(visitor.active)leaveField();
     replay=value;
-    track=villageTrack(records[$('trial').value]);
+    playingTrial=replay?$('trial').value:null;
+    const outing=playingTrial==='outing';
+    $('harvest').hidden=!outing;
+    progressKey='';
+    track=villageTrack(records[$('trial').value],outing?villageOuting.finalPositions:null);
     end=track.length-1;
     $('seek').max=end;
     $('timeline').querySelector('time').textContent=fmt(end);
     for(const p of people)p.root.traverse(n=>n.layers.set(replay?1:0));
     document.body.classList.toggle('replay',replay);
     $('mode').querySelector('span').textContent=replay?'風景に戻る':'LWの記録を見る';
-    $('day').textContent=replay?($('trial').value==='doors'?'玄関から':'村の入口から'):'夏　8日目';
+    $('day').textContent=replay?titles[playingTrial]:'夏　8日目';
     $('timeline').hidden=!replay;
     $('clock').title=replay?'記録の先頭に戻る':'風景の時間帯を切り替える';
     $('clock').querySelector('svg').style.display=replay?'none':'';
@@ -294,19 +331,29 @@
     btn.onclick=()=>watch(i);
     $('cards').append(btn);
   });
-  function notebook(meet) {
+  function notebook(tab) {
     const frames=records[$('trial').value];
-    $('meet').setAttribute('aria-pressed',String(meet));
-    $('work').setAttribute('aria-pressed',String(!meet));
+    const outing=frames===villageOuting.frames;
+    $('period').textContent='島の435日目・最初の'+frames.length+'秒間';
+    $('outcomes').hidden=!outing;
+    for(const id of ['meet','work','outcomes'])$(id).setAttribute('aria-pressed',String(tab===id));
     $('events').replaceChildren();
-    $('definition').textContent=meet?
+    $('definition').textContent=tab==='outcomes'?
+      '出発・採取・帰還・荷下ろしの実績です。荷下ろしには、持ち帰った品を採った時刻を添えています。':
+      tab==='meet'?
       '村内で12.5m以内に近づき、互いが視界に入った場面。会話や人物の特定は未確認です。':
-      '拾う・食べる・荷下ろし・渡すを選んだ場面。結果や渡した相手は未記録です。';
-    function entry(sec,i,description,j){
+      '拾う・食べる・荷下ろし・渡すを選んだ時刻です。実際に完了したかは選択だけでは分かりません。';
+    function entry(sec,i,description,j,note){
       const btn=document.createElement('button');
       const time=document.createElement('time');
       time.textContent=fmt(sec);
-      btn.append(time,description);
+      const label=document.createElement('span');
+      label.textContent=description;
+      if(note){
+        const detail=document.createElement('small');
+        detail.textContent=note;label.append(detail);
+      }
+      btn.append(time,label);
       btn.onclick=()=>{
         switchMode(true);
         cursor=sec;syncClock();setPaused(true);setPanel('');
@@ -323,7 +370,10 @@
       };
       $('events').append(btn);
     }
-    if(meet) {
+    if(tab==='outcomes'){
+      for(const {sec,i,text,sources} of outcomes)
+        entry(sec,i,homes[i].id+'　'+text,null,sources&&'採取 '+sources.map(p=>fmt(p.t)).join('・'));
+    } else if(tab==='meet') {
       for(const {sec,i,j} of villageEncounters(frames))
         entry(sec,i,homes[i].id+' と '+homes[j].id+' が互いに視認',j);
     } else {
@@ -333,11 +383,10 @@
       }));
     }
   }
-  $('meet').onclick=()=>notebook(true);
-  $('work').onclick=()=>notebook(false);
-  $('trial').onchange=()=>notebook($('meet').getAttribute('aria-pressed')==='true');
+  for(const id of ['meet','work','outcomes'])$(id).onclick=()=>notebook(id);
+  $('trial').onchange=()=>notebook($('trial').value==='outing'?'outcomes':'meet');
   $('begin').onclick=()=>switchMode(true);
-  notebook(true);
+  $('trial').onchange();
   // The map shows the recorded path up to the playback cursor only.
   const map=$('chart'), brush=map.getContext('2d');
   const pins=[];
@@ -355,8 +404,8 @@
     const points=replay?track.slice(0,Math.floor(cursor)+1).flat().concat(positions):positions;
     const left=visitor.active?-76:Math.min(-11,...points.map(p=>p.x-4));
     const right=visitor.active?36:Math.max(11,...points.map(p=>p.x+4));
-    const unit=visitor.active?4.78:Math.min(560/(right-left),420/Math.max(18,Math.max(...points.map(p=>Math.abs(p.z)))*2+5));
-    const u=x=>280+(x-(left+right)/2)*unit,w=z=>210+(z+(visitor.active?11:0))*unit;
+    const unit=visitor.active?4.4:Math.min(560/(right-left),420/Math.max(18,Math.max(...points.map(p=>Math.abs(p.z)))*2+5));
+    const u=x=>280+(x-(left+right)/2)*unit,w=z=>210+(z+(visitor.active?10:0))*unit;
     brush.drawImage(terrainMap,u(-128),w(-128),256*unit,256*unit);
     function dot(x,y,r,c) {
       brush.fillStyle=c;brush.beginPath();brush.arc(x,y,r,0,2*Math.PI);brush.fill();
@@ -487,5 +536,9 @@
   addEventListener('resize',()=>{resize();dirty=true;});
   document.addEventListener('visibilitychange',()=>last=0);
   resize();
+  if(location.hash==='#outing' || document.body.dataset.start==='outing'){
+    $('trial').value='outing';notebook('outcomes');
+    switchMode(true);watch(1);setPaused(true);
+  }
   requestAnimationFrame(loop);
 })();

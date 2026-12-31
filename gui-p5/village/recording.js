@@ -25,17 +25,60 @@ function villageEncounters(frames) {
 
 // A read-only source. Interpolation is for rendering between recorded ticks.
 // Facing is inferred from displacement, never used to compute sight.
-function villageTrack(frames) {
+function villageTrack(frames,finalPositions) {
   const facing=[.45,.45,-.45,-.45];
-  return frames.map(frame=>{
+  const track=frames.map(frame=>{
     return frame.positions.map((point,i)=>{
       const [x,z]=villagePoint(point);
-      const next=frames[frame.sec+1] || frame;
-      const [u,v]=villagePoint(next.positions[i]);
+      const next=frames[frame.sec+1]?.positions || finalPositions || frame.positions;
+      const [u,v]=villagePoint(next[i]);
       const dx=u-x, dz=v-z, distance=Math.hypot(dx,dz);
       if(distance>.001) facing[i]=Math.atan2(dx,dz);
       return {x,z,dx,dz,angle:facing[i],speed:Math.min(1,distance*1.5),
         action:frame.actions[i],active:frame.active[i]};
     });
   });
+  // The terminal pose has no new action, observation or sight record.
+  if(finalPositions)track.push(finalPositions.map((point,i)=>{
+    const [x,z]=villagePoint(point);
+    return {x,z,angle:facing[i],speed:0,action:null,active:false};
+  }));
+  return track;
+}
+
+// Receipts belong to the end of an LW step. Never infer an outcome from
+// the selected action, current position, or initial food on the map.
+function villageOutcomes(people) {
+  const events=[];
+  people.forEach(({trips,pickups,deposits},i)=>{
+    const byOp=new Map(pickups.map(p=>[p.op,p]));
+    for(const {depart,arrival,load} of trips){
+      events.push({i,sec:depart,kind:'depart',text:'食料を探しに出発'});
+      if(arrival!=null)events.push({i,sec:arrival,kind:'return',
+        text:load ? '食料'+load+'個を持ち帰る' : '手ぶらで帰還'});
+    }
+    for(const p of pickups)
+      events.push({i,sec:p.t,kind:'pickup',text:p.kind+'1個を採取'});
+    for(const {t,refs} of deposits){
+      const sources=refs.map(ref=>byOp.get(ref));
+      const counts=new Map();
+      for(const p of sources)counts.set(p.kind,(counts.get(p.kind)||0)+1);
+      const items=Array.from(counts,([name,n])=>name+n+'個').join('・');
+      events.push({i,sec:t,kind:'deposit',text:items+'を荷下ろし',sources});
+    }
+  });
+  return events.sort((a,b)=>a.sec-b.sec || a.i-b.i);
+}
+
+function villageProgress(events,sec,actor) {
+  let picked=0,unloaded=0,latest=null,prev=null,next=null;
+  for(const event of events){
+    if(actor>=0 && event.i!==actor)continue;
+    if(event.sec>sec){next=event;break;}
+    if(event.sec<sec)prev=event;
+    latest=event;
+    if(event.kind==='pickup')picked++;
+    if(event.kind==='deposit')unloaded+=event.sources.length;
+  }
+  return {picked,unloaded,latest,prev,next};
 }
