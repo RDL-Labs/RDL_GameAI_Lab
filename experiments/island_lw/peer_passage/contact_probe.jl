@@ -31,6 +31,14 @@ function load_contact_probe()
                 base_resistance_at,visual_illumination,local_lighting,skyline_mode)
         end
         """,
+        "camp_break=configured_camp_break!("=>"""
+        # Matched local comparison only. Hold other residents on their
+        # baseline observation policy, without replaying or forcing actions.
+        if hasproperty(Main.outing[], :observe_geometry)
+            focus_actor=get(Main.outing[].observe_geometry,:focus_actor,nothing)
+            focus_actor!==nothing && a!=focus_actor && (entry_context=nothing)
+        end
+        """,
         "if house_target[\"distance\"]<=HOUSE_IDLE_RULES.direct_range"=>"""
         if hasproperty(Main.outing[], :observe_geometry) && hasproperty(Main.outing[].observe_geometry,:house)
             Main.outing[].observe_geometry.house(sec,a,plan,moves[a]["energy"]["rows"],

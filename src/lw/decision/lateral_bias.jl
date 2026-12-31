@@ -60,10 +60,11 @@ function lateral_circles(objects)
     end
     circles
 end
-function lateral_obstacles(objects,position,yaw,source;illumination=1.,lighting=nothing,circles=lateral_circles(objects))
+function lateral_obstacles(objects,position,yaw,source;illumination=1.,lighting=nothing,circles=lateral_circles(objects),
+        angles=-90:30:90)
     obstacle_visual_range=LATERAL_OBSERVATION_RULE.daylight_range*AmbientVision.range_factor(:human,illumination)
     items=Any[];samples=Any[]
-    for (i,angle) in enumerate(-90:30:90)
+    for (i,angle) in enumerate(angles)
         sn,cs=sincos(deg2rad(yaw+angle));best=Inf
         for circle in circles
             d=RDLMigrationProbe.ray_hit(position,(sn,cs),circle)
@@ -79,7 +80,7 @@ function lateral_obstacles(objects,position,yaw,source;illumination=1.,lighting=
             obstacle_visual_range,min(best,LATERAL_OBSERVATION_RULE.daylight_range))
         push!(samples,D("angle"=>angle,"distance"=>sampled_distance,"status"=>hit_visible ? "hit" : "clear"))
     end
-    # Complete means all seven angular samples, not knowledge beyond their ends.
+    # Complete means the requested fan, not knowledge beyond its ray ends.
     Dict("source"=>source,"coverage"=>"complete","output_limited"=>false,"items"=>items,"samples"=>samples,
         "sampled_range"=>lighting===nothing ? obstacle_visual_range : maximum(row["distance"] for row in samples),"outside_observation"=>"unknown")
 end

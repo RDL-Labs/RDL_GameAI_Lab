@@ -25,6 +25,8 @@ include("../../ecology/lw_grazing/LWGrazing.jl")
 include(joinpath(@__DIR__, "../configured_paths/daily_delivery.jl"))
 include(joinpath(@__DIR__, "../configured_paths/post_return_idle.jl"))
 include(joinpath(@__DIR__, "../configured_paths/personal_house_idle.jl"))
+include(joinpath(@__DIR__, "../configured_paths/house_entry.jl"))
+include(joinpath(@__DIR__, "../perception/entry_depth.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_meeting.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_consensus_meeting.jl"))
 include(joinpath(@__DIR__, "../decision/short_rest.jl"))
@@ -456,6 +458,10 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     configured_camp_landmark=get(spec,:configured_camp_landmark,false)
     configured_camp_experience=get(spec,:configured_camp_experience,false)
     goal_arrival_enabled=get(spec,:goal_arrival,false)
+    house_entry_enabled=get(spec,:house_entry_focus,false)
+    check(house_entry_enabled isa Bool && (!house_entry_enabled ||
+        (village_layers!==nothing && house_idle_enabled && ground_perception && ground_continuity &&
+         goal_arrival_enabled && rho_profile!="off")),"house_entry_requires_local_village_and_rho")
     check(!get(spec,:rho_box_boundaries,false) || (goal_arrival_enabled && ground_continuity && rho_profile!="off"),"rho_boxes_require_goal_arrival_structure_and_rho")
     check(!goal_arrival_enabled || mb_simulation,"goal_arrival_requires_mb")
     goal_arrival_enabled && foreach(a->(mb_maps[a]["goal_arrival"]=D(g=>goal_arrival_state() for g in ("home","food"))),IDS)
@@ -1651,13 +1657,19 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 house_trade_ready=!item_exchange_enabled || phase=="night" ||
                     (get(house_trade_gate,"day",-1)==div(now,clock.day_us) && get(house_trade_gate,"ready",false))
                 opportunity_home=camp_opportunity && incidental_items[a]["trade_opportunity"]["ready_home"]
+                entry_context=house_entry_enabled ? (world=w,actor=a,ground=base_resistance_at,resistance=resistance_at,
+                    objects=high_objects,window=local_windows===nothing ? nothing : local_windows[a],
+                    source=lateral_views[a]["source"],illumination=visual_illumination,lighting=local_lighting) : nothing
                 camp_break=configured_camp_break!(mb_maps[a],house_by_actor[a],spec.home,w.positions[a],yaw[a],
-                    moves[a]["energy"]["rows"],now,clock.day_us,w.bodies[a];enabled=get(spec,:fire_rest,false),at_home,
+                    moves[a]["energy"]["rows"],now,clock.day_us,w.bodies[a];enabled=get(spec,:fire_rest,false),at_home,entry_context,
                     available=returning || provision_stay || opportunity_home,returning,provision_stay,free=w.inventory[a]==0 && house_trade_ready,
                     blocked=house_busy || a in house_woken_ids || haskey(pending,a),night=phase=="night",seed=choice_seed+findfirst(==(a),IDS))
                 rest_deferred=camp_break.deferred
                 if rest_deferred || camp_break.plan!==nothing
                     plan=camp_break.plan
+                    if plan!==nothing && haskey(plan,"entry_view")
+                        lateral_views[a]=pop!(plan,"entry_view")
+                    end
                 end
             elseif get(spec,:fire_rest,false) && haskey(mb_maps[a],"configured_fire_rest")
                 configured_rest_end!(mb_maps[a]["configured_fire_rest"],"other_activity",now)
@@ -1698,6 +1710,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     baseline=rho_baselines[a]
                     arrival=mb_maps[a]["goal_arrival"][returning ? "home" : "food"]
                     effective=goal_arrival_rho_record!(arrival,baseline,get(spec,:rho_box_boundaries,false) && !approaching_food ? baseline : goal_arrival_rho(arrival,baseline))
+                    # Use the focused fan for this frame's single structure update,
+                    # including subsequent peer steering. Do not alter food/home H.
+                    plan!==nothing && haskey(plan,"entry_focus") && (effective="fine")
                     view=last(ground_views[a]["records"])["observation"]
                     structure=effective=="off" ? local_structures(view,lateral_views[a]) : rho_observed_map!(ground_models[a]["structures"],view,lateral_views[a],effective;boxes=get(spec,:rho_box_boundaries,false))
                     update_structures!(ground_models[a]["structures"],structure,receipt)
@@ -2051,10 +2066,18 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
             if haskey(plan,"house_target")
                 house_target=plan["house_target"]
-                steer_structure!(plan,house_target,lateral_views[a],ground_continuity ? ground_models[a]["structures"] : nothing,w,a,yaw,resistance_at)
-                if house_target["distance"]<=HOUSE_IDLE_RULES.direct_range
-                    check_house_path=village_layers!==nothing
-                    configured_house_approach!(plan,house_target,house_by_actor[a],w,a,yaw[a],base_resistance_at,check_house_path)
+                if haskey(plan,"entry_focus") && plan["entry_focus"].opening!==nothing
+                    # A sampled opening already has a stride-checked heading.
+                    # Keep peer steering and the normal execution checks downstream.
+                    observed=ground_models[a]["structures"]["observation"]
+                    plan["rho_profile"]=observed["rho"]
+                    plan["rho_source"]=observed["source"]["observation"]
+                else
+                    steer_structure!(plan,house_target,lateral_views[a],ground_continuity ? ground_models[a]["structures"] : nothing,w,a,yaw,resistance_at)
+                    if house_target["distance"]<=HOUSE_IDLE_RULES.direct_range
+                        check_house_path=village_layers!==nothing
+                        configured_house_approach!(plan,house_target,house_by_actor[a],w,a,yaw[a],base_resistance_at,check_house_path)
+                    end
                 end
             end
         end

@@ -124,3 +124,57 @@ const reportFile=path.join(__dirname,'comparison.json');
 if(process.argv.includes('--check'))assert.equal(fs.readFileSync(reportFile,'utf8').replaceAll('\r\n','\n'),json);
 else fs.writeFileSync(reportFile,json);
 console.log('PASS same initial poses, baseline replay, movement, visibility, results');
+
+if(process.argv.includes('--entry')){
+  const compare=name=>{
+    const raw=JSON.parse(read(name+'.json'));
+    const views=JSON.parse(read(name+'-views.json'));
+    for(const key of ['seed','mode','source_sha','geometry_sha','seconds'])
+      assert.equal(raw[key],connected[key]);
+    assert.deepEqual(raw.trial[0].positions,connected.trial[0].positions);
+    extractObstacles(raw);
+    const audit=summarize(name,raw);
+    assert.equal(audit.travel.crossed,0);
+    const focus=views.filter(o=>o.entry);
+    for(const {method,entry:e,actor} of focus){
+      assert.equal(method,'personal_house_return');
+      assert(e.distance<=2.6 && e.rays===73);
+      if(name==='entry-a')assert.equal(actor,'npc_a');
+      if(e.opening){
+        assert.equal(e.rho,'fine');
+        assert.equal(e.heading,e.opening.angle);
+        assert.equal(e.final,e.heading+e.turn);
+      }
+    }
+    const firstChange=raw.resolved.findIndex((s,i)=>
+      JSON.stringify(s.paths[0])!==JSON.stringify(connected.resolved[i].paths[0]));
+    if(name==='entry-a'){
+      assert(focus.length>0);
+      const t=focus[0].sec;
+      assert.deepEqual(raw.trial.slice(0,t+1),connected.trial.slice(0,t+1));
+      assert.deepEqual(raw.resolved.slice(0,t),connected.resolved.slice(0,t));
+      assert.deepEqual(raw.people[0].deposits,connected.people[0].deposits);
+    }
+    const people=audit.people.map(({actor,unloadedAt,unloaded,homeWalks,afterUnloadLW},i)=>{
+      const part=n=>obstacles.find(o=>o.id==='house:'+actor.at(-1).toUpperCase()+':'+n);
+      const x=(part(4).x+part(24).x)/2,z=(part(4).z+part(24).z)/2;
+      const entry=focus.filter(o=>o.actor===actor);
+      const start=unloadedAt??raw.seconds;
+      const at=raw.resolved.findIndex((step,t)=>{
+        const [u,v]=step.paths[i].at(-1);
+        return t>=start && Math.hypot(u-x,v-z)<=.48+1e-8;
+      });
+      return {actor,unloadedAt,unloaded,homeWalks,afterUnloadLW,arrival:at<0?null:at+1,
+        focus:entry.length,approaches:entry.filter(o=>o.entry.opening).length};
+    });
+    return {firstChangeA:firstChange<0?null:firstChange,people,impacts:audit.impacts,
+      crossed:audit.travel.crossed,steps:focus.map(({actor,sec,entry,clear})=>({actor,sec,...entry,clear}))};
+  };
+  const result={source_sha,geometry_sha,seed:connected.seed,seconds:connected.seconds,
+    before:compare('connected'),onlyA:compare('entry-a'),all:compare('entry')};
+  const output=path.join(__dirname,'entry_comparison.json');
+  const data=JSON.stringify(result,null,2)+'\n';
+  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(output,'utf8').replaceAll('\r\n','\n'),data);
+  else fs.writeFileSync(output,data);
+  console.log('PASS focus, pre-approach replay, executed paths and arrivals');
+}

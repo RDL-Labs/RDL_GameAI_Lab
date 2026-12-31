@@ -103,7 +103,7 @@ end
 # 既存の帰宅意図と計画終了・外出見送りに限定。休息場所の選択数には含めない。
 # configured_fire_rest.last_end、configured_house に記録。将来は自由時間の行動MBへ。
 function configured_camp_break!(map,house,fire,position,yaw,rows,now,day_us,body;
-        enabled,at_home,available,free,blocked,night,seed,returning=false,provision_stay=false)
+        enabled,at_home,available,free,blocked,night,seed,returning=false,provision_stay=false,entry_context=nothing)
     house_state=configured_house_state!(map)
     demand=body_demand(body)
     eligible=at_home && free && (available || night)
@@ -126,6 +126,6 @@ function configured_camp_break!(map,house,fire,position,yaw,rows,now,day_us,body
         end
     end
     house_plan=configured_house_plan!(house_state,house,position,yaw,now,day_us,rows;
-        eligible,blocked,demand)
+        eligible,blocked,demand,entry_context)
     (;plan=house_plan,deferred=false)
 end

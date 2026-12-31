@@ -1,0 +1,313 @@
+{
+  "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+  "geometry_sha": "52d45f3e1ab23696e95088758dcd1735d8d69cc882c4c9e42de6e6adb45a3e06",
+  "seed": 20261009,
+  "seconds": 600,
+  "before": {
+    "firstChangeA": null,
+    "people": [
+      {
+        "actor": "npc_a",
+        "unloadedAt": 376,
+        "unloaded": 2,
+        "homeWalks": 221,
+        "afterUnloadLW": 107.47,
+        "arrival": null,
+        "focus": 0,
+        "approaches": 0
+      },
+      {
+        "actor": "npc_b",
+        "unloadedAt": 128,
+        "unloaded": 1,
+        "homeWalks": 111,
+        "afterUnloadLW": 54.4,
+        "arrival": 286,
+        "focus": 0,
+        "approaches": 0
+      },
+      {
+        "actor": "npc_c",
+        "unloadedAt": 541,
+        "unloaded": 2,
+        "homeWalks": 0,
+        "afterUnloadLW": 0,
+        "arrival": null,
+        "focus": 0,
+        "approaches": 0
+      },
+      {
+        "actor": "npc_d",
+        "unloadedAt": 195,
+        "unloaded": 1,
+        "homeWalks": 217,
+        "afterUnloadLW": 106.57,
+        "arrival": 445,
+        "focus": 0,
+        "approaches": 0
+      }
+    ],
+    "impacts": 3,
+    "crossed": 0,
+    "steps": []
+  },
+  "onlyA": {
+    "firstChangeA": 382,
+    "people": [
+      {
+        "actor": "npc_a",
+        "unloadedAt": 376,
+        "unloaded": 2,
+        "homeWalks": 7,
+        "afterUnloadLW": 3.28,
+        "arrival": 386,
+        "focus": 4,
+        "approaches": 3
+      },
+      {
+        "actor": "npc_b",
+        "unloadedAt": 128,
+        "unloaded": 1,
+        "homeWalks": 111,
+        "afterUnloadLW": 54.4,
+        "arrival": 286,
+        "focus": 0,
+        "approaches": 0
+      },
+      {
+        "actor": "npc_c",
+        "unloadedAt": 541,
+        "unloaded": 2,
+        "homeWalks": 50,
+        "afterUnloadLW": 23.75,
+        "arrival": null,
+        "focus": 0,
+        "approaches": 0
+      },
+      {
+        "actor": "npc_d",
+        "unloadedAt": 195,
+        "unloaded": 1,
+        "homeWalks": 372,
+        "afterUnloadLW": 183.57,
+        "arrival": null,
+        "focus": 0,
+        "approaches": 0
+      }
+    ],
+    "impacts": 3,
+    "crossed": 0,
+    "steps": [
+      {
+        "actor": "npc_a",
+        "sec": 382,
+        "distance": 2.274647471558742,
+        "count": 8,
+        "rays": 73,
+        "opening": {
+          "angle": -32.5,
+          "aim": -31.25,
+          "lo": -40,
+          "hi": -22.5,
+          "bounded": true,
+          "depth": 2.9757469710517026
+        },
+        "score": 0.48543048687860374,
+        "heading": -32.5,
+        "turn": 0,
+        "pace": 1,
+        "rho": "fine",
+        "final": -32.5,
+        "clear": true
+      },
+      {
+        "actor": "npc_a",
+        "sec": 383,
+        "distance": 1.7783898571900885,
+        "count": 11,
+        "rays": 73,
+        "opening": {
+          "angle": 0,
+          "aim": 0,
+          "lo": -12.5,
+          "hi": 12.5,
+          "bounded": true,
+          "depth": 2.4794286327750235
+        },
+        "score": 0.496201259624371,
+        "heading": 0,
+        "turn": 0,
+        "pace": 1,
+        "rho": "fine",
+        "final": 0,
+        "clear": true
+      },
+      {
+        "actor": "npc_a",
+        "sec": 384,
+        "distance": 1.282188597565718,
+        "count": 19,
+        "rays": 73,
+        "opening": {
+          "angle": 0,
+          "aim": 0,
+          "lo": -22.5,
+          "hi": 22.5,
+          "bounded": true,
+          "depth": 1.9831196428767768
+        },
+        "score": 0.4960547516212849,
+        "heading": 0,
+        "turn": 0,
+        "pace": 1,
+        "rho": "fine",
+        "final": 0,
+        "clear": true
+      },
+      {
+        "actor": "npc_a",
+        "sec": 385,
+        "distance": 0.7861338459444329,
+        "count": 0,
+        "rays": 73,
+        "opening": null,
+        "score": null,
+        "heading": -2.2935767025826483,
+        "turn": 0,
+        "pace": 1,
+        "rho": "fine",
+        "final": -2.2935767025826483,
+        "clear": true
+      }
+    ]
+  },
+  "all": {
+    "firstChangeA": 184,
+    "people": [
+      {
+        "actor": "npc_a",
+        "unloadedAt": 535,
+        "unloaded": 1,
+        "homeWalks": 16,
+        "afterUnloadLW": 6.92,
+        "arrival": null,
+        "focus": 0,
+        "approaches": 0
+      },
+      {
+        "actor": "npc_b",
+        "unloadedAt": 128,
+        "unloaded": 1,
+        "homeWalks": 8,
+        "afterUnloadLW": 3.9,
+        "arrival": 183,
+        "focus": 4,
+        "approaches": 3
+      },
+      {
+        "actor": "npc_c",
+        "unloaded": 0,
+        "homeWalks": 0,
+        "afterUnloadLW": null,
+        "arrival": null,
+        "focus": 0,
+        "approaches": 0
+      },
+      {
+        "actor": "npc_d",
+        "unloadedAt": 192,
+        "unloaded": 1,
+        "homeWalks": 4,
+        "afterUnloadLW": 1.48,
+        "arrival": null,
+        "focus": 0,
+        "approaches": 0
+      }
+    ],
+    "impacts": 3,
+    "crossed": 0,
+    "steps": [
+      {
+        "actor": "npc_b",
+        "sec": 179,
+        "distance": 2.2749710896455104,
+        "count": 8,
+        "rays": 73,
+        "opening": {
+          "angle": 0,
+          "aim": -1.25,
+          "lo": -10,
+          "hi": 7.5,
+          "bounded": true,
+          "depth": 2.9706295188591474
+        },
+        "score": 0.48769628710784374,
+        "heading": 0,
+        "turn": -33.75,
+        "pace": 1,
+        "rho": "fine",
+        "final": -33.75,
+        "clear": true
+      },
+      {
+        "actor": "npc_b",
+        "sec": 180,
+        "distance": 1.8829366254373576,
+        "count": 10,
+        "rays": 73,
+        "opening": {
+          "angle": 42.5,
+          "aim": 43.75,
+          "lo": 32.5,
+          "hi": 55,
+          "bounded": true,
+          "depth": 2.5818605950067073
+        },
+        "score": 0.4876965821285991,
+        "heading": 42.5,
+        "turn": 0,
+        "pace": 1,
+        "rho": "fine",
+        "final": 42.5,
+        "clear": true
+      },
+      {
+        "actor": "npc_b",
+        "sec": 181,
+        "distance": 1.384363694659761,
+        "count": 17,
+        "rays": 73,
+        "opening": {
+          "angle": 2.5,
+          "aim": 2.5,
+          "lo": -17.5,
+          "hi": 22.5,
+          "bounded": true,
+          "depth": 2.0732668286544005
+        },
+        "score": 0.497924127897274,
+        "heading": 2.5,
+        "turn": 0,
+        "pace": 1,
+        "rho": "fine",
+        "final": 2.5,
+        "clear": true
+      },
+      {
+        "actor": "npc_b",
+        "sec": 182,
+        "distance": 0.8864395667624868,
+        "count": 0,
+        "rays": 73,
+        "opening": null,
+        "score": null,
+        "heading": -3.631744891258554,
+        "turn": 0,
+        "pace": 1,
+        "rho": "fine",
+        "final": -3.631744891258554,
+        "clear": true
+      }
+    ]
+  }
+}

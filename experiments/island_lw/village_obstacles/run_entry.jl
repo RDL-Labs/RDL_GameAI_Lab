@@ -1,0 +1,51 @@
+include("run.jl")
+
+# Always start from the original input. The control must reproduce the two
+# previous files; write the focused run separately so they remain usable.
+function run_entry(source;control=false,focus_actor=nothing)
+    base=JSON3.read(read(source))
+    geometry_file=joinpath(VILLAGE_OUTPUT,"geometry.json")
+    geometry=JSON3.read(read(geometry_file))
+    geometry_sha=bytes2hex(open(sha256,geometry_file))
+    source_sha=bytes2hex(open(sha256,source))
+    @assert source_sha==gradient_reference.source_sha==SPACE_REFERENCE.source_sha
+    seed,mode,seconds=VILLAGE_SEED,VILLAGE_MODE,VILLAGE_SECONDS
+    scene=merge(NamedTuple(base.scene),(village_geometry=geometry,house_entry_focus=!control))
+    records=NamedTuple[]
+    observer=geometry_observer(base.scene,records,false)
+    # Step is called after all residents have selected and after peer steering.
+    function record_step(sec,actor,p,q,clear,plan)
+        observer.step(sec,actor,p,q,clear,plan)
+        haskey(plan,"entry_focus") || return
+        i=findlast(r->r.sec==sec && r.actor==actor,records)
+        peer=outing[].steering[(sec+1,actor)]
+        entry=merge(plan["entry_focus"],(;peer.heading,peer.turn,peer.pace,
+            rho=get(plan,"rho_profile",nothing),final=get(plan,"approach_angle",LW.ANGLES[plan["direction"]+1])))
+        records[i]=merge(records[i],(;entry))
+    end
+    name=control ? "connected" : focus_actor===nothing ? "entry" : "entry-a"
+    println((;seed,mode,seconds,source_sha,geometry_sha,actors=LW.IDS,condition=name,focus_actor,
+        house_entry_focus=!control,known_house_center=true,known_entrance=false,doors=true,
+        focus_margin=LW.RHO_DEFAULT_CLEARANCE,rays=length(LW.HOUSE_ENTRY_ANGLES),
+        deer=false,trade=false,training=false,body_contact=true,pain=true,relative=true,method_H=true))
+    flush(stdout)
+    elapsed=@elapsed sample=trust_outing((;scene,base.clock,base.config),seed,mode,seconds;
+        observe_geometry=merge(observer,(;step=record_step,focus_actor)))
+    raw=(;source_sha,seed,mode,seconds,sample...,geometry_sha)
+    for (suffix,data) in ((".json",raw),("-views.json",records))
+        encoded=JSON3.write(data)*"\n"
+        if control
+            @assert encoded==read(joinpath(VILLAGE_OUTPUT,"connected"*suffix),String)
+        else
+            write(joinpath(VILLAGE_OUTPUT,name*suffix),encoded)
+        end
+    end
+    println((;control,elapsed,frames=length(sample.trial),focus=count(r->hasproperty(r,:entry),records),
+        approaches=count(r->hasproperty(r,:entry) && r.entry.opening!==nothing,records)))
+    flush(stdout)
+end
+if abspath(PROGRAM_FILE)==@__FILE__
+    run_entry(ARGS[1];focus_actor="npc_a")
+    "--all" in ARGS && run_entry(ARGS[1])
+    "--check-control" in ARGS && run_entry(ARGS[1];control=true)
+end
