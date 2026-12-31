@@ -55,6 +55,23 @@ if(process.argv[2]){
           assert.ok(Number.isFinite(sample.yaw)&&Number.isFinite(sample.down)&&sample.width>0);
         }
         if(look.foot)foot.push(sec);
+        if(look.pursuit){
+          const {east,north,ref,episode,down,neck}=look.pursuit;
+          assert.ok([east,north,down].every(Number.isFinite)&&Math.hypot(east,north)>0);
+          assert.ok(Number.isInteger(ref)&&Number.isInteger(episode));
+          if(neck!=null)assert.ok(Math.abs(neck)<=90);
+        }
+        if(look.recheck){
+          const prior=raw.trial[sec-1]?.gaze?.[index]?.pursuit;
+          assert.ok(prior&&prior.ref===look.recheck.ref);
+          assert.equal(typeof look.recheck.hit,'boolean');
+          if(!look.recheck.hit)assert.notEqual(look.pursuit?.ref,look.recheck.ref);
+        }
+        if(look.steering){
+          assert.ok(Number.isFinite(look.pursuit?.neck));
+          assert.ok(['walk','run'].includes(raw.trial[sec].actions[index]));
+          assert.equal(look.steering.applied,Number.isFinite(look.steering.angle));
+        }
       }
       assert.deepEqual(foot,raw.acorn.actors[actor].inspections.map(look=>look.sec));
     }

@@ -67,6 +67,27 @@ end
     @test cue["distance"]>GROVE_REACH
     @test grove_norm(tracks.seen[cue["ref"]])<GROVE_REACH
     @test LW.configured_near_food(false,cue,Dict())===nothing
+    # After the body turns away, independently aim at the nut. An
+    # unrelated berry in the new forward field must survive refocusing.
+    ref=cue["ref"]
+    held=LW.D("camera"=>(yaw=0.,),"delta"=>(0.,0.))
+    food_fixate!(held,tracks,0,1,ref)
+    @test held["camera"].pursuit.north==tracks.seen[ref][2]
+    frame=GroveEye.edibles!(tracks,(clusters=[GroveEye.Cluster(1,0.,2.,5,2.)],),(0.,0.),180.)
+    berry=only(frame.visible)["ref"]
+    arrival=LW.D("mode"=>"approach","entries"=>1,"target"=>ref)
+    look=food_look_request!(held,tracks,arrival,1,180.)
+    down=look.down
+    hfov=GroveEye.PANEL.hfov
+    image=GroveCam.capture(GROVE_MESH,(0.,0.),look.yaw,parts;
+        width=last(GroveEye.WIDTHS),hfov,down,eye=GroveEye.EYE,far=GroveEye.PANEL.far)
+    found=food_look_merge!(frame,tracks,(;image,down,hfov),look,180.)
+    @test Set(v["ref"] for v in found.visible)==Set([ref,berry])
+    @test tracks.seen[berry]==(0.,-2.)
+    @test tracks.seen[ref][2]>0
+    @test only(v for v in found.visible if v["ref"]==ref)["forward"]<0
+    @test !food_in_panels((0.,.1),2,0.) # straight ahead but below the panels
+    @test food_in_panels((0.,1.),2,0.)
 end
 
 @testset "Local aim and support are distinct, exposures share odometry only once" begin
@@ -87,4 +108,87 @@ end
     @test tracks.points[1]==(1,1.5,-.5)
     acorn_reset!()
     @test isempty(ACORN_STATS) && isempty(ACORN_EYES)
+end
+
+@testset "Approach follows measured pixels past a turn or a stride" begin
+    plant=GroveEye.plant_parts((x=0.,z=1.,appearance="red_berry_cluster"))
+    balls=vcat(plant.bare,plant.crop)
+    function sweep!(tracks,position,heading)
+        images=ntuple(i->grove_photo(GROVE_MESH,balls,position,heading+(i==1 ? -45. : 45.)).image,2)
+        GroveEye.edibles!(tracks,GroveEye.decode(images),position,heading)
+    end
+    for (position,heading) in (((0.,.25),150.),((0.,1.5),0.))
+        tracks=GroveEye.Tracks()
+        ref=only(sweep!(tracks,(0.,0.),0.).visible)["ref"]
+        eye=LW.D("camera"=>(yaw=0.,),"delta"=>position)
+        food_fixate!(eye,tracks,12,4,ref)
+        aim=eye["camera"].pursuit
+        @test (aim.east,aim.north)==tracks.seen[ref]
+        frame=sweep!(tracks,position,heading)
+        @test isempty(frame.visible)
+        arrival=LW.D("mode"=>"approach","entries"=>4,"target"=>ref)
+        @test food_look_request!(copy(eye),tracks,arrival,14,heading)===nothing
+        @test food_look_request!(copy(eye),tracks,arrival,13,grove_angle((aim.east,aim.north).-position))===nothing
+        for change in (("mode"=>"search"),("entries"=>5),("target"=>ref+1))
+            @test food_look_request!(copy(eye),tracks,merge(arrival,LW.D(change)),13,heading)===nothing
+        end
+        look=food_look_request!(eye,tracks,arrival,13,heading)
+        @test look.yaw≈grove_angle((aim.east,aim.north).-position)
+        @test abs(mod(look.yaw-heading+180,360)-180)>90
+        @test food_look_request!(eye,tracks,arrival,13,heading)===nothing
+        function expose(parts)
+            down=look.down
+            hfov=GroveEye.PANEL.hfov
+            image=GroveCam.capture(GROVE_MESH,position,look.yaw,parts;
+                width=last(GroveEye.WIDTHS),hfov,down,eye=GroveEye.EYE,far=GroveEye.PANEL.far)
+            (;image,down,hfov)
+        end
+        prior=copy(tracks.points)
+        @test food_look_merge!(frame,tracks,expose(plant.bare),look,heading)===frame
+        @test isempty(tracks.seen) && tracks.points==prior
+        found=food_look_merge!(frame,tracks,expose(balls),look,heading)
+        fruit=only(found.visible)
+        @test fruit["ref"]==ref && fruit["forward"]<0
+        @test all(isapprox.(grove_turn((fruit["right"],fruit["forward"]),heading),tracks.seen[ref]))
+        food_fixate!(eye,tracks,13,4,ref)
+        @test food_look_request!(eye,tracks,arrival,14,heading)===nothing
+    end
+end
+
+@testset "One gaze attraction, with obstacle deflection and feasible fallback" begin
+    a="npc_b"
+    eye=ACORN_EYES[a]=LW.D("camera"=>(yaw=0.,))
+    tracks=GroveEye.Tracks([(2,0.,2.)],Dict(0=>(.6,1.8)))
+    food_fixate!(eye,tracks,0,1,0)
+    camera=eye["camera"]
+    goal=LW.D("ref"=>0,"forward"=>2.,"right"=>0.,"distance"=>2.)
+    plan=LW.D("action"=>"walk","method"=>"step_0","direction"=>2,
+        "goal_arrival_target"=>0,"question"=>"target_nearer")
+    angle=atand(.6,1.8)
+    @test food_step_angle(camera,plan,goal)≈angle
+    @test food_step_angle(camera,merge(plan,LW.D("question"=>"target_observed","method"=>"goal_arrival:food")),goal)≈angle
+    @test food_step_angle(camera,plan,merge(goal,LW.D("ref"=>1)))===nothing
+    @test food_step_angle(camera,merge(plan,LW.D("action"=>"scan")),goal)===nothing
+    @test food_step_angle(camera,merge(plan,LW.D("question"=>"route")),goal)===nothing
+    @test food_step_angle((yaw=0.,),plan,goal)===nothing
+    w=(positions=Dict(a=>(0.,0.)),inventory=Dict(a=>0),bodies=Dict(a=>LW.Body(10.,0.,100.,0.)),
+        obstacles=LW.RDLMigrationProbe.Circle[])
+    yaw=Dict(a=>0.)
+    obstacles=LW.D("coverage"=>"complete","output_limited"=>false,"items"=>LW.D[])
+    walk=copy(plan)
+    @test food_step!(walk,goal,obstacles,nothing,w,a,yaw,p->1.)
+    @test walk["approach_angle"]≈angle
+    plain=copy(plan)
+    @test LW.steer_structure!(plain,goal,obstacles,nothing,w,a,yaw,p->1.)
+    @test plain["approach_angle"]==0
+    push!(obstacles["items"],LW.D("right"=>.55,"forward"=>.6))
+    turn=copy(plan)
+    @test food_step!(turn,goal,obstacles,nothing,w,a,yaw,p->1.)
+    @test turn["structure_groups"]==1 && turn["approach_angle"]<angle
+    @info "gaze steering (degrees)" support=plain["approach_angle"] neck=angle clear=walk["approach_angle"] obstacle=turn["approach_angle"]
+    push!(w.obstacles,LW.RDLMigrationProbe.Circle(0.,.36,.14))
+    @test !food_step!(plan,goal,obstacles,nothing,w,a,yaw,p->1.)
+    @test !haskey(plan,"approach_angle") && plan["direction"]==2
+    @test goal["right"]==0. && goal["distance"]==2.
+    acorn_reset!()
 end

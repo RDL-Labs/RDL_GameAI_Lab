@@ -42,7 +42,8 @@ function startVillage(villageOuting,live) {
   const occupied=homes.map(()=>false),awake=homes.map(()=>false);
   const camera=new T.OrthographicCamera(-10,10,6,-6,.1,160);
   const renderEyes=villageFirstPerson(T,cabins);
-  let firstPerson=false,preferFoot=false;
+  const hasPursuit=live||villageOuting.frames.some(f=>f.gaze?.some(g=>g?.pursuit));
+  let firstPerson=false,preferFoot=false,pursuitView=true;
   // Fit the full plot once. Panning should not move the zoom level.
   const sites=kit.customLayout ? Object.values(kit.sites) : [];
   const extentX=Math.max(0,...sites.map(([x])=>Math.abs(x)));
@@ -161,6 +162,10 @@ function startVillage(villageOuting,live) {
       if(p.asleep)p.action='睡眠中';
       if(state.action==='pickup'&&activity?.gesture?.item)p.action=activity.gesture.item+'を採取';
       p.animate(replay?cursor:elapsed,state.speed,state.action,follow===i,activity?.gesture);
+      if(outing){
+        const frame=villageOuting.frames[step];
+        if(frame?.gaze?.[i]?.pursuit)villageFollowHead(frame.gaze[i],frame.positions[i],p);
+      }
     });
     // Fade the illustration when the roof would cover a resident.
     cabins.forEach((hut,i)=>{
@@ -252,14 +257,16 @@ function startVillage(villageOuting,live) {
   function showEyes(){
     const person=people[follow];
     const frames=records[playingTrial];
-    const pose=villageViewpoint(frames,follow,cursor,person.root.rotation.y,preferFoot);
+    const pose=villageViewpoint(frames,follow,cursor,person.root.rotation.y,preferFoot,
+      pursuitView?person.root.position:null);
     const indoor=!person.root.visible;
     const visible=pose&&!indoor&&!person.asleep;
     $('eyeRest').hidden=!!visible;
     $('footView').hidden=!frames[0]?.gaze;
+    $('pursuitView').hidden=!hasPursuit||!frames[0]?.gaze;
     $('eyesInfo').firstElementChild.textContent=person.action;
     $('eyesInfo').lastElementChild.textContent=!visible?'視界なし':pose.estimated?'向き推定':
-      pose.foot?'足元を注視':pose.hasFoot?'正面と足元':'正面';
+      pose.foot?'足元を注視':pose.pursuit?'対象を追視':pose.hasFoot?'正面と足元':'正面';
     if(visible)renderEyes(renderer,scene,person,pose,night);
     else{
       $('eyeRest').firstElementChild.textContent='住人 '+homes[follow].id+'　'+person.action;
@@ -419,6 +426,11 @@ function startVillage(villageOuting,live) {
     dirty=true;
   }
   $('eyes').onclick=()=>setEyes(!firstPerson);
+  $('pursuitView').onclick=()=>{
+    pursuitView=!pursuitView;
+    $('pursuitView').setAttribute('aria-pressed',String(pursuitView));
+    dirty=true;
+  };
   $('footView').onclick=()=>{
     preferFoot=!preferFoot;
     $('footView').setAttribute('aria-pressed',String(preferFoot));
@@ -832,7 +844,8 @@ function startVillage(villageOuting,live) {
     if(startReel&&highlights.length)openScene(0);
     else if(document.body.dataset.pov){
       watch('ABCD'.indexOf(document.body.dataset.pov));setEyes(true);
-      cursor=discoveries.find(entry=>entry.i===follow)?.sec??0;
+      cursor=document.body.dataset.at===undefined?discoveries.find(entry=>entry.i===follow)?.sec??0:
+        Number(document.body.dataset.at);
     }
   }
   requestAnimationFrame(loop);

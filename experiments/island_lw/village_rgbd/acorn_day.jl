@@ -39,6 +39,7 @@ function grove_turn(point,angle)
     r,f=point
     (r*cs+f*sn,f*cs-r*sn)
 end
+include("food_pursuit.jl")
 
 # Use overlapping panels as two estimates, not two disjoint lists of
 # centroids. Each estimate of a central stem can fall on the other side.
@@ -78,6 +79,7 @@ function acorn_capture!(a,images,obs,delta,heading)
     # brown pixel create a food memory or count as a second vote.
     filter!(b->b.kind!=2,obs.clusters)
     eye=ACORN_EYES[a]
+    eye["delta"]=delta
     # Actual exposure, before decisions can change yaw or schedule another
     # resolution. The main yaw bisects the two panels, not the travel vector.
     eye["camera"]=(yaw=heading,down=GroveEye.PANEL.down,width=size(first(images).depth,2),foot=nothing)
@@ -208,6 +210,7 @@ function acorn_focus!(ids,maps,positions,yaw,stock,now)
             FOOT_NS[]+=time_ns()-start
         end
         GroveEye.CURRENT[a]=acorn_visible!(GroveEye.CURRENT[a],GroveEye.TRACKS[a],reading,yaw[a])
+        FOOD_PURSUIT && food_pursue!(a,eye,maps[a],positions,yaw[a],stock,now÷GROVE_SECOND)
     end
 end
 
@@ -227,6 +230,7 @@ end
 
 function acorn_receipt!(a,map,plan,status,foods,sec)
     stats=ACORN_STATS[a]
+    status=="picked_up" && pop!(ACORN_EYES[a],"fixation",nothing)
     if plan["action"]=="walk" && status=="performed" && get(plan,"grove_gain",0.)>0
         stats["approach_steps"]+=1
     end

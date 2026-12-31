@@ -357,6 +357,8 @@ function makeResident(T, kit, index) {
     body.position.y = .015 + .012 * breathing + .064 * Math.abs(stride)
       + (cheer ? .061 * Math.max(0,breathing) : 0) - (resting ? .086 : 0);
     body.rotation.z = .038 * stride;
+    // An earlier pursuit pose may have turned the head before pitching it.
+    head.rotation.order = 'XYZ';
     head.rotation.x = -.39 + (resting ? .21 : working ? .14 : happy ? -.12 : 0)
       - (selected ? .1 : 0) + .038 * breathing;
     head.rotation.z = .036 * breathing + (show ? .15 : selected ? -.12 : 0);

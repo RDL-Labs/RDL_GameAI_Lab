@@ -10,6 +10,7 @@ function approach_probe()
     approaches=NamedTuple[]
     last_episode=Dict{String,Int}()
     function approach(sec,actor,episode,observed)
+        isdefined(Main,:acorn_track_food!) && acorn_track_food!(actor,sec,episode,observed)
         get(last_episode,actor,nothing)==episode && return
         last_episode[actor]=episode
         push!(approaches,(;sec,actor,episode,ref=observed["ref"],appearance=observed["appearance"]))
@@ -149,7 +150,8 @@ function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1,gpu_factory=noth
         widths=VillageEyes.WIDTHS,classification="local daylight colour and height prototypes")
     clock=JSON3.read(read(file)).clock
     if isdefined(Main,:acorn_report)
-        conditions=merge(conditions,(;acorn_lesson=true,acorn_training="independent pretrial RGB-D demonstration and practice, relations only",
+        conditions=merge(conditions,(;acorn_lesson=true,food_pursuit=FOOD_PURSUIT,neck_steering=FOOD_NECK_STEERING,
+            acorn_training="independent pretrial RGB-D demonstration and practice, relations only",
             grove_optics=GROVE_OPTICS,grove_match=GROVE_MATCH))
     end
     if gpu_only && seconds*1_000_000==clock.day_us

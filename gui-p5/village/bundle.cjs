@@ -12,6 +12,9 @@ const povIndex=process.argv.indexOf('--pov');
 const pov=povIndex<0?'':process.argv[povIndex+1];
 if(povIndex>=0 && (!/^[A-D]$/.test(pov)||obstacles<0||highlights))
   throw Error('Use --obstacles recording.json --pov A|B|C|D');
+const atIndex=process.argv.indexOf('--at');
+const at=atIndex<0?null:Number(process.argv[atIndex+1]);
+if(at!==null && (!pov||!Number.isInteger(at)||at<0))throw Error('Expected --pov A|B|C|D --at second');
 if (highlights && obstacles<0) throw Error('Use --obstacles recording.json --highlights');
 if ([isEyes, isOuting, obstacles >= 0].filter(Boolean).length > 1)
   throw Error('Choose --eyes, --outing or --obstacles');
@@ -23,6 +26,7 @@ if (obstacles >= 0) {
   const input = process.argv[obstacles+1] ?? path.join(directory, 'village-obstacles/connected.json');
   if (!/\.json$/i.test(input)) throw Error('Expected --obstacles [path/to/connected.json]');
   const outing = extractObstacles(JSON.parse(fs.readFileSync(input, 'utf8')));
+  if(at!==null&&at>=outing.frames.length)throw Error('Start second outside recording');
   const timing=path.join(path.dirname(input),'timing.json');
   if(outing.cognition && fs.existsSync(timing)){
     const c=JSON.parse(fs.readFileSync(timing,'utf8')).conditions;
@@ -54,11 +58,12 @@ if (obstacles >= 0) {
   }
   // Keep embedded JSON out of the HTML parser, including strings in trial data.
   outingScript = 'const villageOuting = ' + JSON.stringify(outing).replace(/</g, '\\u003c') + ';';
-  output = path.resolve(input.replace(/\.json$/i, pov ? '-pov-'+pov+'.html' : highlights ? '-scenes.html' : '.html'));
+  const suffix=pov ? '-pov-'+pov+(at===null?'':'-'+at) : highlights ? '-scenes' : '';
+  output = path.resolve(input.replace(/\.json$/i, suffix+'.html'));
 }
 const css = isEyes ? 'eyes.css' : 'village.css';
 const html = read(isEyes ? 'eyes.html' : 'index.html')
-  .replace('<body>', pov ? '<body data-start="outing" data-pov="'+pov+'">' : highlights ? '<body data-start="highlights">' :
+  .replace('<body>', pov ? '<body data-start="outing" data-pov="'+pov+'"'+(at===null?'':' data-at="'+at+'"')+'>' : highlights ? '<body data-start="highlights">' :
     isOuting || outingScript ? '<body data-start="outing">' : '<body>')
   .replace('<link rel="stylesheet" href="' + css + '">', () => '<style>\n' + read(css) + '</style>')
   .replace(/<script src="([^"]+)"><\/script>/g, (_, file) => {

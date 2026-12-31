@@ -124,6 +124,9 @@ $anchor""")
         swap(anchor,anchor*"""
 
                             family=="food" && target===nothing && Main.acorn_directions!(a,candidates)""")
+        anchor="steer_structure!(plan,goal,lateral_views[a],structure_state,w,a,yaw,"
+        swap(anchor,"""(rgbd_on && approaching_food && Main.FOOD_NECK_STEERING ?
+                    Main.food_step! : steer_structure!)(plan,goal,lateral_views[a],structure_state,w,a,yaw,""")
     end
     write(day,code)
     entry=joinpath(source,"configured_paths/house_entry.jl")
