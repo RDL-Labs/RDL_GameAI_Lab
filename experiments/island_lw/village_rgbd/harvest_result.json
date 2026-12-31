@@ -1,0 +1,163 @@
+{
+  "actor": "npc_c",
+  "start": 2040,
+  "frames": 120,
+  "mesh": "9af967c34befe9e3020fe6e8423e5aee68681e2e350aa823e6122e0a546de547",
+  "foodVisible": 117,
+  "observations": 443,
+  "appearance": [
+    "brown_capped_ovoid"
+  ],
+  "nearestEstimate": 1.3120977457652037,
+  "nearestTarget": 1.5529343025759,
+  "inStockInReach": 15,
+  "unobstructed": 15,
+  "approaching": 7,
+  "returning": 113,
+  "returningInReach": 8,
+  "pickupAttempts": 0,
+  "changes": [
+    {
+      "sec": 2040,
+      "returning": false,
+      "choice": "food",
+      "capacity_mode": "active",
+      "review": {
+        "forecast_seconds": 169,
+        "H": 5.097633136094674,
+        "stage": "known_food",
+        "return_probability": 0.02343680768285124,
+        "us": 2040000000,
+        "review_reason": "pressure_increased"
+      }
+    },
+    {
+      "sec": 2047,
+      "returning": true,
+      "choice": "home",
+      "capacity_mode": "active",
+      "review": {
+        "forecast_seconds": 169,
+        "H": 5.1390532544378695,
+        "stage": "return",
+        "return_probability": 0.023434606748931455,
+        "us": 2047000000,
+        "review_reason": "contradicted"
+      }
+    }
+  ],
+  "selected": [
+    {
+      "sec": 2040,
+      "ref": 102,
+      "estimate": 4.255419059878436,
+      "wouldBindSite": 302,
+      "action": "climb",
+      "reachable": [
+        {
+          "site": 321,
+          "stock": 1,
+          "distance": 0.6578455322254785,
+          "projectionError": 4.460056028483784,
+          "nearestAfterRemovingCrop": 0
+        }
+      ]
+    },
+    {
+      "sec": 2041,
+      "ref": 102,
+      "estimate": 4.256016217051915,
+      "wouldBindSite": 302,
+      "action": "climb",
+      "reachable": [
+        {
+          "site": 321,
+          "stock": 1,
+          "distance": 0.6578455322254785,
+          "projectionError": 4.460968935346304,
+          "nearestAfterRemovingCrop": 0
+        }
+      ]
+    },
+    {
+      "sec": 2042,
+      "ref": 102,
+      "estimate": 4.256016217051915,
+      "wouldBindSite": 302,
+      "action": "climb",
+      "reachable": [
+        {
+          "site": 321,
+          "stock": 1,
+          "distance": 0.6578455322254785,
+          "projectionError": 4.460968935346304,
+          "nearestAfterRemovingCrop": 0
+        }
+      ]
+    },
+    {
+      "sec": 2043,
+      "ref": 102,
+      "estimate": 4.256016217051915,
+      "wouldBindSite": 302,
+      "action": "scan",
+      "reachable": [
+        {
+          "site": 321,
+          "stock": 1,
+          "distance": 0.6578455322254785,
+          "projectionError": 4.460968935346304,
+          "nearestAfterRemovingCrop": 0
+        }
+      ]
+    },
+    {
+      "sec": 2044,
+      "ref": 102,
+      "estimate": 4.227842040299952,
+      "wouldBindSite": 302,
+      "action": "walk",
+      "reachable": [
+        {
+          "site": 321,
+          "stock": 1,
+          "distance": 0.6578455322254785,
+          "projectionError": 4.432280654190743,
+          "nearestAfterRemovingCrop": 0
+        }
+      ]
+    },
+    {
+      "sec": 2045,
+      "ref": 112,
+      "estimate": 1.5529343025759,
+      "wouldBindSite": null,
+      "action": "scan",
+      "reachable": [
+        {
+          "site": 321,
+          "stock": 1,
+          "distance": 0.4390825521571291,
+          "projectionError": 1.4647324262342452,
+          "nearestAfterRemovingCrop": 4.436265893569793
+        }
+      ]
+    },
+    {
+      "sec": 2046,
+      "ref": 112,
+      "estimate": 1.5543449812568835,
+      "wouldBindSite": null,
+      "action": "walk",
+      "reachable": [
+        {
+          "site": 321,
+          "stock": 1,
+          "distance": 0.4390825521571291,
+          "projectionError": 1.478930487913118,
+          "nearestAfterRemovingCrop": 4.567198950197335
+        }
+      ]
+    }
+  ]
+}

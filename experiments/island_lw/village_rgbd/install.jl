@@ -76,6 +76,22 @@ function install_village_rgbd!(root)
     swap("Main.outing_receipt!(sec,a,action,status,op,delivered,plan,food,w.positions[a])",
         """Main.outing_receipt!(sec,a,action,status,op,delivered,
                 rgbd_on && action=="pickup" && status=="picked_up" ? D("food_ref"=>j-1) : plan,food,w.positions[a])""")
+    if isdefined(Main,:audit_harvest!)
+        # log_view! selects the *next* exposure, so sample the current width first.
+        anchor="for eye_actor in thinking_ids"
+        swap(anchor,"harvest_width=get(Main.VillageEyes.RESOLUTION,Main.C_ACTOR,first(Main.VillageEyes.WIDTHS))\n        $anchor")
+        anchor="if !returning && target!==nothing && get(target,\"acquisition\",\"pickup\")==\"fishing\""
+        swap(anchor,"""if a==Main.C_ACTOR && sec>=Main.C_STOP
+                            Main.audit_target!(sec,returning ? nothing : target)
+                        end
+                        $anchor""")
+        anchor="            plans[a]=plan"
+        swap(anchor,"""            if a==Main.C_ACTOR && sec>=Main.C_STOP
+                Main.audit_harvest!(sec,w,a,food,stock,returning,approaching_food,food_targets,plan,
+                    yaw[a],harvest_width,dry,wear,mb_maps[a],capacity_mode)
+            end
+$anchor""")
+    end
     write(day,code)
     entry=joinpath(source,"configured_paths/house_entry.jl")
     code=replace(read(entry,String),"\r\n"=>"\n")

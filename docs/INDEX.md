@@ -450,6 +450,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [四軒村のGPU視覚で4人の1日を追い、採取・帰還・入庫と移動停止中の観測量を集計](../experiments/island_lw/village_rgbd/README.md#gpu-day)
 - [Cが止まった2,040秒目の地形と画像の通行判定、葉と枝の影響](../experiments/island_lw/village_rgbd/README.md#c-passage)
 - [背景樹木の枝と葉を上げ、同じCの停止地点から120秒間の視界と移動を比較](../experiments/island_lw/village_rgbd/README.md#raised-crown)
+- [Cが足元のドングリを拾えなかった理由、画像の推定距離と採取判定の照合](../experiments/island_lw/village_rgbd/README.md#c-harvest)
 - [四軒村の6シード比較、親しさによる再接触と食料探索からの帰還](../experiments/island_lw/peer_passage/README.md#space-outings)
 - [片方が走るすれ違い、相対速度への反発と回避後に更新するH](../experiments/island_lw/peer_passage/README.md#relative-motion)
 - [何度も接触するBから食料ももらうAの警戒と援助への信頼](../experiments/island_lw/peer_passage/README.md#passage-trust)
