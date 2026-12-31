@@ -79,8 +79,9 @@ end
 # World action resolver. Aim at the visible estimate the actor selected.
 # Missing target or wrong aim is a failed action. No stock, true category or
 # site number gets fed back to the observation that originated the attempt.
-function reach(a,p,ref,food)
-    sight=get(TRACKS[a].seen,ref,nothing)
+reach(a,p,ref,food)=reach(TRACKS[a],p,ref,food)
+function reach(tracks::Tracks,p,ref,food)
+    sight=get(tracks.seen,ref,nothing)
     sight===nothing && return 0
     x,z=p.+sight
     best=.95

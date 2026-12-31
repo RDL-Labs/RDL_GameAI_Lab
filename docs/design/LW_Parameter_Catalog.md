@@ -2,6 +2,8 @@
 
 ## 四軒村の主観画像（2026-12-31、昼間の局所試験のみ）
 
+[ドングリ研修の局所視覚](../../experiments/island_lw/village_rgbd/acorn_sight.jl)は前方1枚。暫定の `GROVE_OPTICS` は注視で下向き52°にして足元を含める。通常・注視とも実を識別するには上下左右に連なる6画素以上が必要。幹は高さ0.22〜0.79 LWの間、基準色0x754632からRGB距離38未満、断片をまとめる幅と移動後の照合は0.65 LW未満。手の高さ0.3 LWを境に手元の実と地面付近の動きを区別する。[比較](../../experiments/island_lw/village_rgbd/acorn_transfer.jl)の `GROVE_MATCH` は幹のRGB差20、太さの自然対数比0.45をそれぞれ誤差の尺度とし、32画素で照準の確かさを半分と置く。手の届きやすさは既存の1.25 LWを中心に歩幅0.5 LWで連続変化。24操作は観察の上限。通常LWや既存の画像試験は切り替えない。[結果と適用範囲](../../experiments/island_lw/village_rgbd/README.md#acorn-lesson)。
+
 [背景の木](../../gui-p5/village/island.js)の `VILLAGE_CROWN_BASE` は枝葉の最低高。暫定で描画1.5単位（0.75 LW）とし、通行の高さ帯の上端0.70 LWを越え、最小木の幹にも届く範囲に置く。樹頂と幹は維持。採取用の木には適用しない。過去のメッシュ再生成は `--original-crowns` で引き上げを省く。[Cの停止位置での比較](../../experiments/island_lw/village_rgbd/README.md#raised-crown)。
 
 [カメラ](../../experiments/island_lw/village_rgbd/camera.jl)と[認識](../../experiments/island_lw/village_rgbd/vision.jl)の寸法はLW単位。目の高さ0.64、左右の向きは正面から各45°、下向き17°、片側の水平画角110°。奥行き0.025〜48を対象とし、左右の重複を除いて前方180°を読む。初回と通常は片側64×32画素、直前のρが細かければ128×64画素。地表の色は1 LW区画。段差や梁も画面に写るため、歩行時は高さ0.17〜0.70の面を身体半径0.2で調べる。横方向の障害物は高さ0.49〜0.70を使う。

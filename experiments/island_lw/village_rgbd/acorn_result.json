@@ -1,0 +1,392 @@
+{
+    "teacher": [
+        {
+            "gesture": "point",
+            "attending": true,
+            "reaching": false,
+            "held": false,
+            "stems": 2,
+            "fruits": 0
+        },
+        {
+            "gesture": "show",
+            "attending": true,
+            "reaching": false,
+            "held": false,
+            "stems": 1,
+            "fruits": 5
+        },
+        {
+            "gesture": "reach",
+            "attending": true,
+            "reaching": true,
+            "held": false,
+            "stems": 1,
+            "fruits": 5
+        },
+        {
+            "gesture": "display",
+            "attending": true,
+            "reaching": false,
+            "held": true,
+            "stems": 1,
+            "fruits": 5
+        }
+    ],
+    "practice": [
+        "walk",
+        "look_down",
+        "pickup"
+    ],
+    "checks": [
+        {
+            "x": -2,
+            "z": 5,
+            "initial_range": 5.385164807134504,
+            "distance": 0.8852691902998028,
+            "walks": 9,
+            "start": 0,
+            "foot": 5,
+            "untrained": "defer",
+            "witness": true,
+            "practice": true,
+            "reordered": true,
+            "empty": "defer",
+            "missing_H": 0.622983987544246
+        },
+        {
+            "x": 2,
+            "z": 5,
+            "initial_range": 5.385164807134504,
+            "distance": 0.8852691902998022,
+            "walks": 9,
+            "start": 0,
+            "foot": 5,
+            "untrained": "defer",
+            "witness": true,
+            "practice": true,
+            "reordered": true,
+            "empty": "defer",
+            "missing_H": 0.622983987544246
+        },
+        {
+            "x": -2.25,
+            "z": 4.6,
+            "initial_range": 5.120790954530364,
+            "distance": 1.1208978708680826,
+            "walks": 8,
+            "start": 0,
+            "foot": 6,
+            "untrained": "defer",
+            "witness": true,
+            "practice": true,
+            "reordered": true,
+            "empty": "defer",
+            "missing_H": 0.6196789182386702
+        },
+        {
+            "x": 2.25,
+            "z": 4.6,
+            "initial_range": 5.120790954530364,
+            "distance": 1.1208978708680828,
+            "walks": 8,
+            "start": 0,
+            "foot": 6,
+            "untrained": "defer",
+            "witness": true,
+            "practice": true,
+            "reordered": true,
+            "empty": "defer",
+            "missing_H": 0.6196789182386702
+        },
+        {
+            "x": -1.8,
+            "z": 5.6,
+            "initial_range": 5.882176467941097,
+            "distance": 0.8821925335476468,
+            "walks": 10,
+            "start": 0,
+            "foot": 5,
+            "untrained": "defer",
+            "witness": true,
+            "practice": true,
+            "reordered": true,
+            "empty": "defer",
+            "missing_H": 0.6292232391461616
+        },
+        {
+            "x": 1.8,
+            "z": 5.6,
+            "initial_range": 5.882176467941097,
+            "distance": 0.8821925335476469,
+            "walks": 10,
+            "start": 0,
+            "foot": 5,
+            "untrained": "defer",
+            "witness": true,
+            "practice": true,
+            "reordered": true,
+            "empty": "defer",
+            "missing_H": 0.6292232391461616
+        }
+    ],
+    "color_transfer": [
+        {
+            "bark": 7685682,
+            "picked": 1,
+            "start_scores": {
+                "walk:tree:1:1": 0.29273684206953643,
+                "look_down:tree:1:1": -0.0011104942840271636,
+                "defer": 0,
+                "walk:tree:1:2": 0.12148764383238292,
+                "look_down:tree:1:2": -0.0011104942840271636
+            }
+        },
+        {
+            "bark": 6503202,
+            "picked": 2,
+            "start_scores": {
+                "walk:tree:1:1": 0.08746662052295674,
+                "look_down:tree:1:1": -0.0011104942840271636,
+                "defer": 0,
+                "walk:tree:1:2": 0.3058609270331408,
+                "look_down:tree:1:2": -0.0011104942840271636
+            }
+        }
+    ],
+    "sample": [
+        {
+            "tick": 1,
+            "position": [
+                0,
+                0
+            ],
+            "heading": 0,
+            "focused": false,
+            "stems": 2,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 5.4539478450608145,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.3751341370922415,
+                "walk:tree:2:1": 0.21322913394858947,
+                "defer": 0,
+                "look_down:tree:2:1": -0.0011104942840271636,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 2,
+            "position": [
+                0.18325484222309557,
+                0.4652071181761822
+            ],
+            "heading": 21.50052083349788,
+            "focused": false,
+            "stems": 2,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 4.873370621089581,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.48350469402139773,
+                "defer": 0,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 3,
+            "position": [
+                0.3664779808396067,
+                0.9304267238201348
+            ],
+            "heading": 21.496616210370824,
+            "focused": false,
+            "stems": 2,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 4.349659975671509,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.4679672070755895,
+                "defer": 0,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 4,
+            "position": [
+                0.5496696101230654,
+                1.3956587379383292
+            ],
+            "heading": 21.492735617849632,
+            "focused": false,
+            "stems": 1,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 3.908857629942711,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.46094486298274456,
+                "defer": 0,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 5,
+            "position": [
+                0.7412150329072748,
+                1.857514073525587
+            ],
+            "heading": 22.525268651721294,
+            "focused": false,
+            "stems": 1,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 3.3709173085517032,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.48565790842306766,
+                "defer": 0,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 6,
+            "position": [
+                0.9226548714446157,
+                2.323432075959002
+            ],
+            "heading": 21.2771525299622,
+            "focused": false,
+            "stems": 1,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 2.902422489103229,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.4640492598981136,
+                "defer": 0,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 7,
+            "position": [
+                1.107313034814978,
+                2.7880839485482394
+            ],
+            "heading": 21.673459566779133,
+            "focused": false,
+            "stems": 1,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 2.358357123923735,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.48397138119467437,
+                "defer": 0,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 8,
+            "position": [
+                1.293070292284775,
+                3.2522975214834773
+            ],
+            "heading": 21.8090517003841,
+            "focused": false,
+            "stems": 1,
+            "nuts": 0,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 1.8995097377246823,
+            "aim": null,
+            "scores": {
+                "walk:tree:2:2": 0.46909665359044206,
+                "defer": 0,
+                "look_down:tree:2:2": -0.0011104942840271636
+            }
+        },
+        {
+            "tick": 9,
+            "position": [
+                1.479866375639254,
+                3.716094053643245
+            ],
+            "heading": 21.937326842331686,
+            "focused": false,
+            "stems": 1,
+            "nuts": 3,
+            "act": "walk",
+            "ref": "tree:2:2",
+            "range": 1.3936159913013455,
+            "aim": [
+                0.2817690414307731,
+                0.6038681273087071
+            ],
+            "scores": {
+                "walk:tree:2:2": 0.57995317124483,
+                "defer": 0,
+                "look_down:tree:2:2": 0.13153518302556325,
+                "pickup:tree:2:2": 0.16327536612582122
+            }
+        },
+        {
+            "tick": 10,
+            "position": [
+                1.6694525951843457,
+                4.178757068545669
+            ],
+            "heading": 22.28243105155402,
+            "focused": false,
+            "stems": 1,
+            "nuts": 2,
+            "act": "look_down",
+            "ref": "tree:2:2",
+            "range": 0.8811632506575515,
+            "aim": [
+                0.7277854679172355,
+                0.7329001156041525
+            ],
+            "scores": {
+                "walk:tree:2:2": -0.0005554012917000182,
+                "defer": 0,
+                "look_down:tree:2:2": 0.5097151294819635,
+                "pickup:tree:2:2": 0.3824368509644058
+            }
+        },
+        {
+            "tick": 11,
+            "position": [
+                1.6694525951843457,
+                4.178757068545669
+            ],
+            "heading": 21.804437519891376,
+            "focused": true,
+            "stems": 1,
+            "nuts": 5,
+            "act": "pickup",
+            "ref": "tree:2:2",
+            "range": 0.8811632506575515,
+            "aim": [
+                0.24648085579282922,
+                0.12704502008254295
+            ],
+            "scores": {
+                "walk:tree:2:2": -0.0005554012917000182,
+                "defer": 0,
+                "pickup:tree:2:2": 0.6485464381620588
+            }
+        }
+    ]
+}
