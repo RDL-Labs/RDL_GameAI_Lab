@@ -31,6 +31,12 @@ function load_contact_probe()
                 base_resistance_at,visual_illumination,local_lighting,skyline_mode)
         end
         """,
+        "if house_target[\"distance\"]<=HOUSE_IDLE_RULES.direct_range"=>"""
+        if hasproperty(Main.outing[], :observe_geometry) && hasproperty(Main.outing[].observe_geometry,:house)
+            Main.outing[].observe_geometry.house(sec,a,plan,moves[a]["energy"]["rows"],
+                lateral_views[a],ground_continuity ? ground_models[a]["structures"] : nothing,w)
+        end
+        """,
         "configured_house_approach!(plan,house_target,"=>"""
         if hasproperty(Main.outing[], :observe_geometry)
             Main.outing[].observe_geometry.direct(sec,w,a,yaw[a],plan,base_resistance_at)
