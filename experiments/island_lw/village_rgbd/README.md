@@ -92,6 +92,36 @@ julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiment
 node experiments/island_lw/village_rgbd/report_gpu.cjs outputs/village-rgbd/sensor/gpu-example
 ```
 
+<a id="gpu-day"></a>
+## GPUで4人の1日を追う（2026-12-31）
+
+上のGPU単独600秒と同じ村、初期状態、seed 20261009。600秒の準備実行後、初期状態から島435日目の17,280 LW秒を通して実行した。鹿・取引なし、各自の玄関から出発し、Aのみ自宅研修と室内保管あり。睡眠と時刻は通常の時計に従う。夜間も画像は昼間と同じ材質色を使い、暗さによる視認性の低下は未接続。[1日分の集計](day_summary.json)に外出、採取、入庫の時刻と認知状態別の秒数を記録した。
+
+| 人 | 採取 | 帰還 / 外出 | 荷あり帰還 | 入庫した個数 | 日末の焚き火からの距離 | 日末直前 |
+|---|---|---:|---:|---:|---:|---|
+| A | 木苺3、貝1 | 2 / 3 | 0 | 0 | 58.97 LW | 睡眠 |
+| B | 木苺1、貝3 | 9 / 10 | 1 | 2 | 8.57 LW | 睡眠 |
+| C | なし | 1 / 2 | 0 | 0 | 40.16 LW | 見回し |
+| D | 貝1 | 3 / 3 | 1 | 1 | 7.59 LW | 自宅で睡眠 |
+| 合計 | 9個 | 15 / 18 | 2 | 3 | | |
+
+帰還は食料目的の移動で中央から6 LWを超えた後、広場の1.25 LW以内へ戻った回数。自宅到着は別に扱う。Dは358秒に採取、403秒に帰還、404秒に入庫。Bは2,697秒と2,698秒に採取した貝を3,066秒に持ち帰り、3,067秒に2個まとめて入庫した。入庫は採取時の操作IDまで照合した。Bにはそれ以前に同じ位置で荷下ろし不能（`unavailable`）が142回あり、成功には数えていない。
+
+Cは最後の一歩を終えた2,040秒から位置が変わらず、残り15,240秒は見回し13,490回、休息1,750回。全観測で5方向が通行不可となり、食料の認識も0件だった。高ρ判定は13,521回。次の撮影で解像度を切り替える規則で集計すると、この区間のCだけで228,569,088画素、全体の62.3%を占めた。実際の地形で脱出不能か、視覚上の判定によるかは未確認。画素の割合から処理時間の割合は決められない。
+
+Intel Arc 140V、Julia 1.13.1、1スレッド、1試行。本計測258.738秒（描画・転送・地表処理118.664秒、画素読取・食料対応付け28.900秒）。GC 6.518秒、コンパイル4.334秒を含む。Julia累積割当49.06 GB。準備試行52.094秒と行動・観測JSONの保存1.270秒は別計測。観測34,985回、左右69,970画面、計366,817,280画素、GPU呼出し17,280回。
+
+先頭600秒は前回のGPU単独実行と位置・行動、移動区間、観測集計、所持・保管イベント、自宅研修、採取、入庫が一致。1日分のCPU比較、全画素の照合、MB内部・乱数状態の照合は行っていない。
+
+下のメッシュ作成後に実行する。集計の第2引数は上の `--only` で作った照合元。省略すると前回との比較だけを省く。`day.png` は経路と中央からの距離、`gpu.html` は3D再生。個人ごとの地図の縮尺は異なる。
+
+```sh
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/run_gpu.jl berries-ordinary/input.json outputs/village-spacious outputs/village-rgbd/sensor/day1 --day
+node experiments/island_lw/village_rgbd/report_day.cjs outputs/village-rgbd/sensor/day1 outputs/village-rgbd/sensor/standalone
+python experiments/island_lw/village_rgbd/plot_day.py outputs/village-rgbd/sensor/day1
+node gui-p5/village/bundle.cjs --obstacles outputs/village-rgbd/sensor/day1/gpu.json
+```
+
 ## 再現方法
 
 リポジトリ直下から実行。[元の試行](../village_obstacles/README.md#layout)の `geometry.json` と `store-a.json` を使う。入力名は同じ島435日目の入力に置き換える。メッシュ作成・本試験とも新しい出力先を指定する。過去の試行を上書きしない。

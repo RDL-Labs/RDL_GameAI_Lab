@@ -447,6 +447,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [四軒村の壁・丸太・幹をLWの通行と視線に接続した600秒比較](../experiments/island_lw/village_obstacles/README.md)
 - [広めの四軒村で住人の色画像と深度から食料を見つけて帰れるか、4人の600秒比較](../experiments/island_lw/village_rgbd/README.md)
 - [四軒村の主観画像をCPUとGPUで描いた場合の処理時間と全画素の照合](../experiments/island_lw/village_rgbd/README.md#gpu)
+- [四軒村のGPU視覚で4人の1日を追い、採取・帰還・入庫と移動停止中の観測量を集計](../experiments/island_lw/village_rgbd/README.md#gpu-day)
 - [四軒村の6シード比較、親しさによる再接触と食料探索からの帰還](../experiments/island_lw/peer_passage/README.md#space-outings)
 - [片方が走るすれ違い、相対速度への反発と回避後に更新するH](../experiments/island_lw/peer_passage/README.md#relative-motion)
 - [何度も接触するBから食料ももらうAの警戒と援助への信頼](../experiments/island_lw/peer_passage/README.md#passage-trust)

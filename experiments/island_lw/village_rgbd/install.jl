@@ -23,6 +23,10 @@ function install_village_rgbd!(root)
     end
     anchor="local_windows=district_windows===nothing ? nothing :"
     swap(anchor,"""rgbd_on=Main.VillageEyes.ENABLED[]
+        daily_probe=Main.outing[].observe_geometry.record
+        if daily_probe!==nothing
+            daily_probe(sec,thinking_ids,sleeping_ids,collapsed_ids,house_paused_ids,paused_ids,focused_ids)
+        end
         Main.VillageEyes.capture!(thinking_ids,w,yaw,food,stock,dry,wear,now)
         $anchor""")
     branch("lateral_obstacles(high_objects,w.positions[a]",".lateral)",

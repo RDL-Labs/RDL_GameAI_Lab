@@ -8,9 +8,9 @@ const source = path.resolve(__dirname, "../../outputs/peer-passage/trust-outings
 // another pair's contact can change the last bit of an unaffected path.
 const endpointToleranceLW = 1e-10;
 
-function extractRecording(raw) {
+function extractRecording(raw, expectedSeconds = 600) {
   const {seed, mode, source_sha, trial, resolved, seconds} = raw;
-  assert.deepEqual([seed, mode, source_sha, seconds], [20261009, "learned", report.source_sha, 600]);
+  assert.deepEqual([seed, mode, source_sha, seconds], [20261009, "learned", report.source_sha, expectedSeconds]);
   assert.equal(trial.length, seconds);
   assert.equal(resolved.length, seconds);
   const finalPositions = resolved.at(-1).paths.map(points => points.at(-1));
@@ -50,7 +50,9 @@ function extract(raw) {
 
 function extractObstacles(raw) {
   assert.match(raw.geometry_sha, /^[a-f0-9]{64}$/);
-  const recording = {...extractRecording(raw), geometry_sha: raw.geometry_sha};
+  // Full-day RGBD recordings include cognitive state changes for all actors.
+  // Keep the 600-second contract for the original obstacle recordings.
+  const recording = {...extractRecording(raw, raw.cognition ? 17280 : 600), geometry_sha: raw.geometry_sha};
   if (Object.hasOwn(raw, "layout")) {
     const {villageLayout} = require("./layout.js");
     assert.ok(raw.layout, "Missing obstacle recording layout");

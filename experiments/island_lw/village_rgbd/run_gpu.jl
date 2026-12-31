@@ -2,9 +2,12 @@
 include("run.jl")
 include("gpu.jl")
 function gpu_main(args)
-    gpu_only=length(args)==4 && args[4]=="--only"
-    length(args)==3 || gpu_only || error("Expected input.json, village directory, fresh output directory [--only]")
-    compare_eyes(args[1:3]...;seconds=600,warm=gpu_only ? 0 : 24,repeat=gpu_only ? 1 : 2,
+    full_day=length(args)==4 && args[4]=="--day"
+    gpu_only=full_day || (length(args)==4 && args[4]=="--only")
+    length(args)==3 || gpu_only || error("Expected input.json, village directory, fresh output directory [--only|--day]")
+    seconds=full_day ? Int(JSON3.read(read(args[1])).clock.day_us)÷1_000_000 : 600
+    # Warm up from the same input, then start the full day with fresh actors.
+    compare_eyes(args[1:3]...;seconds,warm=full_day ? 600 : gpu_only ? 0 : 24,repeat=gpu_only ? 1 : 2,
         gpu_factory=VillageGPU.Renderer,gpu_only)
 end
 

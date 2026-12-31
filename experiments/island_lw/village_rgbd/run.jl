@@ -4,8 +4,18 @@ include("vision.jl")
 include("install.jl")
 include("../village_obstacles/run.jl")
 
-function vision_probe(training,storage)
+function vision_probe(training,storage;progress=false)
     noop(args...)=nothing
+    function report(sec,args...)
+        sec>0 && sec%1440==0 || return
+        people=values(outing[].people)
+        println((;completed_seconds=sec,observations=length(VillageEyes.SAMPLES),
+            picks=sum(length(p.pickups) for p in people),
+            returns=sum(count(t->t.arrival!==nothing,p.trips) for p in people),
+            unloaded=sum(sum(d->length(d.refs),p.deposits;init=0) for p in people),
+            render_seconds=round(VillageEyes.CAMERA_NS[]*1e-9;digits=2)))
+        flush(stdout)
+    end
     function lesson(maps)
         actor=maps["npc_a"]
         training[]=deepcopy((lesson=actor["house_lesson"],memory=actor["house_entry_memory"]))
@@ -19,7 +29,19 @@ function vision_probe(training,storage)
         push!(storage,(;actor,sec,action=plan["action"],status,held=w.inventory[actor],
             stored=stores[actor],position=w.positions[actor]))
     end
-    (;view=noop,step=noop,direct=noop,legacy=false,focus_actor="npc_a",lesson,storage=account)
+    # Log only changes. Absence of a camera image alone does not imply sleep.
+    states=Dict(a=>NamedTuple[] for a in LW.IDS)
+    function record(sec,thinking,sleeping,collapsed,indoors,paused,focused)
+        for (a,history) in states
+            state=a in thinking ? :seeing : a in collapsed ? :collapsed : a in sleeping ? :sleeping :
+                a in indoors ? :house_pause : a in paused ? :pause : a in focused ? :focused : :unknown
+            if isempty(history) || last(history).state!=state
+                push!(history,(;sec,state))
+            end
+        end
+    end
+    (;view=progress ? report : noop,step=noop,direct=noop,legacy=false,focus_actor="npc_a",lesson,
+        storage=account,record=progress ? record : nothing,states)
 end
 
 function save_eyes(out)
@@ -40,7 +62,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing)
         house_lesson_actors=["npc_a"],house_storage_actors=["npc_a"]))
     storage=NamedTuple[]
     training=Ref{Any}(nothing)
-    probe=vision_probe(training,storage)
+    probe=vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us)
     GC.gc()
     timed=@timed trust_outing((;scene,base.clock,base.config),VILLAGE_SEED,VILLAGE_MODE,seconds;
         observe_geometry=probe)
@@ -54,7 +76,9 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing)
         unloaded=sum(p.unloaded for p in data.people))
     println(stats)
     flush(stdout)
-    (;stats,sample=(;data...,training=training[],storage))
+    sample=(;data...,training=training[],storage)
+    probe.record===nothing || (sample=merge(sample,(;cognition=probe.states)))
+    (;stats,sample)
 end
 
 function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1,gpu_factory=nothing,gpu_only=false)
@@ -78,6 +102,11 @@ function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1,gpu_factory=noth
         house_pretrial="A only, same guided and solo lesson",house_store="A only",known_centres=true,
         gates="original configured home, rest, step and contact rules",camera=VillageEyes.PANEL,
         widths=VillageEyes.WIDTHS,classification="local daylight colour and height prototypes")
+    clock=JSON3.read(read(file)).clock
+    if gpu_only && seconds*1_000_000==clock.day_us
+        conditions=merge(conditions,(;day_us=clock.day_us,phase_boundaries_us=clock.phase_boundaries_us,
+            quiet_night_us=clock.quiet_night_us,night_appearance="same unlit material colours as day"))
+    end
     gpu=nothing
     try
         if !isnothing(gpu_factory)

@@ -1,0 +1,631 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "setup": 0.1584742,
+    "seconds": 17280,
+    "warm": 600,
+    "repeat": 1,
+    "threads": 1,
+    "deer": false,
+    "trade": false,
+    "house_pretrial": "A only, same guided and solo lesson",
+    "house_store": "A only",
+    "known_centres": true,
+    "gates": "original configured home, rest, step and contact rules",
+    "camera": {
+      "yaw": 45,
+      "hfov": 110,
+      "down": 17,
+      "far": 48
+    },
+    "widths": [
+      64,
+      128
+    ],
+    "classification": "local daylight colour and height prototypes",
+    "day_us": 17280000000,
+    "phase_boundaries_us": [
+      60000000,
+      8640000000,
+      11520000000,
+      17280000000
+    ],
+    "quiet_night_us": 14400000000,
+    "night_appearance": "same unlit material colours as day",
+    "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "driver": "32.0.101.8724",
+    "gpu_setup": 0.4468365,
+    "julia": "1.13.1",
+    "backend": "OpenCL static mesh",
+    "verification": "none"
+  },
+  "timing": {
+    "name": "gpu",
+    "seconds": 17280,
+    "enabled": true,
+    "time": 258.738261,
+    "gc": 6.518035,
+    "alloc": 49059828014,
+    "compile": 4.3341034,
+    "frames": 34985,
+    "panels": 69970,
+    "pixels": 366817280,
+    "dispatches": 17280,
+    "render": 118.66362710000001,
+    "read": 28.9000297,
+    "focus": 0,
+    "picks": 9,
+    "unloaded": 3,
+    "write_time": 1.2698579
+  },
+  "hearthLW": [
+    0,
+    6
+  ],
+  "prefix": {
+    "seconds": 600,
+    "matched": [
+      "trial",
+      "resolved",
+      "views",
+      "storage",
+      "training",
+      "pickups",
+      "deposits"
+    ]
+  },
+  "totals": {
+    "views": 34985,
+    "foodViews": 7586,
+    "moved": 15097,
+    "trips": 18,
+    "arrived": 15,
+    "loaded": 2,
+    "harvested": 9,
+    "unloaded": 3,
+    "eaten": 8,
+    "retrieved": 3,
+    "byKind": {
+      "木苺": 4,
+      "貝": 5
+    }
+  },
+  "actors": [
+    {
+      "actor": "npc_a",
+      "views": 7502,
+      "foodViews": 5961,
+      "cognition": {
+        "seconds": {
+          "seeing": 7502,
+          "collapsed": 0,
+          "sleeping": 9778,
+          "house_pause": 0,
+          "pause": 0,
+          "focused": 0,
+          "unknown": 0
+        },
+        "finalState": "sleeping",
+        "sinceSec": 16849
+      },
+      "endOfDay": {
+        "stationaryFrom": 16128,
+        "seconds": 1152,
+        "actions": {
+          "rest": 2,
+          "inactive": 1150
+        },
+        "views": 2,
+        "pixels": 8192,
+        "foodViews": 2,
+        "blockedDirections": {
+          "0": 2
+        },
+        "rho": {
+          "coarse": 2
+        }
+      },
+      "depositStatus": {},
+      "moved": 4531,
+      "travelLW": 2173.988,
+      "lastMoveSec": 16128,
+      "lastMoveMMSS": "268:48",
+      "lastActiveSec": 16849,
+      "lastActiveMMSS": "280:49",
+      "finalPositionLW": [
+        -58.239,
+        -3.262
+      ],
+      "finalHearthDistanceLW": 58.971,
+      "maxHearthDistanceLW": 65.894,
+      "actions": {
+        "scan": 2359,
+        "walk": 5013,
+        "rest": 62,
+        "pickup": 4,
+        "eat": 3,
+        "climb": 61,
+        "inactive": 9778
+      },
+      "trips": 3,
+      "arrived": 2,
+      "loaded": 0,
+      "tripLog": [
+        {
+          "depart": 2,
+          "arrival": 29,
+          "load": 0
+        },
+        {
+          "depart": 48,
+          "arrival": 83,
+          "load": 0
+        },
+        {
+          "depart": 96,
+          "arrival": null,
+          "load": 0
+        }
+      ],
+      "harvested": 4,
+      "byKind": {
+        "木苺": 3,
+        "貝": 1
+      },
+      "pickups": [
+        {
+          "t": 59,
+          "kind": "木苺",
+          "op": "op:58000000:npc_a"
+        },
+        {
+          "t": 113,
+          "kind": "木苺",
+          "op": "op:112000000:npc_a"
+        },
+        {
+          "t": 174,
+          "kind": "木苺",
+          "op": "op:173000000:npc_a"
+        },
+        {
+          "t": 2083,
+          "kind": "貝",
+          "op": "op:2082000000:npc_a"
+        }
+      ],
+      "unloaded": 0,
+      "deposits": [],
+      "eaten": 3,
+      "eatenAt": [
+        60,
+        1717,
+        3317
+      ],
+      "retrieved": 0,
+      "retrievedAt": [],
+      "lastInventoryRecord": {
+        "t": 3317,
+        "held": 1,
+        "stored": 0
+      }
+    },
+    {
+      "actor": "npc_b",
+      "views": 9151,
+      "foodViews": 686,
+      "cognition": {
+        "seconds": {
+          "seeing": 9151,
+          "collapsed": 0,
+          "sleeping": 6041,
+          "house_pause": 0,
+          "pause": 0,
+          "focused": 2088,
+          "unknown": 0
+        },
+        "finalState": "sleeping",
+        "sinceSec": 16991
+      },
+      "endOfDay": {
+        "stationaryFrom": 16990,
+        "seconds": 290,
+        "actions": {
+          "rest": 1,
+          "inactive": 289
+        },
+        "views": 1,
+        "pixels": 4096,
+        "foodViews": 0,
+        "blockedDirections": {
+          "2": 1
+        },
+        "rho": {
+          "coarse": 1
+        }
+      },
+      "depositStatus": {
+        "unavailable": 142,
+        "performed": 1
+      },
+      "moved": 8277,
+      "travelLW": 3939.113,
+      "lastMoveSec": 16990,
+      "lastMoveMMSS": "283:10",
+      "lastActiveSec": 16991,
+      "lastActiveMMSS": "283:11",
+      "finalPositionLW": [
+        -4.959,
+        -0.992
+      ],
+      "finalHearthDistanceLW": 8.572,
+      "maxHearthDistanceLW": 27.611,
+      "actions": {
+        "scan": 453,
+        "rest": 1867,
+        "walk": 8310,
+        "pickup": 4,
+        "eat": 4,
+        "climb": 96,
+        "deposit": 143,
+        "process_food": 360,
+        "retrieve": 2,
+        "inactive": 6041
+      },
+      "trips": 10,
+      "arrived": 9,
+      "loaded": 1,
+      "tripLog": [
+        {
+          "depart": 4,
+          "arrival": 135,
+          "load": 0
+        },
+        {
+          "depart": 206,
+          "arrival": 355,
+          "load": 0
+        },
+        {
+          "depart": 374,
+          "arrival": 761,
+          "load": 0
+        },
+        {
+          "depart": 838,
+          "arrival": 992,
+          "load": 0
+        },
+        {
+          "depart": 1006,
+          "arrival": 2587,
+          "load": 0
+        },
+        {
+          "depart": 2630,
+          "arrival": 3066,
+          "load": 2
+        },
+        {
+          "depart": 12513,
+          "arrival": 13100,
+          "load": 0
+        },
+        {
+          "depart": 13177,
+          "arrival": 13551,
+          "load": 0
+        },
+        {
+          "depart": 13630,
+          "arrival": 14542,
+          "load": 0
+        },
+        {
+          "depart": 14620,
+          "arrival": null,
+          "load": 0
+        }
+      ],
+      "harvested": 4,
+      "byKind": {
+        "木苺": 1,
+        "貝": 3
+      },
+      "pickups": [
+        {
+          "t": 225,
+          "kind": "木苺",
+          "op": "op:224000000:npc_b"
+        },
+        {
+          "t": 2091,
+          "kind": "貝",
+          "op": "op:2090000000:npc_b"
+        },
+        {
+          "t": 2697,
+          "kind": "貝",
+          "op": "op:2696000000:npc_b"
+        },
+        {
+          "t": 2698,
+          "kind": "貝",
+          "op": "op:2697000000:npc_b"
+        }
+      ],
+      "unloaded": 2,
+      "deposits": [
+        {
+          "t": 3067,
+          "refs": [
+            "op:2696000000:npc_b",
+            "op:2697000000:npc_b"
+          ]
+        }
+      ],
+      "eaten": 4,
+      "eatenAt": [
+        226,
+        2581,
+        4676,
+        10796
+      ],
+      "retrieved": 2,
+      "retrievedAt": [
+        4555,
+        9956
+      ],
+      "lastInventoryRecord": {
+        "t": 10796,
+        "held": 0,
+        "stored": 0
+      }
+    },
+    {
+      "actor": "npc_c",
+      "views": 17280,
+      "foodViews": 918,
+      "cognition": {
+        "seconds": {
+          "seeing": 17280,
+          "collapsed": 0,
+          "sleeping": 0,
+          "house_pause": 0,
+          "pause": 0,
+          "focused": 0,
+          "unknown": 0
+        },
+        "finalState": "seeing",
+        "sinceSec": 0
+      },
+      "endOfDay": {
+        "stationaryFrom": 2040,
+        "seconds": 15240,
+        "actions": {
+          "scan": 13490,
+          "rest": 1750
+        },
+        "views": 15240,
+        "pixels": 228569088,
+        "foodViews": 0,
+        "blockedDirections": {
+          "5": 15240
+        },
+        "rho": {
+          "coarse": 1719,
+          "fine": 13521
+        }
+      },
+      "depositStatus": {},
+      "moved": 1511,
+      "travelLW": 738.834,
+      "lastMoveSec": 2040,
+      "lastMoveMMSS": "34:00",
+      "lastActiveSec": 17280,
+      "lastActiveMMSS": "288:00",
+      "finalPositionLW": [
+        -36.981,
+        -9.658
+      ],
+      "finalHearthDistanceLW": 40.159,
+      "maxHearthDistanceLW": 46.093,
+      "actions": {
+        "walk": 1643,
+        "rest": 1779,
+        "scan": 13785,
+        "climb": 73
+      },
+      "trips": 2,
+      "arrived": 1,
+      "loaded": 0,
+      "tripLog": [
+        {
+          "depart": 1,
+          "arrival": 95,
+          "load": 0
+        },
+        {
+          "depart": 107,
+          "arrival": null,
+          "load": 0
+        }
+      ],
+      "harvested": 0,
+      "byKind": {},
+      "pickups": [],
+      "unloaded": 0,
+      "deposits": [],
+      "eaten": 0,
+      "eatenAt": [],
+      "retrieved": 0,
+      "retrievedAt": [],
+      "lastInventoryRecord": null
+    },
+    {
+      "actor": "npc_d",
+      "views": 1052,
+      "foodViews": 21,
+      "cognition": {
+        "seconds": {
+          "seeing": 1052,
+          "collapsed": 0,
+          "sleeping": 5759,
+          "house_pause": 10036,
+          "pause": 0,
+          "focused": 433,
+          "unknown": 0
+        },
+        "finalState": "sleeping",
+        "sinceSec": 11521
+      },
+      "endOfDay": {
+        "stationaryFrom": 1483,
+        "seconds": 15797,
+        "actions": {
+          "rest": 2,
+          "inactive": 15795
+        },
+        "views": 2,
+        "pixels": 8192,
+        "foodViews": 0,
+        "blockedDirections": {
+          "4": 2
+        },
+        "rho": {
+          "coarse": 2
+        }
+      },
+      "depositStatus": {
+        "performed": 1
+      },
+      "moved": 778,
+      "travelLW": 384.825,
+      "lastMoveSec": 1483,
+      "lastMoveMMSS": "24:43",
+      "lastActiveSec": 11521,
+      "lastActiveMMSS": "192:01",
+      "finalPositionLW": [
+        6.309,
+        1.778
+      ],
+      "finalHearthDistanceLW": 7.591,
+      "maxHearthDistanceLW": 22.094,
+      "actions": {
+        "rest": 366,
+        "scan": 212,
+        "walk": 783,
+        "pickup": 1,
+        "deposit": 1,
+        "retrieve": 1,
+        "process_food": 120,
+        "eat": 1,
+        "inactive": 15795
+      },
+      "trips": 3,
+      "arrived": 3,
+      "loaded": 1,
+      "tripLog": [
+        {
+          "depart": 6,
+          "arrival": 191,
+          "load": 0
+        },
+        {
+          "depart": 258,
+          "arrival": 403,
+          "load": 1
+        },
+        {
+          "depart": 935,
+          "arrival": 1089,
+          "load": 0
+        }
+      ],
+      "harvested": 1,
+      "byKind": {
+        "貝": 1
+      },
+      "pickups": [
+        {
+          "t": 358,
+          "kind": "貝",
+          "op": "op:357000000:npc_d"
+        }
+      ],
+      "unloaded": 1,
+      "deposits": [
+        {
+          "t": 404,
+          "refs": [
+            "op:357000000:npc_d"
+          ]
+        }
+      ],
+      "eaten": 1,
+      "eatenAt": [
+        1212
+      ],
+      "retrieved": 1,
+      "retrievedAt": [
+        1091
+      ],
+      "lastInventoryRecord": {
+        "t": 1212,
+        "held": 0,
+        "stored": 0
+      }
+    }
+  ]
+}
