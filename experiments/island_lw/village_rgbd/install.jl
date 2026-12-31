@@ -1,6 +1,8 @@
 # Install ONLY into four_actors.jl's disposable copy. Fail on a moved hook.
 # The two timed trials execute the same compiled driver. No rendered input
 # exists in the control. The pretrial guided lesson remains identical.
+live_acorn_day()=isdefined(Main,:ACORN_DAY) && Main.ACORN_DAY && get(ENV,"LW_VILLAGE_LIVE","")=="1"
+
 function install_village_rgbd!(root)
     source=joinpath(root,"src/lw")
     # Keep the large shared day driver at the local trial's optimisation
@@ -101,6 +103,16 @@ function install_village_rgbd!(root)
 $anchor""")
     end
     if isdefined(Main,:ACORN_DAY) && Main.ACORN_DAY
+        if live_acorn_day()
+            # After all four receipts and trajectory segments. The warmup
+            # uses this same driver but has no live callback.
+            anchor="Main.outing_frame!(sec,w,previous,storage_stats[\"home_activity\"],cargo)"
+            swap(anchor,anchor*"""
+
+        if hasproperty(Main.outing[].observe_geometry,:live)
+            Main.outing[].observe_geometry.live(sec)
+        end""")
+        end
         anchor="Main.VillageEyes.capture!(thinking_ids,w,yaw,food,stock,dry,wear,now)"
         swap(anchor,"""sec==0 && Main.acorn_prepare!(mb_maps)
         $anchor

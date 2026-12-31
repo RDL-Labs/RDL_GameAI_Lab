@@ -25,8 +25,8 @@ function villageEncounters(frames) {
 
 // A read-only source. Interpolation is for rendering between recorded ticks.
 // Facing is inferred from displacement, never used to compute sight.
-function villageTrack(frames,finalPositions) {
-  const facing=[.45,.45,-.45,-.45];
+function villageFacing(){return [.45,.45,-.45,-.45];}
+function villageTrack(frames,finalPositions,facing=villageFacing()) {
   const track=frames.map(frame=>{
     return frame.positions.map((point,i)=>{
       function segment(from,to,start=0,duration=1) {

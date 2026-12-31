@@ -67,6 +67,35 @@ function save_eyes(out)
     end
 end
 
+# One-way viewer telemetry. Read the just-completed tick only, never pass
+# viewer state to the residents and never rescan a day's growing history.
+function live_probe(probe,io)
+    next_approach=1
+    function live(sec)
+        state=outing[]
+        frame=last(frames)
+        @assert frame.sec==sec && length(state.resolved)==sec+1
+        motion=last(state.resolved)
+        approaches=@view probe.approaches[next_approach:end]
+        next_approach=length(probe.approaches)+1
+        pickups=NamedTuple[]
+        deposits=NamedTuple[]
+        for actor in LW.IDS
+            person=state.people[actor]
+            for (history,dest) in ((person.pickups,pickups),(person.deposits,deposits))
+                isempty(history) && continue
+                receipt=last(history)
+                receipt.t==sec+1 && push!(dest,(;actor,receipt...))
+            end
+        end
+        states=[last(probe.states[a]).state for a in LW.IDS]
+        row=(;frame...,motion.times,motion.paths,approaches,pickups,deposits,states)
+        write(io,JSON3.write(row),'\n')
+        flush(io)
+    end
+    (;probe...,live)
+end
+
 function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity)
     VillageEyes.reset!(enabled,backend)
     isdefined(Main,:acorn_reset!) && acorn_reset!()
@@ -135,14 +164,25 @@ function compare_eyes(file,dir,out;seconds=600,warm=16,repeat=1,gpu_factory=noth
                 backend=gpu_only ? "OpenCL static mesh" : "CPU vs OpenCL static mesh",
                 verification=gpu_only ? "none" : "separate full replay"))
         end
-        measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only)
+        if live_acorn_day() && gpu_only && seconds*1_000_000==clock.day_us && repeat==1
+            conditions=merge(conditions,(;live=true))
+            open(joinpath(out,"live.ndjson"),"w") do io
+                header=(;geometry.layout,nightStart=clock.phase_boundaries_us[3]÷1_000_000,seconds,geometry_sha)
+                write(io,JSON3.write(header),'\n')
+                flush(io)
+                measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only;live_io=io)
+                write(io,JSON3.write((;done=true,seconds)),'\n')
+            end
+        else
+            measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only)
+        end
     finally
         VillageEyes.BACKEND[]=nothing
         isnothing(gpu) || close(gpu)
     end
 end
 
-function measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only)
+function measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only;live_io=nothing)
     (;source_sha,geometry_sha,seconds,warm,repeat)=conditions
     println(conditions)
     flush(stdout)
@@ -163,7 +203,8 @@ function measure_eyes(file,path,out,geometry,archived,conditions,gpu,gpu_only)
         name=label*(n==1 ? "" : "-$n")
         println("Measured ",name)
         flush(stdout)
-        trial=run_camera(JSON3.read(read(file)),geometry,enabled,seconds;backend)
+        probe_setup=isnothing(live_io) ? identity : probe->live_probe(probe,live_io)
+        trial=run_camera(JSON3.read(read(file)),geometry,enabled,seconds;backend,probe_setup)
         sample=trial.sample
         if !enabled && seconds==600
             for k in (:trial,:people,:resolved,:training)

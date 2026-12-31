@@ -16,8 +16,8 @@ main,#world,#vignette,#markers{position:fixed;inset:0;width:100%;height:100%;ove
 .cue{position:absolute;width:clamp(43px,7dvh,65px);transform-origin:50% 100%;
   filter:drop-shadow(0 3px 3px #48280e55)}
 .cue svg{display:block;width:100%}
-body.scenes .cue{width:clamp(60px,13dvh,108px)}
-@media(max-height:440px){body.scenes .cue{width:50px}}
+.cue.tracking,body.scenes .cue{width:clamp(60px,13dvh,108px)}
+@media(max-height:440px){.cue.tracking,body.scenes .cue{width:50px}}
 .marker {padding:1px 8px;white-space:nowrap;color:white;text-shadow:0 1px #0005;
   font:700 14px/1.7 "Yu Gothic UI",sans-serif;border:2px solid #fff2cb;box-shadow:0 2px 6px #0003;border-radius:24px}
 #startup,button,aside,#watch,#timeline{font:inherit;color:var(--ink);background:linear-gradient(#fff6df,#ffe9bf);
@@ -45,6 +45,12 @@ header button{pointer-events:auto}
 nav{bottom:var(--pad);right:var(--pad)}
 nav button{width:clamp(54px,5.2vw,82px);aspect-ratio:1}
 #modeBar{bottom:var(--pad);left:var(--pad);gap:8px}
+body.connecting :is(header,nav,#modeBar){display:none}
+body.live #outside,body.live #mode svg,body.live #sources{display:none}
+body.live #mode{background:#37684e;color:var(--paper);font-size:14px}
+body.live #mode:disabled{cursor:default}
+body.live #seek{min-width:60px}
+@media(min-width:821px){body.live #seek{width:clamp(60px,calc(100vw - 750px),330px)}}
 #mode,#timeline{padding:0 1em;height:44px;font-size:.96rem;gap:10px}
 #mode svg{width:21px;height:21px;stroke-width:2}
 #timeline{font-variant-numeric:tabular-nums;padding-left:5px;gap:6px}
@@ -100,6 +106,13 @@ p{margin:8px 0 12px;color:#835738;font-size:.88rem}
   #journal small{font-size:11px}
 }
 @media(max-width:370px){#mode svg{display:none}#mode{font-size:12px;padding:0 8px}nav button{width:43px}}
+/* Keep the tracked resident's head clear at close zoom. */
+@media(min-width:640px){
+  body.replay #watch{left:var(--pad);top:calc(var(--pad) + clamp(44px,4vw,62px) + 8px);transform:none}
+}
+@media(max-width:639px) and (max-height:720px){
+  body.replay:has(.cue.tracking:not([hidden])) #watch{visibility:hidden}
+}
 
 #outside {width:auto;padding:0 14px 0 10px;gap:6px}
 #outside svg{width:25px}

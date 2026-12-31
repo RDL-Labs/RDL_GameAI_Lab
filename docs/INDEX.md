@@ -453,6 +453,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [Cが足元のドングリを拾えなかった理由、画像の推定距離と採取判定の照合](../experiments/island_lw/village_rgbd/README.md#c-harvest)
 - [教官のドングリ採取を観察したCが、別の木へ近づいて足元を見て拾う局所試験](../experiments/island_lw/village_rgbd/README.md#acorn-lesson)
 - [四軒村の4人がドングリ採取を学んだ後の1日。GPUでの足元観測と生活中の採取・帰還・入庫](../experiments/island_lw/village_rgbd/README.md#acorn-day)
+- [四軒村のGPU試行を実行中に観察する。発見時の吹き出しと行動記録の照合](../gui-p5/village/README.md#live)
 - [四軒村の記録を3Dで見る。採取・荷下ろしの動作と、在宅・就寝時の窓明かり](../gui-p5/village/README.md#harvest)
 - [四軒村の6シード比較、親しさによる再接触と食料探索からの帰還](../experiments/island_lw/peer_passage/README.md#space-outings)
 - [片方が走るすれ違い、相対速度への反発と回避後に更新するH](../experiments/island_lw/peer_passage/README.md#relative-motion)
