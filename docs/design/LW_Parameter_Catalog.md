@@ -18,6 +18,10 @@
 
 [接触の局所比較](../../experiments/island_lw/peer_passage/README.md#pain)の [`configured_body_contact`](../../src/lw/configured_paths/passage_probe.jl) は `enabled=false, pain=false` が既定。前者で世界の身体直径0.4 LWを連続軌道上で守る。後者も有効にすると、接触時の中心間距離の縮む速さを身体の通常歩速0.5 LW/秒で割り、二乗した値を痛みとする。接線方向の移動と静止は痛み0。次の1秒だけ、痛みと接触方向へ進む距離の積を移動費用に加える。保持時間は身体側の持続・回復を導入するまでの暫定固定。通常LWに変更なし。
 
+## パーソナルスペース（2026-12-31、四軒村のみ）
+
+[親しさの比較](../../experiments/island_lw/peer_passage/README.md#space)の [`configured_personal_space`](../../src/lw/configured_paths/passage_probe.jl) は既定無効。本人の経験から快適な距離を推定できるまで、見知らぬ人への余白を通常歩幅1歩分（0.5 LW）、見慣れだけで縮める割合を最大半分と仮置きする。[対人評価](../../src/lw/decision/personal_space.jl)は見慣れの半分、援助への信用、交換の便益の最大を安心材料とし、負の便益は絶対値を警戒分にする。余白は通常歩幅 ×（1 − 安心材料 ＋ 警戒分）。現在見える身体の表面からの反発範囲に加え、衝突予測との大きい方を一度だけ使う。世界の接触距離と痛みの計算は共通。
+
 ## 離れて見直す（2026-12-30、四軒村Bの7秒目のみ）
 
 [局所試験](../../experiments/island_lw/log_passage/README.md#b7-recheck)の [configured_passage_recheck](../../src/lw/configured_paths/passage_probe.jl) は既定で無効。直前の歩行2歩分を後方の余地と仮定。余地が1歩以上あり、後退によって視野下端の欠落が減る見込みがあれば1歩戻る案も比較する。後退は歩行と等速。5秒目からの進み2を引いた残り2.25を共通終点とし、後退後は3.25。欠落によるやり直し費用は残りの直進消費と時間費用の1倍（感度比較0.5倍・2倍）。速度切り替え・視野・体格は下記の値を再利用する。

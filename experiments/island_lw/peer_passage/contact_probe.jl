@@ -29,7 +29,8 @@ function load_contact_probe()
         "Main.contact_frame!(sec,w,plans,yaw,base_resistance_at,resistance_at,low,high)\n        ",);
         before_load="install_contact!(trial_root)\n",steering="""
         Main.contact_steer!(a,sec,plan,yaw[a],get(social_views,a,nothing),
-            get(ground_receipts,a,nothing),ground_models[a]["structures"],peer_motion)
+            get(ground_receipts,a,nothing),ground_models[a]["structures"],peer_motion,
+            relations===nothing ? nothing : relations[a])
         """)
 end
 
@@ -42,8 +43,10 @@ end
 
 # The sensor input is only the last bodily sample in the actor's frame,
 # with no associated identity, position or intended movement of another.
-function contact_steer!(a,sec,plan,yaw,sight,receipt,structures,motion)
+function contact_steer!(a,sec,plan,yaw,sight,receipt,structures,motion,owner=nothing)
     samples=get(outing[].sensed,a,())
+    spacing=get(outing[],:personal_space,nothing)
+    space_for=spacing===nothing ? nothing : spacing(sec+1,owner)
     options=NamedTuple[]
     function record(option,step,field)
         turn,pace=option
@@ -52,7 +55,7 @@ function contact_steer!(a,sec,plan,yaw,sight,receipt,structures,motion)
     end
     count_before=length(peer_steps)
     gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;motion,sensations=samples,
-        observe_option=record)
+        observe_option=record,space_for)
     evaluated=length(peer_steps)>count_before
     turn,pace=evaluated ? (last(peer_steps).turn,last(peer_steps).pace) :
         motion===nothing ? (nothing,nothing) : (0.,1.)

@@ -120,3 +120,13 @@ function configured_body_contact(body_action;enabled=false,pain=false)
     enabled || return nothing
     (;pain,reference_speed=body_action.walk_distance)
 end
+
+# 暫定固定・四軒村だけ。通常LW未接続、既定OFF。本人の関係MBを快適な
+# 間隔へ換算する経験がまだないため、未知の人には通常歩幅1歩分（LW）
+# だけ視覚反発の範囲を広げる。見慣れただけでは半分までしか縮めない。
+# 移動方向、接触半径、痛みは指定しない。将来は対面経験から幅を推定する。
+# 比較記録は outputs/peer-passage/space.json。
+function configured_personal_space(body_action;enabled=false)
+    enabled || return nothing
+    (;unfamiliar_margin=body_action.walk_distance,familiarity_credit=.5)
+end

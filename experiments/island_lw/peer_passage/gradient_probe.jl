@@ -117,8 +117,12 @@ function peer_cost(track,step,rules,terrain)
     rules.body_obstacle || return predicted
     center=hypot((track.position.-step)...)
     surface=max(0.,center-rules.diameter/2)
-    obstacle=terrain===nothing ? LW.rho_boundary_repulsion(surface) :
-        LW.rho_boundary_repulsion(surface,terrain.clearance,terrain.range)
+    # Only broaden the observed surface field. The impact forecast and
+    # physical discs retain the original diameter, even for strangers.
+    margin=get(track,:space_margin,0.)
+    clearance=terrain===nothing ? LW.RHO_DEFAULT_CLEARANCE : terrain.clearance
+    reach=terrain===nothing ? clearance : terrain.range
+    obstacle=LW.rho_boundary_repulsion(surface,clearance,reach+margin)
     max(obstacle,predicted)
 end
 
@@ -205,7 +209,7 @@ end
 
 function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,rules=gradient_rules,
                         motion=movement_intent(plan,rules),observe_option=nothing,observe_distribution=nothing,
-                        sensations=())
+                        sensations=(),space_for=nothing)
     state=outing[]
     tracks=observed_peers!(a,sight,receipt,rules)
     pending=get(state.pending,a,nothing)
@@ -220,6 +224,10 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,ru
     end
     isempty(tracks) && isempty(sensations) && return
     motion===nothing && return
+    if space_for!==nothing
+        # Resolve a profile once per currently seen peer, never per option.
+        tracks=[merge(t,(space_margin=space_for(t.id),)) for t in tracks]
+    end
     (;heading,span,climbs)=motion
     intended=span.*sincosd(heading)
     terrain=if haskey(plan,"rho_source") && structures!==nothing

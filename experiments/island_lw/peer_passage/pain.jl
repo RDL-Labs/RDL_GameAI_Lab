@@ -97,4 +97,6 @@ function compare_contact(source)
     write(joinpath(gradient_dir,"pain.json"),JSON3.write(result)*"\n")
 end
 
-compare_contact(ARGS[1])
+if abspath(PROGRAM_FILE)==@__FILE__
+    compare_contact(ARGS[1])
+end

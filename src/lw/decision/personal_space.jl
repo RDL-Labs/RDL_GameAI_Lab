@@ -1,0 +1,12 @@
+# One directional reading of the observer's social_relation_profile.
+# Correlated positive experiences can relax the same margin only once.
+# A negative outcome can coexist with recognition or past support.
+function personal_space_margin(profile,rules)
+    familiar=profile["familiarity"]
+    support=profile["aid_credit"]
+    benefit=profile["benefit"]
+    comfort=max(rules.familiarity_credit*familiar,support,benefit)
+    caution=max(0.,-benefit)
+    margin=rules.unfamiliar_margin*(1-comfort+caution)
+    (;familiar,support,benefit,comfort,caution,margin)
+end
