@@ -29,8 +29,8 @@ const document={createElement(tag){
 const files=['kit','layout','recording','district','outskirts','orchard','shore','island',
   'huts','props','residents','stage'];
 const source=files.map(file=>fs.readFileSync(path.join(__dirname,file+'.js'),'utf8')).join('\n');
-const {createVillageStage,villagePoint,VILLAGE_CROWN_BASE}=vm.runInNewContext(
-  source+'\n({createVillageStage,villagePoint,VILLAGE_CROWN_BASE})',{document});
+const {createVillageStage,villagePoint,VILLAGE_CROWN_BASE,villageDoorPlanes}=vm.runInNewContext(
+  source+'\n({createVillageStage,villagePoint,VILLAGE_CROWN_BASE,villageDoorPlanes})',{document});
 const [originX,originZ]=villagePoint([0,0]),scale=villagePoint([1,0])[0]-originX;
 assert.equal(originZ-villagePoint([0,1])[1],scale);
 
@@ -55,13 +55,13 @@ function writeTriangle(kind,a,b,c,rgb){
 // The viewer paints a solid door AND an unbroken cylinder. Open only the
 // front doorway in this export, matched to the passage width in LW. Split
 // intersected triangles so the rest of the wall is not lost at either jamb.
-function outsideDoor(face,halfWidth){
+function outsideDoor(face,planes){
   const parts=[];
-  for(const distance of [p=>p.z-1,p=>1.45-p.y,p=>halfWidth-p.x,p=>halfWidth+p.x]){
+  for(const plane of planes){
     const inside=[],outside=[];
-    let a=face.at(-1),da=distance(a);
+    let a=face.at(-1),da=plane.distanceToPoint(a);
     for(const b of face){
-      const db=distance(b);
+      const db=plane.distanceToPoint(b);
       if((da>=0)!==(db>=0)){
         const cut=a.clone().lerp(b,da/(da-db));
         inside.push(cut);outside.push(cut);
@@ -78,6 +78,7 @@ function outsideDoor(face,halfWidth){
 
 function emit(kind,root,halfDoor=0){
   root.updateWorldMatrix(true,true);
+  const planes=halfDoor?villageDoorPlanes(T,halfDoor):null;
   const local=root.matrixWorld.clone().invert();
   root.traverseVisible(mesh=>{
     if(!mesh.isMesh||!mesh.material.visible||mesh.material.transparent)return;
@@ -93,7 +94,7 @@ function emit(kind,root,halfDoor=0){
         paint.fromBufferAttribute(color,id(i)).multiply(mesh.material.color):
         mesh.material.color).getHex(T.SRGBColorSpace);
       if(!halfDoor){writeTriangle(kind,a,b,c,rgb);continue;}
-      for(const part of outsideDoor([a,b,c],halfDoor)){
+      for(const part of outsideDoor([a,b,c],planes)){
         const face=part.map(p=>p.clone().applyMatrix4(root.matrixWorld));
         for(let j=2;j<face.length;j++)writeTriangle(kind,face[0],face[j-1],face[j],rgb);
       }

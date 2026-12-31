@@ -33,6 +33,11 @@ end
     obs=GroveEye.decode(images)
     push!(obs.clusters,GroveEye.Cluster(2,0.,1.,1,1.))
     acorn_capture!(a,images,obs,(0.,0.),heading)
+    ids=(a,"npc_b","npc_c","npc_d")
+    gaze=acorn_gaze(ids,Dict(a=>true))
+    @test gaze[1]==(yaw=heading,down=GroveEye.PANEL.down,width=size(images[1].depth,2),foot=nothing)
+    @test all(isnothing,gaze[2:end])
+    @test all(isnothing,acorn_gaze(ids,Dict()))
     @test !any(c->c.kind==2,obs.clusters)
     @test isempty(eye["reading"].fruits) && !isempty(eye["reading"].stems)
     @test acorn_interest!(eye,blank,heading)===nothing && eye["walk"]===nothing

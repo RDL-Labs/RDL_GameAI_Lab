@@ -103,6 +103,9 @@ function install_village_rgbd!(root)
 $anchor""")
     end
     if isdefined(Main,:ACORN_DAY) && Main.ACORN_DAY
+        # Share the one recorded camera pose between archive and live feed.
+        anchor="Main.village_frame!(sec,w,plans,social_views)"
+        swap(anchor,anchor*"\n        Main.acorn_record_gaze!()")
         if live_acorn_day()
             # After all four receipts and trajectory segments. The warmup
             # uses this same driver but has no live callback.

@@ -160,3 +160,38 @@ body.walking #modeBar{display:none}
 }
 @media(max-width:360px){#clock svg{display:none}.tools{gap:4px}#location{max-width:calc(100vw - 170px)}}
 @media(max-width:410px){body.replay:not(.scenes) #day{display:none}}
+
+/* Fixed to the screen so no overhead markers reveal anything behind cover. */
+body.scenes #eyes,body.inEyes :is(#watch,#outside,#highlights){display:none}
+body.inEyes #world{cursor:default}
+#eyes{width:auto;padding:0 13px;gap:6px;font-size:14px}
+#eyes svg{width:23px}
+#eyes[aria-pressed=true]{background:#37684e}
+#eyesBar{position:fixed;top:calc(var(--pad) + clamp(44px,4vw,62px) + 9px);left:var(--pad);
+  display:flex;align-items:center;padding:5px;gap:10px;border-radius:28px;
+  background:#fff4d9f5;box-shadow:0 3px 10px #49391733}
+#eyesPeople{display:flex;gap:3px}
+#eyesPeople button,#footView{box-shadow:none;border:none;height:34px;min-width:34px;
+  background:#ebdcbc;font-size:14px}
+#eyesPeople button[aria-pressed=true]{background:var(--resident)}
+#eyesInfo{display:grid;font-size:13px;line-height:1.35}
+#eyesInfo small{color:#47633a}
+#footView{font-size:12px;padding:0 10px}
+#footView[aria-pressed=true]{background:#37684e}
+#eyeRest{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:.5em;
+  color:var(--paper);background:radial-gradient(ellipse at center,#324664,#172537)}
+#eyeRest span{font-size:1.28rem}
+#eyeRest small{font-weight:500}
+@media(max-width:700px){
+  .replay #outside{display:none}
+  #eyesBar{gap:6px}
+  #eyesPeople button{min-width:30px;height:30px}
+  #eyesInfo{max-width:calc(100vw - 256px);font-size:12px}
+  #footView{padding:0 7px}
+  #eyes{padding:0 10px}
+  #eyes svg{display:none}
+  body:has(#panel:not([hidden])) #eyesBar{display:none}
+}
+@media(max-width:480px){.replay #day{display:none}}
+@media(max-width:365px){.replay #highlights{display:none}}
+@media(max-height:540px){body.inEyes #harvest{display:none}}

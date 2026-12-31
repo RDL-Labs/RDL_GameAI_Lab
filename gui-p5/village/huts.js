@@ -1,4 +1,10 @@
 // Only the local obstacle trial faces each entrance towards the LW camp.
+// House-local half spaces shared with the RGB-D mesh export. A point in
+// the front opening has non-negative distance to all four planes.
+function villageDoorPlanes(T,halfWidth){
+  return [[0,0,1,-1],[0,-1,0,1.45],[-1,0,0,halfWidth],[1,0,0,halfWidth]]
+    .map(([x,y,z,d])=>new T.Plane(new T.Vector3(x,y,z),d));
+}
 function buildHuts(T, kit, homes, lwDoors=false) {
   const {scene, group, mesh, box, beam, rand} = kit;
   const cyl = (parent, color, top, bottom, y, height, segments) =>
@@ -178,6 +184,7 @@ function buildHuts(T, kit, homes, lwDoors=false) {
       box(w,bark,0,0,.059,.046,.46,.045);
     }
     const opening=doorway(hut);
+    hut.userData.halfDoor=opening.scale.x/2;
     kit.onObstacle?.('house',wall,{owner,opening});
   }
 

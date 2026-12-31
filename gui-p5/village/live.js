@@ -19,6 +19,7 @@ function villageFeed(header){
     if(sec!==frames.length || sec>=header.seconds || paths.length!==people.length)
       throw Error('Unexpected frame '+sec);
     const frame={sec,positions,actions,active,sight,motion:{times,paths}};
+    if(row.gaze)frame.gaze=row.gaze;
     const end=paths.map(path=>path.at(-1));
     const [step,terminal]=villageTrack([frame],end,facing);
     frames.push(frame);

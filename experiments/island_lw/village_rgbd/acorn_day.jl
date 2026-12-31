@@ -78,6 +78,9 @@ function acorn_capture!(a,images,obs,delta,heading)
     # brown pixel create a food memory or count as a second vote.
     filter!(b->b.kind!=2,obs.clusters)
     eye=ACORN_EYES[a]
+    # Actual exposure, before decisions can change yaw or schedule another
+    # resolution. The main yaw bisects the two panels, not the travel vector.
+    eye["camera"]=(yaw=heading,down=GroveEye.PANEL.down,width=size(first(images).depth,2),foot=nothing)
     for track in eye["trees"]
         track["offset"]=track["offset"].-delta
     end
@@ -92,6 +95,16 @@ function acorn_capture!(a,images,obs,delta,heading)
     eye["reading"]=(;stems,fruits)
     eye["walk"]=nothing
     isempty(stems) || (ACORN_STATS[a]["tree_frames"]+=1)
+end
+
+# Viewer telemetry only. CURRENT is cleared by capture! on every tick, even
+# when everyone is asleep. Never carry an old pose into a missing exposure.
+function acorn_gaze(ids,current)
+    map(a->haskey(current,a) ? ACORN_EYES[a]["camera"] : nothing,ids)
+end
+
+function acorn_record_gaze!()
+    frames[end]=(;last(frames)...,gaze=acorn_gaze(LW.IDS,GroveEye.CURRENT))
 end
 
 function acorn_track!(tracks,point,heading)
@@ -177,7 +190,10 @@ function acorn_focus!(ids,maps,positions,yaw,stock,now)
             parts=GroveEye.visible_parts(GroveEye.PLANTS[],stock,positions,a)
             down=grove_relation(maps[a])["view"].down
             hfov=GroveEye.PANEL.hfov
-            image=VillageGPU.foot_image!(GroveEye.BACKEND[],positions[a],yaw[a]+angle,parts;down,hfov)
+            foot_yaw=yaw[a]+angle
+            image=VillageGPU.foot_image!(GroveEye.BACKEND[],positions[a],foot_yaw,parts;down,hfov)
+            foot=(yaw=foot_yaw,down=down,width=size(image.depth,2))
+            eye["camera"]=(;eye["camera"]...,foot)
             floor=grove_read((;image,down,hfov))
             fruits=[merge(f,(point=grove_turn(f.point,angle),)) for f in floor.fruits]
             nearby=grove_nearby(stem,(;fruits))

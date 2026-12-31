@@ -8,6 +8,10 @@ const isEyes = process.argv.includes('--eyes');
 const isOuting = process.argv.includes('--outing');
 const obstacles = process.argv.indexOf('--obstacles');
 const highlights = process.argv.includes('--highlights');
+const povIndex=process.argv.indexOf('--pov');
+const pov=povIndex<0?'':process.argv[povIndex+1];
+if(povIndex>=0 && (!/^[A-D]$/.test(pov)||obstacles<0||highlights))
+  throw Error('Use --obstacles recording.json --pov A|B|C|D');
 if (highlights && obstacles<0) throw Error('Use --obstacles recording.json --highlights');
 if ([isEyes, isOuting, obstacles >= 0].filter(Boolean).length > 1)
   throw Error('Choose --eyes, --outing or --obstacles');
@@ -50,11 +54,11 @@ if (obstacles >= 0) {
   }
   // Keep embedded JSON out of the HTML parser, including strings in trial data.
   outingScript = 'const villageOuting = ' + JSON.stringify(outing).replace(/</g, '\\u003c') + ';';
-  output = path.resolve(input.replace(/\.json$/i, highlights ? '-scenes.html' : '.html'));
+  output = path.resolve(input.replace(/\.json$/i, pov ? '-pov-'+pov+'.html' : highlights ? '-scenes.html' : '.html'));
 }
 const css = isEyes ? 'eyes.css' : 'village.css';
 const html = read(isEyes ? 'eyes.html' : 'index.html')
-  .replace('<body>', highlights ? '<body data-start="highlights">' :
+  .replace('<body>', pov ? '<body data-start="outing" data-pov="'+pov+'">' : highlights ? '<body data-start="highlights">' :
     isOuting || outingScript ? '<body data-start="outing">' : '<body>')
   .replace('<link rel="stylesheet" href="' + css + '">', () => '<style>\n' + read(css) + '</style>')
   .replace(/<script src="([^"]+)"><\/script>/g, (_, file) => {

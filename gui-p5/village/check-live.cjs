@@ -26,7 +26,9 @@ if(process.argv[2]){
     if(row.done)break;
     const {sec,positions,actions,active,sight,times,paths}=row;
     assert.equal(sec,t);
-    assert.deepEqual({sec,positions,actions,active,sight},raw.trial[t]);
+    const frame={sec,positions,actions,active,sight};
+    if(row.gaze)frame.gaze=feed.recording.frames[t].gaze;
+    assert.deepEqual(frame,raw.trial[t]);
     assert.deepEqual(times,raw.resolved[t].times);
     assert.deepEqual(paths,raw.resolved[t].paths);
     assert.equal(feed.track.length,t+2);
@@ -37,6 +39,28 @@ if(process.argv[2]){
     }
   }
   assert.ok(feed.done);
+  if(raw.trial[0].gaze){
+    const exposures=JSON.parse(load('gpu-views.json'));
+    const expected=new Set(exposures.map(({a,sec})=>a+'/'+sec));
+    let count=0;
+    for(const [index,{actor}] of day.people.entries()){
+      const foot=[];
+      for(const {sec,gaze} of raw.trial){
+        assert.equal(gaze.length,day.people.length);
+        const look=gaze[index];
+        assert.equal(look!==null,expected.has(actor+'/'+sec));
+        if(!look)continue;
+        count++;
+        for(const sample of look.foot?[look,look.foot]:[look]){
+          assert.ok(Number.isFinite(sample.yaw)&&Number.isFinite(sample.down)&&sample.width>0);
+        }
+        if(look.foot)foot.push(sec);
+      }
+      assert.deepEqual(foot,raw.acorn.actors[actor].inspections.map(look=>look.sec));
+    }
+    assert.equal(count,exposures.length);
+    console.log('PASS camera and foot observations, including missing ticks',count);
+  }
   assert.equal(feed.recording.geometry_sha,day.geometry_sha);
   const plain=data=>JSON.parse(JSON.stringify(data));
   assert.deepEqual(plain(feed.recording.layout),day.layout);
@@ -49,6 +73,10 @@ if(process.argv[2]){
   console.log('PASS live frames, motion, states, cues, receipts and final positions',raw.seconds);
   if(process.argv[3]){
     const prior=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
+    if(!prior.trial.some(frame=>frame.gaze) && raw.trial[0].gaze){
+      for(const frame of raw.trial)delete frame.gaze;
+      console.log('Previous recording has no gaze. Comparing shared fields only.');
+    }
     for(const sample of [prior,raw]){
       delete sample.acorn.lesson_seconds;
       delete sample.acorn.foot_seconds;

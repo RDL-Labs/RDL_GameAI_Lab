@@ -41,6 +41,8 @@ function startVillage(villageOuting,live) {
   const outdoors=[];
   const occupied=homes.map(()=>false),awake=homes.map(()=>false);
   const camera=new T.OrthographicCamera(-10,10,6,-6,.1,160);
+  const renderEyes=villageFirstPerson(T,cabins);
+  let firstPerson=false,preferFoot=false;
   // Fit the full plot once. Panning should not move the zoom level.
   const sites=kit.customLayout ? Object.values(kit.sites) : [];
   const extentX=Math.max(0,...sites.map(([x])=>Math.abs(x)));
@@ -137,15 +139,15 @@ function startVillage(villageOuting,live) {
     people.forEach((p,i)=>{
       const state=replay ? villagePose(poses[i],cursor-step) : poses[i];
       const activity=outing?villageActivity(activities,i,cursor):null;
+      p.asleep=activity?.state==='sleeping';
       const {x,z}=state;
       p.root.position.set(x,0,z);
       const indoor=inVillage?homes.findIndex(home=>villageInterior(x,z,home)):-1;
       p.root.visible=p.shadow.visible=indoor<0;
       if(indoor>=0){
         occupied[indoor]=true;
-        const asleep=activity.state==='sleeping';
-        if(!asleep)awake[indoor]=true;
-        p.action=asleep?'就寝中':indoor===i?'在宅中':homes[indoor].id+'宅に滞在中';
+        if(!p.asleep)awake[indoor]=true;
+        p.action=p.asleep?'就寝中':indoor===i?'在宅中':homes[indoor].id+'宅に滞在中';
         return; // No pose, hand props, shadow or marker inside the house.
       }
       outdoors.push(p);
@@ -156,7 +158,7 @@ function startVillage(villageOuting,live) {
       if(live && !live.done && state.action==null)p.action='次の記録を待っています';
       if(villageOuting.geometry_sha && replay && state.action==='walk' && state.speed===0)
         p.action='歩く（停止中）';
-      if(activity?.state==='sleeping')p.action='睡眠中';
+      if(p.asleep)p.action='睡眠中';
       if(state.action==='pickup'&&activity?.gesture?.item)p.action=activity.gesture.item+'を採取';
       p.animate(replay?cursor:elapsed,state.speed,state.action,follow===i,activity?.gesture);
     });
@@ -164,7 +166,7 @@ function startVillage(villageOuting,live) {
     cabins.forEach((hut,i)=>{
       const home=homes[i];
       lamps[i].visible=inVillage&&longDay?awake[i]:null;
-      const fade=shot?.view!=='door' && !occupied[i] && (replay?outdoors:visitor.active?travelParty:[]).some(({root:{position:p}})=>
+      const fade=!firstPerson && shot?.view!=='door' && !occupied[i] && (replay?outdoors:visitor.active?travelParty:[]).some(({root:{position:p}})=>
         Math.abs(p.x-home.x)<2.22 && p.z-home.z<1.45 && p.z-home.z> -3.6);
       if(hut.material.transparent!==fade){
         hut.material.transparent=fade;hut.material.opacity=fade?.11:1;
@@ -179,6 +181,7 @@ function startVillage(villageOuting,live) {
     people.forEach((p,i)=>{
       const pos=p.root.position;
       const cue=playingTrial==='outing' && p.root.visible && (!shot||shot.i===i) &&
+        (!firstPerson || (follow===i && $('eyeRest').hidden)) &&
         villageCue(villageOuting.people[i],cursor);
       p.cue.hidden=!cue;
       if(cue){
@@ -191,9 +194,11 @@ function startVillage(villageOuting,live) {
         const lift=cue.icon==='！'?0:5*cue.phase;
         p.cue.style.transform='translate(-50%,calc(-100% - '+lift+'px)) scale('+scale+')';
         p.cue.style.opacity=cue.opacity;
-        pin(p.cue,pos.x,1.85+.4*Math.tan(tilt),pos.z);
+        if(firstPerson){
+          p.cue.style.left='50%';p.cue.style.top='42%';
+        }else pin(p.cue,pos.x,1.85+.4*Math.tan(tilt),pos.z);
       }
-      p.name.hidden=!replay || !p.root.visible || !!shot || !!cue;
+      p.name.hidden=!replay || firstPerson || !p.root.visible || !!shot || !!cue;
       if(!p.name.hidden){
         p.name.textContent=p.home.id;
         pin(p.name,pos.x,1.85+.4*Math.tan(tilt),pos.z);
@@ -244,6 +249,24 @@ function startVillage(villageOuting,live) {
   $('journal').onclick=()=>{
     $('trial').value='outing';notebook('outcomes');setPanel('book');
   };
+  function showEyes(){
+    const person=people[follow];
+    const frames=records[playingTrial];
+    const pose=villageViewpoint(frames,follow,cursor,person.root.rotation.y,preferFoot);
+    const indoor=!person.root.visible;
+    const visible=pose&&!indoor&&!person.asleep;
+    $('eyeRest').hidden=!!visible;
+    $('footView').hidden=!frames[0]?.gaze;
+    $('eyesInfo').firstElementChild.textContent=person.action;
+    $('eyesInfo').lastElementChild.textContent=!visible?'視界なし':pose.estimated?'向き推定':
+      pose.foot?'足元を注視':pose.hasFoot?'正面と足元':'正面';
+    if(visible)renderEyes(renderer,scene,person,pose,night);
+    else{
+      $('eyeRest').firstElementChild.textContent='住人 '+homes[follow].id+'　'+person.action;
+      $('eyeRest').lastElementChild.textContent=indoor?'屋内は表示を省略しています':
+        cursor===end?(live&&!live.done?'次の記録を待っています':'記録終了'):'この時刻の視覚記録はありません';
+    }
+  }
   function render(){
     if(playingTrial==='outing' && longDay){
       const dark=cursor>=nightStart;
@@ -251,8 +274,13 @@ function startVillage(villageOuting,live) {
     }
     poseActors();
     const orbit=frameCamera();
-    landscape(elapsed,night,replay?outdoors:visitor.active?travelParty:null,tilt,orbit);updateProps(elapsed);
+    landscape(elapsed,night,firstPerson?null:replay?outdoors:visitor.active?travelParty:null,tilt,orbit);updateProps(elapsed);
     ember.intensity=(night?8:2.9)*(1+.12*Math.sin(9*elapsed)+.1*Math.cos(14*elapsed));
+    if(firstPerson){
+      showEyes();
+      overlays();
+      return;
+    }
     renderer.render(scene,camera);
     // Only LW controls the path. In the recording, render figures over
     // decorative trees and props so observers never lose a tracked resident.
@@ -300,6 +328,7 @@ function startVillage(villageOuting,live) {
     $('playScene').lastElementChild.textContent=shot.title;
   }
   function openScene(i,play=false){
+    setEyes(false);
     reelIndex=(i+highlights.length)%highlights.length;
     shot=highlights[reelIndex];
     document.body.classList.add('scenes');
@@ -357,11 +386,44 @@ function startVillage(villageOuting,live) {
   function watch(i) {
     if(i>=0&&visitor.active)leaveField();
     follow=i;
+    if(i<0)setEyes(false);
+    for(const [index,button] of eyeButtons.entries())
+      button.setAttribute('aria-pressed',String(i===index));
     focusedEncounter=null;
     $('watch').hidden=i<0;
     if(i>=0){zoom=innerWidth<700?1.65:2.28;setPanel('');}
     dirty=true;
   }
+  const eyeButtons=homes.map((home,i)=>{
+    const button=document.createElement('button');
+    button.textContent=home.id;
+    button.setAttribute('aria-label','住人'+home.id+'の目線');
+    button.style.setProperty('--resident',home.accent);
+    button.onclick=()=>watch(i);
+    $('eyesPeople').append(button);
+    return button;
+  });
+  function setEyes(value){
+    if(value&&(!replay||shot))return;
+    if(value&&follow<0)watch(0);
+    firstPerson=value;
+    renderer.localClippingEnabled=value;
+    document.body.classList.toggle('inEyes',value);
+    $('eyes').setAttribute('aria-pressed',String(value));
+    $('eyes').querySelector('span').textContent=value?'俯瞰':'主観';
+    $('eyes').title=value?'上から追う（V）':'住人の主観に切り替える（V）';
+    $('eyesBar').hidden=!value;
+    $('eyeRest').hidden=true;
+    canvas.setAttribute('aria-label',value?'住人の目線。数字キー1〜4で切替、Vで俯瞰。':
+      'ドラッグで移動、ホイールで拡大。住人や家を選択できます。');
+    dirty=true;
+  }
+  $('eyes').onclick=()=>setEyes(!firstPerson);
+  $('footView').onclick=()=>{
+    preferFoot=!preferFoot;
+    $('footView').setAttribute('aria-pressed',String(preferFoot));
+    dirty=true;
+  };
   function reset() {
     if(visitor.active)leaveField();
     watch(-1);setPanel('');
@@ -380,6 +442,7 @@ function startVillage(villageOuting,live) {
     closeScene();
     if(visitor.active)leaveField();
     replay=value;
+    $('eyes').hidden=!replay;
     playingTrial=replay?$('trial').value:null;
     const outing=playingTrial==='outing';
     $('harvest').hidden=!outing;
@@ -504,9 +567,11 @@ function startVillage(villageOuting,live) {
       }
       btn.append(time,label);
       btn.onclick=()=>{
+        const wasFirstPerson=firstPerson;
         switchMode(true);
         cursor=preview && tab!=='discover'?sec-1:sec;syncClock();setPaused(true);setPanel('');
         watch(i);
+        if(wasFirstPerson&&j==null)setEyes(true);
         if(preview){
           rate=.5;$('speed').textContent='0.5×';
           zoom=innerWidth<700?2.45:4;
@@ -639,6 +704,7 @@ function startVillage(villageOuting,live) {
   };
   function pick(x,y){
     if(panel){setPanel('');return;}
+    if(firstPerson)return;
     frameCamera();
     const unit=innerWidth/(2*camera.right);
     if(visitor.active){
@@ -664,14 +730,15 @@ function startVillage(villageOuting,live) {
   const gap=()=>{
     const [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y);
   };
-  const magnify=factor=>{zoom=clamp(zoom*factor,.61,4);dirty=true;};
+  const magnify=factor=>{if(!firstPerson)zoom=clamp(zoom*factor,.61,4);dirty=true;};
   canvas.onpointerdown=e=>{
-    if(shot)return;
+    if(shot||firstPerson)return;
     canvas.setPointerCapture(e.pointerId);
     touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
     moved=touches.size>1;
   };
   canvas.onpointermove=e=>{
+    if(firstPerson)return;
     const prev=touches.get(e.pointerId);
     if(!prev)return;
     const dx=e.clientX-prev.x, dy=e.clientY-prev.y;
@@ -709,6 +776,9 @@ function startVillage(villageOuting,live) {
     }
     if(e.key==='Escape'){if(panel)setPanel('');else reset();}
     if(e.target.tagName==='SELECT')return;
+    if(e.code==='KeyV'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      setEyes(!firstPerson);return;
+    }
     if(/^[1-4]$/.test(e.key)){watch(Number(e.key)-1);return;}
     if(e.target.tagName==='INPUT')return;
     if(!panel && !e.ctrlKey && !e.altKey && !e.metaKey && visitor.press(e.code)){
@@ -760,6 +830,10 @@ function startVillage(villageOuting,live) {
     if(!kit.customLayout)watch(1);
     setPaused(true);
     if(startReel&&highlights.length)openScene(0);
+    else if(document.body.dataset.pov){
+      watch('ABCD'.indexOf(document.body.dataset.pov));setEyes(true);
+      cursor=discoveries.find(entry=>entry.i===follow)?.sec??0;
+    }
   }
   requestAnimationFrame(loop);
 }

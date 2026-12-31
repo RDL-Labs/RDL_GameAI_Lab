@@ -56,6 +56,7 @@
 <main id="view" aria-label="海辺の四軒村の3D画面">
   <canvas id="world" tabindex="0" aria-label="ドラッグで移動、ホイールで拡大。住人や家を選択できます。"></canvas>
   <div id="vignette"></div>
+  <div id="eyeRest" hidden><span></span><small></small></div>
   <div id="markers" aria-hidden="true">
     <div id="speech">
       <svg viewBox="0 0 48 25"><path fill="currentColor" d="M1 13Q16-7 35 9Q48-4 44 12Q48 29 35 16Q16 31 1 13Z"/>
@@ -73,6 +74,10 @@
     <span id="day">夏　8日目</span><time id="hour">16:30</time>
   </button>
   <div class="tools">
+    <button id="eyes" title="住人の主観に切り替える（V）" aria-pressed="false" hidden>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16Q16-5 30 16Q16 37 2 16Z"/><circle cx="16" cy="16" r="5"/></svg>
+      <span>主観</span>
+    </button>
     <button id="highlights" hidden title="採取や帰宅の場面を順に見る">見どころ</button>
     <button id="outside" title="旅人として村の外を歩く">
       <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="m23 9-4 10-10 4 4-10zM13 13l6 6"/></svg>
@@ -87,6 +92,11 @@
   </div>
 </header>
 <div id="watch" hidden><span></span><button aria-label="追跡を終了">×</button></div>
+<div id="eyesBar" hidden>
+  <div id="eyesPeople" role="group" aria-label="目線を切り替える"></div>
+  <div id="eyesInfo"><strong></strong><small></small></div>
+  <button id="footView" aria-pressed="false" title="足元を撮影した秒だけ、その方向を優先する">足元優先</button>
+</div>
 <div id="reel" hidden role="group" aria-label="見どころの連続再生">
   <button id="backScene" aria-label="前の場面">‹</button>
   <button id="playScene"><small></small><strong></strong></button>
@@ -175,6 +185,7 @@
 <script src="highlights.js"></script>
 <script src="ramble.js"></script>
 <script src="stage.js"></script>
+<script src="perspective.js"></script>
 <script src="village.js"></script>
 </body>
 </html>
