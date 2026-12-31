@@ -3,7 +3,24 @@
 # 初期知識のショートカット。身体・呼びかけ・未決処理は継続監視する。
 # 将来は帰宅MBと注意配分の学習へ置換。mb_map.configured_house に記録。
 const HOUSE_IDLE_RULES=(max_demand=.35,wake_increase=.10,sleep_wake_demand=.80,
-    records=64,arrival_fraction=.8)
+    records=64,arrival_fraction=.8,direct_range=1.25)
+
+# 暫定固定 personal_house_idle の既存の最終接近。従来の開放型住居では
+# 1.25 LW 以内から中心へ直進していた。壁ありの局所試験では通常の
+# 通行判定を通った一歩だけを許し、遮られたら直前の候補を残す。
+# 入口の正解を渡さない。帰宅MBへの移行時にこの補正も置き換える。
+function configured_house_approach!(plan,target,house,w,actor,heading,ground,check_path)
+    angle=rad2deg(atan(target["right"],target["forward"]))
+    span=min(RDLBody.BODY_ACTION.walk_distance,max(0.,target["distance"]-house.radius*HOUSE_IDLE_RULES.arrival_fraction))
+    if check_path
+        origin=w.positions[actor]
+        direction=sincos(deg2rad(mod(heading+angle+180,360)-180))
+        movement_clear(w,origin,origin.+span.*direction,ground) || return false
+    end
+    plan["approach_angle"]=angle
+    plan["approach_span"]=span
+    true
+end
 configured_house_state()=D("mode"=>"active","day"=>-1,"demand"=>0.,
     "idle_ticks"=>0,"sleep_ticks"=>0,"travel_ticks"=>0,"entries"=>0,"wakeups"=>D(),"records"=>Any[])
 configured_house_state!(map)=get!(configured_house_state,map,"configured_house")

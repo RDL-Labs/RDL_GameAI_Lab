@@ -29,13 +29,21 @@ function villageTrack(frames,finalPositions) {
   const facing=[.45,.45,-.45,-.45];
   const track=frames.map(frame=>{
     return frame.positions.map((point,i)=>{
-      const [x,z]=villagePoint(point);
+      function segment(from,to,start=0,duration=1) {
+        const [x,z]=villagePoint(from), [u,v]=villagePoint(to);
+        const dx=(u-x)/duration, dz=(v-z)/duration, speed=Math.hypot(dx,dz);
+        if(speed>.001) facing[i]=Math.atan2(dx,dz);
+        return {start,x,z,dx,dz,angle:facing[i],speed:Math.min(1,speed*1.5),
+          action:frame.actions[i],active:frame.active[i]};
+      }
+      if(frame.motion){
+        const {times,paths}=frame.motion;
+        const segments=times.slice(0,-1).map((t,k)=>
+          segment(paths[i][k],paths[i][k+1],t,times[k+1]-t));
+        return {...segments[0],segments};
+      }
       const next=frames[frame.sec+1]?.positions || finalPositions || frame.positions;
-      const [u,v]=villagePoint(next[i]);
-      const dx=u-x, dz=v-z, distance=Math.hypot(dx,dz);
-      if(distance>.001) facing[i]=Math.atan2(dx,dz);
-      return {x,z,dx,dz,angle:facing[i],speed:Math.min(1,distance*1.5),
-        action:frame.actions[i],active:frame.active[i]};
+      return segment(point,next[i]);
     });
   });
   // The terminal pose has no new action, observation or sight record.
@@ -44,6 +52,14 @@ function villageTrack(frames,finalPositions) {
     return {x,z,angle:facing[i],speed:0,action:null,active:false};
   }));
   return track;
+}
+
+// Stop or turn at the recorded contact time, even when seeking backwards.
+function villagePose(state,phase) {
+  const part=state.segments?.findLast(s=>s.start<=phase) || state;
+  if(part.start==null)return part; // terminal pose
+  const dt=phase-part.start;
+  return {...part,x:part.x+part.dx*dt,z:part.z+part.dz*dt};
 }
 
 // Receipts belong to the end of an LW step. Never infer an outcome from

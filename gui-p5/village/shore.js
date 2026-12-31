@@ -51,6 +51,7 @@ function buildShore(T, kit, x, z) {
       last=row;
     }
     strip(base,palette[4],last,last.map(()=>[.08*w,h*1.025,0]));
+    kit.onObstacle?.('rock',base);
   }
   ledge(1.96,-2.84,1.1,.87,1.21,sandstone,.3);
   ledge(.8,-2.92,.73,.63,.77,slate,-.22);

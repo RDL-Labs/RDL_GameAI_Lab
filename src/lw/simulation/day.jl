@@ -78,6 +78,7 @@ include(joinpath(@__DIR__, "../world/river_fishing.jl"))
 include(joinpath(@__DIR__, "../world/food_expiry.jl"))
 include(joinpath(@__DIR__, "../world/food_facilities.jl"))
 include(joinpath(@__DIR__, "../world/personal_houses.jl"))
+include(joinpath(@__DIR__, "../world/village_obstacles.jl"))
 include(joinpath(@__DIR__, "../world/camp_torches.jl"))
 include(joinpath(@__DIR__, "../world/seasonal_food.jl"))
 include(joinpath(@__DIR__, "../world/food_exchange.jl"))
@@ -247,10 +248,20 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     land=get(spec,:landscape,nothing)
     district=is_island_district(land)
     district && validate_district(spec,renewable_food,regrowth_days,regrowth_capacity)
-    visual_objects=hasproperty(spec,:visual_landmarks) ? vcat(collect(spec.obstacles),collect(spec.visual_landmarks)) : spec.obstacles
     facilities=food_facilities(spec)
     houses=personal_houses(spec,IDS)
     camp_torch_objects=camp_torches(spec,houses)
+    # First validate plots against the island, then put their own walls on
+    # those plots. Only the standalone local trial supplies this overlay.
+    village_geometry=get(spec,:village_geometry,nothing)
+    if village_geometry!==nothing
+        check(district && low_obstacles && !isempty(houses) && island_life===nothing &&
+            checkpoint_dir===nothing && resume_from===nothing && get(spec,:world_history,nothing)===nothing,
+            "village_geometry_requires_local_district")
+    end
+    village_layers=village_geometry===nothing ? nothing : village_obstacle_layers(spec,village_geometry)
+    high_objects=village_layers===nothing ? spec.obstacles : village_layers.high
+    visual_objects=hasproperty(spec,:visual_landmarks) ? vcat(collect(high_objects),collect(spec.visual_landmarks)) : high_objects
     visual_objects=vcat(collect(visual_objects),food_facility_visuals(facilities),personal_house_visuals(houses),camp_torch_objects)
     # Static world light is prepared once, never passed into actor memory.
     # Moving carried lights remain beacons; their area lighting is not modelled.
@@ -297,12 +308,16 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         check(dropping || isempty(cargo_ids),"world_history_cargo_mode")
     end
     w=moving_world(spec);w.capacity=100_000
+    if village_layers!==nothing
+        w.obstacles=[RDLMigrationProbe.Circle(o.x,o.z,o.radius) for o in high_objects]
+    end
     high=copy(w.obstacles);low=low_obstacles ? spec.low_obstacles : Any[]
+    village_layers===nothing || (low=village_layers.low)
     append!(w.obstacles,[RDLMigrationProbe.Circle(o.x,o.z,o.radius) for o in low])
     # Only static district geometry. Never narrow the authoritative world,
     # social sight, actual movement or the mobile light list.
     district_windows=district && get(spec,:district_windows,true) ?
-        prepare_district_windows(land,spec.obstacles,w.obstacles,landmark_routes ? visual_objects : ()) : nothing
+        prepare_district_windows(land,high_objects,w.obstacles,landmark_routes ? visual_objects : ()) : nothing
     climb_stats=Dict(a=>D("attempts"=>0,"performed"=>0,"distance"=>0.,"delta_mismatches"=>0,"records"=>Any[]) for a in IDS)
     hazard_world=dynamic_hazards()
     if history!==nothing && dynamic_hazard_mode!="off"
@@ -436,6 +451,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     resistance_at=district ? DistrictGround(worn_ground,ground_land.extent,district_sea) : worn_ground
     ground_stats=Dict(a=>D("walks"=>0,"high_resistance_walks"=>0,"projection_decisions"=>0,"delta_mismatches"=>0,"records"=>Any[]) for a in IDS)
     food=Any[f for f in spec.food];dropped=cargo_ground()
+    village_layers===nothing || (food=village_food_sites(food,village_layers.trunks))
     observation_states=Dict(a=>configured_observation_state(w.positions[a]) for a in IDS)
     configured_camp_landmark=get(spec,:configured_camp_landmark,false)
     configured_camp_experience=get(spec,:configured_camp_experience,false)
@@ -991,8 +1007,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         local_windows=district_windows===nothing ? nothing :
             Dict(a=>district_window(district_windows,w.positions[a]) for a in thinking_ids)
         lateral_views=lateral_side!="off" || continuous_descent || ground_continuity || house_idle_enabled ? Dict(
-            a=>lateral_obstacles(spec.obstacles,w.positions[a],yaw[a],"ob:$now:$a";illumination=visual_illumination,
-                lighting=local_lighting,circles=local_windows===nothing ? lateral_circles(spec.obstacles) : local_windows[a].lateral)
+            a=>lateral_obstacles(high_objects,w.positions[a],yaw[a],"ob:$now:$a";illumination=visual_illumination,
+                lighting=local_lighting,circles=local_windows===nothing ? lateral_circles(high_objects) : local_windows[a].lateral)
             for a in thinking_ids) : nothing
         rho_baselines=D()
         if ground_perception
@@ -2036,9 +2052,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             if haskey(plan,"house_target")
                 house_target=plan["house_target"]
                 steer_structure!(plan,house_target,lateral_views[a],ground_continuity ? ground_models[a]["structures"] : nothing,w,a,yaw,resistance_at)
-                if house_target["distance"]<=1.25
-                    plan["approach_angle"]=rad2deg(atan(house_target["right"],house_target["forward"]))
-                    plan["approach_span"]=min(.5,max(0.,house_target["distance"]-house_by_actor[a].radius*HOUSE_IDLE_RULES.arrival_fraction))
+                if house_target["distance"]<=HOUSE_IDLE_RULES.direct_range
+                    check_house_path=village_layers!==nothing
+                    configured_house_approach!(plan,house_target,house_by_actor[a],w,a,yaw[a],base_resistance_at,check_house_path)
                 end
             end
         end
@@ -2333,7 +2349,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 elseif action=="pickup"
                     j=plan["food_ref"]+1;f=food[j]
                     legal=island_life===nothing ?
-                        (!fishing_site(f) && stock[j]>0 && hypot(f.x-p[1],f.z-p[2])<=1.25 && !any(o->segment_hit(p,(Float64(f.x),Float64(f.z)),o,0.),w.obstacles)) :
+                        (!fishing_site(f) && stock[j]>0 && hypot(f.x-p[1],f.z-p[2])<=1.25 && food_segment_clear(p,food_point(f),f,w.obstacles)) :
                         island_life_receive!(island_life,a,j)
                     if legal
                         island_life===nothing && (stock[j]-=1)
@@ -2494,7 +2510,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 j=get(plan,"food_ref",-1)+1
                 if 1<=j<=length(food)
                     f=food[j]
-                    if !fishing_site(f) && hypot(f.x-p[1],f.z-p[2])<=1.25 && !any(o->segment_hit(p,(Float64(f.x),Float64(f.z)),o,0.),w.obstacles)
+                    if !fishing_site(f) && hypot(f.x-p[1],f.z-p[2])<=1.25 && food_segment_clear(p,food_point(f),f,w.obstacles)
                         food_remaining_observed=stock[j]
                     end
                 end

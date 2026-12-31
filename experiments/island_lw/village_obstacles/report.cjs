@@ -1,0 +1,126 @@
+// Recheck swept paths and actual sight records outside Julia. No choices
+// are simulated here. A blocked probe is a direction sample, not a collision.
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const sha = data => require('node:crypto').createHash('sha256').update(data).digest('hex');
+const dir = path.resolve(__dirname,'../../../outputs/village-obstacles');
+const read = name => fs.readFileSync(path.join(dir,name),'utf8');
+const gui = path.resolve(__dirname,'../../../gui-p5/village');
+const {extract,extractObstacles} = require(path.join(gui,'extract-outing.cjs'));
+const {villageEncounters,villageOuting,inView} = vm.runInNewContext(
+  ['district','outskirts','recording','outing-data'].map(name=>fs.readFileSync(path.join(gui,name+'.js'),'utf8')).join('\n')+
+  `\n({villageEncounters,villageOuting,inView(p){
+    const [x,z]=villagePoint(p),b=villageBounds;
+    return x>=b.west&&x<=b.east&&z>=b.north&&z<=b.south&&z>shoreAt(x);
+  }})`);
+const baseline = JSON.parse(read('baseline.json')), walls = JSON.parse(read('walls.json')),
+  connected = JSON.parse(read('connected.json'));
+assert.deepEqual(extract(baseline),JSON.parse(JSON.stringify(villageOuting)));
+for(const trial of [walls,connected]){
+  extractObstacles(trial);
+  assert.deepEqual(trial.trial[0].positions,baseline.trial[0].positions);
+  assert.equal(trial.geometry_sha,sha(read('geometry.json')));
+}
+const {obstacles} = JSON.parse(read('geometry.json'));
+const residents = baseline.people.map(p=>p.actor);
+const count = (xs,key) => {
+  const totals = {};
+  for (const x of xs) totals[x[key]]=(totals[x[key]]||0)+1;
+  return totals;
+};
+function hit([x,z],[u,v],circle,margin) {
+  const dx=u-x,dz=v-z, length=dx*dx+dz*dz;
+  const t=length ? Math.max(0,Math.min(1,((circle.x-x)*dx+(circle.z-z)*dz)/length)) : 0;
+  return Math.hypot(x+t*dx-circle.x,z+t*dz-circle.z)<=circle.radius+margin;
+}
+function summarize(name,raw) {
+  const views=JSON.parse(read(name+'-views.json'));
+  const passed=[],crossed=[],hidden=[],probes=[],food=[],home=[],added=[],overrides=[];
+  const current=raw!==baseline;
+  const tall=obstacles.filter(o=>o.solid && o.height>=eye && o.kind!=='fire');
+  const decisions=new Set();
+  for(const row of views){
+    const {actor,sec,p}=row,frame=raw.trial[sec],k=residents.indexOf(actor);
+    assert.deepEqual(frame.positions[k],p);
+    assert(frame.active[k]);
+    decisions.add(sec+'-'+actor);
+    for (const probe of row.probes) if(probe.old&&!probe.clear) probes.push({actor,sec,angle:probe.angle});
+    for (const id of row.before) if(!row.seen.includes(id)){
+      const q=frame.positions[residents.indexOf(id)];
+      const occluder=tall.find(o=>hit(p,q,o,0));
+      assert(occluder);
+      hidden.push({actor,sec,other:id,part:occluder.id});
+    }
+    for(const id of row.seen){
+      const q=frame.positions[residents.indexOf(id)];
+      if(current) assert(!tall.some(o=>hit(p,q,o,0)));
+      if(!row.before.includes(id)) added.push({actor,sec,other:id});
+    }
+    if(row.prior_home&&!row.home) home.push({actor,sec});
+    for(const ref of row.prior_food) if(!row.food.includes(ref)) food.push({actor,sec,ref});
+    if(current && row.q && !row.clear && row.prior) {
+      const wall=obstacles.find(o=>o.kind==='house' && hit(p,row.q,o,margin));
+      if(wall) overrides.push({actor,sec,method:row.method,part:wall.id,prior_clear:row.prior_clear});
+    }
+  }
+  assert.equal(decisions.size,views.length);
+  assert.equal(views.length,raw.trial.reduce((n,f)=>n+f.active.filter(Boolean).length,0));
+  if(!current) assert.equal(hidden.length+probes.length+home.length+food.length+added.length,0);
+  const people=raw.people.map(({actor,trips,pickups,unloaded,deposits},index)=>{
+    let distance=0,walk=0,stalled=0,climbs=0,finalStall=0;
+    for(const [sec,step] of raw.resolved.entries()){
+      const points=step.paths[index],action=raw.trial[sec].actions[index];
+      assert(points.every(inView),'outside display '+actor+' '+sec);
+      distance+=step.travel[index];
+      finalStall=action==='walk'&&!step.travel[index] ? finalStall+1 : 0;
+      if(action==='walk'||action==='run'){
+        walk++;
+        if(!step.travel[index]) stalled++;
+      }
+      if(action==='climb' && step.travel[index])climbs++;
+      const parts=new Set();
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1],b=points[i];
+        if(current) assert(!obstacles.some(o=>o.solid && hit(b,b,o,margin)),actor+' landing '+sec);
+        if(a[0]===b[0]&&a[1]===b[1])continue;
+        for(const o of obstacles){
+          if(!o.solid||!hit(a,b,o,margin))continue;
+          if(current){
+            assert(action==='climb'&&o.kind!=='fire'&&o.height<eye,actor+' '+action+' '+sec+' '+o.id);
+          }
+          parts.add(o.kind);
+        }
+      }
+      if(parts.size) (action==='climb'?passed:crossed).push({actor,sec,parts:[...parts]});
+    }
+    const nearWall=overrides.filter(o=>o.actor===actor && o.sec>=raw.seconds-finalStall);
+    const homeWalks=views.filter(r=>r.actor===actor && r.method==='personal_house_return');
+    const unloadedAt=deposits.at(-1)?.t;
+    const after=unloadedAt==null?[]:raw.resolved.slice(unloadedAt);
+    const firstInactive=raw.trial.find(f=>f.sec>=unloadedAt && f.actions[index]==='inactive');
+    return {actor,walk,stalled,climbs,distanceLW:+distance.toFixed(2),trips,pickups:count(pickups,'kind'),unloaded,
+      unloadedAt,afterUnloadLW:unloadedAt==null?null:+after.reduce((d,f)=>d+f.travel[index],0).toFixed(2),
+      firstInactiveAfterUnload:firstInactive?.sec,finalPosition:raw.resolved.at(-1).paths[index].at(-1),
+      homeWalks:homeWalks.length,blockedHomeWalks:homeWalks.filter(r=>!r.clear).length,
+      finalStall,overridesIntoWall:nearWall.length,previouslyClear:nearWall.filter(x=>x.prior_clear).length,
+      firstOverride:nearWall[0]};
+  });
+  return {people,meetings:villageEncounters(raw.trial),impacts:raw.resolved.reduce((n,f)=>n+f.impacts.length,0),
+    travel:{crossed:crossed.length,byPart:count(crossed.flatMap(t=>t.parts.map(kind=>({kind}))),'kind'),
+      firstLog:crossed.filter(t=>t.parts.includes('log')).sort((a,b)=>a.sec-b.sec)[0],passed},
+    sight:{active:views.length,probes:views.reduce((n,r)=>n+r.probes.length,0),blocked:probes.length,
+      hiddenPeers:hidden.length,firstHidden:hidden[0],additionalPeers:added.length,
+      hiddenHome:home.length,foodOutOfView:food.length}};
+}
+const {margin,eye,geometry_sha,source_sha}=JSON.parse(read('parameters.json'));
+assert.equal(geometry_sha,connected.geometry_sha);
+assert.equal(source_sha,connected.source_sha);
+const report={source_sha:connected.source_sha,geometry_sha:connected.geometry_sha,
+  seed:connected.seed,seconds:connected.seconds,mode:connected.mode,margin,eye,
+  parts:count(obstacles,'kind'),baseline:summarize('baseline',baseline),walls:summarize('walls',walls),
+  connected:summarize('connected',connected)};
+const json=JSON.stringify(report,null,2)+'\n';
+const reportFile=path.join(__dirname,'comparison.json');
+if(process.argv.includes('--check'))assert.equal(fs.readFileSync(reportFile,'utf8').replaceAll('\r\n','\n'),json);
+else fs.writeFileSync(reportFile,json);
+console.log('PASS same initial poses, baseline replay, movement, visibility, results');

@@ -5,9 +5,18 @@
   const canvas=$('world');
   const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
   const labels={show_fish:'魚を見せる',cheer:'喜ぶ',pottery:'土いじり',basket:'籠を運ぶ',
-    walk:'歩く',rest:'休む',scan:'見回す',pickup:'拾う',eat:'食べる',give:'渡す',deposit:'荷下ろし',inactive:'行動記録なし'};
+    walk:'歩く',rest:'休む',scan:'見回す',pickup:'拾う',eat:'食べる',give:'渡す',deposit:'荷下ろし',
+    retrieve:'取り出す',process_food:'加工する',climb:'乗り越える',run:'走る',inactive:'行動記録なし'};
   const records={outing:villageOuting.frames,doors:villageRecording,return:villageReturnRecording};
   const titles={outing:'食料探索',doors:'玄関から',return:'村の入口から'};
+  if(villageOuting.geometry_sha){
+    titles.outing='障害物あり';
+    // The older trials use different door directions. Keep them in their
+    // original viewer, separate from this standalone obstacle replay.
+    $('trial').replaceChildren(new Option('食料探索・3D障害物あり','outing'));
+    $('trial').disabled=true;
+    document.title='海辺の四軒村 ｜ LW・3D障害物あり';
+  }
   const outcomes=villageOutcomes(villageOuting.people);
   let playingTrial=null;
   let track=villageTrack(villageRecording);
@@ -90,16 +99,18 @@
     const step=Math.floor(cursor);
     const poses=replay ? track[step] : tableau(elapsed);
     people.forEach((p,i)=>{
-      const state=poses[i], u=replay ? cursor-step : 0;
-      const x=state.x+(state.dx||0)*u, z=state.z+(state.dz||0)*u;
+      const state=replay ? villagePose(poses[i],cursor-step) : poses[i];
+      const {x,z}=state;
       p.root.position.set(x,0,z);
       p.root.rotation.y=state.angle;
       p.root.scale.setScalar(replay?1:1.29);
       p.shadow.position.set(x+.06,.016,z+.02);
       p.action=state.action==null?'記録終了':labels[state.action]||state.action;
+      if(villageOuting.geometry_sha && replay && state.action==='walk' && state.speed===0)
+        p.action='歩く（停止中）';
       p.animate(replay?cursor:elapsed,state.speed,state.action,follow===i);
     });
-    // Houses are open sites in LW. Fade the illustration when occupied.
+    // Fade the illustration when the roof would cover a resident.
     cabins.forEach((hut,i)=>{
       const home=homes[i];
       const fade=(replay?people:visitor.active?travelParty:[]).some(({root:{position:p}})=>
@@ -342,6 +353,8 @@
       '出発・採取・帰還・荷下ろしの実績です。荷下ろしには、持ち帰った品を採った時刻を添えています。':
       tab==='meet'?
       '村内で12.5m以内に近づき、互いが視界に入った場面。会話や人物の特定は未確認です。':
+      villageOuting.geometry_sha?
+      '食料に関わる行動の選択と、歩行を選んでも位置が変わらなかった区間です。時刻を押すとその場面へ移ります。':
       '拾う・食べる・荷下ろし・渡すを選んだ時刻です。実際に完了したかは選択だけでは分かりません。';
     function entry(sec,i,description,j,note){
       const btn=document.createElement('button');
@@ -377,9 +390,21 @@
       for(const {sec,i,j} of villageEncounters(frames))
         entry(sec,i,homes[i].id+' と '+homes[j].id+' が互いに視認',j);
     } else {
+      function still(sec,i){
+        const frame=frames[sec];
+        if(frame?.actions[i]!=='walk')return false;
+        const [x,z]=frame.positions[i];
+        const points=frame.motion?.paths[i] || [(frames[sec+1]?.positions || villageOuting.finalPositions)[i]];
+        return points.every(([u,v])=>x===u&&z===v);
+      }
       frames.forEach(({actions},sec)=>actions.forEach((action,i)=>{
-        if(['pickup','eat','deposit','give'].includes(action) && frames[sec-1]?.actions[i]!==action)
+        if(['pickup','eat','deposit','give','retrieve','process_food'].includes(action) && frames[sec-1]?.actions[i]!==action)
           entry(sec,i,'住人 '+homes[i].id+'　'+labels[action]);
+        if(villageOuting.geometry_sha && still(sec,i) && !still(sec-1,i)){
+          let end=sec+1;
+          while(still(end,i))end++;
+          entry(sec,i,'住人 '+homes[i].id+'　歩行を選択',null,'移動なし '+(end-sec)+'秒');
+        }
       }));
     }
   }
@@ -441,7 +466,13 @@
     pins.length=0;
     if(replay)homes.forEach((home,i)=>{
       brush.strokeStyle=home.accent;brush.lineWidth=3;brush.beginPath();
-      for(let k=0;k<=Math.floor(cursor);k++)brush.lineTo(u(track[k][i].x),w(track[k][i].z));
+      for(let k=0;k<=Math.floor(cursor);k++){
+        const pose=track[k][i];
+        brush.lineTo(u(pose.x),w(pose.z));
+        if(pose.segments)for(const part of pose.segments){
+          if(part.start>0 && k+part.start<=cursor)brush.lineTo(u(part.x),w(part.z));
+        }
+      }
       brush.stroke();
     });
     brush.font='bold 23px sans-serif';brush.textAlign='center';

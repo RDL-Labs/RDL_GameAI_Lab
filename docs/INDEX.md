@@ -444,6 +444,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [相互に視認したAとBの接触、相手の速度推定と進路19案の得点](../experiments/island_lw/peer_passage/README.md#mutual)
 - [身体のすり抜け防止と痛みによる反発、AとBの25秒目からの比較](../experiments/island_lw/peer_passage/README.md#pain)
 - [本人から見た親しさとパーソナルスペース、AとBの片側だけ親しい場合](../experiments/island_lw/peer_passage/README.md#space)
+- [四軒村の壁・丸太・幹をLWの通行と視線に接続した600秒比較](../experiments/island_lw/village_obstacles/README.md)
 - [四軒村の6シード比較、親しさによる再接触と食料探索からの帰還](../experiments/island_lw/peer_passage/README.md#space-outings)
 - [片方が走るすれ違い、相対速度への反発と回避後に更新するH](../experiments/island_lw/peer_passage/README.md#relative-motion)
 - [何度も接触するBから食料ももらうAの警戒と援助への信頼](../experiments/island_lw/peer_passage/README.md#passage-trust)

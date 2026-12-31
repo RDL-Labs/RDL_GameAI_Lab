@@ -9,9 +9,9 @@ const report = require("../../experiments/island_lw/peer_passage/trust_outings.j
 const village = require("../../experiments/island_lw/village_encounters.json");
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const read = name => fs.readFileSync(path.join(__dirname, name + ".js"), "utf8");
-const {data, villagePoint, villageBounds: bounds, shoreAt, villageTrack, villageOutcomes, villageProgress} = vm.runInNewContext(
+const {data, villagePoint, villageBounds: bounds, shoreAt, villageTrack, villagePose, villageOutcomes, villageProgress} = vm.runInNewContext(
   ["district", "outskirts", "recording", "outing-data"].map(read).join("\n") +
-  "\n({data:JSON.stringify(villageOuting), villagePoint, villageBounds, shoreAt, villageTrack, villageOutcomes, villageProgress})");
+  "\n({data:JSON.stringify(villageOuting), villagePoint, villageBounds, shoreAt, villageTrack, villagePose, villageOutcomes, villageProgress})");
 const outing = JSON.parse(data);
 const {frames, finalPositions, people, seed, mode, source_sha} = outing;
 assert.deepEqual([seed, mode, source_sha, frames.length], [20261009, "learned", report.source_sha, 600]);
@@ -23,6 +23,16 @@ assert.deepEqual(people.map(p => p.actor), ["npc_a", "npc_b", "npc_c", "npc_d"])
 // Keep a separate endpoint. No choice or observation is recorded at second 600.
 const track = villageTrack(frames, finalPositions);
 assert.equal(track.length, frames.length + 1);
+// Synthetic contact, slide and stop within one step. Seeking across the
+// contact must use the recorded segments in both directions.
+const motion = {times:[0,.25,.75,1], paths:[[[0,6],[1,6],[1,7],[1,7]]]};
+const contact = villageTrack([{sec:0, positions:[[0,6]], actions:["walk"], active:[true], motion}], [[1,7]]);
+for (const [phase, x, z] of [[.125,1,0],[.25,2,0],[.5,2,-1],[.9,2,-2],[.125,1,0]]) {
+  const pose = villagePose(contact[0][0], phase);
+  assert.deepEqual([pose.x, pose.z, pose.action], [x, z, "walk"]);
+}
+assert.equal(villagePose(contact[0][0], .75).speed, 0);
+assert.equal(villagePose(contact[1][0], 0).action, null);
 function positions(t) {
   return t === frames.length ? finalPositions : frames[t].positions;
 }

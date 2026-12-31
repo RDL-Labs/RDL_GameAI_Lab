@@ -123,6 +123,7 @@ function buildIsland(T, kit, homes, onFlower) {
     // Keep separate bounds for culling and for looking through a canopy
     // that would otherwise cover the current subject in a recording.
     const meshTree=bakeVillage(T,tree);
+    meshTree.userData.trunkRadius=trunk.geometry.parameters.radiusBottom;
     meshTree.material.side=T.FrontSide;
     trees.push({x,z,s,meshTree});
   }

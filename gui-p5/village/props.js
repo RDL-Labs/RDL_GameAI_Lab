@@ -15,8 +15,9 @@ function buildProps(T, kit) {
   const profile = (parent, color, points) =>
     mesh(parent, new T.LatheGeometry(points.map(([r, y]) => new T.Vector2(r, y)), 16), color);
   const stem = (parent, x, z, height, radius) => {
-    cyl(parent, pick(timbers), x, height / 2, z, radius * .94, radius, height, 9);
+    const post=cyl(parent, pick(timbers), x, height / 2, z, radius * .94, radius, height, 9);
     cyl(parent, sapwood, x, height + .003, z, radius * .78, radius * .78, .01, 9);
+    return post;
   };
   function tie(parent, x, y, z, radius) {
     for (const dy of [-.027, .027])
@@ -52,7 +53,8 @@ function buildProps(T, kit) {
   function logSeat(x, z, rotation) {
     const seat = group(scene, x, .245, z);
     seat.rotation.y = rotation;
-    beam(seat, wood, [-.82,0,0], [.82,0,0], .25, 14);
+    const timber=beam(seat, wood, [-.82,0,0], [.82,0,0], .25, 14);
+    kit.onObstacle?.('log',timber);
     for (const side of [-1, 1]) {
       beam(seat, sapwood, [side*.82,0,0], [side*.832,0,0], .215, 14);
       for (const r of [.052, .118, .17])
@@ -84,7 +86,7 @@ function buildProps(T, kit) {
     ball(fish, 0xfbf2d4, 0,.204,.086,.009,.009,.006);
   }
   const hearth = group(scene);
-  cyl(hearth, 0x584037, 0,.028,0,.91,.94,.06,24);
+  const firebed=cyl(hearth, 0x584037, 0,.028,0,.91,.94,.06,24);
   for (let i = 0; i < 13; i++) {
     const angle = turn * i / 13, radius = .872 + rand()*.035;
     const stone = pebble(hearth, radius*Math.sin(angle), .112, radius*Math.cos(angle),
@@ -106,6 +108,8 @@ function buildProps(T, kit) {
     beam(hearth, 0x562d22, end, [-end[0]*.07,.47,-end[2]*.07], .102);
     beam(hearth, 0xad5d36, end, [end[0]*1.03,.177,end[2]*1.03], .083);
   }
+  // Only the hearth and firewood are solid. Flames, smoke and sparks animate.
+  kit.onObstacle?.('fire',firebed,{wood:hearth});
   skewer(hearth, -1);
   skewer(hearth, 1);
   logSeat(-1.1, 2.4, -.33);
@@ -158,6 +162,7 @@ function buildProps(T, kit) {
   for (let i=-3; i<=3; i++) box(tower,pick(timbers),i*.211,towerDeck,0,.203,.126,1.57);
   stem(tower,.09,-.24,3.93,.057);
   for (const y of [3.16,3.81]) tie(tower,.09,y,-.24,.073);
+  kit.onObstacle?.('tower',tower);
   const flag = group(tower,.13,3.8,-.24);
   flag.userData.keep = true;
   const pennant = new T.BufferGeometry(), cloth = [], dye = [];
@@ -190,7 +195,8 @@ function buildProps(T, kit) {
   const bench = group(scene,-4.4,0,0);
   for (const side of [-1,1]) {
     for (const x of [-1.01,.67]) {
-      stem(bench,x,.57*side,2.075,.073);
+      const post=stem(bench,x,.57*side,2.075,.073);
+      kit.onObstacle?.('workshop',post);
       tie(bench,x,1.92,.57*side,.082);
     }
     beam(bench,bark,[-1.25,1.98,side*.57],[1.14,1.98,side*.57],.069);
@@ -208,8 +214,10 @@ function buildProps(T, kit) {
     for (const side of [-1,1])
       for (const edge of [-1,1])
         stem(bench,x+side*(len*.5-.103),z+edge*.23,.59,.06);
+    const boards=[];
     for (let k=-1; k<=1; k++)
-      box(bench,pick(timbers),x,.58,z+k*.23,len,.115,.226);
+      boards.push(box(bench,pick(timbers),x,.58,z+k*.23,len,.115,.226));
+    kit.onObstacle?.('table',boards[1],{boards});
   }
   table(-.51,.1,1.45);
   table(.67,1.05,1.42);
@@ -232,7 +240,7 @@ function buildProps(T, kit) {
     const angle = turn*i/8;
     pebble(shrine,.515*Math.cos(angle),.12,.446*Math.sin(angle),.25,.2,.227);
   }
-  cyl(shrine,0x98917f,0,.245,0,.51,.61,.265);
+  const pedestal=cyl(shrine,0x98917f,0,.245,0,.51,.61,.265);
   ball(shrine,0xa39c8d,0,.752,0,.373,.585,.298);
   cyl(shrine,0xba3c2c,0,.987,0,.309,.391,.26);
   ball(shrine,0xdf5841,0,.965,.266,.26,.137,.134);
@@ -251,6 +259,7 @@ function buildProps(T, kit) {
     const lip = i => [i*.03,-.11+.005*i*i,.447];
     beam(head,0x483833,lip(j),lip(j+1),.014);
   }
+  kit.onObstacle?.('statue',pedestal,{head});
   const blueGem = group(shrine,.417,.435,.353);
   blueGem.userData.keep = true;
   mesh(blueGem,new T.IcosahedronGeometry(.117),unlit(0x45ceff),0,0,0);

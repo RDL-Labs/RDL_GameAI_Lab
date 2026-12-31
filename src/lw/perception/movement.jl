@@ -5,6 +5,11 @@ const FOOD_VISUAL_RANGE=12.
 food_point(f)=(Float64(f.x),Float64(f.z))
 prepare_food_points(food)=NTuple{2,Float64}[food_point(f) for f in food]
 
+function food_segment_clear(origin,point,site,obstacles)
+    trunk=get(site,:target_trunk,nothing)
+    !any(o->o!==trunk && segment_hit(origin,point,o,0.),obstacles)
+end
+
 function visible_food_sites(origin,heading,food,stock,visual_obstacles,known_food_sites,illumination,lighting,food_points)
     s,c=sincos(deg2rad(heading));visible=Any[];empty_sites=Int[]
     ambient_food_range=FOOD_VISUAL_RANGE*AmbientVision.range_factor(:human,illumination)
@@ -26,10 +31,10 @@ function visible_food_sites(origin,heading,food,stock,visual_obstacles,known_foo
         fishing=get(f,:acquisition,"pickup")=="fishing"
         # Confirm absence only within both the close inspection radius and the
         # current visual range. An unseen known site is unknown, not empty.
-        if !fishing && stock[j]==0 && j-1 in known_food_sites && distance<=1.25 && !any(o->segment_hit(origin,point,o,0.),visual_obstacles)
+        if !fishing && stock[j]==0 && j-1 in known_food_sites && distance<=1.25 && food_segment_clear(origin,point,f,visual_obstacles)
             push!(empty_sites,j-1)
         end
-        if (fishing || stock[j]>0) && !any(o->segment_hit(origin,point,o,0.),visual_obstacles)
+        if (fishing || stock[j]>0) && food_segment_clear(origin,point,f,visual_obstacles)
             push!(visible,D("ref"=>j-1,"forward"=>forward,"right"=>right,"distance"=>distance,
                 "appearance"=>hasproperty(f,:appearance) ? f.appearance : "brown_capped_ovoid","condition"=>get(f,:condition,0)))
             fishing && (last(visible)["acquisition"]="fishing")

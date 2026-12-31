@@ -1,6 +1,5 @@
-// Open LW shelters. Everything here, including the doors, is a visual prop.
-// The simulation supplies each roof centre and stays in charge of movement.
-function buildHuts(T, kit, homes) {
+// Only the local obstacle trial faces each entrance towards the LW camp.
+function buildHuts(T, kit, homes, lwDoors=false) {
   const {scene, group, mesh, box, beam, rand} = kit;
   const cyl = (parent, color, top, bottom, y, height, segments) =>
     kit.cyl(parent, color, 0, y, 0, top, bottom, height, segments);
@@ -125,7 +124,7 @@ function buildHuts(T, kit, homes) {
     const door = group(hut, 0, 0, 1.585);
     const arch = (color, radius, tube, y, depth) =>
       mesh(door, new T.TorusGeometry(radius, tube, 8, 22, pi), color, 0, y, depth);
-    box(door, dark, 0, .49, 0, .91, .84, .22);
+    const opening=box(door, dark, 0, .49, 0, .91, .84, .22);
     cyl(door, dark, .47, .47, .91, .17, 24).rotation.x = pi/2;
     for (let i = -3; i <= 3; i++) {
       const x = i * .122;
@@ -148,10 +147,11 @@ function buildHuts(T, kit, homes) {
       step.position.z = z;
       step.scale.set(w,1,.255);
     }
+    return opening;
   }
 
-  function walls(hut, side) {
-    cyl(hut, 0xf5d49e, 1.57, 1.64, .78, 1.54, 40);
+  function walls(hut, side, owner) {
+    const wall=cyl(hut, 0xf5d49e, 1.57, 1.64, .78, 1.54, 40);
     cyl(hut, 0xd09a6b, 1.638, 1.65, .164, .285, 40);
     for (let i = 0; i < 28; i++) {
       const p = polar(1.61,.105,i*turn/28);
@@ -176,7 +176,8 @@ function buildHuts(T, kit, homes) {
       box(w,wood,0,0,.059,.46,.046,.042);
       box(w,bark,0,0,.059,.046,.46,.045);
     }
-    doorway(hut);
+    const opening=doorway(hut);
+    kit.onObstacle?.('house',wall,{owner,opening});
   }
 
   function jar(parent, x, z, size, color) {
@@ -188,6 +189,7 @@ function buildHuts(T, kit, homes) {
     cyl(pot,0x562c24,.198,.19,.747,.016,24);
     for (const y of [.28,.485]) hoop(pot,thread,.37,y,.012);
     braid(pot,.393,.382,.060,9,thread,false);
+    kit.onObstacle?.('jar',pot);
   }
 
   function logs(parent) {
@@ -206,6 +208,8 @@ function buildHuts(T, kit, homes) {
     cyl(stump,wood,.208,.27,.189,.37,10);
     cyl(stump,straw,.191,.191,.379,.016,10);
     hoop(stump,0xbc793d,.133,.39,.009,15);
+    kit.onObstacle?.('woodpile',woodpile);
+    kit.onObstacle?.('stump',stump);
   }
 
   function laundry(parent) {
@@ -236,6 +240,7 @@ function buildHuts(T, kit, homes) {
         beam(sprig,thread,[0,y,0],[side*.1,y+.085,0],.013,5);
       }
     }
+    kit.onObstacle?.('laundry',line);
   }
 
   function basket(parent,x,z,size,color,handle) {
@@ -255,13 +260,14 @@ function buildHuts(T, kit, homes) {
     if(handle) {
       mesh(base,new T.TorusGeometry(.376,.037,6,22,pi),0xc9904a,0,.468,0);
     }
+    kit.onObstacle?.('basket',base);
   }
 
   for (const [index, home] of homes.entries()) {
     const hut = group(scene,home.x,0,home.z);
     const side = home.x < 0 ? -1 : 1;
-    hut.rotation.y = -side*(home.z<0 ? .309 : .37);
-    walls(hut,side);
+    hut.rotation.y = lwDoors ? Math.atan2(-home.x,-home.z) : -side*(home.z<0 ? .309 : .37);
+    walls(hut,side,home.id);
     roof(hut,home.color,index);
     if (home.id === "A") {
       jar(hut,1.57,1.378,1.16,0xb54d38);

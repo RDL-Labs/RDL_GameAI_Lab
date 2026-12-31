@@ -25,7 +25,26 @@ function install_contact!(root)
 end
 
 function load_contact_probe()
-    load_gradient_probe(("w.seconds=sec+1"=>
+    load_gradient_probe(("sections=harvest_sleep ? Dict"=>
+        """if hasproperty(Main.outing[], :observe_geometry)
+            Main.outing[].observe_geometry.view(sec,w,yaw,high,food,stock,moves,social_views,homes,
+                base_resistance_at,visual_illumination,local_lighting,skyline_mode)
+        end
+        """,
+        "configured_house_approach!(plan,house_target,"=>"""
+        if hasproperty(Main.outing[], :observe_geometry)
+            Main.outing[].observe_geometry.direct(sec,w,a,yaw[a],plan,base_resistance_at)
+            # Experimental control only. Restore the former unconditional
+            # near-house redirect, keeping the new geometry fully solid.
+            Main.outing[].observe_geometry.legacy && (check_house_path=false)
+        end
+        """,
+        "sample_span=get(plan,\"approach_span\","=>"""
+        if hasproperty(Main.outing[], :observe_geometry)
+            Main.outing[].observe_geometry.step(sec,a,p,q,clear,plan)
+        end
+        """,
+        "w.seconds=sec+1"=>
         "Main.contact_frame!(sec,w,plans,yaw,base_resistance_at,resistance_at,low,high)\n        ",);
         before_load="install_contact!(trial_root)\n",before_motion="""
         Main.configured_running_step!(plan,a,sec+1,get(Main.outing[],:running,nothing))

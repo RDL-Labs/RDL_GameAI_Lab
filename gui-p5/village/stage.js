@@ -1,6 +1,6 @@
 // The overhead viewer and the local eye experiment share one scene recipe.
 // Camera placement, observer-only fading and DOM labels belong to each viewer.
-function createVillageStage(T,renderer,onFlower) {
+function createVillageStage(T,renderer,onFlower,onObstacle) {
   const homes=[
     {id:'A',x:-6.8,z:-4.0,color:0x3970a3,fur:'クリーム',accent:'#b54430'},
     {id:'B',x:-5.6,z: 5.6,color:0x478453,fur:'すみ色',accent:'#5d546a'},
@@ -28,9 +28,13 @@ function createVillageStage(T,renderer,onFlower) {
   scene.add(sky,sun,fill,ember);
   for(const light of [sky,sun,fill,ember])light.layers.enable(1);
   const kit=villageKit(T,scene,742);
+  // The optional offline export samples static meshes before they are baked.
+  // Retain the original door directions in all previous recordings.
+  kit.onObstacle=onObstacle;
+  const lwDoors=!!onObstacle || (typeof villageOuting!=='undefined' && !!villageOuting.geometry_sha);
   const landscape=buildIsland(T,kit,homes,onFlower);
   const huts=kit.group(scene);
-  buildHuts(T,{...kit,scene:huts},homes);
+  buildHuts(T,{...kit,scene:huts},homes,lwDoors);
   const cabins=huts.children.map(h=>bakeVillage(T,h));
   const props=kit.group(scene);
   const updateProps=buildProps(T,{...kit,scene:props});

@@ -1,5 +1,11 @@
 # 数値設定の配置と意味
 
+## 四軒村の実体と遮蔽（2026-12-31、局所のみ）
+
+[村の障害物](../../src/lw/world/village_obstacles.jl)の `VILLAGE_EYE_HEIGHT=0.64` LW は[視点10場面](../../gui-p5/village/eyes-sample.json)の目の高さを描画2単位＝1 LWとして丸めた暫定値。目線以上の物体を人・食料・拠点への遮蔽物とし、目印や左右方向の既存の高さ閾値にも届くよう影を表す。低い物体は通行に作用し、乗り越えには各物体の実高を使う。炎は透過し、炉床は通れない。半径はメッシュから取得し、通行には既存の身体半径0.2 LWを加える。
+
+[既存の暫定帰宅](../../src/lw/configured_paths/personal_house_idle.jl)の中心向き補正を `HOUSE_IDLE_RULES.direct_range=1.25` LW 以下と明記。壁ありの場合だけ、実際の歩行と同じ通行判定をこの補正にも使う。[比較条件と適用範囲](../../experiments/island_lw/village_obstacles/README.md)。
+
 ## すれ違いの癖（2026-12-30、四軒村の局所試験のみ）
 
 [configured_peer_passage](../../src/lw/configured_paths/passage_probe.jl) は既定で無効。[比較実験](../../experiments/island_lw/peer_passage/README.md)では帰路11秒のBとCの間隔に4人を2人ずつ対面させる。身体半径はLWの0.2、左右への移動幅は通常歩幅0.5の半分。各人240回、3回で全相手と対面、128組。初期の左右の支持は等しく各1、動いた側の支持が1回につき1増える。各側の通過見込みは初期の成功と未達を仮に各1件と置いて実績で更新。通過の成否との差は各側のHに記録し、既存の共通閾値2で減点。通常の左右設定は使用しない。

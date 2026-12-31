@@ -4,26 +4,52 @@ const fs = require("node:fs");
 const path = require("node:path");
 const report = require("../../experiments/island_lw/peer_passage/trust_outings.json");
 const source = path.resolve(__dirname, "../../outputs/peer-passage/trust-outings/20261009-learned.json");
+// Match the endpoint check in trust_outings.jl. Splitting a velocity at
+// another pair's contact can change the last bit of an unaffected path.
+const endpointToleranceLW = 1e-10;
 
-function extract(raw) {
-  const {seed, mode, source_sha, trial: frames, resolved, seconds} = raw;
+function extractRecording(raw) {
+  const {seed, mode, source_sha, trial, resolved, seconds} = raw;
   assert.deepEqual([seed, mode, source_sha, seconds], [20261009, "learned", report.source_sha, 600]);
-  assert.equal(frames.length, seconds);
+  assert.equal(trial.length, seconds);
   assert.equal(resolved.length, seconds);
-  // This recording needs only straight interpolation. Reject a trace with
-  // any intermediate contact knots instead of discarding part of its path.
   const finalPositions = resolved.at(-1).paths.map(points => points.at(-1));
-  resolved.forEach(({times, paths}, sec) => {
-    assert.deepEqual(times, [0, 1]);
-    assert.equal(frames[sec].sec, sec);
-    assert.deepEqual(paths.map(points => points[0]), frames[sec].positions);
-    assert.ok(paths.every(points => points.length === 2));
-    assert.deepEqual(paths.map(points => points[1]), frames[sec+1]?.positions ?? finalPositions);
+  const frames = resolved.map(({times, paths}, sec) => {
+    assert.equal(trial[sec].sec, sec);
+    assert.equal(paths.length, 4);
+    assert.equal(times[0], 0);
+    assert.equal(times.at(-1), 1);
+    assert.ok(times.every((t, k) => Number.isFinite(t) && (!k || t > times[k-1])));
+    assert.ok(paths.every(points => points.length === times.length &&
+      points.every(p => p.length === 2 && p.every(Number.isFinite))));
+    assert.deepEqual(paths.map(points => points[0]), trial[sec].positions);
+    const next = trial[sec+1]?.positions ?? finalPositions;
+    if (times.length === 2) assert.deepEqual(paths.map(points => points.at(-1)), next);
+    else paths.forEach((points, i) => {
+      const [x, z] = points.at(-1);
+      assert.ok(Math.hypot(x - next[i][0], z - next[i][1]) < endpointToleranceLW);
+    });
+    // Keep the common contact clock only when a step has interior samples.
+    return times.length === 2 ? trial[sec] : {...trial[sec], motion: {times, paths}};
   });
   const people = raw.people.map(({actor, trips, pickups, deposits, unloaded}) =>
     ({actor, trips, pickups, deposits, unloaded}));
-  assert.deepEqual(people, report.runs.find(r => r.seed === seed && r.mode === mode).people);
+  assert.deepEqual(people.map(p => p.actor), ["npc_a", "npc_b", "npc_c", "npc_d"]);
   return {seed, mode, source_sha, frames, finalPositions, people};
+}
+
+function extract(raw) {
+  const recording = extractRecording(raw);
+  assert.equal(raw.geometry_sha, undefined);
+  assert.ok(recording.frames.every(f => !f.motion));
+  const {seed, mode, people} = recording;
+  assert.deepEqual(people, report.runs.find(r => r.seed === seed && r.mode === mode).people);
+  return recording;
+}
+
+function extractObstacles(raw) {
+  assert.match(raw.geometry_sha, /^[a-f0-9]{64}$/);
+  return {...extractRecording(raw), geometry_sha: raw.geometry_sha};
 }
 
 if (require.main === module) {
@@ -47,4 +73,4 @@ if (require.main === module) {
   console.log("PASS outing extraction", seed, mode, frames.length, "frames");
 }
 
-module.exports = {extract, source};
+module.exports = {extract, extractObstacles, source};

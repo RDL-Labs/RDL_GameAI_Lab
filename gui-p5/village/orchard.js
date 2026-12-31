@@ -87,6 +87,7 @@ function buildForage(T, kit, kind, x, z, seed) {
   function tree() {
     const bark=oak ? 0x754632 : 0x955130;
     const trunk=oak ? .47 : .272;
+    root.userData.trunkRadius=trunk;
     const colors=oak ? [0x416631,0x5e8231,0x86a32d,0xb2be3c] : [0x427f38,0x62aa31,0x88be36,0xbad94a];
     const lean=range(-.15,.15);
     cyl(root,bark,lean/2,1,0,trunk*.59,trunk,2,10).rotation.z=-lean/2;
@@ -133,6 +134,8 @@ function buildForage(T, kit, kind, x, z, seed) {
   if(kind==="berry") bramble();
   else tree();
   const plant=bakeVillage(T,root);
+  plant.userData.trunkRadius=root.userData.trunkRadius;
+  plant.userData.forage=true;
   // Drop empty construction groups; one drawable per resource.
   root.clear();
   root.add(plant);

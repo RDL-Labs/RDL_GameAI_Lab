@@ -1,0 +1,638 @@
+{
+  "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+  "geometry_sha": "52d45f3e1ab23696e95088758dcd1735d8d69cc882c4c9e42de6e6adb45a3e06",
+  "seed": 20261009,
+  "seconds": 600,
+  "mode": "learned",
+  "margin": 0.2,
+  "eye": 0.64,
+  "parts": {
+    "rock": 30,
+    "house": 140,
+    "jar": 2,
+    "woodpile": 1,
+    "stump": 1,
+    "laundry": 19,
+    "basket": 2,
+    "fire": 1,
+    "log": 12,
+    "tower": 1,
+    "workshop": 4,
+    "table": 8,
+    "statue": 1,
+    "tree": 294
+  },
+  "baseline": {
+    "people": [
+      {
+        "actor": "npc_a",
+        "walk": 151,
+        "stalled": 1,
+        "climbs": 0,
+        "distanceLW": 74.41,
+        "trips": [
+          {
+            "depart": 21,
+            "arrival": 152,
+            "load": 1
+          }
+        ],
+        "pickups": {
+          "木苺": 1,
+          "ドングリ": 1
+        },
+        "unloaded": 1,
+        "unloadedAt": 153,
+        "afterUnloadLW": 2.91,
+        "firstInactiveAfterUnload": 162,
+        "finalPosition": [
+          -2.985194429172668,
+          7.758470833209297
+        ],
+        "homeWalks": 6,
+        "blockedHomeWalks": 0,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      },
+      {
+        "actor": "npc_b",
+        "walk": 71,
+        "stalled": 0,
+        "climbs": 0,
+        "distanceLW": 31.53,
+        "trips": [
+          {
+            "depart": 10,
+            "arrival": 61,
+            "load": 1
+          }
+        ],
+        "pickups": {
+          "木苺": 2
+        },
+        "unloaded": 1,
+        "unloadedAt": 62,
+        "afterUnloadLW": 3.23,
+        "firstInactiveAfterUnload": 78,
+        "finalPosition": [
+          -2.707013736763107,
+          3.6709071616032607
+        ],
+        "homeWalks": 14,
+        "blockedHomeWalks": 0,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      },
+      {
+        "actor": "npc_c",
+        "walk": 448,
+        "stalled": 1,
+        "climbs": 0,
+        "distanceLW": 221.77,
+        "trips": [
+          {
+            "depart": 67,
+            "arrival": 198,
+            "load": 0
+          },
+          {
+            "depart": 231,
+            "arrival": 310,
+            "load": 0
+          },
+          {
+            "depart": 356,
+            "arrival": 489,
+            "load": 2
+          }
+        ],
+        "pickups": {
+          "ドングリ": 3
+        },
+        "unloaded": 2,
+        "unloadedAt": 490,
+        "afterUnloadLW": 4.49,
+        "firstInactiveAfterUnload": 565,
+        "finalPosition": [
+          3.109223849497917,
+          7.418097878640102
+        ],
+        "homeWalks": 10,
+        "blockedHomeWalks": 0,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      },
+      {
+        "actor": "npc_d",
+        "walk": 157,
+        "stalled": 0,
+        "climbs": 0,
+        "distanceLW": 77.64,
+        "trips": [
+          {
+            "depart": 76,
+            "arrival": 156,
+            "load": 1
+          }
+        ],
+        "pickups": {
+          "木苺": 2
+        },
+        "unloaded": 1,
+        "unloadedAt": 157,
+        "afterUnloadLW": 4.73,
+        "firstInactiveAfterUnload": 169,
+        "finalPosition": [
+          2.573964691974461,
+          3.62344780023729
+        ],
+        "homeWalks": 10,
+        "blockedHomeWalks": 0,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      }
+    ],
+    "meetings": [
+      {
+        "sec": 14,
+        "i": 2,
+        "j": 3
+      },
+      {
+        "sec": 72,
+        "i": 1,
+        "j": 3
+      },
+      {
+        "sec": 145,
+        "i": 0,
+        "j": 2
+      },
+      {
+        "sec": 147,
+        "i": 0,
+        "j": 2
+      }
+    ],
+    "impacts": 0,
+    "travel": {
+      "crossed": 218,
+      "byPart": {
+        "house": 40,
+        "jar": 6,
+        "fire": 31,
+        "tree": 59,
+        "statue": 13,
+        "workshop": 36,
+        "table": 37,
+        "woodpile": 3,
+        "stump": 2,
+        "laundry": 7,
+        "basket": 7,
+        "log": 15
+      },
+      "firstLog": {
+        "actor": "npc_d",
+        "sec": 7,
+        "parts": [
+          "log"
+        ]
+      },
+      "passed": []
+    },
+    "sight": {
+      "active": 910,
+      "probes": 4550,
+      "blocked": 0,
+      "hiddenPeers": 0,
+      "additionalPeers": 0,
+      "hiddenHome": 0,
+      "foodOutOfView": 0
+    }
+  },
+  "walls": {
+    "people": [
+      {
+        "actor": "npc_a",
+        "walk": 531,
+        "stalled": 179,
+        "climbs": 0,
+        "distanceLW": 174.88,
+        "trips": [
+          {
+            "depart": 54,
+            "arrival": 384,
+            "load": 2
+          }
+        ],
+        "pickups": {
+          "木苺": 3
+        },
+        "unloaded": 2,
+        "unloadedAt": 385,
+        "afterUnloadLW": 7.44,
+        "finalPosition": [
+          -2.6914417999492493,
+          7.118797472274788
+        ],
+        "homeWalks": 187,
+        "blockedHomeWalks": 176,
+        "finalStall": 176,
+        "overridesIntoWall": 176,
+        "previouslyClear": 176,
+        "firstOverride": {
+          "actor": "npc_a",
+          "sec": 424,
+          "method": "personal_house_return",
+          "part": "house:A:37",
+          "prior_clear": true
+        }
+      },
+      {
+        "actor": "npc_b",
+        "walk": 547,
+        "stalled": 387,
+        "climbs": 0,
+        "distanceLW": 79.69,
+        "trips": [
+          {
+            "depart": 37,
+            "arrival": 127,
+            "load": 1
+          }
+        ],
+        "pickups": {
+          "ドングリ": 1,
+          "木苺": 1
+        },
+        "unloaded": 1,
+        "unloadedAt": 128,
+        "afterUnloadLW": 19.87,
+        "finalPosition": [
+          -3.998217912021031,
+          2.911474526747837
+        ],
+        "homeWalks": 425,
+        "blockedHomeWalks": 385,
+        "finalStall": 385,
+        "overridesIntoWall": 385,
+        "previouslyClear": 385,
+        "firstOverride": {
+          "actor": "npc_b",
+          "sec": 215,
+          "method": "personal_house_return",
+          "part": "house:B:16",
+          "prior_clear": true
+        }
+      },
+      {
+        "actor": "npc_c",
+        "walk": 532,
+        "stalled": 7,
+        "climbs": 0,
+        "distanceLW": 260.94,
+        "trips": [
+          {
+            "depart": 70,
+            "arrival": 119,
+            "load": 0
+          },
+          {
+            "depart": 223,
+            "arrival": null,
+            "load": 0
+          }
+        ],
+        "pickups": {
+          "木苺": 1
+        },
+        "unloaded": 0,
+        "afterUnloadLW": null,
+        "finalPosition": [
+          -7.31381188624661,
+          0.9364295459375545
+        ],
+        "homeWalks": 0,
+        "blockedHomeWalks": 0,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      },
+      {
+        "actor": "npc_d",
+        "walk": 400,
+        "stalled": 89,
+        "climbs": 0,
+        "distanceLW": 153.25,
+        "trips": [
+          {
+            "depart": 114,
+            "arrival": 194,
+            "load": 1
+          }
+        ],
+        "pickups": {
+          "ドングリ": 1
+        },
+        "unloaded": 1,
+        "unloadedAt": 195,
+        "afterUnloadLW": 65.2,
+        "finalPosition": [
+          1.7901712857235892,
+          3.756288228821929
+        ],
+        "homeWalks": 219,
+        "blockedHomeWalks": 85,
+        "finalStall": 83,
+        "overridesIntoWall": 83,
+        "previouslyClear": 83,
+        "firstOverride": {
+          "actor": "npc_d",
+          "sec": 517,
+          "method": "personal_house_return",
+          "part": "house:D:4",
+          "prior_clear": true
+        }
+      }
+    ],
+    "meetings": [
+      {
+        "sec": 28,
+        "i": 0,
+        "j": 3
+      },
+      {
+        "sec": 43,
+        "i": 2,
+        "j": 3
+      },
+      {
+        "sec": 108,
+        "i": 2,
+        "j": 3
+      },
+      {
+        "sec": 123,
+        "i": 1,
+        "j": 2
+      },
+      {
+        "sec": 184,
+        "i": 1,
+        "j": 3
+      },
+      {
+        "sec": 201,
+        "i": 1,
+        "j": 2
+      },
+      {
+        "sec": 266,
+        "i": 1,
+        "j": 2
+      },
+      {
+        "sec": 290,
+        "i": 1,
+        "j": 2
+      },
+      {
+        "sec": 296,
+        "i": 1,
+        "j": 2
+      },
+      {
+        "sec": 407,
+        "i": 2,
+        "j": 3
+      }
+    ],
+    "impacts": 3,
+    "travel": {
+      "crossed": 0,
+      "byPart": {},
+      "passed": []
+    },
+    "sight": {
+      "active": 2150,
+      "probes": 10750,
+      "blocked": 3391,
+      "hiddenPeers": 1002,
+      "firstHidden": {
+        "actor": "npc_b",
+        "sec": 0,
+        "other": "npc_a",
+        "part": "workshop:1"
+      },
+      "additionalPeers": 0,
+      "hiddenHome": 418,
+      "foodOutOfView": 101
+    }
+  },
+  "connected": {
+    "people": [
+      {
+        "actor": "npc_a",
+        "walk": 543,
+        "stalled": 7,
+        "climbs": 0,
+        "distanceLW": 265.93,
+        "trips": [
+          {
+            "depart": 54,
+            "arrival": 375,
+            "load": 2
+          }
+        ],
+        "pickups": {
+          "木苺": 3
+        },
+        "unloaded": 2,
+        "unloadedAt": 376,
+        "afterUnloadLW": 107.47,
+        "finalPosition": [
+          -3.3687184558293155,
+          10.15318590815218
+        ],
+        "homeWalks": 221,
+        "blockedHomeWalks": 4,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      },
+      {
+        "actor": "npc_b",
+        "walk": 233,
+        "stalled": 3,
+        "climbs": 0,
+        "distanceLW": 114.22,
+        "trips": [
+          {
+            "depart": 37,
+            "arrival": 127,
+            "load": 1
+          }
+        ],
+        "pickups": {
+          "ドングリ": 1,
+          "木苺": 1
+        },
+        "unloaded": 1,
+        "unloadedAt": 128,
+        "afterUnloadLW": 54.4,
+        "firstInactiveAfterUnload": 287,
+        "finalPosition": [
+          -2.4556791768796944,
+          3.5344296200484573
+        ],
+        "homeWalks": 111,
+        "blockedHomeWalks": 1,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      },
+      {
+        "actor": "npc_c",
+        "walk": 469,
+        "stalled": 6,
+        "climbs": 0,
+        "distanceLW": 230.01,
+        "trips": [
+          {
+            "depart": 70,
+            "arrival": 119,
+            "load": 0
+          },
+          {
+            "depart": 386,
+            "arrival": 540,
+            "load": 2
+          }
+        ],
+        "pickups": {
+          "木苺": 1,
+          "ドングリ": 2
+        },
+        "unloaded": 2,
+        "unloadedAt": 541,
+        "afterUnloadLW": 0,
+        "finalPosition": [
+          -0.7989697561484395,
+          6.623248268934133
+        ],
+        "homeWalks": 0,
+        "blockedHomeWalks": 0,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      },
+      {
+        "actor": "npc_d",
+        "walk": 398,
+        "stalled": 5,
+        "climbs": 0,
+        "distanceLW": 194.62,
+        "trips": [
+          {
+            "depart": 114,
+            "arrival": 194,
+            "load": 1
+          }
+        ],
+        "pickups": {
+          "ドングリ": 1
+        },
+        "unloaded": 1,
+        "unloadedAt": 195,
+        "afterUnloadLW": 106.57,
+        "firstInactiveAfterUnload": 446,
+        "finalPosition": [
+          2.4796808924793434,
+          3.5574852015918563
+        ],
+        "homeWalks": 217,
+        "blockedHomeWalks": 2,
+        "finalStall": 0,
+        "overridesIntoWall": 0,
+        "previouslyClear": 0
+      }
+    ],
+    "meetings": [
+      {
+        "sec": 28,
+        "i": 0,
+        "j": 3
+      },
+      {
+        "sec": 43,
+        "i": 2,
+        "j": 3
+      },
+      {
+        "sec": 108,
+        "i": 2,
+        "j": 3
+      },
+      {
+        "sec": 123,
+        "i": 1,
+        "j": 2
+      },
+      {
+        "sec": 184,
+        "i": 1,
+        "j": 3
+      },
+      {
+        "sec": 201,
+        "i": 1,
+        "j": 2
+      },
+      {
+        "sec": 236,
+        "i": 2,
+        "j": 3
+      },
+      {
+        "sec": 248,
+        "i": 2,
+        "j": 3
+      },
+      {
+        "sec": 249,
+        "i": 0,
+        "j": 1
+      },
+      {
+        "sec": 255,
+        "i": 0,
+        "j": 1
+      }
+    ],
+    "impacts": 3,
+    "travel": {
+      "crossed": 0,
+      "byPart": {},
+      "passed": []
+    },
+    "sight": {
+      "active": 1792,
+      "probes": 8960,
+      "blocked": 2211,
+      "hiddenPeers": 670,
+      "firstHidden": {
+        "actor": "npc_b",
+        "sec": 0,
+        "other": "npc_a",
+        "part": "workshop:1"
+      },
+      "additionalPeers": 0,
+      "hiddenHome": 78,
+      "foodOutOfView": 140
+    }
+  }
+}
