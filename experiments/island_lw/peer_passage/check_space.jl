@@ -32,6 +32,16 @@ include("space.jl")
     @test switch(25,weak)(b)≈rules.unfamiliar_margin*(1-.8)
     @test iszero(LW.social_relation_profile(weak,b)["aid_credit"])
     @test space_observer(fixtures,1,nothing,records)(25,weak)===nothing
+    # New observations in a longer outing must survive the fixture and must
+    # never be counted again just because the observer looks a second time.
+    live=aid_history(a,b,0)
+    for k in 1:2
+        LW.social_relation_event!(live,b,"aid_received","observed-$k",10+k;outcome="given")
+    end
+    @test switch(25,live)(b)≈rules.unfamiliar_margin*(1-10/12)
+    @test switch(26,live)(b)≈switch(25,live)(b)
+    @test LW.social_relation_profile(live,b)["aid_credit"]==.5
+    @test LW.social_relation_profile(known,b)["aid_credit"]==.8
 end
 
 @testset "One read per observed peer, no memory of an unseen obstacle" begin

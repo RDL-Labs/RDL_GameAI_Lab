@@ -24,10 +24,13 @@ function space_observer(priors,from,rules,records)
             profile=LW.social_relation_profile(owner,other)
             prior=get(priors,actor,nothing)
             if prior!==nothing && haskey(prior["peers"],other)
-                # Only replace the empty aid history in this local read.
-                # Keep live familiarity, trades and all other decisions intact.
-                @assert iszero(profile["predictions"]["aid"]["evidence"])
-                profile["aid_credit"]=LW.social_relation_profile(prior,other)["aid_credit"]
+                # Pool the two disjoint sources of success evidence before
+                # applying social_relation_profile's existing aid normalization.
+                # Never replace a new experience or modify the live relation.
+                previous=LW.social_relation_profile(prior,other)
+                successes=previous["predictions"]["aid"]["success_evidence"]+
+                    profile["predictions"]["aid"]["success_evidence"]
+                profile["aid_credit"]=successes/(2+successes)
             end
             field=personal_space_margin(profile,rules)
             push!(records,(;t,actor,other,field...))
