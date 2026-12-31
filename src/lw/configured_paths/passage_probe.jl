@@ -130,3 +130,19 @@ function configured_personal_space(body_action;enabled=false)
     enabled || return nothing
     (;unfamiliar_margin=body_action.walk_distance,familiarity_credit=.5)
 end
+
+# 暫定固定・四軒村の局所比較だけ、既定無効。自由行動では同時刻・同位置で
+# 走者を交代できないため、指定した一歩だけ歩行案を走行案に置き換える。
+# 回避の選択、実行可否、身体の消費は変更しない。自然な走行例を得たら撤去。
+# 記録先 outputs/peer-passage/relative_motion.json。動体の速度推定上限は人の走幅。
+function configured_running_pass(body_action,runner,t;enabled=false,relative=false,speed_only=false)
+    enabled || return nothing
+    (;runner,t,relative,speed_only,max_step=body_action.run_distance)
+end
+function configured_running_step!(plan,actor,t,setting)
+    setting===nothing && return false
+    actor==setting.runner && t==setting.t && plan["action"]=="walk" || return false
+    plan["action"]="run"
+    delete!(plan,"approach_span")
+    true
+end

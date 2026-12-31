@@ -1,5 +1,7 @@
 # Included in Main with outing.jl. Only the copied day driver calls this hook.
 include("../../../src/body/contact_pain.jl")
+include("../../../src/lw/decision/relative_motion.jl")
+include("../../../src/lw/learning/avoidance.jl")
 const gradient_rules=configured_peer_gradient(BODY_ACTION,HUMAN_COLLISION_RADIUS;enabled=true)
 const peer_observations=Dict{String,NamedTuple}()
 const peer_steps=NamedTuple[]
@@ -23,12 +25,13 @@ function order_peer_steering!(root)
     write(path,code[1:prevind(code,hook)],"\n",block,code[hook:prevind(code,targets)],code[finish:end])
 end
 
-function load_gradient_probe(hooks=();before_load="",steering="""
+function load_gradient_probe(hooks=();before_load="",before_motion="",steering="""
     Main.gradient_walk!(a,sec,plan,yaw[a],get(social_views,a,nothing),
         get(ground_receipts,a,nothing),ground_models[a]["structures"];motion=peer_motion)
     """)
     load_outing_probe(hooks;before_load="order_peer_steering!(trial_root)\n"*before_load,steering="""
         # Four-house peer steering
+        $before_motion
         peer_motion=Main.movement_intent(plan,Main.gradient_rules,
             climbs===nothing ? nothing : climbs[a],w.bodies[a].damage)
         $steering
@@ -76,7 +79,8 @@ function peer_estimate(p,old,receipt,rules)
         projected=clamp(dist,p["range_lower"],p["range_upper"])
         angle=p["angle"]+clamp(bearing,-rules.bearing_half_bin,rules.bearing_half_bin)
         dx,dz=projected.*sincosd(angle).-(x,z)
-        factor=rules.step/max(rules.step,hypot(dx,dz))
+        limit=get(rules,:max_step,rules.step)
+        factor=limit/max(limit,hypot(dx,dz))
         velocity=(factor*dx,factor*dz)
         d=(d+projected)/2
     end
@@ -101,6 +105,10 @@ end
 # Discount the closest straight-line approach by the radial closing time.
 # There is no activation radius, cone or lookup of the peer's actual plan.
 function peer_pressure(track,step,rules)
+    if get(rules,:relative,false)
+        return relative_approach(track.position,track.velocity,step,rules.diameter,
+            rules.step,rules.lookahead;proximity=get(rules,:speed_only,false) ? 0. : rules.loss).pressure
+    end
     x,z=track.position
     dx,dz=step.-track.velocity
     toward=x*dx+z*dz
@@ -127,7 +135,7 @@ function peer_cost(track,step,rules,terrain)
 end
 
 function gradient_choices(tracks,heading,span,terrain,rules;climbs=nothing,observe_option=nothing,
-                          sensations=())
+                          sensations=(),memory=nothing,action=nothing)
     # The original walk already contains the terrain correction. Charge
     # only additional surface cost or lost road support for changing it.
     function surface(point)
@@ -141,10 +149,14 @@ function gradient_choices(tracks,heading,span,terrain,rules;climbs=nothing,obser
         turn,pace=option
         step=span*pace.*sincosd(heading+turn)
         pain=ContactPain.cost(sensations,step)
-        risk=sum(t->peer_cost(t,step,rules,terrain),tracks;init=0.)+pain
+        visual=sum(t->peer_cost(t,step,rules,terrain),tracks;init=0.)
+        risk=visual+pain
         extra=max(0.,surface(step)-original)
-        field=LW.relational_transition(0.,span*pace*cosd(turn);cost=risk+extra)
-        result=(;field...,risk,extra,pain)
+        # H belongs to this manoeuvre. No visible pressure, no recall.
+        H=memory===nothing || visual<=0 ? 0. : avoidance_H(memory,avoidance_key(action,option))
+        penalty=H*min(visual,rules.step)
+        field=LW.relational_transition(0.,span*pace*cosd(turn);cost=risk+extra+penalty)
+        result=(;field...,risk,extra,pain,H,penalty)
         observe_option===nothing || observe_option(option,step,result)
         result
     end
@@ -209,8 +221,9 @@ end
 
 function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,rules=gradient_rules,
                         motion=movement_intent(plan,rules),observe_option=nothing,observe_distribution=nothing,
-                        sensations=(),space_for=nothing)
+                        sensations=(),space_for=nothing,memory=nothing)
     state=outing[]
+    memory===nothing || avoidance_sight!(memory,sec+1,sight)
     tracks=observed_peers!(a,sight,receipt,rules)
     pending=get(state.pending,a,nothing)
     if pending!==nothing
@@ -238,10 +251,15 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,ru
     risk=visual+ContactPain.cost(sensations,intended)
     peer=isempty(tracks) || (visual==0 && risk>0) ? nothing : tracks[argmax(pressures)]
     if risk>0
-        choices=gradient_choices(tracks,heading,span,terrain,rules;climbs,observe_option,sensations)
+        choices=gradient_choices(tracks,heading,span,terrain,rules;climbs,observe_option,sensations,
+            memory,action=plan["action"])
         selected=gradient_choice!(a,sec,choices,state.people[a].side,span,heading,yaw,peer,rules;
             observe_distribution)
         turn,pace=selected.candidate
+        if memory!==nothing && visual>0
+            step=span*pace.*sincosd(heading+turn)
+            begin_avoidance!(memory,sec+1,plan["action"],selected.candidate,tracks,step,rules)
+        end
         if climbs===nothing
             turn!=0 && (plan["approach_angle"]=heading+turn)
             pace!=1 && (plan["approach_span"]=span*pace)

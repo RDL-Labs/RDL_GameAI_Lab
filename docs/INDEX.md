@@ -445,6 +445,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [身体のすり抜け防止と痛みによる反発、AとBの25秒目からの比較](../experiments/island_lw/peer_passage/README.md#pain)
 - [本人から見た親しさとパーソナルスペース、AとBの片側だけ親しい場合](../experiments/island_lw/peer_passage/README.md#space)
 - [四軒村の6シード比較、親しさによる再接触と食料探索からの帰還](../experiments/island_lw/peer_passage/README.md#space-outings)
+- [片方が走るすれ違い、相対速度への反発と回避後に更新するH](../experiments/island_lw/peer_passage/README.md#relative-motion)
 - [ゲームの世界観案　季節の島に暮らす、小さな村（2026-12-30）](design/RDL_GameAI_Village_World_20261230.md)
 - [RDL Game AI Lab の基礎設計と到達点（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md)
 - [Design Document Status](design/DOCUMENT_STATUS.md)

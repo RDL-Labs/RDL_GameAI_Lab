@@ -27,7 +27,9 @@ end
 function load_contact_probe()
     load_gradient_probe(("w.seconds=sec+1"=>
         "Main.contact_frame!(sec,w,plans,yaw,base_resistance_at,resistance_at,low,high)\n        ",);
-        before_load="install_contact!(trial_root)\n",steering="""
+        before_load="install_contact!(trial_root)\n",before_motion="""
+        Main.configured_running_step!(plan,a,sec+1,get(Main.outing[],:running,nothing))
+        """,steering="""
         Main.contact_steer!(a,sec,plan,yaw[a],get(social_views,a,nothing),
             get(ground_receipts,a,nothing),ground_models[a]["structures"],peer_motion,
             relations===nothing ? nothing : relations[a])
@@ -45,17 +47,26 @@ end
 # with no associated identity, position or intended movement of another.
 function contact_steer!(a,sec,plan,yaw,sight,receipt,structures,motion,owner=nothing)
     samples=get(outing[].sensed,a,())
+    fixture=get(outing[],:running,nothing)
+    active=fixture!==nothing && fixture.relative && sec+1>=fixture.t
+    rules=active ? merge(gradient_rules,(relative=true,max_step=fixture.max_step,
+        speed_only=fixture.speed_only)) : gradient_rules
+    memory=active ? outing[].avoidance[a] : nothing
     spacing=get(outing[],:personal_space,nothing)
     space_for=spacing===nothing ? nothing : spacing(sec+1,owner)
     options=NamedTuple[]
     function record(option,step,field)
         turn,pace=option
-        push!(options,(;turn,pace,progress=motion.span*pace*cosd(turn),visual=field.risk-field.pain,
-            field.pain,field.extra,score=field.expected))
+        row=(;turn,pace,progress=motion.span*pace*cosd(turn),visual=field.risk-field.pain,
+            field.pain,field.extra,score=field.expected)
+        push!(options,active ? merge(row,(;field.H,field.penalty)) : row)
+    end
+    function record_motion(tracks,pressures,peer,choices,span)
+        outing[].tracks[(sec+1,a)]=tracks
     end
     count_before=length(peer_steps)
-    gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;motion,sensations=samples,
-        observe_option=record,space_for)
+    gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;motion,sensations=samples,rules,memory,
+        audit=fixture===nothing ? nothing : record_motion,observe_option=record,space_for)
     evaluated=length(peer_steps)>count_before
     turn,pace=evaluated ? (last(peer_steps).turn,last(peer_steps).pace) :
         motion===nothing ? (nothing,nothing) : (0.,1.)

@@ -56,7 +56,12 @@ function close_pass!(state,actor,sec,status,travel)
     (;peer,attempt,turn)=pending
     person=state.people[actor]
     if status in (:touch,:passed)
-        @assert finish_side!(person.side,OUTING_MODE,attempt,(;travel,passed=status==:passed))
+        # The opt-in step forecast already owns the clearance evidence.
+        # Retain side practice, without a second H update on contact.
+        fixture=get(state,:running,nothing)
+        mode=fixture!==nothing && fixture.relative && sec+1>=fixture.t ?
+            merge(OUTING_MODE,(residual=false,)) : OUTING_MODE
+        @assert finish_side!(person.side,mode,attempt,(;travel,passed=status==:passed))
     else
         resolve_method!(person.side.loop,attempt.source,nothing,nothing;creditable=false)
     end
@@ -111,6 +116,11 @@ end
 
 function outing_receipt!(sec,actor,action,status,op,delivered,plan,food,position)
     person=outing[].people[actor]
+    if hasproperty(outing[],:avoidance)
+        # Project world contact to an anonymous bodily yes/no sample.
+        touched=any(pair->first(pair)==actor,outing[].touches)
+        avoidance_receipt!(outing[].avoidance[actor],sec+1,action,status,touched)
+    end
     if action=="pickup" && status=="picked_up"
         site=food[plan["food_ref"]+1]
         kind=get(site,:berry,false) ? "木苺" : site.appearance=="ridged_shell" ? "貝" :
