@@ -142,6 +142,35 @@ node experiments/island_lw/village_obstacles/report.cjs --house-store --check
 node gui-p5/village/bundle.cjs --obstacles outputs/village-obstacles/store-a.json
 ```
 
+<a id="layout"></a>
+### 広めの配置で自宅まで運ぶ
+
+2026-12-31。[配置図の編集](../../../gui-p5/village/README.md#layout)から[広めの村](../../../gui-p5/village/spacious.json)を選んだ場合の動作確認。島435日目、seed 20261009、4人、600秒、鹿・取引・通常研修なし。上記の自宅研修と自宅内保管はAだけ。玄関から始めるので、配置に伴って初期位置と研修で得る観測も変わる。目標や移動の補正は加えていない。
+
+| 確認箇所 | 結果 |
+|---|---|
+| 焚き火から家の中心 | 標準の3.85〜3.96 LWから7.69〜8.20 LWへ。玄関は焚き火を向く。 |
+| 広場からA宅へ | 225秒に木苺1個を持って広場へ帰還。15歩で玄関から室内へ進んだ。 |
+| Aの入庫 | 241秒に家の中心から0.48 LWで荷下ろし完了。所持1→0、個人庫0→1、日次計画完了。 |
+| 配置の照合 | 配置図の予測と3Dの出力で516本の円柱を照合。標準の出力も従来と一致。D宅を [5.4, −5.4] に置くと木が玄関を塞ぐことを検出。 |
+
+広めの家は4軒とも従来の外出判定距離6 LWを超える。広場との往復も距離判定に影響するため、外出カウンタで探索の改善を評価していない。今回はAの個人庫への実際の受け渡しを確認した。配置だけで帰還率や会話の機会が改善するかは未検証。
+
+#### 再現
+
+リポジトリ直下で実行。`berries-ordinary/input.json` は上の試験と同じ島435日目の入力に置き換える。標準の `outputs/village-obstacles/geometry.json` がなければ最初に `node gui-p5/village/export-obstacles.cjs` で作る。
+
+```sh
+node gui-p5/village/export-obstacles.cjs --layout gui-p5/village/spacious.json --out outputs/village-spacious
+node gui-p5/village/check-layout.cjs
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/village_obstacles/layout_checks.jl berries-ordinary/input.json
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O0 --inline=no experiments/island_lw/village_obstacles/run_entry.jl berries-ordinary/input.json --house-store --layout-dir outputs/village-spacious
+node gui-p5/village/check-layout.cjs --replay
+node gui-p5/village/bundle.cjs --obstacles outputs/village-spacious/store-a.json
+```
+
+別の配置では書き出し、`run_entry.jl`、`bundle.cjs` の3手順を行う。入力は保存した配置JSON、出力は毎回新しいディレクトリを指定。既存の形状との照合だけなら書き出しに `--check` を加える。配置入りの形状は `schema=2`。録画と同じ場所に `geometry.json` を残し、ハッシュと配置を照合してから `store-a.html` を作る。従来の `schema=1` は標準配置専用。
+
 ### 視認の検査
 
 修正後の観測1792人秒で、同じ位置・向き・照度・在庫のまま旧遮蔽物でも照合。5方向の歩行検査8960本のうち新たに2211本が通行不可。旧配置で視野に入る相手が遮られた延べ670件（観測者・相手・秒）。最初は0秒のBからAへの視線を工房の柱が遮った。拠点の視認が外れたのは78人秒。旧配置の食料上位5件から外れたのは延べ140件で、候補の入れ替わりも含む。比較用に再計算した結果は判断や経験に戻さない。

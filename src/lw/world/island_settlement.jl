@@ -149,18 +149,63 @@ const ISLAND_VILLAGE = (
     canopy=(dx=-2.2,dz=0.,radius=.7,height=.55,color="brown"),
     statue=(dx=-4.2,dz=-.6,radius=.3,height=.65,color="gray"))
 
+# Layout coordinates use the existing LW camp frame. Keep the semantic
+# equipment IDs, capacities and reach even when the workshop is translated.
+function village_fixtures(scene,plan)
+    cfg=ISLAND_DISTRICT
+    x,z=cfg.local_home
+    Tuple(scene.home)==cfg.local_home || throw(ArgumentError("unexpected village hearth"))
+    land=prepare_ground_lookup(get(scene,:landscape,nothing))
+    function relocate(site,dx,dz)
+        if is_island_district(land) && !district_dry(land,x+dx,z+dz,site.radius)
+            throw(ArgumentError("village fixture must be on dry land"))
+        end
+        (site.x,site.z)==(x+dx,z+dz) && return site
+        merge(NamedTuple(site),(x=x+dx,z=z+dz))
+    end
+    tower=findfirst(o->o.x==x && o.z==z+cfg.tower_offset && get(o,:world_id,0)==0,scene.obstacles)
+    tower===nothing && throw(ArgumentError("missing original village tower"))
+    obstacles=Any[scene.obstacles...]
+    obstacles[tower]=relocate(obstacles[tower],plan.tower...)
+    station=findfirst(f->f.id==1,scene.food_facilities)
+    station===nothing && throw(ArgumentError("missing village processing facility"))
+    facilities=Any[scene.food_facilities...]
+    canopy=ISLAND_VILLAGE.canopy
+    facilities[station]=relocate(facilities[station],
+        -cfg.equipment_offset+(plan.workshop[1]-canopy.dx),plan.workshop[2]-canopy.dz)
+    merge(scene,(;obstacles,food_facilities=facilities))
+end
+
 function island_village(scene,layout)
     layout=="auto" && return scene
     layout=="four_houses" || throw(ArgumentError("unknown village layout: $layout"))
     scene.personal_houses || throw(ArgumentError("village requires personal houses"))
+    scene=NamedTuple(scene)
     village=ISLAND_VILLAGE
+    plan=village_geometry_layout(get(scene,:village_geometry,nothing))
+    if plan!==nothing
+        scene=village_fixtures(scene,plan)
+        marker(site,offset)=merge(site,(dx=offset[1],dz=offset[2]))
+        village=(plots=plan.plots,canopy=marker(village.canopy,plan.workshop),
+            statue=marker(village.statue,plan.statue))
+    end
     settings=merge(NamedTuple(get(scene,:personal_house_settings,(;))),(offsets=village.plots,))
     markers=map((village.canopy,village.statue)) do site
         (x=scene.home[1]+site.dx,z=scene.home[2]+site.dz,radius=site.radius,
             height=site.height,color=site.color,solid=false,light_source=0.)
     end
-    merge(scene,(personal_house_settings=settings,
+    placed=merge(scene,(personal_house_settings=settings,
         visual_landmarks=[scene.visual_landmarks...,markers...]))
+    if plan!==nothing
+        land=prepare_ground_lookup(get(scene,:landscape,nothing))
+        if is_island_district(land)
+            all(m->district_dry(land,m.x,m.z,m.radius),markers) ||
+                throw(ArgumentError("village marker must be on dry land"))
+        end
+        # Check all four plots even if a caller uses a smaller roster.
+        personal_houses(placed,VILLAGE_HOUSE_KEYS)
+    end
+    placed
 end
 
 """Build a JSON-compatible human scene on the seasonal deer island."""

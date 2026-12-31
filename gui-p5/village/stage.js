@@ -1,12 +1,13 @@
 // The overhead viewer and the local eye experiment share one scene recipe.
 // Camera placement, observer-only fading and DOM labels belong to each viewer.
-function createVillageStage(T,renderer,onFlower,onObstacle) {
+function createVillageStage(T,renderer,onFlower,onObstacle,layout) {
+  const sites=villageSites(layout);
   const homes=[
-    {id:'A',x:-6.8,z:-4.0,color:0x3970a3,fur:'クリーム',accent:'#b54430'},
-    {id:'B',x:-5.6,z: 5.6,color:0x478453,fur:'すみ色',accent:'#5d546a'},
-    {id:'C',x: 6.8,z:-3.6,color:0xd35339,fur:'薄茶',accent:'#477c50'},
-    {id:'D',x: 5.6,z: 5.6,color:0x87539c,fur:'みかん色',accent:'#ad6825'}
-  ];
+    {id:'A',color:0x3970a3,fur:'クリーム',accent:'#b54430'},
+    {id:'B',color:0x478453,fur:'すみ色',accent:'#5d546a'},
+    {id:'C',color:0xd35339,fur:'薄茶',accent:'#477c50'},
+    {id:'D',color:0x87539c,fur:'みかん色',accent:'#ad6825'}
+  ].map(home=>({...home,x:sites[home.id][0],z:sites[home.id][1]}));
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -31,7 +32,9 @@ function createVillageStage(T,renderer,onFlower,onObstacle) {
   // The optional offline export samples static meshes before they are baked.
   // Retain the original door directions in all previous recordings.
   kit.onObstacle=onObstacle;
-  const lwDoors=!!onObstacle || (typeof villageOuting!=='undefined' && !!villageOuting.geometry_sha);
+  kit.sites=sites;
+  kit.customLayout=!!layout;
+  const lwDoors=!!layout || !!onObstacle || (typeof villageOuting!=='undefined' && !!villageOuting.geometry_sha);
   const landscape=buildIsland(T,kit,homes,onFlower);
   const huts=kit.group(scene);
   buildHuts(T,{...kit,scene:huts},homes,lwDoors);

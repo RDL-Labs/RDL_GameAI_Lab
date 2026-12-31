@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const T=require('./vendor/three.min.js');
 const read=file=>fs.readFileSync(path.join(__dirname,file+'.js'),'utf8');
 const {region,stops,bounds,coast,sites,traces,make,kitOf,point}=vm.runInNewContext(
-  ['kit','district','outskirts','ramble','recording','recorded'].map(read).join('\n')+
+  ['kit','layout','district','outskirts','ramble','recording','recorded'].map(read).join('\n')+
   '\n({region:villageDistrict,stops:villageStops,bounds:villageBounds,coast:shoreAt,sites:fieldSites,'+
   'traces:[villageRecording,villageReturnRecording],make:visitorState,kitOf:villageKit,point:villagePoint})',
   {makeResident:(T,kit,i)=>{assert.equal(i,4);return {root:kit.group(kit.scene),animate(){}};}});

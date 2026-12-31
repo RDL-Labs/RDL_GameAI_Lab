@@ -41,6 +41,7 @@ function extractRecording(raw) {
 function extract(raw) {
   const recording = extractRecording(raw);
   assert.equal(raw.geometry_sha, undefined);
+  assert.equal(raw.layout, undefined);
   assert.ok(recording.frames.every(f => !f.motion));
   const {seed, mode, people} = recording;
   assert.deepEqual(people, report.runs.find(r => r.seed === seed && r.mode === mode).people);
@@ -49,7 +50,25 @@ function extract(raw) {
 
 function extractObstacles(raw) {
   assert.match(raw.geometry_sha, /^[a-f0-9]{64}$/);
-  return {...extractRecording(raw), geometry_sha: raw.geometry_sha};
+  const recording = {...extractRecording(raw), geometry_sha: raw.geometry_sha};
+  if (Object.hasOwn(raw, "layout")) {
+    const {villageLayout} = require("./layout.js");
+    assert.ok(raw.layout, "Missing obstacle recording layout");
+    const layout = villageLayout(raw.layout);
+    // The local trial starts each actor at their own fire-side entrance.
+    // Match PERSONAL_HOUSE_DEFAULTS.radius in src/lw/world/personal_houses.jl.
+    const houseRadiusLW = 0.6;
+    for (const [i, id] of ["A", "B", "C", "D"].entries()) {
+      const [dx, dz] = layout.houses[id];
+      const fraction = 1 - houseRadiusLW / Math.hypot(dx, dz);
+      const [x, z] = recording.frames[0].positions[i];
+      assert.ok(Math.hypot(x - report.home[0] - fraction * dx,
+        z - report.home[1] - fraction * dz) < endpointToleranceLW,
+        "Recording does not start at house " + id);
+    }
+    recording.layout = layout;
+  }
+  return recording;
 }
 
 if (require.main === module) {

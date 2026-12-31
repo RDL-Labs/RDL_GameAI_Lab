@@ -68,9 +68,9 @@ function buildIsland(T, kit, homes, onFlower) {
     brush.fillRect(range(-15,15),range(-12,14),range(.01,.048),range(.01,.04));
   }
   for(const h of homes)patch(h.x,h.z,2.85,'#482c0dcf');
-  patch(-4.4,0,2.15,'#5e371381',.68);patch(-8.4,1.2,1,'#352211b0');
-  patch(0,-4,1.36,'#5c331978');patch(0,0,1.46,'#522808da');
-  patch(-1.1,2.4,1.1,'#3a231997',.48);patch(2.3,-.75,1.1,'#4525109b',.55);
+  patch(...kit.sites.workshop,2.15,'#5e371381',.68);patch(...kit.sites.statue,1,'#352211b0');
+  patch(...kit.sites.tower,1.36,'#5c331978');patch(0,0,1.46,'#522808da');
+  patch(...kit.sites.seat1,1.1,'#3a231997',.48);patch(...kit.sites.seat2,1.1,'#4525109b',.55);
   const foliage=group(scene);
   const stone=new T.DodecahedronGeometry(1,0);
   const leaf=new T.IcosahedronGeometry(1,0);

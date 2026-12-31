@@ -19,10 +19,27 @@ if (obstacles >= 0) {
   const outing = extractObstacles(JSON.parse(fs.readFileSync(input, 'utf8')));
   const geometry = path.join(path.dirname(input), 'geometry.json');
   if (fs.existsSync(geometry)) {
-    const sha = require('node:crypto').createHash('sha256').update(fs.readFileSync(geometry)).digest('hex');
+    const bytes = fs.readFileSync(geometry);
+    const sha = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
     if (sha !== outing.geometry_sha) throw Error('Obstacle geometry SHA-256 mismatch');
+    const scene = JSON.parse(bytes);
+    if (scene.schema === 2) {
+      if (!outing.layout) throw Error('Missing recording layout for schema 2 geometry');
+      if (!scene.layout) throw Error('Missing layout in schema 2 geometry');
+      const {villageLayout} = require('./layout.js');
+      require('node:assert/strict').deepEqual(villageLayout(scene.layout), outing.layout,
+        'Obstacle geometry and recording layouts do not match');
+    } else if (scene.schema !== 1 || outing.layout || Object.hasOwn(scene, 'layout')) {
+      throw Error('Unexpected obstacle geometry schema or layout');
+    }
+  } else if (outing.layout ||
+    outing.geometry_sha !== require('../../experiments/island_lw/village_obstacles/comparison.json').geometry_sha) {
+    // A detached historical recording is recognizable by its original hash.
+    // A custom recording with a missing layout must not fall back to that view.
+    throw Error('Expected geometry.json beside the obstacle recording');
   }
-  outingScript = 'const villageOuting = ' + JSON.stringify(outing) + ';';
+  // Keep embedded JSON out of the HTML parser, including strings in trial data.
+  outingScript = 'const villageOuting = ' + JSON.stringify(outing).replace(/</g, '\\u003c') + ';';
   output = path.resolve(input.replace(/\.json$/i, '.html'));
 }
 const css = isEyes ? 'eyes.css' : 'village.css';

@@ -10,7 +10,7 @@ const observed=report.rows.find(r=>r.height===report.obstacle.height&&r.energy_e
 assert.deepEqual(observed.options.map(o=>o.key),['step','jump','climb','left','right']);
 const model={origin:sample.origin,eye:sample.eye,yaw:sample.yaw,sec:sample.sec,
   ...observed,goal:report.goal,bodyHeight:report.body_height};
-const scripts=['vendor/three.min.js','kit.js','huts.js','residents.js','props.js',
+const scripts=['vendor/three.min.js','kit.js','layout.js','huts.js','residents.js','props.js',
   'district.js','shore.js','orchard.js','outskirts.js','island.js','stage.js'];
 const tags=scripts.map(file=>{
   const license=file.startsWith('vendor/')?'/*\n'+read('vendor/LICENSE',village)+'*/\n':'';

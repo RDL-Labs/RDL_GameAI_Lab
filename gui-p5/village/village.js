@@ -29,8 +29,13 @@
     $('startup').textContent='3D表示にはWebGLが必要です。ブラウザのグラフィック アクセラレータを有効にしてください。';
     return;
   }
-  const {scene,homes,sky,sun,fill,ember,kit,landscape,cabins,updateProps,shade,people}=createVillageStage(T,renderer);
+  const {scene,homes,sky,sun,fill,ember,kit,landscape,cabins,updateProps,shade,people}=
+    createVillageStage(T,renderer,null,null,villageOuting.layout);
   const camera=new T.OrthographicCamera(-10,10,6,-6,.1,160);
+  // Fit the full plot once. Panning should not move the zoom level.
+  const sites=kit.customLayout ? Object.values(kit.sites) : [];
+  const extentX=Math.max(0,...sites.map(([x])=>Math.abs(x)));
+  const extentZ=Math.max(0,...sites.map(([,z])=>Math.abs(z)));
   people.forEach(p=>{
     const name=document.createElement('span');
     name.className='marker';name.style.background=p.home.accent;
@@ -68,7 +73,10 @@
       renderer.shadowMap.needsUpdate=true;
     }
     const aspect=innerWidth/innerHeight;
-    const w=Math.min(25,Math.max(11.8,Math.min(20.6,aspect*17),aspect*11.7))/zoom;
+    let w=Math.min(25,Math.max(11.8,Math.min(20.6,aspect*17),aspect*11.7))/zoom;
+    if(kit.customLayout && follow<0 && !visitor.active){
+      w=Math.max(w,2*Math.max(extentX+2.7,aspect*(extentZ*Math.sin(tilt)+4))/zoom);
+    }
     camera.right=w/2;camera.left=-w/2;
     camera.top=w/(2*aspect);camera.bottom=-camera.top;
     const height=.74;
@@ -427,6 +435,7 @@
     $('mapHint').textContent=visitor.active?'白い点が旅人です。地図の地点名を選ぶと移動します。':
       '丸印で住人を追跡。下の地名を選ぶと旅人になって散策できます。';
     const points=replay?track.slice(0,Math.floor(cursor)+1).flat().concat(positions):positions;
+    if(kit.customLayout)for(const [x,z] of Object.values(kit.sites))points.push({x,z});
     const left=visitor.active?-76:Math.min(-11,...points.map(p=>p.x-4));
     const right=visitor.active?36:Math.max(11,...points.map(p=>p.x+4));
     const unit=visitor.active?4.4:Math.min(560/(right-left),420/Math.max(18,Math.max(...points.map(p=>Math.abs(p.z)))*2+5));
@@ -569,7 +578,9 @@
   resize();
   if(location.hash==='#outing' || document.body.dataset.start==='outing'){
     $('trial').value='outing';notebook('outcomes');
-    switchMode(true);watch(1);setPaused(true);
+    switchMode(true);
+    if(!kit.customLayout)watch(1);
+    setPaused(true);
   }
   requestAnimationFrame(loop);
 })();

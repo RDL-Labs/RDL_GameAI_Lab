@@ -1,10 +1,21 @@
 // node gui-p5/village/export-obstacles.cjs [--check]
+// node gui-p5/village/export-obstacles.cjs --layout PLAN.json --out DIR [--check]
 // Reuse the complete stage and its seeded placement order. Only the local
 // 600 s trial consumes these ground-level cylinders. No GPU is required.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const T=require('./vendor/three.min.js');
-const output=path.join(__dirname,'../../outputs/village-obstacles/geometry.json');
+const {villageLayout,villageConflict}=require('./layout.js');
+const args=process.argv.slice(2).filter(v=>v!=='--check');
+const check=process.argv.includes('--check');
+const editor=args.length===1 && args[0]==='--editor' && !check;
+if(!editor && args.length && !(args.length===4 && args[0]==='--layout' && args[2]==='--out'))
+  throw Error('Expected --check, --editor or --layout PLAN.json --out DIR [--check]');
+const layout=!editor && args.length ? villageLayout(JSON.parse(fs.readFileSync(args[1],'utf8'))) : undefined;
+const original=path.join(__dirname,'../../outputs/village-obstacles');
+const output=path.join(layout?path.resolve(args[3]):original,'geometry.json');
+if(layout && path.dirname(output).toLowerCase()===original.toLowerCase())
+  throw Error('Use a separate directory for custom geometry');
 
 // Paint is irrelevant to the solid meshes. Only decorative grass, tiny stones
 // and flowers use the ground texture readback, after the last tree is placed.
@@ -16,7 +27,7 @@ const document={createElement(tag){
   assert.equal(tag,'canvas');
   return {getContext:()=>canvasContext};
 }};
-const files=['kit','recording','recorded','district','outskirts','orchard','shore','island',
+const files=['kit','layout','recording','recorded','district','outskirts','orchard','shore','island',
   'huts','props','residents','stage'];
 const source=files.map(file=>fs.readFileSync(path.join(__dirname,file+'.js'),'utf8')).join('\n');
 const {createVillageStage,villagePoint,fieldSites,villageDistrict,starts}=vm.runInNewContext(
@@ -101,7 +112,7 @@ function capture(kind,obj,parts={}){
   }
 }
 
-const {landscape,homes}=createVillageStage(T,{shadowMap:{}},null,capture);
+const {landscape,homes}=createVillageStage(T,{shadowMap:{}},null,capture,layout);
 // Use the final set after the southern extension removes overlapping trees.
 // A tree blocks at its trunk. Harvest sites retain a separate flag to let
 // the LW sight test distinguish the target itself from an intervening tree.
@@ -120,7 +131,8 @@ assert.equal(obstacles.filter(o=>o.forage).length,
 // this route to any actor.
 for(const [i,home] of homes.entries()){
   const {outer,halfDoor}=doors.get(home.id);
-  const [x,z]=villagePoint(starts[i]);
+  const distance=Math.hypot(home.x,home.z);
+  const [x,z]=layout ? [home.x,home.z].map(v=>v*(1-.6*scale/distance)) : villagePoint(starts[i]);
   const norm=Math.hypot(x-home.x,z-home.z);
   assert(norm>0 && norm<outer,home.id);
   const ux=(x-home.x)/norm,uz=(z-home.z)/norm;
@@ -138,10 +150,13 @@ for(const o of obstacles){
   if(o.forage)assert(sites.some(([u,v,k])=>u===x && v===z && (k==='acorn'||k==='fruit')),o.id);
   else assert.equal(sites.length,0,'Overlapping food site at '+o.id);
 }
-const json=JSON.stringify({schema:1,obstacles})+'\n';
-if(process.argv.includes('--check'))assert.equal(fs.readFileSync(output,'utf8'),json);
+const sites=villageDistrict.sites.map(([x,z])=>[x/scale,-z/scale]);
+if(layout)assert.equal(villageConflict(layout,obstacles,sites),null);
+const json=JSON.stringify(layout?{schema:2,layout,obstacles}:{schema:1,obstacles})+'\n';
+if(editor)require('./planner.cjs')(obstacles,sites,files);
+else if(check)assert.equal(fs.readFileSync(output,'utf8'),json);
 else {
   fs.mkdirSync(path.dirname(output),{recursive:true});
-  fs.writeFileSync(output,json);
+  fs.writeFileSync(output,json,{flag:layout?'wx':'w'});
 }
 console.log('PASS',obstacles.length,'cylinders',Object.fromEntries(serials));

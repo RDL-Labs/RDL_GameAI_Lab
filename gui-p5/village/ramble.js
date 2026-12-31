@@ -24,7 +24,9 @@ function visitorState(T,kit,homes,shade,scenery){
   const keys=new Set();
   const position=actor.root.position;
   const barriers=homes.map(h=>[h.x,h.z,1.98]);
-  barriers.push([0,0,1.43],[0,-4,1.37],[-4.4,0,1.48],[-8.4,1.2,.95],
+  const sites=kit.sites??villageSites();
+  if(kit.customLayout)barriers.push([...sites.seat1,1.1],[...sites.seat2,1.1]);
+  barriers.push([0,0,1.43],[...sites.tower,1.37],[...sites.workshop,1.48],[...sites.statue,.95],
     ...scenery.map(t=>[t.x,t.z,.46*t.s+.23]));
   function blocked(x,z) {
     const b=villageBounds;

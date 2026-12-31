@@ -112,8 +112,8 @@ function buildProps(T, kit) {
   kit.onObstacle?.('fire',firebed,{wood:hearth});
   skewer(hearth, -1);
   skewer(hearth, 1);
-  logSeat(-1.1, 2.4, -.33);
-  logSeat(2.3, -.75, -1.24);
+  logSeat(...kit.sites.seat1, -.33);
+  logSeat(...kit.sites.seat2, -1.24);
 
   const fire = group(hearth,0,.26,0);
   fire.userData.keep = true;
@@ -143,7 +143,7 @@ function buildProps(T, kit) {
 
   // Cross bracing on each face, a lash at each joint, and a pennant sewn
   // from staggered triangles. The free corner flutters in the sea breeze.
-  const tower = group(scene,0,0,-4);
+  const tower = group(scene,kit.sites.tower[0],0,kit.sites.tower[1]);
   const towerDeck = 2.23;
   for (let i = 0; i < 4; i++) {
     const frame = group(tower);
@@ -192,7 +192,7 @@ function buildProps(T, kit) {
     cyl(clay,0x683b2d,0,.235,0,.151,.153,.02);
     circle(clay,0xf1c38f,0,.19,0,.219,.011);
   }
-  const bench = group(scene,-4.4,0,0);
+  const bench = group(scene,kit.sites.workshop[0],0,kit.sites.workshop[1]);
   for (const side of [-1,1]) {
     for (const x of [-1.01,.67]) {
       const post=stem(bench,x,.57*side,2.075,.073);
@@ -234,7 +234,7 @@ function buildProps(T, kit) {
     box(bench,0xc85538,.232+.12*j,.465,1.419,.072,.072,.01).rotation.z = Math.PI*.25;
 
   // The stone guardian's face is pitched up towards the player.
-  const shrine = group(scene,-8.4,0,1.2);
+  const shrine = group(scene,kit.sites.statue[0],0,kit.sites.statue[1]);
   shrine.rotation.y = .46;
   for (let i=0; i<8; i++) {
     const angle = turn*i/8;
