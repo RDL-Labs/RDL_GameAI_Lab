@@ -447,6 +447,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [四軒村の6シード比較、親しさによる再接触と食料探索からの帰還](../experiments/island_lw/peer_passage/README.md#space-outings)
 - [片方が走るすれ違い、相対速度への反発と回避後に更新するH](../experiments/island_lw/peer_passage/README.md#relative-motion)
 - [何度も接触するBから食料ももらうAの警戒と援助への信頼](../experiments/island_lw/peer_passage/README.md#passage-trust)
+- [自由歩行で相手への警戒が強まるか、再接触と帰還の6シード比較](../experiments/island_lw/peer_passage/README.md#trust-outings)
 - [ゲームの世界観案　季節の島に暮らす、小さな村（2026-12-30）](design/RDL_GameAI_Village_World_20261230.md)
 - [RDL Game AI Lab の基礎設計と到達点（2026-12-29）](design/RDL_GameAI_Lab_Foundations_20261229.md)
 - [Design Document Status](design/DOCUMENT_STATUS.md)

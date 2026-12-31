@@ -119,7 +119,11 @@ function outing_receipt!(sec,actor,action,status,op,delivered,plan,food,position
     if hasproperty(outing[],:avoidance)
         # Project world contact to an anonymous bodily yes/no sample.
         touched=any(pair->first(pair)==actor,outing[].touches)
-        avoidance_receipt!(outing[].avoidance[actor],sec+1,action,status,touched)
+        memory=outing[].avoidance[actor]
+        closed=avoidance_receipt!(memory,sec+1,action,status,touched)
+        if closed && hasproperty(outing[],:passage)
+            outing[].passage.receipt(actor,last(memory.events))
+        end
     end
     if action=="pickup" && status=="picked_up"
         site=food[plan["food_ref"]+1]

@@ -49,12 +49,6 @@ end
 function summarize_outing(seed,mode)
     path=joinpath(space_out,"space-outings","$seed-$mode")
     raw=JSON3.read(read(path*".json"))
-    @assert raw.source_sha==reference_outing.source_sha==reference_space.source_sha
-    @assert raw.seed==seed && raw.mode==mode
-    @assert length(raw.trial)==length(raw.resolved)==raw.seconds==reference_outing.seconds
-    actors=[p.actor for p in raw.people]
-    @assert actors==["npc_a","npc_b","npc_c","npc_d"]
-    contacts=measured_contacts(raw.resolved,raw.trial,actors,reference_space.diameter)
     # Store the first read and any change in recalled aid per direction.
     # This timestamp is a movement evaluation, not a transfer timestamp.
     credit=Dict{Tuple{String,String},Float64}()
@@ -66,6 +60,18 @@ function summarize_outing(seed,mode)
         push!(readings,(;actor,other,t,support,margin))
         credit[key]=support
     end
+    summarize_passage(raw,path,seed,mode,length(raw.records),readings)
+end
+
+# Use the same swept contacts, departure, delivery and extension checks
+# for the earlier familiarity fixtures and the new live passage trials.
+function summarize_passage(raw,path,seed,mode,profiles,readings)
+    @assert raw.source_sha==reference_outing.source_sha==reference_space.source_sha
+    @assert raw.seed==seed && raw.mode==mode
+    @assert length(raw.trial)==length(raw.resolved)==raw.seconds==reference_outing.seconds
+    actors=[p.actor for p in raw.people]
+    @assert actors==["npc_a","npc_b","npc_c","npc_d"]
+    contacts=measured_contacts(raw.resolved,raw.trial,actors,reference_space.diameter)
     people=map(raw.people) do p
         refs=[r for d in p.deposits for r in d.refs]
         @assert allunique(refs) && length(refs)==p.unloaded
@@ -87,7 +93,7 @@ function summarize_outing(seed,mode)
     (;seed,mode,contacts...,departures=length(trips),returns=length(trips)-length(pending),
         loaded=count(t->t.arrival!==nothing && t.load>0,trips),
         pickups=sum(p->length(p.pickups),people),unloaded=sum(p->p.unloaded,people),
-        profiles=length(raw.records),readings,people,follow)
+        profiles,readings,people,follow)
 end
 
 function outing_totals(runs,mode)

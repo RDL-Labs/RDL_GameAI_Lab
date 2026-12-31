@@ -156,3 +156,23 @@ function configured_passage_history(;enabled=false)
     enabled || return nothing
     (;seed=20261007,t=25,rounds=4)
 end
+
+# 暫定固定・四軒村の比較のみ、既定無効。接触の寄与を切り分けるため
+# neutral は未経験の余白を保ち、clear_only は視認した離隔だけを採用。
+# learned は本人の接触・離隔を両方使う。実行中の遭遇、左右、行き先は
+# 指定しない。比較用の制限は通常運転へ持ち込まない。
+# 記録先 outputs/peer-passage/trust-outings/。
+function configured_passage_outing(mode;enabled=false)
+    enabled || return nothing
+    mode in (:neutral,:clear_only,:learned) || throw(ArgumentError("passage comparison"))
+    (;mode,use_memory=mode!=:neutral,include_touch=mode!=:clear_only)
+end
+
+# 暫定固定・既定無効。未経験からの試行では接触の帰属機会が少ないため、
+# 過去に接触した一歩まで以前の親しさ高の視覚幅を再現。次の一歩から
+# 両条件で過去の親しさを外し、接触の学習だけを比較。接触は指定しない。
+# 自然な再遭遇が十分なときは不要。記録先 outputs/peer-passage/trust_replay.json。
+function configured_passage_replay(scene,mode;enabled=false)
+    enabled || return nothing
+    (;through=scene.t,prior=:all_close,setting=configured_passage_outing(mode;enabled=true))
+end

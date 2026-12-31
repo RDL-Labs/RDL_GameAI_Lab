@@ -223,7 +223,6 @@ function gradient_walk!(a,sec,plan,yaw,sight,receipt,structures;audit=nothing,ru
                         motion=movement_intent(plan,rules),observe_option=nothing,observe_distribution=nothing,
                         sensations=(),space_for=nothing,memory=nothing)
     state=outing[]
-    memory===nothing || avoidance_sight!(memory,sec+1,sight)
     tracks=observed_peers!(a,sight,receipt,rules)
     pending=get(state.pending,a,nothing)
     if pending!==nothing

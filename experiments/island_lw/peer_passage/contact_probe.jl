@@ -52,8 +52,13 @@ function contact_steer!(a,sec,plan,yaw,sight,receipt,structures,motion,owner=not
     rules=active ? merge(gradient_rules,(relative=true,max_step=fixture.max_step,
         speed_only=fixture.speed_only)) : gradient_rules
     memory=active ? outing[].avoidance[a] : nothing
+    memory===nothing || avoidance_sight!(memory,sec+1,sight)
     spacing=get(outing[],:personal_space,nothing)
     space_for=spacing===nothing ? nothing : spacing(sec+1,owner)
+    if hasproperty(outing[],:passage)
+        @assert spacing===nothing
+        space_for=outing[].passage.observe(sec+1,owner,sight,memory)
+    end
     options=NamedTuple[]
     function record(option,step,field)
         turn,pace=option
