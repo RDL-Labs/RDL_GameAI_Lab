@@ -2,18 +2,20 @@
 # existing bark band and eye calibration. No world pose, seed, or crop.
 const TREE_SIGHT=(leaf_delta=28., edge_uncertainty_px=.5)
 
-function tree_signature(photo)
+function tree_signature(photo; samples=CartesianIndices(photo.image.depth), bearing=0.)
     (;image,down,hfov)=photo
     rows,cols=size(image.depth)
     extent=tand(hfov/2)
     sn,cs=sincosd(down)
+    right,forward=sincosd(bearing)
     trunk_low,trunk_high=GROVE_OPTICS.trunk_band
     # Edge coordinates in eye space (LW), including the pixel footprint.
     stem_lo=fork_lo=leaf_lo=Inf
     stem_hi=fork_hi=leaf_hi=-Inf
     stem_depth=stem_front=fork_front=leaf_front=Inf
     leaves=Tuple{Float64,Float64}[]
-    for col in 1:cols, row in 1:rows
+    for pixel_index in samples
+        row,col=Tuple(pixel_index)
         t=image.depth[row,col]
         isfinite(t) && t>0 || continue
         color=image.rgb[row,col]
@@ -21,6 +23,8 @@ function tree_signature(photo)
         leaf=GroveEye.rgbdiff(color,GroveEye.LEAF_COLOR)<TREE_SIGHT.leaf_delta^2
         bark || leaf || continue
         x,y,z=GroveCam.pixel_ray((col-.5)/cols,(row-.5)/rows,extent,sn,cs)
+        # Compare a lateral observation in the observed stem's own axes.
+        x,z=x*forward-z*right,x*right+z*forward
         h=GroveEye.EYE+y*t
         h>trunk_low || continue
         half_pixel=t*extent/cols
@@ -66,16 +70,16 @@ function tree_signature(photo)
 end
 
 tree_features(s)=(s.diameter,s.lean,s.fork_span,s.crown...,s.relief...)
+tree_difference(a,b)=sqrt(sum(abs2,tree_features(a).-tree_features(b)))
 
 # Closed gallery, all samples in LW. Report the nearest measured profile
 # separately, even if the margin is smaller than one edge's uncertainty.
-function tree_match(observed,memories)
+function tree_match(observed,memories;distances=nothing)
     best=second=(Inf,0)
     if observed!==nothing
         for (i,known) in enumerate(memories)
             known===nothing && continue
-            delta=tree_features(observed).-tree_features(known)
-            score=sqrt(sum(abs2,delta))
+            score=distances===nothing ? tree_difference(observed,known) : distances[i]
             if score<best[1]
                 second=best
                 best=(score,i)

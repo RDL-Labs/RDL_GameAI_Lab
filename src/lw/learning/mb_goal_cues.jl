@@ -1,11 +1,15 @@
 # Goal-linked cue hypotheses, not object identities or a new join subgoal.
+function mb_goal_cue_stats!(s)
+    get!(s,"goal_cues") do
+        D("offered"=>0,"selected"=>0,"by_goal"=>D(),"records"=>Any[],"cache"=>D())
+    end
+end
+
 function mb_goal_cue_links(s,walk_shapes,goal,H,now)
     links=D()
     get(s,"navigation_mode","explicit_join")=="goal_cues" || return links
     (isempty(walk_shapes) || s["current"]===nothing || s["current_us"]!=now) && return links
-    stats=get!(s,"goal_cues") do
-        D("offered"=>0,"selected"=>0,"by_goal"=>D(),"records"=>Any[],"cache"=>D())
-    end
+    stats=mb_goal_cue_stats!(s)
     cache=get(stats["cache"],goal,nothing)
     goal_ref=goal=="food" ? get(get(get(s,"acquisition",D()),"choice",nothing)===nothing ? D() : s["acquisition"]["choice"],"ref",nothing) : nothing
     # Derived index only: 64-second refresh does not expire memories or forbid recall.

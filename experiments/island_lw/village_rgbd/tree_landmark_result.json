@@ -1,0 +1,52 @@
+{
+  "ordinary": {
+    "cases": 144,
+    "coarse": {
+      "correct": 83,
+      "wrong": 5,
+      "defer": 56
+    },
+    "adaptive": {
+      "correct": 105,
+      "wrong": 12,
+      "defer": 27
+    },
+    "fine": {
+      "correct": 78,
+      "wrong": 11,
+      "defer": 55
+    },
+    "inspected": 50,
+    "resolved": 22,
+    "mistaken": 7
+  },
+  "same_side": {
+    "cases": 144,
+    "coarse": {
+      "correct": 106,
+      "wrong": 2,
+      "defer": 36
+    },
+    "adaptive": {
+      "correct": 132,
+      "wrong": 2,
+      "defer": 10
+    },
+    "fine": {
+      "correct": 132,
+      "wrong": 0,
+      "defer": 12
+    },
+    "inspected": 33,
+    "resolved": 26,
+    "mistaken": 0
+  },
+  "absent": {
+    "cases": 144,
+    "inspected": 60,
+    "false_links": 78,
+    "coarse": 63,
+    "fine": 35,
+    "after_inspection": 15
+  }
+}

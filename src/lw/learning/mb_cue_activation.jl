@@ -1,10 +1,26 @@
 # Current decision only. Rank observed hypotheses before allocating action
 # rows. The rank itself is never a bonus or a learning event.
-function mb_cue_activation(map,pool,move,goal,H,threshold,now,stats;food_angle=nothing,ground=false)
+function mb_cue_activation(map,pool,move,goal,H,threshold,now,stats;food_angle=nothing,ground=false,
+        shape_links=nothing)
     cues=pool.items
     directions=Union{Nothing,Int}[cue_walk_direction(c,move) for c in cues]
     shapes=[cues[i] for i in eachindex(cues) if directions[i]!==nothing && cues[i]["kind"]=="shape"]
     links=mb_goal_cue_links(map,shapes,goal,H,now)
+    # Optional evidence from this observer's current view. Several same-colour
+    # patches can leave no unique scene anchor. Keep the strongest relation
+    # per walkable cue before ranking, never create an extra action.
+    if shape_links!==nothing && get(map,"navigation_mode",nothing)=="goal_cues" && map["current_us"]==now
+        for cue in shapes
+            key=cue["key"]
+            link=get(shape_links,key,nothing)
+            link===nothing && continue
+            link["goal"]==goal && link["source"]==cue["source"]=="ob:$now:$(map["actor"])" || continue
+            link["label"]==cue["label"] && haskey(map["nodes"],link["node"]) || continue
+            haskey(links,key) && links[key]["gain"]>=link["gain"] && continue
+            mb_goal_cue_stats!(map)
+            links[key]=link
+        end
+    end
     matches=isempty(shapes) ? nothing : mb_outbound_matches(map,goal,H,now)
     context=ground ? mb_search_frontier_context(map,goal,nothing,move,now) : nothing
     frontier=context===nothing ? nothing : D()
