@@ -35,6 +35,7 @@ include("perception/island_branch.jl")
 include("learning/surface_exposure.jl")
 include("world/binding.jl")
 include("world/fibers.jl")
+include("world/deer_resources.jl")
 include("simulation/policies.jl")
 export run_integrated, lw_day, StatelessPolicy, StatefulPolicy, step_policies!
 end

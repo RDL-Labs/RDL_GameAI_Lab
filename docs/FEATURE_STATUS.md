@@ -184,6 +184,10 @@
 
 既存の地図JSONでは scene.tree_visual_seed を指定すると、既存の world_id・kind・food_index から樹木情報を復元する。MBの tree_visible_ticks は木が視線に入った観測tick数（複数本でも1）。`julia --project=. experiments/world_features/prepare_tree_run.jl 新規出力先` で共有竿版4人10日の入力とソースを準備する。準備成功は本実験の完了を意味しない。
 
+### 鹿に似た島の獣の資源（設計用）
+
+[素材・操作・用途の関係](design/LW_Craft_Network_Plan_20261213.md#deer-resources)を [LW.craft_uses / craft_sources](../src/lw/world/deer_resources.jl) で双方向に照会できる。火の関係も参照する。[局所検査](../experiments/craft/deer_resource_checks.jl)は条件付きの到達可能性まで。個体MB・教官の実演、落ち角や死体の生成、解体・加工・在庫・摂食、鹿の全動・群れ近似には未接続。
+
 ### 食品の概念ネットワーク（段階A・B、局所）
 
 2026-12-26。実演中に使う副材料を提示した場合、[craft_observe!](../src/lw/learning/craft_observation.jl) が本人の加工MBに観測の出典と外見を記録する。[craft_requirements](../src/lw/decision/craft_requirements.jl) で欲しい完成品から１工程をたどり、未習得・観測不足・手元の材料不足・設備不足を区別する。[試食と実演の比較](design/LW_Craft_Network_Plan_20261213.md#food-concept-a)はドングリ加工、焼き魚、塩焼き。教材・注視・目標は局所試験で指定。通常の研修・食事・取引からの呼び出しはない。
