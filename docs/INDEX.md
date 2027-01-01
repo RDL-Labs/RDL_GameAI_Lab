@@ -455,6 +455,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [四軒村の4人がドングリ採取を学んだ後の1日。GPUでの足元観測と生活中の採取・帰還・入庫](../experiments/island_lw/village_rgbd/README.md#acorn-day)
 - [四軒村で木・岩・家の位置関係をひとまとまりのMBとして照合する。初日散策の記憶、取引5配置、村外32視点と一部を隠した対照](../experiments/island_lw/village_rgbd/README.md#trade-place)
 - [四軒村の遠方探索。季節島を192 LW四方に拡張し、近場の在庫を変えて探索・村の認識・帰還・入庫を比較](../experiments/island_lw/village_rgbd/README.md#far-field)
+- [遠方探索でBが止まった1,093秒。空の採取木の画像と身体の通行判定、候補生成と親・手段のH](../experiments/island_lw/village_rgbd/README.md#far-b)
 - [四軒村を住人の目線で見る。正面と足元の切り替え](../gui-p5/village/README.md#pov)
 - [四軒村のGPU試行を実行中に観察する。発見時の吹き出しと行動記録の照合](../gui-p5/village/README.md#live)
 - [四軒村の記録を3Dで見る。採取・荷下ろしの動作と、在宅・就寝時の窓明かり](../gui-p5/village/README.md#harvest)

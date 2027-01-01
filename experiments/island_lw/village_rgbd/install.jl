@@ -132,6 +132,7 @@ $anchor""")
         swap(anchor,"""(rgbd_on && approaching_food && Main.FOOD_NECK_STEERING ?
                     Main.food_step! : steer_structure!)(plan,goal,lateral_views[a],structure_state,w,a,yaw,""")
     end
+    isdefined(Main,:install_far_decision_audit!) && Main.install_far_decision_audit!(swap)
     write(day,code)
     entry=joinpath(source,"configured_paths/house_entry.jl")
     code=replace(read(entry,String),"\r\n"=>"\n")

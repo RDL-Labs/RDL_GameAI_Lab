@@ -1,0 +1,530 @@
+{
+  "actor": "npc_b",
+  "last": 1093,
+  "site": 494,
+  "plant": {
+    "x": -25,
+    "z": 27,
+    "appearance": "brown_capped_ovoid",
+    "stock": 0,
+    "far": 0
+  },
+  "matched_seconds": 3600,
+  "position": [
+    -24.854596874867774,
+    26.92530757338364
+  ],
+  "separation": 0.16346567649527535,
+  "time_steps": 2507,
+  "entry": {
+    "stem_angle": -115.4788924795605,
+    "turn": -112.5,
+    "selected": {
+      "method": "step_-90",
+      "action": "walk",
+      "priority": 2.1695457516767966,
+      "node_H": 0,
+      "forecast_H": null,
+      "threshold": 2,
+      "learned": 0,
+      "penalty": 0,
+      "prior": -0.3029728357869083,
+      "score": 1.8665729158898883,
+      "probability": 0.05546564925039936
+    },
+    "result": {
+      "source": "op:1092000000:npc_b",
+      "method": "step_-90",
+      "H_before": 0,
+      "H_after": 0,
+      "goal_H_before": 6,
+      "goal_H_after": 6.0078125,
+      "goal_H_increment": 0.0078125,
+      "method_forecast": null,
+      "goal_forecast": [
+        0.0078125,
+        0
+      ],
+      "failed": false
+    }
+  },
+  "first_options": [
+    {
+      "method": "survey",
+      "action": "scan",
+      "priority": 0.976266601655151,
+      "node_H": 0,
+      "forecast_H": null,
+      "threshold": 2,
+      "learned": 0,
+      "penalty": 0,
+      "prior": 0,
+      "score": 0.976266601655151,
+      "probability": 0.2811506800466139
+    },
+    {
+      "method": "rest",
+      "action": "rest",
+      "priority": 0.23727973012309378,
+      "node_H": 0,
+      "forecast_H": null,
+      "threshold": 2,
+      "learned": 0,
+      "penalty": 0,
+      "prior": 0,
+      "score": 0.23727973012309378,
+      "probability": 0.1342768726411095
+    },
+    {
+      "method": "cue:shape:brown:0",
+      "action": "scan",
+      "priority": 0.5962666016551511,
+      "node_H": 0,
+      "forecast_H": null,
+      "threshold": 2,
+      "learned": 0,
+      "penalty": 0,
+      "prior": 0,
+      "score": 0.5962666016551511,
+      "probability": 0.1922681002576896
+    },
+    {
+      "method": "cue:sky:brown:0",
+      "action": "scan",
+      "priority": 0.6162666016551511,
+      "node_H": 0,
+      "forecast_H": null,
+      "threshold": 2,
+      "learned": 0,
+      "penalty": 0,
+      "prior": 0,
+      "score": 0.6162666016551511,
+      "probability": 0.19615217352729356
+    },
+    {
+      "method": "cue:surface:obstacle:0",
+      "action": "scan",
+      "priority": 0.6162666016551511,
+      "node_H": 0,
+      "forecast_H": null,
+      "threshold": 2,
+      "learned": 0,
+      "penalty": 0,
+      "prior": 0,
+      "score": 0.6162666016551511,
+      "probability": 0.19615217352729356
+    }
+  ],
+  "switches": [
+    {
+      "sec": 1093,
+      "family": "food",
+      "food_H": 6.0078125,
+      "home_H": 0,
+      "active_H": 6.0078125,
+      "arrival_H": null
+    },
+    {
+      "sec": 3140,
+      "family": "home",
+      "food_H": 22,
+      "home_H": 0,
+      "active_H": null,
+      "arrival_H": 0
+    },
+    {
+      "sec": 3268,
+      "family": "food",
+      "food_H": 22,
+      "home_H": 0,
+      "active_H": 22,
+      "arrival_H": null
+    }
+  ],
+  "byFamily": {
+    "food": {
+      "first": 1093,
+      "last": 3599,
+      "max_node_H": 0,
+      "max_forecast_H": 0,
+      "max_penalty": 0
+    },
+    "home": {
+      "first": 3140,
+      "last": 3267,
+      "max_node_H": 0,
+      "max_forecast_H": 2.2666666666666666,
+      "max_penalty": 1.1333333333333333
+    }
+  },
+  "checkpoints": [
+    {
+      "sec": 1200,
+      "family": "food",
+      "food_H": 6.84375,
+      "home_H": 0,
+      "active_H": 6.84375,
+      "arrival_H": null
+    },
+    {
+      "sec": 1800,
+      "family": "food",
+      "food_H": 11.53125,
+      "home_H": 0,
+      "active_H": 11.53125,
+      "arrival_H": null
+    },
+    {
+      "sec": 2400,
+      "family": "food",
+      "food_H": 16.21875,
+      "home_H": 0,
+      "active_H": 16.21875,
+      "arrival_H": null
+    },
+    {
+      "sec": 3000,
+      "family": "food",
+      "food_H": 20.90625,
+      "home_H": 0,
+      "active_H": 20.90625,
+      "arrival_H": null
+    },
+    {
+      "sec": 3267,
+      "family": "home",
+      "food_H": 22,
+      "home_H": 0,
+      "active_H": 0,
+      "arrival_H": 2.2666666666666666
+    },
+    {
+      "sec": 3599,
+      "family": "food",
+      "food_H": 24.5859375,
+      "home_H": 0,
+      "active_H": 24.5859375,
+      "arrival_H": null
+    }
+  ],
+  "before": [
+    {
+      "sec": 1089,
+      "distance": 0.6223410763404971,
+      "heading": 95.3516688225227,
+      "width": 128,
+      "open": 3,
+      "physical": 5,
+      "generated_steps": 3,
+      "options": 37,
+      "mobile": 12,
+      "P_move": 0.9681098862275979,
+      "P_scan": 0.030920176310458014,
+      "P_rest": 0.0009699374619448946,
+      "food_H": 5.9765625,
+      "home_H": 0,
+      "active_H": 5.9765625,
+      "family": "food",
+      "chosen": "cue:arrangement:sky-brown/sky-brown/4:-4",
+      "method": "cue:arrangement:sky-brown/sky-brown/4:-4",
+      "action": "scan",
+      "rule": null
+    },
+    {
+      "sec": 1090,
+      "distance": 0.6223410763404971,
+      "heading": 50.3516688225227,
+      "width": 128,
+      "open": 3,
+      "physical": 5,
+      "generated_steps": 3,
+      "options": 33,
+      "mobile": 11,
+      "P_move": 0.7943777741584471,
+      "P_scan": 0.19788125728215078,
+      "P_rest": 0.007740968559400722,
+      "food_H": 5.984375,
+      "home_H": 0,
+      "active_H": 5.984375,
+      "family": "food",
+      "chosen": "cue:surface:grass:6",
+      "method": "cue:surface:grass:6",
+      "action": "scan",
+      "rule": null
+    },
+    {
+      "sec": 1091,
+      "distance": 0.6223410763404971,
+      "heading": 95.3516688225227,
+      "width": 128,
+      "open": 3,
+      "physical": 5,
+      "generated_steps": 3,
+      "options": 37,
+      "mobile": 12,
+      "P_move": 0.9722684291231007,
+      "P_scan": 0.02675750865185122,
+      "P_rest": 0.0009740622250492488,
+      "food_H": 5.9921875,
+      "home_H": 0,
+      "active_H": 5.9921875,
+      "family": "food",
+      "chosen": "step_-45",
+      "method": "step_-45",
+      "action": "walk",
+      "rule": null
+    },
+    {
+      "sec": 1092,
+      "distance": 0.6492853781708788,
+      "heading": 61.6016688225227,
+      "width": 128,
+      "open": 4,
+      "physical": 5,
+      "generated_steps": 4,
+      "options": 27,
+      "mobile": 11,
+      "P_move": 0.7470327106646986,
+      "P_scan": 0.242091999877052,
+      "P_rest": 0.010875289458250248,
+      "food_H": 6,
+      "home_H": 0,
+      "active_H": 6,
+      "family": "food",
+      "chosen": "step_-90",
+      "method": "step_-90",
+      "action": "walk",
+      "rule": null
+    },
+    {
+      "sec": 1093,
+      "distance": 0.16346567649527535,
+      "heading": -50.8983311774773,
+      "width": 64,
+      "open": 0,
+      "physical": 5,
+      "generated_steps": 0,
+      "options": 5,
+      "mobile": 0,
+      "P_move": 0,
+      "P_scan": 0.8657231273588906,
+      "P_rest": 0.1342768726411095,
+      "food_H": 6.0078125,
+      "home_H": 0,
+      "active_H": 6.0078125,
+      "family": "food",
+      "chosen": "survey",
+      "method": "survey",
+      "action": "scan",
+      "rule": null
+    },
+    {
+      "sec": 1094,
+      "distance": 0.16346567649527535,
+      "heading": 39.1016688225227,
+      "width": 64,
+      "open": 0,
+      "physical": 5,
+      "generated_steps": 0,
+      "options": 5,
+      "mobile": 0,
+      "P_move": 0,
+      "P_scan": 0.8604297829780072,
+      "P_rest": 0.1395702170219928,
+      "food_H": 6.015625,
+      "home_H": 0,
+      "active_H": 6.015625,
+      "family": "food",
+      "chosen": "cue:surface:obstacle:1",
+      "method": "cue:surface:obstacle:1",
+      "action": "scan",
+      "rule": null
+    },
+    {
+      "sec": 1095,
+      "distance": 0.16346567649527535,
+      "heading": 54.1016688225227,
+      "width": 128,
+      "open": 0,
+      "physical": 5,
+      "generated_steps": 0,
+      "options": 5,
+      "mobile": 0,
+      "P_move": 0,
+      "P_scan": 0.855856139139266,
+      "P_rest": 0.14414386086073386,
+      "food_H": 6.0234375,
+      "home_H": 0,
+      "active_H": 6.0234375,
+      "family": "food",
+      "chosen": "cue:surface:obstacle:1",
+      "method": "cue:surface:obstacle:1",
+      "action": "scan",
+      "rule": null
+    },
+    {
+      "sec": 1096,
+      "distance": 0.16346567649527535,
+      "heading": 72.07312996976412,
+      "width": 128,
+      "open": 0,
+      "physical": 5,
+      "generated_steps": 0,
+      "options": 5,
+      "mobile": 0,
+      "P_move": 0,
+      "P_scan": 0.852527493953013,
+      "P_rest": 0.14747250604698706,
+      "food_H": 6.03125,
+      "home_H": 0,
+      "active_H": 6.03125,
+      "family": "food",
+      "chosen": "rest",
+      "method": "rest",
+      "action": "rest",
+      "rule": null
+    }
+  ],
+  "actions": {
+    "scan": 1844,
+    "rest": 663
+  },
+  "methods": {
+    "survey": 517,
+    "cue:surface:obstacle:1": 44,
+    "rest": 663,
+    "cue:shape:brown:0": 501,
+    "cue:sky:brown:0": 426,
+    "cue:surface:obstacle:-1": 43,
+    "cue:surface:obstacle:0": 231,
+    "goal_arrival:home": 82
+  },
+  "rules": {
+    "none": 2507
+  },
+  "capacity": {
+    "active": 2507
+  },
+  "triggered": 0,
+  "choices": 2507,
+  "non_draw": {},
+  "replaced": 0,
+  "motion_available": 0,
+  "motor_costs": 0,
+  "directions": 12535,
+  "physical_step": 12535,
+  "physical_probe": 12535,
+  "body_performs": 12535,
+  "image_open": 0,
+  "widths": {
+    "64": 644,
+    "128": 1863
+  },
+  "clearance": [
+    -0.1988344228236061,
+    -0.18958688020568365
+  ],
+  "families": {
+    "food": 2379,
+    "home": 128
+  },
+  "food_H": [
+    6.0078125,
+    24.5859375
+  ],
+  "home_H": [
+    0,
+    0
+  ],
+  "options": {
+    "survey,rest,cue:shape:brown:0,cue:sky:brown:0,cue:surface:obstacle:0": 1266,
+    "survey,rest,cue:shape:brown:0,cue:sky:brown:0,cue:surface:obstacle:1": 516,
+    "survey,rest,cue:shape:brown:0,cue:sky:brown:0,cue:surface:obstacle:-1": 576,
+    "survey,rest,cue:shape:brown:0,cue:sky:brown:0,cue:surface:obstacle:2": 15,
+    "survey,rest,cue:shape:brown:0,cue:sky:brown:0,cue:surface:obstacle:-2": 6,
+    "survey,rest,goal_arrival:home": 128
+  },
+  "mean_mass": {
+    "scan": 0.7485366067744751,
+    "rest": 0.2514633932255251
+  },
+  "ablations": [
+    {
+      "sec": 1091,
+      "before": 3,
+      "after": 4,
+      "stem_pixels": 3636,
+      "pixels": 16384
+    },
+    {
+      "sec": 1092,
+      "before": 4,
+      "after": 4,
+      "stem_pixels": 1692,
+      "pixels": 16384
+    },
+    {
+      "sec": 1093,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 4096,
+      "pixels": 4096
+    },
+    {
+      "sec": 1094,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 4096,
+      "pixels": 4096
+    },
+    {
+      "sec": 1095,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 16384,
+      "pixels": 16384
+    },
+    {
+      "sec": 1096,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 16384,
+      "pixels": 16384
+    },
+    {
+      "sec": 1200,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 16384,
+      "pixels": 16384
+    },
+    {
+      "sec": 1800,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 16384,
+      "pixels": 16384
+    },
+    {
+      "sec": 2400,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 4096,
+      "pixels": 4096
+    },
+    {
+      "sec": 3000,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 16384,
+      "pixels": 16384
+    },
+    {
+      "sec": 3599,
+      "before": 0,
+      "after": 5,
+      "stem_pixels": 4096,
+      "pixels": 4096
+    }
+  ]
+}
