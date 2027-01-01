@@ -443,6 +443,11 @@ function configured_camp_trade_approach(state,home,position,yaw,rows;sight=nothi
     # 既存camp_trade_callsの暫定集合経路。初期既知の中心への接近を残し、
     # 中心付近では実観測の相手へ接近する。未観測相手の真の座標は参照しない。
     # 将来は共通の人物目標MBへ置換。距離/接触の世界条件は変更しない。
+    camp_trade_approach_from_bearing(state,forward,right,distance,rows;sight,look)
+end
+
+# The local RGB-D experiment supplies a perceived vector instead of a world pose.
+function camp_trade_approach_from_bearing(state,forward,right,distance,rows;sight=nothing,look=nothing)
     method="camp_trade_meeting"
     if distance<=CAMP_TRADE_NEAR
         peer=camp_trade_peer(state,sight)

@@ -12,7 +12,7 @@ function observe_home_distance!(s,home)
         s["cooldown"]=120;s["unresolved"]=0
     end
 end
-function home_distance_profile!(s,receipt)
+function home_distance_advance!(s,receipt)
     if s["known"] && receipt!==nothing && s["receipt"]!=receipt["operation"]
         f=s["forward"]-receipt["forward"];r=s["right"]-receipt["right"]
         turn=mod(Float64(receipt["yaw"])+180,360)-180
@@ -21,6 +21,9 @@ function home_distance_profile!(s,receipt)
         s["uncertainty"]+=.02hypot(receipt["forward"],receipt["right"])+.0005abs(turn)+.0001
         s["receipt"]=receipt["operation"]
     end
+end
+function home_distance_profile!(s,receipt)
+    home_distance_advance!(s,receipt)
     s["cooldown"]=max(0,s["cooldown"]-1)
     if s["checking"] && s["check_remaining"]==0
         s["checking"]=false;s["unresolved"]+=1

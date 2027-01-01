@@ -1,5 +1,5 @@
 # A/B encounter in the four-house geometry. No day scheduler, food search
-# or forced offer. The only visual evidence is the current RGB-D pair.
+# or forced offer. The optional visit also uses the owner's RGB-D images.
 using JSON3, SHA, Test
 include("../four_actors.jl")
 include("camera.jl")
@@ -10,6 +10,7 @@ const PairIds=LW.IDS[1:2]
 const SecondUs=1_000_000
 const TrialTicks=12
 const PairSeed=2
+include("camp_place.jl")
 
 function pair_world(scene,geometry)
     village=LW.island_village(merge(scene,(village_geometry=geometry,)),"four_houses")
@@ -100,9 +101,9 @@ function pair_control_pixels(picture,peer)
     colors
 end
 
-function pair_capture(mesh,f,a,now,focus)
+function pair_capture(mesh,f,a,now,focus,owner)
     (;w,yaw,states)=f
-    (;obs,sight)=pair_picture(mesh,f,a,now)
+    (;obs,sight,images)=pair_picture(mesh,f,a,now)
     move=PairEyes.movement((;obs,visible=Any[],coverage="complete"),w,a,yaw[a],p->1.,p->1.,false)
     camp=PairEyes.camp(obs)
     # Preserve the ordinary forward image for obstacles and the hearth.
@@ -117,8 +118,9 @@ function pair_capture(mesh,f,a,now,focus)
         peer===nothing || push!(sight["peers"],peer)
     end
     home_seen=camp!==nothing && camp["distance"]<=LW.CAMP_TRADE_NEAR
-    home_held=focus && LW.camp_trade_place!(states[a],camp) && !home_seen
-    (;obs,sight,rows=move["energy"]["rows"],camp,home_seen,home_held,tracking,camera_neck,look)
+    place=owner===nothing ? nothing : place_observe!(owner,camp,place_patches(((images,0.),)))
+    home_held=focus && owner===nothing && LW.camp_trade_place!(states[a],camp) && !home_seen
+    (;obs,sight,rows=move["energy"]["rows"],camp,home_seen,home_held,tracking,camera_neck,look,place)
 end
 
 # Observe the *announced meeting partner* only. A call heard from behind
@@ -136,9 +138,18 @@ end
 function pair_plan(f,a,obs,now,day_us,at_home)
     (;states,maps,w,foods,home,yaw,relations,items)=f
     state=states[a]
+    # Hearing one's name and recognising a peer don't require knowing
+    # whether one is inside. No position estimate is created by a call.
     plan=LW.configured_meeting_call_local(state,relations[a],obs.sight,yaw[a],now,day_us)
     plan===nothing || return plan
-    plan=LW.configured_camp_trade_approach(state,home,w.positions[a],yaw[a],obs.rows;sight=obs.sight,look=obs.look)
+    obs.place!==nothing && obs.place.record.state!="inside" && return nothing
+    if obs.place===nothing
+        plan=LW.configured_camp_trade_approach(state,home,w.positions[a],yaw[a],obs.rows;sight=obs.sight,look=obs.look)
+    elseif LW.configured_camp_trade_state!(state)["meeting"]!==nothing && obs.place.bearing!==nothing
+        direction=sign(obs.place.bearing)*obs.place.record.distance
+        plan=LW.camp_trade_approach_from_bearing(state,imag(direction),real(direction),obs.place.record.distance,
+            obs.rows;sight=obs.sight,look=obs.look)
+    end
     if plan!==nothing
         if plan["action"]=="walk"
             target=plan["camp_trade_target"]
@@ -198,10 +209,17 @@ function pair_execute!(f,a,plan,now)
         give=get(plan,"give_food",empty_food),want=get(plan,"want_food",empty_food))
 end
 
-function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=true,require_home=true,focus=false)
+function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=true,require_home=true,focus=false,
+                    place_mode=nothing,memories=nothing)
     f=pair_start(world,home,roster,case,seed)
     (;w,states,maps,foods,yaw)=f
     a,b=PairIds
+    if place_mode!==nothing
+        @assert focus && require_home
+        for id in PairIds
+            maps[id]["camp_place"]=(memory=memories===nothing ? nothing : deepcopy(memories[id]),motion=LW.home_distance_state())
+        end
+    end
     center=(w.positions[a].+w.positions[b])./2
     frames=NamedTuple[]
     stock0=pair_stock(f)
@@ -212,11 +230,12 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
         w.seconds=tick
         tick>0 && LW.configured_camp_trade_tick!(states,maps,w,foods,nothing,nothing,now,
             in_camp,id->false,id->false;items=f.items)
-        observed=Dict(id=>pair_capture(mesh,f,id,now,focus) for id in PairIds)
-        at_home=id->!require_home || observed[id].home_seen || observed[id].home_held
+        observed=Dict(id=>pair_capture(mesh,f,id,now,focus,get(maps[id],"camp_place",nothing)) for id in PairIds)
+        at_home=id->place_mode===nothing ? (!require_home || observed[id].home_seen || observed[id].home_held) :
+            observed[id].place.record.near
         if tick==0 && at_home(a)
             announcement=LW.configured_camp_trade_call!(states[a],maps[a],w.bodies[a],nothing,foods.personal[a],0,day_us)
-            focus && announcement!==nothing && LW.camp_trade_place!(states[a],observed[a].camp)
+            focus && place_mode===nothing && announcement!==nothing && LW.camp_trade_place!(states[a],observed[a].camp)
         end
         people=map(LW.IDS) do id
             sight=id in PairIds ? observed[id].sight : TradeD("peers"=>Any[])
@@ -235,13 +254,16 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
             in_front=id in PairIds && abs(pair_wrap(bearing-yaw[id]-camera.camera_neck))<=90
             pixels=persists && !in_front ? pair_control_pixels(control,other) : nothing
             extra=focus ? (;camera.home_held,camera.tracking,camera.camera_neck) : (;)
+            if place_mode!==nothing && id in PairIds
+                extra=(;extra...,place=camera.place.record)
+            end
             (;pos=w.positions[id],yaw=yaw[id],look...,visible,error_deg,persists,in_front,home_seen,pixels,extra...)
         end
         distance=pair_range(w)
         contact=LW.item_trade_contact(w,home,a,b)
         plans=Dict{String,Any}()
         for id in PairIds
-            plan=tick>0 && in_camp(id) ? pair_plan(f,id,observed[id],now,day_us,at_home(id)) : nothing
+            plan=tick>0 && (place_mode!==nothing || in_camp(id)) ? pair_plan(f,id,observed[id],now,day_us,at_home(id)) : nothing
             if at_home(id) && plan===nothing && LW.configured_camp_trade_busy(states[id])
                 if focus
                     plan=LW.configured_camp_trade_wait(states[id],observed[id].sight;look=observed[id].look)
@@ -263,6 +285,13 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
             for (i,id) in enumerate(PairIds)
                 p=actors[i]
                 LW.camp_trade_motion!(states[id],observed[id].sight,now,(p.endPos.-p.pos)...,p.yaw,p.endYaw)
+                if place_mode!==nothing
+                    # Convert the executed displacement to an egocentric receipt
+                    # here. No world pose or absolute heading goes into recall.
+                    dx,dz=p.endPos.-p.pos
+                    sn,cs=sincosd(p.yaw)
+                    place_move!(maps[id]["camp_place"],now,dx*cs-dz*sn,dx*sn+dz*cs,pair_wrap(p.endYaw-p.yaw))
+                end
             end
         end
         replied=LW.configured_camp_trade_state!(states[b])["replied"]
@@ -278,7 +307,7 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
     end
     request=announcement===nothing ? nothing : announcement["kind"]
     old=(;name=case.name,seed,center,stock0,request,wait_scan,require_home,frames)
-    focus ? (;old...,focus) : old
+    place_mode!==nothing ? (;old...,focus,place_mode) : focus ? (;old...,focus) : old
 end
 
 function check_pair(trial)
@@ -299,7 +328,7 @@ function check_pair(trial)
                 @test p.pos==prev.endPos && p.yaw==prev.endYaw
             end
             if p.action in ("offer","counter","accept","decline")
-                @test !trial.require_home || p.home_seen || get(p,:home_held,false)
+                @test hasproperty(p,:place) ? p.place.near : !trial.require_home || p.home_seen || get(p,:home_held,false)
             end
         end
         if any(p->p.status=="exchanged",frame.people)
@@ -311,6 +340,18 @@ function check_pair(trial)
         stock=frame.stock
     end
 end
+
+# 暫定固定。局所の見学あり条件だけ、取引前に一か所から正面と背面を撮る。
+# 位置と向きは描画専用。行動中の位置・向き・経路・会合状態は引き継がない。
+# 将来は各人の拠点見学で同時観測した景色に置換する。
+function pair_visit(world,mesh,home,id)
+    w=deepcopy(world.w)
+    w.positions[id]=home.+(0.,-1.)
+    shot=yaw->pair_picture(mesh,(;w,yaw=Dict(id=>yaw)),id,0)
+    place_learn(shot(0.),shot(180.))
+end
+
+include("camp_place_checks.jl")
 
 function main(input,geometry_file,mesh_file,out)
     base=JSON3.read(read(input))
@@ -329,19 +370,28 @@ function main(input,geometry_file,mesh_file,out)
            (name="fire",offsets=((-1.,0.),(1.,0.)),yaws=(90.,-90.))]
     println((;home,cases,seed=PairSeed,seconds_limit=TrialTicks,stock="A 8 grilled fish, B 8 fruit",
         opportunity="A, tick 0",names=true,meeting_name_calls=true,wait_scan=(true,false),open_stores=false,actors=PairIds,
-        require_home=(true,false),focus="plus 5 with place memory and gaze",collision="spacious",images="raised RGB-D CPU",panels=PairEyes.PANEL,width=last(PairEyes.WIDTHS)))
+        require_home=(true,false),focus="plus 5 with place memory and gaze",collision="spacious",images="raised RGB-D CPU",panels=PairEyes.PANEL,width=last(PairEyes.WIDTHS),
+        place="without / with pre-trade visit at (0,-1) facing 0 and 180, no retained pose",
+        name_check="independent of inferred place",optics=PLACE_OPTICS,
+        exterior="twice the subjective radius, 8 directions x facing inward/outward, clear positions only"))
     trials=NamedTuple[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan,require_home)
         for require_home in (true,false) for wait_scan in (true,false) for case in cases]
     append!(trials,[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan=false,focus=true) for case in cases])
+    memories=Dict(id=>pair_visit(world,mesh,home,id) for id in PairIds)
+    for place_mode in ("new","visited"),case in cases
+        push!(trials,pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan=false,focus=true,
+            place_mode,memories=place_mode=="new" ? nothing : memories))
+    end
     @testset "Trade poses, decision gates and transfers" begin
         foreach(check_pair,trials)
     end
+    controls=check_place(world,home,mesh,memories,trials)
     mkpath(out)
-    write(joinpath(out,"trade.json"),JSON3.write((;geometry_sha,layout=geometry.layout,home,trials)))
-    @assert length(trials)==length(cases)*5
+    write(joinpath(out,"trade.json"),JSON3.write((;geometry_sha,layout=geometry.layout,home,trials,controls)))
+    @assert length(trials)==length(cases)*7
     for trial in trials
         last_tick=last(trial.frames)
-        println(trial.name," focus=",get(trial,:focus,false)," home=",trial.require_home," scan=",trial.wait_scan," t=",last_tick.t,
+        println(trial.name," place=",get(trial,:place_mode,"previous")," focus=",get(trial,:focus,false)," home=",trial.require_home," scan=",trial.wait_scan," t=",last_tick.t,
                 " ",last_tick.stock[1]," distance=",round(last_tick.distance;digits=2))
     end
 end

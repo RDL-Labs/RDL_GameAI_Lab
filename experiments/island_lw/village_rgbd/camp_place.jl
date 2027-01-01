@@ -1,0 +1,140 @@
+# Local four-house probe. Inputs are the owner's forward RGB-D pair,
+# observed flame, and executed self-motion. Complex plane = right + i*forward.
+# Provisional visual scales in LW. Keep the village (visual near band)
+# separate from the smaller area for considering an exchange.
+const PLACE_OPTICS=(village=8., range=12., surface_min=.10, min_pixels=3, spread=.75)
+
+function place_patches(exposures)
+    # Pool the colours of compact surfaces, not object IDs. The same material
+    # spread over the whole forest is a poor reference. Exclude the detected
+    # flame and clothing so they cannot count again as stationary landmarks.
+    groups=Dict{UInt32,Tuple{Int,ComplexF64,Float64,Float64}}()
+    for (images,turn) in exposures
+        rotation=cispi(-turn/180)
+        for (side,image) in enumerate(images)
+            optics=PairEyes.OPTICS[size(image.depth,2)][side]
+            for i in eachindex(image.depth)
+                depth=image.depth[i]
+                depth>0 || continue
+                x,y,z,angle,_=optics[i]
+                (side==1 ? -90<=angle<0 : 0<=angle<=90) || continue
+                height=PairEyes.EYE+y*depth
+                height>PLACE_OPTICS.surface_min || continue
+                point=complex(x,z)*depth*rotation
+                abs(point)<=PLACE_OPTICS.range || continue
+                rgb=image.rgb[i]
+                PairEyes.appearance(rgb,height)==0 || continue
+                n,total,up,squares=get(groups,rgb,(0,0.0im,0.,0.))
+                groups[rgb]=(n+1,total+point,up+height,squares+abs2(point)+height^2)
+            end
+        end
+    end
+    patches=Dict{UInt32,Tuple{ComplexF64,Float64}}()
+    for (rgb,(n,total,up,squares)) in groups
+        n>=PLACE_OPTICS.min_pixels || continue
+        variance=squares/n-abs2(total/n)-(up/n)^2
+        variance<=PLACE_OPTICS.spread^2 && (patches[rgb]=(total/n,up/n))
+    end
+    patches
+end
+
+function place_learn(front,back)
+    flame=PairEyes.camp(front.obs)
+    flame===nothing && return nothing
+    # A second exposure after a half turn, without translation.
+    patches=place_patches(((front.images,0.),(back.images,180.)))
+    hearth=complex(flame["right"],flame["forward"])
+    Dict(rgb=>(point-hearth,h) for (rgb,(point,h)) in patches)
+end
+
+function place_recall(memory,visible)
+    memory===nothing && return nothing
+    # Each separated pair proposes a rotation. Its support is the consistency
+    # of ALL shared patches with a single offset, once per colour.
+    scale=PLACE_OPTICS.spread
+    common=sort!(collect(intersect(keys(visible),keys(memory))))
+    old=[memory[c][1] for c in common]
+    current=[visible[c][1] for c in common]
+    height_gap=[visible[c][2]-memory[c][2] for c in common]
+    best=nothing
+    for i in eachindex(common),j in 1:i-1
+        baseline=old[i]-old[j]
+        observed=current[i]-current[j]
+        min(abs(baseline),abs(observed))>2scale || continue
+        rotation=sign(observed/baseline)
+        offsets=current.-rotation.*old
+        center=(offsets[i]+offsets[j])/2
+        strength=map(eachindex(common)) do k
+            max(0.,1-(abs2(offsets[k]-center)+height_gap[k]^2)/scale^2)
+        end
+        strength[i]*strength[j]>0 || continue
+        support=sum(strength)
+        best!==nothing && best.support>=support && continue
+        estimate=sum(strength.*offsets)/support
+        best=(;support,estimate,matched=count(>(0),strength),width=scale/sqrt(support))
+    end
+    best
+end
+
+function place_boundary(sources,radius)
+    isempty(sources) && return (state="unknown",inside=0.,outside=0.)
+    inside=outside=total=0.
+    for cue in sources
+        delta=radius-abs(cue.point)
+        evidence=delta/hypot(delta,cue.width)
+        weight=1/cue.width^2
+        inside+=weight*max(0.,evidence)
+        outside+=weight*max(0.,-evidence)
+        total+=weight
+    end
+    inside/=total;outside/=total
+    # Neither missing support nor a tie is positive evidence for outside.
+    unknown=max(0.,1-inside-outside)
+    state=abs(inside-outside)<=unknown ? "unknown" : inside>outside ? "inside" : "outside"
+    (;state,inside,outside)
+end
+
+function place_observe!(owner,flame,visible)
+    motion=owner.motion
+    scene=place_recall(owner.memory,visible)
+    sources=NamedTuple{(:point,:width),Tuple{ComplexF64,Float64}}[]
+    # A fresh flame replaces the old bearing of the SAME flame. Recall and
+    # motion are never fed back as additional observations for learning.
+    if flame!==nothing
+        LW.observe_home_distance!(motion,flame)
+    end
+    # Use a remembered scene alone only during a gap. The same visual
+    # association in consecutive frames is not an independent second vote.
+    previous=nothing
+    if motion["known"] && (motion["anchors"]>0 || scene===nothing)
+        push!(sources,(point=complex(motion["right"],motion["forward"]),width=motion["uncertainty"]))
+        flame===nothing && (previous=abs(first(sources).point))
+    end
+    if scene!==nothing
+        push!(sources,(point=scene.estimate,width=scene.width))
+    end
+    village=place_boundary(sources,PLACE_OPTICS.village)
+    # Do not average opposite bearings into a fictitious nearby hearth.
+    weights=[1/c.width^2 for c in sources]
+    distance=isempty(sources) ? nothing : sum(weights[i]*abs(sources[i].point) for i in eachindex(sources))/sum(weights)
+    bearing=isempty(sources) ? nothing : sources[argmax(weights)].point
+    if motion["anchors"]==0 && scene!==nothing
+        # Retain a measured scene for self-motion, never an already fused posterior.
+        motion["known"]=true
+        motion["forward"]=imag(scene.estimate)
+        motion["right"]=real(scene.estimate)
+        motion["uncertainty"]=scene.width
+    end
+    near=village.state=="inside" && distance<=LW.CAMP_TRADE_NEAR
+    record=(;village...,near,distance,
+        flame=flame===nothing ? nothing : flame["distance"],
+        previous,
+        scene=scene===nothing ? nothing : abs(scene.estimate),
+        matched=scene===nothing ? 0 : scene.matched)
+    (;record,bearing)
+end
+
+function place_move!(owner,now,right,forward,turn)
+    receipt=TradeD("operation"=>now,"right"=>right,"forward"=>forward,"yaw"=>turn)
+    LW.home_distance_advance!(owner.motion,receipt)
+end
