@@ -8,6 +8,8 @@ const LESSON_NS=Ref(UInt64(0))
 const FOOT_NS=Ref(UInt64(0))
 # Opt-in for the central-vs-shifted comparison only.
 const ACORN_LOOK_AROUND=Ref(false)
+const ACORN_APPROACH=Ref(false)
+const ACORN_GOAL_REPLAY=Ref(false)
 
 function acorn_reset!()
     LESSON_NS[]=FOOT_NS[]=0
@@ -43,6 +45,7 @@ function grove_turn(point,angle)
     (r*cs+f*sn,f*cs-r*sn)
 end
 include("food_pursuit.jl")
+include("acorn_approach.jl")
 
 # Use overlapping panels as two estimates, not two disjoint lists of
 # centroids. Each estimate of a central stem can fall on the other side.
@@ -181,6 +184,7 @@ function acorn_visible!(frame,tracks,reading,heading;contact=GroveEye.ACORN_CONT
         if contact
             v["right"],v["forward"]=aim
             v["distance"]=grove_norm(aim)
+            ACORN_APPROACH[] && acorn_reach_estimate!(v)
         end
     end
     merge!(tracks.seen,ordinary)
@@ -201,6 +205,9 @@ end
 function acorn_focus!(ids,maps,positions,yaw,stock,now)
     for a in ids
         eye=ACORN_EYES[a]
+        if ACORN_APPROACH[] && acorn_refocus!(a,eye,maps[a],positions,yaw[a],stock,now)
+            continue
+        end
         reading=eye["reading"]
         look=acorn_interest!(eye,maps[a],yaw[a])
         if look!==nothing
@@ -262,8 +269,23 @@ function acorn_directions!(a,candidates)
     end
 end
 
+function acorn_decision!(a,sec,visible,returning,phase,arrival,approaching,plan,load)
+    for v in visible
+        v["appearance"]==GroveEye.APP[2] || continue
+        ref=v["ref"]
+        stride=get(plan,"food_stride",nothing)
+        row=(;sec,ref,load,phase,returning,approaching,probe=haskey(ACORN_EYES[a],"goal_probe"),
+            mode=arrival["mode"],target=arrival["target"],travel=get(v,"reach_seconds",nothing),
+            distance=v["distance"],remaining=max(0.,v["distance"]-LW.FOOD_PICKUP_REACH),
+            H=arrival["H"],action=plan["action"],method=get(plan,"method",nothing),
+            rule=get(plan,"configured_rule",nothing),stride)
+        push!(get!(()->NamedTuple[],ACORN_STATS[a],"decisions"),row)
+    end
+end
+
 function acorn_receipt!(a,map,plan,status,foods,sec)
     stats=ACORN_STATS[a]
+    plan["action"]=="pickup" && pop!(ACORN_EYES[a],"goal_probe",nothing)
     status=="picked_up" && pop!(ACORN_EYES[a],"fixation",nothing)
     if plan["action"]=="walk" && status=="performed" && get(plan,"grove_gain",0.)>0
         stats["approach_steps"]+=1

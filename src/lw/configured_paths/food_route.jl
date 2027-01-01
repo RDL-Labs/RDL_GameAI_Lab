@@ -58,7 +58,8 @@ function configured_food_stride!(plan,arrival,food,view,yaw,span,load,now;
     effort=1+RDLBody.BODY_ACTION.load_effort*load
     continuation=route===nothing ? nothing : local_point.(route["points"])
     choice=food_approach_choice(surface,target,radius,span,effort,pressure,rules,
-        FOOD_PICKUP_REACH,uncertainty,arrival["confidence"],bearing,continuation)
+        FOOD_PICKUP_REACH,uncertainty,arrival["confidence"],bearing,continuation;
+        price_reach=haskey(food,"reach_seconds"))
     choice===nothing && return false
     built=choice.kind!==:continue_route
     if built

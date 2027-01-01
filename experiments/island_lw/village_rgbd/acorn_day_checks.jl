@@ -187,6 +187,56 @@ end
     end
 end
 
+@testset "Reaching the nut depends on fresh evidence after each stride" begin
+    @test !ACORN_APPROACH[] && !ACORN_GOAL_REPLAY[]
+    ref=0
+    aim=(0.,1.892)
+    food=acorn_reach_estimate!(LW.D("ref"=>ref,"appearance"=>GroveEye.APP[2],
+        "forward"=>aim[2],"right"=>aim[1],"distance"=>grove_norm(aim)))
+    @test food["reach_seconds"]==2.
+    @test acorn_reach_estimate!(LW.D("distance"=>LW.FOOD_PICKUP_REACH))["reach_seconds"]==0.
+    @test !haskey(acorn_reach_estimate!(LW.D("distance"=>GroveEye.SURFACE_RANGE+1)),"reach_seconds")
+    @test LW.configured_near_food(false,food,Dict())===nothing
+    eye=LW.D("camera"=>(yaw=0.,),"delta"=>(0.,.5))
+    @test !configured_acorn_goal!(eye,"npc_d",354,[food],true)
+    @test !configured_acorn_goal!(eye,"npc_a",354,[food],true;enabled=true)
+    @test configured_acorn_goal!(eye,"npc_d",354,[food],true;enabled=true)
+    @test !configured_acorn_goal!(eye,"npc_d",355,[],true;enabled=true)
+    @test !configured_acorn_goal!(eye,"npc_d",356,[food],true;enabled=true)
+    arrival=LW.goal_arrival_state()
+    LW.goal_arrival_update!(arrival,food,ref,1.,0)
+    plan=LW.D("action"=>"walk","goal_arrival_target"=>ref,"question"=>"target_nearer")
+    view=(range=GroveEye.SURFACE_RANGE,surface=GroveEye.approach_surface())
+    @test LW.configured_food_stride!(plan,arrival,food,view,0.,.5,1,0)
+    @test plan["food_stride"].stop<=LW.FOOD_PICKUP_REACH
+    @test 0<plan["approach_span"]<=.5
+    @test grove_norm(aim.-arrival["food_route"]["expected"])<grove_norm(aim)
+    LW.configured_food_stride_result!(arrival,0,(0.,0.),"blocked",LW.D("energy"=>-.1))
+    @test arrival["food_route"]["trial"]["H"]>0 && arrival["H"]==0.
+    tracks=GroveEye.Tracks([(2,1.2,1.)],Dict(ref=>aim))
+    food_fixate!(eye,tracks,354,arrival["entries"],ref)
+    look=acorn_follow_request!(eye,arrival,355)
+    @test look.point==aim.-eye["delta"]
+    @test acorn_follow_request!(eye,arrival,355)===nothing
+    empty!(tracks.seen)
+    peer=LW.D("ref"=>1,"distance"=>3.)
+    frame=(visible=Any[peer],coverage="complete")
+    function photo(parts)
+        image=GroveCam.capture(GROVE_MESH,(0.,0.),look.yaw,parts;GROVE_FOVEA.width,
+            GROVE_FOVEA.hfov,look.down,eye=GroveEye.EYE,far=GroveEye.PANEL.far)
+        (;image,look.down,GROVE_FOVEA.hfov)
+    end
+    tree=grove_tree((0.,look.point[2]+.78);stock=1)
+    @test acorn_reobserve!(frame,tracks,look,photo(tree.bare),0.)===frame
+    @test isempty(tracks.seen)
+    shifted=merge(look,(point=(1.,look.point[2]),))
+    @test acorn_reobserve!(frame,tracks,shifted,photo(tree.crop),0.)===frame
+    updated=acorn_reobserve!(frame,tracks,look,photo(tree.crop),90.)
+    @test last(updated.visible)===peer
+    @test first(updated.visible)["ref"]==ref && first(updated.visible)["right"]<0
+    @test length(tracks.points)==1 && haskey(tracks.seen,ref)
+end
+
 @testset "Approach follows measured pixels past a turn or a stride" begin
     plant=GroveEye.plant_parts((x=0.,z=1.,appearance="red_berry_cluster"))
     balls=vcat(plant.bare,plant.crop)

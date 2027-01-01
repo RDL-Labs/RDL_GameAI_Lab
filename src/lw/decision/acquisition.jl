@@ -237,7 +237,10 @@ function acquisition_preview!(map,visible,loop,now;home=nothing,anxiety=0.,commi
   approach && !configured_food_observation(v) && continue
   method=get(v,"acquisition","pickup")
   !fishing_available && method=="fishing" && continue
-  travel=mb_travel_seconds(v["distance"])
+  # A measured local approach may already price travel up to arm's reach.
+  # Do not apply the long-range distance bands to the remaining gap twice.
+  travel=get(v,"reach_seconds",nothing)
+  travel===nothing && (travel=mb_travel_seconds(v["distance"]))
   work=get(v,"acquisition_seconds",1.)
   time_band=acquisition_time_forecast(map,method,v["ref"],travel+work)
   acquire=time_band["center_seconds"]

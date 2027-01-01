@@ -38,8 +38,9 @@ function nut_metrics(record)
     (;residents,record.stats,lesson=record.acorn.lesson_seconds,foot=record.acorn.foot_seconds)
 end
 
-function compare_nuts(source,out;fovea=false,look_around=false,reach=false)
-    fovea+look_around+reach<=1 || error("Choose one comparison")
+function compare_nuts(source,out;fovea=false,look_around=false,reach=false,approach=false)
+    fovea+look_around+reach+approach<=1 || error("Choose one comparison")
+    reach=reach || approach
     (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)=godot_inputs(source,out,out)
     base=JSON3.read(read(source))
     @assert all(iszero,base.scene.initial_inventory) && base.config.stores=="personal"
@@ -60,26 +61,33 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false)
             fixed="guided practice poses and demonstration; original house, delivery and rest settings",
             food_pursuit=FOOD_PURSUIT,neck=FOOD_NECK_STEERING,acorn=NUT_TRIAL,
             down=GROVE_OPTICS.down,hfov=GroveEye.PANEL.hfov,min_pixels=GROVE_OPTICS.min_pixels)
-        order=reach ? ("shift-warm","fruit-warm","shift","fruit") :
+        order=approach ? ("natural","goal","follow") :
+            reach ? ("shift-warm","fruit-warm","shift","fruit") :
             look_around ? ("center-warm","shift-warm","center-1","shift-1","shift-2","center-2") :
             fovea ? ("detail-warm","center-warm","detail-1","center-1","center-2","detail-2") :
             ("detail-warm","standard","detail")
         (fovea || look_around || reach) && (conditions=(;conditions...,fovea=GROVE_FOVEA,order))
         (look_around || reach) && (conditions=(;conditions...,look_cost=GROVE_LOOK_COST))
         reach && (conditions=(;conditions...,look_around=true,reach_lw=LW.FOOD_PICKUP_REACH,
-            fixed_pickup="near_food_work: selected food only; shift=site, fruit=observed nut"))
+            fixed_pickup="near_food_work: selected food only; shift=site, other=observed nut"))
+        approach && (conditions=(;conditions...,probe=ACORN_GOAL_CASE,
+            arms="natural: observed parent; goal: test food parent; follow: test food parent + reach and gaze",
+            fixed_goal="goal and follow only: while the observed nut remains in view, until pickup"))
         println(conditions)
         flush(stdout)
         scenery(out,base.scene)
         metrics=NamedTuple[]
         for label in order
-            GroveEye.ACORN_CONTACT[]=startswith(label,"fruit")
+            GroveEye.ACORN_CONTACT[]=approach || startswith(label,"fruit")
+            ACORN_APPROACH[]=approach && label!="goal"
+            ACORN_GOAL_REPLAY[]=approach && label!="natural"
             ACORN_LOOK_AROUND[]=reach || startswith(label,"shift")
             GROUND_WIDTH[]=reach || look_around || startswith(label,"center") ? GROVE_FOVEA.width :
                 label=="standard" ? NUT_TRIAL.standard : NUT_TRIAL.detail
             cfg=(;conditions...,foot_width=GROUND_WIDTH[])
             look_around && (cfg=(;cfg...,look_around=ACORN_LOOK_AROUND[]))
             reach && (cfg=(;cfg...,acorn_contact=GroveEye.ACORN_CONTACT[]))
+            approach && (cfg=(;cfg...,reach_approach=ACORN_APPROACH[],goal_replay=ACORN_GOAL_REPLAY[]))
             println("Starting ",label)
             flush(stdout)
             record=store_trial(base,geometry,backend,cfg,conditions.start,VILLAGE_SECONDS)
@@ -90,9 +98,10 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false)
             println(row)
             flush(stdout)
         end
-        name=reach ? "acorn-reach" : look_around ? "acorn-look-around" : fovea ? "acorn-fovea" : "acorn-rho"
+        name=approach ? "acorn-approach" : reach ? "acorn-reach" : look_around ? "acorn-look-around" : fovea ? "acorn-fovea" : "acorn-rho"
         write(joinpath(out,name*".json"),JSON3.write((;conditions,metrics)))
     finally
+        ACORN_APPROACH[]=ACORN_GOAL_REPLAY[]=false
         GroveEye.ACORN_CONTACT[]=false
         ACORN_LOOK_AROUND[]=false
         close(backend)
@@ -106,7 +115,7 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--fovea","--look-around","--reach"))
+    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--fovea","--look-around","--reach","--approach"))
     mode=length(ARGS)==3 ? ARGS[3] : ""
-    compare_nuts(ARGS[1],ARGS[2];fovea=mode=="--fovea",look_around=mode=="--look-around",reach=mode=="--reach")
+    compare_nuts(ARGS[1],ARGS[2];fovea=mode=="--fovea",look_around=mode=="--look-around",reach=mode=="--reach",approach=mode=="--approach")
 end

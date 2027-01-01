@@ -418,6 +418,34 @@ Julia 1.13.1、1スレッド、Intel Arc 140V。高ρで予行後、標準→高
 & $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/acorn_day_checks.jl
 ```
 
+<a id="acorn-approach"></a>
+## 実が手に届く位置まで接近する
+
+基準 `eef68303`。[Dの判断・移動・取得と入庫の記録](../../experiments/island_lw/village_rgbd/acorn_approach_result.json)。`-AcornApproach` の局所比較のみ。上の `-AcornReach` の実基準を全条件で使う。
+
+実の観測距離から手の届く1.25 LWを引き、残りの距離から歩行時間を見積もる。取得作業の時間は別に足す。直線上で手が届き始める位置と、観測の不確かさぶん内側の位置を、既存の直進・迂回・継続経路と一緒に[費用と取得見込みで比較](../../src/lw/decision/food_approach.jl)する。身体が通れそうかは本人の画像と深度から見積もる。移動が見込みを外れた場合には既存の経路試行のHが働く。
+
+接近を選んだ後は、直前の実の観測位置から実際の移動量を引き、[予測した方向を高ρで再撮影](../../experiments/island_lw/village_rgbd/acorn_approach.jl)する。幹と実の間隔が大きくても、視野に入った実と予測位置が誤差内で一致すれば元の観測番号を使える。再撮影で見えなければ通常の周辺確認に戻る。予測位置だけで取得しない。
+
+### Dの354秒目
+
+4人、島435日目、seed 20261009、Godot＋足元のOpenCL、前節と同じ初期条件から各600秒。3条件とも元の記録と353秒目までの行動列が一致し、354秒目の位置、頭の向き、足元の撮影条件も一致した。検査用に[親目的の切り替え](../../src/lw/configured_paths/acorn_lesson.jl)を使った2条件では、Dが実を視認した354秒目から、同じ対象を見失うか取得を試みるまで食料側の判断を使う。経路、歩数、取得成否は指定していない。
+
+| 条件 | 354〜356秒目 | 帰還 | 入庫 |
+|---|---|---:|---|
+| `natural` 新方式・本来の親目的 | 木苺を持ち、帰還の見回しを継続 | 406秒 | 427秒に木苺1個 |
+| `goal` 従来方式・採取目的を仮定 | 2歩後、周辺確認でも実を見失う | 413秒 | 432秒に木苺1個 |
+| `follow` 新方式・採取目的を仮定 | 2歩後、実を再確認して取得 | 408秒 | 429秒に木苺1個とドングリ1個 |
+
+`follow` の実までの距離は1.892 → 1.395 → 1.046 LW。最初の残り距離は0.642 LWで、余白を含めて0.497、0.349 LWと歩いた。355秒目は予測方向の撮影では検出できず、通常の周辺確認で再発見。356秒目は予測方向で再確認し、`near_food_work` が1回発動、357秒時点で所持2個。取得と入庫の操作番号が一致した。食料到着のHは3回とも0。今回の比較は見積もり・経路・追視をまとめて変更した1場面で、それぞれの寄与は分離していない。自発的に帰還を中断する仕組みは未導入。
+
+```powershell
+./godot/four-houses/compare.ps1 @trial -Output outputs/village-godot/acorn-approach-new -AcornApproach
+& $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/acorn_day_checks.jl
+& $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/food_route_checks.jl $trial.Source
+& $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/acquisition_phase_checks.jl
+```
+
 ## 地図を広げた場合の視覚処理
 
 基準 `c4d5faf4`。[同一視点での計測](../../experiments/island_lw/village_rgbd/godot_scale.jl)と[全測定値](../../experiments/island_lw/village_rgbd/godot_scale_result.json)。192 LW四方まで外周を広げても、この地形では時間差は反復のばらつきに収まった。別の村一つ分を画面外に置くと、Godotで約57％、OpenCLで約33％増えた。

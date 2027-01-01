@@ -132,6 +132,19 @@ $anchor""")
         swap(anchor,anchor*"""
 
                             family=="food" && target===nothing && Main.acorn_directions!(a,candidates)""")
+        anchor="# Only a food parent about to navigate needs an executable child."
+        swap(anchor,"""if rgbd_on && Main.ACORN_GOAL_REPLAY[] &&
+                Main.configured_acorn_goal!(Main.ACORN_EYES[a],a,sec,food_targets,
+                    plan===nothing && visible_approach && phase=="exploration";enabled=true)
+                returning=false
+            end
+            $anchor""")
+        anchor="if goal_arrival_enabled && haskey(food_arrival,\"food_route\") && !haskey(plan,\"food_stride\")"
+        swap(anchor,"""if rgbd_on && Main.VillageEyes.ACORN_CONTACT[] && goal_arrival_enabled
+                Main.acorn_decision!(a,sec,moves[a]["visible"],returning,phase,food_arrival,
+                    approaching_food,plan,w.inventory[a])
+            end
+            $anchor""")
         anchor="steer_structure!(plan,goal,lateral_views[a],structure_state,w,a,yaw,"
         swap(anchor,"""(rgbd_on && approaching_food && Main.FOOD_NECK_STEERING ?
                     Main.food_step! : steer_structure!)(plan,goal,lateral_views[a],structure_state,w,a,yaw,""")

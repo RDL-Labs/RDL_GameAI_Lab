@@ -290,6 +290,10 @@ point/show/?の役割、確認の便益・費用、文字を私的に生成す�
 
 四軒村の [`-AcornReach`](../../godot/four-houses/README.md#acorn-reach)（既定無効）の `fruit` 条件では、幹と落ちた実の位置のずれを避けるため、実の画素から得た方向・距離を使う。世界は実の位置、在庫、遮蔽を検査する。取得試行は `fruit.json` の `acorn.actors.<個体>.pickup_log` に時刻・観測距離・規則・結果を残す。規則が `near_food_work` の試行だけが固定の発動であり、学習成果に数えない。対照の `shift` は従来の判定。
 
+### 四軒村で採取を目的にした場合の対照（検査専用）
+
+[`-AcornApproach`](../../godot/four-houses/README.md#acorn-approach) の `natural` は親目的に介入しない。Dは354秒目に帰還を選んでおり、接近そのものの検査には [`configured_acorn_goal!`](../../src/lw/configured_paths/acorn_lesson.jl) を使う。`goal` と `follow` のみ、探索時間帯で上位の行動がない場合に、その時に見えた実の観測番号を保持して帰還から食料の判断に切り替える。見失い、取得試行、別行動の介入で終了。動作や経路は指定しない。両条件で `decisions[].probe` に実際の介入を記録。将来は帰還中の寄り道を本人が比較する仕組みに置き換える。これらの対照を自発的な目的変更として数えない。
+
 <a id="fixed-decision"></a>
 ## 固定行動を追加・有効化するときの必須ルール（2026-11-03）
 

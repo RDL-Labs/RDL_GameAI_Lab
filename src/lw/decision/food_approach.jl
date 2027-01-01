@@ -47,7 +47,7 @@ function food_projected_path(surface,points,radius,span,effort,rules)
 end
 
 function food_approach_choice(surface,target,radius,span,effort,pressure,rules,reach,
-                              uncertainty,confidence,bearing,remaining)
+                              uncertainty,confidence,bearing,remaining;price_reach=false)
     distance=approach_length(target)
     # A common score for each feasible end position. Retaining the current
     # chain on an unchanged score avoids restarting its time forecast.
@@ -59,6 +59,15 @@ function food_approach_choice(surface,target,radius,span,effort,pressure,rules,r
     end
     project(points)=food_projected_path(surface,points,radius,span,effort,rules)
     remaining===nothing || offer(:continue_route,project(remaining))
+    # Add the edge of the interaction area and a stop with room for the
+    # current measurement error. Both pay the same risk as any other path.
+    if price_reach && distance>reach
+        for margin in (0.,min(uncertainty,reach))
+            stop=target.*((distance-reach+margin)/distance)
+            offer(:straight,project([stop]))
+            iszero(uncertainty) && break
+        end
+    end
     # A cheap heading can win even with a complete detour on offer. Price
     # the remaining straight travel, including the first stride's risk.
     direct=atand(target...)

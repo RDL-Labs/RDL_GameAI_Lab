@@ -13,6 +13,19 @@ end
 phase_shell(ref, distance) = LW.D("ref"=>ref, "appearance"=>"ridged_shell",
     "forward"=>distance, "right"=>0., "distance"=>distance)
 
+@testset "An observed approach prices travel to reach and pickup work separately" begin
+    for (distance, travel) in ((1.892, 2.), (1.046, 0.))
+        actor_map, acquisition, food_loop = acquisition_phase_fixture()
+        nut = LW.D("ref"=>1, "appearance"=>"brown_capped_ovoid", "right"=>0.,
+            "forward"=>distance, "distance"=>distance, "reach_seconds"=>travel)
+        preview = LW.acquisition_preview!(actor_map, [nut], food_loop, 0;
+            rho="fine", visible_approach=true)
+        @test preview.estimate["travel_seconds"] == travel
+        @test preview.estimate["acquire_seconds"] ≈ travel + 1
+        @test acquisition["choice"] === nothing
+    end
+end
+
 @testset "Parent can estimate food and retain sightings without selecting a method" begin
     actor_map, acquisition, food_loop = acquisition_phase_fixture()
     food_rng = deepcopy(food_loop.rng)
