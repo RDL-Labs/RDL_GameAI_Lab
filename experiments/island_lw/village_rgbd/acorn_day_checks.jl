@@ -93,6 +93,111 @@ include("acorn_day.jl")
     @test acorn_report().actors[first(LW.IDS)]["practice_picks"]==1
 end
 
+@testset "Return detours from observed foods, without borrowing nut training" begin
+    @test !FOOD_DETOUR[]
+    a=last(LW.IDS)
+    p=(0.,0.)
+    body=LW.Body(10.,0.,100.,0.)
+    home=LW.D("right"=>0.,"forward"=>12.,"distance"=>12.)
+    view=(range=GroveEye.SURFACE_RANGE,surface=GroveEye.approach_surface())
+    decide(map,cues,t)=acorn_detour_plan!(a,map,LW.D("visible"=>cues,"food_route_view"=>view),
+        home,body,1,0.,t*GROVE_SECOND,t,nothing,nothing,nothing)
+    try
+        for k in (1,3,4)
+            FOOD_DETOUR[]=false
+            acorn_reset!()
+            ACORN_EYES[a]=LW.D()
+            ACORN_STATS[a]=LW.D()
+            map=LW.mb_map_state(a)
+            map["goal_arrival"]=LW.D(g=>LW.goal_arrival_state() for g in ("home","food"))
+            @test grove_relation(map)===nothing
+            # A small, separate CPU exposure. The camera reads only the balls.
+            appearance=GroveEye.APP[k]
+            kind=k==4 ? LW.RDLBody.RAW_SHELLFISH : LW.RDLBody.FRUIT_FOOD
+            site=(;x=0.,z=1.1,appearance,food_kind=kind,stock=1,renewable=false)
+            plant=GroveEye.plant_parts(site)
+            down=food_pitch(k,(site.x,site.z))
+            hfov=GroveEye.PANEL.hfov
+            photo=(;image=GroveCam.capture(GROVE_MESH,p,0.,vcat(plant.bare,plant.crop);
+                width=last(GroveEye.WIDTHS),hfov,down,eye=GroveEye.EYE,far=GroveEye.PANEL.far),down,hfov)
+            tracks=GroveEye.Tracks()
+            frame=GroveEye.edibles!(tracks,food_look_clusters(photo,k,0.),p,0.)
+            cue=first(frame.visible)
+            @test cue["appearance"]==appearance && cue["distance"]<=LW.FOOD_PICKUP_REACH
+            @test decide(map,[cue],0)===nothing
+            FOOD_DETOUR[]=true
+            @test decide(map,[merge(cue,LW.D("acquisition"=>"fishing"))],0)===nothing
+            @test decide(map,[merge(cue,LW.D("distance"=>view.range+1))],0)===nothing
+            far=merge(cue,LW.D("right"=>0.,"forward"=>1.5,"distance"=>1.5))
+            plan=decide(map,[far],1)
+            @test plan["food_detour"] && plan["action"]=="walk"
+            @test !haskey(far,"reach_seconds") && !haskey(cue,"reach_seconds")
+            plan["purpose_family"]="home"
+            acorn_detour_commit!(map,plan,home,GROVE_SECOND)
+            parent=map["parent_mb"]["active"]["home"]
+            LW.mb_parent_record!(map,plan,.2,GROVE_SECOND)
+            acorn_detour_step!(a,map,1,GROVE_SECOND,plan,"performed",.2)
+            pickup=decide(map,[cue],2)
+            @test pickup["action"]=="pickup" && pickup["food_ref"]==cue["ref"]
+            pickup["purpose_family"]="home"
+            acorn_detour_commit!(map,pickup,home,2GROVE_SECOND)
+            world=LW.world(true)
+            world.positions[a]=p
+            for id in LW.IDS
+                world.inventory[id]=0
+            end
+            stock=[1]
+            foods=LW.food_resources((typed_food=true,initial_inventory_kinds=[Int[] for _ in LW.IDS]),
+                world,[site],stock,0,Dict(id=>0 for id in LW.IDS))
+            scene=(;world,sites=[site],stock,foods)
+            aim=(point=tracks.seen[pickup["food_ref"]],)
+            @test grove_grasp!(scene,a,0.,aim)==1
+            @test grove_grasp!(scene,a,0.,aim)===nothing && stock==[0]
+            @test only(foods.inventory[a])==kind && world.inventory[a]==1
+            LW.mb_parent_record!(map,pickup,.1,2GROVE_SECOND)
+            acorn_detour_step!(a,map,2,2GROVE_SECOND,pickup,"picked_up",.1)
+            @test map["parent_mb"]["active"]["home"]===parent && parent["actions"]==2
+            @test map["parent_mb"]["successes"]==0 && parent["energy"]≈.3
+            @test only(ACORN_STATS[a]["detour_results"]).trial["status"]=="achieved"
+            ledger=map["acquisition"]
+            @test ledger["active"]===ledger["choice"]===nothing
+            @test ledger["methods"]["pickup"]["completed"]==1
+            @test ledger["sites"][LW.acquisition_key("pickup",cue["ref"])]["elapsed"]==2.
+            @test grove_relation(map)===nothing
+
+            # Fresh pixels can show a crop on its own low support. No body
+            # corridor to the support is needed once the hand is in range.
+            # A competing observation still participates, and site H alone
+            # can favor a different pickup or the direct return.
+            other=merge(cue,LW.D("ref"=>1,"appearance"=>GroveEye.APP[k==1 ? 4 : 1]))
+            nearby=LW.acquisition_key("pickup",cue["ref"])
+            rival=LW.acquisition_key("pickup",1)
+            ledger["sites"][rival]=LW.acquisition_episode(1.)
+            ledger["sites"][rival]["H"]=10.
+            push!(view.surface.low,(cue["right"]/2,cue["forward"]/2))
+            @test decide(map,[other,cue],3)["food_ref"]==cue["ref"]
+            @test last(ACORN_STATS[a]["detour_offers"]).chance>=.5
+            ledger["sites"][nearby]["H"]=10.
+            @test decide(map,[other,cue],3)===nothing
+            ledger["sites"][rival]["H"]=0.
+            miss=decide(map,[cue,other],3)
+            @test miss["food_ref"]==1
+            miss["purpose_family"]="home"
+            LW.mb_parent_record!(map,miss,.1,3GROVE_SECOND)
+            acorn_detour_step!(a,map,3,3GROVE_SECOND,miss,"not_found",.1)
+            @test ledger["sites"][rival]["status"]=="failed"
+            @test ledger["sites"][rival]["completed"]==0
+            @test ledger["sites"][nearby]["completed"]==ledger["methods"]["pickup"]["completed"]==1
+            @test ledger["methods"]["pickup"]["elapsed"]==3.
+            @test map["parent_mb"]["active"]["home"]===parent && parent["actions"]==3
+            empty!(view.surface.low)
+        end
+    finally
+        FOOD_DETOUR[]=false
+        acorn_reset!()
+    end
+end
+
 @testset "Hypotheses steer search but cannot authorize a pickup" begin
     a=first(LW.IDS)
     blank=LW.mb_map_state(a)

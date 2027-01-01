@@ -1,6 +1,21 @@
 # Opt-in four-house experiment. The direct return is the zero of incremental
 # utility. No world site, stock, goal override, actor or replay time in the bid.
 const ACORN_DETOUR=Ref(false)
+const FOOD_DETOUR=Ref(false)
+
+# Use the same local surface and reach for every hand-gathered food. The
+# ordinary observation belongs to the day driver: never modify it. Only a
+# measured loose nut (not a bark hypothesis) has its own reach estimate.
+function detour_cue(food,all_food)
+    LW.configured_food_observation(food) || return
+    appearance=get(food,"appearance",nothing)
+    appearance in GroveEye.APP || return
+    if appearance==GroveEye.APP[2]
+        return haskey(food,"reach_seconds") ? food : nothing
+    end
+    all_food && food["distance"]<=GroveEye.SURFACE_RANGE || return
+    acorn_reach_estimate!(copy(food))
+end
 
 function acorn_return_vector(map,home)
     if home===nothing
@@ -44,21 +59,28 @@ end
 
 function acorn_detour_offer(map,food,move,home,body,load,yaw,now,receipt,obstacles,structures,prior)
     ref=food["ref"]
-    relation=grove_relation(map)
-    relation===nothing && return
-    chance=LW.processing_relation_forecast(relation).probability
-    continuing=prior!==nothing && prior.ref==ref && prior.trial["last_us"]==now-GROVE_SECOND
+    appearance=food["appearance"]
+    nut=appearance==GroveEye.APP[2]
+    continuing=prior!==nothing && prior.ref==ref && prior.appearance==appearance &&
+        prior.trial["last_us"]==now-GROVE_SECOND
     # Speculation must not advance the parent's or a losing child's route.
     arrival=continuing ? deepcopy(prior.arrival) : LW.goal_arrival_state()
     continuing && LW.goal_arrival_advance!(arrival,receipt)
     LW.goal_arrival_update!(arrival,food,ref,1.,now)
     arrival["mode"]=="approach" || return
+    # Only the nut has demonstration evidence. For directly visible patches
+    # the approach field already includes observation confidence.
+    if nut
+        relation=grove_relation(map)
+        relation===nothing && return
+        technique=LW.processing_relation_forecast(relation).probability
+    end
     H=max(arrival["H"],continuing ? prior.trial["H"] : 0.)
     work=get(food,"acquisition_seconds",1.)
     # A camera track is not an index into the world's lost cargo table.
     plan=LW.configured_food_contact(food)
+    view=get(move,"food_route_view",nothing)
     if plan===nothing
-        view=get(move,"food_route_view",nothing)
         view===nothing && return
         span=LW.RDLBody.BODY_ACTION.walk_distance*(1-body.damage)*LW.body_mobility(body)
         plan=LW.D("action"=>"walk","method"=>"goal_arrival:food","goal_arrival_target"=>ref,
@@ -70,15 +92,24 @@ function acorn_detour_offer(map,food,move,home,body,load,yaw,now,receipt,obstacl
         stop=grove_turn(last(arrival["food_route"]["points"]),-yaw)
         extra=acorn_extra_work(acorn_return_vector(map,home),stop,stride.cost,span,work)
         duration=arrival["food_route"]["trial"]["forecast"]+work
-        chance*=stride.chance
+        chance=nut ? technique*stride.chance : stride.chance
         H=max(H,stride.pressure)
     else
         LW.configured_close_food_route!(arrival,"handed_off","pickup_attempt")
         extra=duration=work
+        if nut
+            chance=technique
+        else
+            # The crop itself is visible at this pose. A projected body-width
+            # corridor to its support would count the bush as an obstacle.
+            # The executor still tests actual reach, stock and occlusion.
+            chance=arrival["confidence"]*LW.food_reach_fit(food["distance"],
+                LW.FOOD_PICKUP_REACH,arrival["estimate"]["uncertainty"])
+        end
     end
     plan["food_detour"]=true
     field=acorn_detour_forecast(map,now,ref,extra,chance,H;home)
-    (;ref,plan,arrival,field,continuing,duration)
+    (;ref,appearance,distance=food["distance"],plan,arrival,field,continuing,duration)
 end
 
 function acorn_detour_close!(a,sec,status,reason)
@@ -87,15 +118,21 @@ function acorn_detour_close!(a,sec,status,reason)
     pop!(ACORN_EYES[a],"fixation",nothing)
     LW.configured_close_food_route!(child.arrival,"interrupted",reason)
     LW.action_trial_close!(child.trial,status,reason)
-    push!(get!(()->NamedTuple[],ACORN_STATS[a],"detour_results"),(;sec,child.ref,child.trial))
+    push!(get!(()->NamedTuple[],ACORN_STATS[a],"detour_results"),(;sec,child.ref,child.appearance,child.trial))
 end
 
 function acorn_detour_plan!(a,map,move,home,body,load,yaw,now,sec,receipt,obstacles,structures)
     eye=ACORN_EYES[a]
     prior=get(eye,"detour",nothing)
     offers=NamedTuple[]
-    for food in move["visible"]
-        haskey(food,"reach_seconds") && food["appearance"]==GroveEye.APP[2] || continue
+    for seen in move["visible"]
+        appearance=get(seen,"appearance",nothing)
+        if LW.configured_food_observation(seen) && appearance in GroveEye.APP
+            push!(get!(()->NamedTuple[],ACORN_STATS[a],"return_sightings"),
+                (;sec,appearance,ref=seen["ref"],distance=seen["distance"]))
+        end
+        food=detour_cue(seen,FOOD_DETOUR[])
+        food===nothing && continue
         offer=acorn_detour_offer(map,food,move,home,body,load,yaw,now,receipt,obstacles,structures,prior)
         offer===nothing || push!(offers,offer)
     end
@@ -103,7 +140,7 @@ function acorn_detour_plan!(a,map,move,home,body,load,yaw,now,sec,receipt,obstac
     best=LW.relational_best(o->o===nothing ? (expected=0.,) : o.field,(nothing,offers...)).candidate
     for o in offers
         push!(get!(()->NamedTuple[],ACORN_STATS[a],"detour_offers"),
-            (;sec,o.ref,load,selected=o===best,o.field...))
+            (;sec,o.ref,o.appearance,o.distance,load,selected=o===best,o.field...))
     end
     best===nothing && return nothing
     if best.continuing
@@ -112,7 +149,7 @@ function acorn_detour_plan!(a,map,move,home,body,load,yaw,now,sec,receipt,obstac
         acorn_detour_close!(a,sec,"interrupted","different_observation")
         trial=LW.action_trial(now,best.ref,"pickup",best.duration)
     end
-    eye["detour"]=(;best.ref,best.arrival,trial)
+    eye["detour"]=(;best.ref,best.appearance,best.arrival,trial)
     best.plan
 end
 
@@ -132,9 +169,21 @@ function acorn_detour_step!(a,map,sec,now,plan,status,energy)
     state=map["parent_mb"]
     parent=state["active"]["home"]
     push!(get!(()->NamedTuple[],ACORN_STATS[a],"detour_steps"),
-        (;sec,child.ref,action=plan["action"],status,family=plan["purpose_family"],parent=state["last_goal"],
+        (;sec,child.ref,child.appearance,action=plan["action"],status,family=plan["purpose_family"],parent=state["last_goal"],
             started=parent["started_us"],actions=parent["actions"],spent=parent["energy"]))
     if plan["action"]=="pickup"
-        acorn_detour_close!(a,sec,status=="picked_up" ? "achieved" : "failed",status)
+        picked=status=="picked_up"
+        acorn_detour_close!(a,sec,picked ? "achieved" : "failed",status)
+        if child.appearance!=GroveEye.APP[2]
+            # Home ticks bypass the normal food-parent receipt. Publish this
+            # child's effort and actual outcome once, without replacing that
+            # parent's choice or starting another operation. Nut receipts use
+            # their existing taught relation in acorn_receipt! instead.
+            ledger=map["acquisition"]
+            ledger["sequence"]+=1
+            result=merge(child.trial,LW.D("id"=>ledger["sequence"],"method"=>"pickup",
+                "key"=>LW.acquisition_key("pickup",child.ref),"sensitivity"=>map["sensitivity"]["delay"]))
+            LW.acquisition_publish!(ledger,result;achieved=picked)
+        end
     end
 end

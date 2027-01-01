@@ -25,7 +25,7 @@ end
 const FOOD_PICKUP_REACH=1.25 # LW, existing observed reach for harvesting
 # 暫定固定: configured_routine_actions (既定true)。食料目的で選択済みの対象が
 # 観測上手の届く範囲なら、最後の取得動作の再選択を省く。通常の帰還中は無効。
-# 四軒村 -AcornDetour のみ、帰還の子候補にも同じ間合いを提示し、直帰と比較する。
+# 四軒村 -AcornDetour / -FoodDetour では帰還の子候補にも同じ間合いを提示し、直帰と比較する。
 # targetの距離・参照と落とし物の参照のみ使用。在庫と遮蔽は世界が実行時に検査。
 # configured_rule=near_food_work。四軒村 -AcornReach (既定無効) は実までの
 # 観測距離と発動をacorn.actorsのpickup_logへ記録。将来は手伸ばしの見込みへ。

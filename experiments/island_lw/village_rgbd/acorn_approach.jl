@@ -44,18 +44,25 @@ end
 function acorn_refocus!(a,eye,map,positions,heading,stock,now)
     sec=now÷GROVE_SECOND
     arrival=haskey(eye,"detour") ? eye["detour"].arrival : map["goal_arrival"]["food"]
-    look=acorn_follow_request!(eye,arrival,sec)
+    tracks=GroveEye.TRACKS[a]
+    prior=get(eye,"fixation",nothing)
+    patch=haskey(eye,"detour") && prior!==nothing && prior.kind!=2
+    # Ordinary panels can usually see a berry, fruit or shell. Recheck a
+    # patch only after it leaves the panels and only against its own track.
+    look=patch ? food_look_request!(eye,tracks,arrival,sec,heading) :
+        acorn_follow_request!(eye,arrival,sec)
     look===nothing && return false
     start=time_ns()
     parts=GroveEye.visible_parts(GroveEye.PLANTS[],stock,positions,a)
     photo=acorn_floor_photo(GroveEye.BACKEND[],positions[a],look.yaw,parts,look.down)
-    tracks=GroveEye.TRACKS[a]
-    frame=acorn_reobserve!(GroveEye.CURRENT[a],tracks,look,photo,heading)
+    frame=patch ? food_look_merge!(GroveEye.CURRENT[a],tracks,photo,look,heading) :
+        acorn_reobserve!(GroveEye.CURRENT[a],tracks,look,photo,heading)
     GroveEye.CURRENT[a]=frame
     seen=get(tracks.seen,look.ref,nothing)
     hit=seen!==nothing
     check=(;sec,look.ref,look.yaw,look.down,width=size(photo.image.depth,2),hit,
-        predicted=grove_norm(look.point),observed=hit ? grove_norm(seen) : nothing)
+        predicted=grove_norm(patch ? prior.aim.-eye["delta"] : look.point),
+        observed=hit ? grove_norm(seen) : nothing)
     eye["camera"]=(;eye["camera"]...,recheck=check)
     push!(get!(()->NamedTuple[],ACORN_STATS[a],"rechecks"),check)
     FOOT_NS[]+=time_ns()-start

@@ -296,6 +296,8 @@ point/show/?の役割、確認の便益・費用、文字を私的に生成す�
 
 [`-AcornDetour`](../../godot/four-houses/README.md#acorn-detour) は両条件とも親目的の介入を無効にする。比較側では帰還の子として視認した実への寄り道を評価する。既存の `configured_routine_actions` が有効な場合に限り、[手の届く範囲での取得](../../src/lw/configured_paths/routine_actions.jl)を子の候補にも使う。1.25 LW以内でも直帰との比較に負ければ拾わない。見失った実の推定位置だけでは拾えない。記録は `detour_offers`、`detour_steps`、`detour_results`、`pickup_log`。通常LWの帰還には接続しない。
 
+[`-FoodDetour`](../../godot/four-houses/README.md#food-detour) は四軒村の局所比較専用で、既定は無効。上記の寄り道を木苺・果実・貝の視認にも適用する。既存の `near_food_work` は手が届く候補に取得動作を提示する。帰還中にそれを実行するかは直帰・他の寄り道との比較で決める。幹だけ、未観測の在庫、釣り場からは取得を起動しない。手の届く範囲で身体の通過幅を再要求せず、実際の距離・遮蔽・残量は実行側が検査する。教官の実演・実習と自宅の固定条件は比較間で共通。
+
 <a id="fixed-decision"></a>
 ## 固定行動を追加・有効化するときの必須ルール（2026-11-03）
 

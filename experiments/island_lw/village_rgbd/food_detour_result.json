@@ -1,0 +1,839 @@
+{
+  "baseline": "50dcb4af",
+  "day": 435,
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "seconds": 600,
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "julia": "1.13.1",
+    "threads": 1,
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "gpu": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "start": "return",
+    "deer": false,
+    "trade": false,
+    "food_routes": true,
+    "entry_routes": true,
+    "acorn_lesson": true,
+    "house_lesson_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "fixed": "guided practice poses and demonstration; original house, delivery and rest settings",
+    "food_pursuit": false,
+    "neck": false,
+    "acorn": {
+      "scale": 0.05,
+      "standard": 128,
+      "detail": 1536
+    },
+    "down": 52,
+    "hfov": 110,
+    "min_pixels": 6,
+    "fovea": {
+      "width": 768,
+      "hfov": 71.05928973336546,
+      "surround": 128
+    },
+    "order": [
+      "nuts-warm",
+      "all-warm",
+      "nuts-1",
+      "all-1",
+      "all-2",
+      "nuts-2"
+    ],
+    "look_cost": 0.05,
+    "look_around": true,
+    "reach_lw": 1.25,
+    "fixed_pickup": "near_food_work: observed nut or patch in reach, pending comparison and execution",
+    "goal_replay": false,
+    "reach_approach": true,
+    "arms": "nuts: return detours to observed nuts; all: all observed hand-gathered foods",
+    "foods": [
+      "red_berry_cluster",
+      "brown_capped_ovoid",
+      "red_round_fruit",
+      "ridged_shell"
+    ],
+    "local_range": 4.8,
+    "warmup_seconds": 600
+  },
+  "rows": [
+    {
+      "label": "nuts-1",
+      "seconds": 600,
+      "enabled": true,
+      "time": 16.2563241,
+      "gc": 0.4278673,
+      "alloc": 4651204270,
+      "compile": 0,
+      "frames": 785,
+      "panels": 1570,
+      "pixels": 4407296,
+      "dispatches": 430,
+      "render": 4.371232200000001,
+      "read": 0.41406810000000005,
+      "focus": 23,
+      "picks": 6,
+      "unloaded": 6,
+      "foot": 6.571338300000001,
+      "lesson": 1.3265174000000002
+    },
+    {
+      "label": "all-1",
+      "seconds": 600,
+      "enabled": true,
+      "time": 22.8239258,
+      "gc": 0.670181,
+      "alloc": 6409794833,
+      "compile": 0,
+      "frames": 1381,
+      "panels": 2762,
+      "pixels": 8015872,
+      "dispatches": 600,
+      "render": 7.0033422000000005,
+      "read": 0.830944,
+      "focus": 25,
+      "picks": 9,
+      "unloaded": 9,
+      "foot": 7.465556200000001,
+      "lesson": 1.4265533000000001
+    },
+    {
+      "label": "all-2",
+      "seconds": 600,
+      "enabled": true,
+      "time": 23.5767276,
+      "gc": 0.6897259,
+      "alloc": 6409828938,
+      "compile": 0,
+      "frames": 1381,
+      "panels": 2762,
+      "pixels": 8015872,
+      "dispatches": 600,
+      "render": 6.9423687,
+      "read": 0.958986,
+      "focus": 25,
+      "picks": 9,
+      "unloaded": 9,
+      "foot": 7.4552130000000005,
+      "lesson": 1.3834279
+    },
+    {
+      "label": "nuts-2",
+      "seconds": 600,
+      "enabled": true,
+      "time": 16.6044389,
+      "gc": 0.4740729,
+      "alloc": 4651143137,
+      "compile": 0,
+      "frames": 785,
+      "panels": 1570,
+      "pixels": 4407296,
+      "dispatches": 430,
+      "render": 4.3184975,
+      "read": 0.523939,
+      "focus": 23,
+      "picks": 6,
+      "unloaded": 6,
+      "foot": 6.3009957000000005,
+      "lesson": 1.3672916000000002
+    }
+  ],
+  "arms": {
+    "nuts": {
+      "match": {
+        "trial": true,
+        "people": true,
+        "receipts": true
+      },
+      "mean": 16.430381500000003,
+      "people": [
+        {
+          "actor": "npc_a",
+          "trips": [
+            {
+              "depart": 151,
+              "arrival": 282,
+              "load": 2
+            }
+          ],
+          "pickups": [
+            {
+              "t": 199,
+              "kind": "木苺",
+              "detour": false,
+              "op": "op:198000000:npc_a",
+              "stored": 303
+            },
+            {
+              "t": 209,
+              "kind": "木苺",
+              "detour": false,
+              "op": "op:208000000:npc_a",
+              "stored": 303
+            }
+          ],
+          "sightings": {
+            "red_berry_cluster": 2
+          },
+          "offers": 0,
+          "selected": 0,
+          "actions": {},
+          "outcome": {},
+          "active_frames": 191,
+          "walk": 178,
+          "nearest_center_lw_after_departure": 1.08136378684375,
+          "last_action": "inactive",
+          "home_deposits": [
+            {
+              "t": 303,
+              "house": "house:npc_a",
+              "refs": [
+                "op:198000000:npc_a",
+                "op:208000000:npc_a"
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "npc_b",
+          "trips": [
+            {
+              "depart": 30,
+              "arrival": 67,
+              "load": 1
+            }
+          ],
+          "pickups": [
+            {
+              "t": 42,
+              "kind": "木苺",
+              "detour": false,
+              "op": "op:41000000:npc_b",
+              "stored": 90
+            }
+          ],
+          "sightings": {
+            "red_berry_cluster": 4
+          },
+          "offers": 0,
+          "selected": 0,
+          "actions": {},
+          "outcome": {},
+          "active_frames": 91,
+          "walk": 82,
+          "nearest_center_lw_after_departure": 1.206922741763553,
+          "last_action": "inactive",
+          "home_deposits": [
+            {
+              "t": 90,
+              "house": "house:npc_b",
+              "refs": [
+                "op:41000000:npc_b"
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "npc_c",
+          "trips": [
+            {
+              "depart": 84,
+              "arrival": 146,
+              "load": 1
+            }
+          ],
+          "pickups": [
+            {
+              "t": 99,
+              "kind": "木苺",
+              "detour": false,
+              "op": "op:98000000:npc_c",
+              "stored": 169
+            }
+          ],
+          "sightings": {
+            "red_berry_cluster": 9
+          },
+          "offers": 0,
+          "selected": 0,
+          "actions": {},
+          "outcome": {},
+          "active_frames": 170,
+          "walk": 156,
+          "nearest_center_lw_after_departure": 0.7229295677072867,
+          "last_action": "inactive",
+          "home_deposits": [
+            {
+              "t": 169,
+              "house": "house:npc_c",
+              "refs": [
+                "op:98000000:npc_c"
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "npc_d",
+          "trips": [
+            {
+              "depart": 162,
+              "arrival": 408,
+              "load": 2
+            }
+          ],
+          "pickups": [
+            {
+              "t": 261,
+              "kind": "木苺",
+              "detour": false,
+              "op": "op:260000000:npc_d",
+              "stored": 429
+            },
+            {
+              "t": 357,
+              "kind": "ドングリ",
+              "detour": true,
+              "op": "op:356000000:npc_d",
+              "stored": 429
+            }
+          ],
+          "sightings": {
+            "brown_capped_ovoid": 3
+          },
+          "offers": 3,
+          "selected": 3,
+          "actions": {
+            "walk": 2,
+            "pickup": 1
+          },
+          "outcome": {
+            "picked_up": 1
+          },
+          "active_frames": 333,
+          "walk": 303,
+          "nearest_center_lw_after_departure": 1.15051053718523,
+          "last_action": "inactive",
+          "home_deposits": [
+            {
+              "t": 429,
+              "house": "house:npc_d",
+              "refs": [
+                "op:260000000:npc_d",
+                "op:356000000:npc_d"
+              ]
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "actor": "npc_c",
+          "sec": 356,
+          "ref": 1,
+          "appearance": "brown_capped_ovoid",
+          "action": "pickup",
+          "status": "picked_up",
+          "family": "home",
+          "parent": "home",
+          "started": 354000000,
+          "actions": 3,
+          "spent": 0.01111111111106311,
+          "offer": {
+            "sec": 356,
+            "ref": 1,
+            "appearance": "brown_capped_ovoid",
+            "distance": 1.0460012564982515,
+            "load": 1,
+            "selected": true,
+            "chance": 0.6666666666666666,
+            "reward": 0.7884573603642702,
+            "extra": 1,
+            "used": 2,
+            "upper": 80,
+            "costs": {
+              "travel": 0.0008571382322264953,
+              "delay": 0,
+              "repulsion": 0.30805814681448057,
+              "residual": 0
+            },
+            "H": 0,
+            "gain": 0.5256382402428468,
+            "cost": 0.30891528504670707,
+            "expected": 0.2167229551961397
+          }
+        }
+      ],
+      "common_center_returns": 4,
+      "owners_unloaded": 4,
+      "detour_parent_home_verified": true,
+      "detour_offers_checked": 3,
+      "picked_up_on_detour": 1
+    },
+    "all": {
+      "match": {
+        "trial": true,
+        "people": true,
+        "receipts": true
+      },
+      "mean": 23.2003267,
+      "people": [
+        {
+          "actor": "npc_a",
+          "trips": [
+            {
+              "depart": 205,
+              "arrival": null,
+              "load": 0
+            }
+          ],
+          "pickups": [
+            {
+              "t": 403,
+              "kind": "貝",
+              "detour": false,
+              "op": "op:402000000:npc_a",
+              "stored": 481
+            },
+            {
+              "t": 404,
+              "kind": "貝",
+              "detour": true,
+              "op": "op:403000000:npc_a",
+              "stored": 481
+            },
+            {
+              "t": 405,
+              "kind": "貝",
+              "detour": true,
+              "op": "op:404000000:npc_a",
+              "stored": 481
+            }
+          ],
+          "sightings": {
+            "ridged_shell": 2
+          },
+          "offers": 2,
+          "selected": 2,
+          "actions": {
+            "pickup": 2
+          },
+          "outcome": {
+            "picked_up": 2
+          },
+          "active_frames": 369,
+          "walk": 348,
+          "nearest_center_lw_after_departure": 1.2901023835835723,
+          "last_action": "inactive",
+          "home_deposits": [
+            {
+              "t": 481,
+              "house": "house:npc_a",
+              "refs": [
+                "op:402000000:npc_a",
+                "op:403000000:npc_a",
+                "op:404000000:npc_a"
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "npc_b",
+          "trips": [
+            {
+              "depart": 30,
+              "arrival": 87,
+              "load": 3
+            }
+          ],
+          "pickups": [
+            {
+              "t": 42,
+              "kind": "木苺",
+              "detour": false,
+              "op": "op:41000000:npc_b",
+              "stored": 146
+            },
+            {
+              "t": 49,
+              "kind": "木苺",
+              "detour": true,
+              "op": "op:48000000:npc_b",
+              "stored": 146
+            },
+            {
+              "t": 54,
+              "kind": "木苺",
+              "detour": true,
+              "op": "op:53000000:npc_b",
+              "stored": 146
+            }
+          ],
+          "sightings": {
+            "red_berry_cluster": 27
+          },
+          "offers": 17,
+          "selected": 12,
+          "actions": {
+            "walk": 10,
+            "pickup": 2
+          },
+          "outcome": {
+            "different_observation": 2,
+            "picked_up": 2
+          },
+          "active_frames": 147,
+          "walk": 135,
+          "nearest_center_lw_after_departure": 1.1480924746393453,
+          "last_action": "inactive",
+          "home_deposits": [
+            {
+              "t": 146,
+              "house": "house:npc_b",
+              "refs": [
+                "op:41000000:npc_b",
+                "op:48000000:npc_b",
+                "op:53000000:npc_b"
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "npc_c",
+          "trips": [
+            {
+              "depart": 249,
+              "arrival": 333,
+              "load": 3
+            }
+          ],
+          "pickups": [
+            {
+              "t": 283,
+              "kind": "貝",
+              "detour": false,
+              "op": "op:282000000:npc_c",
+              "stored": 361
+            },
+            {
+              "t": 284,
+              "kind": "貝",
+              "detour": true,
+              "op": "op:283000000:npc_c",
+              "stored": 361
+            },
+            {
+              "t": 285,
+              "kind": "貝",
+              "detour": true,
+              "op": "op:284000000:npc_c",
+              "stored": 361
+            }
+          ],
+          "sightings": {
+            "ridged_shell": 5
+          },
+          "offers": 2,
+          "selected": 2,
+          "actions": {
+            "pickup": 2
+          },
+          "outcome": {
+            "picked_up": 2
+          },
+          "active_frames": 362,
+          "walk": 334,
+          "nearest_center_lw_after_departure": 0.9696978206370611,
+          "last_action": "inactive",
+          "home_deposits": [
+            {
+              "t": 361,
+              "house": "house:npc_c",
+              "refs": [
+                "op:282000000:npc_c",
+                "op:283000000:npc_c",
+                "op:284000000:npc_c"
+              ]
+            }
+          ]
+        },
+        {
+          "actor": "npc_d",
+          "trips": [
+            {
+              "depart": 174,
+              "arrival": null,
+              "load": 0
+            }
+          ],
+          "pickups": [],
+          "sightings": {},
+          "offers": 0,
+          "selected": 0,
+          "actions": {},
+          "outcome": {},
+          "active_frames": 503,
+          "walk": 464,
+          "nearest_center_lw_after_departure": 6.120480839299215,
+          "last_action": "walk",
+          "home_deposits": []
+        }
+      ],
+      "examples": [
+        {
+          "actor": "npc_a",
+          "sec": 48,
+          "ref": 1,
+          "appearance": "red_berry_cluster",
+          "action": "pickup",
+          "status": "picked_up",
+          "family": "home",
+          "parent": "home",
+          "started": 42000000,
+          "actions": 7,
+          "spent": 0.03333333333318933,
+          "offer": {
+            "sec": 48,
+            "ref": 1,
+            "appearance": "red_berry_cluster",
+            "distance": 1.2007886530943535,
+            "load": 1,
+            "selected": true,
+            "chance": 0.5965695315815595,
+            "reward": 0.7884573603642702,
+            "extra": 1,
+            "used": 6,
+            "upper": 80,
+            "costs": {
+              "travel": 0.0005554012917000639,
+              "delay": 0,
+              "repulsion": 0,
+              "residual": 0
+            },
+            "H": 0,
+            "gain": 0.47036963814454547,
+            "cost": 0.0005554012917000639,
+            "expected": 0.4698142368528454
+          }
+        },
+        {
+          "actor": "npc_a",
+          "sec": 53,
+          "ref": 2,
+          "appearance": "red_berry_cluster",
+          "action": "pickup",
+          "status": "picked_up",
+          "family": "home",
+          "parent": "home",
+          "started": 42000000,
+          "actions": 12,
+          "spent": 0.05555555555531555,
+          "offer": {
+            "sec": 53,
+            "ref": 2,
+            "appearance": "red_berry_cluster",
+            "distance": 1.2496298094387805,
+            "load": 2,
+            "selected": true,
+            "chance": 0.5007403803107394,
+            "reward": 0.8754687373539,
+            "extra": 1,
+            "used": 11,
+            "upper": 80,
+            "costs": {
+              "travel": 0.0005554012917000639,
+              "delay": 0,
+              "repulsion": 0,
+              "residual": 0
+            },
+            "H": 0,
+            "gain": 0.4383825484927547,
+            "cost": 0.0005554012917000639,
+            "expected": 0.43782714720105465
+          }
+        },
+        {
+          "actor": "npc_b",
+          "sec": 403,
+          "ref": 0,
+          "appearance": "ridged_shell",
+          "action": "pickup",
+          "status": "picked_up",
+          "family": "home",
+          "parent": "home",
+          "started": 403000000,
+          "actions": 1,
+          "spent": 0,
+          "offer": {
+            "sec": 403,
+            "ref": 0,
+            "appearance": "ridged_shell",
+            "distance": 1.0338781140460394,
+            "load": 1,
+            "selected": true,
+            "chance": 0.8269943093977316,
+            "reward": 0.7884573603642702,
+            "extra": 1,
+            "used": 0,
+            "upper": 80,
+            "costs": {
+              "travel": 0.0009264554226673383,
+              "delay": 0,
+              "repulsion": 0,
+              "residual": 0
+            },
+            "H": 0,
+            "gain": 0.652049750224008,
+            "cost": 0.0009264554226673383,
+            "expected": 0.6511232948013407
+          }
+        },
+        {
+          "actor": "npc_b",
+          "sec": 404,
+          "ref": 0,
+          "appearance": "ridged_shell",
+          "action": "pickup",
+          "status": "picked_up",
+          "family": "home",
+          "parent": "home",
+          "started": 403000000,
+          "actions": 2,
+          "spent": 0,
+          "offer": {
+            "sec": 404,
+            "ref": 0,
+            "appearance": "ridged_shell",
+            "distance": 1.0338781140460394,
+            "load": 2,
+            "selected": true,
+            "chance": 0.8269943093977316,
+            "reward": 0.8754687373539,
+            "extra": 1,
+            "used": 1,
+            "upper": 80,
+            "costs": {
+              "travel": 0.0008169575453325084,
+              "delay": 0,
+              "repulsion": 0,
+              "residual": 0
+            },
+            "H": 0,
+            "gain": 0.7240076638472925,
+            "cost": 0.0008169575453325084,
+            "expected": 0.72319070630196
+          }
+        },
+        {
+          "actor": "npc_d",
+          "sec": 283,
+          "ref": 0,
+          "appearance": "ridged_shell",
+          "action": "pickup",
+          "status": "picked_up",
+          "family": "home",
+          "parent": "home",
+          "started": 283000000,
+          "actions": 1,
+          "spent": 0,
+          "offer": {
+            "sec": 283,
+            "ref": 0,
+            "appearance": "ridged_shell",
+            "distance": 1.0384951205978084,
+            "load": 1,
+            "selected": true,
+            "chance": 0.8229412383983894,
+            "reward": 0.7884573603642702,
+            "extra": 1,
+            "used": 0,
+            "upper": 80,
+            "costs": {
+              "travel": 0.001029089348779988,
+              "delay": 0,
+              "repulsion": 0,
+              "residual": 0
+            },
+            "H": 0,
+            "gain": 0.6488540765624977,
+            "cost": 0.001029089348779988,
+            "expected": 0.6478249872137177
+          }
+        },
+        {
+          "actor": "npc_d",
+          "sec": 284,
+          "ref": 0,
+          "appearance": "ridged_shell",
+          "action": "pickup",
+          "status": "picked_up",
+          "family": "home",
+          "parent": "home",
+          "started": 283000000,
+          "actions": 2,
+          "spent": 0,
+          "offer": {
+            "sec": 284,
+            "ref": 0,
+            "appearance": "ridged_shell",
+            "distance": 1.0384951205978084,
+            "load": 2,
+            "selected": true,
+            "chance": 0.8229412383983894,
+            "reward": 0.8754687373539,
+            "extra": 1,
+            "used": 1,
+            "upper": 80,
+            "costs": {
+              "travel": 0.0009515409752730575,
+              "delay": 0,
+              "repulsion": 0,
+              "residual": 0
+            },
+            "H": 0,
+            "gain": 0.7204593268970927,
+            "cost": 0.0009515409752730575,
+            "expected": 0.7195077859218196
+          }
+        }
+      ],
+      "common_center_returns": 2,
+      "owners_unloaded": 3,
+      "detour_parent_home_verified": true,
+      "detour_offers_checked": 21,
+      "picked_up_on_detour": 6
+    }
+  },
+  "previous_nut_frames_match": true,
+  "first_different_frame_sec": 42,
+  "change_percent": 41.20382232147195,
+  "a_personal_store_gate": {
+    "sec": 480,
+    "actor": "npc_a",
+    "at_home": false,
+    "at_store": true,
+    "wake": false,
+    "pending": false,
+    "busy": false,
+    "interrupted": false
+  },
+  "scope": "600 s per arm after warmup, lesson and camera included, excluding setup and export. Trips track common center, deposits track personal storage. Detour actions use sec, receipt t is the end of that second."
+}

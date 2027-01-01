@@ -1,3 +1,9 @@
+# Positional evidence for a hand already here or at a prospective stop.
+function food_reach_fit(distance,reach,uncertainty)
+    margin=reach-distance
+    uncertainty>0 ? (1+margin/hypot(margin,uncertainty))/2 : 1.
+end
+
 # A local refinement of an already selected approach. Every alternative
 # predicts cost up to an observed interaction position, not just step one.
 function food_approach_field(surface,target,path,reach,radius,uncertainty,confidence)
@@ -7,8 +13,7 @@ function food_approach_field(surface,target,path,reach,radius,uncertainty,confid
     # Soft reach margin at the observer's current positional uncertainty.
     # A low sample along the hand segment is evidence of occlusion, not a
     # world test. Samples in the uncertain target itself may be its support.
-    margin=reach-distance
-    fit=uncertainty>0 ? (1+margin/hypot(margin,uncertainty))/2 : 1.
+    fit=food_reach_fit(distance,reach,uncertainty)
     exposed=if distance>uncertainty
         v=hand.*(1-uncertainty/distance)
         min(1.,approach_gap(surface.low,path.point,v,approach_dot(v,v))/radius)
