@@ -20,6 +20,10 @@ const SHIRTS=(0x003970a3,0x00478453,0x00d35339,0x0087539c)
 const Ball=Cam.Ball
 const STEM_COLOR=0x00754632
 const LEAF_COLOR=0x005e8231
+# Local visual scale only. Keep the six landing positions, stock and reach
+# unchanged. Both spheres are scaled about the ground, including their heights.
+const ACORN_SCALE=Ref(1.0)
+const ACORN_SHAPE=(body_y=.08,body_radius=.087,cap_y=.14,cap_radius=.063)
 include("tree_shape.jl")
 
 # Model the stock as visible objects on the ground, on a shrub or on a tree.
@@ -52,7 +56,9 @@ function plant_parts(f)
         for i in 0:5
             u,v=.78 .* sincosd(60i)
             if oak
-                push!(crop,Ball(x+u,.08,z+v,.087,0xd38230),Ball(x+u,.14,z+v,.063,0x6e3926))
+                scale=ACORN_SCALE[]
+                push!(crop,Ball(x+u,ACORN_SHAPE.body_y*scale,z+v,ACORN_SHAPE.body_radius*scale,0xd38230),
+                    Ball(x+u,ACORN_SHAPE.cap_y*scale,z+v,ACORN_SHAPE.cap_radius*scale,0x6e3926))
             elseif hasproperty(f,:tree_seed)
                 push!(crop,crown_fruit(bare,60i))
             else

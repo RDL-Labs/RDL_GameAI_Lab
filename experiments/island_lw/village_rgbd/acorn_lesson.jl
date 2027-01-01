@@ -58,7 +58,8 @@ function grove_balls(scene;teacher=nothing)
         hand_y=teacher===:reach ? .15 : .40
         push!(balls,GroveCam.Ball(x-.22,hand_y,z,.08,GROVE_OPTICS.hand))
         if teacher===:display && ACORN_PRESET in scene.foods.inventory[scene.mentor]
-            push!(balls,GroveCam.Ball(x-.32,hand_y,z,.087,0xd38230))
+            radius=GroveEye.ACORN_SHAPE.body_radius*GroveEye.ACORN_SCALE[]
+            push!(balls,GroveCam.Ball(x-.32,hand_y,z,radius,0xd38230))
         end
     end
     balls

@@ -28,6 +28,7 @@ mutable struct Renderer
     views::Matrix{Float32}
     pixels::Vector{UInt32}
     offsets::Dict{Int,Int}
+    max_foot_width::Int
     foot_projection::Union{Nothing,Tuple{Int,Float64,Float64}}
     dispatches::Int
     panels::Int
@@ -81,14 +82,14 @@ function panel_rays(w,down,hfov)
     end for row in 1:w÷2,col in 1:w]
 end
 
-function rays!(offsets)
+function rays!(offsets,max_foot_width)
     rays=NTuple{4,Float32}[]
     for w in Eyes.WIDTHS
         offsets[w]=length(rays)
         append!(rays,vec(panel_rays(w,Eyes.PANEL.down,Eyes.PANEL.hfov)))
     end
     # Reserve a separate slot. Only foot_image! computes and uploads its optics.
-    append!(rays,fill((0f0,0f0,0f0,0f0),npixels(maximum(Eyes.WIDTHS))))
+    append!(rays,fill((0f0,0f0,0f0,0f0),npixels(max_foot_width)))
     rays
 end
 
@@ -106,7 +107,11 @@ function bind!(r,data,flags)
         r.kernel,length(r.buffers)-1,sizeof(Handle),Ref(b)))
 end
 
-function Renderer(mesh;verify=false)
+function Renderer(mesh;verify=false,max_foot_width::Int=maximum(Eyes.WIDTHS))
+    # The kernel receives the pixel count through an exact Float32 integer.
+    iseven(max_foot_width) && maximum(Eyes.WIDTHS)<=max_foot_width<=sqrt(2maxintfloat(Float32)) ||
+        error("Invalid GPU foot buffer width")
+    capacity=max(MAX_PANELS*npixels(maximum(Eyes.WIDTHS)),npixels(max_foot_width))
     @assert sizeof(Cam.Node)==36 && sizeof(Cam.Face)==40 && Cam.SPLIT_LIMIT==32
     @assert Eyes.PANEL.far==48 && Cam.OPTICS.near==.025f0
     @assert Cam.GROUND_COLOR==0x0088ae52 && Cam.SKY_COLOR==0x0043bfd1
@@ -116,8 +121,8 @@ function Renderer(mesh;verify=false)
         d,0x101b,sizeof(UInt64),fp,C_NULL))
     fp[] & 128 != 0 || error("This GPU lacks correctly rounded Float32 division")
     r=Renderer(info(d,0x102b),info(d,0x102d),C_NULL,C_NULL,C_NULL,C_NULL,Handle[],mesh,
-        zeros(Float32,8,MAX_PANELS),zeros(UInt32,2MAX_PANELS*npixels(maximum(Eyes.WIDTHS))),
-        Dict{Int,Int}(),nothing,0,0,verify,0)
+        zeros(Float32,8,MAX_PANELS),zeros(UInt32,2capacity),
+        Dict{Int,Int}(),max_foot_width,nothing,0,0,verify,0)
     err=Ref{Int32}(0)
     try
         r.context=ccall((:clCreateContext,CL),Handle,(Handle,UInt32,Ref{Handle},Handle,Handle,Ref{Int32}),
@@ -126,7 +131,7 @@ function Renderer(mesh;verify=false)
         r.queue=ccall((:clCreateCommandQueue,CL),Handle,(Handle,Handle,UInt64,Ref{Int32}),r.context,d,0,err)
         check(err[])
         compile!(r,d)
-        for data in (mesh.faces,mesh.nodes,rays!(r.offsets))
+        for data in (mesh.faces,mesh.nodes,rays!(r.offsets,max_foot_width))
             bind!(r,data,READ_ONLY | COPY_HOST_PTR)
         end
         bind!(r,r.views,READ_ONLY)
@@ -188,7 +193,7 @@ end
 function foot_image!(r::Renderer,position,yaw_deg,balls;
         width=last(Eyes.WIDTHS),down=52.,hfov=Eyes.PANEL.hfov)
     r.kernel!=C_NULL || error("Closed GPU renderer")
-    width isa Integer && iseven(width) && 2<=width<=maximum(Eyes.WIDTHS) &&
+    width isa Integer && iseven(width) && 2<=width<=r.max_foot_width &&
         isfinite(down) && 0<hfov<180 || error("Invalid GPU foot projection")
     width,down,hfov=Int(width),Float64(down),Float64(hfov)
     projection=(width,down,hfov)

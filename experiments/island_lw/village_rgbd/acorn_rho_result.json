@@ -1,0 +1,353 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "seconds": 600,
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "houses": {
+      "npc_b": {
+        "id": "house:npc_b",
+        "owner": "npc_b",
+        "x": -5.8,
+        "z": 0.20000000000000018,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -5.375735931288071,
+          0.6242640687119287
+        ],
+        "rest_position": [
+          -5.8,
+          0.20000000000000018
+        ],
+        "storage_owner": "npc_b"
+      },
+      "npc_a": {
+        "id": "house:npc_a",
+        "owner": "npc_a",
+        "x": -6.8,
+        "z": 10,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -6.282839470905338,
+          9.695787924061964
+        ],
+        "rest_position": [
+          -6.8,
+          10
+        ],
+        "storage_owner": "npc_a"
+      },
+      "npc_d": {
+        "id": "house:npc_d",
+        "owner": "npc_d",
+        "x": 6.7,
+        "z": 1.5,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.201916476073664,
+          1.8345337100997783
+        ],
+        "rest_position": [
+          6.7,
+          1.5
+        ],
+        "storage_owner": "npc_d"
+      },
+      "npc_c": {
+        "id": "house:npc_c",
+        "owner": "npc_c",
+        "x": 6.8,
+        "z": 9.6,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.269727250191763,
+          9.31926736774858
+        ],
+        "rest_position": [
+          6.8,
+          9.6
+        ],
+        "storage_owner": "npc_c"
+      }
+    },
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "julia": "1.13.1",
+    "threads": 1,
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "gpu": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "start": "return",
+    "deer": false,
+    "trade": false,
+    "food_routes": true,
+    "entry_routes": true,
+    "acorn_lesson": true,
+    "house_lesson_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "fixed": "guided practice poses and demonstration; original house, delivery and rest settings",
+    "food_pursuit": false,
+    "neck": false,
+    "acorn": {
+      "scale": 0.05,
+      "standard": 128,
+      "detail": 1536
+    },
+    "down": 52,
+    "hfov": 110,
+    "min_pixels": 6
+  },
+  "metrics": [
+    {
+      "label": "standard",
+      "residents": [
+        {
+          "actor": "npc_a",
+          "forward": 0,
+          "looks": 21,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 199,
+              "kind": "木苺"
+            },
+            {
+              "t": 209,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 2
+        },
+        {
+          "actor": "npc_b",
+          "forward": 0,
+          "looks": 12,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 1,
+          "picked": [
+            {
+              "t": 42,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 1
+        },
+        {
+          "actor": "npc_c",
+          "forward": 0,
+          "looks": 18,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 99,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 1
+        },
+        {
+          "actor": "npc_d",
+          "forward": 0,
+          "looks": 34,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 261,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 1
+        }
+      ],
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 11.4207701,
+        "gc": 0.3031019,
+        "alloc": 3938648827,
+        "compile": 0.3708812,
+        "frames": 896,
+        "panels": 1792,
+        "pixels": 5009408,
+        "dispatches": 541,
+        "render": 4.986309100000001,
+        "read": 0.4735421,
+        "focus": 23,
+        "picks": 5,
+        "unloaded": 5
+      },
+      "lesson": 1.3507808000000001,
+      "foot": 0.1907094
+    },
+    {
+      "label": "detail",
+      "residents": [
+        {
+          "actor": "npc_a",
+          "forward": 0,
+          "looks": 21,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 199,
+              "kind": "木苺"
+            },
+            {
+              "t": 209,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 2
+        },
+        {
+          "actor": "npc_b",
+          "forward": 0,
+          "looks": 12,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 1,
+          "picked": [
+            {
+              "t": 42,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 1
+        },
+        {
+          "actor": "npc_c",
+          "forward": 0,
+          "looks": 18,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 99,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 1
+        },
+        {
+          "actor": "npc_d",
+          "forward": 0,
+          "looks": 29,
+          "hits": 1,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 261,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 1
+        }
+      ],
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 27.0904953,
+        "gc": 0.846042,
+        "alloc": 5800529237,
+        "compile": 0,
+        "frames": 783,
+        "panels": 1566,
+        "pixels": 4374528,
+        "dispatches": 428,
+        "render": 4.6917482,
+        "read": 0.3956813,
+        "focus": 23,
+        "picks": 5,
+        "unloaded": 5
+      },
+      "lesson": 1.3526318000000002,
+      "foot": 17.237619600000002
+    }
+  ]
+}

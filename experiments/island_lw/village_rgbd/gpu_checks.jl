@@ -71,6 +71,25 @@ function gpu_checks(mesh)
 end
 
 @testset "CPU/OpenCL RGB and depth parity" begin
-    gpu_checks(RGBDCamera.load_mesh(only(ARGS)))
+    mesh=RGBDCamera.load_mesh(only(ARGS))
+    gpu_checks(mesh)
     gpu_checks(RGBDCamera.Mesh(RGBDCamera.Face[],RGBDCamera.Node[]))
+    # A large supplemental exposure may exceed all eight ordinary panels
+    # together. Compare every pixel and switch back to the smaller lens.
+    r=VillageGPU.Renderer(mesh;verify=true,max_foot_width=NUT_TRIAL.detail)
+    try
+        pose=(-17.845741920474165,1.2830517573289923)
+        yaw=-103.46539147512208
+        Eyes.ACORN_SCALE[]=NUT_TRIAL.scale
+        nuts=Eyes.plant_parts((;appearance="brown_capped_ovoid",x=-19.,z=-1.)).crop
+        for width in (NUT_TRIAL.detail,NUT_TRIAL.standard)
+            photo=VillageGPU.foot_image!(r,pose,yaw,nuts;width)
+            @test size(photo.depth)==(width÷2,width)
+        end
+        @test r.checked==sum(VillageGPU.npixels,(NUT_TRIAL.detail,NUT_TRIAL.standard))
+        @test_throws ErrorException VillageGPU.foot_image!(r,pose,yaw,nuts;width=NUT_TRIAL.detail+2)
+    finally
+        Eyes.ACORN_SCALE[]=1.
+        close(r)
+    end
 end

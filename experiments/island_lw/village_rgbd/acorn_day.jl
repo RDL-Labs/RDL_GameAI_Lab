@@ -28,7 +28,7 @@ function acorn_prepare!(maps)
         ACORN_EYES[a]=LW.D("trees"=>LW.D[],"walk"=>nothing)
         ACORN_STATS[a]=LW.D("demonstrations"=>learned["demonstrations"],
             "practice_picks"=>learned["self_successes"],"tree_frames"=>0,"approach_steps"=>0,
-            "looks"=>0,"foot_hits"=>0,"attempts"=>0,"successes"=>0,"inspections"=>Any[])
+            "front_hits"=>0,"looks"=>0,"foot_hits"=>0,"attempts"=>0,"successes"=>0,"inspections"=>Any[])
     end
     LESSON_NS[]+=time_ns()-start
 end
@@ -97,6 +97,7 @@ function acorn_capture!(a,images,obs,delta,heading)
     eye["reading"]=(;stems,fruits)
     eye["walk"]=nothing
     isempty(stems) || (ACORN_STATS[a]["tree_frames"]+=1)
+    isempty(fruits) || (ACORN_STATS[a]["front_hits"]+=1)
 end
 
 # Viewer telemetry only. CURRENT is cleared by capture! on every tick, even

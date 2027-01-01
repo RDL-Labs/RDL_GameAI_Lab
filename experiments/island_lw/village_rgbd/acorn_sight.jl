@@ -10,13 +10,20 @@ grove_norm(p)=hypot(p...)
 grove_angle(p)=atand(p...)
 grove_axis(yaw)=sincosd(yaw)
 
+# Width in pixels for the downward exposure in the demonstration/practice.
+const GROVE_LESSON_WIDTH=Ref(last(GroveEye.WIDTHS))
+# Opt-in calibration. At an illustrative 1.50 m eye level, .0087 LW is
+# 20 mm. At 110 degrees, 1536 px gives ~5 pixels across at 1 LW depth.
+const NUT_TRIAL=(scale=1/20,standard=last(GroveEye.WIDTHS),detail=1536)
+
 function grove_photo(mesh,balls,position,yaw;focus=false)
     panel=GroveEye.PANEL
-    width=focus ? last(GroveEye.WIDTHS) : first(GroveEye.WIDTHS)
+    width=focus ? GROVE_LESSON_WIDTH[] : first(GroveEye.WIDTHS)
+    hfov=panel.hfov
     down=focus ? GROVE_OPTICS.down : panel.down
-    image=GroveCam.capture(mesh,position,yaw,balls;width,hfov=panel.hfov,
+    image=GroveCam.capture(mesh,position,yaw,balls;width,hfov,
         down,eye=GroveEye.EYE,far=panel.far)
-    (;image,down,hfov=panel.hfov)
+    (;image,down,hfov)
 end
 
 # A connected component is a possible grasp. No patch radius correction.
