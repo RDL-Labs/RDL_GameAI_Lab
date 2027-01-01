@@ -1,0 +1,121 @@
+{
+  "plot": {
+    "count": 24,
+    "start_seed": 404,
+    "check_seed": 1404,
+    "down": -8,
+    "bearings": [
+      -6,
+      6
+    ],
+    "distance": 4,
+    "backstep": 0.3,
+    "distant": 8,
+    "oak": "brown_capped_ovoid"
+  },
+  "results": {
+    "near_low": {
+      "width": 64,
+      "memory_width": 64,
+      "distance": 4,
+      "tests": 48,
+      "counts": {
+        "ambiguous": 31,
+        "correct": 12,
+        "wrong": 5,
+        "insufficient": 0
+      },
+      "nearest_correct": 27
+    },
+    "near_high": {
+      "width": 128,
+      "memory_width": 128,
+      "distance": 4,
+      "tests": 48,
+      "counts": {
+        "ambiguous": 26,
+        "correct": 21,
+        "wrong": 1,
+        "insufficient": 0
+      },
+      "nearest_correct": 36
+    },
+    "same_memory": {
+      "width": 64,
+      "memory_width": 128,
+      "distance": 4,
+      "tests": 48,
+      "counts": {
+        "ambiguous": 43,
+        "correct": 5,
+        "wrong": 0,
+        "insufficient": 0
+      },
+      "nearest_correct": 29
+    },
+    "far_low": {
+      "width": 64,
+      "memory_width": 64,
+      "distance": 8,
+      "tests": 48,
+      "counts": {
+        "ambiguous": 21,
+        "correct": 6,
+        "wrong": 0,
+        "insufficient": 21
+      },
+      "nearest_correct": 17
+    },
+    "far_high": {
+      "width": 128,
+      "memory_width": 128,
+      "distance": 8,
+      "tests": 48,
+      "counts": {
+        "ambiguous": 32,
+        "correct": 12,
+        "wrong": 4,
+        "insufficient": 0
+      },
+      "nearest_correct": 31
+    },
+    "check_low": {
+      "width": 64,
+      "memory_width": 64,
+      "distance": 4,
+      "tests": 48,
+      "counts": {
+        "ambiguous": 42,
+        "correct": 2,
+        "wrong": 4,
+        "insufficient": 0
+      },
+      "nearest_correct": 17
+    },
+    "check_high": {
+      "width": 128,
+      "memory_width": 128,
+      "distance": 4,
+      "tests": 48,
+      "counts": {
+        "ambiguous": 29,
+        "correct": 19,
+        "wrong": 0,
+        "insufficient": 0
+      },
+      "nearest_correct": 33
+    }
+  },
+  "changes": [
+    {
+      "resolved": 14,
+      "corrected": 1,
+      "lost": 6
+    },
+    {
+      "resolved": 17,
+      "corrected": 0,
+      "lost": 0
+    }
+  ]
+}

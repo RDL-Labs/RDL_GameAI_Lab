@@ -69,7 +69,9 @@ function geometry_with_stems(geometry,sites)
         plant=VillageEyes.plant_parts(site)
         stems=filter(b->b.color==VillageEyes.STEM_COLOR,plant.bare)
         isempty(stems) && continue
-        radius=maximum(b->Float64(b.radius),stems)
+        # The first ball is the base. A thicker fork above the head must
+        # not silently close a gap at walking height.
+        radius=Float64(first(stems).radius)
         height=maximum(b->Float64(b.y+b.radius),stems)
         push!(parts,(;id="tree:camera:$index",kind="tree",site.x,site.z,radius,height,solid=true,forage=true))
         push!(present,key)

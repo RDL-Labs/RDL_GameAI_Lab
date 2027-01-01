@@ -1,5 +1,11 @@
 # 数値設定の配置と意味
 
+## 四軒村の木の個体差と照合（局所）
+
+- [TREE_FORM](../../experiments/island_lw/village_rgbd/tree_shape.jl) は試験用の樹形。個々の `tree_seed` で描画部品を作るときだけ抽選。ドングリ・果樹の既存半径0.225・0.136 LWを±15%の範囲で変える。既設の物理幹がある場合はその半径を優先。頭と採取用樹皮帯より上で上部の幹を最大0.10 LWずらし、二枝の向きを反対方向から各±35度、枝の張り出しを0.13〜0.245 LW、葉の塊の半径を0.50〜0.64 LWとする。高さ・半径・ずれはLW、果実を下向きに付ける角度は25度。既存の9球を再配分する局所近似。
+- [TREE_SIGHT](../../experiments/island_lw/village_rgbd/tree_sight.jl) は昼間の単独木用。RGB空間で葉色との差28未満を葉として測る。樹皮の色差と高さ帯はドングリ研修の観測を流用。形の差の1位と2位の隔たりが、観測と両候補で最も粗い画素の半幅以下なら判別保留。暫定の測定余白で、低ρと高ρに同じ式を使う。
+- [TREE_PLOT](../../experiments/island_lw/village_rgbd/tree_plot.jl) は比較用の撮影条件。[結果と再現方法](../../experiments/island_lw/village_rgbd/README.md#tree-signature)を参照。住人の行動、学習、通常LWの既定値は変更しない。
+
 ## 四軒村の歩行前の視野と隙間（局所）
 
 [歩行前の側方確認](../../experiments/island_lw/village_rgbd/stride_field.jl)は実験用の入口で有効。通常LWの設定は据え置き。

@@ -18,6 +18,8 @@ const WATER=0x003a9ecc
 const SHIRTS=(0x003970a3,0x00478453,0x00d35339,0x0087539c)
 const Ball=Cam.Ball
 const STEM_COLOR=0x00754632
+const LEAF_COLOR=0x005e8231
+include("tree_shape.jl")
 
 # Model the stock as visible objects on the ground, on a shrub or on a tree.
 # The foliage and bare trunk persist after picking. No count channel or label.
@@ -37,14 +39,21 @@ function plant_parts(f)
         push!(crop,Ball(x,.59,z,.09,0xe92133))
     else
         oak=f.appearance=="brown_capped_ovoid"
-        for y in .12:.16:1.32
-            push!(bare,Ball(x,y,z,oak ? .225 : .136,STEM_COLOR))
+        radius=oak ? .225 : .136
+        if hasproperty(f,:tree_seed)
+            shaped_tree!(bare,f,x,z,radius)
+        else
+            for y in .12:.16:1.32
+                push!(bare,Ball(x,y,z,radius,STEM_COLOR))
+            end
+            push!(bare,Ball(x,1.64,z,.82,LEAF_COLOR))
         end
-        push!(bare,Ball(x,1.64,z,.82,0x5e8231))
         for i in 0:5
             u,v=.78 .* sincosd(60i)
             if oak
                 push!(crop,Ball(x+u,.08,z+v,.087,0xd38230),Ball(x+u,.14,z+v,.063,0x6e3926))
+            elseif hasproperty(f,:tree_seed)
+                push!(crop,crown_fruit(bare,60i))
             else
                 push!(crop,Ball(x+u,1.34,z+v,.102,0xed3424))
             end
