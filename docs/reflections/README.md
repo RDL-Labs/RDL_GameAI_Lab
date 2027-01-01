@@ -19,6 +19,7 @@
 
 | 日付 | 話題 | 状態 |
 | --- | --- | --- |
+| 2027-01-01 | [脳内シミュレートと意識の関係](2027-01-01_mental_simulation_and_consciousness.md) | 見積もりを高ρで展開し、自分が予測した状態を再び観測して今の選択を見直すという仮説。四軒村の経路計画・援助の再考・欲求の分解との接点。検討中 |
 | 2026-11-30（12-31追記） | [物まねによる行動候補への吸引](2026-11-30_imitation_action_attraction.md) | 「みんながやっているからやる」を合成勾配へ接続する着想。[鹿の群れの同期と人の情動共感・物まねの共通化案](2026-11-21_residual_h_emotion.md#shared-synchrony)。保留・未実装・未検証 |
 | 2026-11-21（12-31追記） | [親MB切替後の残留Hと感情](2026-11-21_residual_h_emotion.md) | 援助Hの共有問題、活性・残留・減衰、[感情による学習強度の変化と外部表現を通じた他者の学習](2026-11-21_residual_h_emotion.md#emotion-learning)、[感情の読みやすさと行動の予測可能性](2026-11-21_residual_h_emotion.md#readability-and-predictability)、[情動共感と感情の同期](2026-11-21_residual_h_emotion.md#emotional-synchrony)。保留・未実装・未検証 |
 | 2026-11-20 | [Physics Labの数式をGameAIへ応用する候補](2026-11-20_physics_equations_gameai.md) | 関係拘束の合成・MB集約・目的別精度の考察、未実装・未検証 |
