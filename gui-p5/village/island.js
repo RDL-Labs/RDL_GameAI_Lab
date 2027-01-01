@@ -211,6 +211,9 @@ function buildIsland(T, kit, homes, onFlower) {
   const floor=mesh(scene,new T.PlaneGeometry(36,36),new T.MeshStandardMaterial({map:tex,roughness:1,transparent:true,depthWrite:false}),0,0,0);
   floor.rotation.x=-Math.PI/2; floor.castShadow=false;
   floor.renderOrder=-1;
+  // The extended district can have several islands in a single column.
+  // Its own terrain already renders the sea, beaches and other shores.
+  if(updateField.gridCoast)return animateVillageField(trees,updateField);
   const waves=group(scene);
   function band(base,width,color,y,variation=0) {
     const p=[],idx=[];
@@ -231,13 +234,19 @@ function buildIsland(T, kit, homes, onFlower) {
     bud(waves,leaf,0xb4f8eb,x,.07,coast(x)-range(.38,14),s,.012,.025);
   }
   bakeVillage(T,waves,false);
-  let replaying=false;
-  const animate=(t,night,subjects,tilt,orbit=0)=>{
+  return animateVillageField(trees,(t,night)=>{
     updateField(t,night);
     foam.position.z=.165*Math.sin(t*1.6);waves.position.x=.19*Math.cos(t*1.2);
     ocean.material.color.set(night?0x1d4367:0x39bdd0);
     surf.material.color.set(night?0x296477:0x73dfd2);
     foam.material.color.set(night?0x87abb4:0xf7ffec);
+  });
+}
+
+function animateVillageField(trees,updateField){
+  let replaying=false;
+  const animate=(t,night,subjects,tilt,orbit=0)=>{
+    updateField(t,night);
     if(!subjects && !replaying)return;
     replaying=!!subjects;
     const offset=1/Math.tan(tilt),sin=Math.sin(orbit),cos=Math.cos(orbit);

@@ -89,12 +89,12 @@ function villageFirstPerson(T,cabins){
   camera.layers.enable(1); // other residents share the scenery depth buffer
   const sky=new T.Color(0x99dafa),dark=new T.Color(0x243854);
   const haze=new T.Fog(0xffefce,lens.far*.26,lens.far);
-  return function draw(renderer,scene,person,pose,night){
+  return function draw(renderer,scene,person,pose,night,aspect=innerWidth/innerHeight){
     const {x,z}=person.root.position;
     const yaw=T.MathUtils.degToRad(pose.yaw);
     camera.position.set(x,lens.height,z);
     camera.lookAt(x+Math.sin(yaw),lens.height-Math.tan(T.MathUtils.degToRad(pose.down)),z-Math.cos(yaw));
-    camera.aspect=innerWidth/innerHeight;
+    camera.aspect=aspect;
     camera.updateProjectionMatrix();
     const {background,fog}=scene;
     scene.background=night?dark:sky;

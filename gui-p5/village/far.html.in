@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四軒村の遠方探索 ｜ 目印MBの比較</title>
+<link rel="stylesheet" href="far.css">
+<body>
+<header>
+  <svg class="emblem" viewBox="0 0 46 46" aria-hidden="true">
+    <rect width="46" height="46" rx="14" fill="#215a4d"/><path d="M14 36V14M33 36V18" stroke="#ffce79" stroke-width="3"/>
+    <path d="M4 27 14 6 24 27M24 29 33 10 42 29" fill="#bde597"/><path d="M14 24 23 16 32 24V37H14Z" fill="#fff6d5"/>
+    <path d="m12 25 11-10 11 10" stroke="#ed955c" stroke-width="4" fill="none"/><path d="M20 37V27H26V37" fill="#215a4d"/>
+  </svg>
+  <div><h1>四軒村の遠方探索</h1><small id="subtitle">記録の読み込み中</small></div>
+  <nav id="modes" class="switch" aria-label="目印MBの比較">
+    <button data-mode="pair" aria-pressed="true">並べて比較</button><button data-mode="off">なし</button><button data-mode="on">あり</button>
+  </nav>
+</header>
+<main>
+  <div class="tools">
+    <div class="switch" id="views"><button id="home" aria-pressed="true">村</button><button id="map">全域</button></div>
+    <span class="hint">追跡</span><div id="people"></div>
+    <div class="zoom"><button id="out" aria-label="縮小">−</button><button id="in" aria-label="拡大">＋</button></div>
+    <div class="viewTools">
+      <label title="経路の表示"><input id="trail" type="checkbox" checked><span id="trailLabel">経路 60秒</span></label>
+      <button id="eyes" aria-pressed="false" title="選択した住人の視点。未選択時はA">主観</button>
+      <label id="footControl" hidden><input id="foot" type="checkbox">足元優先</label>
+    </div>
+  </div>
+  <div id="stage">
+    <canvas id="scene" aria-label="四軒村の3D再生。ドラッグして移動、ホイールで拡大縮小"></canvas>
+    <div id="panels"></div>
+    <div id="loading" role="status">村と探索の記録を読み込んでいます…</div>
+  </div>
+  <section class="controls">
+    <div class="scrub"><div id="ticks"></div><input id="time" aria-label="経過時間" type="range" min="0" step="0.01" value="0"></div>
+    <div class="transport">
+      <button id="play" aria-label="再生">▶</button>
+      <button id="back" title="1秒戻る" aria-label="1秒戻る">−1</button>
+      <button id="step" title="1秒進む" aria-label="1秒進む">＋1</button>
+      <output id="clock"></output><span id="duration"></span>
+      <select id="rate" aria-label="再生速度"><option value=".25">¼ 倍</option><option value="1" selected>1 倍</option><option value="4">4 倍</option><option value="16">16 倍</option><option value="64">64 倍</option><option value="256">256 倍</option></select>
+      <div class="events">
+        <select id="kind" aria-label="出来事の種類"><option value="pickup">採取</option><option value="return">帰還</option><option value="deposit">入庫</option><option value="depart">出発</option></select>
+        <button id="prev" aria-label="前の出来事">‹</button>
+        <select id="event" aria-label="出来事を選んで追跡"></select>
+        <button id="next" aria-label="次の出来事">›</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span id="memo">採取・入庫を選ぶと動作の途中に移動します。</span>
+    <details><summary>見方と操作</summary><div>
+      <p>住人の文字で追跡、隣の目で表示を切り替えます。破線の住人は屋内です。地図をドラッグすると追跡を解除し、ホイールで拡大できます。色線は全域でこれまでの経路、それ以外では直近60秒です。◆は採取時の住人の位置です。</p>
+      <p>下のリストで住人と場面へ移動します。採取と入庫は動作の途中から表示し、完了時刻に個数を増やします。帰還は外出後の広場への再入場で、空手も含みます。表示切替で集計は変わりません。</p>
+      <p>主観は保存した視線からの再描画です。足元の追加視線がある秒だけ「足元優先」が働きます。屋内や視線のない時間は主観を省略します。景色は表示用の近似で、食料の分布は開始時のものです。</p>
+      <p>空白キーで再生・停止、左右キーで1秒ずつ、1〜4で追跡、Vで主観、Rで村へ。映像は保存済みの記録から再生します。</p>
+    </div></details>
+  </footer>
+</main>
+<template id="panel">
+  <section class="side">
+    <div class="tag"><strong></strong><span></span></div>
+    <div class="pins"></div><div class="missing" hidden></div>
+    <div class="bottom"><div class="reading"></div><div class="count"></div></div>
+  </section>
+</template>
+<script id="data" type="application/octet-stream">FAR_RECORDS</script>
+<script src="vendor/three.min.js"></script>
+<script src="kit.js"></script>
+<script src="layout.js"></script>
+<script src="huts.js"></script>
+<script src="residents.js"></script>
+<script src="props.js"></script>
+<script src="shore.js"></script>
+<script src="orchard.js"></script>
+<script src="far-field.js"></script>
+<script src="island.js"></script>
+<script src="recording.js"></script>
+<script src="highlights.js"></script>
+<script src="stage.js"></script>
+<script src="perspective.js"></script>
+<script src="far-replay.js"></script>
+</body></html>
