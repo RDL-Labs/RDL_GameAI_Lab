@@ -45,6 +45,18 @@ function rho_observed_map!(state,ground,obstacles,profile;boxes=false)
     rho_map(ground,obstacles,profile;boxes)
 end
 
+# Half-width supported on BOTH sides of the intended ray, at the nearer
+# flank. An isolated clear ray carries depth but no measured width. This
+# is an estimate from egocentric samples, never a collision test.
+function rho_opening_margin(rays,first_clear,middle,last_clear)
+    left=rays[first_clear-1]["point"]
+    right=rays[last_clear+1]["point"]
+    bearing(i)=atand(rays[i]["point"]...)
+    axis=bearing(middle)
+    half_angle=min(axis-bearing(first_clear),bearing(last_clear)-axis)
+    min(hypot(left...),hypot(right...))*sind(half_angle)
+end
+
 # A sampled depth discontinuity is a passage hypothesis, not a known exit.
 # Require a clear ray bounded by observed hits; unknown/edge sectors never qualify.
 function rho_openings(map)
@@ -67,6 +79,10 @@ function rho_openings(map)
         middle=div(first_clear+i-1,2);point=rays[middle]["point"]
         depth=hypot(point...);contrast=depth-max(hypot(left["point"]...),hypot(right["point"]...))
         contrast>=1. || continue
+        # Observers that estimate lateral extent opt in. Other sensors
+        # retain their earlier single-ray hypothesis.
+        radius=get(map,"opening_body_radius",nothing)
+        radius===nothing || rho_opening_margin(rays,first_clear,middle,i-1)>radius || continue
         push!(out,(angle=rad2deg(atan(point[1],point[2])),depth=depth,
             contrast=contrast,samples=[left["sample"],rays[middle]["sample"],right["sample"]]))
     end
@@ -75,15 +91,29 @@ end
 
 function rho_opening_candidates(map,move)
     out=Any[]
+    # Several measured gaps can resolve to one learned bearing. Keep
+    # one vote per method, in first-seen order, with its best supported
+    # feasible ray. Equal contrast preserves the earlier measurement.
+    sectors=haskey(map,"opening_body_radius") ? Dict{Int,Tuple{Int,Float64}}() : nothing
     for opening in rho_openings(map)
         safe=[i for i in 1:5 if move["energy"]["rows"][i]["cost"]!==nothing && abs(ANGLES[i]-opening.angle)<=22.5]
         isempty(safe) && continue
         i=first(sort(safe,by=i->abs(ANGLES[i]-opening.angle)))
         # The ID is a bounded bearing class; no permanent doorway identity is implied.
         bin=round(Int,opening.angle/15)
-        push!(out,D("method"=>"opening:$bin","action"=>"walk","direction"=>i-1,
+        candidate=D("method"=>"opening:$bin","action"=>"walk","direction"=>i-1,
             "steering_angle"=>opening.angle,"priority"=>3.,"question"=>"target_observed",
-            "opening_samples"=>opening.samples,"opening_source"=>map["source"]["observation"]))
+            "opening_samples"=>opening.samples,"opening_source"=>map["source"]["observation"])
+        if sectors!==nothing
+            index,contrast=get(sectors,bin,(length(out)+1,-Inf))
+            opening.contrast>contrast || continue
+            sectors[bin]=(index,opening.contrast)
+            if index<=length(out)
+                out[index]=candidate
+                continue
+            end
+        end
+        push!(out,candidate)
     end
     out
 end

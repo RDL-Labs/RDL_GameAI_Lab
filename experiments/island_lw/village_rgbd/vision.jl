@@ -17,6 +17,7 @@ const BARE=0x00ab8049
 const WATER=0x003a9ecc
 const SHIRTS=(0x003970a3,0x00478453,0x00d35339,0x0087539c)
 const Ball=Cam.Ball
+const STEM_COLOR=0x00754632
 
 # Model the stock as visible objects on the ground, on a shrub or on a tree.
 # The foliage and bare trunk persist after picking. No count channel or label.
@@ -37,7 +38,7 @@ function plant_parts(f)
     else
         oak=f.appearance=="brown_capped_ovoid"
         for y in .12:.16:1.32
-            push!(bare,Ball(x,y,z,oak ? .225 : .136,0x754632))
+            push!(bare,Ball(x,y,z,oak ? .225 : .136,STEM_COLOR))
         end
         push!(bare,Ball(x,1.64,z,.82,0x5e8231))
         for i in 0:5
