@@ -21,6 +21,10 @@ const NUT_TRIAL=(scale=1/20,standard=last(GroveEye.WIDTHS),detail=1536)
 const GROVE_FOVEA=(width=NUT_TRIAL.detail÷2,
     hfov=2atand(tand(GroveEye.PANEL.hfov/2)/2),surround=NUT_TRIAL.standard)
 
+# Price of another visual sample in goal-relation units. Shared with
+# landmark disambiguation; a provisional local calibration, not seconds.
+const GROVE_LOOK_COST=.05
+
 function grove_foveated_photo(expose,down)
     (;width,hfov,surround)=GROVE_FOVEA
     image=expose(width,hfov)
@@ -82,7 +86,7 @@ function grove_read(photo;field=false)
     (;center...,fruits,outer_fruits=length(outer.fruits))
 end
 
-function grove_read_panel(photo;field=false)
+function grove_read_panel(photo;field=false,offset=(0,0),ground_ref=(0.,0.))
     (;image,down,hfov)=photo
     rows,cols=size(image.depth)
     fruit_mask=falses(rows,cols)
@@ -105,11 +109,11 @@ function grove_read_panel(photo;field=false)
                 GroveEye.appearance(color,0.)!=2
             continue
         end
-        x,y,z=GroveCam.pixel_ray((col-.5)/cols,(row-.5)/rows,extent,tilt_sin,tilt_cos)
+        x,y,z=GroveCam.pixel_ray(col,row,cols,extent,tilt_sin,tilt_cos,offset)
         height=GroveEye.EYE+y*t
         point=(x*t,z*t)
         if color==GroveCam.GROUND_COLOR
-            grove_norm(point)<=GROVE_REACH && (floor_pixels+=1)
+            grove_norm(point.-ground_ref)<=GROVE_REACH && (floor_pixels+=1)
         elseif GROVE_OPTICS.trunk_band[1]<height<GROVE_OPTICS.trunk_band[2] &&
                 GroveEye.rgbdiff(color,GROVE_OPTICS.bark)<GROVE_OPTICS.bark_delta^2
             group=findfirst(g->grove_norm(first(g).point.-point)<GROVE_OPTICS.stem_span,stem_groups)

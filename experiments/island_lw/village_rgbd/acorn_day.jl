@@ -6,6 +6,8 @@ const ACORN_EYES=Dict{String,LW.D}()
 const ACORN_STATS=Dict{String,LW.D}()
 const LESSON_NS=Ref(UInt64(0))
 const FOOT_NS=Ref(UInt64(0))
+# Opt-in for the central-vs-shifted comparison only.
+const ACORN_LOOK_AROUND=Ref(false)
 
 function acorn_reset!()
     LESSON_NS[]=FOOT_NS[]=0
@@ -205,8 +207,17 @@ function acorn_focus!(ids,maps,positions,yaw,stock,now)
                 foot=(;foot...,photo.hfov,surround=size(photo.periphery.image.depth,2),
                     surround_hfov=photo.periphery.hfov)
             end
-            eye["camera"]=(;eye["camera"]...,foot)
             floor=grove_read(photo)
+            if ACORN_LOOK_AROUND[]
+                projected=(point=(0.,grove_norm(stem.point)),)
+                scan=grove_look_around(photo,floor,projected,look.choice["expected"],
+                        look.episode["inspection"]["H"]) do offset
+                    acorn_ground_patch(GroveEye.BACKEND[],positions[a],foot_yaw,parts,down,offset)
+                end
+                floor=scan.reading
+                foot=(;foot...,scan.shifts)
+            end
+            eye["camera"]=(;eye["camera"]...,foot)
             fruits=[merge(f,(point=grove_turn(f.point,angle),)) for f in floor.fruits]
             nearby=grove_nearby(stem,(;fruits))
             look.episode["look_expected"]=look.choice["expected"]
@@ -214,8 +225,12 @@ function acorn_focus!(ids,maps,positions,yaw,stock,now)
             stat=ACORN_STATS[a]
             stat["looks"]+=1
             stat["foot_hits"]+=!isempty(nearby)
-            push!(stat["inspections"],(;sec=now÷GROVE_SECOND,range=grove_norm(stem.point),
-                known,nuts=length(nearby),H=look.episode["inspection"]["H"]))
+            inspection=(;sec=now÷GROVE_SECOND,range=grove_norm(stem.point),
+                known,nuts=length(nearby),H=look.episode["inspection"]["H"])
+            if ACORN_LOOK_AROUND[]
+                inspection=(;inspection...,expected=look.choice["expected"],foot.shifts)
+            end
+            push!(stat["inspections"],inspection)
             reading=(;reading.stems,fruits=vcat(nearby,reading.fruits))
             FOOT_NS[]+=time_ns()-start
         end

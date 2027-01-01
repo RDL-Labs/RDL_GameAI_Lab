@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc">
+  <title id="title">Dの354秒目　視野内の注視順と、隣の木の実までの距離</title>
+  <desc id="desc">左下、右下、右上、左上の順で確認し、4回目に1粒を認識。注目した幹からは1.224 LW、本人からは1.892 LW離れている。</desc>
+  <style>
+    text { font-family: 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif; font-size: 18px; fill: #203840 }
+    .h { font-size: 23px; font-weight: bold }
+    .n { font-size: 26px; font-weight: bold; text-anchor: middle }
+    .note { font-size: 16px; fill: #435b60 }
+    .label { font-weight: bold; paint-order: stroke; stroke: #fafbf9; stroke-width: 5px; stroke-linejoin: round }
+  </style>
+  <rect width="1200" height="490" rx="16" fill="#fafbf9"/>
+  <path d="M625 30V460" stroke="#cdd9d6"/>
+  <text x="30" y="49" class="h">Dの354秒目　足元の注視順</text>
+  <text x="659" y="49" class="h">実は隣の木から落ちていた</text>
+  <!-- 1536 × 768 at 0.36 px per sensor pixel. -->
+  <g transform="translate(30 103)">
+    <rect width="552.96" height="276.48" fill="#e6ecee"/>
+    <rect width="276.48" height="138.24" fill="#ffebcf"/>
+    <path d="M276.48 0V276.48 M0 138.24H552.96" stroke="#879ca3" stroke-dasharray="5 4"/>
+    <rect x="138.24" y="69.12" width="276.48" height="138.24" fill="#cdf0e6" fill-opacity=".83" stroke="#247e72" stroke-width="2"/>
+    <text x="276" y="145" text-anchor="middle" font-weight="bold">最初の注視</text>
+    <text x="64" y="231" class="n">1</text><text x="489" y="231" class="n">2</text>
+    <text x="489" y="57" class="n">3</text><text x="64" y="57" class="n">4</text>
+    <circle cx="112.5" cy="32.8" r="8" fill="#bb5317" stroke="white" stroke-width="3"/>
+    <text x="130" y="40">実を認識</text>
+  </g>
+  <text x="30" y="423">中央から周辺へ。4回目の追加観測で発見。</text>
+  <text x="30" y="454" class="note">番号は窓を移した順。9画素の実を拡大して表示。</text>
+  <!-- Plan view, 110 px/LW. Stem (-19, 1) -> (806, 154). -->
+  <g>
+    <circle cx="806" cy="154" r="14" fill="#28736b"/>
+    <circle cx="933" cy="122.86" r="13" fill="#24508b"/>
+    <path d="M806 154L806.23 287.93" stroke="#28736b" stroke-width="3"/>
+    <path d="M933 122.86L806.23 287.93" stroke="#24508b" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M806 374L806.23 287.93" stroke="#b75519" stroke-width="3"/>
+    <circle cx="806.23" cy="287.93" r="9" fill="#bb5317" stroke="white" stroke-width="2"/>
+    <circle cx="806" cy="374" r="14" fill="#b75519"/>
+    <text x="665" y="119">注目した木</text><text x="665" y="144" class="note">実なし</text>
+    <text x="957" y="128" font-weight="bold">D</text>
+    <text x="690" y="225" class="label">1.224 LW</text>
+    <text x="881" y="218" class="label">1.892 LW</text>
+    <text x="830" y="295" font-weight="bold">認識したドングリ</text>
+    <text x="830" y="380">実を供給した木</text>
+    <text x="659" y="438">幹の近くとみなす距離も、手の届く距離も1.25 LW。</text>
+    <text x="659" y="464" class="note">距離は観測値から計算。供給元は実験後に照合。</text>
+  </g>
+</svg>

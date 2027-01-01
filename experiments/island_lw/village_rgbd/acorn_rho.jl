@@ -9,6 +9,12 @@ end
 const GROUND_CAMERA=Ref{VillageGPU.Renderer}()
 const GROUND_WIDTH=Ref(NUT_TRIAL.standard)
 
+function acorn_ground_patch(camera::VillageGodot.Renderer,position,yaw,parts,down,offset)
+    @assert camera.mesh===GROUND_CAMERA[].mesh
+    VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;offset,down,
+        width=GROVE_FOVEA.width,hfov=GROVE_FOVEA.hfov)
+end
+
 function acorn_floor_photo(camera::VillageGodot.Renderer,position,yaw,parts,down)
     @assert camera.mesh===GROUND_CAMERA[].mesh
     expose(width,hfov)=VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;width,down,hfov)
@@ -32,7 +38,8 @@ function nut_metrics(record)
     (;residents,record.stats,lesson=record.acorn.lesson_seconds,foot=record.acorn.foot_seconds)
 end
 
-function compare_nuts(source,out;fovea=false)
+function compare_nuts(source,out;fovea=false,look_around=false)
+    fovea && look_around && error("Choose one comparison")
     (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)=godot_inputs(source,out,out)
     base=JSON3.read(read(source))
     @assert all(iszero,base.scene.initial_inventory) && base.config.stores=="personal"
@@ -53,17 +60,21 @@ function compare_nuts(source,out;fovea=false)
             fixed="guided practice poses and demonstration; original house, delivery and rest settings",
             food_pursuit=FOOD_PURSUIT,neck=FOOD_NECK_STEERING,acorn=NUT_TRIAL,
             down=GROVE_OPTICS.down,hfov=GroveEye.PANEL.hfov,min_pixels=GROVE_OPTICS.min_pixels)
-        order=fovea ? ("detail-warm","center-warm","detail-1","center-1","center-2","detail-2") :
+        order=look_around ? ("center-warm","shift-warm","center-1","shift-1","shift-2","center-2") :
+            fovea ? ("detail-warm","center-warm","detail-1","center-1","center-2","detail-2") :
             ("detail-warm","standard","detail")
-        fovea && (conditions=(;conditions...,fovea=GROVE_FOVEA,order))
+        (fovea || look_around) && (conditions=(;conditions...,fovea=GROVE_FOVEA,order))
+        look_around && (conditions=(;conditions...,look_cost=GROVE_LOOK_COST))
         println(conditions)
         flush(stdout)
         scenery(out,base.scene)
         metrics=NamedTuple[]
         for label in order
-            GROUND_WIDTH[]=startswith(label,"center") ? GROVE_FOVEA.width :
+            ACORN_LOOK_AROUND[]=startswith(label,"shift")
+            GROUND_WIDTH[]=look_around || startswith(label,"center") ? GROVE_FOVEA.width :
                 label=="standard" ? NUT_TRIAL.standard : NUT_TRIAL.detail
             cfg=(;conditions...,foot_width=GROUND_WIDTH[])
+            look_around && (cfg=(;cfg...,look_around=ACORN_LOOK_AROUND[]))
             println("Starting ",label)
             flush(stdout)
             record=store_trial(base,geometry,backend,cfg,conditions.start,VILLAGE_SECONDS)
@@ -74,8 +85,10 @@ function compare_nuts(source,out;fovea=false)
             println(row)
             flush(stdout)
         end
-        write(joinpath(out,fovea ? "acorn-fovea.json" : "acorn-rho.json"),JSON3.write((;conditions,metrics)))
+        name=look_around ? "acorn-look-around" : fovea ? "acorn-fovea" : "acorn-rho"
+        write(joinpath(out,name*".json"),JSON3.write((;conditions,metrics)))
     finally
+        ACORN_LOOK_AROUND[]=false
         close(backend)
         isassigned(GROUND_CAMERA) && close(GROUND_CAMERA[])
         GroveEye.ACORN_SCALE[]=1.
@@ -87,6 +100,6 @@ function compare_nuts(source,out;fovea=false)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3]=="--fovea")
-    compare_nuts(ARGS[1],ARGS[2];fovea=length(ARGS)==3)
+    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--fovea","--look-around"))
+    compare_nuts(ARGS[1],ARGS[2];fovea=last(ARGS)=="--fovea",look_around=last(ARGS)=="--look-around")
 end

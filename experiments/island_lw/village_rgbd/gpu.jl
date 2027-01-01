@@ -29,7 +29,7 @@ mutable struct Renderer
     pixels::Vector{UInt32}
     offsets::Dict{Int,Int}
     max_foot_width::Int
-    foot_projection::Union{Nothing,Tuple{Int,Float64,Float64}}
+    foot_projection::Union{Nothing,Tuple{Int,Float64,Float64,NTuple{2,Int}}}
     dispatches::Int
     panels::Int
     verify::Bool
@@ -71,11 +71,11 @@ function compile!(r,d)
 end
 
 # CPU optics computed in the same precision/order as Cam.capture.
-function panel_rays(w,down,hfov)
+function panel_rays(w,down,hfov,offset=(0,0))
     extent=tand(hfov/2)
     sd,cd=Float32.(sincosd(down))
     [begin
-        x,y,z=Float32.(Cam.pixel_ray((col-.5)/w,(row-.5)/(w÷2),extent,sd,cd))
+        x,y,z=Float32.(Cam.pixel_ray(col,row,w,extent,sd,cd,offset))
         ground=y<0 ? -Float32(Eyes.EYE)/y : Inf32
         t=Cam.OPTICS.near<=ground<Eyes.PANEL.far ? ground : Float32(Eyes.PANEL.far)
         (x,y,z,t)
@@ -187,16 +187,17 @@ function Eyes.panel_image(r::Renderer,mesh,index,p,heading,width,parts)
     finish_image!(r,index,p,heading,width,parts,Eyes.PANEL.down,Eyes.PANEL.hfov)
 end
 
-# One supplemental straight-ahead exposure after consuming the ordinary batch.
+# One supplemental exposure after consuming the ordinary batch. The window
+# offset is in pixels (+right, +down), independent of the device buffer offset.
 # The default pitch in degrees matches GROVE_OPTICS.down in acorn_sight.jl.
 # Reuse the same mesh and scratch buffers. Only prepare! counts as a batch.
 function foot_image!(r::Renderer,position,yaw_deg,balls;
-        width=last(Eyes.WIDTHS),down=52.,hfov=Eyes.PANEL.hfov)
+        width=last(Eyes.WIDTHS),down=52.,hfov=Eyes.PANEL.hfov,offset::NTuple{2,Int}=(0,0))
     r.kernel!=C_NULL || error("Closed GPU renderer")
     width isa Integer && iseven(width) && 2<=width<=r.max_foot_width &&
         isfinite(down) && 0<hfov<180 || error("Invalid GPU foot projection")
     width,down,hfov=Int(width),Float64(down),Float64(hfov)
-    projection=(width,down,hfov)
+    projection=(width,down,hfov,offset)
     if projection!=r.foot_projection
         rays=panel_rays(projection...)
         check(ccall((:clEnqueueWriteBuffer,CL),Int32,(Handle,Handle,UInt32,Csize_t,Csize_t,Handle,UInt32,Handle,Handle),
@@ -208,24 +209,24 @@ function foot_image!(r::Renderer,position,yaw_deg,balls;
     r.panels=0 # the previous batch is no longer readable
     r.views[:,1].=(position[1],Eyes.EYE,position[2],sy,cy,pixel_count,FOOT_OFFSET,0)
     dispatch!(r,1,pixel_count,pixel_count)
-    finish_image!(r,1,position,yaw_deg,width,balls,down,hfov)
+    finish_image!(r,1,position,yaw_deg,width,balls,down,hfov,offset)
 end
 
-function finish_image!(r,index,p,heading,width,parts,down,hfov)
+function finish_image!(r,index,p,heading,width,parts,down,hfov,offset=(0,0))
     origin=(Float32(p[1]),Float32(Eyes.EYE),Float32(p[2]))
     sy,cy=Float32.(sincosd(heading))
     sd,cd=Float32.(sincosd(down))
     rgb=Matrix{UInt32}(undef,width÷2,width)
     depth=Matrix{Float32}(undef,width÷2,width)
-    offset=Int(r.views[8,index])
+    buffer_offset=Int(r.views[8,index])
     @inbounds for i in eachindex(depth)
-        rgb[i]=r.pixels[2(offset+i)-1]
-        depth[i]=reinterpret(Float32,r.pixels[2(offset+i)])
+        rgb[i]=r.pixels[2(buffer_offset+i)-1]
+        depth[i]=reinterpret(Float32,r.pixels[2(buffer_offset+i)])
     end
-    image=Cam.finish!(rgb,depth,origin,sy,cy,sd,cd,tand(hfov/2),Float32(Eyes.PANEL.far),parts)
+    image=Cam.finish!(rgb,depth,origin,sy,cy,sd,cd,tand(hfov/2),Float32(Eyes.PANEL.far),parts,offset)
     if r.verify
         # Optional exact shadow rendering is excluded from timing trials.
-        cpu=Cam.capture(r.mesh,p,heading,parts;width,hfov,down,eye=Eyes.EYE,far=Eyes.PANEL.far)
+        cpu=Cam.capture(r.mesh,p,heading,parts;width,hfov,down,eye=Eyes.EYE,far=Eyes.PANEL.far,offset)
         for field in (:rgb,:depth)
             x,y=getproperty(cpu,field),getproperty(image,field)
             if !isequal(x,y)

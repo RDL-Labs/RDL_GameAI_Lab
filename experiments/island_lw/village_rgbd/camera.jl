@@ -113,6 +113,11 @@ end
     vertical=(.5-v)*extent
     (lateral,vertical*cs-sn,vertical*sn+cs)
 end
+# Move the sampled window in pixels (+right, +down) on the same focal plane.
+# The optical axis and the basis for axial depth stay fixed.
+@inline function pixel_ray(col,row,width,extent,sn,cs,offset)
+    pixel_ray((col+offset[1]-.5)/width,(row+offset[2]-.5)/(width÷2),extent,sn,cs)
+end
 function ray(u,v;hfov=OPTICS.hfov,down=OPTICS.down)
     pixel_ray(u,v,tand(hfov/2),sincosd(down)...)
 end
@@ -181,14 +186,14 @@ end
 
 # Conservative screen bounds of the box enclosing a sphere. Its exact near
 # surface is tested per ray even if another sphere or a wall overlaps it.
-function screen_bounds(c,axial,r,half_size,focal)
+function screen_bounds(c,axial,r,half_size,focal,shift)
     a,b=axial-r,axial+r
     lo=(c-r)/((c-r)<0 ? a : b)
     hi=(c+r)/((c+r)<0 ? b : a)
-    max(1,floor(Int,half_size+lo*focal)):min(2half_size,ceil(Int,half_size+hi*focal+1))
+    max(1,floor(Int,half_size+lo*focal)-shift):min(2half_size,ceil(Int,half_size+hi*focal+1)-shift)
 end
 
-function draw_ball!(rgb,depth,ball,origin,sy,cy,sd,cd,focal)
+function draw_ball!(rgb,depth,ball,origin,sy,cy,sd,cd,focal,offset)
     h,w=size(depth)
     x,y,z=ball.x-origin[1],ball.y-origin[2],ball.z-origin[3]
     r=ball.radius
@@ -198,16 +203,16 @@ function draw_ball!(rgb,depth,ball,origin,sy,cy,sd,cd,focal)
     axial=forward*cd-y*sd
     axial+r<OPTICS.near && return
     if axial-r>OPTICS.near
-        cols=screen_bounds(side,axial,r,w÷2,focal)
-        rows=screen_bounds(-vertical,axial,r,h÷2,focal)
+        cols=screen_bounds(side,axial,r,w÷2,focal,offset[1])
+        rows=screen_bounds(-vertical,axial,r,h÷2,focal,offset[2])
     else
         cols=1:w
         rows=1:h
     end
     c=side*side+vertical*vertical+axial*axial-r*r
     @inbounds for col in cols,row in rows
-        u=(col-.5f0-w÷2)/focal
-        v=(h÷2+.5f0-row)/focal
+        u=(col+offset[1]-.5f0-w÷2)/focal
+        v=(h÷2+.5f0-(row+offset[2]))/focal
         a=1f0+u*u+v*v
         b=u*side+v*vertical+axial
         disc=b*b-a*c
@@ -222,7 +227,7 @@ function draw_ball!(rgb,depth,ball,origin,sy,cy,sd,cd,focal)
 end
 
 function capture(mesh,position,yaw_deg,balls; width=OPTICS.width,hfov=OPTICS.hfov,
-        down=OPTICS.down,eye=OPTICS.eye,far=OPTICS.far)
+        down=OPTICS.down,eye=OPTICS.eye,far=OPTICS.far,offset::NTuple{2,Int}=(0,0))
     iseven(width) && width>=2 && 0<hfov<180 && far>OPTICS.near || error("Invalid RGB-D projection")
     height=width÷2
     origin=(Float32(position[1]),Float32(eye),Float32(position[2]))
@@ -234,7 +239,7 @@ function capture(mesh,position,yaw_deg,balls; width=OPTICS.width,hfov=OPTICS.hfo
     extent=tand(hfov/2)
     far_plane=Float32(far)
     @inbounds for col in 1:width,row in 1:height
-        right,up,forward=Float32.(pixel_ray((col-.5)/width,(row-.5)/height,extent,sd,cd))
+        right,up,forward=Float32.(pixel_ray(col,row,width,extent,sd,cd,offset))
         direction=(cy*right+sy*forward,up,cy*forward-sy*right)
         ground=up<0 ? -origin[2]/up : Inf32
         t,color=OPTICS.near<=ground<far_plane ? (ground,GROUND_COLOR) : (far_plane,SKY_COLOR)
@@ -244,14 +249,14 @@ function capture(mesh,position,yaw_deg,balls; width=OPTICS.width,hfov=OPTICS.hfo
         rgb[row,col]=color
         depth[row,col]=t
     end
-    finish!(rgb,depth,origin,sy,cy,sd,cd,extent,far_plane,balls)
+    finish!(rgb,depth,origin,sy,cy,sd,cd,extent,far_plane,balls,offset)
 end
 
 # Same depth test and drawing order for dynamic objects on either backend.
-function finish!(rgb,depth,origin,sy,cy,sd,cd,extent,far_plane,balls)
+function finish!(rgb,depth,origin,sy,cy,sd,cd,extent,far_plane,balls,offset=(0,0))
     focal=Float32(size(depth,2)/(2extent))
     for ball in balls
-        draw_ball!(rgb,depth,ball,origin,sy,cy,sd,cd,focal)
+        draw_ball!(rgb,depth,ball,origin,sy,cy,sd,cd,focal,offset)
     end
     @inbounds for i in eachindex(depth)
         depth[i]==far_plane && (depth[i]=0)

@@ -24,6 +24,9 @@ function grove_prediction(memory,stem)
 end
 
 grove_nearby(stem,reading)=filter(f->grove_norm(f.point.-stem.point)<=GROVE_REACH,reading.fruits)
+grove_extra_strides(distance)=max(0.,(distance-GROVE_REACH)/GROVE_STRIDE)
+
+include("acorn_look_around.jl")
 
 # A fresh inspection tests the local food hypothesis only. An occluded
 # view is unknown. A miss is not a failed pickup or evidence of zero stock.
@@ -48,7 +51,7 @@ function grove_options(memory,reading,stems,focused,episode)
         precision=fruit===nothing ? 0. : fruit.pixels/(fruit.pixels+GROVE_MATCH.aim_pixels)
         local_H=episode===nothing ? 0. : episode["inspection"]["H"]
         support=fruit===nothing ? max(0.,expected-local_H) : 1.
-        step_count=max(0.,(distance-GROVE_REACH)/GROVE_STRIDE)
+        step_count=grove_extra_strides(distance)
         # The centre of the uncertainty band is the estimated arm's reach.
         # A stride beyond it is evidence for walking, not for grasping now.
         near=clamp(.5+(GROVE_REACH-distance)/GROVE_STRIDE,0.,1.)
@@ -83,7 +86,8 @@ end
 
 # One encounter. The trial holds the first observed tree track across
 # self-motion. No known site coordinates, no redraw on a declined attempt.
-function grove_run!(memory,scene;on_photo=nothing,foveated=false)
+function grove_run!(memory,scene;on_photo=nothing,foveated=false,look_around=false)
+    look_around && !foveated && error("Peripheral inspection requires a foveated image")
     episodes=get!(() -> Any[],memory,"tree_encounters")
     serial=length(episodes)+1
     trial=nothing
@@ -99,7 +103,8 @@ function grove_run!(memory,scene;on_photo=nothing,foveated=false)
         memory["grove_us"]=now
         scene.world.seconds+=1
         position=scene.world.positions[scene.pupil]
-        photo=grove_photo(GROVE_MESH,grove_balls(scene),position,heading;focus=focused,foveated)
+        parts=grove_balls(scene)
+        photo=grove_photo(GROVE_MESH,parts,position,heading;focus=focused,foveated)
         reading=grove_read(photo)
         on_photo===nothing || on_photo(tick,photo)
         if projected===nothing
@@ -108,6 +113,16 @@ function grove_run!(memory,scene;on_photo=nothing,foveated=false)
         elseif focused
             # At the feet the crown and trunk can be out of frame. No new
             # stem observation is recorded from a carried projection.
+            if look_around
+                scan=grove_look_around(photo,reading,projected,trial["look_expected"],
+                        trial["inspection"]["H"]) do offset
+                    GroveCam.capture(GROVE_MESH,position,heading,parts;offset,
+                        width=GROVE_FOVEA.width,hfov=photo.hfov,down=photo.down,
+                        eye=GroveEye.EYE,far=GroveEye.PANEL.far)
+                end
+                trial["gaze_shifts"]=scan.shifts
+                reading=scan.reading
+            end
             if !grove_inspect!(trial,projected,reading,now)
                 LW.action_trial_close!(trial,"interrupted","unknown_floor")
                 break

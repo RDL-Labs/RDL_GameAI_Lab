@@ -98,7 +98,7 @@ end
 
 # Local optical tolerance (LW per component) and price of an extra
 # exposure in units of the goal relation. Same price at every bearing.
-const LANDMARK_LOOK=(residual_pixels=1.,cost=.05)
+const LANDMARK_LOOK=(residual_pixels=1.,cost=GROVE_LOOK_COST)
 
 function landmark_measurements(reference,reading)
     profiles=[tree.profile for tree in reading.trees]

@@ -64,8 +64,23 @@ function nut_checks()
         blind.periphery.image.rgb[32:33,60:62].=0xd38230
         found=grove_read(blind)
         @test found.outer_fruits==1 && only(found.fruits).pixels==6
+        # Only the selected patch is exposed. Reject a missing periphery,
+        # a settled hypothesis and a costlier-than-useful observation.
+        unseen=grove_unseen_ground(narrow.periphery,(point=(0.,1.),))
+        @test sum(unseen)>0 && iszero(sum(grove_tiles(unseen,GROVE_CENTER)))
+        @test grove_next_window(unseen,0.).candidate==GROVE_CENTER
+        @test grove_next_window(unseen,1.;cost=1.).candidate==GROVE_CENTER
+        @test grove_next_window(zeros(4,4),1.).candidate==GROVE_CENTER
+        no_shot=offset->error("unwarranted shift")
+        stem=(point=(0.,1.),)
+        @test isempty(grove_look_around(no_shot,narrow,obs,stem,.6,.6).shifts)
+        confirmed=merge(obs,(fruits=[(point=stem.point,pixels=6)],))
+        @test isempty(grove_look_around(no_shot,narrow,confirmed,stem,1.,0.).shifts)
+        # Barely visible ground around an unrelated stem must not be used.
+        @test iszero(sum(grove_unseen_ground(narrow.periphery,(point=(0.,100.),))))
     end
     central_picks=0
+    shifted_picks=0
     for (absx,z) in GROVE_PLOTS, side in (-1,1)
         x=side*absx
         GROVE_LESSON_WIDTH[]=standard
@@ -75,6 +90,8 @@ function nut_checks()
         depleted=grove_probe(memory,x,z;stock=0)
         central=grove_run!(deepcopy(memory),grove_plot(x,z);foveated=true)
         central_empty=grove_run!(deepcopy(memory),grove_plot(x,z;stock=0);foveated=true)
+        shifted=grove_run!(deepcopy(memory),grove_plot(x,z);foveated=true,look_around=true)
+        shifted_empty=grove_run!(deepcopy(memory),grove_plot(x,z;stock=0);foveated=true,look_around=true)
         firstlook(run)=findfirst(row->row.focused,run.trace)
         step=firstlook(low.run)
         @test step!==nothing && step==firstlook(high.run)
@@ -93,11 +110,28 @@ function nut_checks()
         @test central.picked===nothing ? central.stock[1]==1 :
             central.stock[1]==0 && central.inventory==[ACORN_PRESET] && central.trace[step].nuts>0
         central_picks+=central.picked!==nothing
+        shifted_picks+=shifted.picked!==nothing
+        @test firstlook(shifted)==step && shifted.trace[1:step-1]==central.trace[1:step-1]
+        @test shifted.trace[step].position==central.trace[step].position
+        shifts=shifted.trial["gaze_shifts"]
+        @test all(s->s.gain>0,shifts) && allunique(s.offset for s in shifts)
+        @test isempty(shifted_empty.inventory) && all(t->t.act!="pickup",shifted_empty.trace)
+        @test shifted_empty.trial["inspection"]["H"]≈shifted_empty.trial["look_expected"]
+        if central.trace[step].nuts>0
+            @test isempty(shifts) && shifted.trace==central.trace
+        end
+        if central.trace[step].nuts==0
+            @test !isempty(shifts) && last(shifts).nuts>0
+            @test shifted.trial["inspection"]["H"]==0
+            @test shifted.trial["inspection"]["observed"]==1
+            @test shifted.picked==1 && shifted.inventory==[ACORN_PRESET] && shifted.stock[1]==0
+        end
         println((;x,z,step,standard=low.actions,detail=high.actions,
             visible=high.run.trace[step].nuts,empty=depleted.actions[end],
-            center_visible=central.trace[step].nuts,center_action=last(central.trace).act))
+            center_visible=central.trace[step].nuts,center_action=last(central.trace).act,
+            shifts,shifted_visible=shifted.trace[step].nuts,shifted_action=last(shifted.trace).act))
     end
-    println((;GROVE_FOVEA,central_picks))
+    println((;GROVE_FOVEA,central_picks,shifted_picks))
 end
 
 @testset "Acorn size, sight and independent pickup" begin

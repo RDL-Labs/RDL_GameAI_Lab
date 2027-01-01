@@ -10,12 +10,14 @@ param(
     [switch]$ForageRoutes,
     [switch]$AcornRho,
     [switch]$AcornFovea,
+    [switch]$AcornLookAround,
     [string]$EntryReference,
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
-if ($AcornRho -and $AcornFovea) { throw 'Choose either AcornRho or AcornFovea' }
-if (($AcornRho -or $AcornFovea) -and ($ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run acorn trials separately' }
+$acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent
+if ($acornTrials -gt 1) { throw 'Choose only one acorn trial' }
+if ($acornTrials -and ($ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run acorn trials separately' }
 if ($ForageRoutes -and ($HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run ForageRoutes separately' }
 if ($HouseStores -and $CheckOnly) { throw 'Choose either HouseStores or CheckOnly' }
 if ($EntryRoute -and -not ($HouseStores -or $EntryReference)) { throw 'EntryRoute requires HouseStores or a loaded EntryReference' }
@@ -48,7 +50,9 @@ try {
             Start-Sleep -Milliseconds 200
         }
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
-        if ($AcornFovea) {
+        if ($AcornLookAround) {
+            & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --look-around
+        } elseif ($AcornFovea) {
             & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --fovea
         } elseif ($AcornRho) {
             & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir
@@ -82,7 +86,7 @@ try {
             node "$scriptPath/house_store_report.cjs" $dir
         }
         if ($LASTEXITCODE) { throw 'House store audit failed' }
-    } elseif (-not $CheckOnly -and -not $EntryReference -and -not $AcornRho -and -not $AcornFovea) {
+    } elseif (-not $CheckOnly -and -not $EntryReference -and -not $acornTrials) {
         node "$scriptPath/godot_report.cjs" $dir
         if ($LASTEXITCODE) { throw 'Report failed' }
         node "$scriptPath/godot_eyes.cjs" $dir
