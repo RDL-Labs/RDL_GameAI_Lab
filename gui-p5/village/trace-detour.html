@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四軒村 ｜ 経路と判断</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px;max-width:1220px;background:#f5f4ec;color:#183734;font:14px/1.55 "Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+header,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:15px}h1,h2,p{margin:0}h1{font-size:23px}h2{font-size:16px}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #c5d2c5;border-radius:7px;padding:5px 11px;background:#fffef9;color:inherit}
+button[aria-pressed=true],button:hover{background:#174d47;color:white}
+main{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;align-items:start}
+section{border:1px solid #d9dfd1;border-radius:15px;background:#fffef9;padding:16px;min-width:0}
+small,.note{color:#516965;font-size:12px}#time{font-weight:bold;font-size:21px;min-width:83px}
+#slider{width:100%;accent-color:#14796b;cursor:pointer;margin:10px 0}#reviews{margin:2px 0 12px}#reviews button{font-size:12px;padding:2px 7px}
+svg{width:100%;display:block;margin:8px 0}#map{background:#f1f3e7;border-radius:10px}svg text{font:600 13px "Yu Gothic UI",sans-serif;fill:#173731;paint-order:stroke;stroke:#fffef9;stroke-width:3px}
+#chart{cursor:crosshair}#status{border-radius:9px;background:#e9f3ec;padding:11px 14px;line-height:1.85;margin-bottom:14px}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:4px 5px;border-bottom:1px solid #e5eadf}th{font-size:12px;color:#45665e}th:first-child,td:first-child{text-align:left}
+td:first-child{font:12px Consolas,monospace}tr.selected{background:#ffebbf;font-weight:bold}
+#list{overflow:auto;margin:7px 0}#legend{font-weight:bold;font-size:13px}
+@media(max-width:920px){main{grid-template-columns:1fr}body{max-width:620px;padding:10px}section{padding:10px}h1{font-size:20px}}
+</style>
+<header><div><small>四軒村　/　Godot 視覚　/　600 秒</small><h1 id="title"></h1></div>
+<div class="line"><button id="nuts">ドングリ限定</button><button id="all">全食料</button></div></header>
+<main>
+<section>
+<div id="legend" class="line"><span style="color:#bb5423">━ 全食料</span><span style="color:#16748b">━ ドングリ限定</span>　<span style="color:#bc3558">● 木苺</span><span style="color:#80501c">◆ ドングリ</span><span style="color:#5465bf">● 貝</span><span style="color:#e77933">● 果実</span></div>
+<svg id="map" viewBox="0 0 522 462" role="img" aria-label="両条件で歩いた経路と食料地点"></svg>
+<p class="note">太線が選択中の経路。丸は現在位置、点線はその後の移動。経路を押すと近い時刻へ移動します。食料は観察者から見た分布で、採り切った地点は薄く表示します。</p>
+<h2 style="margin-top:12px">見込みとの差　H</h2>
+<div class="line" style="font-size:13px"><b style="color:#b94f22">━ 食料の親目的</b><b style="color:#16748b">━ 獲得手段</b><span>● 日次計画の再評価</span></div>
+<svg id="chart" viewBox="0 0 522 117" aria-label="選択中の条件のHの推移"></svg>
+</section>
+<section>
+<div class="line"><span id="time"></span><button id="prev">−1秒</button><button id="next">＋1秒</button><span class="note">各秒の行動開始時</span></div>
+<input id="slider" type="range" min="0" max="599" value="599" aria-label="経過秒">
+<div id="reviews" class="line"></div>
+<div id="status"></div>
+<h2>移動・見回しの候補　<span class="note">選択を黄色で表示</span></h2>
+<div id="list"></div>
+<p id="detail"></p>
+<p class="note" style="margin-top:10px">得点は優先度に学習と視覚補正を加え、候補Hによる減点を引いた値。場所Hの減点と未知の場所への加点は優先度に含まれます。横線は記録の対象外です。</p>
+</section>
+</main>
+<script>
+const data=/*RECORD*/null;
+const {actor,arms,houses,sites,solids}=data;
+const el=id=>document.getElementById(id), dec=(x,d=2)=>x==null?'–':x.toFixed(d);
+const color=['#16748b','#bc5424'], pct=x=>x==null?'–':dec(100*x,2)+'%';
+const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const resident=actor.slice(-1).toUpperCase();
+el('title').textContent=resident+' の経路と候補の重み';
+let arm=1;
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const line=(coords,c,w,style='')=>'<polyline points="'+coords.join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round" '+style+'/>';
+const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+const range=arms.flatMap(a=>a.positions);
+const edge=i=>[Math.min(...range.map(p=>p[i])),Math.max(...range.map(p=>p[i]))];
+const [left,right]=edge(0),[minZ,maxZ]=edge(1);
+const scale=Math.min(464/(right-left+8),410/(maxZ-minZ+18));
+const xy=([x,z])=>[261+scale*(x-(left+right)/2),231-scale*(z-(maxZ+minZ)/2+5)];
+function mapFrame(a,s){
+  const stock=sites.map(q=>q.stock);
+  for(const [t,i] of a.used) if(t<=s) stock[i]--;
+  let html='';
+  for(const [u,v,k,r] of solids) html+=dot(...xy([u/2,6-v/2]),Math.max(2,r*scale/2),k==='tree'?'#d0dec9':'#c6c9c5');
+  for(const h of Object.values(houses)){
+    const [x,y]=xy([h.x,h.z]);
+    html+='<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" rx="2" fill="#94a597"/>';
+  }
+  const [cx,cy]=xy([0,6]);
+  html+=dot(cx,cy,scale*1.25,'#fffdf6')+dot(cx,cy,4,'#214b42');
+  sites.forEach(({point,kind,stock:n},i)=>{
+    if(!n) return;
+    const [x,y]=xy(point);
+    html+='<g opacity="'+(stock[i]?1:.24)+'">'+(kind==='acorn'?
+      '<path d="M'+x+' '+(y-5)+'l5 5 -5 5 -5 -5Z" fill="#80501c"/>':
+      dot(x,y,4.7,kind==='berry'?'#bc3558':kind==='shell'?'#5465bf':'#e77933'))+'</g>';
+  });
+  for(const j of [1-arm,arm]){
+    const points=arms[j].positions.map(xy),w=j===arm?2.7:1.7;
+    html+=line(points.slice(s),color[j],1.4,'stroke-dasharray="3 4" opacity=".5"');
+    html+=line(points.slice(0,s+1),color[j],w);
+    html+=dot(...points[s],7,'white')+dot(...points[s],5,color[j]);
+  }
+  const p=xy(a.positions[s]), [hx,hy]=xy([houses[actor].x,houses[actor].z]);
+  html+=label(cx-39,cy+3,'拠点')+label(hx-31,hy+15,'自宅');
+  html+=label(p[0]+8,p[1]+17,resident+'  '+s+'秒');
+  html+=line([[18,428],[18,434],[18+5*scale,434],[18+5*scale,428]],'#355950',1.6)+label(18,452,'5 LW');
+  el('map').innerHTML=html;
+}
+const graphX=t=>33+t*475/600;
+function plot(a,s){
+  const hMax=Math.max(1,Math.ceil(Math.max(...a.decisions.flatMap(r=>[r?.food_H||0,r?.attemptH||0,r?.review?.H||0]))));
+  const y=h=>86-h*76/hMax;
+  let html='';
+  for(const h of [0,hMax/2,hMax]) html+=line([[33,y(h)],[508,y(h)]],'#d3e0d4',1)+label(2,y(h)+5,h);
+  for(let t=0;t<=600;t+=100) html+=label(graphX(t)-10,108,t);
+  for(const [key,c] of [['food_H',color[1]],['attemptH',color[0]]]){
+    let segment=[];
+    for(let i=0;i<=600;i++){
+      const h=a.decisions[i]?.[key];
+      if(h==null){
+        if(segment.length) html+=line(segment,c,2.5);
+        segment=[];
+      }else segment.push([graphX(i),y(h)]);
+    }
+  }
+  for(const i of a.reviews) html+=dot(graphX(i),y(a.decisions[i].review.H),4,'#163e36');
+  html+=line([[graphX(s),4],[graphX(s),90]],'#213e34',1.2,'stroke-dasharray="3 2"');
+  el('chart').innerHTML=html;
+}
+const actions={walk:'歩行',scan:'見回し',pickup:'採取',rest:'休息',deposit:'荷下ろし',eat:'食事'};
+function show(sec){
+  const slider=el('slider');
+  slider.value=sec;
+  const s=+slider.value,a=arms[arm],d=a.decisions[s];
+  ['nuts','all'].forEach((id,i)=>el(id).setAttribute('aria-pressed',i===arm));
+  el('time').textContent=s+' 秒';
+  mapFrame(a,s);
+  plot(a,s);
+  el('reviews').innerHTML='<small>日次判断へ</small>'+a.reviews.map(i=>'<button data-t="'+i+'">'+i+'秒</button>').join('');
+  const actual=actions[a.actions[s]]||escapeText(a.actions[s]);
+  const review=d?.review;
+  const notes=['<b>'+actual+'　'+(!d?'判断記録なし':d.returning?'帰還':'食料確保')+'</b>　'+
+    '最寄りの食料 '+dec(a.nearest[s])+' LW'+(d?'　視認 '+d.seen+'件':'')];
+  if(review) notes.push('日次判断 '+review.us/1e6+'秒　帰還 '+pct(review.return_probability)+'　日次H '+dec(review.H,3));
+  if(d) notes.push('食料の親H '+dec(d.food_H,3)+'　獲得手段H '+dec(d.attemptH,3)+'　帰還H '+dec(d.home_H,3));
+  if(d?.ballot) notes.push('獲得手段　'+d.ballot.map(x=>escapeText(x.method)+' '+dec(x.priority,3)+' ('+pct(x.probability)+')').join(' ／ '));
+  const inspection=a.inspections.find(k=>k.sec===s);
+  if(inspection) notes.push('足元のドングリ '+inspection.nuts+'個　確認後のH '+dec(inspection.H,3));
+  el('status').innerHTML=notes.join('<br>');
+  const opts=[...(d?.options||[])].sort((a,b)=>b.p-a.p);
+  el('list').innerHTML=opts.length?'<table><thead><tr><th>候補</th><th>場所H</th><th>優先度</th><th>視覚補正</th><th>得点</th><th>確率</th></tr></thead><tbody>'+
+    opts.map(c=>'<tr class="'+(c.method===d.chosen?'selected':'')+'"><td>'+escapeText(c.method)+'</td><td>'+dec(c.place,3)+'</td><td>'+dec(c.priority)+'</td><td>'+dec(c.prior)+'</td><td>'+dec(c.score)+'</td><td>'+pct(c.p)+'</td></tr>').join('')+'</tbody></table>':
+    '<p>この秒の移動候補の抽選記録はありません。</p>';
+  const c=opts.find(o=>o.method===d?.chosen);
+  const detail=[];
+  if(c){
+    if(c.cell && a.actions[s]==='walk') detail.push('予想区画 ['+escapeText(c.cell)+']　次の位置 ['+escapeText(a.decisions[s+1]?.cell??'不明')+']');
+    if(c.place!=null) detail.push('選択先の未知性 ＋'+dec(c.bonus,3)+'　場所の減点 −'+dec(c.debit,3));
+    detail.push('学習 ＋'+dec(c.learned,3)+'　候補Hの減点 −'+dec(c.penalty,3));
+  }
+  if(d?.angle!=null) detail.push((d.steer==null?'':'候補の方向 '+dec(d.steer,1)+'°　→　')+'補正後 '+dec(d.angle,1)+'°');
+  el('detail').innerHTML=detail.join('<br>');
+}
+el('reviews').onclick=e=>{if(e.target.dataset.t) show(e.target.dataset.t)};
+el('slider').oninput=e=>show(e.target.value);
+el('prev').onclick=()=>show(+el('slider').value-1);
+el('next').onclick=()=>show(+el('slider').value+1);
+el('chart').onclick=e=>{const r=el('chart').getBoundingClientRect();show(((e.clientX-r.left)*522/r.width-33)*600/475)};
+el('map').style.cursor='crosshair';
+el('map').onclick=e=>{
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(el('map').getScreenCTM().inverse());
+  const distances=arms[arm].positions.map(q=>{const [x,y]=xy(q);return Math.hypot(p.x-x,p.y-y)});
+  show(distances.indexOf(Math.min(...distances)));
+};
+['nuts','all'].forEach((id,i)=>el(id).onclick=()=>{arm=i;show(el('slider').value)});
+show(location.hash.slice(1)||599);
+</script>
+</html>

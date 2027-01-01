@@ -39,7 +39,7 @@ function nut_metrics(record)
     (;residents,record.stats,lesson=record.acorn.lesson_seconds,foot=record.acorn.foot_seconds)
 end
 
-function compare_nuts(source,out;fovea=false,look_around=false,reach=false,approach=false,detour=false,food_detour=false)
+function compare_nuts(source,out;fovea=false,look_around=false,reach=false,approach=false,detour=false,food_detour=false,audit=nothing)
     fovea+look_around+reach+approach+detour+food_detour<=1 || error("Choose one comparison")
     detour=detour || food_detour
     detour && !ACORN_DETOUR_TRIAL && error("Start with --detour or --food-detour to load the detour driver")
@@ -84,6 +84,11 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             foods=GroveEye.APP,local_range=GroveEye.SURFACE_RANGE,
             fixed_pickup="near_food_work: observed nut or patch in reach, pending comparison and execution",
             warmup_seconds=VILLAGE_SECONDS))
+        if audit!==nothing
+            @assert food_detour
+            order=("nuts-1","all-1")
+            conditions=(;conditions...,order,warmup_seconds=0,trace_resident=audit.resident)
+        end
         println(conditions)
         flush(stdout)
         scenery(out,base.scene)
@@ -108,6 +113,7 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             record=store_trial(base,geometry,backend,cfg,conditions.start,VILLAGE_SECONDS)
             endswith(label,"-warm") && continue
             write(joinpath(out,label*".json"),JSON3.write(record))
+            audit===nothing || audit.save(out,label)
             row=(;label,nut_metrics(record)...)
             push!(metrics,row)
             println(row)
