@@ -83,6 +83,8 @@
 
 [自宅研修](../../src/lw/configured_paths/house_lesson.jl)は `house_lesson_actors` が空なら無効。`house_entry_focus` の細かい視線 `HOUSE_ENTRY_ANGLES`（正面±90°、2.5°刻み）を共用。集合距離は家の半径＋局所反発の範囲－身体半径で、再観測範囲の内側に立つ。教官は通常歩幅ずつ先導し、再入室の練習は退出歩数に最後の短い一歩分を加えた範囲で切り上げる。完了時のみ、実際に見て入った2回の相対変位を平均して保持する。[照合時](../../src/lw/configured_paths/house_entry.jl)は今回の観測1件と記憶n件で方向のずれの費用を配分。見込みに届かない壁の観測で記憶側の比率を下げる。[式と閉塞時の検査](../../experiments/island_lw/village_obstacles/README.md#house-lesson)。
 
+[四軒村の集合位置](../../godot/four-houses/README.md#house-stores)は、集合点から玄関まで身体が通れない場合だけ、教官が通常歩幅ずつ近い位置を確認する。家の半径＋通常歩幅以上の距離で最も遠い通行可能な位置を使う。短縮した場合は退出時にその集合点まで戻り、`house_lesson.adjusted_start_distance` に家の中心からの距離（LW）を残す。候補がなければ元の位置で通常の観測・通行判定を行い、通れなければ研修は失敗する。
+
 [個人食料庫](../../experiments/island_lw/village_obstacles/README.md#house-store)は `scene.house_storage_actors` の本人の家に限り、帰宅時と同じ `house_arrived` を使う。現在の家の半径0.6 LW × `HOUSE_IDLE_RULES.arrival_fraction=0.8` で中心から0.48 LWまで。座標の丸め対策も帰宅と共通。広場の帰還半径1.25 LWは維持。倉庫の利用距離を独立には追加しない。
 
 ## すれ違いの癖（2026-12-30、四軒村の局所試験のみ）

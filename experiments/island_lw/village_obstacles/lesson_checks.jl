@@ -27,6 +27,21 @@ include("entry_checks.jl")
     @test memory["rested"] && memory["taught"].storage_owner==actor
     @test !haskey(memory,"entrance") && !haskey(memory,"route")
     @test !teach(learner) && learner["house_entry_memory"]===memory
+    @test !haskey(lesson,"adjusted_start_distance")
+    # A trunk between the class and the entrance, with room to stand on
+    # its house side. The doorway and all existing walls stay unchanged.
+    stride=LW.RDLBody.BODY_ACTION.walk_distance
+    nominal=h.radius+LW.RHO_DEFAULT_CLEARANCE-LW.HUMAN_COLLISION_RADIUS
+    trunk_position=h.rest_position.+(h.entrance.-h.rest_position).*((nominal-stride)/h.radius)
+    trunk=LW.RDLMigrationProbe.Circle(trunk_position...,LW.HUMAN_COLLISION_RADIUS)
+    push!(w.obstacles,trunk)
+    relocated=LW.mb_map_state(actor)
+    @test teach(relocated)
+    @test relocated["house_lesson"]["adjusted_start_distance"]≈nominal-2stride
+    @test relocated["house_lesson"]["exit"]==relocated["house_lesson"]["guided"]
+    @test relocated["house_entry_memory"]["passages"]==2
+    @test pop!(w.obstacles)==trunk
+    @test (w.positions,w.bodies,w.inventory,w.obstacles,w.seconds)==before
     @test isempty(LW.configured_house_lesson_roster(scene,false))
     roster=(house_lesson_actors=[actor],)
     @test LW.configured_house_lesson_roster(roster,true)==[actor]

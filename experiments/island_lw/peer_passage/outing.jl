@@ -155,7 +155,11 @@ function outing_frame!(sec,w,previous,activity,cargo)
             person.trips[end]=merge(last(person.trips),(arrival=sec+1,load=count(!isnothing,cargo[a])))
         end
         if sec+1==trial_seconds[]
-            @assert sum(d->length(d.refs),person.deposits;init=0)==activity["totals"][a]["unloaded_units"]
+            # Items already in hand at setup have no pickup operation ID.
+            # The house-store probe checks these separately at the transfer.
+            unreferenced=get(get(state,:observe_geometry,(;)),:unreferenced_units,nothing)
+            extra=unreferenced===nothing ? 0 : unreferenced[a]
+            @assert sum(d->length(d.refs),person.deposits;init=0)+extra==activity["totals"][a]["unloaded_units"]
         end
     end
 end

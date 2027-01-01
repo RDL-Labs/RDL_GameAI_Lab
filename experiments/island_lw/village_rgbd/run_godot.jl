@@ -15,7 +15,7 @@ function scenery(out,scene)
     write(joinpath(out,"terrain.json"),JSON3.write((;land.n,land.cell,land.surface,land.extent)))
 end
 
-function compare_godot(source,layout,out)
+function godot_inputs(source,layout,out)
     isfile(joinpath(out,"timing.json")) && error("Use a new output directory")
     geometry_path=joinpath(layout,"geometry.json")
     mesh_path=joinpath(out,"mesh.bin")
@@ -29,6 +29,12 @@ function compare_godot(source,layout,out)
     lens=JSON3.read(read(joinpath(out,"lens.json")))
     @assert (lens.eye,lens.down,lens.hfov,lens.far,Float32(lens.near),Tuple(lens.widths))==
         (eyes.EYE,eyes.PANEL.down,eyes.PANEL.hfov,eyes.PANEL.far,RGBDCamera.OPTICS.near,eyes.WIDTHS)
+    (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)
+end
+
+function compare_godot(source,layout,out)
+    (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)=godot_inputs(source,layout,out)
+    eyes=VillageEyes
     seconds=VILLAGE_SECONDS
     # Each renderer completes an untimed run to warm the Julia paths specific
     # to its outcome. Every call resets world, personal history, clock and RNG.

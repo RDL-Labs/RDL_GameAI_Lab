@@ -5,9 +5,11 @@ param(
     [Parameter(Mandatory)][string]$Julia,
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$Output,
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    [switch]$HouseStores
 )
 $ErrorActionPreference = 'Stop'
+if ($HouseStores -and $CheckOnly) { throw 'Choose either HouseStores or CheckOnly' }
 $godotPath = (Resolve-Path -LiteralPath $Godot).Path
 $juliaPath = (Resolve-Path -LiteralPath $Julia).Path
 $inputPath = (Resolve-Path -LiteralPath $Source).Path
@@ -35,6 +37,8 @@ try {
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
         if ($CheckOnly) {
             & $juliaPath @jlFlags "$scriptPath/godot_checks.jl" $dir
+        } elseif ($HouseStores) {
+            & $juliaPath @jlFlags "$scriptPath/house_stores.jl" $inputPath $dir
         } else {
             & $juliaPath @jlFlags "$scriptPath/run_godot.jl" $inputPath $dir $dir
         }
@@ -43,7 +47,10 @@ try {
     } finally {
         if (-not $camera.HasExited) { $camera.Kill() }
     }
-    if (-not $CheckOnly) {
+    if ($HouseStores) {
+        node "$scriptPath/house_store_report.cjs" $dir
+        if ($LASTEXITCODE) { throw 'House store audit failed' }
+    } elseif (-not $CheckOnly) {
         node "$scriptPath/godot_report.cjs" $dir
         if ($LASTEXITCODE) { throw 'Report failed' }
         node "$scriptPath/godot_eyes.cjs" $dir

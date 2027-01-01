@@ -1,0 +1,129 @@
+// Observer only. Check the resolved body path against the actual door jambs
+// after the simulation. Neither their location nor a route reaches the actor.
+const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const [dir]=process.argv.slice(2);
+const read=name=>fs.readFileSync(path.join(dir,name+'.json'));
+const geometry=read('geometry');
+const {obstacles}=JSON.parse(geometry);
+const geometryHash=createHash('sha256').update(geometry).digest('hex');
+const distance=([x,z],[u,v])=>Math.hypot(x-u,z-v);
+
+// Would a straight walk to the remembered mouth fit? This tests just that
+// segment, without assuming the selected stride followed it or ruling out a detour.
+function blockers([x,z],[u,v],bodyRadius){
+  const dx=u-x,dz=v-z,length2=dx*dx+dz*dz;
+  return obstacles.filter(o=>{
+    if(!o.solid)return false;
+    const t=length2===0?0:Math.min(1,Math.max(0,((o.x-x)*dx+(o.z-z)*dz)/length2));
+    return Math.hypot(x+t*dx-o.x,z+t*dz-o.z)<o.radius+bodyRadius;
+  }).map(o=>o.id);
+}
+
+function crossings(run,i,house) {
+  const wall=part=>obstacles.find(o=>o.solid && o.id==='house:'+house.owner.at(-1).toUpperCase()+':'+part);
+  // Same 40-facet walls as village_obstacles/report.cjs.
+  const left=wall(4), right=wall(38);
+  const door=[(left.x+right.x)/2,(left.z+right.z)/2];
+  const halfWidth=distance(door,[left.x,left.z]);
+  const side=([x,z])=>(x-door[0])*(door[0]-house.x)+(z-door[1])*(door[1]-house.z);
+  const entries=[];
+  for(const [sec,frame] of run.resolved.entries()){
+    const track=frame.paths[i];
+    for(let j=1;j<track.length;j++){
+      const p=track[j-1], q=track[j];
+      if(side(p)<=0 || side(q)>0)continue;
+      const point=p.map((x,k)=>x+(q[k]-x)*side(p)/(side(p)-side(q)));
+      if(distance(point,door)+run.conditions.body_radius+Math.max(left.radius,right.radius)<halfWidth)
+        entries.push(sec+1);
+    }
+  }
+  return entries;
+}
+
+function summarize(run) {
+  const {conditions:c,stats,people,trial,resolved}=run;
+  assert.equal(c.geometry_sha,geometryHash);
+  assert.deepEqual(c.actors,c.house_lesson_actors);
+  assert.deepEqual(c.actors,c.house_storage_actors);
+  assert.equal(c.actors.length,4);
+  assert.equal(new Set(c.actors).size,4);
+  assert.equal(trial.length,c.seconds);
+  assert.equal(resolved.length,c.seconds);
+  assert(stats.dispatches>0 && stats.render>0);
+  assert.equal(stats.unloaded,run.receipts.reduce((n,r)=>n+r.amount,0));
+  const residents=c.actors.map((actor,i)=>{
+    const house=c.houses[actor], person=people[i];
+    assert.equal(person.actor,actor);
+    assert.equal(house.owner,actor);
+    assert.equal(house.storage_owner,actor);
+    const {lesson,memory}=run.training[actor];
+    if(lesson.status==='complete'){
+      assert(lesson.guided && lesson.exit && lesson.practice && memory.passages===2);
+      assert.equal(memory.owner,actor);
+      assert.equal(memory.house,house.id);
+      assert.equal(memory.taught.storage_owner,actor);
+      assert(!('entrance' in memory || 'route' in memory));
+    }else assert.equal(memory,null);
+    const own=row=>row.actor===actor;
+    const visits=run.visits.filter(own), storage=run.storage.filter(own);
+    const loadedCamp=run.gates.filter(g=>own(g)&&g.at_home);
+    const entries=crossings(run,i,house);
+    const straight=memory && visits.filter(v=>v.focus).map(v=>{
+      const mouth=[house.x+memory.mouth.dx,house.z+memory.mouth.dz];
+      return {t:v.t,opening:v.opening,H:v.recall?.H,weight:v.recall?.weight,
+        blockedBy:blockers(trial[v.t-1].positions[i],mouth,c.body_radius)};
+    });
+    // Residents starting with food need not have opened a foraging trip.
+    // Count common-camp entries independently from food trips and transfers.
+    const plazaEntries=[];
+    for(const [sec,frame] of resolved.entries()){
+      const track=frame.paths[i];
+      if(distance(track[0],c.home)>c.camp_radius && distance(track.at(-1),c.home)<=c.camp_radius)
+        plazaEntries.push(sec+1);
+    }
+    const deposits=run.receipts.filter(own).map(r=>{
+      const transfer=storage.find(s=>s.sec+1===r.t && s.action==='deposit');
+      assert.equal(transfer.status,'performed');
+      assert.equal(transfer.held,0);
+      assert.equal(transfer.stored,r.stored_after);
+      assert.equal(r.stored_after-r.stored_before,r.amount);
+      assert.equal(r.house,house.id);
+      const picked=r.refs.filter(Boolean);
+      assert(picked.every(id=>person.pickups.some(p=>p.op===id && p.t<r.t)));
+      return {t:r.t,amount:r.amount,picked:picked.length,door:entries.findLast(t=>t<=r.t)??null,
+        position:r.position,stock:[r.stored_before,r.stored_after]};
+    });
+    assert.equal(person.unloaded,deposits.reduce((n,d)=>n+d.amount,0));
+    assert.equal(person.harvested_unloaded,deposits.reduce((n,d)=>n+d.picked,0));
+    return {actor,lesson:lesson.status,adjustedStart:lesson.adjusted_start_distance??null,
+      pickups:person.pickups.map(p=>[p.t,p.kind]),
+      ate:storage.filter(s=>s.status==='ate').map(s=>s.sec+1),
+      plazaEntries,foragingReturns:person.trips.flatMap(t=>t.arrival===null?[]:[[t.arrival,t.load]]),
+      firstDeliveryGate:loadedCamp.length?loadedCamp[0].sec:null,
+      focus:visits.filter(v=>v.focus).length,openings:visits.filter(v=>v.opening).length,
+      recall:visits.filter(v=>v.recall?.weight>0).length,
+      straightClear:straight?.filter(s=>!s.blockedBy.length).length??null,
+      obstructedOpenings:straight?.filter(s=>s.opening&&s.blockedBy.length)??null,
+      entries,deposits,finalPosition:resolved.at(-1).paths[i].at(-1)};
+  });
+  return {start:run.start,stats,residents};
+}
+
+const runs=['doors','return','loaded'].map(start=>JSON.parse(read(start)));
+const conditions=runs[0].conditions;
+for(const run of runs)assert.deepEqual(run.conditions,conditions);
+const trials=runs.map(summarize);
+const follow=JSON.parse(read('return-follow'));
+assert.equal(follow.start,'return');
+assert.deepEqual({...follow.conditions,seconds:conditions.seconds},conditions);
+assert.deepEqual(follow.training,runs[1].training);
+for(const key of ['trial','resolved'])
+  assert.deepEqual(follow[key].slice(0,conditions.seconds),runs[1][key]);
+for(const key of ['visits','storage','receipts','gates'])
+  assert.deepEqual(follow[key].filter(row=>(row.t??row.sec+1)<=conditions.seconds),runs[1][key]);
+const extension=summarize(follow);
+for(const trial of trials)console.table(trial.residents.map(r=>({start:trial.start,actor:r.actor,
+  lesson:r.lesson,picks:r.pickups.length,focus:r.focus,recall:r.recall,
+  entries:r.entries.join(','),deposits:r.deposits.map(d=>d.t+'s x'+d.amount).join(',')})));
+fs.writeFileSync(path.join(dir,'houses.json'),JSON.stringify({conditions,trials,extension},null,2)+'\n');

@@ -23,8 +23,21 @@ function configured_house_lesson!(learner,house,world,ground,objects,high,day_us
     # or the teacher's position through to the independent practice planner.
     home=(;house.id,house.x,house.z,house.radius)
     center=(home.x,home.z)
-    outside=home.radius+RHO_DEFAULT_CLEARANCE-HUMAN_COLLISION_RADIUS
-    start=center.+(house.entrance.-center).*(outside/home.radius)
+    stride=RDLBody.BODY_ACTION.walk_distance
+    nominal=home.radius+RHO_DEFAULT_CLEARANCE-HUMAN_COLLISION_RADIUS
+    outside=nominal
+    staging(distance)=center.+(house.entrance.-center).*(distance/home.radius)
+    # 暫定固定（上記の自宅研修のみ）。教官の集合場所から玄関までに
+    # 木などがあるとき、身体の通れる手前の地点を歩幅単位で探す。
+    # 退出して一歩先で振り返る余地は残す。玄関自体が塞がれた場合は
+    # 従来位置での失敗を残し、壁の内側から始めたり経路を教えたりしない。
+    for distance in nominal:-stride:(home.radius+stride)
+        if movement_clear(world,staging(distance),house.entrance,ground)
+            outside=distance
+            break
+        end
+    end
+    start=staging(outside)
     teacher=D("actor"=>"teacher_robot","position"=>start,"internal_actor"=>actor,"world"=>world)
     w=(positions=copy(world.positions),bodies=copy(world.bodies),inventory=world.inventory,
         obstacles=world.obstacles,seconds=0)
@@ -33,7 +46,7 @@ function configured_house_lesson!(learner,house,world,ground,objects,high,day_us
         "guided"=>0,"exit"=>0,"practice"=>0,"observations"=>Any[])
     stop(reason)=(lesson["status"]=reason; false)
     movement_clear(w,start,start,ground) || return stop("outside_blocked")
-    stride=RDLBody.BODY_ACTION.walk_distance
+    outside!=nominal && (lesson["adjusted_start_distance"]=outside)
     arrival=home.radius*HOUSE_IDLE_RULES.arrival_fraction
     function advance!(stage,heading,span)
         p=w.positions[actor]
@@ -89,12 +102,15 @@ function configured_house_lesson!(learner,house,world,ground,objects,high,day_us
     status=="rested" || return stop("rest_failed")
     w.bodies[actor]=rested
     # Named associations are taught. Sleep, safety and the store are not
-    # fabricated as events. Storage transactions still occur at camp.
+    # fabricated as events. The trial's actual store access is separate.
     memory=D("house"=>house.id,"owner"=>actor,
         "taught"=>(camp=true,shelter=true,sleep=true,storage_owner=house.storage_owner),
         "rested"=>true,"mouth"=>guided,"passages"=>1,"H"=>0.)
-    # Retrace the observed steps to a different vantage, then turn back.
-    for prior in Iterators.reverse(outward[2:end])
+    # A shortened approach may leave no second view of both jambs one
+    # stride closer. Retrace it to the observed start, still without a
+    # teacher on re-entry. The normal course keeps its separate viewpoint.
+    retreat=outside==nominal ? outward[2:end] : outward
+    for prior in Iterators.reverse(retreat)
         back=prior.-w.positions[actor]
         heading=atand(back...)
         advance!("exit",heading,hypot(back...)) || return stop("exit_blocked")

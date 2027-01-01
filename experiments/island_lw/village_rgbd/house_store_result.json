@@ -1,0 +1,1063 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "seconds": 600,
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "julia": "1.13.1",
+    "threads": 1,
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "home": [
+      0,
+      6
+    ],
+    "houses": {
+      "npc_b": {
+        "id": "house:npc_b",
+        "owner": "npc_b",
+        "x": -5.8,
+        "z": 0.20000000000000018,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -5.375735931288071,
+          0.6242640687119287
+        ],
+        "rest_position": [
+          -5.8,
+          0.20000000000000018
+        ],
+        "storage_owner": "npc_b"
+      },
+      "npc_a": {
+        "id": "house:npc_a",
+        "owner": "npc_a",
+        "x": -6.8,
+        "z": 10,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -6.282839470905338,
+          9.695787924061964
+        ],
+        "rest_position": [
+          -6.8,
+          10
+        ],
+        "storage_owner": "npc_a"
+      },
+      "npc_d": {
+        "id": "house:npc_d",
+        "owner": "npc_d",
+        "x": 6.7,
+        "z": 1.5,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.201916476073664,
+          1.8345337100997783
+        ],
+        "rest_position": [
+          6.7,
+          1.5
+        ],
+        "storage_owner": "npc_d"
+      },
+      "npc_c": {
+        "id": "house:npc_c",
+        "owner": "npc_c",
+        "x": 6.8,
+        "z": 9.6,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.269727250191763,
+          9.31926736774858
+        ],
+        "rest_position": [
+          6.8,
+          9.6
+        ],
+        "storage_owner": "npc_c"
+      }
+    },
+    "deer": false,
+    "trade": false,
+    "acorn_lesson": false,
+    "known_centres": true,
+    "house_lesson_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "house_storage_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "house_entry_focus": true,
+    "lesson": "LW daylight guide and solo rehearsal, outside outing",
+    "gates": "configured delivery via camp or own store, existing rest, contact and final approach",
+    "body_radius": 0.2,
+    "camp_radius": 1.25,
+    "starts": [
+      "doors (empty)",
+      "return (one fruit per person)",
+      "loaded (three fruit per person)"
+    ]
+  },
+  "trials": [
+    {
+      "start": "doors",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 62.9247059,
+        "gc": 3.0815335,
+        "alloc": 11607977880,
+        "compile": 44.1136466,
+        "frames": 2274,
+        "panels": 4548,
+        "pixels": 17522688,
+        "dispatches": 600,
+        "render": 12.9206505,
+        "read": 0.7724117,
+        "focus": 0,
+        "picks": 4,
+        "unloaded": 0
+      },
+      "residents": [
+        {
+          "actor": "npc_a",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [
+            [
+              59,
+              "木苺"
+            ],
+            [
+              116,
+              "木苺"
+            ],
+            [
+              212,
+              "木苺"
+            ]
+          ],
+          "ate": [
+            60
+          ],
+          "plazaEntries": [
+            29,
+            83
+          ],
+          "foragingReturns": [
+            [
+              29,
+              0
+            ],
+            [
+              83,
+              0
+            ]
+          ],
+          "firstDeliveryGate": null,
+          "focus": 0,
+          "openings": 0,
+          "recall": 0,
+          "straightClear": 0,
+          "obstructedOpenings": [],
+          "entries": [],
+          "deposits": [],
+          "finalPosition": [
+            -12.972332786223173,
+            12.182532328637102
+          ]
+        },
+        {
+          "actor": "npc_b",
+          "lesson": "complete",
+          "adjustedStart": 1.4,
+          "pickups": [
+            [
+              153,
+              "木苺"
+            ]
+          ],
+          "ate": [
+            154
+          ],
+          "plazaEntries": [
+            417,
+            594
+          ],
+          "foragingReturns": [
+            [
+              417,
+              0
+            ],
+            [
+              594,
+              0
+            ]
+          ],
+          "firstDeliveryGate": null,
+          "focus": 0,
+          "openings": 0,
+          "recall": 0,
+          "straightClear": 0,
+          "obstructedOpenings": [],
+          "entries": [],
+          "deposits": [],
+          "finalPosition": [
+            -0.6845959256211607,
+            6.636715598341373
+          ]
+        },
+        {
+          "actor": "npc_c",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [],
+          "ate": [],
+          "plazaEntries": [
+            92,
+            162,
+            353,
+            362,
+            376,
+            514,
+            585
+          ],
+          "foragingReturns": [
+            [
+              92,
+              0
+            ],
+            [
+              353,
+              0
+            ],
+            [
+              514,
+              0
+            ]
+          ],
+          "firstDeliveryGate": null,
+          "focus": 0,
+          "openings": 0,
+          "recall": 0,
+          "straightClear": 0,
+          "obstructedOpenings": [],
+          "entries": [],
+          "deposits": [],
+          "finalPosition": [
+            -1.7020855509624058,
+            7.67472348996987
+          ]
+        },
+        {
+          "actor": "npc_d",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [],
+          "ate": [],
+          "plazaEntries": [],
+          "foragingReturns": [],
+          "firstDeliveryGate": null,
+          "focus": 0,
+          "openings": 0,
+          "recall": 0,
+          "straightClear": 0,
+          "obstructedOpenings": [],
+          "entries": [],
+          "deposits": [],
+          "finalPosition": [
+            14.106142600653312,
+            -1.1239379275903194
+          ]
+        }
+      ]
+    },
+    {
+      "start": "return",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 18.6192734,
+        "gc": 0.2368354,
+        "alloc": 2360492010,
+        "compile": 2.0770401,
+        "frames": 1915,
+        "panels": 3830,
+        "pixels": 12378112,
+        "dispatches": 600,
+        "render": 11.116841200000001,
+        "read": 0.3815523,
+        "focus": 402,
+        "picks": 5,
+        "unloaded": 1
+      },
+      "residents": [
+        {
+          "actor": "npc_a",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [
+            [
+              216,
+              "木苺"
+            ]
+          ],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            126,
+            130,
+            247
+          ],
+          "foragingReturns": [
+            [
+              247,
+              1
+            ]
+          ],
+          "firstDeliveryGate": 247,
+          "focus": 4,
+          "openings": 3,
+          "recall": 3,
+          "straightClear": 4,
+          "obstructedOpenings": [],
+          "entries": [
+            264
+          ],
+          "deposits": [
+            {
+              "t": 265,
+              "amount": 1,
+              "picked": 1,
+              "door": 264,
+              "position": [
+                -6.383895992170363,
+                9.760714700267414
+              ],
+              "stock": [
+                0,
+                1
+              ]
+            }
+          ],
+          "finalPosition": [
+            -6.383895992170363,
+            9.760714700267414
+          ]
+        },
+        {
+          "actor": "npc_b",
+          "lesson": "complete",
+          "adjustedStart": 1.4,
+          "pickups": [
+            [
+              40,
+              "木苺"
+            ]
+          ],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            11,
+            81,
+            254
+          ],
+          "foragingReturns": [
+            [
+              81,
+              1
+            ]
+          ],
+          "firstDeliveryGate": 81,
+          "focus": 393,
+          "openings": 3,
+          "recall": 4,
+          "straightClear": 0,
+          "obstructedOpenings": [
+            {
+              "t": 237,
+              "opening": true,
+              "H": 0,
+              "weight": 0.6666666666666666,
+              "blockedBy": [
+                "house:B:38",
+                "woodpile:1",
+                "stump:1"
+              ]
+            },
+            {
+              "t": 238,
+              "opening": true,
+              "H": 1,
+              "weight": 0,
+              "blockedBy": [
+                "house:B:38",
+                "woodpile:1",
+                "stump:1"
+              ]
+            },
+            {
+              "t": 270,
+              "opening": true,
+              "H": 0,
+              "weight": 0.6666666666666666,
+              "blockedBy": [
+                "woodpile:1",
+                "stump:1"
+              ]
+            }
+          ],
+          "entries": [],
+          "deposits": [],
+          "finalPosition": [
+            0.17346044642430286,
+            -0.8772673427700662
+          ]
+        },
+        {
+          "actor": "npc_c",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [
+            [
+              57,
+              "木苺"
+            ]
+          ],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            11,
+            25
+          ],
+          "foragingReturns": [],
+          "firstDeliveryGate": null,
+          "focus": 0,
+          "openings": 0,
+          "recall": 0,
+          "straightClear": 0,
+          "obstructedOpenings": [],
+          "entries": [],
+          "deposits": [],
+          "finalPosition": [
+            -28.252969878129534,
+            -23.13274411068275
+          ]
+        },
+        {
+          "actor": "npc_d",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [
+            [
+              533,
+              "貝"
+            ],
+            [
+              534,
+              "貝"
+            ]
+          ],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            21,
+            62,
+            141,
+            164,
+            178,
+            582
+          ],
+          "foragingReturns": [
+            [
+              141,
+              0
+            ],
+            [
+              582,
+              2
+            ]
+          ],
+          "firstDeliveryGate": 582,
+          "focus": 4,
+          "openings": 3,
+          "recall": 3,
+          "straightClear": 1,
+          "obstructedOpenings": [
+            {
+              "t": 597,
+              "opening": true,
+              "H": 0,
+              "weight": 0.6666666666666666,
+              "blockedBy": [
+                "basket:2"
+              ]
+            },
+            {
+              "t": 598,
+              "opening": true,
+              "H": 0,
+              "weight": 0.6666666666666666,
+              "blockedBy": [
+                "basket:2"
+              ]
+            },
+            {
+              "t": 599,
+              "opening": true,
+              "H": 0,
+              "weight": 0.6666666666666666,
+              "blockedBy": [
+                "basket:2"
+              ]
+            }
+          ],
+          "entries": [
+            600
+          ],
+          "deposits": [],
+          "finalPosition": [
+            6.289662932865435,
+            1.7490451592290115
+          ]
+        }
+      ]
+    },
+    {
+      "start": "loaded",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 8.4934674,
+        "gc": 0.0668335,
+        "alloc": 970826169,
+        "compile": 0.2904274,
+        "frames": 814,
+        "panels": 1628,
+        "pixels": 9453568,
+        "dispatches": 600,
+        "render": 5.8493541,
+        "read": 0.3595008,
+        "focus": 590,
+        "picks": 0,
+        "unloaded": 6
+      },
+      "residents": [
+        {
+          "actor": "npc_a",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            10,
+            34,
+            56
+          ],
+          "foragingReturns": [],
+          "firstDeliveryGate": 10,
+          "focus": 5,
+          "openings": 4,
+          "recall": 4,
+          "straightClear": 5,
+          "obstructedOpenings": [],
+          "entries": [
+            106
+          ],
+          "deposits": [
+            {
+              "t": 108,
+              "amount": 2,
+              "picked": 0,
+              "door": 106,
+              "position": [
+                -6.379144212075859,
+                9.769174512302582
+              ],
+              "stock": [
+                0,
+                2
+              ]
+            }
+          ],
+          "finalPosition": [
+            -6.379144212075859,
+            9.769174512302582
+          ]
+        },
+        {
+          "actor": "npc_b",
+          "lesson": "complete",
+          "adjustedStart": 1.4,
+          "pickups": [],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            11
+          ],
+          "foragingReturns": [],
+          "firstDeliveryGate": 11,
+          "focus": 573,
+          "openings": 2,
+          "recall": 4,
+          "straightClear": 0,
+          "obstructedOpenings": [
+            {
+              "t": 27,
+              "opening": true,
+              "H": 0,
+              "weight": 0.6666666666666666,
+              "blockedBy": [
+                "woodpile:1",
+                "stump:1"
+              ]
+            },
+            {
+              "t": 126,
+              "opening": true,
+              "H": 0,
+              "weight": 0.6666666666666666,
+              "blockedBy": [
+                "woodpile:1",
+                "stump:1"
+              ]
+            }
+          ],
+          "entries": [],
+          "deposits": [],
+          "finalPosition": [
+            -4.029715614413135,
+            0.2380006115888491
+          ]
+        },
+        {
+          "actor": "npc_c",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            11,
+            15,
+            49
+          ],
+          "foragingReturns": [],
+          "firstDeliveryGate": 11,
+          "focus": 7,
+          "openings": 6,
+          "recall": 6,
+          "straightClear": 7,
+          "obstructedOpenings": [],
+          "entries": [
+            65
+          ],
+          "deposits": [
+            {
+              "t": 66,
+              "amount": 2,
+              "picked": 0,
+              "door": 65,
+              "position": [
+                6.371731079467726,
+                9.383238075977072
+              ],
+              "stock": [
+                0,
+                2
+              ]
+            }
+          ],
+          "finalPosition": [
+            6.371731079467726,
+            9.383238075977072
+          ]
+        },
+        {
+          "actor": "npc_d",
+          "lesson": "complete",
+          "adjustedStart": null,
+          "pickups": [],
+          "ate": [
+            1
+          ],
+          "plazaEntries": [
+            17
+          ],
+          "foragingReturns": [],
+          "firstDeliveryGate": 17,
+          "focus": 4,
+          "openings": 3,
+          "recall": 3,
+          "straightClear": 4,
+          "obstructedOpenings": [],
+          "entries": [
+            36
+          ],
+          "deposits": [
+            {
+              "t": 37,
+              "amount": 2,
+              "picked": 0,
+              "door": 36,
+              "position": [
+                6.305005412733432,
+                1.772725642413971
+              ],
+              "stock": [
+                0,
+                2
+              ]
+            }
+          ],
+          "finalPosition": [
+            6.305005412733432,
+            1.772725642413971
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": {
+    "start": "return",
+    "stats": {
+      "seconds": 660,
+      "enabled": true,
+      "time": 17.1875792,
+      "gc": 0.1773015,
+      "alloc": 2216666544,
+      "compile": 0.0070796,
+      "frames": 2037,
+      "panels": 4074,
+      "pixels": 13221888,
+      "dispatches": 660,
+      "render": 11.481786600000001,
+      "read": 0.4024837,
+      "focus": 402,
+      "picks": 5,
+      "unloaded": 3
+    },
+    "residents": [
+      {
+        "actor": "npc_a",
+        "lesson": "complete",
+        "adjustedStart": null,
+        "pickups": [
+          [
+            216,
+            "木苺"
+          ]
+        ],
+        "ate": [
+          1
+        ],
+        "plazaEntries": [
+          126,
+          130,
+          247
+        ],
+        "foragingReturns": [
+          [
+            247,
+            1
+          ]
+        ],
+        "firstDeliveryGate": 247,
+        "focus": 4,
+        "openings": 3,
+        "recall": 3,
+        "straightClear": 4,
+        "obstructedOpenings": [],
+        "entries": [
+          264
+        ],
+        "deposits": [
+          {
+            "t": 265,
+            "amount": 1,
+            "picked": 1,
+            "door": 264,
+            "position": [
+              -6.383895992170363,
+              9.760714700267414
+            ],
+            "stock": [
+              0,
+              1
+            ]
+          }
+        ],
+        "finalPosition": [
+          -6.383895992170363,
+          9.760714700267414
+        ]
+      },
+      {
+        "actor": "npc_b",
+        "lesson": "complete",
+        "adjustedStart": 1.4,
+        "pickups": [
+          [
+            40,
+            "木苺"
+          ]
+        ],
+        "ate": [
+          1
+        ],
+        "plazaEntries": [
+          11,
+          81,
+          254
+        ],
+        "foragingReturns": [
+          [
+            81,
+            1
+          ]
+        ],
+        "firstDeliveryGate": 81,
+        "focus": 393,
+        "openings": 3,
+        "recall": 4,
+        "straightClear": 0,
+        "obstructedOpenings": [
+          {
+            "t": 237,
+            "opening": true,
+            "H": 0,
+            "weight": 0.6666666666666666,
+            "blockedBy": [
+              "house:B:38",
+              "woodpile:1",
+              "stump:1"
+            ]
+          },
+          {
+            "t": 238,
+            "opening": true,
+            "H": 1,
+            "weight": 0,
+            "blockedBy": [
+              "house:B:38",
+              "woodpile:1",
+              "stump:1"
+            ]
+          },
+          {
+            "t": 270,
+            "opening": true,
+            "H": 0,
+            "weight": 0.6666666666666666,
+            "blockedBy": [
+              "woodpile:1",
+              "stump:1"
+            ]
+          }
+        ],
+        "entries": [],
+        "deposits": [],
+        "finalPosition": [
+          -3.159774371075712,
+          -8.064150373045324
+        ]
+      },
+      {
+        "actor": "npc_c",
+        "lesson": "complete",
+        "adjustedStart": null,
+        "pickups": [
+          [
+            57,
+            "木苺"
+          ]
+        ],
+        "ate": [
+          1
+        ],
+        "plazaEntries": [
+          11,
+          25
+        ],
+        "foragingReturns": [],
+        "firstDeliveryGate": null,
+        "focus": 0,
+        "openings": 0,
+        "recall": 0,
+        "straightClear": 0,
+        "obstructedOpenings": [],
+        "entries": [],
+        "deposits": [],
+        "finalPosition": [
+          -30.73647370923163,
+          -18.43447757659711
+        ]
+      },
+      {
+        "actor": "npc_d",
+        "lesson": "complete",
+        "adjustedStart": null,
+        "pickups": [
+          [
+            533,
+            "貝"
+          ],
+          [
+            534,
+            "貝"
+          ]
+        ],
+        "ate": [
+          1
+        ],
+        "plazaEntries": [
+          21,
+          62,
+          141,
+          164,
+          178,
+          582
+        ],
+        "foragingReturns": [
+          [
+            141,
+            0
+          ],
+          [
+            582,
+            2
+          ]
+        ],
+        "firstDeliveryGate": 582,
+        "focus": 4,
+        "openings": 3,
+        "recall": 3,
+        "straightClear": 1,
+        "obstructedOpenings": [
+          {
+            "t": 597,
+            "opening": true,
+            "H": 0,
+            "weight": 0.6666666666666666,
+            "blockedBy": [
+              "basket:2"
+            ]
+          },
+          {
+            "t": 598,
+            "opening": true,
+            "H": 0,
+            "weight": 0.6666666666666666,
+            "blockedBy": [
+              "basket:2"
+            ]
+          },
+          {
+            "t": 599,
+            "opening": true,
+            "H": 0,
+            "weight": 0.6666666666666666,
+            "blockedBy": [
+              "basket:2"
+            ]
+          }
+        ],
+        "entries": [
+          600
+        ],
+        "deposits": [
+          {
+            "t": 601,
+            "amount": 2,
+            "picked": 2,
+            "door": 600,
+            "position": [
+              6.289662932865435,
+              1.7490451592290115
+            ],
+            "stock": [
+              0,
+              2
+            ]
+          }
+        ],
+        "finalPosition": [
+          6.289662932865435,
+          1.7490451592290115
+        ]
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@ function approach_probe()
     (;approach,approaches)
 end
 
-function vision_probe(training,storage;progress=false)
+function vision_probe(training,storage;progress=false,all_houses=false)
     noop(args...)=nothing
     function report(sec,args...)
         sec>0 && sec%1440==0 || return
@@ -31,6 +31,11 @@ function vision_probe(training,storage;progress=false)
         flush(stdout)
     end
     function lesson(maps)
+        if all_houses
+            training[]=Dict(a=>deepcopy((lesson=maps[a]["house_lesson"],
+                memory=get(maps[a],"house_entry_memory",nothing))) for a in LW.IDS)
+            return
+        end
         actor=maps["npc_a"]
         training[]=deepcopy((lesson=actor["house_lesson"],memory=actor["house_entry_memory"]))
         @assert training[].lesson["status"]=="complete"
@@ -55,7 +60,7 @@ function vision_probe(training,storage;progress=false)
             end
         end
     end
-    (;view=progress ? report : noop,step=noop,direct=noop,legacy=false,focus_actor="npc_a",lesson,
+    (;view=progress ? report : noop,step=noop,direct=noop,legacy=false,focus_actor=all_houses ? nothing : "npc_a",lesson,
         storage=account,record=progress ? record : nothing,states,approach_probe()...)
 end
 
@@ -97,17 +102,18 @@ function live_probe(probe,io)
     (;probe...,live)
 end
 
-function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity,start="doors")
+function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity,start="doors",all_houses=false)
     VillageEyes.reset!(enabled,backend)
     isdefined(Main,:acorn_reset!) && acorn_reset!()
     dispatch_start=isnothing(backend) ? 0 : backend.dispatches
     @assert Tuple(LW.IDS)==("npc_a","npc_b","npc_c","npc_d")
     @assert all(f->f.appearance in VillageEyes.APP,base.scene.food)
+    residents=all_houses ? collect(LW.IDS) : ["npc_a"]
     scene=merge(NamedTuple(base.scene),(village_geometry=geometry,house_entry_focus=true,
-        house_lesson_actors=["npc_a"],house_storage_actors=["npc_a"]))
+        house_lesson_actors=residents,house_storage_actors=residents))
     storage=NamedTuple[]
     training=Ref{Any}(nothing)
-    probe=probe_setup(vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us))
+    probe=probe_setup(vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us,all_houses))
     GC.gc()
     timed=@timed trust_outing((;scene,base.clock,base.config),VILLAGE_SEED,VILLAGE_MODE,seconds;
         observe_geometry=probe,start)
@@ -118,7 +124,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=id
         dispatches=isnothing(backend) ? 0 : backend.dispatches-dispatch_start,
         render=VillageEyes.CAMERA_NS[]*1e-9,read=VillageEyes.READ_NS[]*1e-9,
         focus=VillageEyes.FOCUS[],picks=sum(length(p.pickups) for p in data.people),
-        unloaded=sum(p.unloaded for p in data.people))
+        unloaded=sum(p.unloaded for p in data.people)+sum(values(get(probe,:unreferenced_units,(;)));init=0))
     println(stats)
     flush(stdout)
     sample=(;data...,training=training[],storage,probe.approaches)

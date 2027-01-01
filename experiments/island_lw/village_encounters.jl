@@ -35,11 +35,13 @@ function village_trial(base,layout,start,seed,seconds)
     houses=LW.personal_houses(scene,LW.IDS)
     if start=="doors"
         scene=merge(scene,(positions=[h.entrance for h in houses],))
-    elseif start=="return"
+    elseif start in ("return","loaded")
         # Same four starting points in every layout. D is at the north
         # entrance. Food in hand, no assigned route, gaze or social target.
         positions=[Tuple(scene.home).+p for p in ((-4.8,1.),(-2.,-4.5),(4.8,1.),(0.,4.2))]
-        scene=merge(scene,(;positions,initial_inventory=fill(1,4)))
+        # The house-store control includes a meal and cargo left to carry.
+        initial_fruit=start=="loaded" ? 3 : 1
+        scene=merge(scene,(;positions,initial_inventory=fill(initial_fruit,length(houses))))
     elseif start!="input"
         throw(ArgumentError("unknown village start"))
     end
