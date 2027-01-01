@@ -2611,5 +2611,7 @@ src/lw/world/fibers.jl の FIBER_PROFILES は相対長・有効断面・柔軟�
 [視覚形状](../../experiments/island_lw/village_rgbd/vision.jl)の `ACORN_SHAPE` は実の中心高・半径が0.08・0.087 LW、帽子が0.14・0.063 LW。`ACORN_SCALE` は既定1。実験時は地面を基準に両部品を同じ比率で縮め、教官の手の実も同じ半径にする。落ちる位置、収穫単位、到達判定は変えない。
 [視覚条件](../../experiments/island_lw/village_rgbd/acorn_sight.jl)の `NUT_TRIAL` は縮尺1/20。目線0.64 LWを仮に150 cmとした試験寸法。足元の横幅は標準128 px、高ρ 1536 px。110°の画角で奥行き1 LWにある実の直径が約5 pxになるように設定。実の色が上下左右で6画素以上つながる既存条件を使う。教官実演・実習の足元はこの試験だけ両群とも1536 px。[実行方法](../../godot/four-houses/README.md#acorn-rho)。
 
+同じファイルの `GROVE_FOVEA` は [`-AcornFovea` 専用の比較条件](../../godot/four-houses/README.md#acorn-fovea)。注視中心の幅と高さを全面高ρの半分ずつとし、中央768×384画素の焦点距離を元と同じ画素単位に保つ。水平画角は `2atan(tan(110°/2)/2)` で約71.06°。周辺は元の110°を128×64画素で観測する。中央に重なる低解像度部分を除き、別解像度の画素は連結判定で合計しない。範囲は比較のための暫定値で、自動調整はしない。
+
 ### 枝の風応答（局所）
 src/lw/world/branch_wind.jl の BRANCH_WIND は無風・そよ風・突風・嵐の仮区分。BRANCH_EXPOSURE は枝のseed・枠・世代による乱数を0.25と0.75で区切る。地形からの風の計算や材質に基づく物理量ではない。嵐時に風の当たりやすい枝だけ折れる。

@@ -16,11 +16,32 @@ const GROVE_LESSON_WIDTH=Ref(last(GroveEye.WIDTHS))
 # 20 mm. At 110 degrees, 1536 px gives ~5 pixels across at 1 LW depth.
 const NUT_TRIAL=(scale=1/20,standard=last(GroveEye.WIDTHS),detail=1536)
 
-function grove_photo(mesh,balls,position,yaw;focus=false)
+# The middle half along each axis has the same focal length in pixels as
+# the full detail exposure. Narrow the actual projection before tracing rays.
+const GROVE_FOVEA=(width=NUT_TRIAL.detail÷2,
+    hfov=2atand(tand(GroveEye.PANEL.hfov/2)/2),surround=NUT_TRIAL.standard)
+
+function grove_foveated_photo(expose,down)
+    (;width,hfov,surround)=GROVE_FOVEA
+    image=expose(width,hfov)
+    outer=expose(surround,GroveEye.PANEL.hfov)
+    # Both are fresh images in the same camera frame. Exclude the overlap
+    # before finding components, so a pixel cannot vote in both readings.
+    rows,cols=size(outer.depth)
+    @views fill!(outer.depth[rows÷4+1:3rows÷4,cols÷4+1:3cols÷4],0)
+    (;image,down,hfov,periphery=(;image=outer,down,hfov=GroveEye.PANEL.hfov))
+end
+
+function grove_photo(mesh,balls,position,yaw;focus=false,foveated=false)
     panel=GroveEye.PANEL
     width=focus ? GROVE_LESSON_WIDTH[] : first(GroveEye.WIDTHS)
     hfov=panel.hfov
     down=focus ? GROVE_OPTICS.down : panel.down
+    if focus && foveated
+        return grove_foveated_photo(down) do width,hfov
+            GroveCam.capture(mesh,position,yaw,balls;width,hfov,down,eye=GroveEye.EYE,far=panel.far)
+        end
+    end
     image=GroveCam.capture(mesh,position,yaw,balls;width,hfov,
         down,eye=GroveEye.EYE,far=panel.far)
     (;image,down,hfov)
@@ -52,6 +73,16 @@ function grove_fruits!(mask,points)
 end
 
 function grove_read(photo;field=false)
+    center=grove_read_panel(photo;field)
+    hasproperty(photo,:periphery) || return center
+    # Only the elected high-resolution patch can establish that the
+    # inspected ground was clear. Keep independent peripheral detections.
+    outer=grove_read_panel(photo.periphery;field=true)
+    fruits=sort!(vcat(center.fruits,outer.fruits);by=f->grove_norm(f.point))
+    (;center...,fruits,outer_fruits=length(outer.fruits))
+end
+
+function grove_read_panel(photo;field=false)
     (;image,down,hfov)=photo
     rows,cols=size(image.depth)
     fruit_mask=falses(rows,cols)

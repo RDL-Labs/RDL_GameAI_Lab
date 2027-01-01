@@ -1,0 +1,382 @@
+{
+  "setup": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "seconds": 600,
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "julia": "1.13.1",
+    "threads": 1,
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "gpu": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "start": "return",
+    "deer": false,
+    "trade": false,
+    "food_routes": true,
+    "entry_routes": true,
+    "acorn_lesson": true,
+    "house_lesson_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "fixed": "guided practice poses and demonstration; original house, delivery and rest settings",
+    "food_pursuit": false,
+    "neck": false,
+    "acorn": {
+      "scale": 0.05,
+      "standard": 128,
+      "detail": 1536
+    },
+    "down": 52,
+    "hfov": 110,
+    "min_pixels": 6,
+    "fovea": {
+      "width": 768,
+      "hfov": 71.05928973336546,
+      "surround": 128
+    },
+    "order": [
+      "detail-warm",
+      "center-warm",
+      "detail-1",
+      "center-1",
+      "center-2",
+      "detail-2"
+    ]
+  },
+  "runs": [
+    {
+      "label": "detail-1",
+      "seconds": 600,
+      "enabled": true,
+      "time": 27.0203998,
+      "gc": 0.7509717,
+      "alloc": 5800529385,
+      "compile": 0,
+      "frames": 783,
+      "panels": 1566,
+      "pixels": 4374528,
+      "dispatches": 428,
+      "render": 4.7055194,
+      "read": 0.410082,
+      "focus": 23,
+      "picks": 5,
+      "unloaded": 5,
+      "lesson": 1.3393398,
+      "foot": 17.1582422
+    },
+    {
+      "label": "center-1",
+      "seconds": 600,
+      "enabled": true,
+      "time": 16.025449,
+      "gc": 0.4482431,
+      "alloc": 4902485767,
+      "compile": 0,
+      "frames": 896,
+      "panels": 1792,
+      "pixels": 5009408,
+      "dispatches": 541,
+      "render": 5.0336525000000005,
+      "read": 0.544363,
+      "focus": 23,
+      "picks": 5,
+      "unloaded": 5,
+      "lesson": 1.3505774000000002,
+      "foot": 4.9666334
+    },
+    {
+      "label": "center-2",
+      "seconds": 600,
+      "enabled": true,
+      "time": 15.9762034,
+      "gc": 0.4465358,
+      "alloc": 4902538667,
+      "compile": 0,
+      "frames": 896,
+      "panels": 1792,
+      "pixels": 5009408,
+      "dispatches": 541,
+      "render": 5.064208900000001,
+      "read": 0.6010352,
+      "focus": 23,
+      "picks": 5,
+      "unloaded": 5,
+      "lesson": 1.3279441,
+      "foot": 4.9376975000000005
+    },
+    {
+      "label": "detail-2",
+      "seconds": 600,
+      "enabled": true,
+      "time": 27.4824176,
+      "gc": 1.0556527,
+      "alloc": 5800500128,
+      "compile": 0,
+      "frames": 783,
+      "panels": 1566,
+      "pixels": 4374528,
+      "dispatches": 428,
+      "render": 4.7642356,
+      "read": 0.45416480000000004,
+      "focus": 23,
+      "picks": 5,
+      "unloaded": 5,
+      "lesson": 1.3444379000000002,
+      "foot": 17.541137000000003
+    }
+  ],
+  "actors": {
+    "detail": [
+      {
+        "actor": "npc_a",
+        "forward": 0,
+        "looks": 21,
+        "hits": 0,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 0,
+        "picked": [
+          {
+            "t": 199,
+            "kind": "木苺"
+          },
+          {
+            "t": 209,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 2,
+        "returned": [
+          282
+        ],
+        "deposited": [
+          303
+        ]
+      },
+      {
+        "actor": "npc_b",
+        "forward": 0,
+        "looks": 12,
+        "hits": 0,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 1,
+        "picked": [
+          {
+            "t": 42,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 1,
+        "returned": [
+          67
+        ],
+        "deposited": [
+          90
+        ]
+      },
+      {
+        "actor": "npc_c",
+        "forward": 0,
+        "looks": 18,
+        "hits": 0,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 0,
+        "picked": [
+          {
+            "t": 99,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 1,
+        "returned": [
+          146
+        ],
+        "deposited": [
+          169
+        ]
+      },
+      {
+        "actor": "npc_d",
+        "forward": 0,
+        "looks": 29,
+        "hits": 1,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 0,
+        "picked": [
+          {
+            "t": 261,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 1,
+        "returned": [
+          406
+        ],
+        "deposited": [
+          427
+        ]
+      }
+    ],
+    "center": [
+      {
+        "actor": "npc_a",
+        "forward": 0,
+        "looks": 21,
+        "hits": 0,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 0,
+        "picked": [
+          {
+            "t": 199,
+            "kind": "木苺"
+          },
+          {
+            "t": 209,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 2,
+        "returned": [
+          282
+        ],
+        "deposited": [
+          303
+        ]
+      },
+      {
+        "actor": "npc_b",
+        "forward": 0,
+        "looks": 12,
+        "hits": 0,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 1,
+        "picked": [
+          {
+            "t": 42,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 1,
+        "returned": [
+          67
+        ],
+        "deposited": [
+          90
+        ]
+      },
+      {
+        "actor": "npc_c",
+        "forward": 0,
+        "looks": 18,
+        "hits": 0,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 0,
+        "picked": [
+          {
+            "t": 99,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 1,
+        "returned": [
+          146
+        ],
+        "deposited": [
+          169
+        ]
+      },
+      {
+        "actor": "npc_d",
+        "forward": 0,
+        "looks": 34,
+        "hits": 0,
+        "attempts": 0,
+        "nuts": 0,
+        "climbs": 0,
+        "picked": [
+          {
+            "t": 261,
+            "kind": "木苺"
+          }
+        ],
+        "returns": 1,
+        "stored": 1,
+        "returned": [
+          520
+        ],
+        "deposited": [
+          540
+        ]
+      }
+    ]
+  },
+  "detailD354": {
+    "position": [
+      -17.845741920474165,
+      1.2830517573289923
+    ],
+    "foot": {
+      "yaw": -103.46539147512208,
+      "down": 52,
+      "width": 1536
+    },
+    "observation": {
+      "sec": 354,
+      "range": 1.1899874488285762,
+      "known": true,
+      "nuts": 1,
+      "H": 0
+    },
+    "action": "scan"
+  },
+  "centerD354": {
+    "position": [
+      -17.845741920474165,
+      1.2830517573289923
+    ],
+    "foot": {
+      "yaw": -103.46539147512208,
+      "down": 52,
+      "width": 768,
+      "hfov": 71.05928973336546,
+      "surround": 128,
+      "surround_hfov": 110
+    },
+    "observation": {
+      "sec": 354,
+      "range": 1.1899874488285762,
+      "known": true,
+      "nuts": 0,
+      "H": 0.6527552979302822
+    },
+    "action": "walk"
+  }
+}

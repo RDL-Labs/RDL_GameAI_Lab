@@ -9,11 +9,13 @@ param(
     [switch]$HouseStores,
     [switch]$ForageRoutes,
     [switch]$AcornRho,
+    [switch]$AcornFovea,
     [string]$EntryReference,
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
-if ($AcornRho -and ($ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run AcornRho separately' }
+if ($AcornRho -and $AcornFovea) { throw 'Choose either AcornRho or AcornFovea' }
+if (($AcornRho -or $AcornFovea) -and ($ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run acorn trials separately' }
 if ($ForageRoutes -and ($HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run ForageRoutes separately' }
 if ($HouseStores -and $CheckOnly) { throw 'Choose either HouseStores or CheckOnly' }
 if ($EntryRoute -and -not ($HouseStores -or $EntryReference)) { throw 'EntryRoute requires HouseStores or a loaded EntryReference' }
@@ -46,7 +48,9 @@ try {
             Start-Sleep -Milliseconds 200
         }
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
-        if ($AcornRho) {
+        if ($AcornFovea) {
+            & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --fovea
+        } elseif ($AcornRho) {
             & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir
         } elseif ($CheckOnly) {
             & $juliaPath @jlFlags "$scriptPath/godot_checks.jl" $dir
@@ -78,7 +82,7 @@ try {
             node "$scriptPath/house_store_report.cjs" $dir
         }
         if ($LASTEXITCODE) { throw 'House store audit failed' }
-    } elseif (-not $CheckOnly -and -not $EntryReference -and -not $AcornRho) {
+    } elseif (-not $CheckOnly -and -not $EntryReference -and -not $AcornRho -and -not $AcornFovea) {
         node "$scriptPath/godot_report.cjs" $dir
         if ($LASTEXITCODE) { throw 'Report failed' }
         node "$scriptPath/godot_eyes.cjs" $dir

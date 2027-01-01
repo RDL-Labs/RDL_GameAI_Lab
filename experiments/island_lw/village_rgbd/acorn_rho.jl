@@ -9,9 +9,12 @@ end
 const GROUND_CAMERA=Ref{VillageGPU.Renderer}()
 const GROUND_WIDTH=Ref(NUT_TRIAL.standard)
 
-function VillageGPU.foot_image!(camera::VillageGodot.Renderer,position,yaw,parts;down,hfov)
+function acorn_floor_photo(camera::VillageGodot.Renderer,position,yaw,parts,down)
     @assert camera.mesh===GROUND_CAMERA[].mesh
-    VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;width=GROUND_WIDTH[],down,hfov)
+    expose(width,hfov)=VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;width,down,hfov)
+    GROUND_WIDTH[]==GROVE_FOVEA.width && return grove_foveated_photo(expose,down)
+    hfov=GroveEye.PANEL.hfov
+    (;image=expose(GROUND_WIDTH[],hfov),down,hfov)
 end
 
 function nut_metrics(record)
@@ -29,7 +32,7 @@ function nut_metrics(record)
     (;residents,record.stats,lesson=record.acorn.lesson_seconds,foot=record.acorn.foot_seconds)
 end
 
-function compare_nuts(source,out)
+function compare_nuts(source,out;fovea=false)
     (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)=godot_inputs(source,out,out)
     base=JSON3.read(read(source))
     @assert all(iszero,base.scene.initial_inventory) && base.config.stores=="personal"
@@ -50,24 +53,28 @@ function compare_nuts(source,out)
             fixed="guided practice poses and demonstration; original house, delivery and rest settings",
             food_pursuit=FOOD_PURSUIT,neck=FOOD_NECK_STEERING,acorn=NUT_TRIAL,
             down=GROVE_OPTICS.down,hfov=GroveEye.PANEL.hfov,min_pixels=GROVE_OPTICS.min_pixels)
+        order=fovea ? ("detail-warm","center-warm","detail-1","center-1","center-2","detail-2") :
+            ("detail-warm","standard","detail")
+        fovea && (conditions=(;conditions...,fovea=GROVE_FOVEA,order))
         println(conditions)
         flush(stdout)
         scenery(out,base.scene)
         metrics=NamedTuple[]
-        for label in ("warm","standard","detail")
-            GROUND_WIDTH[]=label=="standard" ? NUT_TRIAL.standard : NUT_TRIAL.detail
+        for label in order
+            GROUND_WIDTH[]=startswith(label,"center") ? GROVE_FOVEA.width :
+                label=="standard" ? NUT_TRIAL.standard : NUT_TRIAL.detail
             cfg=(;conditions...,foot_width=GROUND_WIDTH[])
             println("Starting ",label)
             flush(stdout)
             record=store_trial(base,geometry,backend,cfg,conditions.start,VILLAGE_SECONDS)
-            label=="warm" && continue
+            endswith(label,"-warm") && continue
             write(joinpath(out,label*".json"),JSON3.write(record))
             row=(;label,nut_metrics(record)...)
             push!(metrics,row)
             println(row)
             flush(stdout)
         end
-        write(joinpath(out,"acorn-rho.json"),JSON3.write((;conditions,metrics)))
+        write(joinpath(out,fovea ? "acorn-fovea.json" : "acorn-rho.json"),JSON3.write((;conditions,metrics)))
     finally
         close(backend)
         isassigned(GROUND_CAMERA) && close(GROUND_CAMERA[])
@@ -80,5 +87,6 @@ function compare_nuts(source,out)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    compare_nuts(ARGS...)
+    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3]=="--fovea")
+    compare_nuts(ARGS[1],ARGS[2];fovea=length(ARGS)==3)
 end

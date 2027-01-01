@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">高ρの中央領域と、全面高ρで認識したドングリの位置</title>
+  <desc id="desc">別の木の実を2粒識別した配置と5粒すべてを見逃した配置、Dの354秒の場面を比較。中央の四角だけを細かく見ると、Dの左上の実も範囲外になる。</desc>
+  <style>
+    text { font-family: 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif; fill: #192e37 }
+    .case { font-size: 18px; font-weight: bold }
+    .note { font-size: 16px; fill: #465965 }
+  </style>
+  <defs>
+    <!-- Coordinates below are in the original 1536 by 768 sensor frame. -->
+    <g id="field">
+      <rect width="1536" height="768" fill="#e4e9ec" rx="30"/>
+      <rect x="384" y="192" width="768" height="384" fill="#c5ebe2" stroke="#257568" stroke-width="6"/>
+      <path d="M740 384h56 M768 356v56" stroke="#257568" stroke-width="5"/>
+    </g>
+    <circle id="hit" r="23" fill="#005d51" stroke="white" stroke-width="5"/>
+    <circle id="miss" r="18" fill="#fff" stroke="#b34c1d" stroke-width="9"/>
+  </defs>
+  <rect width="1200" height="380" rx="14" fill="#fafbfa"/>
+  <text x="24" y="38" font-size="23" font-weight="bold">注視すると、どの実が見えるか</text>
+  <rect x="652" y="21" width="24" height="15" fill="#c5ebe2" stroke="#257568"/>
+  <text x="685" y="35" class="note">高ρの範囲</text>
+  <circle cx="825" cy="28" r="6" fill="#005d51"/>
+  <text x="839" y="35" class="note">識別できた実</text>
+  <circle cx="996" cy="28" r="5" fill="white" stroke="#b34c1d" stroke-width="2.5"/>
+  <text x="1010" y="35" class="note">見逃した実</text>
+  <text class="case" x="24" y="83">別の木で採取　2 / 5 粒</text>
+  <text class="case" x="416" y="83">別の木で見送り　0 / 5 粒</text>
+  <text class="case" x="808" y="83">村のD・354秒　0 / 1 粒</text>
+  <g transform="translate(24 100) scale(.2395833333)">
+    <use href="#field"/>
+    <use href="#hit" x="1011" y="428"/><use href="#hit" x="475" y="399"/>
+    <use href="#miss" x="1128" y="176"/><use href="#miss" x="426" y="151"/><use href="#miss" x="914" y="46"/>
+  </g>
+  <g transform="translate(416 100) scale(.2395833333)">
+    <use href="#field"/>
+    <use href="#miss" x="984" y="644"/><use href="#miss" x="360" y="503"/><use href="#miss" x="1203" y="287"/>
+    <use href="#miss" x="412" y="181"/><use href="#miss" x="970" y="94"/>
+  </g>
+  <g transform="translate(808 100) scale(.2395833333)">
+    <use href="#field"/><use href="#miss" x="312" y="91"/>
+  </g>
+  <text class="note" x="24" y="313">中央の2粒を識別し、1単位を採取した。</text>
+  <text class="note" x="416" y="313">中央のすぐ外にも実がある。</text>
+  <text class="note" x="808" y="313">左上の実は周辺視では識別できなかった。</text>
+  <text class="note" x="24" y="357">全面高ρの画像を基準にした位置の概略。丸は見やすく拡大。左と中央は研修後の別の木、右は村の視点を再現したもの。</text>
+</svg>

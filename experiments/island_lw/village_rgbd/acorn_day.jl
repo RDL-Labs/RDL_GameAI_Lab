@@ -179,6 +179,12 @@ function acorn_visible!(frame,tracks,reading,heading)
     merge(frame,(;visible,coverage=partial ? "partial" : "complete"))
 end
 
+function acorn_floor_photo(backend,position,yaw,parts,down)
+    hfov=GroveEye.PANEL.hfov
+    image=VillageGPU.foot_image!(backend,position,yaw,parts;down,hfov)
+    (;image,down,hfov)
+end
+
 # Additional sensor exposure after all ordinary GPU panels were consumed.
 # No simulated action is inserted or skipped. An obscured floor is unknown.
 function acorn_focus!(ids,maps,positions,yaw,stock,now)
@@ -192,12 +198,15 @@ function acorn_focus!(ids,maps,positions,yaw,stock,now)
             angle=grove_angle(stem.point)
             parts=GroveEye.visible_parts(GroveEye.PLANTS[],stock,positions,a)
             down=grove_relation(maps[a])["view"].down
-            hfov=GroveEye.PANEL.hfov
             foot_yaw=yaw[a]+angle
-            image=VillageGPU.foot_image!(GroveEye.BACKEND[],positions[a],foot_yaw,parts;down,hfov)
-            foot=(yaw=foot_yaw,down=down,width=size(image.depth,2))
+            photo=acorn_floor_photo(GroveEye.BACKEND[],positions[a],foot_yaw,parts,down)
+            foot=(yaw=foot_yaw,down=down,width=size(photo.image.depth,2))
+            if hasproperty(photo,:periphery)
+                foot=(;foot...,photo.hfov,surround=size(photo.periphery.image.depth,2),
+                    surround_hfov=photo.periphery.hfov)
+            end
             eye["camera"]=(;eye["camera"]...,foot)
-            floor=grove_read((;image,down,hfov))
+            floor=grove_read(photo)
             fruits=[merge(f,(point=grove_turn(f.point,angle),)) for f in floor.fruits]
             nearby=grove_nearby(stem,(;fruits))
             look.episode["look_expected"]=look.choice["expected"]

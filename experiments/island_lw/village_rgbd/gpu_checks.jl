@@ -87,6 +87,14 @@ end
             @test size(photo.depth)==(width÷2,width)
         end
         @test r.checked==sum(VillageGPU.npixels,(NUT_TRIAL.detail,NUT_TRIAL.standard))
+        # Match the actual two independent dispatches, including switching
+        # projection and overwriting the scratch buffers between exposures.
+        photo=grove_foveated_photo(GROVE_OPTICS.down) do width,hfov
+            VillageGPU.foot_image!(r,pose,yaw,nuts;width,hfov,down=GROVE_OPTICS.down)
+        end
+        @test size(photo.image.depth)==(GROVE_FOVEA.width÷2,GROVE_FOVEA.width)
+        @test r.checked==sum(VillageGPU.npixels,(NUT_TRIAL.detail,NUT_TRIAL.standard,
+            GROVE_FOVEA.width,GROVE_FOVEA.surround))
         @test_throws ErrorException VillageGPU.foot_image!(r,pose,yaw,nuts;width=NUT_TRIAL.detail+2)
     finally
         Eyes.ACORN_SCALE[]=1.

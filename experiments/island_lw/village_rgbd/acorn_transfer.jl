@@ -83,7 +83,7 @@ end
 
 # One encounter. The trial holds the first observed tree track across
 # self-motion. No known site coordinates, no redraw on a declined attempt.
-function grove_run!(memory,scene;on_photo=nothing)
+function grove_run!(memory,scene;on_photo=nothing,foveated=false)
     episodes=get!(() -> Any[],memory,"tree_encounters")
     serial=length(episodes)+1
     trial=nothing
@@ -99,7 +99,7 @@ function grove_run!(memory,scene;on_photo=nothing)
         memory["grove_us"]=now
         scene.world.seconds+=1
         position=scene.world.positions[scene.pupil]
-        photo=grove_photo(GROVE_MESH,grove_balls(scene),position,heading;focus=focused)
+        photo=grove_photo(GROVE_MESH,grove_balls(scene),position,heading;focus=focused,foveated)
         reading=grove_read(photo)
         on_photo===nothing || on_photo(tick,photo)
         if projected===nothing
