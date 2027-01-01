@@ -17,6 +17,7 @@ include("run.jl")
 const PairEyes=VillageEyes
 const TradeD=LW.D
 include("camp_place.jl")
+include("camp_neighborhood.jl")
 
 # Four 240 s legs in configured_observation_plan. This stops the recorder,
 # not the day clock or any resident's current choice.
@@ -26,6 +27,7 @@ const WALK_HEADINGS=Dict{String,Float64}()
 
 function walk_learn!(learner,now,images,flame,right,forward,turn)
     learner.count[]+=1
+    place_neighborhood!(learner.neighborhood,images,learner.count[],right,forward,turn)
     frame=place_learning_frame!(learner,now,flame,right,forward,turn)
     isnothing(frame) && return
     place_surfaces!(learner.groups,images,frame.rotation,frame.origin)
@@ -34,7 +36,7 @@ end
 
 function walk_camera!(actor,now,images,obs,delta,heading)
     learner=get!(WALK_OWNERS,actor) do
-        (;place_learner()...,groups=PlaceMoments(),count=Ref(0),used=Ref(0))
+        (;place_learner()...,neighborhood=place_neighborhood(),groups=PlaceMoments(),count=Ref(0),used=Ref(0))
     end
     # Camera adapter only. Convert the actual displacement between views
     # to an egocentric receipt before the observer processes it.
@@ -54,8 +56,12 @@ function walk_record(actor)
     @assert count(r->r.flame,actual)==learner.motion["anchors"]
     @assert learner.used[]==count(r->!isnothing(learner.first_us[]) && r.sec*1_000_000>=learner.first_us[],actual)
     @assert (learner.used[]>0 || isempty(surfaces))
+    neighborhood=place_cell_rows(learner.neighborhood)
+    # Restrict the labelled experience to the first-day walk. Do not admit
+    # an excursion just because it occurred during the same day.
+    @assert sum(n for (k,n) in WALK_ACTIONS[actor] if startswith(k,"configured_observation/"))==learner.count[]
     (;actor,views=learner.count[],flames=learner.motion["anchors"],first_us=learner.first_us[],
-      associated=learner.used[],actions=WALK_ACTIONS[actor],surfaces)
+      associated=learner.used[],actions=WALK_ACTIONS[actor],surfaces,neighborhood)
 end
 
 function walk_day(input,geometry_file,mesh_file,out)
@@ -77,13 +83,14 @@ function walk_day(input,geometry_file,mesh_file,out)
         @assert !base.scene.configured_camp_guide && !base.scene.configured_camp_landmark
         println((;start,actors=LW.IDS,seconds=WALK_SECONDS,seed=VILLAGE_SEED,config.home_observation,
             camera="ordinary RGB-D, CPU, current rho",previsit=false,teleport=false,guide=false,
-            landmarks=false,house_lesson="A only, not recorded",trade=false,deer=false))
+            landmarks=false,house_lesson="A only, not recorded",trade=false,deer=false,
+            neighborhood="all first-day walk images, relative to first view",reach=PairEyes.PANEL.far,optics=PLACE_OPTICS))
         flush(stdout)
         run_camera((;base.scene,base.clock,config),geometry,true,WALK_SECONDS;start)
         residents=map(walk_record,LW.IDS)
         for resident in residents
             println((;start,resident.actor,resident.views,resident.flames,resident.first_us,
-                     resident.associated,colors=length(resident.surfaces),resident.actions))
+                     resident.associated,colors=length(resident.surfaces),cells=length(resident.neighborhood),resident.actions))
         end
         write(joinpath(out,"walk-"*start*".json"),JSON3.write((;start,source_sha,geometry_sha,mesh_sha,
             seed=VILLAGE_SEED,seconds=WALK_SECONDS,residents)))

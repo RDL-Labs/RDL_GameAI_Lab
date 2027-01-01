@@ -101,7 +101,7 @@ header .bar{flex-wrap:wrap}
 </div>
 <footer><span>距離はLW内の単位</span><span>首の角度は身体の正面が0°</span><span>判定と角度は毎秒の観測時点</span></footer>
 <details><summary>この再生で分かること</summary>
-<p id="visitInfo" hidden>村の内外と、焚き火までの推定距離を別々に表示します。初日散策で引き継ぐのは各自の景色の記憶だけです。「景色」の数は、今の画像と記憶で位置関係が合う色のまとまりです。背中合わせの開始時に、散策の出発地点を切り替えて比較できます。</p>
+<p id="visitInfo" hidden>「周辺」は初日に歩いた場所で覚えた木や建物などと、位置関係が合った色数です。「拠点らしさ」は見覚えのある景色の近さ、「確かさ」は照合の裏付けを表します。どちらも0〜1の目安です。村内と分かっても、中心までの距離が分からない場合があります。</p>
 <p id="comparison" hidden>条件を切り替えると同じ配置・時刻で比較できます。「追視」は直前の画像を頼りに首を向け直す動作。「拠点を記憶」は自分の移動を加味して拠点内にいると見込んだ状態です。</p>
 <p>Aは焼き魚8個、Bは果実8個を持ち、開始時にAだけが呼びかけられます。試験は最長12秒。受け渡し圏は二人の位置・距離・遮蔽・聴覚で決まります。</p>
 <p>目線の映像は観測の間を補間した再描画です。判断には左右の広角画像を使います。認識用の服色はAが青、Bが緑。相手が画角外にいて、相手を消しても検出が残るときは「誤認」と表示します。</p>
@@ -135,7 +135,11 @@ header .bar{flex-wrap:wrap}
       pos:p.pos.map((x,i)=>mix(x,p.endPos[i],phase))};
   }
   function caption(f){
-    if(!trial.request)return f.people[0].place?.near?'呼びかけなし':'拠点中心の近くと判断できず、呼びかけなし';
+    if(!trial.request){
+      const here=f.people[0].place;
+      if(here?.state==='inside'&&here.distance==null)return 'A は村内と認識。中心までの距離が分からず、呼びかけなし';
+      return here?.near?'呼びかけなし':'拠点中心の近くと判断できず、呼びかけなし';
+    }
     if(f.t===0)return 'A が'+food(trial.request)+'を求めて呼びかける';
     const pair=f.people.slice(0,2);
     if(pair.some(p=>p.status==='exchanged')){
@@ -149,7 +153,7 @@ header .bar{flex-wrap:wrap}
     if(pair.some(p=>p.action==='walk'))return '受け渡せる位置へ移動';
     if(trial.require_home && f.contact){
       const missing=labels.filter((_,i)=>!(pair[i].place?.near??(pair[i].home_seen||pair[i].home_held)));
-      if(missing.length)return (missing.length===2?'双方':missing[0])+' が拠点を確認できず待機';
+      if(missing.length)return (missing.length===2?'双方':missing[0])+' が中心付近と確認できず待機';
     }
     return '呼び声で相手を確認中';
   }
@@ -186,9 +190,11 @@ header .bar{flex-wrap:wrap}
         const cues=[];
         if(place.flame!=null)cues.push('炎 '+place.flame.toFixed(2));
         if(place.previous!=null)cues.push('移動から '+place.previous.toFixed(2));
-        if(place.scene!=null)cues.push('景色 '+place.scene.toFixed(2)+'（'+place.matched+'色）');
+        if(place.scene!=null)cues.push('中心の景色 '+place.scene.toFixed(2)+'（'+place.matched+'色）');
+        if(place.area)cues.push('周辺 '+place.area.colors.length+'色　拠点らしさ '+place.area.familiarity.toFixed(2)+
+          '　確かさ '+place.area.certainty.toFixed(2));
         placeRows[i].querySelector('b').textContent=labels[i]+'　'+placeNames[place.state]+
-          (place.distance==null?'':'　中心まで約 '+place.distance.toFixed(2));
+          (place.distance==null?'　中心距離不明':'　中心まで約 '+place.distance.toFixed(2));
         placeRows[i].querySelector('span').textContent=cues.join('　／　')||'場所の手掛かりなし';
       }
       section.querySelector('small').textContent='首 '+(neck>0?'右 ':neck<0?'左 ':'')+
@@ -223,7 +229,8 @@ header .bar{flex-wrap:wrap}
     if(!['true','false'].includes(option.value) && !placeModes.has(option.value))option.remove();
   }
   ui.focus.hidden=el('comparison').hidden=!hasFocus;
-  ui.focus.value=placeModes.has('walk')?'walk':placeModes.has('visited')?'visited':String(hasFocus);
+  const hasNeighborhood=tradeLog.trials.some(s=>s.place_mode==='doors' && s.frames[0].people[0].place?.area);
+  ui.focus.value=hasNeighborhood?'doors':placeModes.has('walk')?'walk':placeModes.has('visited')?'visited':String(hasFocus);
   if(hasFocus){
     ui.scene.value=hasPlace?'away':'fire';
     ui.scan.value='true';

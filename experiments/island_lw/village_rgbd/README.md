@@ -324,7 +324,38 @@ python experiments/island_lw/village_rgbd/plot_day.py outputs/village-rgbd/raise
 ## 焚き火のそばで取引するときの視線と位置
 
 <a id="trade-place"></a>
-### 初日の散策で覚えた景色から、村の内外を見積もる
+### 木や岩を含む景色と、村の内外の判断
+
+**玄関から散策したAとBは、背中合わせで焚き火が見えなくても、そろって村内と判断した。** ただし2人とも中心までの距離は不明。呼びかけには中心から推定1.25 LW以内という既存条件もあるため、Aは発話しなかった。
+
+前回と同じ四軒村で、4人が初日の拠点散策を行い、AとBが取引する[5配置](trade_result.json)を再実行した。表の認識は各配置の開始時。秒数は取引が成立した時刻。取引はseed 2、最長12秒、開始時にAが呼びかける機会が1回。名前と味は既知。初期在庫はAが焼き魚8個、Bが果実8個。成立時は1個ずつ交換した。
+
+| 配置 | 玄関から散策したA | 同じくB | 玄関から散策後の取引 | 集合位置から散策後の取引 |
+|---|---|---|---|---|
+| Bが振り向く | 村内 | 村内 | 4秒 | 4秒 |
+| 向かい合う | 村内 | 村内 | 5秒 | 5秒 |
+| 青い布を誤認 | 村内 | 不明、2秒目に村内 | 5秒 | 5秒 |
+| 背中合わせ | 村内 | 村内 | 呼びかけなし | 7秒 |
+| 焚き火を挟む | 村内 | 村内 | 7秒 | 7秒 |
+
+#### 散策中の経験と、場所を判断する根拠
+
+- [初日散策](trade_walk.jl)はCPU版RGB-D、seed 20261009。既存研修の歩き方と見回しを同じ条件で比較するため、この試験で `home_observation` を有効化した。実際に4人とも4区間×240秒、各960回観測した。初日の拠点散策という文脈が村との結び付きの起点になる。自発的に場所の意味まで発見する段階は未検証。取引前の固定見学、追加の撮影、他人の記憶の共有はない。
+- [周辺の記憶](camp_neighborhood.jl)は炎を見つける前から学ぶ。本人の最初の視点を基準に、向きと自己移動、画像の色・高さ・奥行きから見た面をまとめる。繰り返し近くで見た面ほど村と強く結び付く。木や岩の分類名、物体ID、世界座標は与えない。別場面には散策の終点・向き・行動を持ち越さない。
+- 現在の見え方を記憶と照合し、似た色があちこちに現れるほど、その色の寄与を弱める。近くにまとまった色は支持を分け合う。各面への近さから得る「拠点らしさ」と、配置の一致による「確かさ」を分ける。背中合わせのAは32色で0.78×0.80、Bは11色で0.81×0.71。村内への支持はそれぞれ0.625、0.573。色数は個別の木の本数を表さない。
+- [内外の判断](camp_place.jl)には、炎やその位置に結び付いた景色・移動からの推定も使う。同じ画像で得た村内の根拠は強い方を使い、重ねて加算しない。周辺の一致だけでは焚き火の方向や距離は決められない。手掛かりが乏しければ不明のままにする。[照合尺度と仮定](../../../docs/design/LW_Parameter_Catalog.md)も参照。
+
+#### 効果と限界
+
+- [玄関出発](walk-doors.json)では4人とも散策中に炎を一度も認識しなかった。A・Bの取引中の延べ52観測で村内47→50、不明5→2。炎が直接見えない10観測では村内5→8。うち直前の中心位置も炎に結び付いた景色もない5観測では3観測が村内。[集合位置出発](walk-input.json)は66観測すべて村内のまま。フレームは同じ場面の繰り返しを含む。
+- [メッシュの色を使った事後集計](audit_neighborhood.cjs)では玄関出発のA〜Dが覚えた静的な木の区画は順に361、345、959、466、岩は0、6、52、3。取引中に木の色は玄関出発の52観測すべてで照合に参加し、岩は0観測。岩の寄与は合成配置でのみ確認した。
+- 画像は同一のまま、周辺の記憶から木と岩の色だけを外して比較した。玄関出発で52観測すべてが村内になり、取引は4件のまま。背中合わせの2人も村内と判断できた。今回の改善には、炎を見なくても景色を学べることが効いている。この5配置で木や岩を含める利点は確認できなかった。
+- [村外の対照](camp_place_checks.jl)は中心から16 LWの8地点を内向き・外向きで観測。自己移動の履歴を与えない玄関出発では、Aが木の色だけで2視点を村内と誤認、残り14視点とBの16視点は不明。村外と確定した例はない。木と岩の色を外すと32視点とも不明。いずれも中心付近とは誤認しなかった。
+- 前回 `c3d2f229` と比べて両出発地点の散策記録は周辺記憶の追加分を除き一致。40条件・250フレームの取引記録は `place` を除き一致し、うち比較用の30条件は全項目一致した。姿勢・取引・移転2,681項目、場所の認識1,594項目が通過。同梱した散策記録で再実行し、対照を含めた出力ファイル全体も一致した。四軒村の局所試験のみ。通常LWの生活中の内外判断には未接続。
+
+### 前回の比較記録（`c3d2f229`）
+
+以下は炎に結び付いた景色だけを使っていた時点の結果。同梱のJSONと再生画面は上記の周辺記憶を含む版に更新した。
 
 **集合位置から散策したAとBは、背中合わせで炎が見えなくても村内と判断した。** Aは16色、Bは5色の位置関係を照合し、焚き火までの距離をそれぞれ1.10、1.16 LWと推定した。実距離はどちらも1.17 LW。開始時にAが果実を求め、6秒目に焼き魚を提示し、7秒目にBが受諾した。各自の玄関から散策した場合は、同じ配置で2人とも「不明」だった。
 
@@ -350,7 +381,7 @@ python experiments/island_lw/village_rgbd/plot_day.py outputs/village-rgbd/raise
 | 同 | D | 42／918 | 0秒 | 525 | 960 | 51 |
 | 各自の玄関 | A〜D各人 | 32〜46／914〜928 | なし | 0 | 0 | 0 |
 
-- [集合位置](walk-input.json)と[各戸の玄関](walk-doors.json)で一人960回ずつ観測した。四軒村の既定は玄関からの開始。炎の認識範囲は推定6 LW以内で、この条件では各人が自宅の近くを歩いても一度も炎を認識しなかった。見えた景色を拠点に結び付けるには、今のところ最初の炎の認識が必要。自宅の景色から村内を推定する経路はない。
+- [集合位置](walk-input.json)と[各戸の玄関](walk-doors.json)で一人960回ずつ観測した。四軒村の既定は玄関からの開始。炎の認識範囲は推定6 LW以内で、この条件では各人が自宅の近くを歩いても一度も炎を認識しなかった。見えた景色を拠点に結び付けるには、当時は最初の炎の認識が必要だった。
 - [景色の記憶と照合](camp_place.jl)では、最初に炎を認識した時の自分の向きを基準に、自己移動と旋回を反映して、その後の画像の色・深度をまとめる。炎を再び捉えたら相対位置を更新する。各人の現在のρで実際に得た画像を使う。別人の観測や照合結果を学習に足さない。
 - 取引の各配置にはAとBそれぞれが覚えた色ごとの相対位置と高さだけを渡す。散策の終点・向き・経路・直前の距離見込みは渡さない。正面画像で離れた2色の組から向きの差を推定し、他の色も同じ配置に重なるほど強く照合する。色数は独立した建物の数を意味しない。
 - 本人が見た炎、またはその位置を実際の移動と回転で更新した見込みに、周囲の景色からの推定を合わせる。前回の景色だけが残っている場合は新しい景色と二重に数えない。内外それぞれの根拠が拮抗した場合や手掛かりのない場合は不明。推定する村の広さには視覚の近距離帯8 LWを仮用した。世界の実際の半径は約8.80 LWで、個体には渡さない。
@@ -425,9 +456,16 @@ node gui-p5/village/bundle-trade.cjs experiments/island_lw/village_rgbd/trade_re
 試験をやり直すときは、下の「再現方法」と同じ島の入力と、枝を上げたメッシュを使う。1行目で両出発地点の散策記録を作り、2行目の末尾にそのディレクトリを指定する。散策を省いて同梱の記憶を使う場合は、1行目と2行目の最後の引数を省く。入力・配置・メッシュのSHA-256が保存時と異なる場合は散策から実行する。
 
 ```sh
-julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/trade_walk.jl berries-ordinary/input.json outputs/village-spacious/geometry.json outputs/village-rgbd/raised/mesh.bin outputs/village-trade/walks
-julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/trade_look.jl berries-ordinary/input.json outputs/village-spacious/geometry.json outputs/village-rgbd/raised/mesh.bin outputs/village-trade outputs/village-trade/walks
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/trade_walk.jl berries-ordinary/input.json outputs/village-spacious/geometry.json outputs/village-rgbd/raised/mesh.bin outputs/village-trade
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/trade_look.jl berries-ordinary/input.json outputs/village-spacious/geometry.json outputs/village-rgbd/raised/mesh.bin outputs/village-trade outputs/village-trade
 node gui-p5/village/bundle-trade.cjs outputs/village-trade/trade.json
+```
+
+木・岩の参加をオフラインで集計し、それらの色だけを周辺の記憶から除いた対照を試す場合は次を使う。1行目の末尾は新規の出力先で、省けば集計だけを行う。入力ディレクトリには同梱の `experiments/island_lw/village_rgbd` も使える。
+
+```sh
+node experiments/island_lw/village_rgbd/audit_neighborhood.cjs outputs/village-rgbd/raised/mesh.bin outputs/village-trade outputs/village-trade/without-natural
+julia --startup-file=no --threads=1,0 --gcthreads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/trade_look.jl berries-ordinary/input.json outputs/village-spacious/geometry.json outputs/village-rgbd/raised/mesh.bin outputs/village-trade/without-natural outputs/village-trade/without-natural
 ```
 
 ## 再現方法

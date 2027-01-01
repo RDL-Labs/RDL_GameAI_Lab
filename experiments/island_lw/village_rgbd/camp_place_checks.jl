@@ -4,7 +4,7 @@ function check_place(world,home,mesh,memories,trials)
     controls=NamedTuple[]
     @testset "Personal place evidence and movement" begin
         id=first(PairIds)
-        memory=memories["walk"][id]
+        memory=memories["walk"][id].memory
         for people in values(memories)
             @test people[id]!==people[last(PairIds)]
         end
@@ -15,6 +15,34 @@ function check_place(world,home,mesh,memories,trials)
         one=Dict(0x0000aa00=>(-3.0+0im,1.))
         @test place_recall(one,one)===nothing
         @test place_recall(blank,one)===nothing
+        # The same learned neighbourhood can be well recognised but
+        # peripheral. A single repeated appearance supplies no pose.
+        patch(rgb,x,z,n)=(;rgb,right=x,forward=z,height=1.,views=n)
+        grove(z,n)=[patch(0x00955631,-2.,z,n),patch(0x0098644c,2.,z,n),
+                    patch(0x004d9038,0.,z+1,n)]
+        familiar=place_layout(grove(0.,40))
+        nearby=place_area(familiar,place_layout(grove(0.,1)))
+        fringe=place_area(familiar,place_layout(grove(10.,1)))
+        fewer=place_area(place_layout(grove(0.,1)),place_layout(grove(0.,1)))
+        @test nearby.certainty≈fringe.certainty
+        @test nearby.familiarity>fringe.familiarity
+        @test nearby.certainty>fewer.certainty
+        @test length(nearby.colors)==3
+        @test isnothing(place_area(familiar,place_layout([first(grove(0.,1))])))
+        repeated=place_layout([patch(0x00955631,k,0.,10) for k in (-3.,3.)])
+        @test length(only(values(repeated.pieces)))==2
+        @test isnothing(place_area(repeated,repeated))
+        spot=fresh()
+        familiar_place=place_observe!(spot,nothing,blank;area=nearby)
+        @test familiar_place.record.state=="inside" && !familiar_place.record.near
+        @test isnothing(familiar_place.bearing) && isnothing(familiar_place.record.distance)
+        @test !spot.motion["known"] && spot.motion["anchors"]==0
+        @test place_observe!(spot,nothing,blank;area=fringe).record.state=="unknown"
+        walk=place_neighborhood()
+        place_neighborhood!(walk,(),1,0.,0.,45.)
+        place_neighborhood!(walk,(),2,0.,1.,90.)
+        place_neighborhood!(walk,(),3,0.,1.,0.)
+        @test walk.offset[]≈1+1im
         # An earlier turn before the first flame cannot set the bearing.
         learner=place_learner()
         @test isnothing(place_learning_frame!(learner,0,nothing,0.,0.,30.))
@@ -69,30 +97,41 @@ function check_place(world,home,mesh,memories,trials)
             @test hypot(dx,dz)>world.camp_radius
             for yaw in (angle,angle+180)
                 pic=pair_picture(mesh,(;w,yaw=Dict(id=>yaw)),id,0)
-                patches=place_patches(pic.images)
                 flame=PairEyes.camp(pic.obs)
-                cold=place_observe!(fresh(),flame,patches).record
-                tracked=fresh()
+                cold=place_picture!(place_owner(memories["walk"][id]),flame,pic.images).record
+                doors=place_picture!(place_owner(memories["doors"][id]),flame,pic.images).record
+                tracked=place_owner(memories["walk"][id])
                 place_observe!(tracked,hearth,blank)
                 place_move!(tracked,1,dx,dz+1,yaw)
-                moved=place_observe!(tracked,flame,patches).record
-                push!(controls,(label="exterior",angle,yaw,cold,moved))
+                moved=place_picture!(tracked,flame,pic.images).record
+                peer=last(PairIds)
+                other=deepcopy(world.w)
+                other.positions[peer]=w.positions[id]
+                other_pic=pair_picture(mesh,(w=other,yaw=Dict(peer=>yaw)),peer,0)
+                doors_b=place_picture!(place_owner(memories["doors"][peer]),PairEyes.camp(other_pic.obs),
+                    other_pic.images).record
+                push!(controls,(label="exterior",angle,yaw,cold,doors,doors_b,moved))
             end
         end
         exterior=filter(c->c.label=="exterior",controls)
         @test !isempty(exterior)
-        @test all(c->c.cold.state!="inside" && c.moved.state=="outside",exterior)
+        for c in exterior
+            @test c.cold.state!="inside" && c.moved.state=="outside"
+            @test !c.doors.near && !c.doors_b.near
+        end
         # At the initial back-to-back pose neither actor can rely on a
         # current flame or a retained location from the first day.
         for trial in trials
             hasproperty(trial,:place_mode) && trial.name=="away" || continue
             for (id,person) in zip(PairIds,first(trial.frames).people)
                 @test person.place.flame===nothing && person.place.previous===nothing
-                if trial.place_mode=="walk" && !isempty(memories["walk"][id])
+                if trial.place_mode=="walk" && !isempty(memories["walk"][id].memory)
                     @test person.place.scene!==nothing && person.place.state=="inside"
                     @test person.place.distance≈person.place.scene
-                elseif person.place.scene===nothing
+                elseif trial.place_mode=="new"
                     @test person.place.state=="unknown"
+                elseif person.place.scene===nothing
+                    @test person.place.distance===nothing && !person.place.near
                 end
             end
         end
@@ -105,12 +144,18 @@ function check_place(world,home,mesh,memories,trials)
                 @test place.inside+place.outside<=1+eps()
                 @test !p.home_held
                 @test place.flame===nothing || place.previous===nothing
-                if trial.place_mode=="new" || isempty(memories[trial.place_mode][id])
+                if trial.place_mode=="new" || isempty(memories[trial.place_mode][id].memory)
                     @test place.scene===nothing
+                end
+                if get(place,:area,nothing)!==nothing
+                    area=place.area
+                    @test 0<area.certainty<1 && 0<area.familiarity<=1
+                    @test length(area.colors)>=2 && allunique(area.colors)
+                    @test all(rgb->haskey(memories[trial.place_mode][id].neighborhood.pieces,rgb),area.colors)
                 end
                 @test p.action!="walk" || place.state=="inside"
                 @test place.scene===nothing || place.matched>=2
-                if place.flame===nothing && place.scene===nothing && place.previous===nothing
+                if place.flame===nothing && place.scene===nothing && place.previous===nothing && get(place,:area,nothing)===nothing
                     @test place.state=="unknown" && !place.near
                     @test !(p.action in ("offer","accept","counter","decline","walk"))
                 end

@@ -11,6 +11,7 @@ const SecondUs=1_000_000
 const TrialTicks=12
 const PairSeed=2
 include("camp_place.jl")
+include("camp_neighborhood.jl")
 
 function pair_world(scene,geometry)
     village=LW.island_village(merge(scene,(village_geometry=geometry,)),"four_houses")
@@ -118,7 +119,7 @@ function pair_capture(mesh,f,a,now,focus,owner)
         peer===nothing || push!(sight["peers"],peer)
     end
     home_seen=camp!==nothing && camp["distance"]<=LW.CAMP_TRADE_NEAR
-    place=owner===nothing ? nothing : place_observe!(owner,camp,place_patches(images))
+    place=owner===nothing ? nothing : place_picture!(owner,camp,images)
     home_held=focus && owner===nothing && LW.camp_trade_place!(states[a],camp) && !home_seen
     (;obs,sight,rows=move["energy"]["rows"],camp,home_seen,home_held,tracking,camera_neck,look,place)
 end
@@ -217,7 +218,7 @@ function pair_trial(world,home,roster,mesh,case,day_us;seed=PairSeed,wait_scan=t
     if place_mode!==nothing
         @assert focus && require_home
         for id in PairIds
-            maps[id]["camp_place"]=(memory=memories===nothing ? nothing : deepcopy(memories[id]),motion=LW.home_distance_state())
+            maps[id]["camp_place"]=place_owner(memories===nothing ? nothing : memories[id])
         end
     end
     center=(w.positions[a].+w.positions[b])./2
@@ -353,9 +354,9 @@ function read_walk(dir,start,source_sha,geometry_sha,mesh_sha)
         @assert r.associated>0 || isempty(r.surfaces)
     end
     # Neither the pose nor the action diary is available to the new trial.
-    Dict(r.actor=>Dict{UInt32,Tuple{ComplexF64,Float64}}(
-        UInt32(p.rgb)=>(complex(p.right,p.forward),p.height) for p in r.surfaces)
-        for r in walk.residents if r.actor in PairIds)
+    Dict(r.actor=>(memory=Dict{UInt32,Tuple{ComplexF64,Float64}}(
+        UInt32(p.rgb)=>(complex(p.right,p.forward),p.height) for p in r.surfaces),
+        neighborhood=place_layout(r.neighborhood)) for r in walk.residents if r.actor in PairIds)
 end
 
 include("camp_place_checks.jl")
@@ -382,7 +383,7 @@ function main(input,geometry_file,mesh_file,out,walkdir=@__DIR__)
     println((;home,cases,seed=PairSeed,seconds_limit=TrialTicks,stock="A 8 grilled fish, B 8 fruit",
         opportunity="A, tick 0",names=true,meeting_name_calls=true,wait_scan=(true,false),open_stores=false,actors=PairIds,
         require_home=(true,false),focus="plus 5 with place memory and gaze",collision="spacious",images="raised RGB-D CPU",panels=PairEyes.PANEL,width=last(PairEyes.WIDTHS),
-        place="no memory / first day from doors / first day from input, no retained pose",
+        place="no memory / walk from doors / walk from input. Local scenery without a flame gives no centre distance",
         name_check="independent of inferred place",optics=PLACE_OPTICS,
         exterior="twice the subjective radius, 8 directions x facing inward/outward, clear positions only"))
     trials=NamedTuple[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan,require_home)
