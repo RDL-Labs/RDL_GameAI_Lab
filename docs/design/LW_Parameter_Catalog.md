@@ -2,7 +2,10 @@
 
 ## 四軒村の取引と視線の局所比較
 
-[景色と移動からの村の内外](../../experiments/island_lw/village_rgbd/README.md#trade-place)は四軒村の取引局所試験だけで使用。`place_mode` 未指定は従来の比較条件、`new` は景色の記憶なし、`walk` は元の集合位置、`doors` は各自の玄関からの初日散策。固定2方向の事前見学 `visited` は撤去。旧記録の再生に限り対応する。
+[景色と移動からの村の内外](../../experiments/island_lw/village_rgbd/README.md#trade-place)は四軒村の取引局所試験と遠方探索の観測記録で使用。取引時の `place_mode` 未指定は従来の比較条件、`new` は景色の記憶なし、`walk` は元の集合位置、`doors` は各自の玄関からの初日散策。固定2方向の事前見学 `visited` は撤去。旧記録の再生に限り対応する。
+
+- [遠方探索](../../experiments/island_lw/village_rgbd/far_field.jl)の世界条件は `FIELD_SIDE=192` LW（旧地図の各辺に32 LW追加）。`FIELD_MIN_FOOD` は画像の奥行き上限48 LWを比較の目安に採用。食料中心が村中心からこれ未満なら初期在庫を空にする対照で、視認や選択のしきい値には使わない。`--outer-only` は旧地図の内側だけ空にする追加条件。通常LWは変更なし。
+- 局所試験の既定時間 `FIELD_SECONDS=1200` 秒は600秒試験の倍。延長は引数で3,600秒。前回の村外検査に合わせ、16 LW以上を別集計。幹の描画は `FIELD_FACETS=8` の近似、樹冠下限は `FIELD_BRANCH_BASE=0.75` LWと幹の高さの半分の大きい方。頭の高さ0.70 LWより上に枝を置く。
 
 - [散策記録](../../experiments/island_lw/village_rgbd/trade_walk.jl)は `home_observation=on`、seed 20261009。[既存の初日研修](../../src/lw/configured_paths/home_observation.jl)の4区間を1周分記録するため、`WALK_SECONDS=4×240` 秒。既存の移動と見回しは暫定固定で、記録時間は記憶の期限に使わない。通常の四軒村の既定開始位置は玄関のまま。
 - 本人の正面のRGB-Dから[炎を認識](../../experiments/island_lw/village_rgbd/channels.jl)できるのは推定距離6 LW以内。炎と同時に覚えた景色や自己移動から焚き火の位置を推定する。初めから炎が見えなくても周辺との結び付きは記録する。その記憶だけで焚き火の距離や方向を補わない。

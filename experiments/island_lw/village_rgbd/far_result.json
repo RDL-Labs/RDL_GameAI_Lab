@@ -1,0 +1,827 @@
+{
+  "old_extent": [
+    -64,
+    64,
+    -58,
+    70
+  ],
+  "home": [
+    0,
+    6
+  ],
+  "extent": [
+    -96,
+    96,
+    -90,
+    102
+  ],
+  "cell": 2,
+  "n": 96,
+  "camp_radius": 8.80243866176395,
+  "added": 102,
+  "old_missing": 61,
+  "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+  "mesh_sha": "9af967c34befe9e3020fe6e8423e5aee68681e2e350aa823e6122e0a546de547",
+  "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+  "field_sha": "93b5afebe942f98b302c3fc595f46ec3b7454a37c0b3a7047f0deca773be0a4b",
+  "seconds": 3600,
+  "min_food": 48,
+  "near": 1.25,
+  "seed": 20261009,
+  "exterior": 16,
+  "matched_prefix_seconds": 1200,
+  "ordinary": {
+    "sites": 151,
+    "stock": 637,
+    "nearest_lw": 12.083,
+    "stats": {
+      "seconds": 3600,
+      "enabled": true,
+      "time": 28.9561726,
+      "gc": 1.5418417,
+      "alloc": 17573292072,
+      "compile": 0.7653943,
+      "frames": 3151,
+      "panels": 6302,
+      "pixels": 20193280,
+      "dispatches": 1643,
+      "render": 6.1721295000000005,
+      "read": 2.6850779,
+      "focus": 4,
+      "picks": 9,
+      "unloaded": 5
+    },
+    "people": [
+      {
+        "actor": "npc_a",
+        "peak_lw": 12.786,
+        "peak_sec": 58,
+        "end_lw": 7.409,
+        "last_move": 109,
+        "after_last_move": {
+          "deposit": 1,
+          "rest": 1,
+          "inactive": 3489
+        },
+        "ate": [
+          60
+        ],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [
+          62
+        ],
+        "first_outer": null,
+        "walk_lw": 47.613,
+        "first_false_inside_16": null,
+        "trips": 2,
+        "returns": 2,
+        "loaded_returns": 1,
+        "unloaded": 1,
+        "pickups": [
+          [
+            59,
+            "木苺",
+            12.786
+          ],
+          [
+            62,
+            "木苺",
+            12.652
+          ]
+        ],
+        "timeline": null,
+        "observations": 111,
+        "within": {
+          "inside": 82,
+          "outside": 1,
+          "unknown": 4
+        },
+        "fringe": {
+          "inside": 0,
+          "outside": 24,
+          "unknown": 0
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 7.629
+      },
+      {
+        "actor": "npc_b",
+        "peak_lw": 18.101,
+        "peak_sec": 121,
+        "end_lw": 7.723,
+        "last_move": 274,
+        "after_last_move": {
+          "rest": 1,
+          "inactive": 3325
+        },
+        "ate": [
+          22
+        ],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [
+          122
+        ],
+        "first_outer": null,
+        "walk_lw": 93.951,
+        "first_false_inside_16": null,
+        "trips": 1,
+        "returns": 1,
+        "loaded_returns": 1,
+        "unloaded": 1,
+        "pickups": [
+          [
+            21,
+            "木苺",
+            14.301
+          ],
+          [
+            122,
+            "木苺",
+            18.101
+          ]
+        ],
+        "timeline": null,
+        "observations": 212,
+        "within": {
+          "inside": 70,
+          "outside": 1,
+          "unknown": 21
+        },
+        "fringe": {
+          "inside": 4,
+          "outside": 45,
+          "unknown": 59
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 12,
+          "unknown": 0
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 10.485
+      },
+      {
+        "actor": "npc_c",
+        "peak_lw": 23.579,
+        "peak_sec": 721,
+        "end_lw": 7.215,
+        "last_move": 1499,
+        "after_last_move": {
+          "rest": 1,
+          "inactive": 2100
+        },
+        "ate": [
+          134
+        ],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [
+          720
+        ],
+        "first_outer": null,
+        "walk_lw": 544.754,
+        "first_false_inside_16": null,
+        "trips": 5,
+        "returns": 5,
+        "loaded_returns": 1,
+        "unloaded": 1,
+        "pickups": [
+          [
+            133,
+            "木苺",
+            20.252
+          ],
+          [
+            720,
+            "貝",
+            23.547
+          ]
+        ],
+        "timeline": null,
+        "observations": 1185,
+        "within": {
+          "inside": 677,
+          "outside": 12,
+          "unknown": 149
+        },
+        "fringe": {
+          "inside": 3,
+          "outside": 198,
+          "unknown": 50
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 96,
+          "unknown": 0
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 8.874
+      },
+      {
+        "actor": "npc_d",
+        "peak_lw": 27.473,
+        "peak_sec": 957,
+        "end_lw": 7.591,
+        "last_move": 1823,
+        "after_last_move": {
+          "rest": 1,
+          "inactive": 1776
+        },
+        "ate": [
+          1699
+        ],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [
+          281,
+          282
+        ],
+        "first_outer": null,
+        "walk_lw": 625.201,
+        "first_false_inside_16": null,
+        "trips": 3,
+        "returns": 3,
+        "loaded_returns": 1,
+        "unloaded": 2,
+        "pickups": [
+          [
+            261,
+            "貝",
+            22.246
+          ],
+          [
+            281,
+            "貝",
+            23.679
+          ],
+          [
+            282,
+            "貝",
+            23.679
+          ]
+        ],
+        "timeline": null,
+        "observations": 1643,
+        "within": {
+          "inside": 174,
+          "outside": 1,
+          "unknown": 86
+        },
+        "fringe": {
+          "inside": 0,
+          "outside": 46,
+          "unknown": 119
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 745,
+          "unknown": 472
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 8.762
+      }
+    ]
+  },
+  "far": {
+    "sites": 111,
+    "stock": 582,
+    "nearest_lw": 48.104,
+    "stats": {
+      "seconds": 3600,
+      "enabled": true,
+      "time": 156.7966016,
+      "gc": 10.2058193,
+      "alloc": 104034985077,
+      "compile": 1.8280505,
+      "frames": 13661,
+      "panels": 27322,
+      "pixels": 99368960,
+      "dispatches": 3600,
+      "render": 29.4115213,
+      "read": 19.867372500000002,
+      "focus": 0,
+      "picks": 3,
+      "unloaded": 1
+    },
+    "people": [
+      {
+        "actor": "npc_a",
+        "peak_lw": 52.135,
+        "peak_sec": 672,
+        "end_lw": 51.178,
+        "last_move": 3600,
+        "after_last_move": {},
+        "ate": [
+          1338
+        ],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [],
+        "first_outer": null,
+        "walk_lw": 1458.287,
+        "first_false_inside_16": null,
+        "trips": 3,
+        "returns": 2,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "pickups": [
+          [
+            673,
+            "貝",
+            52.135
+          ]
+        ],
+        "timeline": {
+          "reach": 664,
+          "last_flame_before": 131,
+          "first_inside_estimate": 791,
+          "first_village_entry": 792,
+          "flame_again": 798,
+          "next_return": 1344,
+          "next_unload": null
+        },
+        "observations": 3482,
+        "within": {
+          "inside": 266,
+          "outside": 1,
+          "unknown": 27
+        },
+        "fringe": {
+          "inside": 20,
+          "outside": 278,
+          "unknown": 380
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 1451,
+          "unknown": 1059
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 30,
+          "unknown": 1
+        },
+        "furthest_inside_lw": 12.499
+      },
+      {
+        "actor": "npc_b",
+        "peak_lw": 34.034,
+        "peak_sec": 1079,
+        "end_lw": 32.49,
+        "last_move": 1093,
+        "after_last_move": {
+          "scan": 1844,
+          "rest": 663
+        },
+        "ate": [],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [],
+        "first_outer": null,
+        "walk_lw": 509.083,
+        "first_false_inside_16": null,
+        "trips": 3,
+        "returns": 2,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "pickups": [],
+        "timeline": null,
+        "observations": 3600,
+        "within": {
+          "inside": 309,
+          "outside": 5,
+          "unknown": 70
+        },
+        "fringe": {
+          "inside": 0,
+          "outside": 291,
+          "unknown": 17
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 2669,
+          "unknown": 239
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 8.053
+      },
+      {
+        "actor": "npc_c",
+        "peak_lw": 47.799,
+        "peak_sec": 3544,
+        "end_lw": 46.586,
+        "last_move": 3600,
+        "after_last_move": {},
+        "ate": [],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [],
+        "first_outer": null,
+        "walk_lw": 1436.039,
+        "first_false_inside_16": null,
+        "trips": 5,
+        "returns": 4,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "pickups": [],
+        "timeline": null,
+        "observations": 3411,
+        "within": {
+          "inside": 739,
+          "outside": 12,
+          "unknown": 188
+        },
+        "fringe": {
+          "inside": 8,
+          "outside": 898,
+          "unknown": 233
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 1328,
+          "unknown": 5
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 10.637
+      },
+      {
+        "actor": "npc_d",
+        "peak_lw": 51.967,
+        "peak_sec": 2288,
+        "end_lw": 1.52,
+        "last_move": 3225,
+        "after_last_move": {
+          "rest": 375
+        },
+        "ate": [
+          2277
+        ],
+        "unavailable_deposits": 170,
+        "flame_near_but_out_of_reach": 170,
+        "first_miss": {
+          "sec": 2631,
+          "observed_lw": 1.2498012884547722,
+          "actual_lw": 1.3255475150465863
+        },
+        "deposited_pickup_times": [
+          2289
+        ],
+        "first_outer": null,
+        "walk_lw": 1253.932,
+        "first_false_inside_16": null,
+        "trips": 4,
+        "returns": 4,
+        "loaded_returns": 3,
+        "unloaded": 1,
+        "pickups": [
+          [
+            2276,
+            "ドングリ",
+            50.12
+          ],
+          [
+            2289,
+            "ドングリ",
+            51.967
+          ]
+        ],
+        "timeline": {
+          "reach": 2259,
+          "last_flame_before": 1294,
+          "first_inside_estimate": 2403,
+          "first_village_entry": 2407,
+          "flame_again": 2414,
+          "next_return": 2430,
+          "next_unload": 3160
+        },
+        "observations": 3168,
+        "within": {
+          "inside": 850,
+          "outside": 8,
+          "unknown": 205
+        },
+        "fringe": {
+          "inside": 4,
+          "outside": 699,
+          "unknown": 174
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 1192,
+          "unknown": 36
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 48,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 12.598
+      }
+    ]
+  },
+  "outer": {
+    "sites": 58,
+    "stock": 502,
+    "nearest_lw": 68.366,
+    "stats": {
+      "seconds": 3600,
+      "enabled": true,
+      "time": 166.7464361,
+      "gc": 11.1437634,
+      "alloc": 114542428647,
+      "compile": 3.2469976,
+      "frames": 12898,
+      "panels": 25796,
+      "pixels": 80588800,
+      "dispatches": 3600,
+      "render": 25.1421929,
+      "read": 14.573017600000002,
+      "focus": 0,
+      "picks": 4,
+      "unloaded": 2
+    },
+    "people": [
+      {
+        "actor": "npc_a",
+        "peak_lw": 61.057,
+        "peak_sec": 3600,
+        "end_lw": 61.057,
+        "last_move": 3600,
+        "after_last_move": {},
+        "ate": [],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [],
+        "first_outer": null,
+        "walk_lw": 1444.133,
+        "first_false_inside_16": null,
+        "trips": 2,
+        "returns": 1,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "pickups": [],
+        "timeline": {
+          "reach": 2460,
+          "last_flame_before": 131,
+          "first_inside_estimate": null,
+          "first_village_entry": null,
+          "flame_again": null,
+          "next_return": null,
+          "next_unload": null
+        },
+        "observations": 3600,
+        "within": {
+          "inside": 148,
+          "outside": 0,
+          "unknown": 0
+        },
+        "fringe": {
+          "inside": 0,
+          "outside": 100,
+          "unknown": 0
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 1011,
+          "unknown": 2341
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 193
+        },
+        "furthest_inside_lw": 8.372
+      },
+      {
+        "actor": "npc_b",
+        "peak_lw": 75.793,
+        "peak_sec": 2014,
+        "end_lw": 7.526,
+        "last_move": 3600,
+        "after_last_move": {},
+        "ate": [
+          2003
+        ],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [
+          2024
+        ],
+        "first_outer": 1999,
+        "walk_lw": 1034.95,
+        "first_false_inside_16": null,
+        "trips": 3,
+        "returns": 3,
+        "loaded_returns": 1,
+        "unloaded": 1,
+        "pickups": [
+          [
+            2002,
+            "果実",
+            72.405
+          ],
+          [
+            2024,
+            "果実",
+            73.901
+          ]
+        ],
+        "timeline": {
+          "reach": 1447,
+          "last_flame_before": 715,
+          "first_inside_estimate": 2208,
+          "first_village_entry": 2208,
+          "flame_again": 2214,
+          "next_return": 2228,
+          "next_unload": 2229
+        },
+        "observations": 2364,
+        "within": {
+          "inside": 398,
+          "outside": 9,
+          "unknown": 101
+        },
+        "fringe": {
+          "inside": 0,
+          "outside": 321,
+          "unknown": 51
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 1433,
+          "unknown": 51
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 321,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 8.749
+      },
+      {
+        "actor": "npc_c",
+        "peak_lw": 26.704,
+        "peak_sec": 1456,
+        "end_lw": 11.221,
+        "last_move": 3599,
+        "after_last_move": {
+          "scan": 1
+        },
+        "ate": [],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [],
+        "first_outer": null,
+        "walk_lw": 1429.265,
+        "first_false_inside_16": null,
+        "trips": 5,
+        "returns": 4,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "pickups": [],
+        "timeline": null,
+        "observations": 3411,
+        "within": {
+          "inside": 784,
+          "outside": 13,
+          "unknown": 262
+        },
+        "fringe": {
+          "inside": 21,
+          "outside": 1146,
+          "unknown": 631
+        },
+        "outside_16": {
+          "inside": 0,
+          "outside": 540,
+          "unknown": 14
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 0,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 10.334
+      },
+      {
+        "actor": "npc_d",
+        "peak_lw": 80.23,
+        "peak_sec": 3229,
+        "end_lw": 1.52,
+        "last_move": 3585,
+        "after_last_move": {
+          "rest": 15
+        },
+        "ate": [
+          3327
+        ],
+        "unavailable_deposits": 0,
+        "flame_near_but_out_of_reach": 0,
+        "first_miss": null,
+        "deposited_pickup_times": [
+          3262
+        ],
+        "first_outer": 2813,
+        "walk_lw": 1399.93,
+        "first_false_inside_16": {
+          "actor": "npc_d",
+          "sec": 3458,
+          "state": "inside",
+          "distance": 21.230665607125307,
+          "flame": null,
+          "local_support": 0.5354305595884797,
+          "relations": 3,
+          "d": 21.23027004219581
+        },
+        "trips": 2,
+        "returns": 2,
+        "loaded_returns": 1,
+        "unloaded": 1,
+        "pickups": [
+          [
+            3262,
+            "ドングリ",
+            70.182
+          ],
+          [
+            3323,
+            "果実",
+            74.877
+          ]
+        ],
+        "timeline": {
+          "reach": 2153,
+          "last_flame_before": 1352,
+          "first_inside_estimate": 3458,
+          "first_village_entry": 3493,
+          "flame_again": 3503,
+          "next_return": 3519,
+          "next_unload": 3520
+        },
+        "observations": 3523,
+        "within": {
+          "inside": 504,
+          "outside": 15,
+          "unknown": 92
+        },
+        "fringe": {
+          "inside": 1,
+          "outside": 522,
+          "unknown": 150
+        },
+        "outside_16": {
+          "inside": 1,
+          "outside": 2160,
+          "unknown": 78
+        },
+        "outside_48": {
+          "inside": 0,
+          "outside": 772,
+          "unknown": 0
+        },
+        "furthest_inside_lw": 21.23
+      }
+    ]
+  }
+}
