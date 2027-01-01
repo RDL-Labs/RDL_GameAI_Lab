@@ -6,10 +6,15 @@ param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$Output,
     [switch]$CheckOnly,
-    [switch]$HouseStores
+    [switch]$HouseStores,
+    [string]$EntryReference
 )
 $ErrorActionPreference = 'Stop'
 if ($HouseStores -and $CheckOnly) { throw 'Choose either HouseStores or CheckOnly' }
+if ($EntryReference) {
+    if ($HouseStores -or $CheckOnly) { throw 'Run EntryReference separately' }
+    $referencePath = (Resolve-Path -LiteralPath $EntryReference).Path
+}
 $godotPath = (Resolve-Path -LiteralPath $Godot).Path
 $juliaPath = (Resolve-Path -LiteralPath $Julia).Path
 $inputPath = (Resolve-Path -LiteralPath $Source).Path
@@ -39,6 +44,8 @@ try {
             & $juliaPath @jlFlags "$scriptPath/godot_checks.jl" $dir
         } elseif ($HouseStores) {
             & $juliaPath @jlFlags "$scriptPath/house_stores.jl" $inputPath $dir
+        } elseif ($EntryReference) {
+            & $juliaPath @jlFlags "$scriptPath/house_entry_audit.jl" $inputPath $dir $referencePath
         } else {
             & $juliaPath @jlFlags "$scriptPath/run_godot.jl" $inputPath $dir $dir
         }
@@ -50,7 +57,7 @@ try {
     if ($HouseStores) {
         node "$scriptPath/house_store_report.cjs" $dir
         if ($LASTEXITCODE) { throw 'House store audit failed' }
-    } elseif (-not $CheckOnly) {
+    } elseif (-not $CheckOnly -and -not $EntryReference) {
         node "$scriptPath/godot_report.cjs" $dir
         if ($LASTEXITCODE) { throw 'Report failed' }
         node "$scriptPath/godot_eyes.cjs" $dir

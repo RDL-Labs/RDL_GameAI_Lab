@@ -141,5 +141,6 @@ $anchor""")
     swap("view=lateral_obstacles(objects,position,yaw,source;illumination,lighting,",
         """view=Main.VillageEyes.ENABLED[] && !startswith(source,"house_lesson:") ?
         Main.VillageEyes.focus(actor,source) : lateral_obstacles(objects,position,yaw,source;illumination,lighting,""")
+    isdefined(Main,:install_house_entry_probe!) && Main.install_house_entry_probe!(swap,source)
     write(entry,code)
 end
