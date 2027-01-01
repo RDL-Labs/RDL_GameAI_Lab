@@ -12,7 +12,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if ($HouseStores -and $CheckOnly) { throw 'Choose either HouseStores or CheckOnly' }
-if ($EntryRoute -and -not $EntryReference) { throw 'EntryRoute requires the loaded EntryReference' }
+if ($EntryRoute -and -not ($HouseStores -or $EntryReference)) { throw 'EntryRoute requires HouseStores or a loaded EntryReference' }
 if ($EntryReference) {
     if ($HouseStores -or $CheckOnly) { throw 'Run EntryReference separately' }
     $referencePath = (Resolve-Path -LiteralPath $EntryReference).Path
@@ -44,6 +44,8 @@ try {
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
         if ($CheckOnly) {
             & $juliaPath @jlFlags "$scriptPath/godot_checks.jl" $dir
+        } elseif ($HouseStores -and $EntryRoute) {
+            & $juliaPath @jlFlags "$scriptPath/house_stores.jl" $inputPath $dir --routes
         } elseif ($HouseStores) {
             & $juliaPath @jlFlags "$scriptPath/house_stores.jl" $inputPath $dir
         } elseif ($EntryRoute) {
@@ -59,7 +61,11 @@ try {
         if (-not $camera.HasExited) { $camera.Kill() }
     }
     if ($HouseStores) {
-        node "$scriptPath/house_store_report.cjs" $dir
+        if ($EntryRoute) {
+            node "$scriptPath/house_store_report.cjs" $dir --routes
+        } else {
+            node "$scriptPath/house_store_report.cjs" $dir
+        }
         if ($LASTEXITCODE) { throw 'House store audit failed' }
     } elseif (-not $CheckOnly -and -not $EntryReference) {
         node "$scriptPath/godot_report.cjs" $dir

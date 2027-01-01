@@ -2,7 +2,7 @@
 // after the simulation. Neither their location nor a route reaches the actor.
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const [dir]=process.argv.slice(2);
+const [dir,mode]=process.argv.slice(2);
 const read=name=>fs.readFileSync(path.join(dir,name+'.json'));
 const geometry=read('geometry');
 const {obstacles}=JSON.parse(geometry);
@@ -110,6 +110,45 @@ function summarize(run) {
   return {start:run.start,stats,residents};
 }
 
+function routeReport(){
+  const order=['off-1','on-1','on-2','off-2'];
+  const repeatKeys=['trial','resolved','receipts','visits','storage','training','routes','blocked',
+    'people','gates','events','approaches'];
+  const runs=Object.fromEntries(order.map(name=>[name,JSON.parse(read(name))]));
+  const reference=runs['off-1'];
+  const {entry_routes,...conditions}=reference.conditions;
+  const residents={};
+  const trials=order.map(name=>{
+    const run=runs[name], setting=name.split('-')[0], enabled=setting==='on';
+    assert.equal(run.start,'loaded');
+    assert.deepEqual(run.conditions,{...conditions,entry_routes:enabled});
+    assert.deepEqual(run.training,reference.training);
+    assert(Array.isArray(run.routes) && Array.isArray(run.blocked));
+    if(!enabled)assert.equal(run.routes.length,0);
+    const summary=summarize(run);
+    if(residents[setting]){
+      const first=runs[setting+'-1'];
+      for(const key of repeatKeys)
+        assert.deepEqual(run[key],first[key],name+' diverged in '+key);
+    }else{
+      residents[setting]=summary.residents.map(({actor,ate,plazaEntries,entries,deposits,focus},i)=>{
+        const lastActive=run.trial.findLastIndex(frame=>frame.active[i])+1;
+        const steps=run.routes.filter(row=>row.actor===actor);
+        const routeBuilt=steps.filter(row=>row.built).map(row=>row.t);
+        const routeBlocked=steps.filter(row=>row.status==='blocked').length;
+        const blocked=run.blocked.filter(row=>row.actor===actor).length;
+        return {actor,ate,plazaEntries,entries,deposits,lastActive,focus,routeBuilt,routeSteps:steps.length,routeBlocked,blocked};
+      });
+      console.table(residents[setting].map(r=>({setting,actor:r.actor,entries:r.entries.join(','),
+        deposits:r.deposits.map(d=>d.t+'s x'+d.amount).join(','),steps:r.routeSteps,blocked:r.blocked})));
+    }
+    return {name,stats:summary.stats};
+  });
+  const report={conditions,start:reference.start,order,repeatKeys,trials,residents};
+  fs.writeFileSync(path.join(dir,'routes.json'),JSON.stringify(report,null,2)+'\n');
+}
+
+if(mode==='--routes')return routeReport();
 const runs=['doors','return','loaded'].map(start=>JSON.parse(read(start)));
 const conditions=runs[0].conditions;
 for(const run of runs)assert.deepEqual(run.conditions,conditions);

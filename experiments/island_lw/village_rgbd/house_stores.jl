@@ -6,7 +6,7 @@ include("run_godot.jl")
 # crossing fell on the final tick of the ordinary sample.
 const STORE_FOLLOW_SECONDS=60
 
-function house_store_probe(probe,houses,visits,receipts)
+function house_store_probe(probe,houses,visits,receipts;routes=nothing,blocked=nothing)
     unreferenced_units=Dict(a=>0 for a in LW.IDS)
     pending=Dict{String,NamedTuple}()
     function account(stage,sec,actor,w,stores,foods,cargo,maps,plan,status,activity=nothing)
@@ -24,6 +24,12 @@ function house_store_probe(probe,houses,visits,receipts)
                     stacks=copy(stores),kinds=copy(foods.inventory[actor]),bins=deepcopy(foods.personal))
             end
             return
+        end
+        if blocked!==nothing && status=="blocked"
+            push!(blocked,(;actor,t=sec+1))
+        end
+        if routes!==nothing && haskey(plan,"entry_stride")
+            push!(routes,(;actor,t=sec+1,status,built=plan["entry_stride"].built))
         end
         action=="deposit" || return
         before=pop!(pending,actor)
@@ -56,7 +62,45 @@ function house_store_probe(probe,houses,visits,receipts)
     merge(probe,(;storage=account,unreferenced_units,delivery_gates=NamedTuple[]))
 end
 
-function run_house_stores(source,out)
+function store_trial(base,geometry,backend,conditions,start,seconds;routes=nothing,blocked=nothing)
+    houses=conditions.houses
+    visits,receipts=NamedTuple[],NamedTuple[]
+    setup=probe->house_store_probe(probe,houses,visits,receipts;routes,blocked)
+    result=run_camera(base,geometry,true,seconds;backend,start,all_houses=true,probe_setup=setup)
+    @assert result.stats.dispatches>0
+    # outing.jl attributes only harvested units to pickup operations.
+    # Initial fruit has no such reference. Keep both counts explicit.
+    people=map(result.sample.people) do person
+        deposits=[(;r.t,r.refs,r.amount) for r in receipts if r.actor==person.actor]
+        @assert [ref for d in deposits for ref in d.refs if !isnothing(ref)]==
+            [ref for d in person.deposits for ref in d.refs]
+        (;person...,harvested_unloaded=person.unloaded,deposits,
+            unloaded=sum(d->d.amount,deposits;init=0))
+    end
+    (;conditions=merge(conditions,(;seconds)),start,result.stats,result.sample...,people,visits,receipts,
+        gates=outing[].observe_geometry.delivery_gates)
+end
+
+# Same camera, driver and observers in both arms. Only request the local
+# surface in the route arm. No actor or clock gate for the four residents.
+function compare_store_routes(base,geometry,backend,conditions,out)
+    order=("off-1","on-1","on-2","off-2")
+    println((;start="loaded",warmup=("off","on"),order,entry_rules=LW.HOUSE_ROUTE_RULES))
+    for label in ("off-warm","on-warm",order...)
+        enabled=startswith(label,"on-")
+        println("Trial ",label)
+        flush(stdout)
+        VillageEyes.ENTRY_SURFACE_ENABLED[]=enabled ? ((actor,now)->true) : nothing
+        cfg=merge(conditions,(entry_routes=enabled,entry_rules=LW.HOUSE_ROUTE_RULES))
+        routes,blocked=NamedTuple[],NamedTuple[]
+        record=store_trial(base,geometry,backend,cfg,"loaded",VILLAGE_SECONDS;routes,blocked)
+        endswith(label,"-warm") && continue
+        write(joinpath(out,label*".json"),JSON3.write((;record...,routes,blocked)))
+        println((;label,plans=count(r->r.built,routes),deposits=[(r.actor,r.t,r.amount) for r in record.receipts]))
+    end
+end
+
+function run_house_stores(source,out;compare_routes=false)
     (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)=godot_inputs(source,out,out)
     base=JSON3.read(read(source))
     @assert all(iszero,base.scene.initial_inventory) && base.config.stores=="personal"
@@ -76,39 +120,30 @@ function run_house_stores(source,out)
             starts=["doors (empty)","return (one fruit per person)","loaded (three fruit per person)"])
         println(conditions)
         flush(stdout)
+        if compare_routes
+            return compare_store_routes(base,geometry,backend,conditions,out)
+        end
         for label in ("doors","return","loaded","return-follow")
             follow=label=="return-follow"
             start=follow ? "return" : label
             seconds=follow ? VILLAGE_SECONDS+STORE_FOLLOW_SECONDS : VILLAGE_SECONDS
-            visits,receipts=NamedTuple[],NamedTuple[]
-            setup=probe->house_store_probe(probe,houses,visits,receipts)
-            result=run_camera(base,geometry,true,seconds;backend,start,all_houses=true,probe_setup=setup)
-            @assert result.stats.dispatches>0
-            # outing.jl attributes only harvested units to pickup operations.
-            # Initial fruit has no such reference. Keep both counts explicit.
-            people=map(result.sample.people) do person
-                deposits=[(;r.t,r.refs,r.amount) for r in receipts if r.actor==person.actor]
-                @assert [ref for d in deposits for ref in d.refs if !isnothing(ref)]==
-                    [ref for d in person.deposits for ref in d.refs]
-                (;person...,harvested_unloaded=person.unloaded,deposits,
-                    unloaded=sum(d->d.amount,deposits;init=0))
-            end
-            record=(;conditions=merge(conditions,(;seconds)),start,result.stats,result.sample...,people,visits,receipts,
-                gates=outing[].observe_geometry.delivery_gates)
+            record=store_trial(base,geometry,backend,conditions,start,seconds)
             write(joinpath(out,label*".json"),JSON3.write(record))
             for a in LW.IDS
                 training=record.training[a]
                 println((;start,actor=a,lesson=training.lesson["status"],
-                    focus=count(v->v.actor==a && v.focus,visits),deposits=filter(r->r.actor==a,receipts)))
+                    focus=count(v->v.actor==a && v.focus,record.visits),deposits=filter(r->r.actor==a,record.receipts)))
             end
             flush(stdout)
         end
     finally
+        VillageEyes.ENTRY_SURFACE_ENABLED[]=nothing
         VillageEyes.BACKEND[]=nothing
         close(backend)
     end
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    run_house_stores(ARGS...)
+    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3]=="--routes")
+    run_house_stores(ARGS[1],ARGS[2];compare_routes=length(ARGS)==3)
 end
