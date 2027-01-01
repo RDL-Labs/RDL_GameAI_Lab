@@ -88,7 +88,7 @@ function recall_landmarks(memory,goal)
         views===nothing && continue
         for view in values(views)
             hasproperty(view,:rgbd) || continue
-            push!(references,(;node,strength,profile=view.rgbd))
+            push!(references,(;node,strength,profile=view.rgbd,scene=get(view,:scene,nothing)))
         end
     end
     references
@@ -98,9 +98,14 @@ end
 # exposure in units of the goal relation. Same price at every bearing.
 const LANDMARK_LOOK=(residual_pixels=1.,cost=.05)
 
-function landmark_comparison(reference,reading)
+function landmark_measurements(reference,reading)
     profiles=[tree.profile for tree in reading.trees]
     errors=[p===nothing ? Inf : tree_difference(p,reference.profile) for p in profiles]
+    (;profiles,errors)
+end
+
+function landmark_comparison(reference,reading,measurements=landmark_measurements(reference,reading))
+    (;profiles,errors)=measurements
     match=tree_match(reference.profile,profiles;distances=errors)
     empty_result=(;status=:insufficient,index=nothing,benefit=0.,confidence=0.)
     match.status==:insufficient && return empty_result
@@ -128,11 +133,12 @@ function landmark_comparison(reference,reading)
     merge(empty_result,(;status=:ambiguous,benefit))
 end
 
-function attend_landmarks(capture,memory,goal,move,now;cost=LANDMARK_LOOK.cost)
+function attend_landmarks(capture,memory,goal,move,now;cost=LANDMARK_LOOK.cost,
+                          read_view=grove_landmarks,compare=landmark_comparison)
     low,high=GroveEye.WIDTHS
     refs=recall_landmarks(memory,goal)
-    initial=grove_landmarks(capture(low))
-    before=[landmark_comparison(r,initial) for r in refs]
+    initial=read_view(capture(low))
+    before=[compare(r,initial) for r in refs]
     # All competing hypotheses share the same image. Do not add up the
     # value of duplicate memories or consult the high-res view in advance.
     feasible=!isempty(before) && any(initial.trees) do t
@@ -145,8 +151,8 @@ function attend_landmarks(capture,memory,goal,move,now;cost=LANDMARK_LOOK.cost)
             LW.relational_transition(0.,benefit;cost)
     end
     inspected=plan.candidate==high
-    current=inspected ? grove_landmarks(capture(high)) : initial
-    after=inspected ? [landmark_comparison(r,current) for r in refs] : before
+    current=inspected ? read_view(capture(high)) : initial
+    after=inspected ? [compare(r,current) for r in refs] : before
     (;actor=memory["actor"],goal,now,refs,before,after,current,inspected,benefit,cost=plan.field.cost)
 end
 

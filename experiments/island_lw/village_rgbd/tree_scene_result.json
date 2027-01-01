@@ -1,0 +1,122 @@
+{
+  "present": {
+    "cases": 144,
+    "same_control": 144,
+    "shape": {
+      "correct": 105,
+      "wrong": 12,
+      "replacement": 0,
+      "neighbour": 0,
+      "defer": 27,
+      "inspected": 50,
+      "with_support": 0,
+      "extra_looks": 0,
+      "withheld": 0,
+      "added": 0
+    },
+    "paired": {
+      "correct": 119,
+      "wrong": 0,
+      "replacement": 0,
+      "neighbour": 0,
+      "defer": 25,
+      "inspected": 50,
+      "with_support": 144,
+      "extra_looks": 0,
+      "withheld": 12,
+      "added": 14
+    },
+    "combined": {
+      "correct": 120,
+      "wrong": 0,
+      "replacement": 0,
+      "neighbour": 0,
+      "defer": 24,
+      "inspected": 55,
+      "with_support": 144,
+      "extra_looks": 5,
+      "withheld": 11,
+      "added": 14
+    }
+  },
+  "replaced": {
+    "cases": 144,
+    "same_control": 144,
+    "shape": {
+      "correct": 0,
+      "wrong": 0,
+      "replacement": 23,
+      "neighbour": 55,
+      "defer": 66,
+      "inspected": 60,
+      "with_support": 0,
+      "extra_looks": 0,
+      "withheld": 0,
+      "added": 0
+    },
+    "paired": {
+      "correct": 0,
+      "wrong": 0,
+      "replacement": 32,
+      "neighbour": 0,
+      "defer": 112,
+      "inspected": 60,
+      "with_support": 144,
+      "extra_looks": 0,
+      "withheld": 55,
+      "added": 9
+    },
+    "combined": {
+      "correct": 0,
+      "wrong": 0,
+      "replacement": 34,
+      "neighbour": 0,
+      "defer": 110,
+      "inspected": 104,
+      "with_support": 144,
+      "extra_looks": 44,
+      "withheld": 53,
+      "added": 9
+    }
+  },
+  "removed": {
+    "cases": 144,
+    "same_control": 144,
+    "shape": {
+      "correct": 0,
+      "wrong": 0,
+      "replacement": 0,
+      "neighbour": 88,
+      "defer": 56,
+      "inspected": 29,
+      "with_support": 0,
+      "extra_looks": 0,
+      "withheld": 0,
+      "added": 0
+    },
+    "paired": {
+      "correct": 0,
+      "wrong": 0,
+      "replacement": 0,
+      "neighbour": 0,
+      "defer": 144,
+      "inspected": 29,
+      "with_support": 0,
+      "extra_looks": 0,
+      "withheld": 88,
+      "added": 0
+    },
+    "combined": {
+      "correct": 0,
+      "wrong": 0,
+      "replacement": 0,
+      "neighbour": 0,
+      "defer": 144,
+      "inspected": 0,
+      "with_support": 0,
+      "extra_looks": 0,
+      "withheld": 88,
+      "added": 0
+    }
+  }
+}
