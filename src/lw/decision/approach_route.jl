@@ -39,12 +39,17 @@ end
 
 # Link cross-sections of the apparent corridor. Each node keeps the cheapest
 # complete prefix, so a lateral step can win even with less immediate progress.
-# Return nothing for a broken chain, never a partially verified shortcut.
-function approach_chain(surface,goal,radius,span,effort,H,rules)
+# A point goal (door) needs a complete chain. For an interaction area,
+# also expose feasible prefixes so their terminal positions can compete.
+function approach_chain(surface,goal,radius,span,effort,H,rules;prefixes=nothing)
     distance=approach_length(goal)
     distance<=rules.tolerance*radius && return (;points=ApproachPoint[],cost=0.,ticks=0,risk=0.)
     spacing=max(2radius,span)
     layers=ceil(Int,distance/spacing)
+    if prefixes!==nothing
+        # Sample within long running strides too, at body-scale resolution.
+        layers=max(layers,ceil(Int,distance/(2radius)))
+    end
     if layers==1 && approach_edge(surface,(0.,0.),goal,radius,span,effort,rules)===nothing
         layers=2
     end
@@ -68,6 +73,7 @@ function approach_chain(surface,goal,radius,span,effort,H,rules)
                 risk=prior.risk+edge.risk,points=push!(copy(prior.points),point)))
         end
         isempty(next) && return nothing
+        prefixes===nothing || append!(prefixes,next)
         previous=next
     end
     only(previous)

@@ -132,7 +132,9 @@ function compare_forage_routes(base,geometry,backend,conditions,out)
     order=("off-1","on-1","on-2","off-2")
     starts=("doors","return")
     shared=merge(conditions,(;entry_routes=true,entry_rules=LW.HOUSE_ROUTE_RULES,
-        food_stop=LW.FOOD_ROUTE_STANDOFF,food_reach=LW.FOOD_PICKUP_REACH,surface_range=VillageEyes.SURFACE_RANGE))
+        food_comparison="observed reach, hand clearance, passage risk and effort",
+        food_scores=("continue_route","straight","local_step","corridor"),
+        food_reach=LW.FOOD_PICKUP_REACH,surface_range=VillageEyes.SURFACE_RANGE))
     println((;starts,warmup=("off","on"),order,shared))
     VillageEyes.ENTRY_SURFACE_ENABLED[]=(actor,now)->true
     for start in starts, label in ("off-warm","on-warm",order...)

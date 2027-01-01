@@ -153,6 +153,25 @@ function routeReport(){
 
 function forageResidents(run){
   const summary=summarize(run);
+  const {food_scores:kinds,food_reach:reach}=run.conditions;
+  function checkChoices(steps){
+    const selected=Object.fromEntries(kinds.map(k=>[k,0]));
+    let alternatives=0, otherThanCorridor=0;
+    for(const step of steps){
+      const scores=step.scores.filter(Number.isFinite);
+      const score=step.scores[kinds.indexOf(step.kind)];
+      assert(Number.isFinite(score) && step.positions>=scores.length);
+      assert(step.stop>=0 && step.stop<=reach && step.chance>=0 && step.chance<=1);
+      assert(Math.abs(score-(reach*step.chance-step.cost))<1e-10);
+      assert(score>=Math.max(...scores)-1e-10);
+      assert.equal(step.built,step.kind!=='continue_route');
+      selected[step.kind]++;
+      if(scores.length>1) alternatives++;
+      if(step.kind!=='corridor' && Number.isFinite(step.scores[kinds.indexOf('corridor')])) otherThanCorridor++;
+    }
+    return {selected,alternatives,otherThanCorridor,
+      stopRange:steps.length?[Math.min(...steps.map(s=>s.stop)),Math.max(...steps.map(s=>s.stop))]:null};
+  }
   const residents=summary.residents.map((row,i)=>{
     const {actor,pickups,ate,foragingReturns,entries,deposits}=row;
     const own=e=>e.actor===actor;
@@ -167,6 +186,8 @@ function forageResidents(run){
       s.t<p.t && s.status==='performed' && s.episode===p.episode && s.ref===p.ref)).map(p=>p.t);
     const finalHeld=run.finalHeld[actor];
     assert(Number.isInteger(finalHeld) && finalHeld>=0);
+    assert.equal(pickups.length+(run.start==='return'?1:0),
+      ate.length+finalHeld+deposits.reduce((n,d)=>n+d.amount,0));
     const lastPick=pickups.at(-1)?.[0];
     // Include the position at collection, then each resolved end of second.
     // Never pass these distances back to the simulated agent.
@@ -175,13 +196,19 @@ function forageResidents(run){
     const afterLastPick=distances.length ? {secondsLeft:distances.length-1,
       campAtPickup:distances[0],nearestCamp:Math.min(...distances),finalCamp:distances.at(-1),
       blocked:run.blocked.filter(e=>own(e)&&e.t>lastPick).length} : null;
+    const blockedByAction={};
+    for(const e of run.blocked.filter(own)){
+      const action=run.trial[e.t-1].actions[i];
+      blockedByAction[action]=(blockedByAction[action]??0)+1;
+    }
     return {actor,approaches:run.approaches.filter(own).length,
+      ...(kinds && steps.length ? {choices:checkChoices(steps)} : {}),
       foodPlans:steps.filter(e=>e.built).length,foodSteps:steps.length,
       foodBlocked:steps.filter(e=>e.status==='blocked').length,attempts:attempts.length,
       pickups,afterRoute,afterLastPick,ate,loadedReturns:foragingReturns.filter(([,load])=>load>0),
       emptyReturns:foragingReturns.filter(([,load])=>load===0).map(([t])=>t),
       entrySteps:run.routes.filter(own).length,entries,deposits,
-      blocked:run.blocked.filter(own).length,finalHeld};
+      blocked:run.blocked.filter(own).length,blockedByAction,finalHeld};
   });
   assert.equal(run.stats.picks,residents.reduce((n,r)=>n+r.pickups.length,0));
   return residents;

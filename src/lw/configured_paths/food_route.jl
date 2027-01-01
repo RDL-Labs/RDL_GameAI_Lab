@@ -1,10 +1,6 @@
-# 暫定固定。四軒村の -ForageRoutes 比較のON側だけ（既定OFF）。
-# 低い障害物を含め、選択済みの採取対象へ次の一歩以降も通れるか比較する。
-# 本人の局所トラック・深度・身体と荷重だけで、接近歩行の方向と歩幅を
-# 従来の一歩調整に優先。止まる距離は steer_structure! の直接接近と同じ。
-# plan.food_stride と foodSteps に記録。将来は接近経験から間合いと経路の
-# 必要性を見積もる。取得・取り置き・親目標の達成はここでは確定しない。
-const FOOD_ROUTE_STANDOFF=1.0
+# 四軒村の -ForageRoutes 比較のON側だけ（既定OFF）。本人が選んだ接近の
+# 範囲で画像・深度と身体から間合いと経路を比較。取得の成否は実行側で判定。
+# plan.food_stride と foodSteps に比較時点の見込みを記録する。
 
 function configured_close_food_route!(arrival,status,reason)
     route=pop!(arrival,"food_route",nothing)
@@ -13,14 +9,20 @@ function configured_close_food_route!(arrival,status,reason)
     arrival["last_food_route"]=route["trial"]
 end
 
-function configured_food_stride!(plan,arrival,food,view,yaw,span,load,now)
+function food_approach_move(plan,arrival,food)
     # Other candidates (including avoidance) can have the same arrival tag.
+    arrival["mode"]=="approach" && configured_food_observation(food) || return false
+    get(plan,"goal_arrival_target",nothing)==food["ref"]==arrival["target"] || return false
+    plan["action"] in ("walk","run") && !get(plan,"gradient_roll",false) || return false
+    get(plan,"question",nothing)=="target_nearer" || get(plan,"method",nothing)=="goal_arrival:food"
+end
+
+function configured_food_stride!(plan,arrival,food,view,yaw,span,load,now;
+                                 obstacles=nothing,structures=nothing,damage=0.)
+    food_approach_move(plan,arrival,food) || return false
     ref=food["ref"]
     episode=arrival["entries"]
-    get(plan,"goal_arrival_target",nothing)==ref==arrival["target"] || return false
-    arrival["mode"]=="approach" && configured_food_observation(food) || return false
-    plan["action"] in ("walk","run") && !get(plan,"gradient_roll",false) || return false
-    (get(plan,"question",nothing)=="target_nearer" || get(plan,"method",nothing)=="goal_arrival:food") || return false
+    uncertainty=arrival["estimate"]["uncertainty"]
     target=(Float64(food["right"]),Float64(food["forward"]))
     distance=approach_length(target)
     FOOD_PICKUP_REACH<distance<=view.range && span>0 || return false
@@ -42,7 +44,7 @@ function configured_food_stride!(plan,arrival,food,view,yaw,span,load,now)
             next=local_point(first(route["points"]))
             gap=approach_gap(surface.low,(0.,0.),next,approach_dot(next,next))
             drift=approach_length(target.-local_point(route["target"]))
-            pressure=max(trial["H"],1-gap/radius,(drift-(FOOD_PICKUP_REACH-FOOD_ROUTE_STANDOFF))/span)
+            pressure=max(trial["H"],1-gap/radius,(drift-uncertainty)/span)
             if pressure>0
                 if haskey(route,"blocked")
                     surface=merge(surface,(low=push!(copy(surface.low),local_point(route["blocked"])),))
@@ -52,12 +54,16 @@ function configured_food_stride!(plan,arrival,food,view,yaw,span,load,now)
             end
         end
     end
-    built=route===nothing
+    bearing=food_local_bearing(target,obstacles,structures,structure_clearance(load,damage,plan["action"]),span)
+    effort=1+RDLBody.BODY_ACTION.load_effort*load
+    continuation=route===nothing ? nothing : local_point.(route["points"])
+    choice=food_approach_choice(surface,target,radius,span,effort,pressure,rules,
+        FOOD_PICKUP_REACH,uncertainty,arrival["confidence"],bearing,continuation)
+    choice===nothing && return false
+    built=choice.kind!==:continue_route
     if built
-        goal=target.*(1-FOOD_ROUTE_STANDOFF/distance)
-        effort=1+RDLBody.BODY_ACTION.load_effort*load
-        path=approach_chain(surface,goal,radius,span,effort,pressure,rules)
-        (path===nothing || isempty(path.points)) && return false
+        route===nothing || configured_close_food_route!(arrival,"interrupted","better_approach")
+        path=choice.path
         trial=action_trial(now,(episode,ref),"within_reach",path.ticks)
         route=arrival["food_route"]=D("trial"=>trial,"points"=>oriented.(path.points),"target"=>oriented(target))
     end
@@ -67,7 +73,9 @@ function configured_food_stride!(plan,arrival,food,view,yaw,span,load,now)
     stride=min(span,remaining)
     angle=atand(local_point(point)...)
     route["expected"]=point.*(stride/remaining)
-    plan["food_stride"]=(;episode,ref,built,angle,span=stride,distance,pressure)
+    plan["food_stride"]=(;episode,ref,built,angle,span=stride,distance,pressure,
+        choice.kind,choice.scores,choice.positions,stop=choice.field.distance,
+        chance=choice.field.chance,cost=choice.field.cost)
     plan["approach_angle"]=angle
     plan["approach_span"]=stride
     true

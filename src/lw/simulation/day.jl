@@ -54,6 +54,7 @@ include(joinpath(@__DIR__, "../decision/climbing.jl"))
 include(joinpath(@__DIR__, "../world/dropped_cargo.jl"))
 include(joinpath(@__DIR__, "../configured_paths/return_purpose.jl"))
 include(joinpath(@__DIR__, "../configured_paths/routine_actions.jl"))
+include(joinpath(@__DIR__, "../decision/food_approach.jl"))
 include(joinpath(@__DIR__, "../configured_paths/food_route.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_living.jl"))
 include(joinpath(@__DIR__, "../configured_paths/peer_identity_memory.jl"))
@@ -2063,15 +2064,20 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     goal=D("forward"=>roll["target_forward"],"right"=>roll["target_right"],"distance"=>hypot(roll["target_forward"],roll["target_right"]))
                 end
                 route_view=approaching_food ? get(moves[a],"food_route_view",nothing) : nothing
-                applied=false
-                if route_view!==nothing
+                route_target=route_view!==nothing && food_approach_move(plan,food_arrival,arrival_food)
+                route_target && (goal=arrival_food)
+                if route_target && arrival_food["distance"]<=route_view.range
                     body=w.bodies[a]
                     stride_limit=plan["action"]=="run" ? RDLBody.BODY_ACTION.run_distance : RDLBody.BODY_ACTION.walk_distance
+                    # The single-step correction competes in the same field. If
+                    # no refinement is feasible, retain the selected sector.
                     applied=configured_food_stride!(plan,food_arrival,arrival_food,route_view,yaw[a],
-                        stride_limit*(1-body.damage)*body_mobility(body),w.inventory[a],now)
+                        stride_limit*(1-body.damage)*body_mobility(body),w.inventory[a],now;
+                        obstacles=lateral_views[a],structures=structure_state,damage=body.damage)
+                else
+                    applied=steer_structure!(plan,goal,lateral_views[a],structure_state,w,a,yaw,
+                        plan["action"]=="run" ? base_resistance_at : resistance_at)
                 end
-                applied=applied || steer_structure!(plan,goal,lateral_views[a],structure_state,w,a,yaw,
-                    plan["action"]=="run" ? base_resistance_at : resistance_at)
                 gs=ground_stats[a]
                 gs["steering_attempts"]=get(gs,"steering_attempts",0)+1
                 gs["steering_applied"]=get(gs,"steering_applied",0)+Int(applied)
