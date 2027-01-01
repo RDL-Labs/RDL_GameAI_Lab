@@ -133,6 +133,7 @@ $anchor""")
                     Main.food_step! : steer_structure!)(plan,goal,lateral_views[a],structure_state,w,a,yaw,""")
     end
     isdefined(Main,:install_far_decision_audit!) && Main.install_far_decision_audit!(swap)
+    isdefined(Main,:install_tree_day!) && Main.install_tree_day!(swap)
     isdefined(Main,:install_stride_probe!) && Main.install_stride_probe!(swap,source)
     write(day,code)
     entry=joinpath(source,"configured_paths/house_entry.jl")

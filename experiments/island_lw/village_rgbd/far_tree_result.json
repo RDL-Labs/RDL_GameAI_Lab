@@ -1,0 +1,474 @@
+{
+  "seed": 20261009,
+  "seconds": 17280,
+  "min_food": 48,
+  "camp_radius": 8.80243866176395,
+  "sites": 111,
+  "stock": 582,
+  "nearest_lw": 48.104,
+  "off": {
+    "stats": {
+      "seconds": 17280,
+      "enabled": true,
+      "time": 570.996103,
+      "gc": 37.5660999,
+      "alloc": 367226088170,
+      "compile": 7.4149503,
+      "frames": 47064,
+      "panels": 94128,
+      "pixels": 358895616,
+      "dispatches": 17280,
+      "render": 114.71858540000001,
+      "read": 80.77886050000001,
+      "focus": 0,
+      "picks": 10,
+      "unloaded": 1
+    },
+    "items": {
+      "貝": 2,
+      "ドングリ": 7,
+      "果実": 1
+    },
+    "outings": 25,
+    "outings_with_pickups": 3,
+    "returns_after_pickups": 2,
+    "returns": 22,
+    "loaded_returns": 1,
+    "outside": [
+      "npc_a",
+      "npc_d"
+    ],
+    "people": [
+      {
+        "actor": "npc_a",
+        "picks": 0,
+        "items": {},
+        "outings": 5,
+        "outings_with_pickups": 0,
+        "returns_after_pickups": 0,
+        "returns": 4,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "stored_items": {},
+        "peak_lw": 58.303,
+        "end_lw": 50.232,
+        "outside": true,
+        "last_move": 7931,
+        "after_last_move": {
+          "scan": 7997,
+          "rest": 1352
+        },
+        "eats": 0,
+        "walk_lw": 2965.299,
+        "observations": 16561
+      },
+      {
+        "actor": "npc_b",
+        "picks": 2,
+        "items": {
+          "貝": 1,
+          "ドングリ": 1
+        },
+        "outings": 7,
+        "outings_with_pickups": 2,
+        "returns_after_pickups": 2,
+        "returns": 6,
+        "loaded_returns": 1,
+        "unloaded": 1,
+        "stored_items": {
+          "ドングリ": 1
+        },
+        "peak_lw": 52.126,
+        "end_lw": 7.726,
+        "outside": false,
+        "last_move": 7054,
+        "after_last_move": {
+          "rest": 2,
+          "inactive": 10224
+        },
+        "eats": 2,
+        "walk_lw": 1982.699,
+        "observations": 4815
+      },
+      {
+        "actor": "npc_c",
+        "picks": 0,
+        "items": {},
+        "outings": 7,
+        "outings_with_pickups": 0,
+        "returns_after_pickups": 0,
+        "returns": 7,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "stored_items": {},
+        "peak_lw": 45.289,
+        "end_lw": 1.265,
+        "outside": false,
+        "last_move": 7497,
+        "after_last_move": {
+          "rest": 9064,
+          "inactive": 719
+        },
+        "eats": 0,
+        "walk_lw": 2322.053,
+        "observations": 14997
+      },
+      {
+        "actor": "npc_d",
+        "picks": 8,
+        "items": {
+          "貝": 1,
+          "ドングリ": 6,
+          "果実": 1
+        },
+        "outings": 6,
+        "outings_with_pickups": 1,
+        "returns_after_pickups": 0,
+        "returns": 5,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "stored_items": {},
+        "peak_lw": 77.755,
+        "end_lw": 68.746,
+        "outside": true,
+        "last_move": 17280,
+        "after_last_move": {},
+        "eats": 7,
+        "walk_lw": 3996.718,
+        "observations": 10691
+      }
+    ]
+  },
+  "on": {
+    "stats": {
+      "seconds": 17280,
+      "enabled": true,
+      "time": 620.9848056,
+      "gc": 43.5672992,
+      "alloc": 404056802360,
+      "compile": 8.2672433,
+      "frames": 47064,
+      "panels": 94128,
+      "pixels": 358895616,
+      "dispatches": 17280,
+      "render": 112.4470211,
+      "read": 78.6998686,
+      "focus": 0,
+      "picks": 10,
+      "unloaded": 1
+    },
+    "items": {
+      "貝": 2,
+      "ドングリ": 7,
+      "果実": 1
+    },
+    "outings": 25,
+    "outings_with_pickups": 3,
+    "returns_after_pickups": 2,
+    "returns": 22,
+    "loaded_returns": 1,
+    "outside": [
+      "npc_a",
+      "npc_d"
+    ],
+    "people": [
+      {
+        "actor": "npc_a",
+        "picks": 0,
+        "items": {},
+        "outings": 5,
+        "outings_with_pickups": 0,
+        "returns_after_pickups": 0,
+        "returns": 4,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "stored_items": {},
+        "peak_lw": 58.303,
+        "end_lw": 50.232,
+        "outside": true,
+        "last_move": 7931,
+        "after_last_move": {
+          "scan": 7997,
+          "rest": 1352
+        },
+        "eats": 0,
+        "walk_lw": 2965.299,
+        "observations": 16561
+      },
+      {
+        "actor": "npc_b",
+        "picks": 2,
+        "items": {
+          "貝": 1,
+          "ドングリ": 1
+        },
+        "outings": 7,
+        "outings_with_pickups": 2,
+        "returns_after_pickups": 2,
+        "returns": 6,
+        "loaded_returns": 1,
+        "unloaded": 1,
+        "stored_items": {
+          "ドングリ": 1
+        },
+        "peak_lw": 52.126,
+        "end_lw": 7.726,
+        "outside": false,
+        "last_move": 7054,
+        "after_last_move": {
+          "rest": 2,
+          "inactive": 10224
+        },
+        "eats": 2,
+        "walk_lw": 1982.699,
+        "observations": 4815
+      },
+      {
+        "actor": "npc_c",
+        "picks": 0,
+        "items": {},
+        "outings": 7,
+        "outings_with_pickups": 0,
+        "returns_after_pickups": 0,
+        "returns": 7,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "stored_items": {},
+        "peak_lw": 45.289,
+        "end_lw": 1.265,
+        "outside": false,
+        "last_move": 7497,
+        "after_last_move": {
+          "rest": 9064,
+          "inactive": 719
+        },
+        "eats": 0,
+        "walk_lw": 2322.053,
+        "observations": 14997
+      },
+      {
+        "actor": "npc_d",
+        "picks": 8,
+        "items": {
+          "貝": 1,
+          "ドングリ": 6,
+          "果実": 1
+        },
+        "outings": 6,
+        "outings_with_pickups": 1,
+        "returns_after_pickups": 0,
+        "returns": 5,
+        "loaded_returns": 0,
+        "unloaded": 0,
+        "stored_items": {},
+        "peak_lw": 77.755,
+        "end_lw": 68.746,
+        "outside": true,
+        "last_move": 17280,
+        "after_last_move": {},
+        "eats": 7,
+        "walk_lw": 3996.718,
+        "observations": 10691
+      }
+    ]
+  },
+  "time_change_pct": 8.755,
+  "same": {
+    "trial": true,
+    "resolved": true,
+    "paths": true,
+    "storage": true,
+    "people": true,
+    "places": true,
+    "approaches": true,
+    "acorn_without_timers": true
+  },
+  "first_change_sec": null,
+  "landmarks": {
+    "totals": {
+      "projected": 0,
+      "context": 0,
+      "context_offered": 0,
+      "readings": 47060,
+      "multiple": 25917,
+      "context_selected": 0,
+      "attached": 7474,
+      "recalls": 645,
+      "inspected": 3,
+      "references": 52,
+      "captures": 47064,
+      "offered": 0,
+      "selected": 0,
+      "recall_ns": 577083400,
+      "read_ns": 40396382800
+    },
+    "goals": {
+      "food": {
+        "selected": 0,
+        "context": 0,
+        "channel": 0
+      },
+      "home": {
+        "selected": 0,
+        "context": 0,
+        "channel": 0
+      }
+    },
+    "actors": {
+      "npc_b": {
+        "projected": 0,
+        "context": 0,
+        "context_offered": 0,
+        "readings": 4814,
+        "multiple": 4332,
+        "context_selected": 0,
+        "attached": 674,
+        "recalls": 90,
+        "inspected": 0,
+        "references": 1,
+        "captures": 4815,
+        "offered": 0,
+        "selected": 0,
+        "recall_ns": 44857900,
+        "read_ns": 3168360200
+      },
+      "npc_a": {
+        "projected": 0,
+        "context": 0,
+        "context_offered": 0,
+        "readings": 16561,
+        "multiple": 6506,
+        "context_selected": 0,
+        "attached": 1575,
+        "recalls": 157,
+        "inspected": 0,
+        "references": 0,
+        "captures": 16561,
+        "offered": 0,
+        "selected": 0,
+        "recall_ns": 10724400,
+        "read_ns": 21749085800
+      },
+      "npc_d": {
+        "projected": 0,
+        "context": 0,
+        "context_offered": 0,
+        "readings": 10690,
+        "multiple": 9993,
+        "context_selected": 0,
+        "attached": 4031,
+        "recalls": 152,
+        "inspected": 3,
+        "references": 51,
+        "captures": 10691,
+        "offered": 0,
+        "selected": 0,
+        "recall_ns": 502169600,
+        "read_ns": 8953158900
+      },
+      "npc_c": {
+        "projected": 0,
+        "context": 0,
+        "context_offered": 0,
+        "readings": 14995,
+        "multiple": 5086,
+        "context_selected": 0,
+        "attached": 1194,
+        "recalls": 246,
+        "inspected": 0,
+        "references": 0,
+        "captures": 14997,
+        "offered": 0,
+        "selected": 0,
+        "recall_ns": 19331500,
+        "read_ns": 6525777900
+      }
+    },
+    "first": null,
+    "decisions": {
+      "separate_replay": true,
+      "totals": {
+        "recalls": 645,
+        "no_reference": 641,
+        "references": 52,
+        "home_refs": 0,
+        "inspected": 3,
+        "pose": 0,
+        "distinct": 8,
+        "ambiguous": 43,
+        "insufficient": 0,
+        "unfamiliar": 1,
+        "conflict": 0,
+        "unlocated": 0,
+        "no_cue": 8,
+        "projected": 0
+      },
+      "byActor": {
+        "npc_b": {
+          "recalls": 90,
+          "no_reference": 89,
+          "references": 1,
+          "home_refs": 0,
+          "inspected": 0,
+          "pose": 0,
+          "distinct": 1,
+          "ambiguous": 0,
+          "insufficient": 0,
+          "unfamiliar": 0,
+          "conflict": 0,
+          "unlocated": 0,
+          "no_cue": 1,
+          "projected": 0
+        },
+        "npc_a": {
+          "recalls": 157,
+          "no_reference": 157,
+          "references": 0,
+          "home_refs": 0,
+          "inspected": 0,
+          "pose": 0,
+          "distinct": 0,
+          "ambiguous": 0,
+          "insufficient": 0,
+          "unfamiliar": 0,
+          "conflict": 0,
+          "unlocated": 0,
+          "no_cue": 0,
+          "projected": 0
+        },
+        "npc_d": {
+          "recalls": 152,
+          "no_reference": 149,
+          "references": 51,
+          "home_refs": 0,
+          "inspected": 3,
+          "pose": 0,
+          "distinct": 7,
+          "ambiguous": 43,
+          "insufficient": 0,
+          "unfamiliar": 1,
+          "conflict": 0,
+          "unlocated": 0,
+          "no_cue": 7,
+          "projected": 0
+        },
+        "npc_c": {
+          "recalls": 246,
+          "no_reference": 246,
+          "references": 0,
+          "home_refs": 0,
+          "inspected": 0,
+          "pose": 0,
+          "distinct": 0,
+          "ambiguous": 0,
+          "insufficient": 0,
+          "unfamiliar": 0,
+          "conflict": 0,
+          "unlocated": 0,
+          "no_cue": 0,
+          "projected": 0
+        }
+      }
+    }
+  }
+}

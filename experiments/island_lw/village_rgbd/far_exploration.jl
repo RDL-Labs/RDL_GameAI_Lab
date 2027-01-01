@@ -27,6 +27,7 @@ function reset_places!(walk)
 end
 
 function walk_camera!(actor,now,images,obs,delta,heading)
+    isdefined(Main,:tree_day_capture!) && tree_day_capture!(actor,now,images,heading)
     observer=FIELD_OWNERS[actor]
     before=get(FIELD_HEADINGS,actor,heading)
     FIELD_HEADINGS[actor]=heading
@@ -41,6 +42,7 @@ end
 
 function check_trial(input,geometry,walk,backend,seconds,out,label)
     reset_places!(walk)
+    isdefined(Main,:reset_tree_day!) && reset_tree_day!()
     home=Tuple(input.scene.home)
     sites=filter(s->s.stock>0,input.scene.food)
     food_distance=minimum(site->field_radius((site.x,site.z),home),sites)
@@ -59,12 +61,17 @@ function check_trial(input,geometry,walk,backend,seconds,out,label)
         println((;p.actor,p.maximum_lw,picks=length(p.pickups),returns=count(t->t.arrival!==nothing,p.trips),
                  trips=length(p.trips),p.unloaded))
     end
-    write(joinpath(out,label*".json"),JSON3.write((;label,run.stats,paths,places=FIELD_LOG,sample.people,
-        sample.trial,sample.resolved,sample.storage,sample.approaches,sample.acorn)))
+    record=(;label,run.stats,paths,places=FIELD_LOG,sample.people,
+        sample.trial,sample.resolved,sample.storage,sample.approaches,sample.acorn)
+    if isdefined(Main,:tree_day_report)
+        record=(;record...,landmarks=tree_day_report(),cognition=get(sample,:cognition,nothing))
+    end
+    write(joinpath(out,label*".json"),JSON3.write(record))
     flush(stdout)
 end
 
-function far_experiment(source,geometry_file,mesh_file,out;seconds=FIELD_SECONDS,cpu=false,outer_only=false)
+function far_experiment(source,geometry_file,mesh_file,out;seconds=FIELD_SECONDS,cpu=false,outer_only=false,
+                        tree_day=false)
     ispath(out) && error("Use a fresh experiment directory")
     base=JSON3.read(read(source))
     walk=JSON3.read(read(joinpath(@__DIR__,"walk-doors.json")))
@@ -77,10 +84,15 @@ function far_experiment(source,geometry_file,mesh_file,out;seconds=FIELD_SECONDS
     mkpath(out)
     println((;seed=VILLAGE_SEED,actors=LW.IDS,seconds,side=FIELD_SIDE,start="doors",
         saved_walk="personal scene MB only, diagnostic",training="acorn demo+practice, A house",
-        agent="original RGB-D steering",deer=false,trade=false,home_observation=base.config.home_observation,
+        agent=isdefined(Main,:tree_day_report) ? "RGB-D + tree scenes" : "original RGB-D steering",
+        deer=false,trade=false,home_observation=base.config.home_observation,
         limits=outer_only ? base.scene.landscape.extent : (0.,FIELD_MIN_FOOD),outer_only,camera=VillageEyes.PANEL))
     flush(stdout)
     scene=wide_district(base.scene)
+    if tree_day
+        @assert !outer_only && base.scene.mb_navigation_mode=="goal_cues" && base.config.general_landmarks=="on"
+        scene=day_tree_forms(scene)
+    end
     mesh_path=joinpath(out,"mesh.bin")
     field=field_mesh(scene,base.scene.landscape,geometry,mesh_file,mesh_path)
     VillageEyes.MESH[]=field.mesh
@@ -100,7 +112,8 @@ function far_experiment(source,geometry_file,mesh_file,out;seconds=FIELD_SECONDS
     backend=cpu ? nothing : VillageGPU.Renderer(field.mesh)
     try
         println(cpu ? "CPU" : backend.device)
-        cases=outer_only ? (("",scene),("outer",masked)) : (("",scene),("ordinary",scene),("far",masked))
+        cases=tree_day ? (("",masked),("far",masked)) :
+            outer_only ? (("",scene),("outer",masked)) : (("",scene),("ordinary",scene),("far",masked))
         for (label,setting) in cases
             # The first, short trial compiles from fresh state. No learned
             # map, RNG, position, depletion, or experience crosses trials.

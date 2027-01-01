@@ -2,6 +2,8 @@
 
 ## 四軒村の木の個体差と照合（局所）
 
+- [遠方探索の連続試験](../../experiments/island_lw/village_rgbd/far_tree_day.jl)では、描画用の樹形番号を両条件とも `FIELD_TREE_SEED=404` から食料地点の並びで決める。[本人の目印MB](../../experiments/island_lw/village_rgbd/tree_day.jl)は `--landmarks` 指定時だけ有効。左右の視野が重なる場所では同じ幹を二重に扱わないよう、推定中心の距離が既存の `GROVE_OPTICS.stem_span` 未満の対をまとめる。幹と通常の15度幅の観測の対応には、同じ色と方位帯、奥行き差が同定幅と推定半径の和以内であることを使う。識別できる樹形が2本以上のときに比較し、通常撮影が低ρの場合に限り従来の注視費用で追加の左右1組を検討する。
+
 - [LANDMARK_LOOK](../../experiments/island_lw/village_rgbd/tree_landmarks.jl) は[目印MBの局所比較](../../experiments/island_lw/village_rgbd/README.md#tree-landmark-mb)用。枝・葉の画素は水平面で観測幹の近い方に分ける。帰属の上限は既存の幹のまとまり幅0.65 LWの2倍。比較には2本以上の有効な像を要する。1成分あたりの二乗平均平方根で粗い方の1画素までを候補とし、最近傍から半画素以内の競合を数える。注視費用は目的との関係強度と同じ尺度で暫定0.05。1回の判断につき1枚の追加撮影を共有する。見間違いと保留を両方記録する。
 - [GROVE_ROW](../../experiments/island_lw/village_rgbd/tree_row_plot.jl) は1本を高ρで覚える機会と、3本を−28・0・28度に並べた再観測を比較する設定。左右6度の視線、目の高さ・画角は単独木と共通。歩行可否の入力は平地で全方向同じ費用。Hは0、通常の候補段階の閾値は2。費用1と全方向通行不能も対照で検査。通常LWに追加撮影や移動の固定は入れない。
 - [目印と周囲の配置](../../experiments/island_lw/village_rgbd/tree_scene.jl) は[四軒村の局所試験](../../experiments/island_lw/village_rgbd/README.md#tree-scene-mb)専用。背景は既存の `PLACE_OPTICS` の高さ0.10 LW超、水平距離12 LW以内、同色3画素以上、広がり0.75 LW以下。向きの照合には1.5 LWを超えて離れた背景が必要。樹形の1画素の許容幅は維持し、最近傍との差は半画素に周辺の支持度を掛けた範囲まで。支持度は `place_links` が返す近隣との相対位置の一致の強さ。`recheck=false` では従来の樹形だけで注視を選ぶ。比較用の有効時は異なる2候補の競合として再確認の利点を見積もる。[岩・家と学習視点](../../experiments/island_lw/village_rgbd/tree_scene_plot.jl)は撮影用の配置。

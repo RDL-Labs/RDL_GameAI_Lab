@@ -1,10 +1,10 @@
 // Offline overview and time scrubber. No external assets or simulator callbacks.
 const fs = require('node:fs')
 const {join} = require('node:path')
-const [dir,outerDir] = process.argv.slice(2)
+const [dir,outerDir,landmarkReport] = process.argv.slice(2)
 const read = key => JSON.parse(fs.readFileSync(join(dir,key+'.json'),'utf8'))
-const w = read('world'), report = read('report')
-const trials = outerDir?[read('far'),JSON.parse(fs.readFileSync(join(outerDir,'outer.json'),'utf8'))]:['ordinary','far'].map(read)
+const w = read('world'), report = landmarkReport?JSON.parse(fs.readFileSync(landmarkReport,'utf8')):read('report')
+const trials = outerDir?[read('far'),JSON.parse(fs.readFileSync(join(outerDir,landmarkReport?'far.json':'outer.json'),'utf8'))]:['ordinary','far'].map(read)
 const titles = {ordinary:'通常の食料配置',far:'近場の食料なし',outer:'旧マップの外だけに食料'}
 const dest = outerDir||dir
 const ink='#163642', paper='#f7f6ee'
@@ -26,12 +26,14 @@ svg+=label(756,91,'◆',21,'#af6600')+label(785,91,'採取')+dot(879,84,6,ink,'s
 svg+=label(1058,91,'緑は森林、黄緑は草原、水色は海',17)
 const records=[]
 for(const [side,trial] of trials.entries()){
-  const base=32+side*704, run=report[trial.label]
+  const base=32+side*704, run=landmarkReport?(side?report.on:report.off):report[trial.label]
   const sites=trial.label==='outer'?JSON.parse(fs.readFileSync(join(outerDir,'world.json'),'utf8')).sites:w.sites
   const X=x=>fmt(base+(x-w.extent[0])*scale), Y=z=>fmt(top+(w.extent[3]-z)*scale)
   const cx=X(w.home[0]),cy=Y(w.home[1])
-  svg+=label(base,138,titles[trial.label],22,ink,700)
-  svg+=label(base+318,138,'最寄り '+run.nearest_lw.toFixed(1)+' LW    /    採取 '+run.stats.picks+'    /    入庫 '+run.stats.unloaded,17)
+  const title=landmarkReport?'目印MB '+(side?'あり':'なし')+'　'+run.stats.time.toFixed(1)+' 秒':titles[trial.label]
+  const nearest=landmarkReport?report.nearest_lw:run.nearest_lw
+  svg+=label(base,138,title,22,ink,700)
+  svg+=label(base+318,138,'最寄り '+nearest.toFixed(1)+' LW    /    採取 '+run.stats.picks+'    /    入庫 '+run.stats.unloaded,17)
   svg+=rect(base,top,size,size,'#bcdee4')
   for(let j=0;j<w.n;j++){
     for(let i=0,last;i<w.n;i=last){
@@ -61,8 +63,8 @@ for(const [side,trial] of trials.entries()){
     }
     svg+=dot(pts.at(-1)[1],pts.at(-1)[2],5.5,color,'id="pos'+id+'" stroke="white" stroke-width="2"')+'</g>'
     svg+=line('M'+base+' '+(bottom-7)+'h22',color,4)+label(base+30,bottom,p.actor.at(-1).toUpperCase(),20,color,700)
-    svg+=label(base+96,bottom,p.peak_lw.toFixed(1)+' LW')+label(base+246,bottom,p.pickups.length)
-    svg+=label(base+395,bottom,p.returns+' / '+p.trips)+label(base+590,bottom,p.unloaded)
+    svg+=label(base+96,bottom,p.peak_lw.toFixed(1)+' LW')+label(base+246,bottom,p.picks??p.pickups.length)
+    svg+=label(base+395,bottom,p.returns+' / '+(p.outings??p.trips))+label(base+590,bottom,p.unloaded)
   }
 }
 svg+='</svg>'

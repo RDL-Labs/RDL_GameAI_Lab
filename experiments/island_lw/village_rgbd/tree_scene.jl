@@ -27,8 +27,10 @@ function tree_background(photo)
 end
 
 function tree_scene(photo)
-    reading=grove_landmarks(photo)
-    anchors=tree_background(photo)
+    tree_scene(grove_landmarks(photo),tree_background(photo))
+end
+
+function tree_scene(reading,anchors)
     rows=[(;rgb,right=real(point),forward=imag(point),height,views=1)
           for (rgb,(point,height)) in sort!(collect(anchors);by=first)]
     for tree in reading.trees

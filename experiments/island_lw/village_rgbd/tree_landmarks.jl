@@ -80,14 +80,16 @@ function remember_landmark!(memory,photo,now)
     LW.mb_observe!(memory,obs,now;home=reading.hearth!==nothing)
 end
 
-function recall_landmarks(memory,goal)
-    connections=LW.mb_goal_seeds(memory,goal,LW.D())
+function recall_landmarks(memory,goal;terminals=LW.D(),before=nothing,prior=nothing)
+    connections=LW.mb_goal_seeds(memory,goal,terminals)
     references=NamedTuple[]
     for (node,strength) in connections
-        views=get(memory["nodes"][node],"tree_views",nothing)
+        strength>0 || continue
+        views=prior!==nothing && prior.node==node ? prior.views : get(memory["nodes"][node],"tree_views",nothing)
         views===nothing && continue
         for view in values(views)
             hasproperty(view,:rgbd) || continue
+            before!==nothing && get(view,:observed_us,before)>=before && continue
             push!(references,(;node,strength,profile=view.rgbd,scene=get(view,:scene,nothing)))
         end
     end
@@ -134,10 +136,10 @@ function landmark_comparison(reference,reading,measurements=landmark_measurement
 end
 
 function attend_landmarks(capture,memory,goal,move,now;cost=LANDMARK_LOOK.cost,
-                          read_view=grove_landmarks,compare=landmark_comparison)
+                          read_view=grove_landmarks,compare=landmark_comparison,
+                          refs=recall_landmarks(memory,goal),width=first(GroveEye.WIDTHS))
     low,high=GroveEye.WIDTHS
-    refs=recall_landmarks(memory,goal)
-    initial=read_view(capture(low))
+    initial=read_view(capture(width))
     before=[compare(r,initial) for r in refs]
     # All competing hypotheses share the same image. Do not add up the
     # value of duplicate memories or consult the high-res view in advance.
@@ -145,7 +147,7 @@ function attend_landmarks(capture,memory,goal,move,now;cost=LANDMARK_LOOK.cost,
         cue=LW.D("approach"=>true,"distance"=>t.distance,"angle"=>t.bearing)
         LW.cue_walk_direction(cue,move)!==nothing
     end
-    benefit=feasible ? maximum((row.benefit for row in before);init=0.) : 0.
+    benefit=feasible && width==low ? maximum((row.benefit for row in before);init=0.) : 0.
     plan=LW.relational_best((low,high)) do width
         width==low ? LW.relational_transition(0.,0.) :
             LW.relational_transition(0.,benefit;cost)
@@ -174,14 +176,19 @@ function landmark_options!(memory,goal,attention,move,now;H=0.,threshold=2.)
             isapprox(c["angle"],tree.bearing;atol=eps(180.)),pool.items)
         length(cues)==1 || continue
         cue=only(cues)
-        strength=reference.strength*match.confidence
-        key=cue["key"]
-        haskey(links,key) && links[key]["strength"]>=strength && continue
-        links[key]=LW.D("goal"=>goal,"source"=>obs["source"],"label"=>tree.color,
-            "node"=>reference.node,"chunk"=>nothing,"strength"=>strength,
-            "confidence"=>match.confidence,"gain"=>log1p(strength),"kind"=>"tree_view")
+        link_landmark!(links,cue,reference,match,goal)
     end
     stats=LW.cue_stats()
     activation=LW.mb_cue_activation(memory,pool,move,goal,H,threshold,now,stats;shape_links=links)
     LW.cue_candidates!(stats,pool,move,H,threshold;activation)
+end
+
+function link_landmark!(links,cue,reference,match,goal)
+    strength=reference.strength*match.confidence
+    key=cue["key"]
+    haskey(links,key) && links[key]["strength"]>=strength && return
+    links[key]=LW.D("goal"=>goal,"source"=>cue["source"],"label"=>cue["label"],
+        "node"=>reference.node,"chunk"=>nothing,"strength"=>strength,
+        "confidence"=>match.confidence,"gain"=>log1p(strength),"kind"=>"tree_view")
+    links[key]
 end
