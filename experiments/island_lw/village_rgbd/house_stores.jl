@@ -62,10 +62,37 @@ function house_store_probe(probe,houses,visits,receipts;routes=nothing,blocked=n
     merge(probe,(;storage=account,unreferenced_units,delivery_gates=NamedTuple[]))
 end
 
-function store_trial(base,geometry,backend,conditions,start,seconds;routes=nothing,blocked=nothing)
+function forage_probe(probe,log)
+    observed=Dict{String,NamedTuple}()
+    function approach(sec,actor,episode,food)
+        observed[actor]=(;sec,episode,ref=food["ref"])
+        probe.approach(sec,actor,episode,food)
+    end
+    function account(stage,sec,actor,w,stores,foods,cargo,maps,plan,status,activity=nothing)
+        probe.storage(stage,sec,actor,w,stores,foods,cargo,maps,plan,status,activity)
+        stage==:after || return
+        log.finalHeld[actor]=w.inventory[actor]
+        obs=get(observed,actor,nothing)
+        if haskey(plan,"food_stride")
+            stride=plan["food_stride"]
+            @assert obs!==nothing && (obs.sec,obs.episode,obs.ref)==(sec,stride.episode,stride.ref)
+            push!(log.foodSteps,(;actor,t=sec+1,status,stride...))
+        elseif plan["action"]=="pickup"
+            ref=plan["food_ref"]
+            episode=obs!==nothing && obs.sec==sec && obs.ref==ref ? obs.episode : nothing
+            push!(log.pickAttempts,(;actor,t=sec+1,episode,ref,status))
+        end
+    end
+    merge(probe,(;approach,storage=account))
+end
+
+function store_trial(base,geometry,backend,conditions,start,seconds;routes=nothing,blocked=nothing,forage=nothing)
     houses=conditions.houses
     visits,receipts=NamedTuple[],NamedTuple[]
-    setup=probe->house_store_probe(probe,houses,visits,receipts;routes,blocked)
+    function setup(probe)
+        audit=house_store_probe(probe,houses,visits,receipts;routes,blocked)
+        forage===nothing ? audit : forage_probe(audit,forage)
+    end
     result=run_camera(base,geometry,true,seconds;backend,start,all_houses=true,probe_setup=setup)
     @assert result.stats.dispatches>0
     # outing.jl attributes only harvested units to pickup operations.
@@ -100,7 +127,32 @@ function compare_store_routes(base,geometry,backend,conditions,out)
     end
 end
 
-function run_house_stores(source,out;compare_routes=false)
+# Keep the entry planner and its RGB-D samples the same in both arms.
+function compare_forage_routes(base,geometry,backend,conditions,out)
+    order=("off-1","on-1","on-2","off-2")
+    starts=("doors","return")
+    shared=merge(conditions,(;entry_routes=true,entry_rules=LW.HOUSE_ROUTE_RULES,
+        food_stop=LW.FOOD_ROUTE_STANDOFF,food_reach=LW.FOOD_PICKUP_REACH,surface_range=VillageEyes.SURFACE_RANGE))
+    println((;starts,warmup=("off","on"),order,shared))
+    VillageEyes.ENTRY_SURFACE_ENABLED[]=(actor,now)->true
+    for start in starts, label in ("off-warm","on-warm",order...)
+        enabled=startswith(label,"on-")
+        name=start*"-"*label
+        println("Trial ",name)
+        flush(stdout)
+        VillageEyes.FOOD_ROUTES[]=enabled
+        cfg=merge(shared,(food_routes=enabled,))
+        routes,blocked=NamedTuple[],NamedTuple[]
+        forage=(;foodSteps=NamedTuple[],pickAttempts=NamedTuple[],finalHeld=Dict{String,Int}())
+        record=store_trial(base,geometry,backend,cfg,start,VILLAGE_SECONDS;routes,blocked,forage)
+        endswith(label,"-warm") && continue
+        write(joinpath(out,name*".json"),JSON3.write((;record...,routes,blocked,forage...)))
+        println((;name,plans=count(row->row.built,forage.foodSteps),steps=length(forage.foodSteps),
+            pickups=record.stats.picks,unloaded=record.stats.unloaded))
+    end
+end
+
+function run_house_stores(source,out;compare_routes=false,compare_forage=false)
     (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)=godot_inputs(source,out,out)
     base=JSON3.read(read(source))
     @assert all(iszero,base.scene.initial_inventory) && base.config.stores=="personal"
@@ -120,7 +172,9 @@ function run_house_stores(source,out;compare_routes=false)
             starts=["doors (empty)","return (one fruit per person)","loaded (three fruit per person)"])
         println(conditions)
         flush(stdout)
-        if compare_routes
+        if compare_forage
+            return compare_forage_routes(base,geometry,backend,conditions,out)
+        elseif compare_routes
             return compare_store_routes(base,geometry,backend,conditions,out)
         end
         for label in ("doors","return","loaded","return-follow")
@@ -137,6 +191,7 @@ function run_house_stores(source,out;compare_routes=false)
             flush(stdout)
         end
     finally
+        VillageEyes.FOOD_ROUTES[]=false
         VillageEyes.ENTRY_SURFACE_ENABLED[]=nothing
         VillageEyes.BACKEND[]=nothing
         close(backend)
@@ -144,6 +199,7 @@ function run_house_stores(source,out;compare_routes=false)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3]=="--routes")
-    run_house_stores(ARGS[1],ARGS[2];compare_routes=length(ARGS)==3)
+    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--routes","--forage-routes"))
+    mode=get(ARGS,3,"")
+    run_house_stores(ARGS[1],ARGS[2];compare_routes=mode=="--routes",compare_forage=mode=="--forage-routes")
 end

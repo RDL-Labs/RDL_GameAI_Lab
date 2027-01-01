@@ -1,0 +1,968 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "seconds": 600,
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "julia": "1.13.1",
+    "threads": 1,
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "home": [
+      0,
+      6
+    ],
+    "houses": {
+      "npc_b": {
+        "id": "house:npc_b",
+        "owner": "npc_b",
+        "x": -5.8,
+        "z": 0.20000000000000018,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -5.375735931288071,
+          0.6242640687119287
+        ],
+        "rest_position": [
+          -5.8,
+          0.20000000000000018
+        ],
+        "storage_owner": "npc_b"
+      },
+      "npc_a": {
+        "id": "house:npc_a",
+        "owner": "npc_a",
+        "x": -6.8,
+        "z": 10,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -6.282839470905338,
+          9.695787924061964
+        ],
+        "rest_position": [
+          -6.8,
+          10
+        ],
+        "storage_owner": "npc_a"
+      },
+      "npc_d": {
+        "id": "house:npc_d",
+        "owner": "npc_d",
+        "x": 6.7,
+        "z": 1.5,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.201916476073664,
+          1.8345337100997783
+        ],
+        "rest_position": [
+          6.7,
+          1.5
+        ],
+        "storage_owner": "npc_d"
+      },
+      "npc_c": {
+        "id": "house:npc_c",
+        "owner": "npc_c",
+        "x": 6.8,
+        "z": 9.6,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.269727250191763,
+          9.31926736774858
+        ],
+        "rest_position": [
+          6.8,
+          9.6
+        ],
+        "storage_owner": "npc_c"
+      }
+    },
+    "deer": false,
+    "trade": false,
+    "acorn_lesson": false,
+    "known_centres": true,
+    "house_lesson_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "house_storage_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "house_entry_focus": true,
+    "lesson": "LW daylight guide and solo rehearsal, outside outing",
+    "gates": "configured delivery via camp or own store, existing rest, contact and final approach",
+    "body_radius": 0.2,
+    "camp_radius": 1.25,
+    "starts": [
+      "doors (empty)",
+      "return (one fruit per person)",
+      "loaded (three fruit per person)"
+    ],
+    "entry_routes": true,
+    "entry_rules": {
+      "upper": 0.2,
+      "unknown": 0.35,
+      "work": 0.25,
+      "tolerance": 0.25
+    },
+    "food_stop": 1,
+    "food_reach": 1.25,
+    "surface_range": 4.8
+  },
+  "repeatKeys": [
+    "trial",
+    "resolved",
+    "receipts",
+    "visits",
+    "storage",
+    "training",
+    "routes",
+    "blocked",
+    "people",
+    "gates",
+    "events",
+    "approaches",
+    "foodSteps",
+    "pickAttempts",
+    "finalHeld"
+  ],
+  "trials": [
+    {
+      "name": "doors-off-1",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 18.3349875,
+        "gc": 0.2413953,
+        "alloc": 2457578571,
+        "compile": 0,
+        "frames": 2274,
+        "panels": 4548,
+        "pixels": 17522688,
+        "dispatches": 600,
+        "render": 12.3320404,
+        "read": 0.8953149,
+        "focus": 0,
+        "picks": 4,
+        "unloaded": 0
+      }
+    },
+    {
+      "name": "doors-on-1",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 17.795026,
+        "gc": 0.2256991,
+        "alloc": 2267760053,
+        "compile": 0,
+        "frames": 2092,
+        "panels": 4184,
+        "pixels": 17035264,
+        "dispatches": 600,
+        "render": 12.026206400000001,
+        "read": 1.0628234,
+        "focus": 5,
+        "picks": 4,
+        "unloaded": 2
+      }
+    },
+    {
+      "name": "doors-on-2",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 17.9292238,
+        "gc": 0.2248731,
+        "alloc": 2267780149,
+        "compile": 0,
+        "frames": 2092,
+        "panels": 4184,
+        "pixels": 17035264,
+        "dispatches": 600,
+        "render": 12.0046491,
+        "read": 1.0601084,
+        "focus": 5,
+        "picks": 4,
+        "unloaded": 2
+      }
+    },
+    {
+      "name": "doors-off-2",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 18.964137,
+        "gc": 0.2359661,
+        "alloc": 2457449202,
+        "compile": 0,
+        "frames": 2274,
+        "panels": 4548,
+        "pixels": 17522688,
+        "dispatches": 600,
+        "render": 12.8448866,
+        "read": 0.9159011,
+        "focus": 0,
+        "picks": 4,
+        "unloaded": 0
+      }
+    },
+    {
+      "name": "return-off-1",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 14.1335531,
+        "gc": 0.1540384,
+        "alloc": 1944533619,
+        "compile": 0,
+        "frames": 1559,
+        "panels": 3118,
+        "pixels": 10379264,
+        "dispatches": 600,
+        "render": 9.4441928,
+        "read": 0.38865150000000004,
+        "focus": 152,
+        "picks": 3,
+        "unloaded": 2
+      }
+    },
+    {
+      "name": "return-on-1",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 14.7140894,
+        "gc": 0.1870839,
+        "alloc": 2075507751,
+        "compile": 0,
+        "frames": 1878,
+        "panels": 3756,
+        "pixels": 11354112,
+        "dispatches": 600,
+        "render": 9.698538300000001,
+        "read": 0.3768329,
+        "focus": 75,
+        "picks": 5,
+        "unloaded": 1
+      }
+    },
+    {
+      "name": "return-on-2",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 14.987681,
+        "gc": 0.1911285,
+        "alloc": 2075558599,
+        "compile": 0,
+        "frames": 1878,
+        "panels": 3756,
+        "pixels": 11354112,
+        "dispatches": 600,
+        "render": 9.8911528,
+        "read": 0.4210548,
+        "focus": 75,
+        "picks": 5,
+        "unloaded": 1
+      }
+    },
+    {
+      "name": "return-off-2",
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 13.9620154,
+        "gc": 0.1709948,
+        "alloc": 1944539670,
+        "compile": 0,
+        "frames": 1559,
+        "panels": 3118,
+        "pixels": 10379264,
+        "dispatches": 600,
+        "render": 9.3522847,
+        "read": 0.39752990000000005,
+        "focus": 152,
+        "picks": 3,
+        "unloaded": 2
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "start": "doors",
+      "setting": "on",
+      "differences": [],
+      "residents": [
+        {
+          "actor": "npc_a",
+          "approaches": 10,
+          "foodPlans": 6,
+          "foodSteps": 23,
+          "foodBlocked": 0,
+          "attempts": 3,
+          "pickups": [
+            [
+              59,
+              "木苺"
+            ],
+            [
+              148,
+              "木苺"
+            ],
+            [
+              160,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [
+            59,
+            160
+          ],
+          "afterLastPick": {
+            "secondsLeft": 440,
+            "campAtPickup": 18.291769608724554,
+            "nearestCamp": 0.7533871813979249,
+            "finalCamp": 7.662353649126873,
+            "blocked": 33
+          },
+          "ate": [
+            60
+          ],
+          "loadedReturns": [
+            [
+              209,
+              2
+            ]
+          ],
+          "emptyReturns": [
+            29
+          ],
+          "entrySteps": 5,
+          "entries": [
+            290
+          ],
+          "deposits": [
+            {
+              "t": 291,
+              "amount": 2,
+              "picked": 2,
+              "door": 290,
+              "position": [
+                -6.604444778691634,
+                9.884967517174463
+              ],
+              "stock": [
+                0,
+                2
+              ]
+            }
+          ],
+          "blocked": 34,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_b",
+          "approaches": 19,
+          "foodPlans": 16,
+          "foodSteps": 19,
+          "foodBlocked": 0,
+          "attempts": 0,
+          "pickups": [],
+          "afterRoute": [],
+          "afterLastPick": null,
+          "ate": [],
+          "loadedReturns": [],
+          "emptyReturns": [],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 28,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_c",
+          "approaches": 12,
+          "foodPlans": 14,
+          "foodSteps": 23,
+          "foodBlocked": 1,
+          "attempts": 1,
+          "pickups": [
+            [
+              142,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [
+            142
+          ],
+          "afterLastPick": {
+            "secondsLeft": 458,
+            "campAtPickup": 13.426880580076322,
+            "nearestCamp": 0.7564905534156822,
+            "finalCamp": 11.486545917978296,
+            "blocked": 35
+          },
+          "ate": [
+            143
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [
+            190
+          ],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 35,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_d",
+          "approaches": 2,
+          "foodPlans": 3,
+          "foodSteps": 7,
+          "foodBlocked": 0,
+          "attempts": 0,
+          "pickups": [],
+          "afterRoute": [],
+          "afterLastPick": null,
+          "ate": [],
+          "loadedReturns": [],
+          "emptyReturns": [
+            589
+          ],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 3,
+          "finalHeld": 0
+        }
+      ]
+    },
+    {
+      "start": "doors",
+      "setting": "off",
+      "differences": [],
+      "residents": [
+        {
+          "actor": "npc_a",
+          "approaches": 6,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 3,
+          "pickups": [
+            [
+              59,
+              "木苺"
+            ],
+            [
+              116,
+              "木苺"
+            ],
+            [
+              212,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [],
+          "afterLastPick": {
+            "secondsLeft": 388,
+            "campAtPickup": 19.05639179715146,
+            "nearestCamp": 7.517196580134225,
+            "finalCamp": 14.370286145764934,
+            "blocked": 0
+          },
+          "ate": [
+            60
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [
+            29,
+            83
+          ],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 4,
+          "finalHeld": 2
+        },
+        {
+          "actor": "npc_b",
+          "approaches": 21,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 1,
+          "pickups": [
+            [
+              153,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [],
+          "afterLastPick": {
+            "secondsLeft": 447,
+            "campAtPickup": 14.21901781740017,
+            "nearestCamp": 0.7809438264318785,
+            "finalCamp": 0.9349215659873857,
+            "blocked": 133
+          },
+          "ate": [
+            154
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [
+            417,
+            594
+          ],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 135,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_c",
+          "approaches": 0,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 0,
+          "pickups": [],
+          "afterRoute": [],
+          "afterLastPick": null,
+          "ate": [],
+          "loadedReturns": [],
+          "emptyReturns": [
+            92,
+            353,
+            514
+          ],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 12,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_d",
+          "approaches": 0,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 0,
+          "pickups": [],
+          "afterRoute": [],
+          "afterLastPick": null,
+          "ate": [],
+          "loadedReturns": [],
+          "emptyReturns": [],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 4,
+          "finalHeld": 0
+        }
+      ]
+    },
+    {
+      "start": "return",
+      "setting": "on",
+      "differences": [],
+      "residents": [
+        {
+          "actor": "npc_a",
+          "approaches": 3,
+          "foodPlans": 2,
+          "foodSteps": 8,
+          "foodBlocked": 0,
+          "attempts": 0,
+          "pickups": [],
+          "afterRoute": [],
+          "afterLastPick": null,
+          "ate": [
+            1
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 2,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_b",
+          "approaches": 7,
+          "foodPlans": 1,
+          "foodSteps": 8,
+          "foodBlocked": 0,
+          "attempts": 1,
+          "pickups": [
+            [
+              41,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [
+            41
+          ],
+          "afterLastPick": {
+            "secondsLeft": 559,
+            "campAtPickup": 11.129619891382717,
+            "nearestCamp": 1.0776400906546235,
+            "finalCamp": 7.994260559306974,
+            "blocked": 4
+          },
+          "ate": [
+            1
+          ],
+          "loadedReturns": [
+            [
+              94,
+              1
+            ]
+          ],
+          "emptyReturns": [],
+          "entrySteps": 6,
+          "entries": [
+            227
+          ],
+          "deposits": [
+            {
+              "t": 228,
+              "amount": 1,
+              "picked": 1,
+              "door": 227,
+              "position": [
+                -5.652795852058124,
+                0.3472041479418766
+              ],
+              "stock": [
+                0,
+                1
+              ]
+            }
+          ],
+          "blocked": 5,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_c",
+          "approaches": 5,
+          "foodPlans": 2,
+          "foodSteps": 13,
+          "foodBlocked": 0,
+          "attempts": 2,
+          "pickups": [
+            [
+              56,
+              "木苺"
+            ],
+            [
+              62,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [
+            56,
+            62
+          ],
+          "afterLastPick": {
+            "secondsLeft": 538,
+            "campAtPickup": 14.578571747134268,
+            "nearestCamp": 10.57817779042692,
+            "finalCamp": 21.243597225315852,
+            "blocked": 0
+          },
+          "ate": [
+            1
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 3,
+          "finalHeld": 2
+        },
+        {
+          "actor": "npc_d",
+          "approaches": 8,
+          "foodPlans": 2,
+          "foodSteps": 16,
+          "foodBlocked": 0,
+          "attempts": 2,
+          "pickups": [
+            [
+              539,
+              "木苺"
+            ],
+            [
+              548,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [
+            539,
+            548
+          ],
+          "afterLastPick": {
+            "secondsLeft": 52,
+            "campAtPickup": 20.539959046045308,
+            "nearestCamp": 5.296924400786672,
+            "finalCamp": 5.296924400786672,
+            "blocked": 1
+          },
+          "ate": [
+            1
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [
+            130,
+            425
+          ],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 4,
+          "finalHeld": 2
+        }
+      ]
+    },
+    {
+      "start": "return",
+      "setting": "off",
+      "differences": [],
+      "residents": [
+        {
+          "actor": "npc_a",
+          "approaches": 1,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 1,
+          "pickups": [
+            [
+              216,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [],
+          "afterLastPick": {
+            "secondsLeft": 384,
+            "campAtPickup": 14.392219326780394,
+            "nearestCamp": 1.0748726255494592,
+            "finalCamp": 7.663675187347031,
+            "blocked": 0
+          },
+          "ate": [
+            1
+          ],
+          "loadedReturns": [
+            [
+              247,
+              1
+            ]
+          ],
+          "emptyReturns": [],
+          "entrySteps": 4,
+          "entries": [
+            264
+          ],
+          "deposits": [
+            {
+              "t": 265,
+              "amount": 1,
+              "picked": 1,
+              "door": 264,
+              "position": [
+                -6.605583857700983,
+                9.885637563648821
+              ],
+              "stock": [
+                0,
+                1
+              ]
+            }
+          ],
+          "blocked": 6,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_b",
+          "approaches": 7,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 1,
+          "pickups": [
+            [
+              40,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [],
+          "afterLastPick": {
+            "secondsLeft": 560,
+            "campAtPickup": 10.96286649833163,
+            "nearestCamp": 1.077729125102067,
+            "finalCamp": 7.993924832477574,
+            "blocked": 4
+          },
+          "ate": [
+            1
+          ],
+          "loadedReturns": [
+            [
+              81,
+              1
+            ]
+          ],
+          "emptyReturns": [],
+          "entrySteps": 6,
+          "entries": [
+            242
+          ],
+          "deposits": [
+            {
+              "t": 243,
+              "amount": 1,
+              "picked": 1,
+              "door": 242,
+              "position": [
+                -5.652558457340428,
+                0.34744154265957217
+              ],
+              "stock": [
+                0,
+                1
+              ]
+            }
+          ],
+          "blocked": 5,
+          "finalHeld": 0
+        },
+        {
+          "actor": "npc_c",
+          "approaches": 9,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 1,
+          "pickups": [
+            [
+              57,
+              "木苺"
+            ]
+          ],
+          "afterRoute": [],
+          "afterLastPick": {
+            "secondsLeft": 543,
+            "campAtPickup": 12.785729040801659,
+            "nearestCamp": 9.768888923501276,
+            "finalCamp": 40.58259585528032,
+            "blocked": 4
+          },
+          "ate": [
+            1
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 7,
+          "finalHeld": 1
+        },
+        {
+          "actor": "npc_d",
+          "approaches": 0,
+          "foodPlans": 0,
+          "foodSteps": 0,
+          "foodBlocked": 0,
+          "attempts": 0,
+          "pickups": [],
+          "afterRoute": [],
+          "afterLastPick": null,
+          "ate": [
+            1
+          ],
+          "loadedReturns": [],
+          "emptyReturns": [
+            141
+          ],
+          "entrySteps": 0,
+          "entries": [],
+          "deposits": [],
+          "blocked": 2,
+          "finalHeld": 0
+        }
+      ]
+    }
+  ]
+}

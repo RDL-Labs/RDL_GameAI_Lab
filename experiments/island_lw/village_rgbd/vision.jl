@@ -8,6 +8,7 @@ const EYE=.64
 # The camera sees the doorstep and the lintel. Only surfaces between
 # step-over height and head height obstruct a level stride.
 const STEP_OVER=.17
+const SURFACE_RANGE=4.8 # LW, same near field as ground samples
 const HEAD=.70
 const PANEL=(yaw=45.,hfov=110.,down=17.,far=48.)
 const WIDTHS=(64,128)
@@ -225,7 +226,7 @@ function decode(images;surface_probe=nothing)
             bin=round(Int,ang/2.5)+37
             sampled[bin]=true
             ground=abs(h)<.005 && c in (GRASS,BARE,WORN,WATER)
-            if surface_probe!==nothing && d<=4.8
+            if surface_probe!==nothing && d<=SURFACE_RANGE
                 if ground
                     push!(c==WATER ? surface_probe.low : surface_probe.floor,(r,f))
                 elseif STEP_OVER<h<HEAD && appearance(c,h)==0
@@ -234,7 +235,7 @@ function decode(images;surface_probe=nothing)
                 end
             end
             if ground
-                if d<=4.8
+                if d<=SURFACE_RANGE
                     j=round(Int,ang/45)+3
                     for (k,dist) in enumerate((1,2,4))
                         gap=hypot(d-dist,dist*deg2rad(ang-45*(j-3)))

@@ -2,6 +2,9 @@
 
 ## 四軒村のGodot局所カメラ
 
+- [採取の接近経路](../../src/lw/configured_paths/food_route.jl)は `-ForageRoutes` のON側だけ。カメラの足元観測半径 `SURFACE_RANGE` 4.8 LW以内で、本人が見積もる対象の手前 `FOOD_ROUTE_STANDOFF` 1.0 LWを目指す。従来の直進時の間合いを流用した暫定値。既存の採取を試みる距離 `FOOD_PICKUP_REACH` は1.25 LW以下。差の0.25 LWを目標の位置ずれに対する余白とし、超過分を歩幅で割って経路を再検討する。実際に採れるかは実行時に判定する。
+- [玄関と共用する経路](../../src/lw/decision/approach_route.jl)の係数は [HOUSE_ROUTE_RULES](../../src/lw/configured_paths/house_route.jl) にまとめている。上方の障害の重み0.2、地面未観測の重み0.35、荷重を含む歩行費用の重み0.25、位置の許容幅は身体半径の0.25倍。いずれも近距離の経路候補を比較するための暫定値。
+
 - [左右のカメラ](../../godot/four-houses/sensor.gd)は4人×2枚まで。既存の `VillageEyes` と同じ目の高さ0.64 LW、正面から左右45度、俯角17度、水平画角110度、近面0.025 LW、遠面48 LW。片側64×32または128×64画素。起動時にJuliaの設定と照合する。描画用の色は背景を除き255色まで。近距離に細かく割り当てるため軸方向の奥行きの遠面比の平方根を16ビットで送る。通常LWは未変更。
 - [カメラ検査](../../experiments/island_lw/village_rgbd/godot_checks.jl)は描画法による輪郭差を許容し、片側ごとに色の差と奥行き差0.002 LW超を別々に数えて各2%未満を確認。大幅な姿勢ずれを検出する局所検査用の暫定範囲。[計測後の集計](../../experiments/island_lw/village_rgbd/godot_audit.jl)と出発時の図は両方で距離が得られた画素のうち差が0.01 LWを超えるものを表示用に区分する。いずれも個体の判断に使わない。
 

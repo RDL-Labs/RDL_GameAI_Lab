@@ -22,8 +22,9 @@ function configured_navigation_priority(returning,at_home,inventory,phase,overri
     # an ordinary bodily choice; initial training is handled separately.
     nothing
 end
+const FOOD_PICKUP_REACH=1.25 # LW, existing observed reach for harvesting
 function configured_near_food(returning,target,origins;enabled=true)
-    enabled && !returning && target!==nothing && target["distance"]<=1.25 || return nothing
+    enabled && !returning && target!==nothing && target["distance"]<=FOOD_PICKUP_REACH || return nothing
     configured_plan(haskey(origins,target["ref"]+1) ? "recover" : "pickup","near_food_work";food_ref=target["ref"])
 end
 function configured_legacy_navigation(returning,home,moves,origins)

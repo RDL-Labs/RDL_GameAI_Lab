@@ -14,6 +14,7 @@ const FOCUS=Ref(0)
 const PIXELS=Ref(0)
 const BACKEND=Ref{Any}(nothing)
 const ENTRY_SURFACE_ENABLED=Ref{Union{Nothing,Function}}(nothing)
+const FOOD_ROUTES=Ref(false)
 prepare!(::Nothing,ids,people,yaw,widths)=nothing
 
 function reset!(enabled,backend=nothing)

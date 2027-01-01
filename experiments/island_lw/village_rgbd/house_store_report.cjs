@@ -2,6 +2,7 @@
 // after the simulation. Neither their location nor a route reaches the actor.
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
+const {isDeepStrictEqual}=require('node:util');
 const [dir,mode]=process.argv.slice(2);
 const read=name=>fs.readFileSync(path.join(dir,name+'.json'));
 const geometry=read('geometry');
@@ -110,10 +111,12 @@ function summarize(run) {
   return {start:run.start,stats,residents};
 }
 
+const routeOrder=['off-1','on-1','on-2','off-2'];
+const routeRepeatKeys=['trial','resolved','receipts','visits','storage','training','routes','blocked',
+  'people','gates','events','approaches'];
+
 function routeReport(){
-  const order=['off-1','on-1','on-2','off-2'];
-  const repeatKeys=['trial','resolved','receipts','visits','storage','training','routes','blocked',
-    'people','gates','events','approaches'];
+  const order=routeOrder, repeatKeys=routeRepeatKeys;
   const runs=Object.fromEntries(order.map(name=>[name,JSON.parse(read(name))]));
   const reference=runs['off-1'];
   const {entry_routes,...conditions}=reference.conditions;
@@ -148,6 +151,79 @@ function routeReport(){
   fs.writeFileSync(path.join(dir,'routes.json'),JSON.stringify(report,null,2)+'\n');
 }
 
+function forageResidents(run){
+  const summary=summarize(run);
+  const residents=summary.residents.map((row,i)=>{
+    const {actor,pickups,ate,foragingReturns,entries,deposits}=row;
+    const own=e=>e.actor===actor;
+    const steps=run.foodSteps.filter(own), attempts=run.pickAttempts.filter(own);
+    const acquired=attempts.filter(e=>e.status==='picked_up');
+    assert.deepEqual(acquired.map(e=>e.t),pickups.map(([t])=>t));
+    assert.deepEqual(attempts.map(e=>[e.t,e.status]),
+      run.storage.filter(e=>own(e)&&e.action==='pickup').map(e=>[e.sec+1,e.status]));
+    // An observer's ref is local to its tracks. A later pickup of the same
+    // kind, or one in a new episode, is not evidence for the previous path.
+    const afterRoute=acquired.filter(p=>p.episode!=null && p.ref!=null && steps.some(s=>
+      s.t<p.t && s.status==='performed' && s.episode===p.episode && s.ref===p.ref)).map(p=>p.t);
+    const finalHeld=run.finalHeld[actor];
+    assert(Number.isInteger(finalHeld) && finalHeld>=0);
+    const lastPick=pickups.at(-1)?.[0];
+    // Include the position at collection, then each resolved end of second.
+    // Never pass these distances back to the simulated agent.
+    const distances=lastPick===undefined ? [] : run.resolved.slice(lastPick-1)
+      .map(frame=>distance(frame.paths[i].at(-1),run.conditions.home));
+    const afterLastPick=distances.length ? {secondsLeft:distances.length-1,
+      campAtPickup:distances[0],nearestCamp:Math.min(...distances),finalCamp:distances.at(-1),
+      blocked:run.blocked.filter(e=>own(e)&&e.t>lastPick).length} : null;
+    return {actor,approaches:run.approaches.filter(own).length,
+      foodPlans:steps.filter(e=>e.built).length,foodSteps:steps.length,
+      foodBlocked:steps.filter(e=>e.status==='blocked').length,attempts:attempts.length,
+      pickups,afterRoute,afterLastPick,ate,loadedReturns:foragingReturns.filter(([,load])=>load>0),
+      emptyReturns:foragingReturns.filter(([,load])=>load===0).map(([t])=>t),
+      entrySteps:run.routes.filter(own).length,entries,deposits,
+      blocked:run.blocked.filter(own).length,finalHeld};
+  });
+  assert.equal(run.stats.picks,residents.reduce((n,r)=>n+r.pickups.length,0));
+  return residents;
+}
+
+function forageReport(){
+  const repeatKeys=[...routeRepeatKeys,'foodSteps','pickAttempts','finalHeld'];
+  const {food_routes,...conditions}=JSON.parse(read('doors-off-1')).conditions;
+  assert.equal(conditions.entry_routes,true);
+  const trials=[], comparisons=[];
+  for(const start of ['doors','return']){
+    const first={};
+    for(const label of routeOrder){
+      const name=start+'-'+label, setting=label.split('-')[0];
+      const run=JSON.parse(read(name));
+      assert.equal(run.start,start);
+      assert.deepEqual(run.conditions,{...conditions,food_routes:setting==='on'});
+      if(setting==='off')assert.equal(run.foodSteps.length,0);
+      const residents=forageResidents(run);
+      trials.push({name,stats:run.stats});
+      if(!first[setting]){
+        first[setting]={run,residents};
+        continue;
+      }
+      const original=first[setting];
+      const differences=repeatKeys.filter(k=>!isDeepStrictEqual(run[k],original.run[k]));
+      comparisons.push({start,setting,differences,residents:original.residents,
+        ...(differences.length?{repeatResidents:residents}:{})});
+      console.log(start,setting,differences.length?'Changed on repeat: '+differences.join(', '):'Repeat matched');
+      console.table(original.residents.map(r=>({actor:r.actor,approaches:r.approaches,
+        plans:r.foodPlans,steps:r.foodSteps,picks:r.pickups.length,afterRoute:r.afterRoute.length,
+        loaded:r.loadedReturns.length,empty:r.emptyReturns.length,entries:r.entries.length,
+        stored:r.deposits.reduce((n,d)=>n+d.picked,0),blocked:r.blocked,held:r.finalHeld})));
+    }
+    assert.deepEqual(first.off.run.training,first.on.run.training);
+    assert.deepEqual(first.off.run.trial[0].positions,first.on.run.trial[0].positions);
+  }
+  fs.writeFileSync(path.join(dir,'forage-routes.json'),
+    JSON.stringify({conditions,repeatKeys,trials,comparisons},null,2)+'\n');
+}
+
+if(mode==='--forage-routes')return forageReport();
 if(mode==='--routes')return routeReport();
 const runs=['doors','return','loaded'].map(start=>JSON.parse(read(start)));
 const conditions=runs[0].conditions;

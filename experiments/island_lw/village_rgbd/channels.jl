@@ -154,8 +154,12 @@ function movement(frame,w,a,yaw,drag,base,running)
         end
     end
     # A missing crop in one image is not confirmation of depletion.
-    Main.LW.evaluate_movement(Main.LW.EnergyMovementPolicy(),(;body,load=w.inventory[a],
+    move=Main.LW.evaluate_movement(Main.LW.EnergyMovementPolicy(),(;body,load=w.inventory[a],
         visible,empty_sites=Int[],coverage,surface,walks,runs))
+    if FOOD_ROUTES[] && !isempty(visible) && frame.surface!==nothing
+        move["food_route_view"]=(;range=SURFACE_RANGE,surface=frame.surface)
+    end
+    move
 end
 
 function climb(obs,w,a,yaw,index,base)

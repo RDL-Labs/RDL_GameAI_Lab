@@ -7,10 +7,12 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [switch]$CheckOnly,
     [switch]$HouseStores,
+    [switch]$ForageRoutes,
     [string]$EntryReference,
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
+if ($ForageRoutes -and ($HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run ForageRoutes separately' }
 if ($HouseStores -and $CheckOnly) { throw 'Choose either HouseStores or CheckOnly' }
 if ($EntryRoute -and -not ($HouseStores -or $EntryReference)) { throw 'EntryRoute requires HouseStores or a loaded EntryReference' }
 if ($EntryReference) {
@@ -44,6 +46,8 @@ try {
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
         if ($CheckOnly) {
             & $juliaPath @jlFlags "$scriptPath/godot_checks.jl" $dir
+        } elseif ($ForageRoutes) {
+            & $juliaPath @jlFlags "$scriptPath/house_stores.jl" $inputPath $dir --forage-routes
         } elseif ($HouseStores -and $EntryRoute) {
             & $juliaPath @jlFlags "$scriptPath/house_stores.jl" $inputPath $dir --routes
         } elseif ($HouseStores) {
@@ -60,7 +64,10 @@ try {
     } finally {
         if (-not $camera.HasExited) { $camera.Kill() }
     }
-    if ($HouseStores) {
+    if ($ForageRoutes) {
+        node "$scriptPath/house_store_report.cjs" $dir --forage-routes
+        if ($LASTEXITCODE) { throw 'Foraging route audit failed' }
+    } elseif ($HouseStores) {
         if ($EntryRoute) {
             node "$scriptPath/house_store_report.cjs" $dir --routes
         } else {

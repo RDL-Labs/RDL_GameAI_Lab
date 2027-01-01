@@ -54,6 +54,7 @@ include(joinpath(@__DIR__, "../decision/climbing.jl"))
 include(joinpath(@__DIR__, "../world/dropped_cargo.jl"))
 include(joinpath(@__DIR__, "../configured_paths/return_purpose.jl"))
 include(joinpath(@__DIR__, "../configured_paths/routine_actions.jl"))
+include(joinpath(@__DIR__, "../configured_paths/food_route.jl"))
 include(joinpath(@__DIR__, "../configured_paths/trade_living.jl"))
 include(joinpath(@__DIR__, "../configured_paths/peer_identity_memory.jl"))
 include(joinpath(@__DIR__, "../perception/peer_identity.jl"))
@@ -2061,7 +2062,15 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     roll=mb_maps[a]["gradient_roll"]
                     goal=D("forward"=>roll["target_forward"],"right"=>roll["target_right"],"distance"=>hypot(roll["target_forward"],roll["target_right"]))
                 end
-                applied=steer_structure!(plan,goal,lateral_views[a],structure_state,w,a,yaw,
+                route_view=approaching_food ? get(moves[a],"food_route_view",nothing) : nothing
+                applied=false
+                if route_view!==nothing
+                    body=w.bodies[a]
+                    stride_limit=plan["action"]=="run" ? RDLBody.BODY_ACTION.run_distance : RDLBody.BODY_ACTION.walk_distance
+                    applied=configured_food_stride!(plan,food_arrival,arrival_food,route_view,yaw[a],
+                        stride_limit*(1-body.damage)*body_mobility(body),w.inventory[a],now)
+                end
+                applied=applied || steer_structure!(plan,goal,lateral_views[a],structure_state,w,a,yaw,
                     plan["action"]=="run" ? base_resistance_at : resistance_at)
                 gs=ground_stats[a]
                 gs["steering_attempts"]=get(gs,"steering_attempts",0)+1
@@ -2074,6 +2083,12 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     gs["rho_last_source"]=plan["rho_source"]
                 end
             end
+            if goal_arrival_enabled && haskey(food_arrival,"food_route") && !haskey(plan,"food_stride")
+                handoff=approaching_food && plan["action"]=="pickup" &&
+                    food_arrival["food_route"]["trial"]["key"]==(food_arrival["entries"],get(plan,"food_ref",nothing))
+                configured_close_food_route!(food_arrival,handoff ? "handed_off" : "interrupted",
+                    handoff ? "pickup_attempt" : "left_food_approach")
+            end
             if get(spec,:gradient_roll,false) && !approaching_food && basic_loop
                 family=returning ? "home" : "food"
                 roll_target=returning ? home : isempty(food_targets) ? nothing : first(food_targets)
@@ -2084,6 +2099,7 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             if basic_loop && haskey(pending,a)
                 navigation_family=pending[a].family
                 navigation_target=navigation_family=="home" ? home : isempty(food_targets) ? nothing : first(food_targets)
+                haskey(plan,"food_stride") && (navigation_target=arrival_food)
                 if get(pending[a],:cue_forecast,nothing)===nothing
                     pending[a]=merge(pending[a],(movement_forecast=navigation_forecast(plan,moves[a],navigation_target,navigation_family),))
                 end
@@ -2259,6 +2275,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 w.positions[a]=(p[1]+s*d,p[2]+c*d);distance[a]+=d
                 if haskey(plan,"entry_stride")
                     configured_entry_result!(configured_house_state!(mb_maps[a]),house_by_actor[a],w.positions[a],now,delta,status,q)
+                elseif haskey(plan,"food_stride")
+                    configured_food_stride_result!(mb_maps[a]["goal_arrival"]["food"],now,w.positions[a].-p,status,delta)
                 end
             elseif action=="discard_food"
                 disposal_home=food_store_access(house_stores,a,p,hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25)
