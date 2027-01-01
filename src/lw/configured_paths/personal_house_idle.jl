@@ -57,6 +57,7 @@ configured_house_state()=D("mode"=>"active","day"=>-1,"demand"=>0.,
 configured_house_state!(map)=get!(configured_house_state,map,"configured_house")
 function configured_house_transition!(state,mode,reason,now)
     state["mode"]==mode && return
+    haskey(state,"entry_route") && configured_close_entry!(state,"interrupted",reason)
     push!(state["records"],D("us"=>now,"from"=>state["mode"],"to"=>mode,"reason"=>reason))
     length(state["records"])>HOUSE_IDLE_RULES.records && popfirst!(state["records"])
     state["mode"]=mode
@@ -114,9 +115,15 @@ function configured_house_plan!(state,house,position,yaw,now,day_us,rows;
     sn,cs=sincosd(yaw);forward=dx*sn+dz*cs;right=dx*cs-dz*sn
     target=D("forward"=>forward,"right"=>right,"distance"=>distance)
     focus=entry_context!==nothing && distance-house.radius<=RHO_DEFAULT_CLEARANCE ?
-        configured_house_focus(entry_context,target,house.radius,position,yaw;house_id=get(house,:id,nothing)) : nothing
+        configured_house_focus(entry_context,target,house.radius,position,yaw;house_id=get(house,:id,nothing),route_state=state,now) : nothing
     opening=focus===nothing ? nothing : focus.choice
-    if opening===nothing
+    stride=focus===nothing ? nothing : get(focus,:stride,nothing)
+    if stride===nothing && haskey(state,"entry_route")
+        configured_close_entry!(state,"handed_off","left_local_approach")
+    end
+    if stride!==nothing
+        direction=argmin(abs.(ANGLES.-stride.angle))-1
+    elseif opening===nothing
         viable=filter(r->r["cost"]!==nothing && r["clear"],rows)
         isempty(viable) && return nothing
         row=viable[argmin([hypot(forward-cosd(ANGLES[parse(Int,r["ref"])+1]),right-sind(ANGLES[parse(Int,r["ref"])+1])) for r in viable])]
@@ -137,7 +144,11 @@ function configured_house_plan!(state,house,position,yaw,now,day_us,rows;
         if focus.recall!==nothing
             plan["entry_focus"]=merge(plan["entry_focus"],(recall=focus.recall,))
         end
-        if opening!==nothing
+        if stride!==nothing
+            plan["entry_stride"]=stride
+            plan["approach_angle"]=stride.angle
+            plan["approach_span"]=stride.span
+        elseif opening!==nothing
             plan["approach_angle"]=opening.candidate.angle
             plan["approach_span"]=RDLBody.BODY_ACTION.walk_distance*(1-entry_context.world.bodies[entry_context.actor].damage)
         end

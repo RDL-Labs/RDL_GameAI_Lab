@@ -7,10 +7,12 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [switch]$CheckOnly,
     [switch]$HouseStores,
-    [string]$EntryReference
+    [string]$EntryReference,
+    [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
 if ($HouseStores -and $CheckOnly) { throw 'Choose either HouseStores or CheckOnly' }
+if ($EntryRoute -and -not $EntryReference) { throw 'EntryRoute requires the loaded EntryReference' }
 if ($EntryReference) {
     if ($HouseStores -or $CheckOnly) { throw 'Run EntryReference separately' }
     $referencePath = (Resolve-Path -LiteralPath $EntryReference).Path
@@ -44,6 +46,8 @@ try {
             & $juliaPath @jlFlags "$scriptPath/godot_checks.jl" $dir
         } elseif ($HouseStores) {
             & $juliaPath @jlFlags "$scriptPath/house_stores.jl" $inputPath $dir
+        } elseif ($EntryRoute) {
+            & $juliaPath @jlFlags "$scriptPath/house_route.jl" $inputPath $dir $referencePath
         } elseif ($EntryReference) {
             & $juliaPath @jlFlags "$scriptPath/house_entry_audit.jl" $inputPath $dir $referencePath
         } else {

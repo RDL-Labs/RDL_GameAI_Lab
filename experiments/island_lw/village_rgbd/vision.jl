@@ -192,7 +192,13 @@ function estimate_patch!(c)
     c.f*=scale
 end
 
-function decode(images)
+# Only the local approach trial requests a floor layer. Keep projected
+# samples in the owner's right/forward frame, with no instance identifiers.
+function approach_surface()
+    (;floor=NTuple{2,Float64}[],low=NTuple{2,Float64}[],upper=NTuple{2,Float64}[])
+end
+
+function decode(images;surface_probe=nothing)
     width=size(images[1].depth,2)
     clusters=Cluster[]
     rays=fill(Inf,73)
@@ -219,6 +225,14 @@ function decode(images)
             bin=round(Int,ang/2.5)+37
             sampled[bin]=true
             ground=abs(h)<.005 && c in (GRASS,BARE,WORN,WATER)
+            if surface_probe!==nothing && d<=4.8
+                if ground
+                    push!(c==WATER ? surface_probe.low : surface_probe.floor,(r,f))
+                elseif STEP_OVER<h<HEAD && appearance(c,h)==0
+                    # A canopy alone is weaker evidence of a ground obstacle.
+                    push!(h<=EYE/2 ? surface_probe.low : surface_probe.upper,(r,f))
+                end
+            end
             if ground
                 if d<=4.8
                     j=round(Int,ang/45)+3

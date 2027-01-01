@@ -13,6 +13,7 @@ const READ_NS=Ref(UInt64(0))
 const FOCUS=Ref(0)
 const PIXELS=Ref(0)
 const BACKEND=Ref{Any}(nothing)
+const ENTRY_SURFACE_ENABLED=Ref{Union{Nothing,Function}}(nothing)
 prepare!(::Nothing,ids,people,yaw,widths)=nothing
 
 function reset!(enabled,backend=nothing)
@@ -46,13 +47,15 @@ function capture_batch!(backend,ids,w,yaw,food,stock,dry,wear,now)
         images=render(MESH[],PLANTS[],stock,w.positions,a,p,heading,width,dry,wear,backend,index)
         tick=time_ns()
         CAMERA_NS[]+=tick-start
-        obs=decode(images)
+        enabled=ENTRY_SURFACE_ENABLED[]
+        surface=enabled!==nothing && enabled(a,now) ? approach_surface() : nothing
+        obs=decode(images;surface_probe=surface)
         delta=p.-get(PREVIOUS,a,p)
         PREVIOUS[a]=p
         isdefined(Main,:walk_camera!) && Main.walk_camera!(a,now,images,obs,delta,heading)
         isdefined(Main,:acorn_capture!) && Main.acorn_capture!(a,images,obs,delta,heading)
         cues=edibles!(get!(Tracks,TRACKS,a),obs,delta,heading)
-        CURRENT[a]=(;obs,cues...)
+        CURRENT[a]=(;obs,cues...,surface)
         t=now÷1_000_000
         if t==0 || (!isempty(cues.visible) && !haskey(SNAPSHOTS,"food_"*a))
             SNAPSHOTS[(t==0 ? "start_" : "food_")*a]=(;a,t,images)
@@ -75,7 +78,11 @@ end
 
 function focus(a,source)
     FOCUS[]+=1
-    lateral(CURRENT[a].obs,source;fine=true)
+    frame=CURRENT[a]
+    view=lateral(frame.obs,source;fine=true)
+    surface=get(frame,:surface,nothing)
+    surface===nothing || (view["approach_surface"]=surface)
+    view
 end
 
 # World action resolver. Aim at the visible estimate the actor selected.

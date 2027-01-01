@@ -51,7 +51,7 @@ function configured_entry_recall!(memory,depth_view,target,yaw)
     (;angle=predicted_angle,distance,H,weight,passages)
 end
 
-function configured_house_focus(context,target,radius,position,yaw;house_id=nothing)
+function configured_house_focus(context,target,radius,position,yaw;house_id=nothing,route_state=nothing,now=nothing)
     (;world,actor,ground,resistance,objects,window,source,illumination,lighting)=context
     view=lateral_obstacles(objects,position,yaw,source;illumination,lighting,
         circles=window===nothing ? lateral_circles(objects) : window.lateral,angles=HOUSE_ENTRY_ANGLES)
@@ -62,6 +62,12 @@ function configured_house_focus(context,target,radius,position,yaw;house_id=noth
     body=world.bodies[actor]
     span=RDLBody.BODY_ACTION.walk_distance*(1-body.damage)
     span>0 || return (;view,choice=nothing,count=length(candidates),recall)
+    surface=pop!(view,"approach_surface",nothing)
+    if surface!==nothing && familiar && route_state!==nothing && body_mobility(body)>0
+        stride=configured_entry_route!(route_state,house_id,target,yaw,memory,recall,
+            surface,span*body_mobility(body),world.inventory[actor],now,radius*HOUSE_IDLE_RULES.arrival_fraction)
+        stride===nothing || return (;view,choice=nothing,count=length(candidates),recall,stride)
+    end
     # Only the proposed stride is tested in the world. Do not look through
     # the opening for a collision-free path to the hidden interior.
     choice=relational_best(candidates) do c

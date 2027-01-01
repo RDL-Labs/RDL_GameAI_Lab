@@ -26,6 +26,8 @@ include(joinpath(@__DIR__, "../configured_paths/daily_delivery.jl"))
 include(joinpath(@__DIR__, "../configured_paths/post_return_idle.jl"))
 include(joinpath(@__DIR__, "../configured_paths/personal_house_idle.jl"))
 include(joinpath(@__DIR__, "../configured_paths/house_entry.jl"))
+include(joinpath(@__DIR__, "../decision/approach_route.jl"))
+include(joinpath(@__DIR__, "../configured_paths/house_route.jl"))
 include(joinpath(@__DIR__, "../configured_paths/house_lesson.jl"))
 include(joinpath(@__DIR__, "../perception/entry_depth.jl"))
 include(joinpath(@__DIR__, "../configured_paths/symbol_meeting.jl"))
@@ -2105,8 +2107,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
             if haskey(plan,"house_target")
                 house_target=plan["house_target"]
-                if haskey(plan,"entry_focus") && plan["entry_focus"].opening!==nothing
-                    # A sampled opening already has a stride-checked heading.
+                if haskey(plan,"entry_stride") || (haskey(plan,"entry_focus") && plan["entry_focus"].opening!==nothing)
+                    # A local route or sampled opening supplies its own heading.
                     # Keep peer steering and the normal execution checks downstream.
                     observed=ground_models[a]["structures"]["observation"]
                     plan["rho_profile"]=observed["rho"]
@@ -2255,6 +2257,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                 end
                 d=min(d,get(plan,"approach_span",d))
                 w.positions[a]=(p[1]+s*d,p[2]+c*d);distance[a]+=d
+                if haskey(plan,"entry_stride")
+                    configured_entry_result!(configured_house_state!(mb_maps[a]),house_by_actor[a],w.positions[a],now,delta,status,q)
+                end
             elseif action=="discard_food"
                 disposal_home=food_store_access(house_stores,a,p,hypot(p[1]-spec.home[1],p[2]-spec.home[2])<=1.25)
                 status=mb_simulation ? food_discard_observed!(mb_maps[a],foods,w,cargo,stores,facilities,a,plan["food_kind"],plan["food_quality"],disposal_home,shared_stores,op,now,clock.day_us) :

@@ -145,6 +145,34 @@ Julia 1.13.1、1スレッド、Godot 4.7.2、Intel Arc 140V。上の順で試行
 ./godot/four-houses/compare.ps1 @trial -Output outputs/village-godot/new-entry-b -EntryReference outputs/village-godot/new-stores/loaded.json
 ```
 
+<a id="entry-route"></a>
+## 玄関までの経路を歩き出す前に見積もる
+
+**Bはどちらの場面でも木と切り株の間を通り、玄関正面に回って自宅に果実を2個納めた。**
+[直前の調査](#entry-b)と同じ果実3個・4人・600秒の条件を3回初期化した。うち2回はBだけ、指定秒の観測から有効にした別々の試行。秒は行動終了時点を示す。[計画と実測の座標、H、入庫記録](../../experiments/island_lw/village_rgbd/house_route_result.json)。
+
+| 変更を有効にした時点 | 最初の一歩（右） | 玄関正面 | 戸口通過 | 自宅倉庫 | 歩行阻止 |
+|---|---:|---:|---:|---|---:|
+| 無効、600秒間従来どおり | 27秒に12.5°、126秒に42.5° | 未確認 | なし | 0のまま | 全体で476回 |
+| 27秒目 | 24.1° | 29秒 | 31秒 | 32秒に0 → 2 | 27秒以降0回 |
+| 126秒目 | 54.7° | 129秒 | 131秒 | 132秒に0 → 2 | 126秒以降0回 |
+
+![青がBの実際の軌跡。従来の赤い破線より木の側へ膨らみ、緑の点で玄関に正対した](route-b.png)
+
+**本人が使う情報**　教官との研修で覚えた家の中心から入口への変位と、本人の[画像と深度](../../experiments/island_lw/village_rgbd/vision.jl)から得た4.8 LW以内の足元・低い障害物・上方の面。通れるかは[身体幅を含む線分ごと](../../src/lw/decision/approach_route.jl)に見積もる。行き先までの途中に左右の候補を置き、距離、歩数と荷重、狭さ、上方の障害、足元の未観測分を合わせて経路全体で比べる。記憶した開口と室内への最後の区間も検査する。連結できない場合は従来の一歩選択に戻る。
+
+**継続と再考**　29・129秒目に入口の見え方と記憶のずれがH=1になった。どちらも一歩ごとの到達位置は見込みどおりで、経路のHは0を維持した。各試行で作った経路は1本、所要見込みの5歩・6歩で入室した。新たに低い障害が見えたり、実際の移動と見込みの差が余白を超えたりすれば経路を見直す。経路のHが上がるほど左右を広く探す。対人回避、実際の衝突判定、倉庫への入庫は従来の処理に従う。
+
+**事後照合**　接触解決後の位置で、Bは戸口から外へ0.532、0.531 LWの軸上に到達。左右の壁端（`house:B:4` と `house:B:38`）を結ぶ線を外から内へ横切った際、体半径を引いた横の余裕は両方とも0.079 LW。壁端の座標と物体IDは事後検査だけに使用した。[試験](../../experiments/island_lw/village_rgbd/house_route.jl)で入力・地形・メッシュのハッシュと研修を照合し、4人の行動記録・接触解決後の軌跡・帰宅記録は変更前の26秒間／125秒間、切替時点の位置とBの玄関照合も一致した。無効時は600秒分に加えて入庫・保管も一致。全内部状態と乱数状態は未比較。
+
+**暫定固定と適用範囲**　[玄関での設定](../../src/lw/configured_paths/house_route.jl)は既定OFF。通常LWでは無効。`-EntryRoute` でBの入口記憶と観測が使えるとき、手前一歩で入口の軸に合わせる経路を一歩選択に優先する。目の高さで開口が見えても足元に障害がある場合の回り込みを検証するためで、両試行で発動した。整列距離、見通せない区間の費用、位置の余白は暫定値。今後は本人の通過経験で更新したい。時刻の指定は比較のため。Bが整列の仕方を自力で学んだことや他の配置でも成功することは未検証。
+
+```powershell
+# 上の -HouseStores の loaded.json を残し、新しいフォルダーで実行する。
+./godot/four-houses/compare.ps1 @trial -Output outputs/village-godot/new-route -EntryReference outputs/village-godot/new-stores/loaded.json -EntryRoute
+& $trial.Julia --startup-file=no --threads=1,0 --project=. -O1 experiments/island_lw/village_rgbd/house_route_checks.jl $trial.Source
+```
+
 ## 地図を広げた場合の視覚処理
 
 基準 `c4d5faf4`。[同一視点での計測](../../experiments/island_lw/village_rgbd/godot_scale.jl)と[全測定値](../../experiments/island_lw/village_rgbd/godot_scale_result.json)。192 LW四方まで外周を広げても、この地形では時間差は反復のばらつきに収まった。別の村一つ分を画面外に置くと、Godotで約57％、OpenCLで約33％増えた。
