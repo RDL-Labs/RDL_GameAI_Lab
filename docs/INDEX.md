@@ -419,6 +419,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [RDL_GameAI NPC レイヤー別設計計画 v0.3](design/RDL_GameAI_NPC_レイヤー別設計計画.md)
 - [RDL_GameAI NPC レイヤリング Profile v0.1](design/RDL_GameAI_NPC_レイヤリング_Profile.md)
 - [Runtime全体接続の棚卸し — 2026-09-28](design/RDL_GameAI_Runtime_Integration_Audit_20260928.md)
+- [四軒村のGodotカメラと3D再生、OpenCLとの600秒比較](../godot/four-houses/README.md)
 - [RDL_GameAI — Runtime / p5 / Godot 実装ロードマップ](design/RDL_GameAI_Runtime_p5_Godot_実装ロードマップ.md)
 - [RDL_GameAI — コード抽象度・道具的関数階層 案](design/RDL_GameAI_コード抽象度・道具的関数階層_案.md)
 - [RDL用語と実装と可視化の対応設計](design/RDL_Implementation_Visualization_Mapping.md)
