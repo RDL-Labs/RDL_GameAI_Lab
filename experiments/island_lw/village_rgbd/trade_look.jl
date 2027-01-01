@@ -353,6 +353,7 @@ function read_walk(dir,start,source_sha,geometry_sha,mesh_sha)
         @assert (r.flames==0)==isnothing(r.first_us)==(r.associated==0)
         @assert r.associated>0 || isempty(r.surfaces)
     end
+    # Reconstruct each personal scene MB once from the observed walk cells.
     # Neither the pose nor the action diary is available to the new trial.
     Dict(r.actor=>(memory=Dict{UInt32,Tuple{ComplexF64,Float64}}(
         UInt32(p.rgb)=>(complex(p.right,p.forward),p.height) for p in r.surfaces),
@@ -383,7 +384,7 @@ function main(input,geometry_file,mesh_file,out,walkdir=@__DIR__)
     println((;home,cases,seed=PairSeed,seconds_limit=TrialTicks,stock="A 8 grilled fish, B 8 fruit",
         opportunity="A, tick 0",names=true,meeting_name_calls=true,wait_scan=(true,false),open_stores=false,actors=PairIds,
         require_home=(true,false),focus="plus 5 with place memory and gaze",collision="spacious",images="raised RGB-D CPU",panels=PairEyes.PANEL,width=last(PairEyes.WIDTHS),
-        place="no memory / walk from doors / walk from input. Local scenery without a flame gives no centre distance",
+        place="no memory / walk from doors / walk from input. Grouped surface relations give no centre distance",
         name_check="independent of inferred place",optics=PLACE_OPTICS,
         exterior="twice the subjective radius, 8 directions x facing inward/outward, clear positions only"))
     trials=NamedTuple[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan,require_home)

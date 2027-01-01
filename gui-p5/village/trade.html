@@ -101,10 +101,10 @@ header .bar{flex-wrap:wrap}
 </div>
 <footer><span>距離はLW内の単位</span><span>首の角度は身体の正面が0°</span><span>判定と角度は毎秒の観測時点</span></footer>
 <details><summary>この再生で分かること</summary>
-<p id="visitInfo" hidden>「周辺」は初日に歩いた場所で覚えた木や建物などと、位置関係が合った色数です。「拠点らしさ」は見覚えのある景色の近さ、「確かさ」は照合の裏付けを表します。どちらも0〜1の目安です。村内と分かっても、中心までの距離が分からない場合があります。</p>
+<p id="visitInfo" hidden>「周辺」の群数は、色や奥行きからひとまとまりに見えた部分の数です。組数は、そのうち初日の記憶と向きや間隔が合ったペアの数です。１群が木１本と一致するとは限りません。「拠点らしさ」は見覚えのある景色の近さ、「確かさ」は照合の裏付けを表します。どちらも0〜1の目安です。村内と分かっても、中心までの距離が分からない場合があります。</p>
 <p id="comparison" hidden>条件を切り替えると同じ配置・時刻で比較できます。「追視」は直前の画像を頼りに首を向け直す動作。「拠点を記憶」は自分の移動を加味して拠点内にいると見込んだ状態です。</p>
 <p>Aは焼き魚8個、Bは果実8個を持ち、開始時にAだけが呼びかけられます。試験は最長12秒。受け渡し圏は二人の位置・距離・遮蔽・聴覚で決まります。</p>
-<p>目線の映像は観測の間を補間した再描画です。判断には左右の広角画像を使います。認識用の服色はAが青、Bが緑。相手が画角外にいて、相手を消しても検出が残るときは「誤認」と表示します。</p>
+<p>目線の映像は観測の間を補間した再描画です。判断には左右の広角画像を使います。認識用の服色はAが青、Bが緑。相手が画角外にいて、相手を消しても検出が残るときは「人物を誤認」と表示します。</p>
 <p>拠点の視認は炎の画像から中心まで1.25以内と判断できたかを示します。従来の見回しは取引待ちでほかに動作がないときの60°の回転です。</p>
 </details>
 </main>
@@ -179,7 +179,7 @@ header .bar{flex-wrap:wrap}
       const p=f.people[i],tag=el(i?'b':'a'),peer=labels[1-i];
       const falseHit=p.persists&&!p.in_front;
       tag.className=falseHit?'miss':'';
-      tag.textContent=falseHit?'誤認'+(p.seen?'　ずれ'+Math.round(Math.abs(p.error_deg))+'°':''):
+      tag.textContent=falseHit?'人物を誤認'+(p.seen?'　ずれ'+Math.round(Math.abs(p.error_deg))+'°':''):
         p.visible?(p.tracking?peer+' を再検出':p.seen?peer+' を注視':peer+' を検出'):
         p.tracking?'追視・未確認':peer+' は未検出';
       section.querySelector('b').textContent=trial.focus && p.method==='camp_trade_wait' ?
@@ -191,8 +191,11 @@ header .bar{flex-wrap:wrap}
         if(place.flame!=null)cues.push('炎 '+place.flame.toFixed(2));
         if(place.previous!=null)cues.push('移動から '+place.previous.toFixed(2));
         if(place.scene!=null)cues.push('中心の景色 '+place.scene.toFixed(2)+'（'+place.matched+'色）');
-        if(place.area)cues.push('周辺 '+place.area.colors.length+'色　拠点らしさ '+place.area.familiarity.toFixed(2)+
-          '　確かさ '+place.area.certainty.toFixed(2));
+        if(place.area){
+          const a=place.area;
+          const layout=a.groups?a.groups.length+'群・'+a.relations+'組・':'';
+          cues.push('周辺 '+layout+a.colors.length+'色　拠点らしさ '+a.familiarity.toFixed(2)+'　確かさ '+a.certainty.toFixed(2));
+        }
         placeRows[i].querySelector('b').textContent=labels[i]+'　'+placeNames[place.state]+
           (place.distance==null?'　中心距離不明':'　中心まで約 '+place.distance.toFixed(2));
         placeRows[i].querySelector('span').textContent=cues.join('　／　')||'場所の手掛かりなし';

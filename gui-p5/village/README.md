@@ -12,7 +12,7 @@
 node gui-p5/village/bundle-trade.cjs experiments/island_lw/village_rgbd/trade_result.json outputs/village-trade/replay.html
 ```
 
-俯瞰・A・Bの三画面を同時に再生する。「背中合わせ」の0秒で「初日散策・各自の玄関から」「初日散策・集合位置から」「散策の記憶なし」を切り替える。玄関からの散策でも2人とも周辺の景色から村内と判断するが、中心までの距離は不明。集合位置からの散策では距離も推定できる。主観画面は注視方向の再描画。[照合した木や岩と村外の対照](../../experiments/island_lw/village_rgbd/README.md#trade-place)も参照。
+俯瞰・A・Bの三画面を同時に再生する。「背中合わせ」の0秒で「初日散策・各自の玄関から」「初日散策・集合位置から」「散策の記憶なし」を切り替える。玄関からの散策でも2人とも村内と判断するが、中心までの距離は不明。「周辺」の群数は画像から推定したまとまりの数、組数は記憶と向きや間隔が合うペアの数。主観画面は注視方向の再描画。[位置関係の照合と村外の対照](../../experiments/island_lw/village_rgbd/README.md#trade-place)も参照。
 
 <a id="pov"></a>
 ## 住人の目線で村を見る

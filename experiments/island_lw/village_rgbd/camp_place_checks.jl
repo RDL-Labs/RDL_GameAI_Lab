@@ -28,6 +28,36 @@ function check_place(world,home,mesh,memories,trials)
         @test nearby.familiarity>fringe.familiarity
         @test nearby.certainty>fewer.certainty
         @test length(nearby.colors)==3
+        @test length(nearby.groups)==3 && nearby.relations==3
+        # One connected crown spans more than the orientation baseline.
+        # Even if its two ends can supply a rotation, it cannot be a scene.
+        crown=[patch(0x0030815c+UInt32(k),k*PLACE_OPTICS.spread,0.,20) for k in 0:4]
+        lone=place_layout(crown)
+        @test length(lone.centers)==1
+        @test !isnothing(place_recall(lone.compact,lone.compact))
+        @test isnothing(place_area(lone,lone))
+        @test isnothing(place_area(lone,place_layout(crown[[1,5]])))
+        # Two similar trees, a stone and a wall. No object IDs in the input.
+        scene=[patch(0x00955631,-3.,0.,40),patch(0x00955631,3.,0.,40),
+               patch(0x0098644c,-2.,3.,40),patch(0x00613829,2.,4.,40)]
+        layout=place_layout(scene)
+        full=place_area(layout,place_layout(scene))
+        @test length(full.groups)==4 && full.relations==6
+        @test length(full.colors)==3
+        turned=[patch(p.rgb,2-p.forward,3+p.right,1) for p in reverse(scene)]
+        rotated=place_area(layout,place_layout(turned))
+        @test length(rotated.groups)==4 && rotated.relations==6
+        without_tree=place_area(layout,place_layout(scene[2:end]))
+        @test length(without_tree.groups)==3 && without_tree.relations==3
+        @test 0<without_tree.certainty<full.certainty
+        # Hide part of one object: the relation is measured from common surfaces.
+        wider=place_layout(vcat(scene,[patch(0x00714025,2.6,4.,40)]))
+        @test place_area(wider,place_layout(scene)).certainty≈full.certainty
+        rearranged=copy(scene)
+        rearranged[3]=patch(scene[3].rgb,2.,4.,1)
+        rearranged[4]=patch(scene[4].rgb,-2.,3.,1)
+        changed=place_area(layout,place_layout(rearranged))
+        @test changed===nothing || changed.certainty<full.certainty
         @test isnothing(place_area(familiar,place_layout([first(grove(0.,1))])))
         repeated=place_layout([patch(0x00955631,k,0.,10) for k in (-3.,3.)])
         @test length(only(values(repeated.pieces)))==2
@@ -150,7 +180,10 @@ function check_place(world,home,mesh,memories,trials)
                 if get(place,:area,nothing)!==nothing
                     area=place.area
                     @test 0<area.certainty<1 && 0<area.familiarity<=1
-                    @test length(area.colors)>=2 && allunique(area.colors)
+                    @test !isempty(area.colors) && allunique(area.colors)
+                    @test length(area.groups)>=2 && allunique(area.groups)
+                    @test 1<=area.relations<=binomial(length(area.groups),2)
+                    @test all(k->checkbounds(Bool,memories[trial.place_mode][id].neighborhood.centers,k),area.groups)
                     @test all(rgb->haskey(memories[trial.place_mode][id].neighborhood.pieces,rgb),area.colors)
                 end
                 @test p.action!="walk" || place.state=="inside"

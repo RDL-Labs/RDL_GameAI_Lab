@@ -453,7 +453,7 @@ Julia移行、LW・Luanti・Godot等の境界、レイヤー構成と将来の�
 - [Cが足元のドングリを拾えなかった理由、画像の推定距離と採取判定の照合](../experiments/island_lw/village_rgbd/README.md#c-harvest)
 - [教官のドングリ採取を観察したCが、別の木へ近づいて足元を見て拾う局所試験](../experiments/island_lw/village_rgbd/README.md#acorn-lesson)
 - [四軒村の4人がドングリ採取を学んだ後の1日。GPUでの足元観測と生活中の採取・帰還・入庫](../experiments/island_lw/village_rgbd/README.md#acorn-day)
-- [四軒村で木や岩を含む景色から村の内外を判断する。玄関からの初日散策、取引5配置、村外での誤認、木と岩を除いた対照](../experiments/island_lw/village_rgbd/README.md#trade-place)
+- [四軒村で木・岩・家の位置関係をひとまとまりのMBとして照合する。初日散策の記憶、取引5配置、村外32視点と一部を隠した対照](../experiments/island_lw/village_rgbd/README.md#trade-place)
 - [四軒村を住人の目線で見る。正面と足元の切り替え](../gui-p5/village/README.md#pov)
 - [四軒村のGPU試行を実行中に観察する。発見時の吹き出しと行動記録の照合](../gui-p5/village/README.md#live)
 - [四軒村の記録を3Dで見る。採取・荷下ろしの動作と、在宅・就寝時の窓明かり](../gui-p5/village/README.md#harvest)
