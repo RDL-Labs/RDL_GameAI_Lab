@@ -2,7 +2,10 @@
 
 ## 四軒村の取引と視線の局所比較
 
-[景色と移動からの村の内外](../../experiments/island_lw/village_rgbd/README.md#trade-place)は四軒村の取引局所試験だけで使用。`place_mode` 未指定なら従来方式、`new` は事前経験なし、`visited` は実験用の事前見学あり。見学では位置を中心から (0, −1) LW、向きを0°と180°に暫定固定し、姿勢を引き継がず照合を調べる。取引中の景色は正面のみ。見学は将来、実際の生活中の観測に置き換える。
+[景色と移動からの村の内外](../../experiments/island_lw/village_rgbd/README.md#trade-place)は四軒村の取引局所試験だけで使用。`place_mode` 未指定は従来の比較条件、`new` は景色の記憶なし、`walk` は元の集合位置、`doors` は各自の玄関からの初日散策。固定2方向の事前見学 `visited` は撤去。旧記録の再生に限り対応する。
+
+- [散策記録](../../experiments/island_lw/village_rgbd/trade_walk.jl)は `home_observation=on`、seed 20261009。[既存の初日研修](../../src/lw/configured_paths/home_observation.jl)の4区間を1周分記録するため、`WALK_SECONDS=4×240` 秒。既存の移動と見回しは暫定固定で、記録時間は記憶の期限に使わない。通常の四軒村の既定開始位置は玄関のまま。
+- 本人の正面のRGB-Dから[炎を認識](../../experiments/island_lw/village_rgbd/channels.jl)できるのは推定距離6 LW以内。初認後、炎を見失っても自己移動と旋回で相対位置を更新して景色と結び付ける。取引開始時は色ごとの相対位置・高さだけを引き継ぐ。別の基準点を学べるようになった段階で炎への依存を再検討する。
 
 - [PLACE_OPTICS](../../experiments/island_lw/village_rgbd/camp_place.jl) の `village=8` LW は視覚の近距離帯から仮定した本人の村の広さ。世界の村判定とは独立。中心付近の判断は既存の `CAMP_TRADE_NEAR` 以下。`range=12` LW 以下、`surface_min=0.10` LW より高い画素が対象。色と奥行きから局所的な面を拾うための仮値で、炎・服などと認識した画素は除く。
 - 同色 `min_pixels=3` 画素以上、位置の二乗平均平方根の広がりが `spread=0.75` LW 以下。2色の中心間隔が広がりの2倍を超える組で向きを合わせ、位置と高さの残差が広がり以上の色は支持0とする。内側と外側の支持をそれぞれ推定誤差の幅の二乗の逆数で重み付けする。景色の幅は広がりを支持合計の平方根で割った値。炎の位置と自己移動の幅は既存の [home_distance](../../src/lw/perception/home_distance.jl) に従う。内外の支持差が未確定分以下なら不明。これらは照合の尺度であり、実測の正答確率ではない。

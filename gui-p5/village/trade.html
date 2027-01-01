@@ -67,7 +67,8 @@ header .bar{flex-wrap:wrap}
 <option value="fire">焚き火を挟む</option>
 </select>
 <select id="focus" aria-label="取引時の視線と拠点の認識" hidden>
-<option value="visited">景色と移動・見学あり</option><option value="new">景色と移動・見学なし</option>
+<option value="walk">初日散策・集合位置から</option><option value="doors">初日散策・各自の玄関から</option>
+<option value="new">散策の記憶なし</option><option value="visited">旧実験・固定見学</option>
 <option value="true">追視と拠点の記憶</option><option value="false">従来の条件</option>
 </select>
 <select id="gate" aria-label="取引判断に拠点の視認が必要か">
@@ -100,7 +101,7 @@ header .bar{flex-wrap:wrap}
 </div>
 <footer><span>距離はLW内の単位</span><span>首の角度は身体の正面が0°</span><span>判定と角度は毎秒の観測時点</span></footer>
 <details><summary>この再生で分かること</summary>
-<p id="visitInfo" hidden>「景色と移動」では、村の内外と焚き火までの推定距離を別々に表示します。「見学あり」では取引前に焚き火のそばで周囲の色と位置関係を覚えました。「景色」の数は、今の画像と記憶で位置関係が合う色のまとまりです。数値は各手掛かりから見積もった距離です。</p>
+<p id="visitInfo" hidden>村の内外と、焚き火までの推定距離を別々に表示します。初日散策で引き継ぐのは各自の景色の記憶だけです。「景色」の数は、今の画像と記憶で位置関係が合う色のまとまりです。背中合わせの開始時に、散策の出発地点を切り替えて比較できます。</p>
 <p id="comparison" hidden>条件を切り替えると同じ配置・時刻で比較できます。「追視」は直前の画像を頼りに首を向け直す動作。「拠点を記憶」は自分の移動を加味して拠点内にいると見込んだ状態です。</p>
 <p>Aは焼き魚8個、Bは果実8個を持ち、開始時にAだけが呼びかけられます。試験は最長12秒。受け渡し圏は二人の位置・距離・遮蔽・聴覚で決まります。</p>
 <p>目線の映像は観測の間を補間した再描画です。判断には左右の広角画像を使います。認識用の服色はAが青、Bが緑。相手が画角外にいて、相手を消しても検出が残るときは「誤認」と表示します。</p>
@@ -215,13 +216,14 @@ header .bar{flex-wrap:wrap}
     request=requestAnimationFrame(animate);
   }
   const hasFocus=tradeLog.trials.some(s=>s.focus===true);
-  const hasPlace=tradeLog.trials.some(s=>s.place_mode==='visited');
+  const placeModes=new Set(tradeLog.trials.map(s=>s.place_mode).filter(Boolean));
+  const hasPlace=placeModes.size>0;
   el('visitInfo').hidden=!hasPlace;
   for(const option of [...ui.focus.options]){
-    if(!hasPlace && ['new','visited'].includes(option.value))option.remove();
+    if(!['true','false'].includes(option.value) && !placeModes.has(option.value))option.remove();
   }
   ui.focus.hidden=el('comparison').hidden=!hasFocus;
-  ui.focus.value=hasPlace?'visited':String(hasFocus);
+  ui.focus.value=placeModes.has('walk')?'walk':placeModes.has('visited')?'visited':String(hasFocus);
   if(hasFocus){
     ui.scene.value=hasPlace?'away':'fire';
     ui.scan.value='true';

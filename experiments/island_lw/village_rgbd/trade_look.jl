@@ -1,5 +1,5 @@
 # A/B encounter in the four-house geometry. No day scheduler, food search
-# or forced offer. The optional visit also uses the owner's RGB-D images.
+# or forced offer. Only personal scene features survive the first-day walk.
 using JSON3, SHA, Test
 include("../four_actors.jl")
 include("camera.jl")
@@ -118,7 +118,7 @@ function pair_capture(mesh,f,a,now,focus,owner)
         peer===nothing || push!(sight["peers"],peer)
     end
     home_seen=camp!==nothing && camp["distance"]<=LW.CAMP_TRADE_NEAR
-    place=owner===nothing ? nothing : place_observe!(owner,camp,place_patches(((images,0.),)))
+    place=owner===nothing ? nothing : place_observe!(owner,camp,place_patches(images))
     home_held=focus && owner===nothing && LW.camp_trade_place!(states[a],camp) && !home_seen
     (;obs,sight,rows=move["energy"]["rows"],camp,home_seen,home_held,tracking,camera_neck,look,place)
 end
@@ -341,23 +341,34 @@ function check_pair(trial)
     end
 end
 
-# 暫定固定。局所の見学あり条件だけ、取引前に一か所から正面と背面を撮る。
-# 位置と向きは描画専用。行動中の位置・向き・経路・会合状態は引き継がない。
-# 将来は各人の拠点見学で同時観測した景色に置換する。
-function pair_visit(world,mesh,home,id)
-    w=deepcopy(world.w)
-    w.positions[id]=home.+(0.,-1.)
-    shot=yaw->pair_picture(mesh,(;w,yaw=Dict(id=>yaw)),id,0)
-    place_learn(shot(0.),shot(180.))
+function read_walk(dir,start,source_sha,geometry_sha,mesh_sha)
+    walk=JSON3.read(read(joinpath(dir,"walk-"*start*".json")))
+    @assert (walk.start,walk.source_sha,walk.geometry_sha,walk.mesh_sha)==(start,source_sha,geometry_sha,mesh_sha)
+    @assert Tuple(r.actor for r in walk.residents)==Tuple(LW.IDS)
+    for r in walk.residents
+        @assert sum(values(r.actions))==walk.seconds
+        @assert any(k->startswith(String(k),"configured_observation/"),keys(r.actions))
+        @assert 0<=r.flames<=r.associated<=r.views<=walk.seconds
+        @assert (r.flames==0)==isnothing(r.first_us)==(r.associated==0)
+        @assert r.associated>0 || isempty(r.surfaces)
+    end
+    # Neither the pose nor the action diary is available to the new trial.
+    Dict(r.actor=>Dict{UInt32,Tuple{ComplexF64,Float64}}(
+        UInt32(p.rgb)=>(complex(p.right,p.forward),p.height) for p in r.surfaces)
+        for r in walk.residents if r.actor in PairIds)
 end
 
 include("camp_place_checks.jl")
 
-function main(input,geometry_file,mesh_file,out)
+function main(input,geometry_file,mesh_file,out,walkdir=@__DIR__)
     base=JSON3.read(read(input))
     geometry=JSON3.read(read(geometry_file))
     geometry_sha=bytes2hex(open(sha256,geometry_file))
-    @assert split(read(mesh_file*".geometry",String))==[geometry_sha,bytes2hex(open(sha256,mesh_file))]
+    mesh_sha=bytes2hex(open(sha256,mesh_file))
+    @assert split(read(mesh_file*".geometry",String))==[geometry_sha,mesh_sha]
+    source_sha=bytes2hex(open(sha256,input))
+    memories=Dict(mode=>read_walk(walkdir,start,source_sha,geometry_sha,mesh_sha)
+        for (mode,start) in (("walk","input"),("doors","doors")))
     mesh=RGBDCamera.load_mesh(mesh_file)
     roster=JSON3.read(read(joinpath(@__DIR__,"../../trade_living/call_input.json"))).scene.peer_identity_roster
     world=pair_world(NamedTuple(base.scene),geometry)
@@ -371,16 +382,15 @@ function main(input,geometry_file,mesh_file,out)
     println((;home,cases,seed=PairSeed,seconds_limit=TrialTicks,stock="A 8 grilled fish, B 8 fruit",
         opportunity="A, tick 0",names=true,meeting_name_calls=true,wait_scan=(true,false),open_stores=false,actors=PairIds,
         require_home=(true,false),focus="plus 5 with place memory and gaze",collision="spacious",images="raised RGB-D CPU",panels=PairEyes.PANEL,width=last(PairEyes.WIDTHS),
-        place="without / with pre-trade visit at (0,-1) facing 0 and 180, no retained pose",
+        place="no memory / first day from doors / first day from input, no retained pose",
         name_check="independent of inferred place",optics=PLACE_OPTICS,
         exterior="twice the subjective radius, 8 directions x facing inward/outward, clear positions only"))
     trials=NamedTuple[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan,require_home)
         for require_home in (true,false) for wait_scan in (true,false) for case in cases]
     append!(trials,[pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan=false,focus=true) for case in cases])
-    memories=Dict(id=>pair_visit(world,mesh,home,id) for id in PairIds)
-    for place_mode in ("new","visited"),case in cases
+    for place_mode in ("new","doors","walk"),case in cases
         push!(trials,pair_trial(world,home,roster,mesh,case,base.clock.day_us;wait_scan=false,focus=true,
-            place_mode,memories=place_mode=="new" ? nothing : memories))
+            place_mode,memories=get(memories,place_mode,nothing)))
     end
     @testset "Trade poses, decision gates and transfers" begin
         foreach(check_pair,trials)
@@ -388,7 +398,7 @@ function main(input,geometry_file,mesh_file,out)
     controls=check_place(world,home,mesh,memories,trials)
     mkpath(out)
     write(joinpath(out,"trade.json"),JSON3.write((;geometry_sha,layout=geometry.layout,home,trials,controls)))
-    @assert length(trials)==length(cases)*7
+    @assert length(trials)==length(cases)*8
     for trial in trials
         last_tick=last(trial.frames)
         println(trial.name," place=",get(trial,:place_mode,"previous")," focus=",get(trial,:focus,false)," home=",trial.require_home," scan=",trial.wait_scan," t=",last_tick.t,

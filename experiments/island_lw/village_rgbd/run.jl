@@ -97,7 +97,7 @@ function live_probe(probe,io)
     (;probe...,live)
 end
 
-function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity)
+function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity,start="doors")
     VillageEyes.reset!(enabled,backend)
     isdefined(Main,:acorn_reset!) && acorn_reset!()
     dispatch_start=isnothing(backend) ? 0 : backend.dispatches
@@ -110,7 +110,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=id
     probe=probe_setup(vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us))
     GC.gc()
     timed=@timed trust_outing((;scene,base.clock,base.config),VILLAGE_SEED,VILLAGE_MODE,seconds;
-        observe_geometry=probe)
+        observe_geometry=probe,start)
     data=timed.value
     stats=(;seconds,enabled,time=timed.time,gc=timed.gctime,alloc=timed.bytes,
         compile=timed.compile_time,frames=length(VillageEyes.SAMPLES),

@@ -4,15 +4,24 @@ function check_place(world,home,mesh,memories,trials)
     controls=NamedTuple[]
     @testset "Personal place evidence and movement" begin
         id=first(PairIds)
-        memory=memories[id]
-        @test all(!isnothing,values(memories))
-        @test memory!==memories[last(PairIds)]
+        memory=memories["walk"][id]
+        for people in values(memories)
+            @test people[id]!==people[last(PairIds)]
+        end
         fresh()=(memory=memory,motion=LW.home_distance_state())
         blank=empty(memory)
         owner=fresh()
         @test place_observe!(owner,nothing,blank).record.state=="unknown"
-        one=Dict(first(memory))
-        @test place_recall(memory,one)===nothing
+        one=Dict(0x0000aa00=>(-3.0+0im,1.))
+        @test place_recall(one,one)===nothing
+        @test place_recall(blank,one)===nothing
+        # An earlier turn before the first flame cannot set the bearing.
+        learner=place_learner()
+        @test isnothing(place_learning_frame!(learner,0,nothing,0.,0.,30.))
+        a=place_learning_frame!(learner,1,TradeD("forward"=>2.,"right"=>0.),0.,0.,60.)
+        b=place_learning_frame!(learner,2,nothing,0.,1.,90.)
+        @test learner.first_us[]==1 && learner.motion["anchors"]==1
+        @test (2+1im-a.origin)*a.rotation≈(2im-b.origin)*b.rotation≈2-1im
         hearth=TradeD("forward"=>1.,"right"=>0.,"distance"=>1.)
         function sample(label,flame=nothing)
             estimate=place_observe!(owner,flame,blank).record
@@ -60,7 +69,7 @@ function check_place(world,home,mesh,memories,trials)
             @test hypot(dx,dz)>world.camp_radius
             for yaw in (angle,angle+180)
                 pic=pair_picture(mesh,(;w,yaw=Dict(id=>yaw)),id,0)
-                patches=place_patches(((pic.images,0.),))
+                patches=place_patches(pic.images)
                 flame=PairEyes.camp(pic.obs)
                 cold=place_observe!(fresh(),flame,patches).record
                 tracked=fresh()
@@ -70,16 +79,19 @@ function check_place(world,home,mesh,memories,trials)
                 push!(controls,(label="exterior",angle,yaw,cold,moved))
             end
         end
-        @test any(c->c.label=="exterior",controls)
+        exterior=filter(c->c.label=="exterior",controls)
+        @test !isempty(exterior)
+        @test all(c->c.cold.state!="inside" && c.moved.state=="outside",exterior)
         # At the initial back-to-back pose neither actor can rely on a
-        # current flame or a retained location from the observation visit.
+        # current flame or a retained location from the first day.
         for trial in trials
             hasproperty(trial,:place_mode) && trial.name=="away" || continue
-            for person in first(trial.frames).people[1:2]
+            for (id,person) in zip(PairIds,first(trial.frames).people)
                 @test person.place.flame===nothing && person.place.previous===nothing
-                if trial.place_mode=="visited"
+                if trial.place_mode=="walk" && !isempty(memories["walk"][id])
                     @test person.place.scene!==nothing && person.place.state=="inside"
-                else
+                    @test person.place.distance≈person.place.scene
+                elseif person.place.scene===nothing
                     @test person.place.state=="unknown"
                 end
             end
@@ -87,13 +99,15 @@ function check_place(world,home,mesh,memories,trials)
         for trial in trials
             hasproperty(trial,:place_mode) || continue
             @test trial.request===nothing || first(trial.frames).people[1].place.near
-            for frame in trial.frames,p in frame.people[1:2]
+            for frame in trial.frames,(id,p) in zip(PairIds,frame.people)
                 place=p.place
                 @test !place.near || (place.state=="inside" && place.distance<=LW.CAMP_TRADE_NEAR)
                 @test place.inside+place.outside<=1+eps()
                 @test !p.home_held
                 @test place.flame===nothing || place.previous===nothing
-                @test trial.place_mode=="visited" || place.scene===nothing
+                if trial.place_mode=="new" || isempty(memories[trial.place_mode][id])
+                    @test place.scene===nothing
+                end
                 @test p.action!="walk" || place.state=="inside"
                 @test place.scene===nothing || place.matched>=2
                 if place.flame===nothing && place.scene===nothing && place.previous===nothing

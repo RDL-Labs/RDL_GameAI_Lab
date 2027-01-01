@@ -48,7 +48,7 @@ function passage_observer(setting)
     (;observe,receipt=finish,events,reads)
 end
 
-function trust_outing(base,seed,mode,seconds;observe_geometry=nothing)
+function trust_outing(base,seed,mode,seconds;observe_geometry=nothing,start="doors")
     passage=passage_observer(configured_passage_outing(mode;enabled=true))
     contact=configured_body_contact(BODY_ACTION;enabled=true,pain=true)
     running=configured_running_pass(BODY_ACTION,nothing,1;enabled=true,relative=true)
@@ -56,7 +56,7 @@ function trust_outing(base,seed,mode,seconds;observe_geometry=nothing)
     state=outing[]=merge(contact_state(seed,contact),(;running,passage,
         avoidance=Dict(a=>avoidance_memory() for a in LW.IDS),tracks=Dict{Tuple{Int,String},Any}()))
     observe_geometry===nothing || (outing[]=merge(state,(;observe_geometry)))
-    trial=village_trial(base,"four_houses","doors",seed,seconds)
+    trial=village_trial(base,"four_houses",start,seed,seconds)
     for memory in values(state.avoidance)
         pending=memory.pending[]
         pending===nothing || close_avoidance!(memory,pending.trial["id"],:cutoff)

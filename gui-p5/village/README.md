@@ -12,7 +12,7 @@
 node gui-p5/village/bundle-trade.cjs experiments/island_lw/village_rgbd/trade_result.json outputs/village-trade/replay.html
 ```
 
-俯瞰・A・Bの三画面を同時に再生する。「背中合わせ」で「景色と移動・見学あり」と「見学なし」を比べると、炎が見えないときに景色から拠点を思い出せたかが分かる。両者が見積もった中心までの距離と、その根拠を毎秒表示する。「追視と拠点の記憶」と「従来の条件」も切り替えられる。「焚き火を挟む」の4秒目のBの首、6秒目の両者の拠点の記憶に注目。主観は注視方向の再描画。[局所試験の条件と限界](../../experiments/island_lw/village_rgbd/README.md#trade-place)も参照。
+俯瞰・A・Bの三画面を同時に再生する。まず「背中合わせ」の0秒で「初日散策・集合位置から」「初日散策・各自の玄関から」「散策の記憶なし」を切り替える。炎が見えないときも景色から村内と判断できたか、中心までの推定距離と根拠を比較できる。ほかに「追視と拠点の記憶」と「従来の条件」がある。主観画面は注視方向の再描画。[局所試験の条件と限界](../../experiments/island_lw/village_rgbd/README.md#trade-place)も参照。
 
 <a id="pov"></a>
 ## 住人の目線で村を見る

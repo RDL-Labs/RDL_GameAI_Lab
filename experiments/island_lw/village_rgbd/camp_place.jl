@@ -4,31 +4,51 @@
 # separate from the smaller area for considering an exchange.
 const PLACE_OPTICS=(village=8., range=12., surface_min=.10, min_pixels=3, spread=.75)
 
-function place_patches(exposures)
+const PlaceMoments=Dict{UInt32,Tuple{Int,ComplexF64,Float64,Float64}}
+
+# Retain a frame relative to the first observed flame and the observer's
+# heading at that instant. No absolute position, compass or other observer.
+place_learner()=(motion=LW.home_distance_state(),angle=Ref(0.),first_us=Ref{Union{Int,Nothing}}(nothing))
+
+function place_learning_frame!(learner,now,flame,right,forward,turn)
+    place_move!(learner,now,right,forward,turn)
+    LW.observe_home_distance!(learner.motion,flame)
+    learner.motion["known"] || return nothing
+    if isnothing(learner.first_us[])
+        learner.first_us[]=now
+    else
+        learner.angle[]+=turn
+    end
+    origin=complex(learner.motion["right"],learner.motion["forward"])
+    (;rotation=cispi(-learner.angle[]/180),origin)
+end
+
+function place_surfaces!(groups,images,rotation,origin)
     # Pool the colours of compact surfaces, not object IDs. The same material
     # spread over the whole forest is a poor reference. Exclude the detected
     # flame and clothing so they cannot count again as stationary landmarks.
-    groups=Dict{UInt32,Tuple{Int,ComplexF64,Float64,Float64}}()
-    for (images,turn) in exposures
-        rotation=cispi(-turn/180)
-        for (side,image) in enumerate(images)
-            optics=PairEyes.OPTICS[size(image.depth,2)][side]
-            for i in eachindex(image.depth)
-                depth=image.depth[i]
-                depth>0 || continue
-                x,y,z,angle,_=optics[i]
-                (side==1 ? -90<=angle<0 : 0<=angle<=90) || continue
-                height=PairEyes.EYE+y*depth
-                height>PLACE_OPTICS.surface_min || continue
-                point=complex(x,z)*depth*rotation
-                abs(point)<=PLACE_OPTICS.range || continue
-                rgb=image.rgb[i]
-                PairEyes.appearance(rgb,height)==0 || continue
-                n,total,up,squares=get(groups,rgb,(0,0.0im,0.,0.))
-                groups[rgb]=(n+1,total+point,up+height,squares+abs2(point)+height^2)
-            end
+    for (side,image) in enumerate(images)
+        optics=PairEyes.OPTICS[size(image.depth,2)][side]
+        for i in eachindex(image.depth)
+            depth=image.depth[i]
+            depth>0 || continue
+            x,y,z,angle,_=optics[i]
+            (side==1 ? -90<=angle<0 : 0<=angle<=90) || continue
+            height=PairEyes.EYE+y*depth
+            height>PLACE_OPTICS.surface_min || continue
+            observed=complex(x,z)*depth
+            abs(observed)<=PLACE_OPTICS.range || continue
+            point=(observed-origin)*rotation
+            rgb=image.rgb[i]
+            PairEyes.appearance(rgb,height)==0 || continue
+            n,total,up,squares=get(groups,rgb,(0,0.0im,0.,0.))
+            groups[rgb]=(n+1,total+point,up+height,squares+abs2(point)+height^2)
         end
     end
+    groups
+end
+
+function place_patches(groups::PlaceMoments)
     patches=Dict{UInt32,Tuple{ComplexF64,Float64}}()
     for (rgb,(n,total,up,squares)) in groups
         n>=PLACE_OPTICS.min_pixels || continue
@@ -38,17 +58,10 @@ function place_patches(exposures)
     patches
 end
 
-function place_learn(front,back)
-    flame=PairEyes.camp(front.obs)
-    flame===nothing && return nothing
-    # A second exposure after a half turn, without translation.
-    patches=place_patches(((front.images,0.),(back.images,180.)))
-    hearth=complex(flame["right"],flame["forward"])
-    Dict(rgb=>(point-hearth,h) for (rgb,(point,h)) in patches)
-end
+place_patches(images)=place_patches(place_surfaces!(PlaceMoments(),images,1.,0.0im))
 
 function place_recall(memory,visible)
-    memory===nothing && return nothing
+    (memory===nothing || isempty(memory)) && return nothing
     # Each separated pair proposes a rotation. Its support is the consistency
     # of ALL shared patches with a single offset, once per colour.
     scale=PLACE_OPTICS.spread

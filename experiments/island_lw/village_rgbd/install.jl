@@ -102,6 +102,10 @@ function install_village_rgbd!(root)
             end
 $anchor""")
     end
+    if isdefined(Main,:walk_actions!)
+        anchor="Main.village_frame!(sec,w,plans,social_views)"
+        swap(anchor,anchor*"\n        Main.walk_actions!(sec,plans)")
+    end
     if isdefined(Main,:ACORN_DAY) && Main.ACORN_DAY
         # Share the one recorded camera pose between archive and live feed.
         anchor="Main.village_frame!(sec,w,plans,social_views)"

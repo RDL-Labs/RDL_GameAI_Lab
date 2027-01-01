@@ -40,7 +40,7 @@ function village_trial(base,layout,start,seed,seconds)
         # entrance. Food in hand, no assigned route, gaze or social target.
         positions=[Tuple(scene.home).+p for p in ((-4.8,1.),(-2.,-4.5),(4.8,1.),(0.,4.2))]
         scene=merge(scene,(;positions,initial_inventory=fill(1,4)))
-    else
+    elseif start!="input"
         throw(ArgumentError("unknown village start"))
     end
     input=JSON3.read(JSON3.write((;scene,base.clock,config=merge(NamedTuple(base.config),(;seed,days=1)))))

@@ -1,0 +1,4 @@
+{"start":"doors","source_sha":"0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c","geometry_sha":"34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f","mesh_sha":"9af967c34befe9e3020fe6e8423e5aee68681e2e350aa823e6122e0a546de547","seed":20261009,"seconds":960,"residents":[{"actor":"npc_a","views":960,"flames":0,"first_us":null,"associated":0,"actions":{"configured_observation/walk":44,"configured_observation/scan":916},"surfaces":[]},
+{"actor":"npc_b","views":960,"flames":0,"first_us":null,"associated":0,"actions":{"configured_observation/walk":32,"configured_observation/scan":928},"surfaces":[]},
+{"actor":"npc_c","views":960,"flames":0,"first_us":null,"associated":0,"actions":{"configured_observation/walk":35,"configured_observation/scan":925},"surfaces":[]},
+{"actor":"npc_d","views":960,"flames":0,"first_us":null,"associated":0,"actions":{"configured_observation/walk":46,"configured_observation/scan":914},"surfaces":[]}]}
