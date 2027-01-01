@@ -2615,5 +2615,7 @@ src/lw/world/fibers.jl の FIBER_PROFILES は相対長・有効断面・柔軟�
 
 [`-AcornLookAround` の追加観測](../../experiments/island_lw/village_rgbd/acorn_look_around.jl)も同じ画角、画素密度と窓の大きさを使う。全視野を4列4行に分け、2列2行分の窓を中心から左右384画素、上下192画素の刻みで動かす。中心は現状維持。実験用の空間分割で、順番や回数の指定はない。幹の推定位置から1.25 LW以内の未精査の地面について、奥行きから求めた面積に、実の予想画素数の比と到達費用の逆数を掛ける。画素数の比は撮影の較正距離 `GROVE_REFERENCE_DEPTH=1` LW と光軸方向の深度の比の二乗。到達費用は1に手の届く範囲までの推定歩数を足す。半径1.25 LWの円の面積で割った値を上限1とし、木の見込みから局所Hを引いた残りと解像度の改善割合を掛ける。追加撮影の費用 `GROVE_LOOK_COST=0.05` は目印照合の既存値を共用。単位は関係の強さ。費用と同値なら撮影しない。通常LWは無効。[条件と結果](../../godot/four-houses/README.md#acorn-look-around)。
 
+四軒村の [`-AcornReach`](../../godot/four-houses/README.md#acorn-reach)（局所、既定無効）では、取得動作の `FOOD_PICKUP_REACH` と世界の `FOOD_AREA_RULES.reach_lw` はともに既存の1.25 LW、境界を含む。前者は本人が観測した実まで、後者は実の中心までの水平距離。狙った位置と実の対応付けには描画した実本体の半径を使う。木と実をまとめる距離は別の判定。
+
 ### 枝の風応答（局所）
 src/lw/world/branch_wind.jl の BRANCH_WIND は無風・そよ風・突風・嵐の仮区分。BRANCH_EXPOSURE は枝のseed・枠・世代による乱数を0.25と0.75で区切る。地形からの風の計算や材質に基づく物理量ではない。嵐時に風の当たりやすい枝だけ折れる。

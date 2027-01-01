@@ -284,6 +284,12 @@ point/show/?の役割、確認の便益・費用、文字を私的に生成す�
 2026-11-26更新: 固定の拠点休息報酬は通常LWから撤去済み。
 過去の記述・単体検査は歴史的実装を指す。現在の適用範囲は[撤去記録](LW_Retired_Rest_Inertia_20261126.md)を参照。
 
+### 四軒村で手の届くドングリの取得（局所・暫定固定）
+
+[`configured_near_food`](../../src/lw/configured_paths/routine_actions.jl) は `configured_routine_actions`（既定有効）の一部。帰還中を除き、選んだ食料が観測上1.25 LW以内なら、その場で取得動作に移る。手を伸ばす見込みを個体自身で評価できるまで、最後の動作を固定する。
+
+四軒村の [`-AcornReach`](../../godot/four-houses/README.md#acorn-reach)（既定無効）の `fruit` 条件では、幹と落ちた実の位置のずれを避けるため、実の画素から得た方向・距離を使う。世界は実の位置、在庫、遮蔽を検査する。取得試行は `fruit.json` の `acorn.actors.<個体>.pickup_log` に時刻・観測距離・規則・結果を残す。規則が `near_food_work` の試行だけが固定の発動であり、学習成果に数えない。対照の `shift` は従来の判定。
+
 <a id="fixed-decision"></a>
 ## 固定行動を追加・有効化するときの必須ルール（2026-11-03）
 

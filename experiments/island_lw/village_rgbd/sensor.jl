@@ -15,6 +15,7 @@ const PIXELS=Ref(0)
 const BACKEND=Ref{Any}(nothing)
 const ENTRY_SURFACE_ENABLED=Ref{Union{Nothing,Function}}(nothing)
 const FOOD_ROUTES=Ref(false)
+const ACORN_CONTACT=Ref(false) # Four-house trial only. One source still owns all its pictured nuts.
 prepare!(::Nothing,ids,people,yaw,widths)=nothing
 
 function reset!(enabled,backend=nothing)
@@ -90,6 +91,34 @@ end
 # Missing target or wrong aim is a failed action. No stock, true category or
 # site number gets fed back to the observation that originated the attempt.
 reach(a,p,ref,food)=reach(TRACKS[a],p,ref,food)
+
+# At execution only, bind a measured point to the rendered nut body.
+# Match before checking supply: an exhausted source cannot redirect a
+# second hand to another site. The normal day executor owns all mutations.
+function acorn_contact_site(tracks,p,ref,food,plants,stock,obstacles)
+    sight=get(tracks.seen,ref,nothing)
+    sight===nothing && return 0
+    x,z=p.+sight
+    best=Inf
+    source=0
+    contact=(0.,0.)
+    for j in eachindex(food,plants,stock)
+        food[j].appearance=="brown_capped_ovoid" || continue
+        for ball in plants[j].crop
+            appearance(ball.color,ball.y)==2 || continue
+            miss=hypot(ball.x-x,ball.z-z)
+            miss<=ball.radius && miss<best || continue
+            best=miss
+            source=j
+            contact=(Float64(ball.x),Float64(ball.z))
+        end
+    end
+    source>0 && stock[source]>0 && !Main.LW.fishing_site(food[source]) || return 0
+    hypot((contact.-p)...)<=Main.LW.FOOD_AREA_RULES.reach_lw || return 0
+    # A loose nut has no exempt trunk. Even its source can block the hand.
+    Main.LW.food_segment_clear(p,contact,(;),obstacles) ? source : 0
+end
+
 function reach(tracks::Tracks,p,ref,food)
     sight=get(tracks.seen,ref,nothing)
     sight===nothing && return 0

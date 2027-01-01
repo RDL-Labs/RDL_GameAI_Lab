@@ -395,6 +395,29 @@ Julia 1.13.1、1スレッド、Intel Arc 140V。高ρで予行後、標準→高
 & $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/gpu_checks.jl outputs/village-godot/acorn-look-around-new/mesh.bin
 ```
 
+<a id="acorn-reach"></a>
+## 選んだドングリに手が届いたら拾う
+
+基準 `55e23e9a`。[4人の計測値と照合項目](../../experiments/island_lw/village_rgbd/acorn_reach_result.json)。四軒村の局所比較 `-AcornReach` のみ。通常LWの既定動作は変更しない。
+
+両条件で周辺確認を有効にした。対照 `shift` は従来どおり、幹と対応した実の観測距離を幹までで表す。`fruit` は同じ幹に対応する実のうち観測上最も近い一粒を使う。木の追跡番号を保ち、食料候補の方向・距離を実に合わせるため、接近や候補順位にも影響し得る。木への接近や帰還の中断は強制しない。
+
+**暫定固定**　帰還中を除き、採取対象に選んだ食料が観測上1.25 LW以内なら、既存の [`near_food_work`](../../src/lw/configured_paths/routine_actions.jl) で拾う。手の届き方を個体が見積もるまでの設定。実行時に[世界側](../../experiments/island_lw/village_rgbd/sensor.jl)で、狙った点が実本体の水平投影内にあり、中心が1.25 LW以内、在庫があり、幹を含めて遮蔽がないことを確認する。各粒は同じ木の在庫を共有する。`fruit.json` の `acorn.actors.<個体>.pickup_log` で発動した規則と成否を確認できる。
+
+| 4人・600秒 | 足元の確認 | ドングリ認識 | 取得試行／成功 | 木苺の採取／入庫 | 帰還 | 実時間 |
+|---|---:|---:|---:|---:|---:|---:|
+| 従来の距離 | 80 | 1 | 0／0 | 5／5 | 4人 | 14.811秒 |
+| 実までの距離 | 80 | 1 | 0／0 | 5／5 | 4人 | 14.737秒 |
+
+前節と同じ条件・計測範囲。両方式を予行後、上から各1回。行動列、イベント、採取、入庫の記録は一致した。Dの354秒目は前節と同じ場面で、実まで約1.89 LW。実を拾う固定は発動していない。時間差から速度の改善は判断できない。
+
+[別配置の局所検査](../../experiments/island_lw/village_rgbd/acorn_day_checks.jl)では、Bの従来サイズの場面で幹まで1.361 LW、実まで1.120 LW。実基準でのみ取得動作を選んだ。村と同じ1/20サイズの別配置でも幹まで1.520 LW、実まで0.717 LWで1個取得し、在庫は1→0。二重取得は起きなかった。これらの取得を村の600秒の成績には含めていない。
+
+```powershell
+./godot/four-houses/compare.ps1 @trial -Output outputs/village-godot/acorn-reach-new -AcornReach
+& $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/acorn_day_checks.jl
+```
+
 ## 地図を広げた場合の視覚処理
 
 基準 `c4d5faf4`。[同一視点での計測](../../experiments/island_lw/village_rgbd/godot_scale.jl)と[全測定値](../../experiments/island_lw/village_rgbd/godot_scale_result.json)。192 LW四方まで外周を広げても、この地形では時間差は反復のばらつきに収まった。別の村一つ分を画面外に置くと、Godotで約57％、OpenCLで約33％増えた。

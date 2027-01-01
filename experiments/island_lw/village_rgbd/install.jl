@@ -78,9 +78,13 @@ function install_village_rgbd!(root)
         $anchor""")
     # Separate the private action binding from the actor's local track.
     swap("j=plan[\"food_ref\"]+1;f=food[j]\n                    legal=island_life===nothing ?",
-        """j=rgbd_on ? Main.VillageEyes.reach(a,p,plan["food_ref"],food) : plan["food_ref"]+1
+        """acorn_contact=rgbd_on && island_life===nothing && Main.VillageEyes.ACORN_CONTACT[] &&
+                        first(Main.VillageEyes.TRACKS[a].points[plan["food_ref"]+1])==2
+                    j=acorn_contact ? Main.VillageEyes.acorn_contact_site(Main.VillageEyes.TRACKS[a],p,
+                        plan["food_ref"],food,Main.VillageEyes.PLANTS[],stock,w.obstacles) :
+                        rgbd_on ? Main.VillageEyes.reach(a,p,plan["food_ref"],food) : plan["food_ref"]+1
                     f=j==0 ? nothing : food[j]
-                    legal=j==0 ? false : island_life===nothing ?""")
+                    legal=acorn_contact ? j!=0 : j==0 ? false : island_life===nothing ?""")
     swap("if mb_simulation && action in (\"pickup\",\"recover\")",
         "if !rgbd_on && mb_simulation && action in (\"pickup\",\"recover\")")
     swap("Main.outing_receipt!(sec,a,action,status,op,delivered,plan,food,w.positions[a])",

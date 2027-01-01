@@ -67,6 +67,33 @@ end
     @test cue["distance"]>GROVE_REACH
     @test grove_norm(tracks.seen[cue["ref"]])<GROVE_REACH
     @test LW.configured_near_food(false,cue,Dict())===nothing
+    @testset "Selected nut, not the trunk, determines reach" begin
+        @test !GroveEye.ACORN_CONTACT[]
+        trial_tracks=GroveEye.Tracks()
+        observed=only(acorn_visible!(frame,trial_tracks,reading,0.;contact=true).visible)
+        @test observed["ref"]==cue["ref"]
+        @test observed["distance"]≈grove_norm(trial_tracks.seen[observed["ref"]])
+        @test observed["distance"]<=LW.FOOD_PICKUP_REACH
+        plan=LW.configured_near_food(false,observed,Dict())
+        @test plan["action"]=="pickup" && plan["configured_rule"]=="near_food_work"
+        @test LW.configured_near_food(true,observed,Dict())===nothing
+        @test LW.configured_near_food(false,observed,Dict();enabled=false)===nothing
+        ref=plan["food_ref"]
+        scene=grove_scene([tree],(0.,0.))
+        resolve()=GroveEye.acorn_contact_site(trial_tracks,(0.,0.),ref,
+            scene.sites,scene.trees,scene.stock,scene.world.obstacles)
+        @test resolve()==1 && scene.stock==[1]
+        @info "B's observed reach in LW" support=cue["distance"] nut=observed["distance"]
+        midpoint=trial_tracks.seen[ref]./2
+        push!(scene.world.obstacles,LW.RDLMigrationProbe.Circle(midpoint...,.1))
+        @test resolve()==0
+        pop!(scene.world.obstacles)
+        scene.stock[1]=0
+        @test resolve()==0
+        scene.stock[1]=1
+        empty!(trial_tracks.seen)
+        @test resolve()==0
+    end
     # After the body turns away, independently aim at the nut. An
     # unrelated berry in the new forward field must survive refocusing.
     ref=cue["ref"]
@@ -108,6 +135,56 @@ end
     @test tracks.points[1]==(1,1.5,-.5)
     acorn_reset!()
     @test isempty(ACORN_STATS) && isempty(ACORN_EYES)
+end
+
+@testset "Only a current nut inside the inclusive limit triggers fixed pickup" begin
+    threshold=LW.FOOD_PICKUP_REACH
+    @test threshold==LW.FOOD_AREA_RULES.reach_lw
+    stem=(point=(0.,1.),)
+    function observe(distances)
+        tracks=GroveEye.Tracks()
+        frame=(visible=Any[],coverage="complete")
+        fruits=[(point=(0.,d),pixels=9) for d in distances]
+        acorn_visible!(frame,tracks,(stems=[stem],fruits=fruits),90.;contact=true)
+    end
+    @test isempty(observe(()).visible)
+    for d in (prevfloat(threshold),threshold,nextfloat(threshold),1.892)
+        target=only(observe((d,)).visible)
+        @test target["distance"]==d
+        @test (LW.configured_near_food(false,target,Dict())!==nothing)==(d<=threshold)
+    end
+    @test only(observe((1.892,.8)).visible)["distance"]==.8
+end
+
+@testset "A foveated small nut is reachable even when its support is outside reach" begin
+    scale=GroveEye.ACORN_SCALE[]
+    try
+        GroveEye.ACORN_SCALE[]=NUT_TRIAL.scale
+        p=(0.,0.)
+        scene=grove_scene([grove_tree((0.,1.5);stock=1)],p)
+        parts=grove_balls(scene)
+        front=grove_read(grove_photo(GROVE_MESH,parts,p,0.))
+        foot=grove_read(grove_photo(GROVE_MESH,parts,p,0.;focus=true,foveated=true))
+        @test grove_norm(only(front.stems).point)>LW.FOOD_PICKUP_REACH
+        @test !isempty(foot.fruits)
+        tracks=GroveEye.Tracks()
+        reading=(;front.stems,foot.fruits)
+        frame=(visible=Any[],coverage="complete")
+        cue=only(acorn_visible!(frame,tracks,reading,0.;contact=true).visible)
+        plan=LW.configured_near_food(false,cue,Dict())
+        @test plan["action"]=="pickup"
+        @test GroveEye.acorn_contact_site(tracks,p,plan["food_ref"],scene.sites,
+            scene.trees,scene.stock,scene.world.obstacles)==1
+        aim=(point=tracks.seen[plan["food_ref"]],)
+        @test grove_grasp!(scene,scene.pupil,0.,aim)===nothing
+        @test grove_grasp!(scene,scene.pupil,0.,aim;contact=true)==1
+        @test grove_grasp!(scene,scene.pupil,0.,aim;contact=true)===nothing
+        @test scene.stock==[0] && scene.world.inventory[scene.pupil]==1
+        @test scene.foods.inventory[scene.pupil]==[ACORN_PRESET]
+        @info "Small nut reach in LW" support=grove_norm(only(front.stems).point) nut=cue["distance"]
+    finally
+        GroveEye.ACORN_SCALE[]=scale
+    end
 end
 
 @testset "Approach follows measured pixels past a turn or a stride" begin

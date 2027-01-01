@@ -65,7 +65,7 @@ function grove_balls(scene;teacher=nothing)
     balls
 end
 
-function grove_grasp!(scene,actor,yaw,fruit)
+function grove_grasp!(scene,actor,yaw,fruit;contact=false)
     # Aim at an individual visible surface. Match a real source only on
     # execution using the existing eye's aim tolerance, line and body reach.
     sn,cs=grove_axis(yaw)
@@ -73,12 +73,17 @@ function grove_grasp!(scene,actor,yaw,fruit)
     tracks=GroveEye.Tracks()
     tracks.seen[0]=(r*cs+f*sn,f*cs-r*sn)
     p=scene.world.positions[actor]
-    j=GroveEye.reach(tracks,p,0,scene.sites)
+    # Only the separate reach test uses the loose nut's geometry. Keep
+    # the teacher's demonstration and the standard plot unchanged.
+    j=contact ? GroveEye.acorn_contact_site(tracks,p,0,scene.sites,scene.trees,
+        scene.stock,scene.world.obstacles) : GroveEye.reach(tracks,p,0,scene.sites)
     j==0 && return nothing
     site=scene.sites[j]
-    q=LW.food_point(site)
-    scene.stock[j]>0 && !LW.fishing_site(site) && grove_norm(p.-q)<=GROVE_REACH &&
-        LW.food_segment_clear(p,q,site,scene.world.obstacles) || return nothing
+    if !contact
+        q=LW.food_point(site)
+        scene.stock[j]>0 && !LW.fishing_site(site) && grove_norm(p.-q)<=GROVE_REACH &&
+            LW.food_segment_clear(p,q,site,scene.world.obstacles) || return nothing
+    end
     scene.stock[j]-=1
     scene.world.inventory[actor]+=1
     LW.food_pickup!(scene.foods,actor,j,site)

@@ -31,6 +31,7 @@ function acorn_prepare!(maps)
         ACORN_STATS[a]=LW.D("demonstrations"=>learned["demonstrations"],
             "practice_picks"=>learned["self_successes"],"tree_frames"=>0,"approach_steps"=>0,
             "front_hits"=>0,"looks"=>0,"foot_hits"=>0,"attempts"=>0,"successes"=>0,"inspections"=>Any[])
+        GroveEye.ACORN_CONTACT[] && (ACORN_STATS[a]["pickup_log"]=NamedTuple[])
     end
     LESSON_NS[]+=time_ns()-start
 end
@@ -151,9 +152,9 @@ function acorn_interest!(eye,map,heading)
     look
 end
 
-# Expose only confirmed individual fruits. Distance is to the estimated
-# support if seen, while the hand still points at the actual fruit pixels.
-function acorn_visible!(frame,tracks,reading,heading)
+# Keep one track per estimated support. With contact enabled the selected
+# target's bearing and range both refer to its nearest measured fruit.
+function acorn_visible!(frame,tracks,reading,heading;contact=GroveEye.ACORN_CONTACT[])
     isempty(reading.fruits) && return frame
     clusters=GroveEye.Cluster[]
     aims=Dict{Tuple{Float64,Float64},Tuple{Float64,Float64}}()
@@ -164,15 +165,23 @@ function acorn_visible!(frame,tracks,reading,heading)
             stem=argmin(gap,reading.stems)
             gap(stem)<=GROVE_REACH && (point=stem.point)
         end
-        haskey(aims,point) && continue
-        aims[point]=grove_turn(fruit.point,heading)
+        if haskey(aims,point)
+            contact && grove_norm(fruit.point)<grove_norm(aims[point]) && (aims[point]=fruit.point)
+            continue
+        end
+        aims[point]=fruit.point
         push!(clusters,GroveEye.Cluster(2,point...,fruit.pixels,grove_norm(point)))
     end
     # Odometry was already applied by the regular pair of panels.
     ordinary=copy(tracks.seen)
     nuts=GroveEye.edibles!(tracks,(;clusters),(0.,0.),heading)
     for v in nuts.visible
-        tracks.seen[v["ref"]]=aims[(v["right"],v["forward"])]
+        aim=aims[(v["right"],v["forward"])]
+        tracks.seen[v["ref"]]=grove_turn(aim,heading)
+        if contact
+            v["right"],v["forward"]=aim
+            v["distance"]=grove_norm(aim)
+        end
     end
     merge!(tracks.seen,ordinary)
     visible=sort!(vcat(frame.visible,nuts.visible);by=v->v["distance"])
@@ -266,6 +275,11 @@ function acorn_receipt!(a,map,plan,status,foods,sec)
     success=status=="picked_up" && last(foods.inventory[a])==ACORN_PRESET
     stats["successes"]+=success
     if aimed
+        if GroveEye.ACORN_CONTACT[]
+            aim=get(GroveEye.TRACKS[a].seen,ref,nothing)
+            push!(stats["pickup_log"],(;sec,ref,rule=get(plan,"configured_rule",nothing),
+                observed=aim===nothing ? nothing : grove_norm(aim),status))
+        end
         relation=grove_relation(map)
         if success
             LW.processing_self_success!(relation,1.)
