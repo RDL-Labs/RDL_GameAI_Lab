@@ -46,6 +46,7 @@ function grove_turn(point,angle)
 end
 include("food_pursuit.jl")
 include("acorn_approach.jl")
+include("acorn_detour.jl")
 
 # Use overlapping panels as two estimates, not two disjoint lists of
 # centroids. Each estimate of a central stem can fall on the other side.

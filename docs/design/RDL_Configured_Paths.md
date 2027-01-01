@@ -292,7 +292,9 @@ point/show/?の役割、確認の便益・費用、文字を私的に生成す�
 
 ### 四軒村で採取を目的にした場合の対照（検査専用）
 
-[`-AcornApproach`](../../godot/four-houses/README.md#acorn-approach) の `natural` は親目的に介入しない。Dは354秒目に帰還を選んでおり、接近そのものの検査には [`configured_acorn_goal!`](../../src/lw/configured_paths/acorn_lesson.jl) を使う。`goal` と `follow` のみ、探索時間帯で上位の行動がない場合に、その時に見えた実の観測番号を保持して帰還から食料の判断に切り替える。見失い、取得試行、別行動の介入で終了。動作や経路は指定しない。両条件で `decisions[].probe` に実際の介入を記録。将来は帰還中の寄り道を本人が比較する仕組みに置き換える。これらの対照を自発的な目的変更として数えない。
+[`-AcornApproach`](../../godot/four-houses/README.md#acorn-approach) の `natural` は親目的に介入しない。Dは354秒目に帰還を選んでおり、接近そのものの検査には [`configured_acorn_goal!`](../../src/lw/configured_paths/acorn_lesson.jl) を使う。`goal` と `follow` のみ、探索時間帯で上位の行動がない場合に、その時に見えた実の観測番号を保持して帰還から食料の判断に切り替える。見失い、取得試行、別行動の介入で終了。動作や経路は指定しない。両条件で `decisions[].probe` に実際の介入を記録。これらの対照を自発的な目的変更として数えない。
+
+[`-AcornDetour`](../../godot/four-houses/README.md#acorn-detour) は両条件とも親目的の介入を無効にする。比較側では帰還の子として視認した実への寄り道を評価する。既存の `configured_routine_actions` が有効な場合に限り、[手の届く範囲での取得](../../src/lw/configured_paths/routine_actions.jl)を子の候補にも使う。1.25 LW以内でも直帰との比較に負ければ拾わない。見失った実の推定位置だけでは拾えない。記録は `detour_offers`、`detour_steps`、`detour_results`、`pickup_log`。通常LWの帰還には接続しない。
 
 <a id="fixed-decision"></a>
 ## 固定行動を追加・有効化するときの必須ルール（2026-11-03）

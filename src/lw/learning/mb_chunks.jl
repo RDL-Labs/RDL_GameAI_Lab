@@ -13,7 +13,8 @@ function mb_trace_observation!(s,receipt,frame,now)
     s["last_chunk_operation"]=nothing
     receipt===nothing && return
     valid=frame!==nothing && now==receipt["now"]+1_000_000
-    incidental=get(receipt,"incidental_item",false) && receipt["action"]=="item_pickup"
+    incidental=(get(receipt,"incidental_item",false) && receipt["action"]=="item_pickup") ||
+        (get(receipt,"food_detour",false) && receipt["action"]=="pickup")
     # Collecting an incidental object is not evidence that food/home was reached.
     valid && !incidental && (s["last_chunk_operation"]="op:$(receipt["now"]):$(s["actor"])")
     goal=get(receipt,"goal",nothing)

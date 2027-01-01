@@ -1,6 +1,7 @@
 # Standalone opt-in. Keep the ordinary Godot cameras and the existing route
 # comparison. Only the elected look at the ground gets an OpenCL exposure.
 const ACORN_DAY=true
+const ACORN_DETOUR_TRIAL="--detour" in ARGS
 include("house_stores.jl")
 withenv("LW_VILLAGE_TRACK_FOOD"=>"0","LW_VILLAGE_NECK_STEERING"=>"0") do
     include("acorn_day.jl")
@@ -38,9 +39,9 @@ function nut_metrics(record)
     (;residents,record.stats,lesson=record.acorn.lesson_seconds,foot=record.acorn.foot_seconds)
 end
 
-function compare_nuts(source,out;fovea=false,look_around=false,reach=false,approach=false)
-    fovea+look_around+reach+approach<=1 || error("Choose one comparison")
-    reach=reach || approach
+function compare_nuts(source,out;fovea=false,look_around=false,reach=false,approach=false,detour=false)
+    fovea+look_around+reach+approach+detour<=1 || error("Choose one comparison")
+    reach=reach || approach || detour
     (;geometry,mesh_path,source_sha,geometry_sha,mesh_sha)=godot_inputs(source,out,out)
     base=JSON3.read(read(source))
     @assert all(iszero,base.scene.initial_inventory) && base.config.stores=="personal"
@@ -61,7 +62,7 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             fixed="guided practice poses and demonstration; original house, delivery and rest settings",
             food_pursuit=FOOD_PURSUIT,neck=FOOD_NECK_STEERING,acorn=NUT_TRIAL,
             down=GROVE_OPTICS.down,hfov=GroveEye.PANEL.hfov,min_pixels=GROVE_OPTICS.min_pixels)
-        order=approach ? ("natural","goal","follow") :
+        order=detour ? ("direct","detour") : approach ? ("natural","goal","follow") :
             reach ? ("shift-warm","fruit-warm","shift","fruit") :
             look_around ? ("center-warm","shift-warm","center-1","shift-1","shift-2","center-2") :
             fovea ? ("detail-warm","center-warm","detail-1","center-1","center-2","detail-2") :
@@ -73,13 +74,16 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
         approach && (conditions=(;conditions...,probe=ACORN_GOAL_CASE,
             arms="natural: observed parent; goal: test food parent; follow: test food parent + reach and gaze",
             fixed_goal="goal and follow only: while the observed nut remains in view, until pickup"))
+        detour && (conditions=(;conditions...,goal_replay=false,reach_approach=true,
+            arms="direct: existing return; detour: compare an observed pickup under the same parent"))
         println(conditions)
         flush(stdout)
         scenery(out,base.scene)
         metrics=NamedTuple[]
         for label in order
-            GroveEye.ACORN_CONTACT[]=approach || startswith(label,"fruit")
-            ACORN_APPROACH[]=approach && label!="goal"
+            GroveEye.ACORN_CONTACT[]=detour || approach || startswith(label,"fruit")
+            ACORN_APPROACH[]=detour || (approach && label!="goal")
+            ACORN_DETOUR[]=detour && label=="detour"
             ACORN_GOAL_REPLAY[]=approach && label!="natural"
             ACORN_LOOK_AROUND[]=reach || startswith(label,"shift")
             GROUND_WIDTH[]=reach || look_around || startswith(label,"center") ? GROVE_FOVEA.width :
@@ -87,6 +91,7 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             cfg=(;conditions...,foot_width=GROUND_WIDTH[])
             look_around && (cfg=(;cfg...,look_around=ACORN_LOOK_AROUND[]))
             reach && (cfg=(;cfg...,acorn_contact=GroveEye.ACORN_CONTACT[]))
+            detour && (cfg=(;cfg...,acorn_detour=ACORN_DETOUR[]))
             approach && (cfg=(;cfg...,reach_approach=ACORN_APPROACH[],goal_replay=ACORN_GOAL_REPLAY[]))
             println("Starting ",label)
             flush(stdout)
@@ -98,10 +103,10 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             println(row)
             flush(stdout)
         end
-        name=approach ? "acorn-approach" : reach ? "acorn-reach" : look_around ? "acorn-look-around" : fovea ? "acorn-fovea" : "acorn-rho"
+        name=detour ? "acorn-detour" : approach ? "acorn-approach" : reach ? "acorn-reach" : look_around ? "acorn-look-around" : fovea ? "acorn-fovea" : "acorn-rho"
         write(joinpath(out,name*".json"),JSON3.write((;conditions,metrics)))
     finally
-        ACORN_APPROACH[]=ACORN_GOAL_REPLAY[]=false
+        ACORN_DETOUR[]=ACORN_APPROACH[]=ACORN_GOAL_REPLAY[]=false
         GroveEye.ACORN_CONTACT[]=false
         ACORN_LOOK_AROUND[]=false
         close(backend)
@@ -115,7 +120,7 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--fovea","--look-around","--reach","--approach"))
+    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--fovea","--look-around","--reach","--approach","--detour"))
     mode=length(ARGS)==3 ? ARGS[3] : ""
-    compare_nuts(ARGS[1],ARGS[2];fovea=mode=="--fovea",look_around=mode=="--look-around",reach=mode=="--reach",approach=mode=="--approach")
+    compare_nuts(ARGS[1],ARGS[2];fovea=mode=="--fovea",look_around=mode=="--look-around",reach=mode=="--reach",approach=mode=="--approach",detour=mode=="--detour")
 end

@@ -14,6 +14,80 @@ include("acorn_day.jl")
         @test relation["teachers"]==Dict("instructor"=>1)
         @test relation["self_successes"]==1
     end
+    @test !ACORN_DETOUR[]
+    @testset "Optional observed pickup leaves the return parent intact" begin
+        a=last(LW.IDS)
+        map=deepcopy(maps[a])
+        map["goal_arrival"]=LW.D(g=>LW.goal_arrival_state() for g in ("home","food"))
+        home=LW.D("right"=>0.,"forward"=>12.,"distance"=>12.)
+        parent=map["parent_mb"]
+        LW.mb_parent_begin!(map,LW.D(),"home",home,0)
+        active=parent["active"]["home"]
+        active["last_source"]="home-before-detour"
+        before=deepcopy(map["goal_arrival"])
+        ref=0
+        cue(d)=acorn_reach_estimate!(LW.D("ref"=>ref,"appearance"=>GroveEye.APP[2],
+            "distance"=>d,"right"=>0.,"forward"=>d))
+        view=(range=GroveEye.SURFACE_RANGE,surface=GroveEye.approach_surface())
+        function offer(visible,sec=1)
+            acorn_detour_plan!(a,map,LW.D("visible"=>visible,"food_route_view"=>view),home,
+                LW.Body(10.,0.,100.,0.),1,0.,sec*GROVE_SECOND,sec,nothing,nothing,nothing)
+        end
+        @test acorn_extra_work((0.,10.),(0.,1.),1.,.5,1.)==1.
+        @test acorn_extra_work((0.,-10.),(0.,1.),1.,.5,1.)==5.
+        @test acorn_extra_work(nothing,(0.,1.),1.,.5,1.)==5.
+        missed=acorn_detour_forecast(map,0,ref,3.,0.,0.)
+        @test missed.gain==0 && missed.expected<0
+        @test acorn_detour_forecast(map,0,ref,3.,.8,0.).expected>0
+        @test acorn_detour_forecast(map,0,ref,300.,.8,0.).expected<0
+        @test acorn_detour_forecast(map,0,ref,3.,.8,10.).expected<0
+        @test offer([])===nothing
+        plan=offer([cue(1.6)])
+        @test plan["food_detour"] && haskey(plan,"food_stride")
+        @test map["goal_arrival"]==before
+        plan["purpose_family"]="home"
+        acorn_detour_commit!(map,plan,home,GROVE_SECOND)
+        LW.mb_parent_record!(map,plan,.2,GROVE_SECOND)
+        acorn_detour_step!(a,map,1,GROVE_SECOND,plan,"performed",.2)
+        @test offer([],2)===nothing
+        acorn_detour_close!(a,2,"interrupted","unseen_or_not_selected")
+        @test !haskey(ACORN_EYES[a],"detour") && only(ACORN_STATS[a]["detour_results"]).trial["status"]=="interrupted"
+        site=LW.acquisition_key("pickup",ref)
+        map["acquisition"]["sites"][site]=LW.D("H"=>10.)
+        @test offer([cue(1.)],3)===nothing
+        @test !haskey(ACORN_EYES[a],"detour")
+        delete!(map["acquisition"]["sites"],site)
+        pickup=offer([cue(1.)],4)
+        @test pickup["food_detour"] && pickup["action"]=="pickup"
+        pickup["purpose_family"]="home"
+        acorn_detour_commit!(map,pickup,home,4GROVE_SECOND)
+        LW.mb_parent_record!(map,pickup,.1,4GROVE_SECOND)
+        acorn_detour_step!(a,map,4,4GROVE_SECOND,pickup,"picked_up",.1)
+        @test last(ACORN_STATS[a]["detour_results"]).trial["status"]=="achieved"
+        @test parent["last_goal"]=="home" && parent["active"]["home"]===active && !haskey(parent["active"],"food")
+        @test active["actions"]==2 && active["energy"]≈.3 && active["last_source"]=="home-before-detour"
+        @test parent["successes"]==0 && map["goal_arrival"]==before
+        # First return tick: the previous parent is still food and the
+        # usual home navigation proposal has not yet been selected.
+        first_return=deepcopy(maps[a])
+        first_return["goal_arrival"]=deepcopy(before)
+        previous=first_return["parent_mb"]
+        LW.mb_parent_begin!(first_return,LW.D(),"food",cue(2.),0)
+        preview=acorn_detour_forecast(first_return,5GROVE_SECOND,ref,2.,.6,0.;home)
+        @test previous["last_goal"]=="food" && !haskey(previous["active"],"home")
+        acorn_detour_commit!(first_return,plan,home,5GROVE_SECOND)
+        opened=previous["active"]["home"]
+        @test opened["estimate"]["time_forecast"]["upper_seconds"]==preview.upper
+        LW.mb_parent_record!(first_return,plan,.2,5GROVE_SECOND)
+        acorn_detour_commit!(first_return,pickup,home,6GROVE_SECOND)
+        LW.mb_parent_record!(first_return,pickup,.1,6GROVE_SECOND)
+        @test previous["last_goal"]=="home" && previous["active"]["home"]===opened
+        @test opened["actions"]==2 && opened["energy"]≈.3 && previous["successes"]==0
+        @test LW.configured_near_food(true,cue(1.),LW.D())===nothing
+        @test LW.configured_near_food(false,cue(1.),Dict(1=>true))["action"]=="recover"
+        @test LW.configured_food_contact(cue(LW.FOOD_PICKUP_REACH))["action"]=="pickup"
+        @test LW.configured_food_contact(cue(nextfloat(LW.FOOD_PICKUP_REACH)))===nothing
+    end
     LW.processing_self_success!(grove_relation(maps[first(LW.IDS)]),1.)
     @test grove_relation(maps[last(LW.IDS)])["self_successes"]==1
     @test acorn_report().actors[first(LW.IDS)]["practice_picks"]==1

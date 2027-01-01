@@ -25,6 +25,27 @@ function cost_fixture(goal)
     s,p
 end
 
+@testset "A food detour pays the home route without proving arrival" begin
+    for status in ("picked_up","unavailable")
+        s,_=cost_fixture("home")
+        route=s["routes"]["active"]
+        parent=s["parent_mb"]["active"]["home"]
+        plan=D("purpose_family"=>"home","food_detour"=>true,"action"=>"walk","direction"=>0)
+        mb_record!(s,plan,"performed",.1,4_000_000)
+        mb_observe!(s,cost_view(5_000_000,"mid"),5_000_000)
+        plan["action"]="pickup"
+        mb_record!(s,plan,status,.05,5_000_000)
+        mb_observe!(s,cost_view(6_000_000,"mid"),6_000_000)
+        @test s["routes"]["active"]===route && s["parent_mb"]["active"]["home"]===parent
+        @test route["cursor"]==2 && route["verified"]==1
+        @test parent["actions"]==route["effort"]["actions"]==3
+        @test parent["energy"]≈.16 && route["effort"]["energy"]≈.16
+        @test parent["last_us"]==route["last_us"]==3_000_000
+        @test s["last_chunk_operation"]===nothing && s["parent_mb"]["successes"]==0
+        @test !mb_goal_result!(s,"home","op:5000000:a",true,8,0,6_000_000)
+    end
+end
+
 @testset "incidental costs preserve the selected parent and route" begin
     for goal in ("home","food")
         s,p=cost_fixture(goal)

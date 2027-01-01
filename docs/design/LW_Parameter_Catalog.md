@@ -2619,5 +2619,7 @@ src/lw/world/fibers.jl の FIBER_PROFILES は相対長・有効断面・柔軟�
 
 [`-AcornApproach`](../../godot/four-houses/README.md#acorn-approach) は局所の接近処理。観測した実が `SURFACE_RANGE`（4.8 LW）以内なら、残りの水平距離を `max(0, 観測距離 − FOOD_PICKUP_REACH)` とし、標準歩幅 `GROVE_STRIDE`（0.5 LW）で割って切り上げた歩行秒数を `reach_seconds` とする。実行時の歩幅は身体と経路に従う。停止位置の余白と追視の再照合には到着見積もりの `uncertainty` を使う。検査用の `ACORN_GOAL_CASE` はDの354秒目。通常LWには適用しない。
 
+[`-AcornDetour`](../../godot/four-houses/README.md#acorn-detour) は上と同じ観測範囲・間合い・歩幅を使う。経路の費用と帰還方向の残距離の増減を合計し、負なら0とし、身体の歩幅で割って取得作業の秒数を加える。これは負荷や通行リスクを含む秒相当量。拠点方向が未観測で記憶もなければ、元の位置まで戻る距離を見込む。取得見込みと費用の比較には既存の研修経験、到着見込み、採取の評価、帰還の時間見積もりと子のHを使う。新しい距離・時間の足切りは設けない。
+
 ### 枝の風応答（局所）
 src/lw/world/branch_wind.jl の BRANCH_WIND は無風・そよ風・突風・嵐の仮区分。BRANCH_EXPOSURE は枝のseed・枠・世代による乱数を0.25と0.75で区切る。地形からの風の計算や材質に基づく物理量ではない。嵐時に風の当たりやすい枝だけ折れる。

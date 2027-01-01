@@ -437,13 +437,39 @@ Julia 1.13.1、1スレッド、Intel Arc 140V。高ρで予行後、標準→高
 | `goal` 従来方式・採取目的を仮定 | 2歩後、周辺確認でも実を見失う | 413秒 | 432秒に木苺1個 |
 | `follow` 新方式・採取目的を仮定 | 2歩後、実を再確認して取得 | 408秒 | 429秒に木苺1個とドングリ1個 |
 
-`follow` の実までの距離は1.892 → 1.395 → 1.046 LW。最初の残り距離は0.642 LWで、余白を含めて0.497、0.349 LWと歩いた。355秒目は予測方向の撮影では検出できず、通常の周辺確認で再発見。356秒目は予測方向で再確認し、`near_food_work` が1回発動、357秒時点で所持2個。取得と入庫の操作番号が一致した。食料到着のHは3回とも0。今回の比較は見積もり・経路・追視をまとめて変更した1場面で、それぞれの寄与は分離していない。自発的に帰還を中断する仕組みは未導入。
+`follow` の実までの距離は1.892 → 1.395 → 1.046 LW。最初の残り距離は0.642 LWで、余白を含めて0.497、0.349 LWと歩いた。355秒目は予測方向の撮影では検出できず、通常の周辺確認で再発見。356秒目は予測方向で再確認し、`near_food_work` が1回発動、357秒時点で所持2個。取得と入庫の操作番号が一致した。食料到着のHは3回とも0。今回の比較は見積もり・経路・追視をまとめて変更した1場面で、それぞれの寄与は分離していない。帰還中の寄り道の判断は次節で別に調べる。
 
 ```powershell
 ./godot/four-houses/compare.ps1 @trial -Output outputs/village-godot/acorn-approach-new -AcornApproach
 & $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/acorn_day_checks.jl
 & $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/food_route_checks.jl $trial.Source
 & $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/acquisition_phase_checks.jl
+```
+
+<a id="acorn-detour"></a>
+## 帰還の途中で実を拾うか
+
+基準 `78d6b82f`。[局所の判断処理](../../experiments/island_lw/village_rgbd/acorn_detour.jl)と[判断・実行・入庫の記録](../../experiments/island_lw/village_rgbd/acorn_detour_result.json)。前節と同じ4人、島435日目、seed 20261009、各600秒。両条件で接近と追視を有効にし、採取目的への切り替え実験は無効にした。通常LWには未接続。
+
+帰還を選び、休息や他の作業が優先されていない場合に、本人の画像で捉えた実を比較に加える。直帰との差を共通の見込み比較で評価し、同点なら直帰を残す。寄り道の途中も再観測して比べ直す。
+
+- 食料を得る見込みには、実演と実習から覚えた取得の確からしさを使う。歩く必要があれば、画像・深度から見た終点での手の届きやすさも掛ける。得られた場合の価値は既存の採取評価から取る。
+- 追加の負担は、接近経路の距離・作業・通行リスクに、本人から見た拠点までの残距離の変化を加えて見積もる。採取に失敗しても支払う。採取場所や手段のH、子の見込み外れ、帰還の時間見積もりを余分に超える分も差し引く。所持品の将来の腐敗や献立はこの局所比較に含めていない。
+- 帰還を決めた最初の行動が寄り道になる場合も、実行時に帰還の親MBを開始する。既存の帰還中なら同じ親を継続する。時間と身体消費を親に計上し、取得の成否は子に記録する。最後の取得動作は既存の1.25 LW以内の設定を使い、在庫・実際の距離・遮蔽は世界側で検査する。
+
+| Dの結果 | 354秒目 | 取得 | 拠点到着 | 自宅入庫 |
+| --- | --- | --- | --- | --- |
+| `direct` 従来 | 帰還の見回し | 木苺のみ | 406秒 | 427秒に1個 |
+| `detour` 比較あり | 実へ歩く | 356秒目にドングリ追加 | 408秒 | 429秒に2個 |
+
+両条件は353秒目までの全フレームと、354秒目の位置・視野記録・頭の向き・足元の撮影条件が一致した。従来条件の全600フレームも前節の `natural` と一致。A〜Cの個体別の行動集計は同じだった。
+
+354秒目のDの見込みは取得確率0.569、取得による期待値0.449、減点0.312、差は **+0.137**。減点の内訳は採取場所・手段の反発が0.308、移動と作業の負担が0.004。帰還の見積もり超過と子のHはともに0。355秒目には追視で外した後、周辺確認で同じ実を再発見した。実までの距離は1.892 → 1.395 → 1.046 LW。2歩と取得の3操作は同じ帰還MBに残り、消費は合計0.0111。357秒時点で所持したドングリの操作番号が自宅への入庫記録と一致した。1場面の判断例であり、長期の採取率や帰還率は未評価。
+
+```powershell
+./godot/four-houses/compare.ps1 @trial -Output outputs/village-godot/acorn-detour-new -AcornDetour
+& $trial.Julia --startup-file=no --project=. -O1 experiments/island_lw/village_rgbd/acorn_day_checks.jl
+& $trial.Julia --startup-file=no --project=. -O1 experiments/portable_items/incidental_cost_checks.jl
 ```
 
 ## 地図を広げた場合の視覚処理

@@ -13,11 +13,13 @@ param(
     [switch]$AcornLookAround,
     [switch]$AcornReach,
     [switch]$AcornApproach,
+    [switch]$AcornDetour,
     [string]$EntryReference,
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
+$acornTrials += [int]$AcornDetour.IsPresent
 if ($acornTrials -gt 1) { throw 'Choose only one acorn trial' }
 if ($acornTrials -and ($ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run acorn trials separately' }
 if ($ForageRoutes -and ($HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run ForageRoutes separately' }
@@ -52,7 +54,9 @@ try {
             Start-Sleep -Milliseconds 200
         }
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
-        if ($AcornApproach) {
+        if ($AcornDetour) {
+            & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --detour
+        } elseif ($AcornApproach) {
             & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --approach
         } elseif ($AcornReach) {
             & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --reach

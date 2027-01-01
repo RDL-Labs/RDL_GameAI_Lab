@@ -145,6 +145,9 @@ $anchor""")
                     approaching_food,plan,w.inventory[a])
             end
             $anchor""")
+        if isdefined(Main,:ACORN_DETOUR_TRIAL) && Main.ACORN_DETOUR_TRIAL
+            install_acorn_detour!(swap)
+        end
         anchor="steer_structure!(plan,goal,lateral_views[a],structure_state,w,a,yaw,"
         swap(anchor,"""(rgbd_on && approaching_food && Main.FOOD_NECK_STEERING ?
                     Main.food_step! : steer_structure!)(plan,goal,lateral_views[a],structure_state,w,a,yaw,""")
@@ -160,4 +163,44 @@ $anchor""")
         Main.VillageEyes.focus(actor,source) : lateral_obstacles(objects,position,yaw,source;illumination,lighting,""")
     isdefined(Main,:install_house_entry_probe!) && Main.install_house_entry_probe!(swap,source)
     write(entry,code)
+end
+
+# Only in the disposable --detour driver. Respect prior work, rest, fatigue
+# and social overrides. A child uses its own route, not a second home step.
+function install_acorn_detour!(swap)
+    anchor="if plan===nothing\n                        visible=food_targets;target=returning ? home : isempty(visible) ? nothing : first(visible)"
+    swap(anchor,"""if rgbd_on && Main.ACORN_DETOUR[] && plan===nothing && returning && !at_home &&
+                        visible_approach && get(spec,:configured_routine_actions,true) && !haskey(pending,a)
+                        plan=Main.acorn_detour_plan!(a,mb_maps[a],moves[a],home,w.bodies[a],w.inventory[a],
+                            yaw[a],now,sec,get(ground_receipts,a,nothing),lateral_views[a],
+                            ground_continuity ? ground_models[a]["structures"] : nothing)
+                    end
+                    $anchor""")
+    for anchor in ("if basic_loop && !(get(plan,\"configured_rule\",nothing) in (\"wait_before_trade_offer\",\"wait_for_trade_reply\"))",
+                   "if continuous_descent && !get(plan,\"configured_observation\",false) && plan[\"action\"] in (\"walk\",\"run\")",
+                   "if get(spec,:gradient_roll,false) && !approaching_food && basic_loop")
+        swap(anchor,anchor*" && !get(plan,\"food_detour\",false)")
+    end
+    anchor="Main.acorn_decision!(a,sec,moves[a][\"visible\"],returning,phase,food_arrival,"
+    swap("approaching_food,plan,w.inventory[a])","detouring || approaching_food,plan,w.inventory[a])")
+    swap(anchor,"""detouring=get(plan,"food_detour",false)
+                if detouring
+                    Main.acorn_detour_commit!(mb_maps[a],plan,home,now)
+                    child=Main.ACORN_EYES[a]["detour"]
+                    haskey(plan,"food_stride") && Main.food_fixate!(Main.ACORN_EYES[a],
+                        Main.VillageEyes.TRACKS[a],sec,child.arrival["entries"],child.ref)
+                elseif haskey(Main.ACORN_EYES[a],"detour")
+                    Main.acorn_detour_close!(a,sec,"interrupted","unseen_or_not_selected")
+                end
+                Main.acorn_decision!(a,sec,moves[a]["visible"],returning,phase,
+                    detouring ? child.arrival : food_arrival,""")
+    swap("configured_food_stride_result!(mb_maps[a][\"goal_arrival\"][\"food\"],now,",
+        """configured_food_stride_result!(get(plan,"food_detour",false) ?
+                        Main.ACORN_EYES[a]["detour"].arrival : mb_maps[a]["goal_arrival"]["food"],now,""")
+    anchor="if social_teaching_course && get(plan,\"learning_parent\",false)"
+    swap(anchor,"""get(plan,"food_detour",false) && Main.acorn_detour_step!(a,mb_maps[a],sec,now,plan,status,
+                body_energy(repetition_before)-body_energy(w.bodies[a]))
+            $anchor""")
+    anchor="goal_arrival_enabled && action in (\"pickup\",\"recover\",\"fish\")"
+    swap(anchor,"!get(plan,\"food_detour\",false) && "*anchor)
 end

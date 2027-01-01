@@ -263,7 +263,7 @@ function mb_parent_local_cost!(s,goal,energy)
 end
 function mb_parent_record!(s,p,energy,now)
     goal=get(p,"mb_parent_goal",nothing)
-    if get(p,"incidental_item",false)
+    if get(p,"incidental_item",false) || get(p,"food_detour",false)
         # Optional collection spends the current purpose's budget without starting
         # a new parent trial or allowing its outcome to stand for goal completion.
         previous=s["parent_mb"]["last_goal"]

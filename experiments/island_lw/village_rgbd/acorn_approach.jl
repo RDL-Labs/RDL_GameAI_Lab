@@ -43,7 +43,8 @@ end
 
 function acorn_refocus!(a,eye,map,positions,heading,stock,now)
     sec=now÷GROVE_SECOND
-    look=acorn_follow_request!(eye,map["goal_arrival"]["food"],sec)
+    arrival=haskey(eye,"detour") ? eye["detour"].arrival : map["goal_arrival"]["food"]
+    look=acorn_follow_request!(eye,arrival,sec)
     look===nothing && return false
     start=time_ns()
     parts=GroveEye.visible_parts(GroveEye.PLANTS[],stock,positions,a)
