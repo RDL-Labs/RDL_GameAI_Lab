@@ -74,7 +74,7 @@ end
     mktempdir() do folder
         all_days=joinpath(folder,"two-years")
         continued=joinpath(folder,"continued")
-        summary=approximate_population(all_days,720,nothing)
+        summary=approximate_population(all_days,720,nothing;grouped=false)
         snapshot=joinpath(all_days,"day-360.json")
         save_census(folder,closed,profile.digest)
         @test initial_census(joinpath(folder,"day-390.json"),profile.digest)==closed
@@ -91,6 +91,47 @@ end
     end
 end
 
+@testset "Seasonal split groups" begin
+    profile=population_profile(grouped=true)
+    start=initial_census(nothing,profile.digest;grouped=true)
+    @test sum.(start.groups)==start.counts
+    @test_throws ArgumentError Deer.DeerCensus(0,(4,4,4,4,4,3),1,211,start.groups)
+    history=JSON3.read(read(joinpath(@__DIR__,"deer_move_groups.json")))
+    synthetic=Deer.deer_group_rates(fixture_rates(),history)
+    first_day=Deer.deer_population_day(start,synthetic)
+    @test first_day.census.counts==(0,4,4,4,4,4)
+    @test first_day.census.groups[1][2]==4 && first_day.census.groups[2][3]==4
+    @test sum(first_day.deaths)==4 && sum(first_day.moves)==8
+    # Two co-located groups, all survivors moving and no births.
+    together=((0,4,0,0,0,0),start.groups[2:end]...)
+    split=Deer.DeerCensus(390,(0,8,4,4,4,4),start.seed,nothing,together)
+    moved=Deer.deer_population_day(split,synthetic)
+    @test sum(moved.births)==0 && moved.moves[2,3]==8
+    @test moved.census.groups[1][3]==moved.census.groups[2][3]==4
+    spring=profile.rates.seasons[1]
+    @test Deer.deer_group_movers(Deer.Xoshiro(1),8,1.,spring.sizes)==8
+    @test Deer.deer_group_movers(Deer.Xoshiro(1),0,1.,spring.sizes)==0
+    # Binomial-scale expectation even for a rate above the observed
+    # conditional fraction and for sizes larger than the calibration groups.
+    for (n,p) in ((4,.15),(4,.95),(7,.4))
+        rng=Deer.Xoshiro(2)
+        sample=[Deer.deer_group_movers(rng,n,p,spring.sizes) for _ in 1:20000]
+        @test all(k->0<=k<=n,sample)
+        @test any(k->0<k<n,sample)
+        @test abs(mean(sample)/n-p)<.02
+    end
+    mktempdir() do folder
+        path=joinpath(folder,"group")
+        resumed=joinpath(folder,"resumed")
+        approximate_population(path,720,nothing)
+        checkpoint=joinpath(path,"day-360.json")
+        @test_throws ErrorException approximate_population(resumed,720,checkpoint;grouped=false)
+        approximate_population(resumed,720,checkpoint)
+        @test readlines(joinpath(path,"days.jsonl"))[361:end]==readlines(joinpath(resumed,"days.jsonl"))
+        @test read(joinpath(path,"day-720.json"))==read(joinpath(resumed,"day-720.json"))
+    end
+end
+
 # Optional read-only comparison with a full-mode checkpoint and its own log.
 if !isempty(ARGS)
     @testset "Full to census at a completed day" begin
@@ -101,5 +142,7 @@ if !isempty(ARGS)
         @test census.day==row.day && sum(census.counts)==row.alive
         @test census.counts==ntuple(z->count(i->row.bodies[i].alive && row.locations[i].zone==z,
             eachindex(row.bodies)),length(Deer.ISLAND_ZONES))
+        grouped=initial_census(checkpoint,population_profile(grouped=true).digest;grouped=true)
+        @test grouped.counts==census.counts && Deer.deer_region_totals(grouped.groups)==census.counts
     end
 end

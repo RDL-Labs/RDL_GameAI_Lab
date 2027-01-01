@@ -1,7 +1,12 @@
 # World census, explicitly chosen instead of a BreedingRun. Climate labels
-# are never an observation of a deer. No retained herd, map, IDs or histories.
+# are never an observation of a deer. No map, individual IDs or histories.
 const DEER_REGION_COUNT=length(ISLAND_ZONES)
 const DeerCounts=NTuple{DEER_REGION_COUNT,Int}
+# Origin group by current zone. Parts of a group can reunite without
+# merging distinct groups that happen to be in the same climate zone.
+const DeerGroupCounts=NTuple{DEER_REGION_COUNT,DeerCounts}
+deer_group_rows(m)=ntuple(i->Tuple(m[i,:]),DEER_REGION_COUNT)
+deer_region_totals(groups)=ntuple(j->sum(g->g[j],groups),DEER_REGION_COUNT)
 
 struct DeerCensus
     day::Int
@@ -10,11 +15,17 @@ struct DeerCensus
     # A lower bound from the last known full state. Nothing means the closed
     # population had only one sex and no pregnancies at the handoff.
     first_birth_day::Union{Nothing,Int}
-    function DeerCensus(day::Int,counts::DeerCounts,seed::Int,first_birth_day=1+DEER_LIFE.gestation_days)
+    groups::Union{Nothing,DeerGroupCounts}
+    function DeerCensus(day::Int,counts::DeerCounts,seed::Int,first_birth_day=1+DEER_LIFE.gestation_days,
+                        groups::Union{Nothing,DeerGroupCounts}=nothing)
         day>=0 && seed>=0 && all(>=(0),counts) || throw(ArgumentError("negative deer census"))
         isnothing(first_birth_day) || first_birth_day>0 || throw(ArgumentError("invalid birth day"))
         sum(Int128,counts)<=typemax(Int) || throw(ArgumentError("census overflow"))
-        new(day,counts,seed,first_birth_day)
+        if groups!==nothing
+            all(g->all(>=(0),g),groups) && deer_region_totals(groups)==counts ||
+                throw(ArgumentError("group census differs from regional counts"))
+        end
+        new(day,counts,seed,first_birth_day,groups)
     end
 end
 
@@ -33,18 +44,27 @@ function census_birth_bound(day,life,alive)
     doe && stag ? day+1+DEER_LIFE.gestation_days : nothing
 end
 
-function deer_census(run::BreedingRun,seed::Int)
+function deer_census(run::BreedingRun,seed::Int;founder_groups=nothing)
     island=run.trial.island_run
     herd=island.herd
     run.elapsed==island.pasture.elapsed_days && herd.tick==run.elapsed*ISLAND_YEAR.seconds ||
         throw(ArgumentError("aggregate only at the island day boundary"))
     counts=zeros(Int,DEER_REGION_COUNT)
+    groups=founder_groups===nothing ? nothing : zeros(Int,DEER_REGION_COUNT,DEER_REGION_COUNT)
+    # Temporary labels for conversion only. Newborn IDs follow their mother's
+    # founding group, including when the mother is no longer alive.
+    labels=founder_groups===nothing ? Int[] : copy(founder_groups)
     for i in eachindex(herd.alive)
+        if groups!==nothing && i>length(labels)
+            push!(labels,labels[herd.mother[i]])
+        end
         herd.alive[i] || continue
         zone=island.pasture.map.zone[herd.animals.current_cell[i]]
         counts[zone]+=1
+        groups===nothing || (groups[labels[i],zone]+=1)
     end
-    DeerCensus(run.elapsed,Tuple(counts),seed,census_birth_bound(run.elapsed,run.life,herd.alive))
+    DeerCensus(run.elapsed,Tuple(counts),seed,census_birth_bound(run.elapsed,run.life,herd.alive),
+        groups===nothing ? nothing : deer_group_rows(groups))
 end
 
 # Each season uses measured deer-days at the origin. Death and relocation
@@ -116,6 +136,7 @@ end
 
 """Advance one aggregate day, returning a new census and a separate flow ledger."""
 function deer_population_day(previous::DeerCensus,rates::DeerPopulationRates)
+    previous.groups===nothing || throw(ArgumentError("grouped census needs group rates"))
     day=Base.checked_add(previous.day,1)
     date=mod1(day,ISLAND_YEAR.days)
     season=rates.seasons[cld(date,ISLAND_YEAR.days÷length(rates.seasons))]
@@ -145,3 +166,5 @@ function deer_population_day(previous::DeerCensus,rates::DeerPopulationRates)
     @assert sum(counts)-sum(previous.counts)==sum(births)-sum(deaths)
     (;census,births,deaths=Tuple(deaths),moves)
 end
+
+include("deer_group_movement.jl")
