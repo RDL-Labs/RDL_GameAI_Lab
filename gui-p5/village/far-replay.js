@@ -12,7 +12,8 @@
   }
   const T=window.THREE, canvas=$('scene');
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-  installFarField(field);
+  const detour=window.createDetourReplay?.(runs,$);
+  const updateStock=installFarField(field,detour?.dynamicSites);
   const stage=createVillageStage(T,renderer,null,null,runs[0].layout,true);
   const {scene,sun,landscape,people,homes,cabins,updateProps}=stage;
   const eyes=villageFirstPerson(T,cabins);
@@ -21,7 +22,7 @@
   const end=runs[0].frames.length, same=runs.length===1;
   const labels={walk:'歩く',rest:'休息',scan:'見回す',pickup:'採取',eat:'食事',deposit:'入庫',
     retrieve:'取り出す',process_food:'加工',climb:'乗り越える',run:'走る',inactive:'活動なし'};
-  const fmt=t=>[Math.floor(t/3600),Math.floor(t/60)%60,Math.floor(t%60)]
+  const fmt=t=>[Math.floor(t/3600),Math.floor(t/60)%60,Math.floor(t%60)].slice(detour?1:0)
     .map(n=>String(n).padStart(2,'0')).join(':');
   const shown=people.map(()=>true);
   const colors=homes.map(h=>h.accent);
@@ -29,7 +30,7 @@
   let playing=false, last=0, dirty=true;
   $('time').max=end;
   $('duration').textContent='/ '+fmt(end);
-  $('subtitle').textContent=end.toLocaleString('ja-JP')+' 秒　'+(same?'行動・経路一致':'行動記録に差あり');
+  if(!detour)$('subtitle').textContent=end.toLocaleString('ja-JP')+' 秒　'+(same?'行動・経路一致':'行動記録に差あり');
   const button=(parent,cls,title,click)=>{
     const b=document.createElement('button');
     b.className=cls;b.title=title;b.setAttribute('aria-label',title);b.onclick=click;parent.append(b);
@@ -78,8 +79,9 @@
     const root=$('panel').content.firstElementChild.cloneNode(true);
     $('panels').append(root);
     const get=selector=>root.querySelector(selector);
-    get('strong').textContent='目印MB '+(index?'あり':'なし');
-    get('.tag span').textContent='処理 '+time.toFixed(1)+' 秒';
+    get('strong').textContent=detour?detour.names[index]:'目印MB '+(index?'あり':'なし');
+    get('.tag span').textContent=(detour?'平均処理 ':'処理 ')+time.toFixed(detour?2:1)+' 秒';
+    if(detour)detour.decorate(src,index,root);
     const pins=people.map((_,i)=>{
       const pin=button(get('.pins'),'pin',homes[i].id+' を追跡',()=>watch(i));
       pin.style.setProperty('--dye',colors[i]);pin.textContent=homes[i].id;
@@ -114,7 +116,7 @@
     events=panels.flatMap((p,k)=>p.root.hidden||(same&&mode==='pair'&&k)?[]:
       p.events.filter(e=>e.kind===$('kind').value).map(e=>({...e,side:k})))
       .sort((a,b)=>a.sec-b.sec||a.i-b.i);
-    const options=events.map((e,j)=>new Option((!same&&mode==='pair'?(e.side?'あり ':'なし '):'')+
+    const options=events.map((e,j)=>new Option((!same&&mode==='pair'?(detour?detour.short[e.side]+' ':(e.side?'あり ':'なし ')):'')+
       fmt(e.sec)+'　'+homes[e.i].id+'　'+e.text,j));
     $('event').replaceChildren(new Option(events.length?'場面を選ぶ（'+events.length+'）':'記録なし',''),...options);
     $('event').disabled=!events.length;
@@ -236,6 +238,7 @@
     const rect=p.root.getBoundingClientRect(),{width:w,height:h}=rect;
     const x=rect.left-bounds.left,y=bounds.bottom-rect.bottom;
     renderer.setViewport(x,y,w,h);renderer.setScissor(x,y,w,h);
+    if(detour)updateStock(p.pickups,sec);
     const {states,outdoors}=pose(p,sec);
     const {cx,cz,tilt}=overhead(p,states,w,h);
     if(Math.hypot(cx-lightX,cz-lightZ)>5){
@@ -283,8 +286,15 @@
       pin(el,!pov&&shown[i],w,h,s.x,view==='map'?.5:s.indoor?3.4:1.73,s.z);
       el.title=homes[i].id+'　'+s.status;
     });
-    for(const f of p.finds)pin(f.pin,!pov&&shown[f.i]&&seconds>=f.at,w,h,f.pos[0],.23,f.pos[1]);
+    for(const f of p.finds){
+      const occupied=detour&&view!=='map'&&Math.hypot(states[f.i].x-f.pos[0],states[f.i].z-f.pos[1])<.65;
+      pin(f.pin,!occupied&&!pov&&shown[f.i]&&seconds>=f.at,w,h,f.pos[0],.23,f.pos[1]);
+    }
     const {latest,picked,unloaded}=villageProgress(p.events,sec,-1);
+    if(detour){
+      detour.reading(p,sec,follow,resident,note,latest,picked,unloaded,fmt);
+      return;
+    }
     const returned=p.events.filter(e=>e.kind==='return'&&e.sec<=sec).length;
     p.count.textContent='採取 '+picked+'　帰還 '+returned+'　入庫 '+unloaded;
     if(follow>=0){
@@ -313,6 +323,7 @@
     buttons.forEach(({track,show},i)=>{press(track,i===follow);press(show,shown[i]);});
     $('memo').textContent='経過 '+sec.toLocaleString('ja-JP')+' 秒　'+
       (pov?'記録した視線を3Dで再現':view==='map'?'◆ 採取位置　色線は住人の経路':'住人を選んで追跡　ドラッグで移動');
+    detour?.update(mode,follow,sec,seconds,end);
     dirty=false;
   }
   function frame(now){
@@ -326,7 +337,11 @@
     requestAnimationFrame(frame);
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-  pickMode('pair');render();
+  detour?.shortcuts(fmt,colors,({i,sec,side})=>{
+    if(mode!=='pair')pickMode(side?'on':'off');
+    watch(i);seek(sec);zoom=1.25;$('rate').value='1';
+  });
+  pickMode(detour?'on':'pair');render();
   $('loading').hidden=true;
   requestAnimationFrame(frame);
 })().catch(error=>{

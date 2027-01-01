@@ -1,0 +1,80 @@
+// Offline Chromium smoke test for the two measured four-house trials.
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const {pathToFileURL}=require('node:url');
+const {gunzipSync}=require('node:zlib');
+const {chromium}=require('playwright');
+const file=path.resolve(process.argv[2]);
+const packed=fs.readFileSync(file,'utf8').match(/id="data"[^>]+>([^<]+)<\/script>/)[1];
+const data=JSON.parse(gunzipSync(Buffer.from(packed,'base64')));
+if(process.argv[3])assert.deepEqual(data,require('./extract-detour.cjs').readDetour(process.argv[3]));
+assert.deepEqual(data.runs.map(r=>r.frames.length),[600,600]);
+const crops=data.runs.flatMap(r=>r.people.flatMap(p=>p.pickups));
+assert.equal(crops.length,15);
+const berry=data.runs[1].people[1].pickups[1].siteIndex;
+const shell=data.runs[1].people[2].pickups[0].siteIndex;
+const nut=data.runs[0].people[3].pickups[1].siteIndex;
+
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,
+    args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+  try{
+    const page=await browser.newPage({viewport:{width:1300,height:820},offline:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url());});
+    const click=s=>page.click(s);
+    const next=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    const seek=async t=>{
+      await page.locator('#time').evaluate((el,t)=>{el.value=t;el.dispatchEvent(new Event('input'));},t);
+      await next();
+    };
+    const time=async()=>Number(await page.inputValue('#time'));
+    const visible=i=>page.evaluate(i=>fieldCrops.get(i).mesh.visible,i);
+    const counts=()=>page.locator('.side:visible .totals b').evaluateAll(nodes=>nodes.map(b=>+b.textContent));
+    const switchTo=async arm=>{await click('[data-mode='+arm+']');await next();};
+    await page.goto(pathToFileURL(file).href);
+    await page.locator('#loading').waitFor({state:'hidden'});
+    assert.equal(await page.locator('.side:visible').getAttribute('data-arm'),'all');
+    assert.deepEqual(await counts(),[0,0,0]);
+    await click('[data-at="42"]');await next();
+    assert.equal(await time(),42);
+    assert.match(await page.locator('.side:visible .reading').innerText(),/B.*寄り道.*木苺/);
+    await seek(48.5);assert(await visible(berry));
+    await seek(49);assert(!(await visible(berry)));assert.deepEqual(await counts(),[2,1,0]);
+    await click('#eyes');await switchTo('off');
+    assert.equal(await time(),49);assert(await visible(berry));
+    assert.equal(await page.locator('#eyes').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('.track[aria-pressed=true]').innerText(),'B');
+    assert.deepEqual(await counts(),[1,0,0]);
+    await click('#eyes');await switchTo('pair');
+    assert.equal(await page.locator('.side:visible').count(),2);
+    await click('[data-at="354"]');await next();
+    assert.equal(await time(),354);
+    assert.match(await page.locator('.reading').first().innerText(),/D.*寄り道.*ドングリ/);
+    await switchTo('off');
+    await seek(357);assert(!(await visible(nut)));
+    await seek(356.5);assert(await visible(nut));
+    await click('[data-at="283"]');await next();
+    assert.equal(await time(),283);
+    await seek(284);assert(await visible(shell));
+    await seek(285);assert(!(await visible(shell)));
+    await seek(284);assert(await visible(shell));
+    await click('[data-at="403"]');await next();assert.equal(await time(),403);
+    await seek(480);assert.deepEqual(await counts(),[9,6,6]);
+    await click('#step');await next();assert.deepEqual(await counts(),[9,6,9]);
+    await switchTo('pair');await click('#map');await seek(600);
+    assert.deepEqual(await counts(),[6,1,6,9,6,9]);
+    await seek(0);assert.deepEqual(await counts(),[0,0,0,0,0,0]);
+    await page.selectOption('#rate','4');await click('#play');
+    await page.waitForFunction(()=>Number(document.getElementById('time').value)>0);
+    await click('#play');
+    await page.setViewportSize({width:390,height:844});await next();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const a=await page.locator('.side').first().boundingBox(),b=await page.locator('.side').last().boundingBox();
+    assert(a.height>0&&a.y+a.height<=b.y);
+    assert.deepEqual(errors,[]);
+    console.log('PASS 2 × 600 seconds, shared clock and POV, four detours, food stock, deposits, rewind and mobile');
+  }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

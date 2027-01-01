@@ -1,11 +1,23 @@
-// Loaded in place of outskirts.js for the 192 LW district only.
+// Loaded in place of outskirts.js for recorded district replays.
 // All geometry is for the observer. The exercise used the RGB-D renderer.
-let villageDistrict,fieldSide,villageBounds,fieldSites;
-function installFarField(field) {
+let villageDistrict,fieldSide,villageBounds,fieldSites,fieldCrops;
+function installFarField(field,dynamicSites=null) {
   villageDistrict=field;
   fieldSide=field.cells.length*field.cell;
   villageBounds={west:-fieldSide/2,east:fieldSide/2,north:-fieldSide/2,south:fieldSide/2};
   fieldSites=field.sites.filter(s=>s[3]>0);
+  const crops=new Map();
+  for(const i of dynamicSites||[])crops.set(i,{stock:field.sites[i][3]});
+  fieldCrops=crops;
+  // Panels share one scene. Recompute from the recorded start on every
+  // draw, including backward seeks and sites picked only in the other run.
+  return function updateStock(pickups,sec) {
+    for(const [i,crop] of crops) {
+      let remaining=crop.stock;
+      for(const {t,siteIndex} of pickups)if(siteIndex===i&&t<=sec)remaining--;
+      if(crop.mesh)crop.mesh.visible=remaining>0;
+    }
+  };
 }
 const fieldPaths=[]; // No implied road to a distant harvest.
 function fieldCell(x,z) {
@@ -77,8 +89,9 @@ function buildOutskirts(T,kit,tree,trees) {
   }
   // Keep separate tree meshes so the normal overhead canopy fade can
   // reveal an actor. Scene art approximates silhouettes, not camera pixels.
-  function plant(x,z,kind,radius,height,stock=0) {
+  function plant(x,z,kind,radius,height,stock=0,crop=null) {
     const root=group(scene,x,0,z);
+    if(crop)crop.position.copy(root.position);
     const oak=kind==='acorn', orchard=kind==='fruit', forest=!oak&&!orchard;
     const a=rand()*Math.PI*2, r=radius || (oak ? .45 : .272)*(.85+.3*rand());
     const h=height || (forest?4.65:4.35)+rand()*.42;
@@ -105,15 +118,15 @@ function buildOutskirts(T,kit,tree,trees) {
         }
         if(orchard && stock)for(let i=-1;i<=1;i++){
           const t=angle+i*.96,dx=u+1.09*Math.cos(t),dz=v+1.09*Math.sin(t);
-          bud(root,crown,0xef4825,dx,y-.34,dz,.213,.23,.213);
-          bud(root,small,0xa4c342,dx+.08,y-.11,dz,.16,.055,.09);
+          bud(crop||root,crown,0xef4825,dx,y-.34,dz,.213,.23,.213);
+          bud(crop||root,small,0xa4c342,dx+.08,y-.11,dz,.16,.055,.09);
         }
       }
     }
     if(oak && stock)for(let i=0;i<6;i++){
       const angle=i*Math.PI/3, dx=1.56*Math.sin(angle), dz=1.56*Math.cos(angle);
-      bud(root,crown,0xd38230,dx,.16,dz,.17,.185,.17);
-      bud(root,small,0x6e3926,dx,.29,dz,.17,.127,.17);
+      bud(crop||root,crown,0xd38230,dx,.16,dz,.17,.185,.17);
+      bud(crop||root,small,0x6e3926,dx,.29,dz,.17,.127,.17);
     }
     const meshTree=bakeVillage(T,root);
     meshTree.material.side=T.FrontSide;
@@ -137,27 +150,30 @@ function buildOutskirts(T,kit,tree,trees) {
       shade(x,z,r*1.5);
     }
   }
-  // As in vision.jl, a bare plant remains after nearby food was removed.
-  // The crop shows initial presence, not the number of units left.
-  for(const [x,z,kind,stock] of sites) {
-    if(kind==='fruit'||kind==='acorn')plant(x,z,kind,null,null,stock);
+  // As in vision.jl, a crop is visible until the last unit is picked.
+  // Bake only changing crops separately, leaving bare plants in place.
+  for(const [siteIndex,[x,z,kind,stock]] of sites.entries()) {
+    const changing=fieldCrops.get(siteIndex);
+    const crop=changing&&stock ? group(scene) : null;
+    if(kind==='fruit'||kind==='acorn')plant(x,z,kind,null,null,stock,crop);
     if(kind==='berry') {
       bud(details,crown,0x438339,x,.43,z,.78,.58,.77);
       shade(x,z,1.4);
       for(let i=0;i<6;i++){
         const a=i*Math.PI/3,u=Math.sin(a),v=Math.cos(a);
         bud(details,small,0x87b846,x+.51*u,.63,z+.51*v,.33,.31,.33);
-        if(stock)bud(details,crown,0xd32350,x+.78*u,.80,z+.78*v,.18);
+        if(stock)bud(crop||details,crown,0xd32350,x+.78*u,.80,z+.78*v,.18);
       }
     }
     if(kind==='shell'&&stock) {
-      shade(x,z,.93);
+      if(!crop)shade(x,z,.93); // Avoid a permanent shadow after pickup.
       for(const [dx,dz] of [[-.2,-.16],[.14,-.04],[.04,.26]]) {
-        bud(details,crown,0xffe1d6,x+dx,.116,z+dz,.217,.12,.205);
+        bud(crop||details,crown,0xffe1d6,x+dx,.116,z+dz,.217,.12,.205);
         for(let j=-1;j<=1;j++)
-          bud(details,small,0xe99472,x+dx+.074*j,.217,z+dz,.021,.028,.13);
+          bud(crop||details,small,0xe99472,x+dx+.074*j,.217,z+dz,.021,.028,.13);
       }
     }
+    if(crop)changing.mesh=bakeVillage(T,crop,false);
   }
   bakeVillage(T,details,false);
   // Sparse ground detail for close-ups. Keep it in tiles so a village
