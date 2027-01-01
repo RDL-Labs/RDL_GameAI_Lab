@@ -1,0 +1,421 @@
+{
+    "meta": {
+        "julia": "1.13.1",
+        "threads": 1,
+        "frames": 88,
+        "residents": [
+            "npc_a",
+            "npc_b",
+            "npc_c",
+            "npc_d"
+        ],
+        "fine": 41,
+        "pose_sha": "4bfe9732103d74f0d6d131d46e4eebde182daa99f8f28d6eed02822506e4ff7d",
+        "camera": {
+            "yaw": 45,
+            "hfov": 110,
+            "down": 17,
+            "far": 48
+        },
+        "cases": [
+            {
+                "label": "village128",
+                "faces": 421531,
+                "sites": 556,
+                "bearing": 93,
+                "parts": 5630,
+                "sha256": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705"
+            },
+            {
+                "label": "ring192",
+                "faces": 422843,
+                "sites": 614,
+                "bearing": 151,
+                "parts": 6350,
+                "sha256": "b7aa71ce6ce89fb66afe4425a6b61ab5096f5e7d7d103964fa935d60abae0b7b"
+            },
+            {
+                "label": "offscreen_copy",
+                "faces": 843062,
+                "sites": 1112,
+                "bearing": 186,
+                "parts": 11251,
+                "sha256": "ad88fc784006cf5d7ca01517071ffedca4b8fe742558524aa7ea13160011a2b0"
+            }
+        ]
+    },
+    "results": [
+        {
+            "engine": "godot",
+            "label": "village128",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "4.7.2-stable (official)",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 16.698111363636365,
+                    "sensor_ms": 12.176518181818182,
+                    "allocated": 98472560,
+                    "gc_ms": 6.915100000000001
+                },
+                {
+                    "total_ms": 21.48081477272727,
+                    "sensor_ms": 16.904278409090907,
+                    "allocated": 98472480,
+                    "gc_ms": 9.120700000000001
+                },
+                {
+                    "total_ms": 23.397842045454546,
+                    "sensor_ms": 18.860557954545456,
+                    "allocated": 98472416,
+                    "gc_ms": 7.4643
+                }
+            ]
+        },
+        {
+            "engine": "godot",
+            "label": "ring192",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "4.7.2-stable (official)",
+            "diff": {
+                "pixels": 1945600,
+                "color": 305,
+                "depth_001": 305
+            },
+            "rows": [
+                {
+                    "total_ms": 16.344547727272726,
+                    "sensor_ms": 11.629920454545454,
+                    "allocated": 98472032,
+                    "gc_ms": 7.3546000000000005
+                },
+                {
+                    "total_ms": 16.377023863636364,
+                    "sensor_ms": 11.469882954545454,
+                    "allocated": 98472352,
+                    "gc_ms": 7.908
+                },
+                {
+                    "total_ms": 16.318420454545453,
+                    "sensor_ms": 11.58717159090909,
+                    "allocated": 98472448,
+                    "gc_ms": 5.4269
+                }
+            ]
+        },
+        {
+            "engine": "godot",
+            "label": "offscreen_copy",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "4.7.2-stable (official)",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 26.413439772727273,
+                    "sensor_ms": 20.103547727272726,
+                    "allocated": 193473776,
+                    "gc_ms": 8.9459
+                },
+                {
+                    "total_ms": 32.362643181818186,
+                    "sensor_ms": 26.093674999999998,
+                    "allocated": 193473760,
+                    "gc_ms": 10.3861
+                },
+                {
+                    "total_ms": 30.71849431818182,
+                    "sensor_ms": 24.39064886363636,
+                    "allocated": 193473952,
+                    "gc_ms": 8.5622
+                }
+            ]
+        },
+        {
+            "engine": "godot",
+            "label": "offscreen_copy",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "4.7.2-stable (official)",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 27.07883863636364,
+                    "sensor_ms": 20.769157954545452,
+                    "allocated": 193473616,
+                    "gc_ms": 6.401
+                },
+                {
+                    "total_ms": 26.048243181818183,
+                    "sensor_ms": 19.806675,
+                    "allocated": 193473568,
+                    "gc_ms": 8.0645
+                },
+                {
+                    "total_ms": 26.14759659090909,
+                    "sensor_ms": 19.862875,
+                    "allocated": 193473728,
+                    "gc_ms": 10.3481
+                }
+            ]
+        },
+        {
+            "engine": "godot",
+            "label": "ring192",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "4.7.2-stable (official)",
+            "diff": {
+                "pixels": 1945600,
+                "color": 305,
+                "depth_001": 305
+            },
+            "rows": [
+                {
+                    "total_ms": 16.07871477272727,
+                    "sensor_ms": 11.420595454545454,
+                    "allocated": 98472480,
+                    "gc_ms": 7.4157
+                },
+                {
+                    "total_ms": 17.579473863636363,
+                    "sensor_ms": 12.788053409090908,
+                    "allocated": 98472672,
+                    "gc_ms": 6.321700000000001
+                },
+                {
+                    "total_ms": 15.846571590909091,
+                    "sensor_ms": 11.356347727272727,
+                    "allocated": 98472720,
+                    "gc_ms": 2.7056
+                }
+            ]
+        },
+        {
+            "engine": "godot",
+            "label": "village128",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "4.7.2-stable (official)",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 17.395782954545453,
+                    "sensor_ms": 13.113539772727272,
+                    "allocated": 98473024,
+                    "gc_ms": 5.8782
+                },
+                {
+                    "total_ms": 16.63778068181818,
+                    "sensor_ms": 11.963151136363637,
+                    "allocated": 98472752,
+                    "gc_ms": 4.4473
+                },
+                {
+                    "total_ms": 15.886814772727273,
+                    "sensor_ms": 11.649473863636361,
+                    "allocated": 98472528,
+                    "gc_ms": 2.9221999999999997
+                }
+            ]
+        },
+        {
+            "engine": "opencl",
+            "label": "village128",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "32.0.101.8724",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 5.381063636363636,
+                    "sensor_ms": 1.1626863636363636,
+                    "allocated": 98696400,
+                    "gc_ms": 4.1694
+                },
+                {
+                    "total_ms": 5.5760261363636365,
+                    "sensor_ms": 1.1372977272727274,
+                    "allocated": 98695792,
+                    "gc_ms": 7.1655
+                },
+                {
+                    "total_ms": 5.5202625,
+                    "sensor_ms": 1.1802420454545455,
+                    "allocated": 98696176,
+                    "gc_ms": 2.9597
+                }
+            ]
+        },
+        {
+            "engine": "opencl",
+            "label": "ring192",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "32.0.101.8724",
+            "diff": {
+                "pixels": 1945600,
+                "color": 306,
+                "depth_001": 306
+            },
+            "rows": [
+                {
+                    "total_ms": 5.393193181818182,
+                    "sensor_ms": 1.0761920454545455,
+                    "allocated": 98696416,
+                    "gc_ms": 3.525
+                },
+                {
+                    "total_ms": 5.728225,
+                    "sensor_ms": 1.1216420454545455,
+                    "allocated": 98695760,
+                    "gc_ms": 0
+                },
+                {
+                    "total_ms": 5.5272761363636365,
+                    "sensor_ms": 1.106353409090909,
+                    "allocated": 98695600,
+                    "gc_ms": 0
+                }
+            ]
+        },
+        {
+            "engine": "opencl",
+            "label": "offscreen_copy",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "32.0.101.8724",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 7.4002954545454545,
+                    "sensor_ms": 1.2199977272727272,
+                    "allocated": 193696672,
+                    "gc_ms": 7.2812
+                },
+                {
+                    "total_ms": 7.152478409090909,
+                    "sensor_ms": 1.2451590909090908,
+                    "allocated": 193696304,
+                    "gc_ms": 8.4641
+                },
+                {
+                    "total_ms": 7.1783920454545465,
+                    "sensor_ms": 1.2405079545454545,
+                    "allocated": 193696576,
+                    "gc_ms": 7.8210999999999995
+                }
+            ]
+        },
+        {
+            "engine": "opencl",
+            "label": "offscreen_copy",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "32.0.101.8724",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 7.548096590909091,
+                    "sensor_ms": 1.2474147727272726,
+                    "allocated": 193696272,
+                    "gc_ms": 11.7946
+                },
+                {
+                    "total_ms": 7.554807954545454,
+                    "sensor_ms": 1.3040977272727272,
+                    "allocated": 193696384,
+                    "gc_ms": 9.5245
+                },
+                {
+                    "total_ms": 7.354960227272727,
+                    "sensor_ms": 1.1899704545454546,
+                    "allocated": 193696736,
+                    "gc_ms": 8.2959
+                }
+            ]
+        },
+        {
+            "engine": "opencl",
+            "label": "ring192",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "32.0.101.8724",
+            "diff": {
+                "pixels": 1945600,
+                "color": 306,
+                "depth_001": 306
+            },
+            "rows": [
+                {
+                    "total_ms": 5.698442045454546,
+                    "sensor_ms": 1.098290909090909,
+                    "allocated": 98695728,
+                    "gc_ms": 0
+                },
+                {
+                    "total_ms": 5.690182954545455,
+                    "sensor_ms": 1.0894602272727274,
+                    "allocated": 98695616,
+                    "gc_ms": 0
+                },
+                {
+                    "total_ms": 5.520921590909091,
+                    "sensor_ms": 1.1093545454545455,
+                    "allocated": 98695792,
+                    "gc_ms": 0
+                }
+            ]
+        },
+        {
+            "engine": "opencl",
+            "label": "village128",
+            "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+            "version": "32.0.101.8724",
+            "diff": {
+                "pixels": 1945600,
+                "color": 0,
+                "depth_001": 0
+            },
+            "rows": [
+                {
+                    "total_ms": 5.532871590909091,
+                    "sensor_ms": 1.241519318181818,
+                    "allocated": 98695952,
+                    "gc_ms": 5.2848
+                },
+                {
+                    "total_ms": 5.579388636363636,
+                    "sensor_ms": 1.2062238636363636,
+                    "allocated": 98696096,
+                    "gc_ms": 0
+                },
+                {
+                    "total_ms": 5.286439772727272,
+                    "sensor_ms": 1.166790909090909,
+                    "allocated": 98695920,
+                    "gc_ms": 0
+                }
+            ]
+        }
+    ]
+}
