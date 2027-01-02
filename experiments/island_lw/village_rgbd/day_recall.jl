@@ -6,15 +6,18 @@ const DAY_VIEWS=NamedTuple[]
 const CHECK_FROM_US=Ref{Union{Nothing,Int}}(nothing)
 day_check_visibility(now)=CHECK_FROM_US[]!==nothing && now>=CHECK_FROM_US[]
 const DAY_OPTIONS=Dict{String,NamedTuple}()
+# For saved diagnostics only. A tuple gives every missing-ray pattern a
+# different type, forcing JSON3 to compile thousands of writers at day end.
+day_distances(xs)=Union{Nothing,eltype(xs)}[isfinite(x) ? x : nothing for x in xs]
 function day_options!(actor,now,family,candidates,move)
     day_check_visibility(now) || return
     frame=VillageEyes.CURRENT[actor]
     DAY_OPTIONS[actor]=(;now,family,total=length(candidates),
         walking=count(c->get(c,"action",nothing) in ("walk","run"),candidates),
         steps=count(row->row["cost"]!==nothing,move["energy"]["rows"]),
-        clearance=Tuple(isfinite(x) ? x : nothing for x in frame.obs.clearance),
+        clearance=day_distances(frame.obs.clearance),
         front_colors=Tuple(frame.obs.colors[:,1]),
-        front_depths=Tuple(isfinite(x) ? x : nothing for x in frame.obs.fan[:,1]))
+        front_depths=day_distances(@view frame.obs.fan[:,1]))
 end
 function install_day_recall!(swap)
     install_home_recall!(swap)
