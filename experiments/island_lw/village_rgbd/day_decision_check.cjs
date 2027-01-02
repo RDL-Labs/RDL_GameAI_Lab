@@ -41,7 +41,23 @@ async function audit(base,dir,actor,start,end) {
   const from=Number(start??0), until=Number(end??seconds);
   assert(index>=0 && Number.isInteger(from) && Number.isInteger(until) &&
          0<=from && from<until && until<=seconds);
-  const plans=run.goal_steps.filter(step=>step.actor===actor);
+  // A focused task can execute an earlier plan for many ticks without
+  // consulting the decision loop again. Only skip confirmed continuations.
+  const history=run.cognition[actor];
+  let state=0,continued=0;
+  const plans=run.goal_steps.filter(step=>{
+    if(step.actor!==actor) return false;
+    while(history[state+1]?.sec<=step.sec) state++;
+    const view=run.views[step.sec*actors.length+index];
+    if(history[state].state==='focused'){
+      assert(!view.observed && !view.options);
+      assert.equal(step.action,run.trial[step.sec].actions[index]);
+      continued++;
+      return false;
+    }
+    assert.equal(history[state].state,'seeing');
+    return true;
+  });
   const groups={}, capacity=[];
   const distance=([x,z])=>Math.hypot(x-home[0],z-home[1]);
   let count=0,draws=0,samples=0,ranked=0,checked=0,stopped=0;
@@ -93,7 +109,7 @@ async function audit(base,dir,actor,start,end) {
   }
   assert.equal(count,plans.length);
   for (const g of Object.values(groups)) g.meanProbability=g.probabilitySum/draws;
-  console.log(JSON.stringify({actor,from,until,verifiedPlans:count,samples,checked,ranked,
+  console.log(JSON.stringify({actor,from,until,verifiedPlans:count,continued,samples,checked,ranked,
     draws,withoutWalk:stopped,groups,capacity},null,2));
 }
 audit(...process.argv.slice(2)).catch(e=>{console.error(e); process.exitCode=1;});
