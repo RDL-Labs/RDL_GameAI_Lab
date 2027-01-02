@@ -1,8 +1,25 @@
 # Standard four-house start and full LW clock. Only a fresh rehearsal of
 # the plaza survives into the outing; there is no night-start fixture.
 const DAY_VIEWS=NamedTuple[]
+# Optional onset of the local A/B test, in elapsed seconds. No change of
+# purpose, movement, observer state or RNG at the comparison boundary.
+const CHECK_FROM_US=Ref{Union{Nothing,Int}}(nothing)
+day_check_visibility(now)=CHECK_FROM_US[]!==nothing && now>=CHECK_FROM_US[]
+const DAY_OPTIONS=Dict{String,NamedTuple}()
+function day_options!(actor,now,family,candidates,move)
+    day_check_visibility(now) || return
+    frame=VillageEyes.CURRENT[actor]
+    DAY_OPTIONS[actor]=(;now,family,total=length(candidates),
+        walking=count(c->get(c,"action",nothing) in ("walk","run"),candidates),
+        steps=count(row->row["cost"]!==nothing,move["energy"]["rows"]),
+        clearance=Tuple(isfinite(x) ? x : nothing for x in frame.obs.clearance),
+        front_colors=Tuple(frame.obs.colors[:,1]),
+        front_depths=Tuple(isfinite(x) ? x : nothing for x in frame.obs.fan[:,1]))
+end
 function install_day_recall!(swap)
     install_home_recall!(swap)
+    choice="plan=choose_method!(s,candidates,source;observe_distribution=route_review)"
+    swap(choice,"Main.day_options!(a,now,family,candidates,moves[a])\n                            "*choice)
     anchor="Main.village_frame!(sec,w,plans,social_views)"
     swap(anchor,anchor*"\n        Main.day_views!(sec,tick_time,plans)")
 end
@@ -28,27 +45,38 @@ function day_views!(sec,tick,plans)
                 prior_R=get(review,:prior_R,nothing),evidence=get(review,:evidence,nothing),
                 advantage=get(review,:advantage,nothing))
         end
-        push!(DAY_VIEWS,(;sec,actor,rule,observed,hearth,recall,location))
+        frame=(;sec,actor,rule,observed,hearth,recall,location)
+        if day_check_visibility(tick.local_us)
+            audit=get(DAY_OPTIONS,actor,nothing)
+            options=audit!==nothing && audit.now==tick.local_us ? audit : nothing
+            omission=observed ? get(owner.beliefs.review,:omission,nothing) : nothing
+            frame=merge(frame,(;options,omission))
+        end
+        push!(DAY_VIEWS,frame)
     end
 end
 
-function run_village_day(source,out)
+function run_village_day(source,out,check_from=nothing)
     with_village_trial(source,out) do base,world,backend,shared
         clock=base.clock
         seconds,remainder=divrem(clock.day_us,1_000_000)
         @assert remainder==0 && village_window_us[]==0 && shared.start=="return"
+        check_from===nothing || 0<=check_from<seconds || error("Check interval must start within the day")
         mode="binding_h"
         lesson=learn_home_views(base,world,backend)
         rehearsal=(;angles=HOME_VIEW_TURNS,anchors=Dict(a=>length(lesson[a]) for a in LW.IDS))
         cfg=merge(shared,(;seconds,day=1,start_us=0,initial_fruit=1,home=base.scene.home,
             clearing=LW.ISLAND_DISTRICT.clearing,dusk_us=clock.phase_boundaries_us[3],
             quiet_us=clock.quiet_night_us,warmup_seconds=0,recall=mode,rehearsal))
+        check_from===nothing || (cfg=merge(cfg,(;check_landmarks_from=check_from)))
         println(JSON3.write(cfg))
         flush(stdout)
         reset_tree_day!()
         reset_village_stride!()
         reset_home_recall!(lesson,mode)
         empty!(DAY_VIEWS)
+        empty!(DAY_OPTIONS)
+        CHECK_FROM_US[]=check_from===nothing ? nothing : check_from*1_000_000
         try
             record=store_trial(base,world,backend,cfg,cfg.start,seconds)
             @assert length(record.trial)==length(record.resolved)==seconds
@@ -61,6 +89,8 @@ function run_village_day(source,out)
                     stride=village_stride_report()))
             end
         finally
+            CHECK_FROM_US[]=nothing
+            empty!(DAY_OPTIONS)
             reset_home_recall!(nothing,"off")
             empty!(DAY_VIEWS)
         end
@@ -68,5 +98,5 @@ function run_village_day(source,out)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    run_village_day(ARGS...)
+    run_village_day(ARGS[1],ARGS[2],length(ARGS)==3 ? parse(Int,ARGS[3]) : nothing)
 end

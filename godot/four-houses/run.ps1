@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][string]$Julia,
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$Output,
-    [switch]$FullDay
+    [switch]$FullDay,
+    [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom
 )
 & (Join-Path $PSScriptRoot 'compare.ps1') @PSBoundParameters -Village

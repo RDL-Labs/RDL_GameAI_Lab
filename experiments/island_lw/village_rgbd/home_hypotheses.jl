@@ -6,8 +6,9 @@ mutable struct LocationBelief
     motion::LW.D
     balance::LW.D
     links::Vector{Float64} # one per remembered fragment, final slot for the hearth itself
+    missed::Vector{Float64} # strongest outstanding negative evidence for each remembered cue
 end
-LocationBelief(id,motion,slots)=LocationBelief(id,motion,LW.forecast_difference_state(),zeros(slots))
+LocationBelief(id,motion,slots)=LocationBelief(id,motion,LW.forecast_difference_state(),zeros(slots),zeros(slots))
 mutable struct HomeHypotheses
     active::LocationBelief
     previous::Union{Nothing,LocationBelief}
@@ -74,8 +75,8 @@ function location_evidence!(belief,measured,width)
     (;gap,joint,before,after=location_H(belief))
 end
 
-# Only an independently supported position may contradict the motion forecast.
-# No range, absence of a lamp or missing surface is itself an error.
+# Only an independently supported position can replace the motion forecast.
+# A visibility check may later weaken it without supplying a new position.
 function reconsider_location!(beliefs,pose,flame,anchors)
     active=beliefs.active
     use_binding=!isempty(active.links)

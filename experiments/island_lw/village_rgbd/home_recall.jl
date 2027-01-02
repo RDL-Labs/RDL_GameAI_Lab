@@ -10,13 +10,16 @@ struct HomeAnchor
     rgb::UInt32
     point::ComplexF64                    # in the learned scene, relative to perceived fire
     binding::Float64
+    light_area::Float64                  # learned lit pixels × distance² / panel width²
 end
+HomeAnchor(rgb,point,binding)=HomeAnchor(rgb,point,binding,0.)
 
 # Use the same horizontal angular samples as the shape cues. An uncoloured
 # silhouette, clothing or fire itself must not corroborate its own identity.
+const HOME_FAN_ANGLES=-90.:15.:90. # degrees, first elevation in VillageEyes.decode
 function home_fragments(obs)
     parts=HomeFragment[]
-    for (i,angle) in enumerate(-90.:15.:90.)
+    for (i,angle) in enumerate(HOME_FAN_ANGLES)
         d=obs.fan[i,1]
         isfinite(d) && d<=PLACE_OPTICS.range || continue
         c=obs.colors[i,1]
@@ -31,8 +34,9 @@ function home_fragments(obs)
     parts
 end
 
-function home_anchors(photos)
+function home_anchors(photos;panel_width=nothing)
     samples=Tuple{UInt32,ComplexF64,Int}[]
+    areas=Float64[]
     origins=ComplexF64[]
     for (turn,obs) in photos
         rotation=cispi(-turn/180)
@@ -40,20 +44,27 @@ function home_anchors(photos)
         flame===nothing || push!(origins,complex(flame["right"],flame["forward"])*rotation)
         for part in home_fragments(obs)
             point=rotation*part.point
+            area=0.
+            if panel_width!==nothing && part.rgb==VillageEyes.TORCH_FLAME
+                beacon=findfirst(b->complex(b.r,b.f)==part.point,obs.beacons)
+                beacon===nothing || (area=obs.beacons[beacon].n*abs2(point)/panel_width^2)
+            end
             i=findfirst(s->s[1]==part.rgb && abs(s[2]-point)<=PLACE_OPTICS.spread,samples)
             if i===nothing
                 push!(samples,(part.rgb,point,1))
+                push!(areas,area)
             else
                 rgb,old,n=samples[i]
                 samples[i]=(rgb,(n*old+point)/(n+1),n+1)
+                areas[i]=(n*areas[i]+area)/(n+1)
             end
         end
     end
     isempty(origins) && return HomeAnchor[]
     hearth=sum(origins)/length(origins)
     # Same diminishing support and distance scale as place_layout.
-    [HomeAnchor(rgb,p-hearth,(n/(n+1))/(1+abs2(p-hearth)/PLACE_OPTICS.village^2))
-        for (rgb,p,n) in samples]
+    [HomeAnchor(rgb,p-hearth,(n/(n+1))/(1+abs2(p-hearth)/PLACE_OPTICS.village^2),areas[j])
+        for (j,(rgb,p,n)) in enumerate(samples)]
 end
 
 # Test camera poses only. No training action, prescribed movement, learned
@@ -77,11 +88,11 @@ function learn_home_views(base,world,backend)
             push!(photos[a],(turn,VillageEyes.decode(picture)))
         end
     end
-    Dict(a=>home_anchors(photos[a]) for a in LW.IDS)
+    Dict(a=>home_anchors(photos[a];panel_width=width) for a in LW.IDS)
 end
 
 # Fit present fragments to remembered relations. A lone light cannot set
-# the pose. Missing fragments supply neither support nor contradiction.
+# the pose. A missing fragment never supplies a replacement location.
 struct HomeFit
     origin::ComplexF64
     rotation::ComplexF64
@@ -135,6 +146,7 @@ function home_pose(anchors,parts,possible)
 end
 
 include("home_hypotheses.jl")
+include("home_visibility.jl")
 const HOME_RECALL_MODES=("scene","position","continuity","position_h","binding_h")
 
 mutable struct HomeObserver
@@ -206,13 +218,20 @@ function home_advance!(owner,now,delta,heading)
     turn
 end
 
-function home_picture!(actor,now,obs,delta,heading)
+function home_picture!(actor,now,obs,delta,heading;panel_width=nothing)
     owner=get(HOME_OBSERVERS,actor,nothing)
     owner===nothing && return
     owner.beliefs!==nothing && owner.view!==nothing && owner.view.now==now && return
     turn=home_advance!(owner,now,delta,heading)
     parts=home_fragments(obs)
     (;prior,near,fit)=home_estimate!(owner,parts,VillageEyes.camp(obs),turn)
+    if panel_width!==nothing && owner.beliefs!==nothing && !isempty(owner.beliefs.active.links)
+        assess_home_visibility!(owner,obs,parts,fit,panel_width)
+        if iszero(location_effective(owner.beliefs.active))
+            near=0.
+            fit=nothing
+        end
+    end
     matched=fit===nothing ? 0 : length(fit.pairs)
     audit=(;near,prior,matched,checked=false,ranked=0,offered=0,selected=false,reordered=false)
     owner.view=(;now,parts,fit,audit,ranks=Dict{String,Float64}())

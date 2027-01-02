@@ -19,7 +19,10 @@ include("village_light.jl")
 
 function walk_camera!(actor,now,images,obs,delta,heading)
     tree_day_capture!(actor,now,images,heading)
-    isdefined(Main,:home_picture!) && home_picture!(actor,now,obs,delta,heading)
+    if isdefined(Main,:home_picture!)
+        check=isdefined(Main,:day_check_visibility) && day_check_visibility(now)
+        home_picture!(actor,now,obs,delta,heading;panel_width=check ? size(images[1].depth,2) : nothing)
+    end
 end
 
 function with_village_trial(run,source,out)

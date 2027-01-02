@@ -229,3 +229,95 @@ end
     @test owner.beliefs.review.event=="hearth" && owner.beliefs.review.effective>0
     @test location_origin(owner.motion)==1im && owner.motion["anchors"]==1
 end
+
+@testset "Only observable missing landmarks can contradict a location" begin
+    torch=HomeAnchor(VillageEyes.TORCH_FLAME,0im,.6,1/128)
+    wall=HomeAnchor(0xabcdef,0im,.6)
+    empty_scene=recall_fixture(HomeFragment[])
+    cue(anchor,point=4im,parts=HomeFragment[])=expected_home_cue(anchor,point,empty_scene,parts,64)
+    @test cue(torch)==(:light,2/3)
+    @test cue(HomeAnchor(torch.rgb,torch.point,torch.binding))==(:unresolved,0.)
+    @test cue(wall)==(:unresolved,0.)
+    @test cue(torch,-4im)==(:outside,0.)
+    @test cue(torch,im*(PLACE_OPTICS.range+1))==(:outside,0.)
+    @test cue(torch,4im,[HomeFragment(torch.rgb,7im,0.)])==(:ambiguous,0.)
+    empty_scene.fan[7,1]=.3
+    @test cue(torch)==cue(wall)==(:occluded,0.)
+    empty_scene.fan[7,1]=6.
+    empty_scene.colors[7,1]=VillageLight.SHAPE_ONLY
+    @test cue(wall)==(:unresolved,0.)
+    empty_scene.colors[7,1]=wall.rgb
+    @test cue(wall)==(:ambiguous,0.)
+    empty_scene.colors[7,1]=0x296c57
+    @test cue(wall)==(:surface,1.)
+end
+
+@testset "Rehearsal estimates angular area. A new position is not charged twice" begin
+    picture=recall_fixture([HomeFragment(VillageEyes.TORCH_FLAME,4im,0.)])
+    push!(picture.clusters,VillageEyes.Cluster(5,0.,1.,1,1.))
+    lesson=home_anchors([(0.,picture)];panel_width=64)
+    @test only(lesson).point==3im
+    @test only(lesson).light_area==16/64^2
+    actor="npc_b"
+    owner=HOME_OBSERVERS[actor]=HomeObserver(lesson,"binding_h")
+    try
+        blank=recall_fixture(HomeFragment[])
+        home_picture!(actor,0,blank,(0.,0.),0.;panel_width=64)
+        @test !owner.motion["known"] && iszero(location_H(owner.beliefs.active))
+        owner.rotation=1.0+0.0im
+        push!(blank.clusters,only(picture.clusters))
+        home_picture!(actor,1,blank,(0.,0.),0.;panel_width=64)
+        @test owner.beliefs.review.event=="hearth"
+        @test !hasproperty(owner.beliefs.review,:omission) && iszero(location_H(owner.beliefs.active))
+        empty!(blank.clusters)
+        owner.rotation=1.0+0.0im
+        home_picture!(actor,2,blank,(0.,0.),0.;panel_width=64)
+        @test owner.beliefs.review.omission.added>0
+    finally
+        empty!(HOME_OBSERVERS)
+    end
+end
+
+@testset "One absence per anchor and hypothesis, refreshed by seeing it again" begin
+    actor="npc_b"
+    torch=HomeAnchor(VillageEyes.TORCH_FLAME,0im,.6,1/128)
+    empty_scene=recall_fixture(HomeFragment[])
+    visible=recall_fixture([HomeFragment(torch.rgb,4im,0.)])
+    function fixture(width)
+        owner=HomeObserver([torch],"binding_h")
+        HOME_OBSERVERS[actor]=owner
+        owner.motion["known"]=true
+        owner.motion["forward"]=4.
+        owner.motion["uncertainty"]=width
+        owner.rotation=1.0+0.0im
+        owner.beliefs.active.links[1]=torch.binding
+        owner
+    end
+    try
+        owner=fixture(0.)
+        held=owner.beliefs.active
+        home_picture!(actor,0,empty_scene,(0.,0.),0.)
+        @test iszero(location_H(held))
+        home_picture!(actor,1,empty_scene,(0.,0.),0.;panel_width=64)
+        charged=location_H(held)
+        @test 0<charged<location_R(held)
+        @test owner.beliefs.review.omission.added≈charged
+        @test owner.beliefs.review.effective≈torch.binding-charged
+        for now in (1,2,3)
+            home_picture!(actor,now,empty_scene,(0.,0.),0.;panel_width=64)
+            @test location_H(held)==charged
+        end
+        home_picture!(actor,4,visible,(0.,0.),0.;panel_width=64)
+        @test held.missed[1]==0 && location_H(held)==charged
+        home_picture!(actor,5,empty_scene,(0.,0.),0.;panel_width=64)
+        @test location_H(held)>location_R(held) && owner.beliefs.previous===nothing
+        @test owner.view.audit.near==0 && owner.view.fit===nothing
+        @test location_origin(owner.motion)==4im
+        uncertain=fixture(12.)
+        home_picture!(actor,1,empty_scene,(0.,0.),0.;panel_width=64)
+        @test 0<location_H(uncertain.beliefs.active)<charged
+        @test location_H(held)>charged
+    finally
+        empty!(HOME_OBSERVERS)
+    end
+end

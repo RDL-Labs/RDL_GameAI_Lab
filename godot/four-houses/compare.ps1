@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [switch]$Village,
     [switch]$FullDay,
+    [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom,
     [switch]$Lighting,
     [switch]$NightReturn,
     [ValidateSet('off','scene','position','continuity','position_h','binding_h')][string]$NightRecall = 'off',
@@ -27,6 +28,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if ($FullDay -and -not $Village) { throw 'FullDay requires Village' }
+if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom') -and -not $FullDay) { throw 'CheckLandmarksFrom requires FullDay' }
 if ($NightRecall -ne 'off' -and -not $NightReturn) { throw 'NightRecall requires NightReturn' }
 $nightTrace = $NightReturn -and $TraceResident -and $NightRecall -ne 'off'
 if ($TraceResident -and -not ($FoodDetour -or $nightTrace)) { throw 'TraceResident requires FoodDetour or NightReturn with recall enabled' }
@@ -76,7 +78,9 @@ try {
         } elseif ($Lighting) {
             & $juliaPath @jlFlags "$scriptPath/light_probe.jl" $inputPath $dir
         } elseif ($FullDay) {
-            & $juliaPath @jlFlags "$scriptPath/day_recall.jl" $inputPath $dir
+            $dayArgs = @($inputPath,$dir)
+            if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom')) { $dayArgs += $CheckLandmarksFrom }
+            & $juliaPath @jlFlags "$scriptPath/day_recall.jl" @dayArgs
         } elseif ($Village) {
             & $juliaPath @jlFlags "$scriptPath/village.jl" $inputPath $dir
         } elseif ($TraceResident) {
