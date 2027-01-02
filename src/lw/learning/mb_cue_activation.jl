@@ -1,7 +1,7 @@
 # Current decision only. Rank observed hypotheses before allocating action
 # rows. The rank itself is never a bonus or a learning event.
 function mb_cue_activation(map,pool,move,goal,H,threshold,now,stats;food_angle=nothing,ground=false,
-        shape_links=nothing)
+        shape_links=nothing,place_recall=nothing)
     cues=pool.items
     directions=Union{Nothing,Int}[cue_walk_direction(c,move) for c in cues]
     shapes=[cues[i] for i in eachindex(cues) if directions[i]!==nothing && cues[i]["kind"]=="shape"]
@@ -36,7 +36,11 @@ function mb_cue_activation(map,pool,move,goal,H,threshold,now,stats;food_angle=n
         end
         # A remembered link can recall a partial shape, but never make it
         # certain, observable through an obstacle, or physically walkable.
-        cue["tier"]>level && link===nothing && outbound[i]<=0 && continue
+        # A personal place hypothesis can recall an observed fragment. Its
+        # support affects retrieval only, never execution, reward or arrival.
+        place=place_recall===nothing || goal!="home" || cue["source"]!="ob:$now:$(map["actor"])" ?
+            0. : get(place_recall,key,0.)
+        cue["tier"]>level && link===nothing && outbound[i]<=0 && place<=0 && continue
         push!(indices,i)
         if link!==nothing || outbound[i]>0
             strengths[i]=(link===nothing ? 0. : link["gain"])+log1p(outbound[i])
@@ -47,6 +51,7 @@ function mb_cue_activation(map,pool,move,goal,H,threshold,now,stats;food_angle=n
             frontier[key]=patch
             strengths[i]=patch.bonus-patch.penalty
         end
+        place>0 && (strengths[i]=max(strengths[i],place))
     end
 
     # Ties include the whole equally supported group. In particular, no

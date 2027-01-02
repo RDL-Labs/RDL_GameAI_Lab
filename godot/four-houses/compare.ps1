@@ -8,6 +8,7 @@ param(
     [switch]$Village,
     [switch]$Lighting,
     [switch]$NightReturn,
+    [ValidateSet('off','scene','position')][string]$NightRecall = 'off',
     [switch]$CheckOnly,
     [switch]$HouseStores,
     [switch]$ForageRoutes,
@@ -24,6 +25,7 @@ param(
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
+if ($NightRecall -ne 'off' -and -not $NightReturn) { throw 'NightRecall requires NightReturn' }
 if ($TraceResident -and -not $FoodDetour) { throw 'TraceResident requires FoodDetour' }
 if ($FrontierGoal -and (-not $FoodDetour -or $TraceResident)) { throw 'FrontierGoal requires FoodDetour without TraceResident' }
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
@@ -65,7 +67,7 @@ try {
         }
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
         if ($NightReturn) {
-            & $juliaPath @jlFlags "$scriptPath/night_return.jl" $inputPath $dir
+            & $juliaPath @jlFlags "$scriptPath/night_return.jl" $inputPath $dir $NightRecall
         } elseif ($Lighting) {
             & $juliaPath @jlFlags "$scriptPath/light_probe.jl" $inputPath $dir
         } elseif ($Village) {

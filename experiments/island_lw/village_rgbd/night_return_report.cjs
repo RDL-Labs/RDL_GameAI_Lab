@@ -8,10 +8,41 @@ const dir = process.argv[2];
 const read = label => JSON.parse(fs.readFileSync(path.join(dir, label + '.json'), 'utf8'));
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const round = x => Number(x.toFixed(3));
+const recallEnabled = c => c.recall != null && c.recall !== 'off';
 function counts(values) {
   const totals = {};
   for (const value of values) totals[value] = (totals[value] ?? 0) + 1;
   return totals;
+}
+
+function recallSummary(views, entered) {
+  const ticks = {nearTicks:0, priorTicks:0, matched2Ticks:0, checkedTicks:0,
+    rankedTicks:0, offeredTicks:0, selectedTicks:0, reorderedTicks:0,
+    firstRanked:null, rankedBeforeEntering:0};
+  for (const {actor,sec,recall} of views) {
+    if (recall === null) continue;
+    const where = `Invalid recall for ${actor} at ${sec}s`;
+    assert(recall && Number.isFinite(recall.near) && recall.near >= 0 && recall.near <= 1, where);
+    const {near,matched,checked,ranked,offered,selected,prior,reordered} = recall;
+    assert([matched,ranked,offered].every(n=>Number.isInteger(n) && n >= 0), where);
+    assert([checked,selected,prior,reordered].every(flag=>typeof flag === 'boolean'), where);
+    assert(!selected || offered > 0, where);
+    assert(offered <= ranked && (ranked === 0 || checked), where);
+    assert(!reordered || prior, where);
+    if (near > 0) ticks.nearTicks++;
+    if (prior) ticks.priorTicks++;
+    if (matched >= 2) ticks.matched2Ticks++;
+    if (checked) ticks.checkedTicks++;
+    if (ranked > 0) {
+      ticks.rankedTicks++;
+      ticks.firstRanked ??= sec;
+      if (entered == null || sec < entered) ticks.rankedBeforeEntering++;
+    }
+    if (offered > 0) ticks.offeredTicks++;
+    if (selected) ticks.selectedTicks++;
+    if (reordered) ticks.reorderedTicks++;
+  }
+  return ticks;
 }
 
 function resident(run, actor, i) {
@@ -53,13 +84,18 @@ function resident(run, actor, i) {
     rules:counts(views.flatMap(v=>v.rule ? [v.rule] : [])),
     firstLight:views.find(v=>v.hearth || v.torches>0)?.sec ?? null,
     hearthTicks:views.filter(v=>v.hearth).length, torchTicks:views.filter(v=>v.torches>0).length,
-    beforeEntering:counts(actions.slice(0,entered ?? c.seconds)) };
+    beforeEntering:counts(actions.slice(0,entered ?? c.seconds)),
+    ...(recallEnabled(c) ? {recall:recallSummary(views,entered)} : {}) };
 }
 
 function report() {
   const runs = ['new-1','full-1','full-2','new-2'].map(read);
   const {day, ...common} = runs[0].conditions;
   const {actors,seconds,start_us,quiet_us,seed,positions,initial_fruit,clearing,centre,home} = common;
+  if (recallEnabled(common)) {
+    assert(['scene','position'].includes(common.recall));
+    assert(common.rehearsal && typeof common.rehearsal === 'object' && !Array.isArray(common.rehearsal));
+  }
   assert.deepEqual(runs.map(r=>r.conditions.day), [1,15,15,1]);
   const pairs = [];
   for (const run of runs) {
@@ -81,6 +117,7 @@ function report() {
       actions:counts(a.trial.flatMap(f=>f.actions)), contacts:a.resolved.reduce((n,r)=>n+r.impacts.length,0)});
   }
   const data={seed,seconds,start_us,quiet_us,positions,initial_fruit,clearing,centre,home,
+    ...(recallEnabled(common) ? {recall:common.recall,rehearsal:common.rehearsal} : {}),
     houseArrivalFraction:0.8, yaw:runs[0].trial[0].gaze.map(g=>g.yaw),
     source_sha:common.source_sha,mesh_sha:common.mesh_sha,threads:common.threads,julia:common.julia,
     godot:common.godot,order:['new-1','full-1','full-2','new-2'],pairs};

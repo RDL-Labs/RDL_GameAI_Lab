@@ -17,7 +17,10 @@ include("camp_neighborhood.jl")
 include("tree_day.jl")
 include("village_light.jl")
 
-walk_camera!(actor,now,images,obs,delta,heading)=tree_day_capture!(actor,now,images,heading)
+function walk_camera!(actor,now,images,obs,delta,heading)
+    tree_day_capture!(actor,now,images,heading)
+    isdefined(Main,:home_picture!) && home_picture!(actor,now,obs,delta,heading)
+end
 
 function with_village_trial(run,source,out)
     with_gathering_cameras(source,out) do base,geometry,backend,common

@@ -33,6 +33,9 @@
 
 [景色と移動からの村の内外](../../experiments/island_lw/village_rgbd/README.md#trade-place)は四軒村の取引局所試験と遠方探索の観測記録で使用。取引時の `place_mode` 未指定は従来の比較条件、`new` は景色の記憶なし、`walk` は元の集合位置、`doors` は各自の玄関からの初日散策。固定2方向の事前見学 `visited` は撤去。旧記録の再生に限り対応する。
 
+- [夜の拠点想起](../../experiments/island_lw/village_rgbd/home_recall.jl)は[四軒村の局所試験](../../godot/four-houses/README.md#night-recall)のみ。`-NightRecall off`（既定）は従来、`scene` と `position` は広場の本人視点を記録。往路のない初期条件を補うため、`HOME_VIEW_TURNS` は試験前だけ0・90・180・270度の撮影。広場の歩行や帰還は強制しない。昼の研修を連続実行できればその観測に置き換える。
+- 同じ `PLACE_OPTICS` から形状の照合距離12 LW以内、位置の幅0.75 LW、拠点の距離尺度8 LWを使用。2点の間隔が幅の2倍を超えると配置を照合。別の推定位置との支持差が小さいほど位置の不確かさが大きい。移動と旋回による不確かさは `home_distance_advance!` で更新。`position` では直前から位置の見込みを持つ場合に、見た目と配置の一致度に `1 + 近さ × 拠点との拘束` を掛けて想起の順位に使う。近さは `1 / (1 + (推定距離² + 不確かさ²) / 8²)`。8 LWは村内外の決定境界には使わない。想起の幅は既存の親Hによる `mb_retrieval_budget` と同点保持に従う。
+
 - [遠方探索](../../experiments/island_lw/village_rgbd/far_field.jl)の世界条件は `FIELD_SIDE=192` LW（旧地図の各辺に32 LW追加）。`FIELD_MIN_FOOD` は画像の奥行き上限48 LWを比較の目安に採用。食料中心が村中心からこれ未満なら初期在庫を空にする対照で、視認や選択のしきい値には使わない。`--outer-only` は旧地図の内側だけ空にする追加条件。通常LWは変更なし。
 - 局所試験の既定時間 `FIELD_SECONDS=1200` 秒は600秒試験の倍。延長は引数で3,600秒。前回の村外検査に合わせ、16 LW以上を別集計。幹の描画は `FIELD_FACETS=8` の近似、樹冠下限は `FIELD_BRANCH_BASE=0.75` LWと幹の高さの半分の大きい方。頭の高さ0.70 LWより上に枝を置く。
 

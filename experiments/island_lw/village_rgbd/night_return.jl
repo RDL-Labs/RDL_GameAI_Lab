@@ -14,8 +14,13 @@ function install_night_return!(swap)
     swap("w.seconds=sec+1","w.seconds=div(now,1_000_000)+1")
     anchor="Main.village_frame!(sec,w,plans,social_views)"
     swap(anchor,anchor*"\n        Main.night_observe!(sec,tick_time,w,yaw,plans)")
+    swap("shape_links=tree_links)", """shape_links=tree_links,place_recall=Main.home_recall!(a,now,family,pool))
+                                    Main.recall_offered!(a,pool,cue_activation)""")
+    anchor="Main.tree_day_choice!(a,now,family,candidates,plan)"
+    swap(anchor,anchor*"\n                            Main.recall_chosen!(a,now,plan)")
 end
-include("village.jl")
+include("light_probe.jl")
+include("home_recall.jl")
 
 # Each resident's first position beyond 12 LW in the previous daytime
 # outing (64667726 lighting comparison's morning reference, t=51/35/191/272).
@@ -35,23 +40,29 @@ function night_observe!(sec,tick,w,yaw,plans)
             leg=isnothing(plan) ? nothing : get(plan,"purpose_family",nothing),
             rule=isnothing(plan) ? nothing : get(plan,"configured_rule",nothing),
             observed=eye!==nothing,hearth=eye!==nothing && VillageEyes.camp(eye.obs)!==nothing,
-            torches=isnothing(eye) ? 0 : length(eye.obs.beacons)))
+            torches=isnothing(eye) ? 0 : length(eye.obs.beacons),
+            recall=isnothing(eye) ? nothing : recall_log(actor,tick.local_us)))
     end
 end
 
-function compare_night_return(source,out)
+function compare_night_return(source,out,mode="off")
+    mode in ("off","scene","position") || error("Unknown place recall mode")
     with_village_trial(source,out) do base,world,backend,shared
         clock=base.clock
         dusk=clock.phase_boundaries_us[3]
         @assert dusk+shared.seconds*1_000_000<=clock.quiet_night_us
         @assert all(p->hypot((p.-Tuple(base.scene.home))...)>LW.ISLAND_DISTRICT.clearing,NIGHT_STARTS)
+        lesson=mode=="off" ? nothing : learn_home_views(base,world,backend)
+        rehearsal=lesson===nothing ? nothing : (;angles=HOME_VIEW_TURNS,
+            anchors=Dict(a=>length(lesson[a]) for a in LW.IDS))
         village_window_us[]=dusk
         scene=merge(base.scene,(positions=collect(NIGHT_STARTS),initial_inventory=fill(3,4)))
         input=(;scene,clock,base.config)
         cfg=merge(shared,(;start="input",positions=NIGHT_STARTS,initial_fruit=3,home=scene.home,
             clearing=LW.ISLAND_DISTRICT.clearing,centre=LW.HOME_ACTIVITY_RADIUS,sun=:below_horizon,
             start_us=dusk,quiet_us=clock.quiet_night_us,fire="all",warmup_seconds=shared.seconds,
-            fixture="Night start with fruit. No assigned parent, route, heading or result."))
+            recall=mode,rehearsal,
+            fixture="Night start with fruit. No assigned parent, route, heading or result. Optional fixed plaza photos only."))
         full=1+VillageLight.LUNATION÷2
         order=(("new-warm",1),("full-warm",full),("new-1",1),("full-1",full),("full-2",full),("new-2",1))
         println(JSON3.write((;cfg,order)))
@@ -61,6 +72,7 @@ function compare_night_return(source,out)
                 MOON_JOIN_US[]=(day-1)*clock.day_us
                 reset_tree_day!()
                 reset_village_stride!()
+                reset_home_recall!(lesson,mode)
                 empty!(NIGHT_LOG)
                 println("START ",label)
                 flush(stdout)
@@ -79,6 +91,7 @@ function compare_night_return(source,out)
                     stride=village_stride_report())))
             end
         finally
+            reset_home_recall!(nothing,"off")
             village_window_us[]=MOON_JOIN_US[]=0
         end
     end
