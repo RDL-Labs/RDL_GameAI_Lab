@@ -61,7 +61,7 @@ function vision_probe(training,storage;progress=false,all_houses=false)
         end
     end
     (;view=progress ? report : noop,step=noop,direct=noop,legacy=false,focus_actor=all_houses ? nothing : "npc_a",lesson,
-        storage=account,record=progress ? record : nothing,states,approach_probe()...)
+        storage=account,record=progress || village_window_us[]>0 ? record : nothing,states,approach_probe()...)
 end
 
 function save_eyes(out)

@@ -57,7 +57,7 @@ function house_store_probe(probe,houses,visits,receipts;routes=nothing,blocked=n
         before=pop!(pending,actor)
         @assert before.sec==sec && before.held==length(before.refs)==length(before.kinds)
         events=filter(e->e["actor"]==actor && e["kind"]=="unload" &&
-            e["us"]==(sec+1)*1_000_000,activity["events"])
+            e["us"]==village_sample_us(sec+1),activity["events"])
         if status!="performed" || before.held==0
             @assert isempty(events) && before.stacks==stores && before.bins==foods.personal
             return

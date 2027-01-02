@@ -19,7 +19,7 @@ include("village_light.jl")
 
 walk_camera!(actor,now,images,obs,delta,heading)=tree_day_capture!(actor,now,images,heading)
 
-function run_village(source,out)
+function with_village_trial(run,source,out)
     with_gathering_cameras(source,out) do base,geometry,backend,common
         @assert base.scene.mb_navigation_mode=="goal_cues" && base.config.general_landmarks=="on" && base.config.mb_simulation=="on"
         GROUND_WIDTH[]=GROVE_FOVEA.width
@@ -36,17 +36,22 @@ function run_village(source,out)
             tree_seed=FIELD_TREE_SEED,tree_landmarks=true,stride_field=true,
             lighting="LW sun + ambient + hearth + camp torches",sun=LW.sun_state(base.clock,0).position,
             added_stems=length(world.obstacles)-length(geometry.obstacles),warmup_seconds=common.seconds)
-        println(conditions)
-        flush(stdout)
         trunks=Dict((t.x,t.z)=>t for t in world.obstacles if get(t,:forage,false))
         scenery(out,merge(scene,(food=LW.village_food_sites(scene.food,trunks),)))
+        run((;scene,base.clock,base.config),world,backend,conditions)
+    end
+end
+
+function run_village(source,out)
+    with_village_trial(source,out) do base,world,backend,common
+        println(common)
+        flush(stdout)
         for warm in (true,false)
             reset_tree_day!()
             reset_village_stride!()
             println(warm ? "Warming up" : "Measuring")
             flush(stdout)
-            record=store_trial((;scene,base.clock,base.config),world,backend,conditions,
-                common.start,common.seconds)
+            record=store_trial(base,world,backend,common,common.start,common.seconds)
             landmarks=tree_day_report()
             stride=village_stride_report()
             @assert sum(a[:captures] for a in values(landmarks.actors))==record.stats.frames

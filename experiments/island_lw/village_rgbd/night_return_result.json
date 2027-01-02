@@ -1,0 +1,493 @@
+{
+  "seed": 20261009,
+  "seconds": 600,
+  "start_us": 11520000000,
+  "quiet_us": 14400000000,
+  "positions": [
+    [
+      -9.481895402534802,
+      14.13591904289698
+    ],
+    [
+      -11.646025700243989,
+      1.8424841598258357
+    ],
+    [
+      12.207092018005143,
+      5.331052168391486
+    ],
+    [
+      -5.750209084335171,
+      17.066205294944798
+    ]
+  ],
+  "initial_fruit": 3,
+  "clearing": 6,
+  "centre": 1.25,
+  "home": [
+    0,
+    6
+  ],
+  "houseArrivalFraction": 0.8,
+  "yaw": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+  "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+  "threads": 1,
+  "julia": "1.13.1",
+  "godot": {
+    "engine": "4.7.2-stable (official)",
+    "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "colors": 132
+  },
+  "order": [
+    "new-1",
+    "full-1",
+    "full-2",
+    "new-2"
+  ],
+  "pairs": [
+    {
+      "day": 1,
+      "people": [
+        {
+          "actor": "npc_a",
+          "startLW": 12.494,
+          "entered": null,
+          "plaza": null,
+          "door": null,
+          "unload": [],
+          "picks": 0,
+          "closestLW": 6.449,
+          "endLW": 9.93,
+          "pathLW": 180.248,
+          "still": 238,
+          "actions": {
+            "eat": 1,
+            "scan": 213,
+            "walk": 363,
+            "rest": 23
+          },
+          "states": {
+            "seeing": 600
+          },
+          "legs": {
+            "home": 600
+          },
+          "rules": {},
+          "firstLight": 20,
+          "hearthTicks": 0,
+          "torchTicks": 160,
+          "beforeEntering": {
+            "eat": 1,
+            "scan": 213,
+            "walk": 363,
+            "rest": 23
+          }
+        },
+        {
+          "actor": "npc_b",
+          "startLW": 12.366,
+          "entered": 590,
+          "plaza": null,
+          "door": null,
+          "unload": [],
+          "picks": 0,
+          "closestLW": 1.783,
+          "endLW": 1.783,
+          "pathLW": 189.668,
+          "still": 219,
+          "actions": {
+            "eat": 1,
+            "walk": 381,
+            "scan": 185,
+            "rest": 33
+          },
+          "states": {
+            "seeing": 600
+          },
+          "legs": {
+            "home": 600
+          },
+          "rules": {},
+          "firstLight": 1,
+          "hearthTicks": 9,
+          "torchTicks": 301,
+          "beforeEntering": {
+            "eat": 1,
+            "walk": 371,
+            "scan": 185,
+            "rest": 33
+          }
+        },
+        {
+          "actor": "npc_c",
+          "startLW": 12.225,
+          "entered": 217,
+          "plaza": 227,
+          "door": 270,
+          "unload": [
+            [
+              271,
+              2
+            ]
+          ],
+          "picks": 0,
+          "closestLW": 1.117,
+          "endLW": 7.468,
+          "pathLW": 87.244,
+          "still": 424,
+          "actions": {
+            "eat": 1,
+            "scan": 78,
+            "walk": 177,
+            "rest": 15,
+            "deposit": 1,
+            "inactive": 328
+          },
+          "states": {
+            "seeing": 272,
+            "sleeping": 328
+          },
+          "legs": {
+            "home": 271,
+            "food": 1,
+            "inactive": 328
+          },
+          "rules": {
+            "personal_house_storage": 32,
+            "personal_house_idle": 1
+          },
+          "firstLight": 4,
+          "hearthTicks": 25,
+          "torchTicks": 133,
+          "beforeEntering": {
+            "eat": 1,
+            "scan": 77,
+            "walk": 125,
+            "rest": 14
+          }
+        },
+        {
+          "actor": "npc_d",
+          "startLW": 12.471,
+          "entered": 154,
+          "plaza": 169,
+          "door": 186,
+          "unload": [
+            [
+              187,
+              2
+            ]
+          ],
+          "picks": 0,
+          "closestLW": 1.089,
+          "endLW": 7.845,
+          "pathLW": 66.529,
+          "still": 466,
+          "actions": {
+            "eat": 1,
+            "scan": 42,
+            "walk": 134,
+            "rest": 10,
+            "deposit": 1,
+            "inactive": 412
+          },
+          "states": {
+            "seeing": 188,
+            "sleeping": 412
+          },
+          "legs": {
+            "home": 187,
+            "food": 1,
+            "inactive": 412
+          },
+          "rules": {
+            "personal_house_storage": 18,
+            "personal_house_idle": 1
+          },
+          "firstLight": 3,
+          "hearthTicks": 14,
+          "torchTicks": 79,
+          "beforeEntering": {
+            "eat": 1,
+            "scan": 40,
+            "walk": 104,
+            "rest": 9
+          }
+        }
+      ],
+      "times": [
+        {
+          "seconds": 600,
+          "enabled": true,
+          "time": 26.7333712,
+          "gc": 0.3917072,
+          "alloc": 4012349298,
+          "compile": 0,
+          "frames": 1660,
+          "panels": 3320,
+          "pixels": 14835712,
+          "dispatches": 1002,
+          "render": 10.7043154,
+          "read": 0.45650690000000005,
+          "focus": 10,
+          "picks": 0,
+          "unloaded": 4
+        },
+        {
+          "seconds": 600,
+          "enabled": true,
+          "time": 26.517453,
+          "gc": 0.3797842,
+          "alloc": 4012358617,
+          "compile": 0,
+          "frames": 1660,
+          "panels": 3320,
+          "pixels": 14835712,
+          "dispatches": 1002,
+          "render": 10.5428221,
+          "read": 0.4646616,
+          "focus": 10,
+          "picks": 0,
+          "unloaded": 4
+        }
+      ],
+      "meanSeconds": 26.625,
+      "actions": {
+        "eat": 4,
+        "scan": 518,
+        "walk": 1055,
+        "rest": 81,
+        "deposit": 2,
+        "inactive": 740
+      },
+      "contacts": 0
+    },
+    {
+      "day": 15,
+      "people": [
+        {
+          "actor": "npc_a",
+          "startLW": 12.494,
+          "entered": null,
+          "plaza": null,
+          "door": null,
+          "unload": [],
+          "picks": 0,
+          "closestLW": 6.753,
+          "endLW": 14.529,
+          "pathLW": 189.171,
+          "still": 220,
+          "actions": {
+            "eat": 1,
+            "scan": 186,
+            "walk": 380,
+            "rest": 33
+          },
+          "states": {
+            "seeing": 600
+          },
+          "legs": {
+            "home": 600
+          },
+          "rules": {},
+          "firstLight": 20,
+          "hearthTicks": 0,
+          "torchTicks": 152,
+          "beforeEntering": {
+            "eat": 1,
+            "scan": 186,
+            "walk": 380,
+            "rest": 33
+          }
+        },
+        {
+          "actor": "npc_b",
+          "startLW": 12.366,
+          "entered": null,
+          "plaza": null,
+          "door": null,
+          "unload": [],
+          "picks": 1,
+          "closestLW": 6.169,
+          "endLW": 10.91,
+          "pathLW": 171.321,
+          "still": 256,
+          "actions": {
+            "eat": 1,
+            "walk": 344,
+            "pickup": 1,
+            "scan": 229,
+            "rest": 25
+          },
+          "states": {
+            "seeing": 600
+          },
+          "legs": {
+            "home": 600
+          },
+          "rules": {
+            "near_food_work": 1
+          },
+          "firstLight": 1,
+          "hearthTicks": 0,
+          "torchTicks": 330,
+          "beforeEntering": {
+            "eat": 1,
+            "walk": 344,
+            "pickup": 1,
+            "scan": 229,
+            "rest": 25
+          }
+        },
+        {
+          "actor": "npc_c",
+          "startLW": 12.225,
+          "entered": 29,
+          "plaza": 39,
+          "door": 56,
+          "unload": [
+            [
+              57,
+              2
+            ]
+          ],
+          "picks": 0,
+          "closestLW": 1.083,
+          "endLW": 7.47,
+          "pathLW": 21.149,
+          "still": 557,
+          "actions": {
+            "eat": 1,
+            "scan": 11,
+            "walk": 44,
+            "deposit": 1,
+            "rest": 1,
+            "inactive": 542
+          },
+          "states": {
+            "seeing": 58,
+            "sleeping": 542
+          },
+          "legs": {
+            "home": 58,
+            "inactive": 542
+          },
+          "rules": {
+            "personal_house_storage": 18,
+            "personal_house_idle": 1
+          },
+          "firstLight": 4,
+          "hearthTicks": 12,
+          "torchTicks": 34,
+          "beforeEntering": {
+            "eat": 1,
+            "scan": 11,
+            "walk": 17
+          }
+        },
+        {
+          "actor": "npc_d",
+          "startLW": 12.471,
+          "entered": 208,
+          "plaza": 221,
+          "door": 242,
+          "unload": [
+            [
+              243,
+              2
+            ]
+          ],
+          "picks": 0,
+          "closestLW": 0.721,
+          "endLW": 7.845,
+          "pathLW": 80.156,
+          "still": 438,
+          "actions": {
+            "eat": 1,
+            "scan": 66,
+            "walk": 162,
+            "rest": 14,
+            "deposit": 1,
+            "inactive": 356
+          },
+          "states": {
+            "seeing": 244,
+            "sleeping": 356
+          },
+          "legs": {
+            "home": 243,
+            "food": 1,
+            "inactive": 356
+          },
+          "rules": {
+            "personal_house_storage": 22,
+            "personal_house_idle": 1
+          },
+          "firstLight": 3,
+          "hearthTicks": 14,
+          "torchTicks": 105,
+          "beforeEntering": {
+            "eat": 1,
+            "scan": 66,
+            "walk": 128,
+            "rest": 13
+          }
+        }
+      ],
+      "times": [
+        {
+          "seconds": 600,
+          "enabled": true,
+          "time": 25.9437328,
+          "gc": 0.3703395,
+          "alloc": 3804920364,
+          "compile": 0,
+          "frames": 1502,
+          "panels": 3004,
+          "pixels": 13795328,
+          "dispatches": 979,
+          "render": 10.2194315,
+          "read": 0.49614260000000004,
+          "focus": 10,
+          "picks": 1,
+          "unloaded": 4
+        },
+        {
+          "seconds": 600,
+          "enabled": true,
+          "time": 25.6437814,
+          "gc": 0.3625602,
+          "alloc": 3804921555,
+          "compile": 0,
+          "frames": 1502,
+          "panels": 3004,
+          "pixels": 13795328,
+          "dispatches": 979,
+          "render": 10.0348995,
+          "read": 0.4993902,
+          "focus": 10,
+          "picks": 1,
+          "unloaded": 4
+        }
+      ],
+      "meanSeconds": 25.794,
+      "actions": {
+        "eat": 4,
+        "scan": 492,
+        "walk": 930,
+        "pickup": 1,
+        "rest": 73,
+        "deposit": 2,
+        "inactive": 898
+      },
+      "contacts": 0
+    }
+  ]
+}

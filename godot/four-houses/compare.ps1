@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [switch]$Village,
     [switch]$Lighting,
+    [switch]$NightReturn,
     [switch]$CheckOnly,
     [switch]$HouseStores,
     [switch]$ForageRoutes,
@@ -27,7 +28,8 @@ if ($TraceResident -and -not $FoodDetour) { throw 'TraceResident requires FoodDe
 if ($FrontierGoal -and (-not $FoodDetour -or $TraceResident)) { throw 'FrontierGoal requires FoodDetour without TraceResident' }
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
 $acornTrials += [int]$AcornDetour.IsPresent + [int]$FoodDetour.IsPresent
-if (($Village -or $Lighting) -and (($Village -and $Lighting) -or $acornTrials -or $ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run Village or Lighting separately' }
+$villageTrials = [int]$Village.IsPresent + [int]$Lighting.IsPresent + [int]$NightReturn.IsPresent
+if ($villageTrials -and ($villageTrials -gt 1 -or $acornTrials -or $ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run Village, Lighting or NightReturn separately' }
 if ($acornTrials -gt 1) { throw 'Choose only one acorn trial' }
 if ($acornTrials -and ($ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run acorn trials separately' }
 if ($ForageRoutes -and ($HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run ForageRoutes separately' }
@@ -62,7 +64,9 @@ try {
             Start-Sleep -Milliseconds 200
         }
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
-        if ($Lighting) {
+        if ($NightReturn) {
+            & $juliaPath @jlFlags "$scriptPath/night_return.jl" $inputPath $dir
+        } elseif ($Lighting) {
             & $juliaPath @jlFlags "$scriptPath/light_probe.jl" $inputPath $dir
         } elseif ($Village) {
             & $juliaPath @jlFlags "$scriptPath/village.jl" $inputPath $dir
@@ -104,7 +108,12 @@ try {
     } finally {
         if (-not $camera.HasExited) { $camera.Kill() }
     }
-    if ($ForageRoutes) {
+    if ($NightReturn) {
+        node "$scriptPath/night_return_report.cjs" $dir
+        if ($LASTEXITCODE) { throw 'Night return report failed' }
+        node "$scriptPath/night_return_plot.cjs" $dir
+        if ($LASTEXITCODE) { throw 'Night return plot failed' }
+    } elseif ($ForageRoutes) {
         node "$scriptPath/house_store_report.cjs" $dir --forage-routes
         if ($LASTEXITCODE) { throw 'Foraging route audit failed' }
     } elseif ($HouseStores) {

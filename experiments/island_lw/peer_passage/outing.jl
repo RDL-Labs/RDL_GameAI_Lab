@@ -150,7 +150,7 @@ function outing_frame!(sec,w,previous,activity,cargo)
              distance_between(p,LW.ISLAND_DISTRICT.local_home)>LW.ISLAND_DISTRICT.clearing
             push!(person.trips,(depart=sec+1,arrival=nothing,load=0))
         elseif open_trip && LW.home_activity_inside(p,LW.ISLAND_DISTRICT.local_home)
-            @assert any(e->e["us"]==(sec+1)*1_000_000 && e["kind"]=="returns" &&
+            @assert any(e->e["us"]==village_sample_us(sec+1) && e["kind"]=="returns" &&
                         e["actor"]==a,activity["events"])
             person.trips[end]=merge(last(person.trips),(arrival=sec+1,load=count(!isnothing,cargo[a])))
         end

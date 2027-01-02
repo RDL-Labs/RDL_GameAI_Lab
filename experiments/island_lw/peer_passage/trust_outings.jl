@@ -37,7 +37,7 @@ function passage_observer(setting)
             event=last(memory.events)
             event.source==t-1 && event.evidence==:sight && finish(actor,event,sight)
         end
-        @assert sight===nothing || sight["capture_us"]==(t-1)*1_000_000
+        @assert sight===nothing || sight["capture_us"]==village_sample_us(t-1)
         previous[actor]=(;t,owner,sight)
         function read_space(other)
             field=prediction(owner,other)

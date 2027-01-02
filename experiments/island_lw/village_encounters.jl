@@ -12,6 +12,10 @@ end
 
 struct EndOfSample <: Exception end
 const trial_seconds=Ref(0)
+# Receipts and sight use the LW participant clock, while frames and
+# steering use elapsed trial seconds. Most samples still start at dawn.
+const village_window_us=Ref(0)
+village_sample_us(sec)=village_window_us[]+sec*1_000_000
 const frames=NamedTuple[]
 const pairs4=[(i,j) for i in 1:4 for j in i+1:4]
 
