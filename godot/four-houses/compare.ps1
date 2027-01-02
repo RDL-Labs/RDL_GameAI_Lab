@@ -8,6 +8,8 @@ param(
     [switch]$Village,
     [switch]$FullDay,
     [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom,
+    [string]$ReplayMesh,
+    [ValidateRange(1,2147483647)][int]$StandardCrownsFrom,
     [switch]$Lighting,
     [switch]$NightReturn,
     [ValidateSet('off','scene','position','continuity','position_h','binding_h')][string]$NightRecall = 'off',
@@ -29,6 +31,12 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($FullDay -and -not $Village) { throw 'FullDay requires Village' }
 if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom') -and -not $FullDay) { throw 'CheckLandmarksFrom requires FullDay' }
+if ($ReplayMesh -or $StandardCrownsFrom) {
+    if (-not ($ReplayMesh -and $StandardCrownsFrom -and $FullDay)) {
+        throw 'Use ReplayMesh and StandardCrownsFrom together with FullDay'
+    }
+    $prefixMesh = (Resolve-Path -LiteralPath $ReplayMesh).Path
+}
 if ($NightRecall -ne 'off' -and -not $NightReturn) { throw 'NightRecall requires NightReturn' }
 $nightTrace = $NightReturn -and $TraceResident -and $NightRecall -ne 'off'
 if ($TraceResident -and -not ($FoodDetour -or $nightTrace)) { throw 'TraceResident requires FoodDetour or NightReturn with recall enabled' }
@@ -56,7 +64,15 @@ Push-Location (Join-Path $PSScriptRoot '../..')
 try {
     node gui-p5/village/export-obstacles.cjs --layout gui-p5/village/spacious.json --out $dir
     if ($LASTEXITCODE) { throw 'Layout export failed' }
-    node gui-p5/village/export-eye-mesh.cjs "$dir/geometry.json" "$dir/mesh.bin" --original-crowns
+    # Use the same branch clearance as the village. Only an explicit
+    # within-day replay starts both cameras on an archived mesh.
+    $standardMesh = "$dir/mesh.bin"
+    if ($ReplayMesh) {
+        Copy-Item -LiteralPath $prefixMesh -Destination "$dir/mesh.bin"
+        Copy-Item -LiteralPath "$prefixMesh.geometry" -Destination "$dir/mesh.bin.geometry"
+        $standardMesh = "$dir/standard.bin"
+    }
+    node gui-p5/village/export-eye-mesh.cjs "$dir/geometry.json" $standardMesh
     if ($LASTEXITCODE) { throw 'Camera mesh export failed' }
     # The Julia driver checks these optics against VillageEyes before measuring.
     $lens = '{"far":48,"eye":0.64,"down":17,"hfov":110,"near":0.025,"widths":[64,128]}'
@@ -80,6 +96,8 @@ try {
         } elseif ($FullDay) {
             $dayArgs = @($inputPath,$dir)
             if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom')) { $dayArgs += $CheckLandmarksFrom }
+            elseif ($ReplayMesh) { $dayArgs += 'off' }
+            if ($ReplayMesh) { $dayArgs += $StandardCrownsFrom }
             & $juliaPath @jlFlags "$scriptPath/day_recall.jl" @dayArgs
         } elseif ($Village) {
             & $juliaPath @jlFlags "$scriptPath/village.jl" $inputPath $dir

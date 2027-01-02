@@ -24,6 +24,9 @@ var panels: Array[SubViewport] = []
 var cameras: Array[Camera3D] = []
 var lens: Dictionary
 var batches := 0
+var geometry := MeshInstance3D.new()
+var standard_canopy: ArrayMesh
+const USE_STANDARD_CANOPY := -1 # one-shot replay command between camera batches
 
 func fail(reason: String) -> void:
     push_error(reason)
@@ -32,7 +35,6 @@ func fail(reason: String) -> void:
 func setup(folder: String) -> void:
     lens = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("lens.json")))
     var palette := []
-    var geometry := MeshInstance3D.new()
     geometry.mesh = VillageMesh.build(folder.path_join("mesh.bin"), palette)
     if palette.size() > 256:
         fail("Unsupported village palette")
@@ -63,6 +65,14 @@ func setup(folder: String) -> void:
     var info := {"port":server.get_local_port(), "palette":palette,
         "mesh_sha":FileAccess.get_sha256(folder.path_join("mesh.bin")),
         "engine":Engine.get_version_info().string, "device":RenderingServer.get_video_adapter_name()}
+    var standard_path := folder.path_join("standard.bin")
+    if FileAccess.file_exists(standard_path):
+        var next_palette := []
+        standard_canopy = VillageMesh.build(standard_path, next_palette)
+        if next_palette != palette:
+            fail("Canopy replay requires the same ordered palette")
+            return
+        info["standard_sha"] = FileAccess.get_sha256(standard_path)
     var endpoint := FileAccess.open(folder.path_join("endpoint.json"), FileAccess.WRITE)
     endpoint.store_string(JSON.stringify(info))
     endpoint.close()
@@ -84,6 +94,12 @@ func _process(_delta: float) -> void:
         OS.delay_usec(200)
         return
     var n := peer.get_32()
+    if n == USE_STANDARD_CANOPY and standard_canopy != null:
+        geometry.mesh = standard_canopy
+        standard_canopy = null
+        peer.put_32(USE_STANDARD_CANOPY)
+        print("Standard canopy after ", batches, " batches")
+        return
     if n == 0:
         print("Completed ", batches, " batches")
         get_tree().quit()

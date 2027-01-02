@@ -33,6 +33,21 @@ function check_panels(dir)
             end
         end
         @test renderer.dispatches==3
+        @testset "B at 11844 s: canopy clears the walking band, trunk remains" begin
+            # Recorded pose only. Use the new static camera mesh with no
+            # overlays or decisions, independently of the full-day replay.
+            p=(6.564465927435055,26.107300456478757)
+            heading=169.8285567844319
+            width=64
+            VillageEyes.prepare!(renderer,[1],[p],[heading],Dict(1=>width))
+            for camera_source in (nothing,renderer)
+                images=ntuple(2) do side
+                    angle=heading+(side==1 ? -VillageEyes.PANEL.yaw : VillageEyes.PANEL.yaw)
+                    VillageEyes.panel_image(camera_source,mesh,side,p,angle,width,RGBDCamera.Ball[])
+                end
+                @test (VillageEyes.decode(images).clearance .> 1.)==[true,false,false,true,true]
+            end
+        end
     finally
         close(renderer)
     end

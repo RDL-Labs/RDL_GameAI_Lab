@@ -6,6 +6,8 @@ param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$Output,
     [switch]$FullDay,
-    [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom
+    [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom,
+    [string]$ReplayMesh,
+    [ValidateRange(1,2147483647)][int]$StandardCrownsFrom
 )
 & (Join-Path $PSScriptRoot 'compare.ps1') @PSBoundParameters -Village

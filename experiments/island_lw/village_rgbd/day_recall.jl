@@ -18,6 +18,8 @@ function day_options!(actor,now,family,candidates,move)
 end
 function install_day_recall!(swap)
     install_home_recall!(swap)
+    camera="Main.VillageLight.sync!(Main.VillageEyes.BACKEND[],clock,tick_time.world_us,"
+    swap(camera,"Main.day_canopy!(sec)\n            "*camera)
     choice="plan=choose_method!(s,candidates,source;observe_distribution=route_review)"
     swap(choice,"Main.day_options!(a,now,family,candidates,moves[a])\n                            "*choice)
     anchor="Main.village_frame!(sec,w,plans,social_views)"
@@ -25,6 +27,42 @@ function install_day_recall!(swap)
 end
 include("light_probe.jl")
 include("home_recall.jl")
+
+# Experiment only. Both camera paths must see the new mesh on the first
+# changed observation, including any close look within that same tick.
+const CANOPY_REPLAY=Ref{Union{Nothing,NamedTuple}}(nothing)
+function canopy_replay(out,shared,at,seconds)
+    next_path=joinpath(out,"standard.bin")
+    if at===nothing
+        isfile(next_path) && error("Unexpected second camera mesh")
+        return nothing
+    end
+    0<at<seconds || error("Canopy switch must be inside the first day")
+    standard_sha=bytes2hex(open(sha256,next_path))
+    @assert split(read(next_path*".geometry",String))==[shared.geometry_sha,standard_sha]
+    @assert standard_sha==JSON3.read(read(joinpath(out,"endpoint.json"))).standard_sha
+    @assert standard_sha!=shared.mesh_sha
+    (;at,standard_sha,mesh=RGBDCamera.load_mesh(next_path))
+end
+
+function day_canopy!(sec)
+    replay=CANOPY_REPLAY[]
+    (replay===nothing || sec!=replay.at) && return
+    backend=VillageEyes.BACKEND[]::VillageGodot.Renderer
+    # All previous batches have been consumed. Wait for Godot before
+    # publishing the replacement to the detail camera and CPU observers.
+    command=Int32(-1) # USE_STANDARD_CANOPY in sensor.gd
+    write(backend.socket,command)
+    read(backend.socket,Int32)==command || error("Camera mesh switch failed")
+    old=GROUND_CAMERA[]
+    GROUND_CAMERA[]=VillageGPU.Renderer(replay.mesh;max_foot_width=old.max_foot_width)
+    close(old)
+    backend.mesh=VillageEyes.MESH[]=replay.mesh
+    backend.info=merge(backend.info,(;mesh_sha=replay.standard_sha))
+    CANOPY_REPLAY[]=nothing
+    println((;standard_crowns_from=sec,mesh_sha=replay.standard_sha))
+    flush(stdout)
+end
 
 # Log the resident's own estimate before this tick's movement. The distance
 # to the actual centre is evaluated offline, never by the observer.
@@ -56,12 +94,13 @@ function day_views!(sec,tick,plans)
     end
 end
 
-function run_village_day(source,out,check_from=nothing)
+function run_village_day(source,out,check_from=nothing,standard_from=nothing)
     with_village_trial(source,out) do base,world,backend,shared
         clock=base.clock
         seconds,remainder=divrem(clock.day_us,1_000_000)
         @assert remainder==0 && village_window_us[]==0 && shared.start=="return"
         check_from===nothing || 0<=check_from<seconds || error("Check interval must start within the day")
+        replay=canopy_replay(out,shared,standard_from,seconds)
         mode="binding_h"
         lesson=learn_home_views(base,world,backend)
         rehearsal=(;angles=HOME_VIEW_TURNS,anchors=Dict(a=>length(lesson[a]) for a in LW.IDS))
@@ -69,6 +108,7 @@ function run_village_day(source,out,check_from=nothing)
             clearing=LW.ISLAND_DISTRICT.clearing,dusk_us=clock.phase_boundaries_us[3],
             quiet_us=clock.quiet_night_us,warmup_seconds=0,recall=mode,rehearsal))
         check_from===nothing || (cfg=merge(cfg,(;check_landmarks_from=check_from)))
+        replay===nothing || (cfg=merge(cfg,(;standard_crowns_from=replay.at,standard_mesh_sha=replay.standard_sha)))
         println(JSON3.write(cfg))
         flush(stdout)
         reset_tree_day!()
@@ -77,8 +117,10 @@ function run_village_day(source,out,check_from=nothing)
         empty!(DAY_VIEWS)
         empty!(DAY_OPTIONS)
         CHECK_FROM_US[]=check_from===nothing ? nothing : check_from*1_000_000
+        CANOPY_REPLAY[]=replay
         try
             record=store_trial(base,world,backend,cfg,cfg.start,seconds)
+            @assert CANOPY_REPLAY[]===nothing
             @assert length(record.trial)==length(record.resolved)==seconds
             @assert length(DAY_VIEWS)==seconds*length(LW.IDS)
             @assert count(v->v.observed,DAY_VIEWS)==record.stats.frames
@@ -89,6 +131,7 @@ function run_village_day(source,out,check_from=nothing)
                     stride=village_stride_report()))
             end
         finally
+            CANOPY_REPLAY[]=nothing
             CHECK_FROM_US[]=nothing
             empty!(DAY_OPTIONS)
             reset_home_recall!(nothing,"off")
@@ -98,5 +141,6 @@ function run_village_day(source,out,check_from=nothing)
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    run_village_day(ARGS[1],ARGS[2],length(ARGS)==3 ? parse(Int,ARGS[3]) : nothing)
+    run_village_day(ARGS[1],ARGS[2],length(ARGS)>=3 && ARGS[3]!="off" ? parse(Int,ARGS[3]) : nothing,
+                    length(ARGS)==4 ? parse(Int,ARGS[4]) : nothing)
 end
