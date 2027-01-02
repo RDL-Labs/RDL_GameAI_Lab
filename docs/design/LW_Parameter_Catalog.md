@@ -33,7 +33,7 @@
 
 [景色と移動からの村の内外](../../experiments/island_lw/village_rgbd/README.md#trade-place)は四軒村の取引局所試験と遠方探索の観測記録で使用。取引時の `place_mode` 未指定は従来の比較条件、`new` は景色の記憶なし、`walk` は元の集合位置、`doors` は各自の玄関からの初日散策。固定2方向の事前見学 `visited` は撤去。旧記録の再生に限り対応する。
 
-- [夜の拠点想起](../../experiments/island_lw/village_rgbd/home_recall.jl)は[四軒村の局所試験](../../godot/four-houses/README.md#night-recall)のみ。`-NightRecall off`（既定）は従来、有効時は広場の本人視点を記録。往路のない初期条件を補うため、`HOME_VIEW_TURNS` は試験前だけ0・90・180・270度の撮影。広場の歩行や帰還は強制しない。昼の研修を連続実行できればその観測に置き換える。
+- [拠点の目印の想起](../../experiments/island_lw/village_rgbd/home_recall.jl)は[四軒村の夜間試験](../../godot/four-houses/README.md#night-recall)と[初日の連続運転](../../godot/four-houses/README.md#village-day)に接続。夜間試験は `-NightRecall off` が既定、`-FullDay` は `binding_h`。初期の配置記憶を両試験でそろえるため、`HOME_VIEW_TURNS` は試験前だけ0・90・180・270度の撮影。広場の歩行や帰還は強制しない。今後は生活中の散策で得た観測に置き換える。
 - 同じ `PLACE_OPTICS` から形状の照合距離12 LW以内、位置の幅0.75 LW、拠点の距離尺度8 LWを使用。2点の間隔が幅の2倍を超えると配置を照合。別の推定位置との支持差が小さいほど位置の不確かさが大きい。移動と旋回による不確かさは `home_distance_advance!` で更新。`position` では直前から位置の見込みを持つ場合に、見た目と配置の一致度に `1 + 近さ × 拠点との拘束` を掛けて想起の順位に使う。近さは `1 / (1 + (推定距離² + 不確かさ²) / 8²)`。8 LWは村内外の決定境界には使わない。想起の幅は既存の親Hによる `mb_retrieval_budget` と同点保持に従う。
 - [位置仮説の局所比較](../../experiments/island_lw/village_rgbd/home_hypotheses.jl)は現在と直前に採用した仮説を保持。以下は暫定の無次元評価。本人の移動後の幅を U、今回の独立した配置の幅を V、中心の隔たりを D、既存の照合幅を S（すべてLW）とする。W = hypot(U,V)。独立した観測があるときだけ、各仮説に `S/hypot(S,V) × (D−W)/hypot(D,W)` を加減する。D=W ならHは不変。負の差はその仮説の残存Hまで解消。未観測は更新しない。
 - D≤S は同じ位置の精密化。D>S で別案の優位度を `log(U/V) − log(hypot(1,D/W))` とし、`position_h` ではさらに現仮説のHを足し、別案自身のHを引く。`continuity` は減点前のまま比較。正なら切り替え、同点は維持。どちらも目印の順位には採用した位置での照合だけを使用。焚き火自体の視認は従来の距離観測を優先。5 LW超は[事後の比較](../../godot/four-houses/README.md#night-location-h)専用。

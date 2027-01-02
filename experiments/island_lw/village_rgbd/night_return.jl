@@ -14,10 +14,7 @@ function install_night_return!(swap)
     swap("w.seconds=sec+1","w.seconds=div(now,1_000_000)+1")
     anchor="Main.village_frame!(sec,w,plans,social_views)"
     swap(anchor,anchor*"\n        Main.night_observe!(sec,tick_time,w,yaw,plans)")
-    swap("shape_links=tree_links)", """shape_links=tree_links,place_recall=Main.home_recall!(a,now,family,pool))
-                                    Main.recall_offered!(a,pool,cue_activation)""")
-    anchor="Main.tree_day_choice!(a,now,family,candidates,plan)"
-    swap(anchor,anchor*"\n                            Main.recall_chosen!(a,now,plan)")
+    install_home_recall!(swap)
 end
 include("light_probe.jl")
 include("home_recall.jl")

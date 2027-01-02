@@ -67,7 +67,7 @@ function run_village(source,out)
                     steered=count(g->hasproperty(g,:steering) && g.steering.applied,frames),
                     rechecked=count(g->hasproperty(g,:recheck),frames))
             end
-            report=(;conditions,nut_metrics(record)...,record.goal_counts,stride,gaze,trees=landmarks.actors)
+            report=(;conditions=common,nut_metrics(record)...,record.goal_counts,stride,gaze,trees=landmarks.actors)
             write(joinpath(out,"summary.json"),JSON3.write(report))
             println(report.residents)
             println(stride)

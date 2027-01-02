@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][string]$Godot,
     [Parameter(Mandatory)][string]$Julia,
     [Parameter(Mandatory)][string]$Source,
-    [Parameter(Mandatory)][string]$Output
+    [Parameter(Mandatory)][string]$Output,
+    [switch]$FullDay
 )
 & (Join-Path $PSScriptRoot 'compare.ps1') @PSBoundParameters -Village

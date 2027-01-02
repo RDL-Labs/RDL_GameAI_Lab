@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$Output,
     [switch]$Village,
+    [switch]$FullDay,
     [switch]$Lighting,
     [switch]$NightReturn,
     [ValidateSet('off','scene','position','continuity','position_h','binding_h')][string]$NightRecall = 'off',
@@ -25,6 +26,7 @@ param(
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
+if ($FullDay -and -not $Village) { throw 'FullDay requires Village' }
 if ($NightRecall -ne 'off' -and -not $NightReturn) { throw 'NightRecall requires NightReturn' }
 $nightTrace = $NightReturn -and $TraceResident -and $NightRecall -ne 'off'
 if ($TraceResident -and -not ($FoodDetour -or $nightTrace)) { throw 'TraceResident requires FoodDetour or NightReturn with recall enabled' }
@@ -73,6 +75,8 @@ try {
             & $juliaPath @jlFlags "$scriptPath/night_return.jl" $inputPath $dir $NightRecall
         } elseif ($Lighting) {
             & $juliaPath @jlFlags "$scriptPath/light_probe.jl" $inputPath $dir
+        } elseif ($FullDay) {
+            & $juliaPath @jlFlags "$scriptPath/day_recall.jl" $inputPath $dir
         } elseif ($Village) {
             & $juliaPath @jlFlags "$scriptPath/village.jl" $inputPath $dir
         } elseif ($TraceResident) {
@@ -122,6 +126,9 @@ try {
         if ($LASTEXITCODE) { throw 'Night return report failed' }
         node "$scriptPath/night_return_plot.cjs" $dir
         if ($LASTEXITCODE) { throw 'Night return plot failed' }
+    } elseif ($FullDay) {
+        node "$scriptPath/day_recall_report.cjs" $dir
+        if ($LASTEXITCODE) { throw 'Village day report failed' }
     } elseif ($ForageRoutes) {
         node "$scriptPath/house_store_report.cjs" $dir --forage-routes
         if ($LASTEXITCODE) { throw 'Foraging route audit failed' }

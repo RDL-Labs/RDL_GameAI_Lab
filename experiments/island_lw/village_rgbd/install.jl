@@ -3,6 +3,15 @@
 # exists in the control. The pretrial guided lesson remains identical.
 live_acorn_day()=isdefined(Main,:ACORN_DAY) && Main.ACORN_DAY && get(ENV,"LW_VILLAGE_LIVE","")=="1"
 
+# Both the dusk fixture and the ordinary day use the same recall hooks.
+# Clock changes and the start outside the village belong to night_return.jl only.
+function install_home_recall!(swap)
+    swap("shape_links=tree_links)", """shape_links=tree_links,place_recall=Main.home_recall!(a,now,family,pool))
+                                    Main.recall_offered!(a,pool,cue_activation)""")
+    anchor="Main.tree_day_choice!(a,now,family,candidates,plan)"
+    swap(anchor,anchor*"\n                            Main.recall_chosen!(a,now,plan)")
+end
+
 function install_village_rgbd!(root)
     source=joinpath(root,"src/lw")
     # Keep the large shared day driver at the local trial's optimisation
@@ -163,6 +172,7 @@ $anchor""")
     isdefined(Main,:install_tree_day!) && Main.install_tree_day!(swap)
     isdefined(Main,:install_stride_probe!) && Main.install_stride_probe!(swap,source)
     isdefined(Main,:install_night_return!) && Main.install_night_return!(swap)
+    isdefined(Main,:install_day_recall!) && Main.install_day_recall!(swap)
     write(day,code)
     entry=joinpath(source,"configured_paths/house_entry.jl")
     code=replace(read(entry,String),"\r\n"=>"\n")
