@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [switch]$Village,
     [switch]$FullDay,
+    [ValidateRange(1,2147483647)][int]$Days = 1,
     [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom,
     [string]$ReplayMesh,
     [ValidateRange(1,2147483647)][int]$StandardCrownsFrom,
@@ -29,6 +30,7 @@ param(
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
+if ($Days -gt 1 -and -not $FullDay) { throw 'Days requires FullDay' }
 if ($FullDay -and -not $Village) { throw 'FullDay requires Village' }
 if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom') -and -not $FullDay) { throw 'CheckLandmarksFrom requires FullDay' }
 if ($ReplayMesh -or $StandardCrownsFrom) {
@@ -96,8 +98,10 @@ try {
         } elseif ($FullDay) {
             $dayArgs = @($inputPath,$dir)
             if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom')) { $dayArgs += $CheckLandmarksFrom }
-            elseif ($ReplayMesh) { $dayArgs += 'off' }
+            elseif ($ReplayMesh -or $Days -gt 1) { $dayArgs += 'off' }
             if ($ReplayMesh) { $dayArgs += $StandardCrownsFrom }
+            elseif ($Days -gt 1) { $dayArgs += 'off' }
+            if ($Days -gt 1) { $dayArgs += $Days }
             & $juliaPath @jlFlags "$scriptPath/day_recall.jl" @dayArgs
         } elseif ($Village) {
             & $juliaPath @jlFlags "$scriptPath/village.jl" $inputPath $dir

@@ -24,9 +24,33 @@ function install_day_recall!(swap)
     swap(choice,"Main.day_options!(a,now,family,candidates,moves[a])\n                            "*choice)
     anchor="Main.village_frame!(sec,w,plans,social_views)"
     swap(anchor,anchor*"\n        Main.day_views!(sec,tick_time,plans)")
+    anchor="checkpoint_dir!==nothing && checkpoint_save("
+    swap(anchor,"Main.village_day_closed!(tick_time.world_day,sec+1,w,stock,stores)\n            "*anchor)
 end
 include("light_probe.jl")
 include("home_recall.jl")
+
+# A progress record at each real LW close, independent of the final frame dump.
+const DAY_TIMING=Ref{Union{Nothing,NamedTuple}}(nothing)
+function village_day_closed!(day,elapsed,w,stock,stores)
+    log=DAY_TIMING[]
+    log===nothing && return
+    stamp=time_ns()
+    first_sec=elapsed-log.day_seconds
+    people=map(LW.IDS) do actor
+        person=outing[].people[actor]
+        (;actor,picks=count(p->first_sec<p.t<=elapsed,person.pickups),
+          returns=count(t->t.arrival!==nothing && first_sec<t.arrival<=elapsed,person.trips),
+          held=w.inventory[actor],stored=stores[actor],position=w.positions[actor])
+    end
+    row=(;day,elapsed,wall_seconds=(stamp-log.stamp[])*1e-9,stock=sum(stock),people)
+    open(joinpath(log.out,"daily.jsonl"),"a") do io
+        println(io,JSON3.write(row))
+    end
+    println(JSON3.write(row))
+    flush(stdout)
+    log.stamp[]=time_ns()
+end
 
 # Experiment only. Both camera paths must see the new mesh on the first
 # changed observation, including any close look within that same tick.
@@ -67,14 +91,14 @@ end
 # Log the resident's own estimate before this tick's movement. The distance
 # to the actual centre is evaluated offline, never by the observer.
 function day_views!(sec,tick,plans)
-    @assert tick.local_us==sec*1_000_000 && tick.world_day==1
+    @assert tick.now_us==sec*1_000_000 && tick.world_day==tick.participant_days+1
     for actor in LW.IDS
         eye=get(VillageEyes.CURRENT,actor,nothing)
         plan=get(plans,actor,nothing)
         rule=plan===nothing ? nothing : get(plan,"configured_rule",nothing)
         observed=eye!==nothing
         hearth=observed && VillageEyes.camp(eye.obs)!==nothing
-        recall=observed ? recall_log(actor,tick.local_us) : nothing
+        recall=observed ? recall_log(actor,tick.now_us) : nothing
         owner=HOME_OBSERVERS[actor]
         location=if observed && owner.motion["known"]
             review=owner.beliefs.review
@@ -84,9 +108,9 @@ function day_views!(sec,tick,plans)
                 advantage=get(review,:advantage,nothing))
         end
         frame=(;sec,actor,rule,observed,hearth,recall,location)
-        if day_check_visibility(tick.local_us)
+        if day_check_visibility(tick.now_us)
             audit=get(DAY_OPTIONS,actor,nothing)
-            options=audit!==nothing && audit.now==tick.local_us ? audit : nothing
+            options=audit!==nothing && audit.now==tick.now_us ? audit : nothing
             omission=observed ? get(owner.beliefs.review,:omission,nothing) : nothing
             frame=merge(frame,(;options,omission))
         end
@@ -94,19 +118,22 @@ function day_views!(sec,tick,plans)
     end
 end
 
-function run_village_day(source,out,check_from=nothing,standard_from=nothing)
+function run_village_day(source,out,check_from=nothing,standard_from=nothing,days=1)
     with_village_trial(source,out) do base,world,backend,shared
         clock=base.clock
-        seconds,remainder=divrem(clock.day_us,1_000_000)
+        day_seconds,remainder=divrem(clock.day_us,1_000_000)
+        days>=1 || error("Expected at least one day")
+        seconds=Base.Checked.checked_mul(days,day_seconds)
         @assert remainder==0 && village_window_us[]==0 && shared.start=="return"
         check_from===nothing || 0<=check_from<seconds || error("Check interval must start within the day")
-        replay=canopy_replay(out,shared,standard_from,seconds)
+        replay=canopy_replay(out,shared,standard_from,day_seconds)
         mode="binding_h"
         lesson=learn_home_views(base,world,backend)
         rehearsal=(;angles=HOME_VIEW_TURNS,anchors=Dict(a=>length(lesson[a]) for a in LW.IDS))
         cfg=merge(shared,(;seconds,day=1,start_us=0,initial_fruit=1,home=base.scene.home,
             clearing=LW.ISLAND_DISTRICT.clearing,dusk_us=clock.phase_boundaries_us[3],
             quiet_us=clock.quiet_night_us,warmup_seconds=0,recall=mode,rehearsal))
+        days>1 && (cfg=merge(cfg,(;days,day_seconds)))
         check_from===nothing || (cfg=merge(cfg,(;check_landmarks_from=check_from)))
         replay===nothing || (cfg=merge(cfg,(;standard_crowns_from=replay.at,standard_mesh_sha=replay.standard_sha)))
         println(JSON3.write(cfg))
@@ -119,6 +146,7 @@ function run_village_day(source,out,check_from=nothing,standard_from=nothing)
         CHECK_FROM_US[]=check_from===nothing ? nothing : check_from*1_000_000
         CANOPY_REPLAY[]=replay
         try
+            days>1 && (DAY_TIMING[]=(;out,day_seconds,stamp=Ref(time_ns())))
             record=store_trial(base,world,backend,cfg,cfg.start,seconds)
             @assert CANOPY_REPLAY[]===nothing
             @assert length(record.trial)==length(record.resolved)==seconds
@@ -131,6 +159,7 @@ function run_village_day(source,out,check_from=nothing,standard_from=nothing)
                     stride=village_stride_report()))
             end
         finally
+            DAY_TIMING[]=nothing
             CANOPY_REPLAY[]=nothing
             CHECK_FROM_US[]=nothing
             empty!(DAY_OPTIONS)
@@ -142,5 +171,6 @@ end
 
 if abspath(PROGRAM_FILE)==@__FILE__
     run_village_day(ARGS[1],ARGS[2],length(ARGS)>=3 && ARGS[3]!="off" ? parse(Int,ARGS[3]) : nothing,
-                    length(ARGS)==4 ? parse(Int,ARGS[4]) : nothing)
+                    length(ARGS)>=4 && ARGS[4]!="off" ? parse(Int,ARGS[4]) : nothing,
+                    length(ARGS)>=5 ? parse(Int,ARGS[5]) : 1)
 end

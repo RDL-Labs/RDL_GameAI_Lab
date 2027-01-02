@@ -114,7 +114,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=id
     search_patch_goal===nothing || (scene=merge(scene,(;search_patch_goal)))
     storage=NamedTuple[]
     training=Ref{Any}(nothing)
-    probe=probe_setup(vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us,all_houses))
+    probe=probe_setup(vision_probe(training,storage;progress=seconds*1_000_000>=base.clock.day_us,all_houses))
     GC.gc()
     timed=@timed trust_outing((;scene,base.clock,base.config),VILLAGE_SEED,VILLAGE_MODE,seconds;
         observe_geometry=probe,start)

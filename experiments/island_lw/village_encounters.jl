@@ -49,7 +49,9 @@ function village_trial(base,layout,start,seed,seconds)
     elseif start!="input"
         throw(ArgumentError("unknown village start"))
     end
-    input=JSON3.read(JSON3.write((;scene,base.clock,config=merge(NamedTuple(base.config),(;seed,days=1)))))
+    # Keep the same world, residents and RNG across LW day boundaries.
+    days=max(1,cld(seconds*1_000_000,base.clock.day_us))
+    input=JSON3.read(JSON3.write((;scene,base.clock,config=merge(NamedTuple(base.config),(;seed,days)))))
     @assert LW.personal_houses(input.scene,LW.IDS)==houses
     trial_seconds[]=seconds
     empty!(frames)

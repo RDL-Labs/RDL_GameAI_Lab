@@ -9,8 +9,11 @@ const directory = process.argv[2];
 const run = JSON.parse(fs.readFileSync(join(directory,'day.json'),'utf8'));
 const {conditions,stats,trial,resolved,receipts,views} = run;
 const {actors,seed,seconds,home,clearing,recall} = conditions;
+const {days=1,day_seconds:daySeconds=seconds} = conditions;
 const dusk = conditions.dusk_us / 1_000_000;
-assert(Number.isInteger(dusk) && dusk>0 && dusk<seconds);
+assert(Number.isInteger(days) && days>0 && Number.isInteger(daySeconds));
+assert.equal(days*daySeconds,seconds);
+assert(Number.isInteger(dusk) && dusk>0 && dusk<daySeconds);
 assert.equal(stats.seconds,seconds);
 assert.equal(trial.length,seconds);
 assert.equal(resolved.length,seconds);
@@ -19,8 +22,12 @@ assert.deepEqual(run.people.map(p=>p.actor),actors);
 const distance = (a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const round = n=>Number(n.toFixed(3));
 const count = (table,key)=>{table[key]=(table[key]??0)+1;};
-const phase = sec=>sec<dusk?'day':'night';
 const totals = periods();
+// Only multi-day runs carry an extra breakdown. Keep single-day reports
+// byte-compatible and compute all medians from samples, not daily averages.
+const daily = days>1 ? Array.from({length:days},(_,i)=>({
+  date:(conditions.day??1)+i,totals:periods(),people:[]
+})) : [];
 
 function bucket(){
   return {ticks:0,observed:0,hearth:0,checked:0,ranked:0,reordered:0,selected:0,
@@ -42,6 +49,17 @@ function finish(period){
     delete summary.errors;
   }
   return period;
+}
+function finishDay(period,residents){
+  assert.equal(period.all.ticks,residents*daySeconds);
+  assert.equal(period.day.ticks,residents*dusk);
+  assert.equal(period.night.ticks,residents*(daySeconds-dusk));
+  for(const row of Object.values(period)){
+    row.sleepSeconds=row.states.sleeping??0;
+    row.walkSeconds=row.actions.walk??0;
+    row.collapsedSeconds=row.states.collapsed??0;
+  }
+  return finish(period);
 }
 function observe(summary,frame,error,changed){
   if(frame.rule) count(summary.rules,frame.rule);
@@ -78,7 +96,21 @@ function resident(person,i){
   const history=run.cognition[actor];
   assert.equal(history[0].sec,0);
   const summary=periods();
-  const counters=sec=>[summary.all,summary[phase(sec)],totals.all,totals[phase(sec)]];
+  const residentDays=daily.map(()=>periods());
+  const endStates=[];
+  // All inputs use elapsed seconds. Only the phase wraps at midnight.
+  // Reuse the eight destinations across ticks and physical event receipts.
+  const byDate=Array.from({length:days},(_,i)=>{
+    const periodsForTick=[summary,totals];
+    if(days>1) periodsForTick.push(residentDays[i],daily[i].totals);
+    const rows=part=>periodsForTick.flatMap(period=>[period.all,period[part]]);
+    return {day:rows('day'),night:rows('night')};
+  });
+  const counters=sec=>{
+    assert(Number.isInteger(sec) && sec>=0 && sec<seconds);
+    const date=byDate[Math.floor(sec/daySeconds)];
+    return sec%daySeconds<dusk?date.day:date.night;
+  };
   const startLW=distance(trial[0].positions[i],home);
   let endLW=startLW,farLW=startLW,priorId=null,stateIndex=0,lastMove=0;
   const exits=[],entries=[],reentries=[];
@@ -108,6 +140,8 @@ function resident(person,i){
       assert(Number.isFinite(error));
     }
     while(history[stateIndex+1]?.sec<=sec) stateIndex++;
+    // Carry the current state into tomorrow until a recorded transition.
+    if((sec+1)%daySeconds===0) endStates.push(history[stateIndex].state);
     for(const row of counters(sec)){
       row.ticks++;
       row.pathLW+=resolved[sec].travel[i];
@@ -121,6 +155,7 @@ function resident(person,i){
   }
   // Crossing the clearing boundary (including on the way to a house)
   // is independent of completing a foraging trip or unloading the cargo.
+  // Each event belongs to its own tick, even for overnight trips.
   for(const {depart,arrival,load} of person.trips){
     for(const row of counters(depart-1)) row.foodTrips++;
     if(arrival!=null) for(const row of counters(arrival-1)){
@@ -154,6 +189,12 @@ function resident(person,i){
   }
   assert.equal(summary.all.unloaded,person.unloaded);
   assert.equal(summary.all.harvestedUnloaded,person.harvested_unloaded);
+  residentDays.forEach((period,d)=>{
+    const finalPosition=resolved[(d+1)*daySeconds-1].paths[i].at(-1);
+    daily[d].people.push({actor,finalPosition,endLW:round(distance(finalPosition,home)),
+      endHouseLW:round(distance(finalPosition,[house.x,house.z])),endState:endStates[d],
+      collapsed:(period.all.states.collapsed??0)>0,...finishDay(period,1)});
+  });
   return {actor,startLW:round(startLW),farLW:round(farLW),endLW:round(endLW),lastMove,
     meals:meals.map(e=>[e.sec+1,round(distance(e.position,home))]),
     exits,entries,reentries,firstPick:pickups[0]?.t??null,pickups:pickups.map(p=>[p.t,p.kind]),
@@ -165,6 +206,13 @@ assert.equal(totals.all.observed,stats.frames);
 assert.equal(totals.all.picks,stats.picks);
 assert.equal(totals.all.unloaded,stats.unloaded);
 const report={seed,seconds,dusk,recall,clearing,stats,totals:finish(totals),people};
+if(days>1){
+  for(const date of daily){
+    finishDay(date.totals,actors.length);
+    date.collapsed=date.people.filter(p=>p.collapsed).map(p=>p.actor);
+  }
+  Object.assign(report,{days,daySeconds,daily});
+}
 fs.writeFileSync(join(directory,'day-summary.json'),JSON.stringify(report,null,2)+'\n');
 console.table(people.map(({actor,firstPick,all,night})=>({actor,firstPick,picks:all.picks,
   exits:all.exits,reentries:all.reentries,unloaded:all.unloaded,known:all.known,
