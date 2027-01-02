@@ -41,7 +41,7 @@ if ($ReplayMesh -or $StandardCrownsFrom) {
 }
 if ($NightRecall -ne 'off' -and -not $NightReturn) { throw 'NightRecall requires NightReturn' }
 $nightTrace = $NightReturn -and $TraceResident -and $NightRecall -ne 'off'
-if ($TraceResident -and -not ($FoodDetour -or $nightTrace)) { throw 'TraceResident requires FoodDetour or NightReturn with recall enabled' }
+if ($TraceResident -and -not ($FullDay -or $FoodDetour -or $nightTrace)) { throw 'TraceResident requires FullDay, FoodDetour or NightReturn with recall enabled' }
 if ($FrontierGoal -and (-not $FoodDetour -or $TraceResident)) { throw 'FrontierGoal requires FoodDetour without TraceResident' }
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
 $acornTrials += [int]$AcornDetour.IsPresent + [int]$FoodDetour.IsPresent
@@ -98,11 +98,15 @@ try {
         } elseif ($FullDay) {
             $dayArgs = @($inputPath,$dir)
             if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom')) { $dayArgs += $CheckLandmarksFrom }
-            elseif ($ReplayMesh -or $Days -gt 1) { $dayArgs += 'off' }
+            elseif ($ReplayMesh -or $Days -gt 1 -or $TraceResident) { $dayArgs += 'off' }
             if ($ReplayMesh) { $dayArgs += $StandardCrownsFrom }
-            elseif ($Days -gt 1) { $dayArgs += 'off' }
-            if ($Days -gt 1) { $dayArgs += $Days }
-            & $juliaPath @jlFlags "$scriptPath/day_recall.jl" @dayArgs
+            elseif ($Days -gt 1 -or $TraceResident) { $dayArgs += 'off' }
+            if ($Days -gt 1 -or $TraceResident) { $dayArgs += $Days }
+            if ($TraceResident) {
+                & $juliaPath @jlFlags "$scriptPath/day_decision_trace.jl" @dayArgs ($TraceResident.ToLowerInvariant())
+            } else {
+                & $juliaPath @jlFlags "$scriptPath/day_recall.jl" @dayArgs
+            }
         } elseif ($Village) {
             & $juliaPath @jlFlags "$scriptPath/village.jl" $inputPath $dir
         } elseif ($TraceResident) {

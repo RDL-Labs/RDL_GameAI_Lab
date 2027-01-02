@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [switch]$FullDay,
     [ValidateRange(1,2147483647)][int]$Days = 1,
+    [ValidateSet('npc_a','npc_b','npc_c','npc_d')][string]$TraceResident,
     [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom,
     [string]$ReplayMesh,
     [ValidateRange(1,2147483647)][int]$StandardCrownsFrom

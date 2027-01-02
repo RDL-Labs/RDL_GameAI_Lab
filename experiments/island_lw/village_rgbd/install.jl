@@ -174,6 +174,12 @@ $anchor""")
     isdefined(Main,:install_night_return!) && Main.install_night_return!(swap)
     isdefined(Main,:install_day_recall!) && Main.install_day_recall!(swap)
     write(day,code)
+    if isdefined(Main,:install_day_capacity_audit!)
+        capacity=joinpath(source,"configured_paths/activity_capacity_lw.jl")
+        code=replace(read(capacity,String),"\r\n"=>"\n")
+        Main.install_day_capacity_audit!(swap)
+        write(capacity,code)
+    end
     entry=joinpath(source,"configured_paths/house_entry.jl")
     code=replace(read(entry,String),"\r\n"=>"\n")
     swap("view=lateral_obstacles(objects,position,yaw,source;illumination,lighting,",
