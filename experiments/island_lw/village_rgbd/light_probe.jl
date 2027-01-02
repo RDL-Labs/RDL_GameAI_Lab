@@ -48,7 +48,14 @@ function lighting_views(source,out)
         (;field,torches,home,food,dry)=scene_lights(base,geometry)
         clock=base.clock
         dusk=clock.phase_boundaries_us[3]
-        exposures=((dusk÷6,:all),(dusk÷2,:all),(5dusk÷6,:all),(dusk,:all),(dusk,:hearth),(dusk,:off))
+        quarter=VillageLight.LUNATION÷4
+        exposures=[(1,dusk÷6,:all),(1,dusk÷2,:all),(1,5dusk÷6,:all)]
+        for i in 0:3
+            for mode in (:all,:hearth,:off)
+                mode==:hearth && i!=2 && continue
+                push!(exposures,(1+i*quarter,dusk,mode))
+            end
+        end
         # Same four bodies per scene, no change to memory, movement, or stock.
         cases=((scene="square",actor="npc_a",yaw=114.,positions=((-4.,8.1),(-1.3,5.),(1.1,7.),(1.9,10.5))),
             (scene="edge",actor="npc_b",yaw=100.,positions=((-5.8,1.65),(-11.8,2.2),(-2.,1.5),(0.,10.2))))
@@ -68,7 +75,8 @@ function lighting_views(source,out)
         for test in cases
             (;scene,actor,yaw)=test
             people=Dict(zip(LW.IDS,test.positions))
-            for (now,mode) in exposures
+            for (day,local_us,mode) in exposures
+                now=(day-1)*clock.day_us+local_us
                 state=VillageLight.sync!(backend,clock,now,field,torches,home;mode)
                 phase=state.sky.phase
                 GroveEye.prepare!(backend,(actor,),people,Dict(actor=>yaw),Dict(actor=>width))
@@ -79,7 +87,10 @@ function lighting_views(source,out)
                 cues=GroveEye.edibles!(GroveEye.Tracks(),obs,(0.,0.),yaw)
                 # The lesson requires separate ground confirmation of loose nuts.
                 sites=filter(c->c["appearance"]!=GroveEye.APP[2],cues.visible)
-                row=(;scene,actor,phase,mode,sec=now÷1_000_000,
+                row=(;scene,actor,phase,mode,day,sec=local_us÷1_000_000,
+                    moon=state.sky.dark ? state.sky.fraction : nothing,
+                    shape_lw=GroveEye.PANEL.far*state.sky.unaided,
+                    color_lw=VillageLight.DETAIL_RANGE*state.sky.unaided,
                     pixels=sum(count(>(0),i.depth) for i in pair),
                     peers=length(peers),foods=length(sites),torches=length(obs.beacons),
                     camp=GroveEye.camp(obs)!==nothing,
@@ -107,7 +118,7 @@ function lighting_views(source,out)
                 if phase==:below_horizon && mode==:off
                     @assert !row.camp && row.torches==0
                     # Depth is axial. LW sight range is measured in the ground plane.
-                    limit=GroveEye.PANEL.far*LW.AmbientVision.range_factor(:human,0.)
+                    limit=row.shape_lw
                     for side in 1:2
                         rays=GroveEye.OPTICS[width][side]
                         @assert all(k->pair[side].depth[k]*hypot(rays[k][1],rays[k][3])<=limit+1e-5,

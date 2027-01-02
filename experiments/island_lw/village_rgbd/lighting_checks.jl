@@ -46,8 +46,26 @@ end
     @test night.light_rgb[16,32]!=noon.light_rgb[16,32]
     @test sample(state(12_000_000),3;offset=(80,0)).depth[16,32]==0
     @test all(iszero,dark.depth)
-    near=sample(state(12_000_000;mode=:off),1)
+    near=sample(state(12_000_000;mode=:off),.45)
     @test near.depth[16,32]>0 && near.rgb[16,32]==VillageLight.SHAPE_ONLY
+    # Same pose, no fires. Two identical phases at noon and a direct
+    # night-to-night jump must use absolute world time without a second clock.
+    night_at(d)=state((d-1)*clock.day_us+12_000_000;mode=:off)
+    @test [night_at(d).sky.fraction for d in (1,8,15,22,29)]==[0.,.5,1.,.5,0.]
+    @test issorted([night_at(d).sky.unaided for d in 1:15])
+    @test issorted([night_at(d).sky.unaided for d in 15:29];rev=true)
+    @test night_at(1).sky==night_at(29).sky
+    @test night_at(15).sky.unaided≈LW.AmbientVision.range_factor(:human,0.)
+    @test night_at(8).sky.sky==night_at(22).sky.sky
+    @test night_at(8).sky.age!=night_at(22).sky.age
+    @test VillageLight.daylight(:high,1)==VillageLight.daylight(:high,15)
+    @test [sample(night_at(d),1.).depth[16,32] for d in (1,8,15)]==[0.,1.,1.]
+    @test [sample(night_at(d),2.).depth[16,32] for d in (1,8,15)]==[0.,0.,2.]
+    @test [sample(night_at(d),.45).rgb[16,32] for d in (1,8,15)]==
+        [VillageLight.SHAPE_ONLY,VillageLight.SHAPE_ONLY,GroveEye.GRASS]
+    @test sample(night_at(1),.1).rgb[16,32]==GroveEye.GRASS
+    @test sample(night_at(1),1).light_rgb[16,32]==night_at(1).sky.sky
+    @test sample(night_at(15),1).light_rgb[16,32]!=night_at(15).sky.sky
     obs=GroveEye.decode((dark,dark))
     @test all(s->s["status"]=="unknown",GroveEye.lateral(obs,"dark")["samples"])
     @test GroveEye.edibles!(GroveEye.Tracks(),obs,(0.,0.),0.).coverage=="partial"

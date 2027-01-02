@@ -37,7 +37,9 @@ func _check_lighting(replay, folder: String) -> void:
         var phase: Dictionary = replay.lighting.phases[replay.LIGHT_PHASES[menu_index]]
         assert(replay.sun.visible == (phase.sun > 0))
         assert(is_equal_approx(replay.sun.light_energy, phase.sun))
-        assert(is_equal_approx(replay.camera.environment.ambient_light_energy, phase.ambient))
+        var night := bool(menu_index in [3, 4])
+        assert(replay.moon_menu.visible == night)
+        assert(is_equal_approx(replay.camera.environment.ambient_light_energy, replay.lighting.moon.new_ambient if night else phase.ambient))
         assert(replay.village_surface.get_shader_parameter("fire_lit") == (menu_index != 4))
         for light in replay.fire_lights:
             assert(light.is_visible_in_tree() == (menu_index != 4))
@@ -47,9 +49,50 @@ func _check_lighting(replay, folder: String) -> void:
             await _snapshot(folder, ["morning", "square", "evening", "night", "unlit"][menu_index])
     replay.light_menu.item_selected.emit(3)
     assert(not replay.sun.visible and replay.fire_lights[0].visible)
+    await _check_moon(replay, folder)
     replay.light_menu.item_selected.emit(1)
     assert(replay.sun.visible and replay.clock == 33)
     print("Lighting checked, torches ", torches)
+
+func _check_moon(replay, folder: String) -> void:
+    var menu: OptionButton = replay.moon_menu
+    var env: Environment = replay.camera.environment
+    var params: Dictionary = replay.lighting.moon
+    var full: Dictionary = replay.lighting.phases.below_horizon
+    assert(menu.item_count == 28 and menu.selected == 0 and menu.visible)
+    var step := InputEventKey.new()
+    step.keycode = KEY_M
+    step.pressed = true
+    for day in [1, 8, 15, 22]:
+        menu.item_selected.emit(day - 1)
+        var fraction := float({1:0,8:.5,15:1,22:.5}[day])
+        assert(menu.selected == day-1 and replay.clock == 33)
+        assert(env.background_color.is_equal_approx(Color(params.new_sky).lerp(Color(full.sky),fraction)))
+        assert(is_equal_approx(env.ambient_light_energy, lerpf(params.new_ambient,full.ambient,fraction)))
+        assert(not replay.sun.visible and replay.fire_lights[0].visible)
+        if day in [8,22] and DisplayServer.get_name() != "headless":
+            var icon := menu.get_item_icon(day-1).get_image()
+            assert((icon.get_pixel(16,11).r > icon.get_pixel(5,11).r) == (day == 8))
+        await _snapshot(folder, "moon-%02d" % day)
+        var brightness := env.ambient_light_energy
+        replay.light_menu.item_selected.emit(4)
+        assert(is_equal_approx(env.ambient_light_energy,brightness))
+        assert(not replay.fire_lights[0].visible)
+        await _snapshot(folder, "moon-%02d-unlit" % day)
+        replay.light_menu.item_selected.emit(3)
+    menu.item_selected.emit(27)
+    replay._unhandled_input(step)
+    assert(menu.selected == 0 and is_equal_approx(env.ambient_light_energy,params.new_ambient))
+    step.shift_pressed = true
+    replay._unhandled_input(step)
+    assert(menu.selected == 27)
+    replay.light_menu.item_selected.emit(1)
+    replay._unhandled_input(step)
+    assert(not menu.visible and menu.selected == 27)
+    assert(is_equal_approx(env.ambient_light_energy,replay.lighting.phases.high.ambient))
+    replay.light_menu.item_selected.emit(3)
+    assert(menu.selected == 27 and replay.clock == 33)
+    print("Moon preview checked, days ", menu.item_count)
 
 func _check() -> void:
     var folder := OS.get_cmdline_user_args()[-1]

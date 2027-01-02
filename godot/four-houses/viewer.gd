@@ -42,6 +42,7 @@ var tags: Array[Label3D] = []
 var receipts: Array = []
 var camera := Camera3D.new()
 var light_menu := OptionButton.new()
+var moon_menu := OptionButton.new()
 var lighting: Dictionary
 var sun := DirectionalLight3D.new()
 var fire_lights: Array[OmniLight3D] = []
@@ -182,9 +183,16 @@ func _torch(light: OmniLight3D) -> void:
 func set_lighting(phase: String, fire_lit := true) -> void:
 	var light_phase: Dictionary = lighting.phases[phase]
 	light_menu.select(LIGHT_PHASES.find(phase) if fire_lit else LIGHT_PHASES.rfind(phase))
-	camera.environment.background_color = Color(light_phase.sky)
+	moon_menu.visible = phase == "below_horizon"
+	var sky := Color(light_phase.sky)
+	var ambient := float(light_phase.ambient)
+	if moon_menu.visible:
+		var lit := (1.0 - cos(TAU * moon_menu.selected / lighting.moon.period_days)) * .5
+		sky = Color(lighting.moon.new_sky).lerp(sky, lit)
+		ambient = lerpf(lighting.moon.new_ambient, ambient, lit)
+	camera.environment.background_color = sky
 	camera.environment.ambient_light_color = Color(light_phase.ambient_color)
-	camera.environment.ambient_light_energy = light_phase.ambient
+	camera.environment.ambient_light_energy = ambient
 	# LW faces north (+z) at azimuth zero. The Godot light shines along
 	# its local -Z, from the sun towards the terrain.
 	sun.rotation_degrees = Vector3(-light_phase.elevation, 180.0-light_phase.azimuth, 0)
@@ -198,6 +206,25 @@ func set_lighting(phase: String, fire_lit := true) -> void:
 
 func _choose_light(index: int) -> void:
 	set_lighting(LIGHT_PHASES[index], index != LIGHT_LABELS.size()-1)
+
+# The index is the age in days at nightfall. Only the observer changes
+# this preview; do not advance the recording or add another world clock.
+func _choose_moon(index: int) -> void:
+	moon_menu.select(posmod(index, moon_menu.item_count))
+	_choose_light(light_menu.selected)
+
+# Orthographic projection of a sphere. Waxing illuminates its right limb.
+func _moon_icon(angle: float) -> Texture2D:
+	var disc := Image.create(22, 22, false, Image.FORMAT_RGBA8)
+	var incoming := Vector3(sin(angle), 0, -cos(angle))
+	for y in disc.get_height():
+		for x in disc.get_width():
+			var p := Vector2(x - 10.5, y - 10.5) / 10.0
+			var z2 := 1.0 - p.length_squared()
+			if z2 >= 0:
+				var lit := Vector3(p.x, p.y, sqrt(z2)).dot(incoming) > 0
+				disc.set_pixel(x,y,CREAM if lit else Color("182339"))
+	return ImageTexture.create_from_image(disc)
 
 func _land(terrain: Dictionary) -> void:
 	# The saved surface runs south to north. The plane's top edge is north.
@@ -372,6 +399,20 @@ func _controls() -> void:
 	for label in LIGHT_LABELS:
 		light_menu.add_item(label)
 	light_menu.item_selected.connect(_choose_light)
+	_style(roster,moon_menu)
+	moon_menu.focus_mode = Control.FOCUS_NONE
+	moon_menu.tooltip_text = "月の周期内の日付を選択。M で翌日、Shift + M で前日の月明かりを表示"
+	moon_menu.get_popup().add_theme_font_override("font",ui_font)
+	var period := int(lighting.moon.period_days)
+	for i in period:
+		var angle := TAU * i / period
+		var label := "%d日目  " % (i+1)
+		if 4*i % period == 0:
+			label += ["新月", "上弦", "満月", "下弦"][floori(4.0*i/period)]
+		else:
+			label += "%d%%" % roundi((1.0-cos(angle))*50)
+		moon_menu.add_icon_item(_moon_icon(angle), label)
+	moon_menu.item_selected.connect(_choose_moon)
 	set_lighting("high")
 	for i in 5:
 		var chip := Button.new()
@@ -513,6 +554,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle()
 		elif event.keycode == KEY_L:
 			_choose_light((light_menu.selected+1)%LIGHT_PHASES.size())
+		elif event.keycode == KEY_M and moon_menu.visible:
+			_choose_moon(moon_menu.selected + (-1 if event.shift_pressed else 1))
 		elif event.keycode >= KEY_0 and event.keycode <= KEY_4:
 			_follow(event.keycode-KEY_0)
 	if event is InputEventMouseButton:

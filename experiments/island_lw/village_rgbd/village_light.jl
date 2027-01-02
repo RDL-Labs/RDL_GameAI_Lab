@@ -13,12 +13,38 @@ const POST=0x00573826
 # Direction from a surface towards the sun in LW (+x east, +z north).
 rgb8(s)=parse(UInt32,s;base=16)
 channels(c)=ntuple(i->Float64((c>>(8*(3-i)))&255)/255,3)
-function daylight(phase)
+# A game calendar tied to world days, not to a resident's age or session.
+# Each night keeps a single moon phase. No ephemeris, weather or activity rule.
+const LUNATION=Int(CONFIG.moon.period_days)
+const DETAIL_RANGE=12. # Same unaided colour boundary as VillageEyes.decode.
+moon_age(day)=mod(day-1,LUNATION)
+moon_fraction(day)=(1-cospi(2moon_age(day)/LUNATION))/2
+
+function sky_tint(dark,bright,fraction)
+    rgb=UInt32(0)
+    for shift in (16,8,0)
+        a=Int((dark>>shift)&255)
+        b=Int((bright>>shift)&255)
+        rgb=(rgb<<8)|round(UInt32,a+(b-a)*fraction)
+    end
+    rgb
+end
+
+function daylight(phase,day=1)
     p=CONFIG.phases[phase]
     sn,cs=sincosd(p.azimuth)
     up,flat=sincosd(p.elevation)
-    (;phase,dark=phase==:below_horizon,sky=rgb8(p.sky),direction=(sn*flat,up,cs*flat),
-        ambient=channels(rgb8(p.ambient_color)).*p.ambient,
+    dark=phase==:below_horizon
+    m=CONFIG.moon
+    fraction=dark ? moon_fraction(day) : 0.
+    sky=dark ? sky_tint(rgb8(m.new_sky),rgb8(p.sky),fraction) : rgb8(p.sky)
+    ambient_level=dark ? m.new_ambient+(p.ambient-m.new_ambient)*fraction : p.ambient
+    # The old unlit human range is now the upper limit under a full moon.
+    full=LW.AmbientVision.range_factor(:human,0.)
+    unaided=dark ? m.new_range+(full-m.new_range)*fraction : 1.
+    (;phase,dark,sky,fraction,unaided,age=dark ? moon_age(day) : 0,
+        direction=(sn*flat,up,cs*flat),
+        ambient=channels(rgb8(p.ambient_color)).*ambient_level,
         sunlight=channels(rgb8(p.sun_color)).*p.sun)
 end
 
@@ -67,9 +93,15 @@ light_tiles(::Nothing)=nothing
 
 function sync!(camera,clock,world_us,field,torches,home;mode=:all)
     mode in (:all,:hearth,:off) || throw(ArgumentError("lighting mode"))
-    phase=LW.sun_state(clock,world_us).position
+    sun=LW.sun_state(clock,world_us)
+    phase=sun.position
     state=camera.lighting
     if state!==nothing && state.original===field && state.sky.phase==phase && state.mode==mode
+        if phase==:below_horizon && state.sky.age!=moon_age(sun.day)
+            # A resumed run can jump directly from one night to another.
+            camera.lighting=merge(state,(sky=daylight(phase,sun.day),))
+            return camera.lighting
+        end
         return state
     end
     centre=(Float64(home[1]),Float64(home[2]))
@@ -81,7 +113,7 @@ function sync!(camera,clock,world_us,field,torches,home;mode=:all)
     else
         field
     end
-    camera.lighting=(;original=field,tiles=light_tiles(active),centre,mode,sky=daylight(phase),
+    camera.lighting=(;original=field,tiles=light_tiles(active),centre,mode,sky=daylight(phase,sun.day),
         parts=torch_parts(torches,mode==:all))
 end
 
@@ -163,7 +195,8 @@ function expose(state,image,p,heading,down,hfov,offset)
             LW.local_illumination(tile,(wx,wz),0.)
         end
         if sky.dark
-            reach=LW.AmbientVision.range_factor(:human,local_light)
+            # Moonlight sets the background. Nearby fire can restore full detail.
+            reach=sky.unaided+(1-sky.unaided)*local_light
             if d2>(Eyes.PANEL.far*reach)^2
                 depth[row,col]=0
                 rgb[row,col]=0
@@ -173,7 +206,7 @@ function expose(state,image,p,heading,down,hfov,offset)
             # Far silhouettes have depth but no usable colour for identifying
             # a face, food, ground material or bark. The detailed channels
             # use the same 12 LW daylight range as Eyes.decode.
-            if d2>(12reach)^2
+            if d2>(DETAIL_RANGE*reach)^2
                 rgb[row,col]=SHAPE_ONLY
                 c=SHAPE_ONLY
             end
