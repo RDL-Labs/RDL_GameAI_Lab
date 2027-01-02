@@ -28,6 +28,8 @@ Godotで正面と側方のRGB-Dを撮り、同じ地形のOpenCLカメラで足�
 
 600秒・複数日とも、GodotとOpenCLのカメラは初めから補完済みの `mesh.bin` を使う。比較時だけ `-ReplayMesh` と `-StandardCrownsFrom` で旧メッシュから補完済みの `standard.bin` に切り替える。指定は開始からの通算秒。過去の[樹冠だけの比較](#standard-crowns)を厳密に再現する場合は当時のコードを使う。個別の照明・夜間帰還の比較モードや収録済みのリプレイは従来の描画条件を保つ。
 
+同じDの[3日目の採取・帰還と木による停止の比較](../../experiments/island_lw/village_rgbd/day_island_trees.md)では、朝から日没までの幹と重なった停止は210回から1回に減った。旧経路の同じ位置から撮り直した通行判定も別に記録した。
+
 <a id="village-day"></a>
 ### 4人を初日から日末まで動かす
 
