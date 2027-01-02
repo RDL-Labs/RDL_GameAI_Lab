@@ -32,21 +32,12 @@ function install_stride_probe!(swap,source)
 $anchor""")
     anchor="                    update_structures!(ground_models[a][\"structures\"],structure,receipt)"
     swap(anchor,"                    end\n"*anchor)
-    # The same call site covers ordinary movement, cue following, and
-    # direct approaches. It precedes physical checks and peer steering.
-    path=joinpath(source,"decision/local_descent.jl")
-    original=read(path,String)
-    needle="    p=w.positions[a];sn,cs=sincosd(yaw[a]+v.angle)"
-    @assert length(findall(needle,original))==1
-    write(path,replace(original,needle=>"""
-    if use_rho && Main.STRIDE_TRIAL[]!==nothing && Main.STRIDE_TRIAL[].sense[]!==nothing
-        v=Main.recheck_stride!(a,obstacles,map,angle,span,clearance,v)
-    end
-$needle"""))
+    install_stride_descent!(source,
+        "Main.STRIDE_TRIAL[]!==nothing && Main.STRIDE_TRIAL[].sense[]!==nothing","recheck_stride!")
 end
 
-include("far_b_probe.jl")
 include("stride_field.jl")
+include("far_b_probe.jl")
 
 function recheck_stride!(actor,front,model,angle,span,clearance,initial)
     trial=STRIDE_TRIAL[]

@@ -46,7 +46,7 @@ function acorn_refocus!(a,eye,map,positions,heading,stock,now)
     arrival=haskey(eye,"detour") ? eye["detour"].arrival : map["goal_arrival"]["food"]
     tracks=GroveEye.TRACKS[a]
     prior=get(eye,"fixation",nothing)
-    patch=haskey(eye,"detour") && prior!==nothing && prior.kind!=2
+    patch=(haskey(eye,"detour") || FOOD_PURSUIT) && prior!==nothing && prior.kind!=2
     # Ordinary panels can usually see a berry, fruit or shell. Recheck a
     # patch only after it leaves the panels and only against its own track.
     look=patch ? food_look_request!(eye,tracks,arrival,sec,heading) :

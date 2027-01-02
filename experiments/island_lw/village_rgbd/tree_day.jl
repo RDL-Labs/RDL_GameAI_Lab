@@ -14,6 +14,7 @@ function reset_tree_day!()
     empty!(TREE_DAY_STATS)
     for actor in LW.IDS
         TREE_DAY_STATS[actor]=Dict(k=>0 for k in (:captures,:readings,:multiple,:attached,
+            :cue_checks,:multi_checks,:in_bin,:complete,:one_patch,:one_stem,
             :recalls,:no_reference,:references,:home_refs,:inspected,:projected,:context,:offered,:context_offered,
             :pose,:distinct,:ambiguous,:insufficient,:unfamiliar,:conflict,:unlocated,:no_cue,
             :selected,:context_selected,:read_ns,:recall_ns))
@@ -131,16 +132,20 @@ function tree_day_observe!(memory,obs,now;home,food)
     LW.mb_observe!(memory,obs,now;home,food)
 end
 
-function current_tree_cue(pool,move,obs,reading,i)
+function current_tree_cue(pool,move,obs,reading,i;checks=nothing)
     tree=reading.trees[i]
     any(f->tree_bin(f,tree),obs["features"]) || return nothing
+    checks===nothing || (checks[:in_bin]+=1)
     patches=LW.landmark_patches(obs,tree.color)
     patches===nothing && return nothing
+    checks===nothing || (checks[:complete]+=1)
     overlaps(p,t)=t.color==tree.color && abs(p["angle"]-t.bearing)<=p["width"]/2
     seen=filter(p->overlaps(p,tree),patches)
     length(seen)==1 || return nothing
+    checks===nothing || (checks[:one_patch]+=1)
     patch=only(seen)
     count(t->overlaps(patch,t),reading.trees)==1 || return nothing
+    checks===nothing || (checks[:one_stem]+=1)
     index=findfirst(c->c["kind"]=="shape" && c["label"]==tree.color &&
         c["angle"]==patch["angle"] && LW.cue_walk_direction(c,move)!==nothing,pool.items)
     index===nothing ? nothing : pool.items[index]
@@ -164,10 +169,14 @@ function tree_day_links!(memory,obs,pool,move,goal,now,positions,stock)
     frame=TREE_EXPOSURES[actor]
     @assert frame.now==memory["current_us"]==now
     reading=frame.reading
-    (reading===nothing || count(t->t.profile!==nothing,reading.trees)<2) && return nothing
-    any(i->reading.trees[i].profile!==nothing &&
-        current_tree_cue(pool,move,obs,reading,i)!==nothing,eachindex(reading.trees)) || return nothing
     stats=TREE_DAY_STATS[actor]
+    stats[:cue_checks]+=1
+    (reading===nothing || count(t->t.profile!==nothing,reading.trees)<2) && return nothing
+    stats[:multi_checks]+=1
+    # Count individual profiles only up to the first actionable cue. A
+    # later reprojection must not count again as a fresh opportunity.
+    any(i->reading.trees[i].profile!==nothing &&
+        current_tree_cue(pool,move,obs,reading,i;checks=stats)!==nothing,eachindex(reading.trees)) || return nothing
     stats[:recalls]+=1
     tick=time_ns()
     try

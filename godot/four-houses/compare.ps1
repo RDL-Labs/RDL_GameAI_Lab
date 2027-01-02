@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][string]$Julia,
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$Output,
+    [switch]$Village,
     [switch]$CheckOnly,
     [switch]$HouseStores,
     [switch]$ForageRoutes,
@@ -25,6 +26,7 @@ if ($TraceResident -and -not $FoodDetour) { throw 'TraceResident requires FoodDe
 if ($FrontierGoal -and (-not $FoodDetour -or $TraceResident)) { throw 'FrontierGoal requires FoodDetour without TraceResident' }
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
 $acornTrials += [int]$AcornDetour.IsPresent + [int]$FoodDetour.IsPresent
+if ($Village -and ($acornTrials -or $ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run Village separately' }
 if ($acornTrials -gt 1) { throw 'Choose only one acorn trial' }
 if ($acornTrials -and ($ForageRoutes -or $HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run acorn trials separately' }
 if ($ForageRoutes -and ($HouseStores -or $CheckOnly -or $EntryReference -or $EntryRoute)) { throw 'Run ForageRoutes separately' }
@@ -59,7 +61,9 @@ try {
             Start-Sleep -Milliseconds 200
         }
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
-        if ($TraceResident) {
+        if ($Village) {
+            & $juliaPath @jlFlags "$scriptPath/village.jl" $inputPath $dir
+        } elseif ($TraceResident) {
             & $juliaPath @jlFlags "$scriptPath/food_detour_trace.jl" $inputPath $dir --food-detour ($TraceResident.ToLowerInvariant())
         } elseif ($FrontierGoal) {
             & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --food-detour --frontier-goal
@@ -107,7 +111,7 @@ try {
             node "$scriptPath/house_store_report.cjs" $dir
         }
         if ($LASTEXITCODE) { throw 'House store audit failed' }
-    } elseif (-not $CheckOnly -and -not $EntryReference -and -not $acornTrials) {
+    } elseif (-not $Village -and -not $CheckOnly -and -not $EntryReference -and -not $acornTrials) {
         node "$scriptPath/godot_report.cjs" $dir
         if ($LASTEXITCODE) { throw 'Report failed' }
         node "$scriptPath/godot_eyes.cjs" $dir

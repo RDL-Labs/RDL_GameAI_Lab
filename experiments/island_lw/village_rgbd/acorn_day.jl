@@ -252,7 +252,8 @@ function acorn_focus!(ids,maps,positions,yaw,stock,now)
             FOOT_NS[]+=time_ns()-start
         end
         GroveEye.CURRENT[a]=acorn_visible!(GroveEye.CURRENT[a],GroveEye.TRACKS[a],reading,yaw[a])
-        FOOD_PURSUIT && food_pursue!(a,eye,maps[a],positions,yaw[a],stock,now÷GROVE_SECOND)
+        # With approach enabled, acorn_refocus! already consumes the fixation (including fruit).
+        FOOD_PURSUIT && !ACORN_APPROACH[] && food_pursue!(a,eye,maps[a],positions,yaw[a],stock,now÷GROVE_SECOND)
     end
 end
 

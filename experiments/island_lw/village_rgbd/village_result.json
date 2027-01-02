@@ -1,0 +1,649 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "seconds": 600,
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "houses": {
+      "npc_b": {
+        "id": "house:npc_b",
+        "owner": "npc_b",
+        "x": -5.8,
+        "z": 0.20000000000000018,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -5.375735931288071,
+          0.6242640687119287
+        ],
+        "rest_position": [
+          -5.8,
+          0.20000000000000018
+        ],
+        "storage_owner": "npc_b"
+      },
+      "npc_a": {
+        "id": "house:npc_a",
+        "owner": "npc_a",
+        "x": -6.8,
+        "z": 10,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -6.282839470905338,
+          9.695787924061964
+        ],
+        "rest_position": [
+          -6.8,
+          10
+        ],
+        "storage_owner": "npc_a"
+      },
+      "npc_d": {
+        "id": "house:npc_d",
+        "owner": "npc_d",
+        "x": 6.7,
+        "z": 1.5,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.201916476073664,
+          1.8345337100997783
+        ],
+        "rest_position": [
+          6.7,
+          1.5
+        ],
+        "storage_owner": "npc_d"
+      },
+      "npc_c": {
+        "id": "house:npc_c",
+        "owner": "npc_c",
+        "x": 6.8,
+        "z": 9.6,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.269727250191763,
+          9.31926736774858
+        ],
+        "rest_position": [
+          6.8,
+          9.6
+        ],
+        "storage_owner": "npc_c"
+      }
+    },
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "julia": "1.13.1",
+    "threads": 1,
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "gpu": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "start": "return",
+    "deer": false,
+    "trade": false,
+    "food_routes": true,
+    "entry_routes": true,
+    "acorn_lesson": true,
+    "house_lesson_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "fixed": "guided practice poses and demonstration; original house, delivery and rest settings",
+    "food_pursuit": true,
+    "neck": true,
+    "acorn": {
+      "scale": 0.05,
+      "standard": 128,
+      "detail": 1536
+    },
+    "down": 52,
+    "hfov": 110,
+    "min_pixels": 6,
+    "search_patch_goal": true,
+    "food_detour": true,
+    "acorn_detour": true,
+    "acorn_contact": true,
+    "reach_approach": true,
+    "goal_replay": false,
+    "look_around": true,
+    "fovea": {
+      "width": 768,
+      "hfov": 71.05928973336546,
+      "surround": 128
+    },
+    "look_cost": 0.05,
+    "foot_width": 768,
+    "foods": [
+      "red_berry_cluster",
+      "brown_capped_ovoid",
+      "red_round_fruit",
+      "ridged_shell"
+    ],
+    "local_range": 4.8,
+    "reach_lw": 1.25,
+    "fixed_pickup": "near_food_work: observed food in reach, pending comparison and execution",
+    "tree_seed": 404,
+    "tree_landmarks": true,
+    "stride_field": true,
+    "added_stems": 504,
+    "warmup_seconds": 600
+  },
+  "matched": [
+    "trial",
+    "people",
+    "visits",
+    "receipts",
+    "resolved",
+    "goal_counts",
+    "goal_steps",
+    "events",
+    "training",
+    "readings"
+  ],
+  "measures": [
+    {
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 30.8944086,
+        "gc": 1.0067855,
+        "alloc": 7743069557,
+        "compile": 0,
+        "frames": 1193,
+        "panels": 2386,
+        "pixels": 7921664,
+        "dispatches": 740,
+        "render": 7.3428069,
+        "read": 0.8242938000000001,
+        "focus": 19,
+        "picks": 11,
+        "unloaded": 11
+      },
+      "stride": {
+        "maps": 1193,
+        "fine": 319,
+        "looks": 140,
+        "changed": 45,
+        "side_seconds": 1.3882726
+      },
+      "lesson": 1.387343,
+      "foot": 13.761102000000001,
+      "peer_readings": 471,
+      "contacts": 0
+    },
+    {
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 30.4981081,
+        "gc": 0.9989661,
+        "alloc": 7743137512,
+        "compile": 0,
+        "frames": 1193,
+        "panels": 2386,
+        "pixels": 7921664,
+        "dispatches": 740,
+        "render": 6.9951463,
+        "read": 0.8400725,
+        "focus": 19,
+        "picks": 11,
+        "unloaded": 11
+      },
+      "stride": {
+        "maps": 1193,
+        "fine": 319,
+        "looks": 140,
+        "changed": 45,
+        "side_seconds": 1.3170025
+      },
+      "lesson": 1.3773663,
+      "foot": 13.852387400000001,
+      "peer_readings": 471,
+      "contacts": 0
+    }
+  ],
+  "residents": [
+    {
+      "actor": "npc_a",
+      "forward": 0,
+      "looks": 23,
+      "hits": 0,
+      "attempts": 0,
+      "nuts": 0,
+      "climbs": 0,
+      "picked": [
+        {
+          "t": 109,
+          "kind": "貝"
+        },
+        {
+          "t": 111,
+          "kind": "貝"
+        },
+        {
+          "t": 112,
+          "kind": "貝"
+        }
+      ],
+      "returns": 1,
+      "stored": 3,
+      "trips": [
+        {
+          "depart": 57,
+          "arrival": 170,
+          "load": 3
+        }
+      ],
+      "deposits": [
+        {
+          "t": 190,
+          "refs": [
+            "op:108000000:npc_a",
+            "op:110000000:npc_a",
+            "op:111000000:npc_a"
+          ],
+          "amount": 3
+        }
+      ],
+      "pursuit": 22,
+      "steered": 14,
+      "rechecked": 0,
+      "goals": {
+        "active_steps": 191,
+        "multi": 87,
+        "food_multi": 42,
+        "gradient_roll": 30,
+        "held": 49,
+        "started": 15,
+        "continued": 49,
+        "achieved": 15,
+        "interrupted": 0,
+        "handed_off": 0,
+        "active": false,
+        "reviews": 0,
+        "reselected": 0
+      },
+      "trees": {
+        "projected": 0,
+        "pose": 0,
+        "cue_checks": 55,
+        "ambiguous": 0,
+        "attached": 8,
+        "one_patch": 5,
+        "captures": 191,
+        "conflict": 0,
+        "one_stem": 0,
+        "unfamiliar": 0,
+        "in_bin": 5,
+        "home_refs": 0,
+        "context": 0,
+        "context_offered": 0,
+        "complete": 5,
+        "readings": 191,
+        "multiple": 57,
+        "context_selected": 0,
+        "no_reference": 0,
+        "recalls": 0,
+        "no_cue": 0,
+        "inspected": 0,
+        "references": 0,
+        "offered": 0,
+        "selected": 0,
+        "unlocated": 0,
+        "recall_ns": 0,
+        "multi_checks": 18,
+        "distinct": 0,
+        "insufficient": 0,
+        "read_ns": 63794600
+      },
+      "pickup_parent": [
+        "food",
+        "home",
+        "home"
+      ]
+    },
+    {
+      "actor": "npc_b",
+      "forward": 0,
+      "looks": 24,
+      "hits": 0,
+      "attempts": 0,
+      "nuts": 0,
+      "climbs": 0,
+      "picked": [
+        {
+          "t": 36,
+          "kind": "木苺"
+        },
+        {
+          "t": 42,
+          "kind": "木苺"
+        },
+        {
+          "t": 48,
+          "kind": "木苺"
+        },
+        {
+          "t": 83,
+          "kind": "木苺"
+        },
+        {
+          "t": 99,
+          "kind": "木苺"
+        }
+      ],
+      "returns": 1,
+      "stored": 5,
+      "trips": [
+        {
+          "depart": 25,
+          "arrival": 245,
+          "load": 5
+        }
+      ],
+      "deposits": [
+        {
+          "t": 265,
+          "refs": [
+            "op:35000000:npc_b",
+            "op:41000000:npc_b",
+            "op:47000000:npc_b",
+            "op:82000000:npc_b",
+            "op:98000000:npc_b"
+          ],
+          "amount": 5
+        }
+      ],
+      "pursuit": 49,
+      "steered": 5,
+      "rechecked": 0,
+      "goals": {
+        "active_steps": 266,
+        "multi": 97,
+        "food_multi": 17,
+        "gradient_roll": 99,
+        "held": 8,
+        "started": 1,
+        "continued": 8,
+        "achieved": 0,
+        "interrupted": 0,
+        "handed_off": 1,
+        "active": false,
+        "reviews": 0,
+        "reselected": 0
+      },
+      "trees": {
+        "projected": 0,
+        "pose": 0,
+        "cue_checks": 74,
+        "ambiguous": 0,
+        "attached": 27,
+        "one_patch": 3,
+        "captures": 266,
+        "conflict": 0,
+        "one_stem": 0,
+        "unfamiliar": 0,
+        "in_bin": 3,
+        "home_refs": 0,
+        "context": 0,
+        "context_offered": 0,
+        "complete": 3,
+        "readings": 266,
+        "multiple": 122,
+        "context_selected": 0,
+        "no_reference": 0,
+        "recalls": 0,
+        "no_cue": 0,
+        "inspected": 0,
+        "references": 0,
+        "offered": 0,
+        "selected": 0,
+        "unlocated": 0,
+        "recall_ns": 0,
+        "multi_checks": 30,
+        "distinct": 0,
+        "insufficient": 0,
+        "read_ns": 105887200
+      },
+      "pickup_parent": [
+        "food",
+        "home",
+        "home",
+        "home",
+        "home"
+      ]
+    },
+    {
+      "actor": "npc_c",
+      "forward": 0,
+      "looks": 21,
+      "hits": 0,
+      "attempts": 0,
+      "nuts": 0,
+      "climbs": 0,
+      "picked": [
+        {
+          "t": 159,
+          "kind": "貝"
+        },
+        {
+          "t": 160,
+          "kind": "貝"
+        },
+        {
+          "t": 161,
+          "kind": "貝"
+        }
+      ],
+      "returns": 1,
+      "stored": 3,
+      "trips": [
+        {
+          "depart": 114,
+          "arrival": 213,
+          "load": 3
+        }
+      ],
+      "deposits": [
+        {
+          "t": 236,
+          "refs": [
+            "op:158000000:npc_c",
+            "op:159000000:npc_c",
+            "op:160000000:npc_c"
+          ],
+          "amount": 3
+        }
+      ],
+      "pursuit": 18,
+      "steered": 9,
+      "rechecked": 0,
+      "goals": {
+        "active_steps": 237,
+        "multi": 93,
+        "food_multi": 64,
+        "gradient_roll": 37,
+        "held": 79,
+        "started": 24,
+        "continued": 79,
+        "achieved": 21,
+        "interrupted": 2,
+        "handed_off": 1,
+        "active": false,
+        "reviews": 0,
+        "reselected": 0
+      },
+      "trees": {
+        "projected": 0,
+        "pose": 0,
+        "cue_checks": 66,
+        "ambiguous": 0,
+        "attached": 5,
+        "one_patch": 0,
+        "captures": 237,
+        "conflict": 0,
+        "one_stem": 0,
+        "unfamiliar": 0,
+        "in_bin": 0,
+        "home_refs": 0,
+        "context": 0,
+        "context_offered": 0,
+        "complete": 0,
+        "readings": 237,
+        "multiple": 39,
+        "context_selected": 0,
+        "no_reference": 0,
+        "recalls": 0,
+        "no_cue": 0,
+        "inspected": 0,
+        "references": 0,
+        "offered": 0,
+        "selected": 0,
+        "unlocated": 0,
+        "recall_ns": 0,
+        "multi_checks": 14,
+        "distinct": 0,
+        "insufficient": 0,
+        "read_ns": 59101900
+      },
+      "pickup_parent": [
+        "food",
+        "home",
+        "home"
+      ]
+    },
+    {
+      "actor": "npc_d",
+      "forward": 0,
+      "looks": 47,
+      "hits": 0,
+      "attempts": 0,
+      "nuts": 0,
+      "climbs": 12,
+      "picked": [],
+      "returns": 1,
+      "stored": 0,
+      "trips": [
+        {
+          "depart": 141,
+          "arrival": 161,
+          "load": 0
+        },
+        {
+          "depart": 191,
+          "arrival": null,
+          "load": 0
+        }
+      ],
+      "deposits": [],
+      "pursuit": 0,
+      "steered": 0,
+      "rechecked": 0,
+      "goals": {
+        "active_steps": 600,
+        "multi": 292,
+        "food_multi": 271,
+        "gradient_roll": 0,
+        "held": 204,
+        "started": 52,
+        "continued": 204,
+        "achieved": 52,
+        "interrupted": 0,
+        "handed_off": 0,
+        "active": false,
+        "reviews": 0,
+        "reselected": 0
+      },
+      "trees": {
+        "projected": 0,
+        "pose": 0,
+        "cue_checks": 280,
+        "ambiguous": 0,
+        "attached": 41,
+        "one_patch": 143,
+        "captures": 499,
+        "conflict": 0,
+        "one_stem": 0,
+        "unfamiliar": 0,
+        "in_bin": 143,
+        "home_refs": 0,
+        "context": 0,
+        "context_offered": 0,
+        "complete": 143,
+        "readings": 499,
+        "multiple": 310,
+        "context_selected": 0,
+        "no_reference": 0,
+        "recalls": 0,
+        "no_cue": 0,
+        "inspected": 0,
+        "references": 0,
+        "offered": 0,
+        "selected": 0,
+        "unlocated": 0,
+        "recall_ns": 0,
+        "multi_checks": 202,
+        "distinct": 0,
+        "insufficient": 0,
+        "read_ns": 341982700
+      },
+      "pickup_parent": []
+    }
+  ]
+}

@@ -11,6 +11,21 @@ function stride_map(ground,fan,profile;boxes=false)
     model
 end
 
+# Install only into a disposable LW copy. Both the prefix replay and the
+# integrated village refine the selected direction before physical checks
+# and peer steering. The action and its parent remain the driver's choice.
+function install_stride_descent!(source,gate,handler)
+    path=joinpath(source,"decision/local_descent.jl")
+    original=read(path,String)
+    needle="    p=w.positions[a];sn,cs=sincosd(yaw[a]+v.angle)"
+    @assert length(findall(needle,original))==1
+    write(path,replace(original,needle=>"""
+    if use_rho && $gate
+        v=Main.$handler(a,obstacles,map,angle,span,clearance,v)
+    end
+$needle"""))
+end
+
 # The footprint of the proposed step may reach beyond either edge of
 # the current half-space. Look before applying a correction into that area.
 function shoulder_turn(heading,span)

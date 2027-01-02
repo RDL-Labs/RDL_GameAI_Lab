@@ -66,6 +66,8 @@ end
             # Exercise the counters with a test choice, not a forced resident action.
             tree_day_choice!(actor,now,"home",candidates,first(linked))
             report=TREE_DAY_STATS[actor]
+            @test report[:cue_checks]==report[:multi_checks]==report[:recalls]==2
+            @test report[:in_bin]>=report[:complete]>=report[:one_patch]>=report[:one_stem]>=report[:recalls]
             @test report[:inspected]==0
             @test report[:offered]==report[:context_offered]==length(linked)
             @test report[:selected]==report[:context_selected]==length(TREE_DAY_CHOICES)==1
