@@ -1,6 +1,7 @@
 # The four-house village, with no subject, time or outcome forced for comparison.
 const ACORN_DAY=true
 const ACORN_DETOUR_TRIAL=true
+const VILLAGE_LIGHTING=true
 include("stride_hooks.jl")
 include("tree_day_hooks.jl")
 include("house_stores.jl")
@@ -14,14 +15,9 @@ const TradeD=LW.D
 include("camp_place.jl")
 include("camp_neighborhood.jl")
 include("tree_day.jl")
+include("village_light.jl")
 
 walk_camera!(actor,now,images,obs,delta,heading)=tree_day_capture!(actor,now,images,heading)
-
-# Landmark inspection uses the same narrow camera as a look at the ground.
-function VillageGPU.foot_image!(camera::VillageGodot.Renderer,position,yaw,parts;options...)
-    @assert camera.mesh===GROUND_CAMERA[].mesh
-    VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;options...)
-end
 
 function run_village(source,out)
     with_gathering_cameras(source,out) do base,geometry,backend,common
@@ -38,6 +34,7 @@ function run_village(source,out)
             foods=GroveEye.APP,local_range=GroveEye.SURFACE_RANGE,reach_lw=LW.FOOD_PICKUP_REACH,
             fixed_pickup="near_food_work: observed food in reach, pending comparison and execution",
             tree_seed=FIELD_TREE_SEED,tree_landmarks=true,stride_field=true,
+            lighting="LW sun + ambient + hearth + camp torches",sun=LW.sun_state(base.clock,0).position,
             added_stems=length(world.obstacles)-length(geometry.obstacles),warmup_seconds=common.seconds)
         println(conditions)
         flush(stdout)

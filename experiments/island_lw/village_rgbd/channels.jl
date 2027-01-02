@@ -9,7 +9,7 @@ function lateral(obs,source;fine=false)
         if d<=12
             push!(items,D("ref"=>"$source:ray:$(i-1)","forward"=>d*cosd(a),"right"=>d*sind(a)))
         end
-        status=!obs.sampled[centre] ? "unknown" : d<=12 ? "hit" : "clear"
+        status=d<=12 ? "hit" : !obs.sampled[centre] ? "unknown" : "clear"
         push!(samples,D("angle"=>a,"distance"=>min(d,12.),"status"=>status))
     end
     D("source"=>source,"coverage"=>"complete","output_limited"=>false,"items"=>items,
@@ -43,12 +43,12 @@ function features(obs,source,sky)
         end
         push!(fs,f)
     end
-    out=D("features"=>fs,"source"=>source,"coverage"=>"complete")
+    out=D("features"=>fs,"source"=>source,"coverage"=>get(obs,:dark,false) ? "partial" : "complete")
     if sky
         out["model"]="finite-elevated-fan-v1"
     else
         lights=Any[]
-        for b in obs.clusters
+        for b in Iterators.flatten((obs.clusters,get(obs,:beacons,())))
             b.kind==5 || continue
             a=atand(b.r,b.f)
             push!(lights,D("azimuth"=>[max(-90.,a-7.5),min(90.,a+7.5)],
@@ -87,7 +87,7 @@ function social(obs,a,now)
             "expression"=>nothing,"activity"=>nothing,"work_stage"=>nothing,
             "sleeping"=>nothing,"body_appearance"=>nothing))
     end
-    D("actor"=>a,"source"=>"ob:$now:$a","capture_us"=>Int(now),"coverage"=>"complete",
+    D("actor"=>a,"source"=>"ob:$now:$a","capture_us"=>Int(now),"coverage"=>get(obs,:dark,false) ? "partial" : "complete",
         "capacity_dropped"=>0,"range_limit"=>12.,"half_fov"=>90.,"peers"=>peers)
 end
 
@@ -130,7 +130,7 @@ function edibles!(tracks,obs,delta,yaw)
         push!(visible,D("ref"=>id,"appearance"=>APP[b.kind],"forward"=>b.f,
             "right"=>b.r,"distance"=>d,"condition"=>0))
     end
-    coverage=length(visible)>5 ? "partial" : "complete"
+    coverage=length(visible)>5 || get(obs,:dark,false) ? "partial" : "complete"
     resize!(visible,min(length(visible),5))
     (;visible,coverage)
 end

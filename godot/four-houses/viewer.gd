@@ -12,6 +12,15 @@ const PLAZA := Vector3(0, 0, -6)
 const CREAM := Color("fff4da")
 const INK := Color("423324")
 const JADE := Color("1d5c50")
+# Replay previews. The measured action clock stays independent of the display.
+const LIGHT_PHASES := ["east_low", "high", "west_low", "below_horizon", "below_horizon"]
+const LIGHT_LABELS := ["朝の光", "昼の光", "夕の光", "夜の光", "夜・消灯"]
+# The original props.js hearth is baked into mesh.bin, including the coals,
+# two flame materials, two hot centres and two spark colours, in that order.
+const HEARTH_RGB := [0xff7337, 0xff7819, 0xffad13, 0xffdc47, 0xfff5a1, 0xffda5d, 0xffa229]
+# Cosmetic dimensions in LW units. The slim pole clears the doorstep pot.
+const TORCH_POLE_RADIUS := .018
+const TORCH_FLAME_RADIUS := .08
 
 var trial: Dictionary
 var recordings := {}
@@ -32,6 +41,11 @@ var headings: Array[PackedFloat32Array] = []
 var tags: Array[Label3D] = []
 var receipts: Array = []
 var camera := Camera3D.new()
+var light_menu := OptionButton.new()
+var lighting: Dictionary
+var sun := DirectionalLight3D.new()
+var fire_lights: Array[OmniLight3D] = []
+var village_surface := ShaderMaterial.new()
 var scrub := HSlider.new()
 var timer_label := Label.new()
 var counts := Label.new()
@@ -79,37 +93,111 @@ func setup(folder: String) -> void:
 	_camera_pose()
 
 func _village(folder: String) -> void:
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("afe0e4")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("fff2df")
-	env.ambient_light_energy = 0.62
-	camera.environment = env
-	var sun := DirectionalLight3D.new()
-	add_child(sun)
-	sun.rotation_degrees = Vector3(-53, -34, 0)
-	sun.light_color = Color("fff0cf")
-	sun.light_energy = 1.1
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 50
-	sun.shadow_bias = 0.04
+	var palette := []
 	var buildings := MeshInstance3D.new()
-	buildings.mesh = load("res://mesh.gd").build(folder.path_join("mesh.bin"))
-	var surface := ShaderMaterial.new()
-	surface.shader = Shader.new()
-	surface.shader.code = """
+	buildings.mesh = load("res://mesh.gd").build(folder.path_join("mesh.bin"), palette)
+	village_surface.shader = Shader.new()
+	village_surface.shader.code = """
 shader_type spatial;
 render_mode cull_disabled, specular_disabled;
+uniform int fire_codes[7];
+uniform vec3 hearth;
+uniform bool fire_lit = true;
+varying flat float hot_part;
+void vertex() {
+	hot_part = 0.0;
+	// Scope the palette test to the hearth. The entire fire fits within
+	// one LW unit of its source. Keep any same-coloured roofs and fruit.
+	if (distance(VERTEX, hearth) < 1.0) {
+		int code = int(round(UV.x * 255.0));
+		for (int i=0; i<7; i++) {
+			if (code == fire_codes[i]) {
+				hot_part = i == 0 ? 1.0 : 2.0;
+			}
+		}
+	}
+}
 void fragment() {
+	if (!fire_lit && hot_part > 1.5) { discard; }
 	vec3 n = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
 	NORMAL = dot(n, VIEW) < 0.0 ? -n : n;
 	ALBEDO = COLOR.rgb;
+	if (hot_part > 0.0) {
+		if (fire_lit) { EMISSION = COLOR.rgb; }
+		else { ALBEDO = vec3(0.045, 0.033, 0.028); }
+	}
 }
 """
-	buildings.material_override = surface
+	var fire_codes := PackedInt32Array()
+	for tint in HEARTH_RGB:
+		fire_codes.append(palette.find(tint))
+	village_surface.set_shader_parameter("fire_codes", fire_codes)
+	buildings.material_override = village_surface
 	buildings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	add_child(buildings)
+	_setup_lighting()
+
+func _setup_lighting() -> void:
+	lighting = _read("res://", "lighting.json")
+	camera.environment = Environment.new()
+	camera.environment.background_mode = Environment.BG_COLOR
+	camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	add_child(sun)
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 50
+	sun.shadow_bias = 0.04
+	for lamp in lighting.lights:
+		var light := OmniLight3D.new()
+		light.position = Vector3(lamp.x, lamp.y, -lamp.z)
+		light.omni_range = lamp.radius
+		light.light_color = Color(lamp.color)
+		add_child(light)
+		fire_lights.append(light)
+		if lamp.kind == "hearth":
+			village_surface.set_shader_parameter("hearth", light.position)
+		elif lamp.kind == "torch":
+			_torch(light)
+
+func _torch(light: OmniLight3D) -> void:
+	# The old daylight mesh has no torch stands. Keep the post and cup in
+	# place when the light (and its child flame) is switched off.
+	var stand := Node3D.new()
+	add_child(stand)
+	stand.position = light.position
+	var cup_depth := 1.5 * TORCH_FLAME_RADIUS
+	var pole := CylinderMesh.new()
+	pole.height = light.position.y - cup_depth
+	pole.top_radius = TORCH_POLE_RADIUS
+	pole.bottom_radius = TORCH_POLE_RADIUS
+	pole.radial_segments = 8
+	_shape(stand, Vector3.DOWN * (cup_depth + pole.height*.5), Vector3.ONE, Color("79442a")).mesh = pole
+	_shape(stand, Vector3.DOWN * cup_depth, Vector3(1.25,.85,1.25)*TORCH_FLAME_RADIUS, Color("49302a"))
+	var flame := _shape(light, Vector3.ZERO, Vector3(1,2,1)*TORCH_FLAME_RADIUS, light.light_color)
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = light.light_color
+	flame.material_override = glow
+	flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func set_lighting(phase: String, fire_lit := true) -> void:
+	var light_phase: Dictionary = lighting.phases[phase]
+	light_menu.select(LIGHT_PHASES.find(phase) if fire_lit else LIGHT_PHASES.rfind(phase))
+	camera.environment.background_color = Color(light_phase.sky)
+	camera.environment.ambient_light_color = Color(light_phase.ambient_color)
+	camera.environment.ambient_light_energy = light_phase.ambient
+	# LW faces north (+z) at azimuth zero. The Godot light shines along
+	# its local -Z, from the sun towards the terrain.
+	sun.rotation_degrees = Vector3(-light_phase.elevation, 180.0-light_phase.azimuth, 0)
+	sun.light_color = Color(light_phase.sun_color)
+	sun.light_energy = light_phase.sun
+	sun.visible = light_phase.sun > 0
+	village_surface.set_shader_parameter("fire_lit", fire_lit)
+	for i in fire_lights.size():
+		fire_lights[i].visible = fire_lit
+		fire_lights[i].light_energy = 0.0 if phase == "high" else lighting.lights[i].energy
+
+func _choose_light(index: int) -> void:
+	set_lighting(LIGHT_PHASES[index], index != LIGHT_LABELS.size()-1)
 
 func _land(terrain: Dictionary) -> void:
 	# The saved surface runs south to north. The plane's top edge is north.
@@ -277,6 +365,14 @@ func _controls() -> void:
 	counts.add_theme_color_override("font_color",Color("f6d28c"))
 	_add_difference(title)
 	var roster := _panel(hud,true,false)
+	_style(roster,light_menu)
+	light_menu.focus_mode = Control.FOCUS_NONE
+	light_menu.tooltip_text = "L キーで表示の時間帯を切り替え。記録済みの行動は変わりません"
+	light_menu.get_popup().add_theme_font_override("font",ui_font)
+	for label in LIGHT_LABELS:
+		light_menu.add_item(label)
+	light_menu.item_selected.connect(_choose_light)
+	set_lighting("high")
 	for i in 5:
 		var chip := Button.new()
 		chip.text = ["村","A","B","C","D"][i]
@@ -415,6 +511,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_SPACE:
 			_toggle()
+		elif event.keycode == KEY_L:
+			_choose_light((light_menu.selected+1)%LIGHT_PHASES.size())
 		elif event.keycode >= KEY_0 and event.keycode <= KEY_4:
 			_follow(event.keycode-KEY_0)
 	if event is InputEventMouseButton:

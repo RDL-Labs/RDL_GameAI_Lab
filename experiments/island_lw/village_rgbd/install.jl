@@ -38,8 +38,15 @@ function install_village_rgbd!(root)
         "Main.VillageEyes.lateral(Main.VillageEyes.CURRENT[a].obs,\"ob:\$now:\$a\")")
     branch("ground_appearance(w,a,yaw,wear,now;",".physical)",
         "Main.VillageEyes.ground(Main.VillageEyes.CURRENT[a].obs,a,now)")
-    # There is no sun/shadow signal in the albedo sensor. Never pass yaw as
-    # visual sky evidence. Only the two panels observe other residents.
+    if isdefined(Main,:VILLAGE_LIGHTING) && Main.VILLAGE_LIGHTING
+        anchor="Main.VillageEyes.capture!(thinking_ids,w,yaw,food,stock,dry,wear,now)"
+        swap(anchor,"""if rgbd_on
+            Main.VillageLight.sync!(Main.VillageEyes.BACKEND[],clock,tick_time.world_us,
+                local_lighting,camp_torch_objects,spec.home)
+        end
+        $anchor""")
+    end
+    # Lighting a pixel does not supply absolute yaw as visual sky evidence.
     swap("now,yaw[a],clock));end","now,yaw[a],clock;available=!rgbd_on));end")
     swap("notice=get(fs,\"active\",false) && focus_enabled ? task_motion_notice(",
         "notice=!Main.VillageEyes.ENABLED[] && get(fs,\"active\",false) && focus_enabled ? task_motion_notice(")

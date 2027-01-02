@@ -2,15 +2,21 @@
 const GROUND_CAMERA=Ref{VillageGPU.Renderer}()
 const GROUND_WIDTH=Ref(NUT_TRIAL.standard)
 
-function acorn_ground_patch(camera::VillageGodot.Renderer,position,yaw,parts,down,offset)
+# The tilted, offset and detailed cameras must not see through darkness.
+function VillageGPU.foot_image!(camera::VillageGodot.Renderer,position,yaw,parts;
+        width=last(GroveEye.WIDTHS),down=52.,hfov=GroveEye.PANEL.hfov,offset=(0,0))
     @assert camera.mesh===GROUND_CAMERA[].mesh
-    VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;offset,down,
+    image=VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;width,down,hfov,offset)
+    GroveEye.expose!(camera,image,position,yaw,down,hfov,offset)
+end
+
+function acorn_ground_patch(camera::VillageGodot.Renderer,position,yaw,parts,down,offset)
+    VillageGPU.foot_image!(camera,position,yaw,parts;offset,down,
         width=GROVE_FOVEA.width,hfov=GROVE_FOVEA.hfov)
 end
 
 function acorn_floor_photo(camera::VillageGodot.Renderer,position,yaw,parts,down)
-    @assert camera.mesh===GROUND_CAMERA[].mesh
-    expose(width,hfov)=VillageGPU.foot_image!(GROUND_CAMERA[],position,yaw,parts;width,down,hfov)
+    expose(width,hfov)=VillageGPU.foot_image!(camera,position,yaw,parts;width,down,hfov)
     GROUND_WIDTH[]==GROVE_FOVEA.width && return grove_foveated_photo(expose,down)
     hfov=GroveEye.PANEL.hfov
     (;image=expose(GROUND_WIDTH[],hfov),down,hfov)

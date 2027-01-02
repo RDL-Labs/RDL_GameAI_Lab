@@ -1,0 +1,563 @@
+{
+  "conditions": {
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "home": [
+      0,
+      6
+    ],
+    "torches": [
+      {
+        "id": "camp_torch:common:1",
+        "x": 2.5,
+        "z": 6,
+        "radius": 0.08,
+        "height": 1.4,
+        "color": "orange",
+        "solid": false,
+        "light_source": 0.04
+      },
+      {
+        "id": "camp_torch:common:2",
+        "x": 0,
+        "z": 8.5,
+        "radius": 0.08,
+        "height": 1.4,
+        "color": "orange",
+        "solid": false,
+        "light_source": 0.04
+      },
+      {
+        "id": "camp_torch:common:4",
+        "x": 0,
+        "z": 3.5,
+        "radius": 0.08,
+        "height": 1.4,
+        "color": "orange",
+        "solid": false,
+        "light_source": 0.04
+      },
+      {
+        "id": "camp_torch:npc_a",
+        "x": -5.803705451302931,
+        "z": 9.820007855069996,
+        "radius": 0.08,
+        "height": 1.4,
+        "color": "orange",
+        "solid": false,
+        "light_source": 0.04
+      },
+      {
+        "id": "camp_torch:npc_b",
+        "x": -5.375735931288071,
+        "z": 1.119238815542512,
+        "radius": 0.08,
+        "height": 1.4,
+        "color": "orange",
+        "solid": false,
+        "light_source": 0.04
+      },
+      {
+        "id": "camp_torch:npc_c",
+        "x": 6.124162181616953,
+        "z": 8.846180894880447,
+        "radius": 0.08,
+        "height": 1.4,
+        "color": "orange",
+        "solid": false,
+        "light_source": 0.04
+      },
+      {
+        "id": "camp_torch:npc_d",
+        "x": 5.71622308955843,
+        "z": 1.7391296520342863,
+        "radius": 0.08,
+        "height": 1.4,
+        "color": "orange",
+        "solid": false,
+        "light_source": 0.04
+      }
+    ],
+    "cases": [
+      {
+        "scene": "square",
+        "actor": "npc_a",
+        "yaw": 114,
+        "positions": [
+          [
+            -4,
+            8.1
+          ],
+          [
+            -1.3,
+            5
+          ],
+          [
+            1.1,
+            7
+          ],
+          [
+            1.9,
+            10.5
+          ]
+        ]
+      },
+      {
+        "scene": "edge",
+        "actor": "npc_b",
+        "yaw": 100,
+        "positions": [
+          [
+            -5.8,
+            1.65
+          ],
+          [
+            -11.8,
+            2.2
+          ],
+          [
+            -2,
+            1.5
+          ],
+          [
+            0,
+            10.2
+          ]
+        ]
+      }
+    ],
+    "width": 128,
+    "panels": 2,
+    "hfov": 110,
+    "down": 17,
+    "emitters": [
+      {
+        "position": [
+          0,
+          6
+        ],
+        "radius": 12
+      },
+      {
+        "position": [
+          2.5,
+          6
+        ],
+        "radius": 4
+      },
+      {
+        "position": [
+          0,
+          8.5
+        ],
+        "radius": 4
+      },
+      {
+        "position": [
+          0,
+          3.5
+        ],
+        "radius": 4
+      },
+      {
+        "position": [
+          -5.803705451302931,
+          9.820007855069996
+        ],
+        "radius": 4
+      },
+      {
+        "position": [
+          -5.375735931288071,
+          1.119238815542512
+        ],
+        "radius": 4
+      },
+      {
+        "position": [
+          6.124162181616953,
+          8.846180894880447
+        ],
+        "radius": 4
+      },
+      {
+        "position": [
+          5.71622308955843,
+          1.7391296520342863
+        ],
+        "radius": 4
+      }
+    ],
+    "fixed": "camera poses & exposure times only. No action or memory updates."
+  },
+  "views": [
+    {
+      "scene": "square",
+      "actor": "npc_a",
+      "phase": "east_low",
+      "mode": "all",
+      "sec": 1920,
+      "pixels": 14718,
+      "peers": 3,
+      "foods": 0,
+      "torches": 3,
+      "camp": true,
+      "marks": 13,
+      "unknown": 0,
+      "people": [
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "food": []
+    },
+    {
+      "scene": "square",
+      "actor": "npc_a",
+      "phase": "high",
+      "mode": "all",
+      "sec": 5760,
+      "pixels": 14718,
+      "peers": 3,
+      "foods": 0,
+      "torches": 3,
+      "camp": true,
+      "marks": 13,
+      "unknown": 0,
+      "people": [
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "food": []
+    },
+    {
+      "scene": "square",
+      "actor": "npc_a",
+      "phase": "west_low",
+      "mode": "all",
+      "sec": 9600,
+      "pixels": 14718,
+      "peers": 3,
+      "foods": 0,
+      "torches": 3,
+      "camp": true,
+      "marks": 13,
+      "unknown": 0,
+      "people": [
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "food": []
+    },
+    {
+      "scene": "square",
+      "actor": "npc_a",
+      "phase": "below_horizon",
+      "mode": "all",
+      "sec": 11520,
+      "pixels": 13410,
+      "peers": 3,
+      "foods": 0,
+      "torches": 3,
+      "camp": true,
+      "marks": 13,
+      "unknown": 1,
+      "people": [
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "food": []
+    },
+    {
+      "scene": "square",
+      "actor": "npc_a",
+      "phase": "below_horizon",
+      "mode": "hearth",
+      "sec": 11520,
+      "pixels": 13164,
+      "peers": 3,
+      "foods": 0,
+      "torches": 0,
+      "camp": true,
+      "marks": 13,
+      "unknown": 1,
+      "people": [
+        "npc_b",
+        "npc_c",
+        "npc_d"
+      ],
+      "food": []
+    },
+    {
+      "scene": "square",
+      "actor": "npc_a",
+      "phase": "below_horizon",
+      "mode": "off",
+      "sec": 11520,
+      "pixels": 10330,
+      "peers": 0,
+      "foods": 0,
+      "torches": 0,
+      "camp": false,
+      "marks": 7,
+      "unknown": 3,
+      "people": [],
+      "food": []
+    },
+    {
+      "scene": "edge",
+      "actor": "npc_b",
+      "phase": "east_low",
+      "mode": "all",
+      "sec": 1920,
+      "pixels": 15135,
+      "peers": 1,
+      "foods": 1,
+      "torches": 2,
+      "camp": false,
+      "marks": 13,
+      "unknown": 0,
+      "people": [
+        "npc_a"
+      ],
+      "food": [
+        "red_berry_cluster"
+      ]
+    },
+    {
+      "scene": "edge",
+      "actor": "npc_b",
+      "phase": "high",
+      "mode": "all",
+      "sec": 5760,
+      "pixels": 15135,
+      "peers": 1,
+      "foods": 1,
+      "torches": 2,
+      "camp": false,
+      "marks": 13,
+      "unknown": 0,
+      "people": [
+        "npc_a"
+      ],
+      "food": [
+        "red_berry_cluster"
+      ]
+    },
+    {
+      "scene": "edge",
+      "actor": "npc_b",
+      "phase": "west_low",
+      "mode": "all",
+      "sec": 9600,
+      "pixels": 15135,
+      "peers": 1,
+      "foods": 1,
+      "torches": 2,
+      "camp": false,
+      "marks": 13,
+      "unknown": 0,
+      "people": [
+        "npc_a"
+      ],
+      "food": [
+        "red_berry_cluster"
+      ]
+    },
+    {
+      "scene": "edge",
+      "actor": "npc_b",
+      "phase": "below_horizon",
+      "mode": "all",
+      "sec": 11520,
+      "pixels": 11423,
+      "peers": 1,
+      "foods": 0,
+      "torches": 2,
+      "camp": false,
+      "marks": 11,
+      "unknown": 4,
+      "people": [
+        "npc_a"
+      ],
+      "food": []
+    },
+    {
+      "scene": "edge",
+      "actor": "npc_b",
+      "phase": "below_horizon",
+      "mode": "hearth",
+      "sec": 11520,
+      "pixels": 11160,
+      "peers": 0,
+      "foods": 0,
+      "torches": 0,
+      "camp": false,
+      "marks": 11,
+      "unknown": 4,
+      "people": [],
+      "food": []
+    },
+    {
+      "scene": "edge",
+      "actor": "npc_b",
+      "phase": "below_horizon",
+      "mode": "off",
+      "sec": 11520,
+      "pixels": 9325,
+      "peers": 0,
+      "foods": 0,
+      "torches": 0,
+      "camp": false,
+      "marks": 4,
+      "unknown": 7,
+      "people": [],
+      "food": []
+    }
+  ],
+  "exposure_ms": {
+    "unit": "per pair of 128x64 panels, 3 means of 24 runs each after 24 warmups",
+    "per_light": [
+      {
+        "scene": "square",
+        "sun": "east_low",
+        "ms": [
+          17.913029166666664,
+          18.089504166666668,
+          18.1065875
+        ]
+      },
+      {
+        "scene": "square",
+        "sun": "high",
+        "ms": [
+          0.30820416666666667,
+          0.3076916666666666,
+          0.3087541666666667
+        ]
+      },
+      {
+        "scene": "square",
+        "sun": "below_horizon",
+        "ms": [
+          17.216012499999994,
+          17.21276666666667,
+          17.196620833333334
+        ]
+      },
+      {
+        "scene": "edge",
+        "sun": "east_low",
+        "ms": [
+          11.982800000000005,
+          11.973183333333331,
+          11.850049999999998
+        ]
+      },
+      {
+        "scene": "edge",
+        "sun": "high",
+        "ms": [
+          0.31630833333333336,
+          0.3157666666666666,
+          0.31726250000000006
+        ]
+      },
+      {
+        "scene": "edge",
+        "sun": "below_horizon",
+        "ms": [
+          11.914879166666667,
+          11.750312500000001,
+          11.919408333333331
+        ]
+      }
+    ],
+    "per_tile": [
+      {
+        "scene": "square",
+        "sun": "east_low",
+        "ms": [
+          2.2130916666666667,
+          1.980275,
+          2.0042583333333335
+        ]
+      },
+      {
+        "scene": "square",
+        "sun": "high",
+        "ms": [
+          0.32582916666666656,
+          0.3431166666666667,
+          0.37957916666666675
+        ]
+      },
+      {
+        "scene": "square",
+        "sun": "below_horizon",
+        "ms": [
+          2.0286583333333335,
+          1.9380958333333334,
+          1.9494083333333334
+        ]
+      },
+      {
+        "scene": "edge",
+        "sun": "east_low",
+        "ms": [
+          1.5639166666666666,
+          1.5350291666666662,
+          1.6529416666666668
+        ]
+      },
+      {
+        "scene": "edge",
+        "sun": "high",
+        "ms": [
+          0.3513875,
+          0.35735000000000006,
+          0.32449999999999996
+        ]
+      },
+      {
+        "scene": "edge",
+        "sun": "below_horizon",
+        "ms": [
+          1.2992791666666668,
+          1.2931124999999999,
+          1.3370374999999999
+        ]
+      }
+    ]
+  },
+  "morning_600s": {
+    "seed": 20261009,
+    "warmup_seconds": 600,
+    "frames": 1798,
+    "picks": 14,
+    "stored": 3,
+    "per_light": {
+      "seconds": 79.9569737,
+      "bytes": 10878768418,
+      "gc_s": 1.340539,
+      "render_s": 16.0456164,
+      "foot_s": 47.9551463
+    },
+    "per_tile": {
+      "seconds": 44.5538868,
+      "bytes": 10882772420,
+      "gc_s": 1.3440735,
+      "render_s": 10.4265699,
+      "foot_s": 20.0074399
+    }
+  }
+}

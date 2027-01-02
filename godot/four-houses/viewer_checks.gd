@@ -5,11 +5,51 @@ func _initialize() -> void:
     call_deferred("_check")
 
 func _snapshot(folder: String, label: String) -> void:
+    if DisplayServer.get_name() == "headless":
+        await process_frame
+        return
     for i in 5:
         await RenderingServer.frame_post_draw
     var image := root.get_texture().get_image()
     var status := image.save_png(folder.path_join(label + ".png"))
     assert(status == OK)
+
+func _check_lighting(replay, folder: String) -> void:
+    assert(replay.light_menu.selected == 1 and replay.sun.visible)
+    assert(replay.fire_lights.size() == replay.lighting.lights.size())
+    var torches := 0
+    for i in replay.fire_lights.size():
+        var lamp: Dictionary = replay.lighting.lights[i]
+        var light: OmniLight3D = replay.fire_lights[i]
+        assert(light.position.is_equal_approx(Vector3(lamp.x, lamp.y, -lamp.z)))
+        assert(is_equal_approx(light.omni_range, lamp.radius))
+        if lamp.kind == "torch":
+            torches += 1
+            assert(light.get_child_count() == 1)
+    assert(torches > 0 and torches + 1 == replay.fire_lights.size())
+    var press := InputEventKey.new()
+    press.keycode = KEY_L
+    press.pressed = true
+    for menu_index in [2, 3, 4, 0, 1]:
+        replay._unhandled_input(press)
+        assert(replay.light_menu.selected == menu_index)
+        assert(replay.clock == 33 and not replay.playing and replay.focus == 0)
+        var phase: Dictionary = replay.lighting.phases[replay.LIGHT_PHASES[menu_index]]
+        assert(replay.sun.visible == (phase.sun > 0))
+        assert(is_equal_approx(replay.sun.light_energy, phase.sun))
+        assert(is_equal_approx(replay.camera.environment.ambient_light_energy, phase.ambient))
+        assert(replay.village_surface.get_shader_parameter("fire_lit") == (menu_index != 4))
+        for light in replay.fire_lights:
+            assert(light.is_visible_in_tree() == (menu_index != 4))
+            if menu_index in [0, 2, 3]:
+                assert(light.light_energy > 0)
+        if menu_index != 1:
+            await _snapshot(folder, ["morning", "square", "evening", "night", "unlit"][menu_index])
+    replay.light_menu.item_selected.emit(3)
+    assert(not replay.sun.visible and replay.fire_lights[0].visible)
+    replay.light_menu.item_selected.emit(1)
+    assert(replay.sun.visible and replay.clock == 33)
+    print("Lighting checked, torches ", torches)
 
 func _check() -> void:
     var folder := OS.get_cmdline_user_args()[-1]
@@ -18,9 +58,11 @@ func _check() -> void:
     var replay = scene.get_child(0)
     assert(replay.tracked.size() == 4 and replay.duration == 600)
     await _snapshot(folder, "village")
-    assert(replay.scrub.get_parent().get_parent().size.y < root.size.y / 4.0)
+    # In headless mode the OS window has no usable physical dimensions.
+    assert(replay.scrub.get_parent().get_parent().size.y < root.get_visible_rect().size.y / 4.0)
     replay._seek(33)
     await _snapshot(folder, "square")
+    await _check_lighting(replay, folder)
     for key in ["godot", "gpu"]:
         assert(replay.recording == key)
         if replay.difference.is_inside_tree():

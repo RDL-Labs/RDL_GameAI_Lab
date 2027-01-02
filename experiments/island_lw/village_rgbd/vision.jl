@@ -1,4 +1,4 @@
-# Local daylight experiment only. World coordinates, inventory, and world
+# Local village experiment. World coordinates, inventory, and world
 # identifiers stop at the renderer. Nothing here prescribes an action.
 module VillageEyes
 using Main.RGBDCamera
@@ -16,6 +16,7 @@ const GRASS=Cam.GROUND_COLOR
 const WORN=0x00948e4e
 const BARE=0x00ab8049
 const WATER=0x003a9ecc
+const TORCH_FLAME=0x00ffbe51
 const SHIRTS=(0x003970a3,0x00478453,0x00d35339,0x0087539c)
 const Ball=Cam.Ball
 const STEM_COLOR=0x00754632
@@ -107,6 +108,10 @@ function panel_image(::Nothing,mesh,index,p,heading,width,parts)
     Cam.capture(mesh,p,heading,parts;width,hfov=PANEL.hfov,down=PANEL.down,eye=EYE,far=PANEL.far)
 end
 
+# Historical comparison cameras still expose the original material colours.
+light_parts!(backend,parts)=parts
+expose!(backend,image,p,heading,down,hfov,offset)=image
+
 function visible_parts(plants,stock,people,a)
     parts=Ball[]
     for i in eachindex(plants)
@@ -120,7 +125,7 @@ function visible_parts(plants,stock,people,a)
         push!(parts,Ball(x,.17,z,.158,0x654635),Ball(x,.38,z,.202,SHIRTS[i]),
             Ball(x,.635,z,.208,0xf1c38f))
     end
-    parts
+    light_parts!(BACKEND[],parts)
 end
 
 function render(mesh,plants,stock,people,a,p,yaw,width,dry,wear,backend=nothing,index=1)
@@ -129,7 +134,7 @@ function render(mesh,plants,stock,people,a,p,yaw,width,dry,wear,backend=nothing,
         heading=yaw+(side==1 ? -PANEL.yaw : PANEL.yaw)
         image=panel_image(backend,mesh,2index-2+side,p,heading,width,parts)
         terrain!(image,p,yaw,OPTICS[width][side],dry,wear)
-        image
+        expose!(backend,image,p,heading,PANEL.down,PANEL.hfov,(0,0))
     end
 end
 
@@ -207,6 +212,8 @@ end
 
 function decode(images;surface_probe=nothing)
     width=size(images[1].depth,2)
+    dark=get(first(images),:dark,false)
+    beacons=Cluster[]
     clusters=Cluster[]
     rays=fill(Inf,73)
     sampled=falses(73)
@@ -230,7 +237,13 @@ function decode(images;surface_probe=nothing)
             d=hypot(r,f)
             c=image.rgb[i]
             bin=round(Int,ang/2.5)+37
-            sampled[bin]=true
+            # A patch of visible ground just in front of us cannot establish
+            # that a whole dark corridor is clear.
+            sampled[bin]|=!dark || d>=12.
+            if h>1. && c==TORCH_FLAME
+                accumulate!(beacons,5,r,f)
+                continue
+            end
             ground=abs(h)<.005 && c in (GRASS,BARE,WORN,WATER)
             if surface_probe!==nothing && d<=SURFACE_RANGE
                 if ground
@@ -284,7 +297,8 @@ function decode(images;surface_probe=nothing)
         end
     end
     foreach(estimate_patch!,clusters)
-    (;clusters,rays,sampled,fan,colors,soil,clearance,low)
+    obs=(;clusters,rays,sampled,fan,colors,soil,clearance,low)
+    hasproperty(first(images),:dark) ? (;obs...,dark,beacons) : obs
 end
 include("channels.jl")
 include("sensor.jl")

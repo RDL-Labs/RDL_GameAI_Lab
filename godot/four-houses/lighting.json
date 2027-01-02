@@ -1,0 +1,18 @@
+{
+  "phases": {
+    "east_low": {"ambient":0.42,"sun":0.68,"azimuth":75,"elevation":22,"sky":"f6bb85","ambient_color":"e4d6ce","sun_color":"ffce92"},
+    "high": {"ambient":0.62,"sun":1.1,"azimuth":146,"elevation":67,"sky":"afe0e4","ambient_color":"fff2df","sun_color":"fff0cf"},
+    "west_low": {"ambient":0.35,"sun":0.67,"azimuth":-75,"elevation":16,"sky":"ef947d","ambient_color":"cbc5d5","sun_color":"ff9b50"},
+    "below_horizon": {"ambient":0.046,"sun":0,"azimuth":-100,"elevation":-18,"sky":"111e39","ambient_color":"91b6fa","sun_color":"a0c4ff"}
+  },
+  "lights": [
+    {"kind":"hearth","x":0,"z":6,"y":0.63,"radius":12,"color":"ffae59","energy":1.85},
+    {"kind":"torch","x":2.5,"z":6,"y":1.4,"radius":4,"color":"ffbd6a","energy":1.15},
+    {"kind":"torch","x":0,"z":8.5,"y":1.4,"radius":4,"color":"ffbd6a","energy":1.15},
+    {"kind":"torch","x":0,"z":3.5,"y":1.4,"radius":4,"color":"ffbd6a","energy":1.15},
+    {"kind":"torch","x":-5.803705451302931,"z":9.820007855069996,"y":1.4,"radius":4,"color":"ffbd6a","energy":1.15},
+    {"kind":"torch","x":-5.375735931288071,"z":1.119238815542512,"y":1.4,"radius":4,"color":"ffbd6a","energy":1.15},
+    {"kind":"torch","x":6.124162181616953,"z":8.846180894880447,"y":1.4,"radius":4,"color":"ffbd6a","energy":1.15},
+    {"kind":"torch","x":5.71622308955843,"z":1.7391296520342863,"y":1.4,"radius":4,"color":"ffbd6a","energy":1.15}
+  ]
+}

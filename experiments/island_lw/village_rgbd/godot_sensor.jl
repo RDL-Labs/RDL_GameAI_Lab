@@ -16,6 +16,7 @@ mutable struct Renderer
     reply::Vector{UInt8}
     dispatches::Int
     info::NamedTuple
+    lighting::Any
 end
 
 function Renderer(mesh,folder)
@@ -28,7 +29,7 @@ function Renderer(mesh,folder)
     socket=connect(ip"127.0.0.1",Int(info.port))
     Sockets.nagle(socket,false)
     Renderer(socket,mesh,palette,planes,Int[],zeros(Float32,4,GPU.MAX_PANELS),UInt8[],0,
-        (;info.engine,info.device,info.mesh_sha,colors=length(palette)-1))
+        (;info.engine,info.device,info.mesh_sha,colors=length(palette)-1),nothing)
 end
 
 function Base.close(r::Renderer)
