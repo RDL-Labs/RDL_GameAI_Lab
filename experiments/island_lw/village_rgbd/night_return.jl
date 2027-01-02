@@ -45,7 +45,7 @@ function night_observe!(sec,tick,w,yaw,plans)
     end
 end
 
-function compare_night_return(source,out,mode="off")
+function compare_night_return(source,out,mode="off";trace_new=false)
     mode in ("off","scene","position") || error("Unknown place recall mode")
     with_village_trial(source,out) do base,world,backend,shared
         clock=base.clock
@@ -64,7 +64,8 @@ function compare_night_return(source,out,mode="off")
             recall=mode,rehearsal,
             fixture="Night start with fruit. No assigned parent, route, heading or result. Optional fixed plaza photos only."))
         full=1+VillageLight.LUNATION÷2
-        order=(("new-warm",1),("full-warm",full),("new-1",1),("full-1",full),("full-2",full),("new-2",1))
+        order=trace_new ? (("new-1",1),) :
+            (("new-warm",1),("full-warm",full),("new-1",1),("full-1",full),("full-2",full),("new-2",1))
         println(JSON3.write((;cfg,order)))
         flush(stdout)
         try

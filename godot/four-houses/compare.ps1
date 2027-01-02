@@ -26,7 +26,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if ($NightRecall -ne 'off' -and -not $NightReturn) { throw 'NightRecall requires NightReturn' }
-if ($TraceResident -and -not $FoodDetour) { throw 'TraceResident requires FoodDetour' }
+$nightTrace = $NightReturn -and $TraceResident -and $NightRecall -ne 'off'
+if ($TraceResident -and -not ($FoodDetour -or $nightTrace)) { throw 'TraceResident requires FoodDetour or NightReturn with scene/position recall' }
 if ($FrontierGoal -and (-not $FoodDetour -or $TraceResident)) { throw 'FrontierGoal requires FoodDetour without TraceResident' }
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
 $acornTrials += [int]$AcornDetour.IsPresent + [int]$FoodDetour.IsPresent
@@ -66,7 +67,9 @@ try {
             Start-Sleep -Milliseconds 200
         }
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
-        if ($NightReturn) {
+        if ($nightTrace) {
+            & $juliaPath @jlFlags "$scriptPath/night_position_trace.jl" $inputPath $dir $NightRecall ($TraceResident.ToLowerInvariant())
+        } elseif ($NightReturn) {
             & $juliaPath @jlFlags "$scriptPath/night_return.jl" $inputPath $dir $NightRecall
         } elseif ($Lighting) {
             & $juliaPath @jlFlags "$scriptPath/light_probe.jl" $inputPath $dir
@@ -110,7 +113,11 @@ try {
     } finally {
         if (-not $camera.HasExited) { $camera.Kill() }
     }
-    if ($NightReturn) {
+    if ($nightTrace) {
+        node "$scriptPath/night_position_report.cjs" $dir
+        if ($LASTEXITCODE) { throw 'Night position report failed' }
+        Write-Output "New moon diagnostic in $dir/position.html"
+    } elseif ($NightReturn) {
         node "$scriptPath/night_return_report.cjs" $dir
         if ($LASTEXITCODE) { throw 'Night return report failed' }
         node "$scriptPath/night_return_plot.cjs" $dir
