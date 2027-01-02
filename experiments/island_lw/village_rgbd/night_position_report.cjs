@@ -45,7 +45,14 @@ const timeline=rows.map((r,t)=>{
   const source=views[t].hearth?'hearth':!inferred?'unknown':!prior?'first':
     correction>1e-8?'replaced':'retained';
   if(source==='first'||source==='replaced') assert(pose && distance(pose,inferred)<1e-8);
-  const error=inferred?distance(inferred,home):null;
+  const latentError=inferred?distance(inferred,home):null;
+  const dormant=inferred!=null && r.location?.effective===0;
+  const error=dormant?null:latentError;
+  if(mode==='binding_h'){
+    const loc=r.location;
+    assert.equal(loc.effective,Math.max(0,loc.R-loc.H));
+    if(dormant)assert(!pic.fit && !pic.audit.near && !pic.audit.ranked);
+  }
   const cueOnly=!!(pose && inferred && distance(pose,inferred)>1e-8 &&
     pic.fit && distance(pic.fit.origin,pic.pose.fit.origin)<1e-8);
   const matched=(pic.pose?.fit.pairs??[]).map(([i,j,fit])=>{
@@ -55,13 +62,13 @@ const timeline=rows.map((r,t)=>{
       remembered:a.point.map((x,k)=>rounded(x+home[k]))};
   });
   previousOrigin=inferred;
-  return {...frame,p,inferred,estimate,error,source,priorError:prior?distance(prior,home):null,
+  return {...frame,p,inferred,estimate,error,dormant,latentError,source,priorError:prior?distance(prior,home):null,
     uncertainty:inferred ? pic.width : null,pose,
     poseError:pose && distance(pose,home),poseWidth:pic.pose?.width,correction,mismatch,matched,cueOnly,
     near:pic.audit.near,ranked:pic.audit.ranked,selected:pic.audit.selected};
 });
 
-const updates=timeline.filter(f=>f.source==='replaced');
+const updates=timeline.filter(f=>f.source==='replaced' && !f.dormant);
 const comparisons=timeline.filter(f=>f.scenes!=null);
 const viaAlternative=timeline.filter(f=>f.cueOnly && f.ranked);
 const firstSec=test=>timeline.find(test)?.sec??null;
@@ -71,15 +78,17 @@ const errors=timeline.flatMap(f=>f.error==null?[]:[f.error]).sort((a,b)=>a-b);
 const switches=timeline.filter(f=>f.location?.event==='switch');
 const {entered,door,unload,closestLW,endLW,pathLW,rules}=resident(trial,actor,index);
 const summary={actor,mode,known:errors.length,over5:errors.filter(e=>e>5).length,
+  inactive:timeline.filter(f=>f.dormant).length,
+  inactiveOver5:timeline.filter(f=>f.dormant && f.latentError>5).length,
   median:rounded((errors[Math.floor((errors.length-1)/2)]+errors[Math.floor(errors.length/2)])/2),
   mean:rounded(errors.reduce((s,x)=>s+x,0)/errors.length),max:rounded(errors.at(-1)),
   entered,door,unload,closestLW,endLW,pathLW,rules,
-  location:!['position_h','continuity'].includes(mode)?null:{
+  location:!['position_h','continuity','binding_h'].includes(mode)?null:{
     rises:timeline.filter(f=>f.location?.evidence?.after>f.location?.evidence?.before).length,
     releases:timeline.filter(f=>f.location?.evidence?.after<f.location?.evidence?.before).length,
     alternatives:timeline.filter(f=>f.location?.distinct && f.location.event!=='hearth').length,
     sceneSwitches:switches.length,byH:switches.filter(f=>f.location.relative<=0).length,
-    improved:switches.filter(f=>f.error<f.priorError).length,
+    improved:switches.filter(f=>f.error!=null && f.error<f.priorError).length,
     directSwitches:timeline.filter(f=>f.location?.event==='hearth' && f.location.changed).length}};
 fs.writeFileSync(path.join(dir,'position-summary.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(summary);
@@ -98,14 +107,27 @@ function display(frames,home,scale){
   const plots=[['error','位置誤差（LW）','#bd521d'],['loop','帰還の親H','#256887'],
     ['child','目印を使った手段のH増分','#377754']];
   if(frames.some(f=>f.location))plots.splice(1,0,['locationH','照合後の位置H（切替前の仮説）','#794e98']);
+  const hasBinding=frames.some(f=>f.location?.R!=null);
   const height=112*plots.length+24;
   el('plot').setAttribute('viewBox','0 0 1000 '+height);
   const y=(value,limit,top)=>top+78-value*78/limit;
   let svg='';
   for(const [i,[key,label,color]] of plots.entries()){
-    const top=20+112*i, limit=Math.max(0.001,...frames.map(f=>f[key]||0));
+    const overlay=hasBinding && key==='locationH';
+    const top=20+112*i, limit=Math.max(0.001,...frames.map(f=>f[key]||0),
+      ...frames.map(f=>overlay?(f.location?.prior_R??f.location?.R??0):0));
     svg+='<path stroke="#cad4d6" d="M40 '+(top+78)+'H970"/><text x="40" y="'+(top-4)+'">'+
-        label+'　最大 '+fmt(limit)+'</text>';
+        (overlay?'切替前の仮説　位置H（紫）と拘束R（緑）':label)+'　最大 '+fmt(limit)+'</text>';
+    if(overlay){
+      let line='',joined=false;
+      for(const f of frames){
+        const R=f.location?.prior_R??f.location?.R;
+        if(R==null){joined=false;continue}
+        line+=(joined?'L':'M')+x(f.sec)+' '+y(R,limit,top);
+        joined=true;
+      }
+      svg+='<path d="'+line+'" stroke="#14806b" stroke-width="2" fill="none"/>';
+    }
     let path='',pen=false;
     for(const f of frames){
       const value=f[key];
@@ -128,9 +150,11 @@ function display(frames,home,scale){
     const f=frames[sec];
     const loc=f.location,ev=loc?.evidence;
     el('marker').setAttribute('transform','translate('+x(sec)+' 0)');
-    el('when').textContent=sec+'秒　'+(status[f.source]||'観測なし');
+    el('when').textContent=sec+'秒　'+(f.dormant?'消灯中':status[f.source]||'観測なし');
     el('values').textContent=[
       '拠点までの実距離　'+fmt(f.actual)+'　 推定距離　'+fmt(f.estimate)+'　 位置誤差　'+fmt(f.error),
+      ...(loc?.R!=null?['採用後の拘束R　'+fmt(loc.R)+'　実効強度　'+fmt(loc.effective)+
+          (loc.distinct?'　比較時の実効強度　元の仮説 '+fmt(loc.prior_effective)+' ／ 別案 '+fmt(loc.candidate_effective):'')]:[]),
       ...(loc?['仮説 '+(loc.prior_id??loc.id)+' のH　'+fmt(ev?.before)+' → '+fmt(ev?.after)+
         '　採用中の仮説 '+loc.id+' ／ H '+fmt(loc.H)+(loc.recalled?'　前の仮説を再検討':''),
         loc.event==='hearth'?'焚き火を視認':loc.distinct?'別案の優位度　H適用前 '+fmt(loc.relative)+'　適用後 '+fmt(loc.advantage):
@@ -152,6 +176,7 @@ function display(frames,home,scale){
   const start=frames.find(f=>f.source==='replaced')?.sec??0;
   const changes=switches.slice().sort((a,b)=>(a.error-a.priorError)-(b.error-b.priorError));
   const jumps=[start,frames.find(f=>f.child>0)?.sec,frames.find(f=>f.source==='replaced'&&f.sec>start)?.sec,
+    frames.find(f=>f.location?.distinct && f.location.prior_effective===0)?.sec,
     switches.find(f=>f.location.relative<=0)?.sec,switches.find(f=>f.location.recalled)?.sec,
     changes[0]?.sec,changes.at(-1)?.sec,frames.find(f=>f.source==='hearth')?.sec,
     frames.find(f=>f.loop>0)?.sec,frames.reduce((a,b)=>a.error>b.error?a:b).sec,end];

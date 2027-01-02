@@ -135,7 +135,7 @@ function home_pose(anchors,parts,possible)
 end
 
 include("home_hypotheses.jl")
-const HOME_RECALL_MODES=("scene","position","continuity","position_h")
+const HOME_RECALL_MODES=("scene","position","continuity","position_h","binding_h")
 
 mutable struct HomeObserver
     anchors::Vector{HomeAnchor}
@@ -150,7 +150,7 @@ function HomeObserver(anchors,mode)
     motion=LW.home_distance_state()
     @assert mode in HOME_RECALL_MODES
     HomeObserver(anchors,mode!="scene",motion,nothing,nothing,nothing,
-        mode in ("continuity","position_h") ? HomeHypotheses(motion,mode=="position_h") : nothing)
+        mode in ("scene","position") ? nothing : HomeHypotheses(motion,mode,anchors))
 end
 const HOME_OBSERVERS=Dict{String,HomeObserver}()
 function reset_home_recall!(lesson,mode)

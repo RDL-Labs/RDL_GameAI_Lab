@@ -167,3 +167,65 @@ end
     @test HOME_OBSERVERS[last(LW.IDS)].beliefs.active!==owner.beliefs.active
     reset_home_recall!(nothing,"off")
 end
+
+@testset "Position support is the tolerance for that hypothesis's H" begin
+    anchors_at(weight)=[HomeAnchor(0xaa1234,-2+0im,weight),HomeAnchor(0x33ab42,2+0im,weight),
+                        HomeAnchor(0x66cc99,3im,weight)]
+    weak=HomeObserver(anchors_at(.2),"binding_h")
+    strong=HomeObserver(anchors_at(.8),"binding_h")
+    parts_at(p)=[HomeFragment(a.rgb,a.point+p,0.) for a in weak.anchors]
+    original=parts_at(4im)[1:2]
+    conflict=parts_at(10im)[1:2]
+    for observer in (weak,strong)
+        home_estimate!(observer,original,nothing,0.)
+        @test location_H(observer.beliefs.active)==0
+        @test observer.beliefs.review.R≈2*observer.anchors[1].binding
+        before=observer.beliefs.review.R
+        home_estimate!(observer,original,nothing,0.)
+        @test observer.beliefs.review.R==before
+        home_estimate!(observer,conflict,nothing,0.)
+    end
+    wr=weak.beliefs.review
+    sr=strong.beliefs.review
+    @test wr.evidence.after≈sr.evidence.after
+    @test wr.prior_R<wr.evidence.after<sr.prior_R
+    @test wr.prior_effective==0 && wr.changed && wr.H==0
+    @test sr.prior_effective>0 && !sr.changed && sr.effective≈sr.R-sr.H
+    @test wr.relative<0<wr.advantage
+    @test location_origin(weak.motion)==10im && location_origin(strong.motion)==4im
+    @test location_effective(weak.beliefs.previous)==0
+    # Positive evidence can relight a prior estimate without inheriting the other H.
+    home_estimate!(weak,original,nothing,0.)
+    @test weak.beliefs.review.recalled && weak.beliefs.active.id==wr.prior_id
+    @test weak.beliefs.review.effective>0
+    # Evidence from an additional fragment strengthens the incumbent.
+    home_estimate!(strong,parts_at(4im),nothing,0.)
+    @test strong.beliefs.review.R≈2.4 && strong.beliefs.review.H<sr.H
+    @test location_effective(1.,1.)==0 && location_effective(.2,.5)==0
+    kept=strong.beliefs.active
+    for _ in 1:8
+        strong.beliefs.active===kept || break
+        home_estimate!(strong,conflict,nothing,0.)
+    end
+    @test strong.beliefs.active!==kept && strong.beliefs.previous===kept
+end
+
+@testset "Dormant position retains its history but supplies no cue matches" begin
+    anchors=[HomeAnchor(0xaa1234,-2+0im,.2),HomeAnchor(0x33ab42,2+0im,.2)]
+    parts=[HomeFragment(a.rgb,a.point+4im,0.) for a in anchors]
+    owner=HomeObserver(anchors,"binding_h")
+    home_estimate!(owner,parts,nothing,0.)
+    held=owner.beliefs.active
+    LW.forecast_difference!(held.balance,location_R(held),0.)
+    hidden=home_estimate!(owner,parts[1:1],nothing,0.)
+    @test hidden.fit===nothing && hidden.near==0 && owner.motion["known"]
+    @test owner.beliefs.review.effective==0 && location_H(held)==location_R(held)
+    @test owner.beliefs.review.event=="unknown"
+    recovered=home_estimate!(owner,parts,nothing,0.)
+    @test owner.beliefs.active===held && location_effective(held)>0
+    @test recovered.near>0 && length(recovered.fit.pairs)==2
+    # A direct hearth observation is still a measurement, not a synthesized cue.
+    home_estimate!(owner,HomeFragment[],LW.D("forward"=>1.,"right"=>0.),0.)
+    @test owner.beliefs.review.event=="hearth" && owner.beliefs.review.effective>0
+    @test location_origin(owner.motion)==1im && owner.motion["anchors"]==1
+end

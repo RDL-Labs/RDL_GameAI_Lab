@@ -8,7 +8,7 @@ param(
     [switch]$Village,
     [switch]$Lighting,
     [switch]$NightReturn,
-    [ValidateSet('off','scene','position','continuity','position_h')][string]$NightRecall = 'off',
+    [ValidateSet('off','scene','position','continuity','position_h','binding_h')][string]$NightRecall = 'off',
     [switch]$CheckOnly,
     [switch]$HouseStores,
     [switch]$ForageRoutes,

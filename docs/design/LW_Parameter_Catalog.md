@@ -33,10 +33,12 @@
 
 [景色と移動からの村の内外](../../experiments/island_lw/village_rgbd/README.md#trade-place)は四軒村の取引局所試験と遠方探索の観測記録で使用。取引時の `place_mode` 未指定は従来の比較条件、`new` は景色の記憶なし、`walk` は元の集合位置、`doors` は各自の玄関からの初日散策。固定2方向の事前見学 `visited` は撤去。旧記録の再生に限り対応する。
 
-- [夜の拠点想起](../../experiments/island_lw/village_rgbd/home_recall.jl)は[四軒村の局所試験](../../godot/four-houses/README.md#night-recall)のみ。`-NightRecall off`（既定）は従来、`scene`、`position`、`continuity`、`position_h` は広場の本人視点を記録。往路のない初期条件を補うため、`HOME_VIEW_TURNS` は試験前だけ0・90・180・270度の撮影。広場の歩行や帰還は強制しない。昼の研修を連続実行できればその観測に置き換える。
+- [夜の拠点想起](../../experiments/island_lw/village_rgbd/home_recall.jl)は[四軒村の局所試験](../../godot/four-houses/README.md#night-recall)のみ。`-NightRecall off`（既定）は従来、有効時は広場の本人視点を記録。往路のない初期条件を補うため、`HOME_VIEW_TURNS` は試験前だけ0・90・180・270度の撮影。広場の歩行や帰還は強制しない。昼の研修を連続実行できればその観測に置き換える。
 - 同じ `PLACE_OPTICS` から形状の照合距離12 LW以内、位置の幅0.75 LW、拠点の距離尺度8 LWを使用。2点の間隔が幅の2倍を超えると配置を照合。別の推定位置との支持差が小さいほど位置の不確かさが大きい。移動と旋回による不確かさは `home_distance_advance!` で更新。`position` では直前から位置の見込みを持つ場合に、見た目と配置の一致度に `1 + 近さ × 拠点との拘束` を掛けて想起の順位に使う。近さは `1 / (1 + (推定距離² + 不確かさ²) / 8²)`。8 LWは村内外の決定境界には使わない。想起の幅は既存の親Hによる `mb_retrieval_budget` と同点保持に従う。
 - [位置仮説の局所比較](../../experiments/island_lw/village_rgbd/home_hypotheses.jl)は現在と直前に採用した仮説を保持。以下は暫定の無次元評価。本人の移動後の幅を U、今回の独立した配置の幅を V、中心の隔たりを D、既存の照合幅を S（すべてLW）とする。W = hypot(U,V)。独立した観測があるときだけ、各仮説に `S/hypot(S,V) × (D−W)/hypot(D,W)` を加減する。D=W ならHは不変。負の差はその仮説の残存Hまで解消。未観測は更新しない。
 - D≤S は同じ位置の精密化。D>S で別案の優位度を `log(U/V) − log(hypot(1,D/W))` とし、`position_h` ではさらに現仮説のHを足し、別案自身のHを引く。`continuity` は減点前のまま比較。正なら切り替え、同点は維持。どちらも目印の順位には採用した位置での照合だけを使用。焚き火自体の視認は従来の距離観測を優先。5 LW超は[事後の比較](../../godot/four-houses/README.md#night-location-h)専用。
+- [`binding_h` の局所試験](../../godot/four-houses/README.md#night-binding-h)は、仮説ごとに研修で得た断片の拘束と配置の一致度の積を記録する。初回と、その仮説に整合する照合（D≤S かつ D≤W）で断片別の最大値を更新する。焚き火自体を観測したときは直接観測の確かさ `S/hypot(S,V)` を別枠で記録する。合計が拘束R。完全に結び付いた断片1点を1とする暫定尺度で、上限は本人が記憶した断片の拘束の合計と直接観測1枠の和。
+- 実効強度は `max(0,R−H)`。既存の精度と移動の連続性を掛け、現仮説の実効強度をUで割った値と、別案の実効強度を `V × hypot(1,D/W)` で割った値を比較する。実装は差の符号を保つ共通倍率で正規化する。Hはここで一度だけ作用し、仮説のHがR以上なら消灯。位置の履歴と移動による更新は残る。
 
 - [遠方探索](../../experiments/island_lw/village_rgbd/far_field.jl)の世界条件は `FIELD_SIDE=192` LW（旧地図の各辺に32 LW追加）。`FIELD_MIN_FOOD` は画像の奥行き上限48 LWを比較の目安に採用。食料中心が村中心からこれ未満なら初期在庫を空にする対照で、視認や選択のしきい値には使わない。`--outer-only` は旧地図の内側だけ空にする追加条件。通常LWは変更なし。
 - 局所試験の既定時間 `FIELD_SECONDS=1200` 秒は600秒試験の倍。延長は引数で3,600秒。前回の村外検査に合わせ、16 LW以上を別集計。幹の描画は `FIELD_FACETS=8` の近似、樹冠下限は `FIELD_BRANCH_BASE=0.75` LWと幹の高さの半分の大きい方。頭の高さ0.70 LWより上に枝を置く。
