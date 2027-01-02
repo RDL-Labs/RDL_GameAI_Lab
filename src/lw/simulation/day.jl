@@ -550,6 +550,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
     # Exploration and gathering also produce acquisition evidence on maps
     # without fishing sites. Use the same scope for selection and feedback.
     acquisition_enabled=mb_simulation && !acorn_quest
+    search_patch_enabled=acquisition_enabled && basic_loop && ground_continuity && continuous_descent &&
+        get(spec,:search_patch_goal,false)
     visible_approach_enabled=acquisition_enabled && goal_arrival_enabled && get(spec,:configured_visible_food_approach,true)
     harvest_intake_enabled=acquisition_enabled && foods!==nothing && get(spec,:harvest_intake_forecast,true)
     check(!fishing_training || (fishing_enabled && !acorn_quest && !shared_stores),"fishing_training_requires_site_and_separate_personal_training")
@@ -1006,6 +1008,11 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
         focus_positions=copy(w.positions)
         wildlife!==nothing && (wildlife_previous_positions=collect(zip(wildlife.animals.x,wildlife.animals.z)))
         thinking_ids=Tuple(a for a in IDS if !(a in paused_ids) && !(a in house_paused_ids) && !(a in sleeping_ids) && !(a in collapsed_ids) && !(a in focused_ids))
+        if search_patch_enabled
+            for a in IDS
+                a in thinking_ids || mb_patch_pause!(mb_maps[a])
+            end
+        end
         # Only actors receiving this tick's external perception can learn from a
         # public negotiation gesture. This context is ephemeral and never saved.
         negotiation_observation_context=negotiation_observation_learning ?
@@ -1804,6 +1811,16 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                             family=family,pressure=urgency,stock=shared_stores || foods===nothing ? nothing : foods.personal[a],
                             gut=guts===nothing ? nothing : guts[a],map=mb_simulation ? mb_maps[a] : nothing,kitchen=food_kitchen(a))
                     end
+                    if search_patch_enabled && plan===nothing && !returning && !approaching_food &&
+                            isempty(food_targets) && isempty(moves[a]["visible"]) && !observing
+                        plan=mb_patch_continue!(mb_maps[a],moves[a],now,loops[a][family].methods)
+                        if plan!==nothing
+                            source="op:$now:$a"
+                            bind_method_step!(loops[a][family],plan,source)
+                            pending[a]=(family=family,source=source,phase=phase,question=plan["question"],
+                                distance=nothing,ref=nothing,status="unexecuted")
+                        end
+                    end
                     if plan===nothing
                         visible=food_targets;target=returning ? home : isempty(visible) ? nothing : first(visible)
                         if goal_arrival_enabled && !returning && mb_maps[a]["goal_arrival"]["food"]["mode"]=="approach"
@@ -2050,6 +2067,9 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
             end
             plan["purpose_family"]=(get(plan,"symbol_meeting",false) || get(plan,"social_vocabulary_training",false) || get(plan,"facial_communication_repair",false)) ? nothing : returning ? "home" : "food"
             get(plan,"fishing_tool",false) && (plan["purpose_family"]=plan["tool_role"]=="prepare" ? "food" : "home")
+            search_patch_enabled && mb_patch_bind!(mb_maps[a],moves[a],plan,now,
+                plan["purpose_family"]=="food" && !approaching_food && isempty(food_targets) &&
+                isempty(moves[a]["visible"]) && !observing)
             if mb_simulation && haskey(pending,a) && !get(plan,"configured_observation",false)
                 parent_family=pending[a].family
                 parent_target=parent_family=="home" ? home : isempty(food_targets) ? nothing : first(food_targets)
@@ -2522,6 +2542,8 @@ function lw_day(spec,clock;days=1,island_life=nothing,basic_loop=false,landmark_
                     "action"=>action,"status"=>status,
                     "before_us"=>now,"after_us"=>now+1_000_000,"forward"=>dx*sn+dz*cs,"right"=>dx*cs-dz*sn,"yaw"=>yaw[a]-before_yaw)
                 mb_simulation && mb_search_frontier_step!(mb_maps[a],ground_receipts[a],plan)
+                search_patch_enabled && haskey(plan,"frontier_goal") &&
+                    mb_patch_receipt!(mb_maps[a],plan,ground_receipts[a],body_energy(repetition_before)-body_energy(w.bodies[a]))
             end
             if continuous_safety && get(plan,"safety",false)
                 safety[a]["accepted"]=true

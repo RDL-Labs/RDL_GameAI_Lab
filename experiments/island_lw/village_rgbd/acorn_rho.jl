@@ -39,8 +39,9 @@ function nut_metrics(record)
     (;residents,record.stats,lesson=record.acorn.lesson_seconds,foot=record.acorn.foot_seconds)
 end
 
-function compare_nuts(source,out;fovea=false,look_around=false,reach=false,approach=false,detour=false,food_detour=false,audit=nothing)
+function compare_nuts(source,out;fovea=false,look_around=false,reach=false,approach=false,detour=false,food_detour=false,audit=nothing,frontier_goal=false)
     fovea+look_around+reach+approach+detour+food_detour<=1 || error("Choose one comparison")
+    frontier_goal && (!food_detour || audit!==nothing) && error("Frontier goal requires timed food detour")
     detour=detour || food_detour
     detour && !ACORN_DETOUR_TRIAL && error("Start with --detour or --food-detour to load the detour driver")
     reach=reach || approach || detour
@@ -84,7 +85,11 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             foods=GroveEye.APP,local_range=GroveEye.SURFACE_RANGE,
             fixed_pickup="near_food_work: observed nut or patch in reach, pending comparison and execution",
             warmup_seconds=VILLAGE_SECONDS))
-        if audit!==nothing
+        if frontier_goal
+            order=("before-warm","after-warm","before-1","after-1","after-2","before-2")
+            conditions=(;conditions...,order,food_detour=true,
+                arms="All foods, four residents. Before: ordinary search. After: hold the selected unknown patch.")
+        elseif audit!==nothing
             @assert food_detour
             order=("nuts-1","all-1")
             conditions=(;conditions...,order,warmup_seconds=0,trace_resident=audit.resident)
@@ -97,7 +102,7 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             GroveEye.ACORN_CONTACT[]=detour || approach || startswith(label,"fruit")
             ACORN_APPROACH[]=detour || (approach && label!="goal")
             ACORN_DETOUR[]=food_detour || (detour && label=="detour")
-            FOOD_DETOUR[]=food_detour && startswith(label,"all-")
+            FOOD_DETOUR[]=food_detour && (frontier_goal || startswith(label,"all-"))
             ACORN_GOAL_REPLAY[]=approach && label!="natural"
             ACORN_LOOK_AROUND[]=reach || startswith(label,"shift")
             GROUND_WIDTH[]=reach || look_around || startswith(label,"center") ? GROVE_FOVEA.width :
@@ -107,6 +112,7 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             reach && (cfg=(;cfg...,acorn_contact=GroveEye.ACORN_CONTACT[]))
             detour && (cfg=(;cfg...,acorn_detour=ACORN_DETOUR[]))
             food_detour && (cfg=(;cfg...,food_detour=FOOD_DETOUR[]))
+            frontier_goal && (cfg=(;cfg...,search_patch_goal=startswith(label,"after-")))
             approach && (cfg=(;cfg...,reach_approach=ACORN_APPROACH[],goal_replay=ACORN_GOAL_REPLAY[]))
             println("Starting ",label)
             flush(stdout)
@@ -115,11 +121,12 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
             write(joinpath(out,label*".json"),JSON3.write(record))
             audit===nothing || audit.save(out,label)
             row=(;label,nut_metrics(record)...)
+            frontier_goal && (row=(;row...,search_patch_goal=cfg.search_patch_goal,record.goal_counts))
             push!(metrics,row)
             println(row)
             flush(stdout)
         end
-        name=food_detour ? "food-detour" : detour ? "acorn-detour" : approach ? "acorn-approach" : reach ? "acorn-reach" : look_around ? "acorn-look-around" : fovea ? "acorn-fovea" : "acorn-rho"
+        name=frontier_goal ? "frontier-goal" : food_detour ? "food-detour" : detour ? "acorn-detour" : approach ? "acorn-approach" : reach ? "acorn-reach" : look_around ? "acorn-look-around" : fovea ? "acorn-fovea" : "acorn-rho"
         write(joinpath(out,name*".json"),JSON3.write((;conditions,metrics)))
     finally
         FOOD_DETOUR[]=ACORN_DETOUR[]=ACORN_APPROACH[]=ACORN_GOAL_REPLAY[]=false
@@ -136,8 +143,9 @@ function compare_nuts(source,out;fovea=false,look_around=false,reach=false,appro
 end
 
 if abspath(PROGRAM_FILE)==@__FILE__
-    @assert length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--fovea","--look-around","--reach","--approach","--detour","--food-detour"))
-    mode=length(ARGS)==3 ? ARGS[3] : ""
+    frontier_goal=length(ARGS)==4 && ARGS[3:4]==["--food-detour","--frontier-goal"]
+    @assert frontier_goal || length(ARGS)==2 || (length(ARGS)==3 && ARGS[3] in ("--fovea","--look-around","--reach","--approach","--detour","--food-detour"))
+    mode=length(ARGS)>=3 ? ARGS[3] : ""
     compare_nuts(ARGS[1],ARGS[2];fovea=mode=="--fovea",look_around=mode=="--look-around",reach=mode=="--reach",
-        approach=mode=="--approach",detour=mode=="--detour",food_detour=mode=="--food-detour")
+        approach=mode=="--approach",detour=mode=="--detour",food_detour=mode=="--food-detour",frontier_goal)
 end

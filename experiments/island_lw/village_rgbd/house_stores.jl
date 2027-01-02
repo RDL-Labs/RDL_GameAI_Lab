@@ -6,13 +6,35 @@ include("run_godot.jl")
 # crossing fell on the final tick of the ordinary sample.
 const STORE_FOLLOW_SECONDS=60
 
-function house_store_probe(probe,houses,visits,receipts;routes=nothing,blocked=nothing)
+# One final action snapshot per active tick. Keep counts separate from a
+# probability trace so both timed arms use precisely the same observer.
+function frontier_goal_step!(log,sec,actor,memory,plan)
+    state=LW.mb_patch_lookup(memory)
+    active=state===nothing ? nothing : get(state,"active",nothing)
+    last_trial=state===nothing ? nothing : get(state,"last",nothing)
+    push!(log.steps,(;sec,actor,method=get(plan,"method",nothing),action=plan["action"],
+        purpose_family=get(plan,"purpose_family",nothing),
+        candidates=get(plan,"candidate_count",nothing),
+        multi=get(plan,"selection_mode",nothing)=="probabilistic_H" && get(plan,"candidate_count",0)>1,
+        gradient_roll=get(plan,"gradient_roll",false),held=get(plan,"frontier_continued",false),
+        child_key=get(plan,"frontier_goal",nothing),target=active===nothing ? nothing : get(active,"key",nothing),
+        last_closed=last_trial===nothing ? nothing : last_trial["id"],
+        last_reason=last_trial===nothing ? nothing : last_trial["evidence"],
+        upper_seconds=active===nothing ? nothing : active["time_forecast"]["upper_seconds"],
+        elapsed=active===nothing ? nothing : get(active,"elapsed",nothing),
+        H=active===nothing ? nothing : get(active,"H",nothing)))
+    # Keep the actor's own counters until the last action receipt is applied.
+    state===nothing || (log.latest[actor]=state)
+end
+
+function house_store_probe(probe,houses,visits,receipts;routes=nothing,blocked=nothing,goals=nothing)
     unreferenced_units=Dict(a=>0 for a in LW.IDS)
     pending=Dict{String,NamedTuple}()
     function account(stage,sec,actor,w,stores,foods,cargo,maps,plan,status,activity=nothing)
         probe.storage(stage,sec,actor,w,stores,foods,cargo,maps,plan,status,activity)
         action=plan["action"]
         if stage==:before
+            goals===nothing || frontier_goal_step!(goals,sec,actor,maps[actor],plan)
             focus=get(plan,"entry_focus",nothing)
             if haskey(plan,"house_target") || action=="deposit"
                 push!(visits,(;actor,t=sec+1,action,held=w.inventory[actor],method=get(plan,"method",nothing),
@@ -89,11 +111,13 @@ end
 function store_trial(base,geometry,backend,conditions,start,seconds;routes=nothing,blocked=nothing,forage=nothing)
     houses=conditions.houses
     visits,receipts=NamedTuple[],NamedTuple[]
+    search_patch_goal=get(conditions,:search_patch_goal,nothing)
+    goals=search_patch_goal===nothing ? nothing : (steps=NamedTuple[],latest=Dict{String,Any}())
     function setup(probe)
-        audit=house_store_probe(probe,houses,visits,receipts;routes,blocked)
+        audit=house_store_probe(probe,houses,visits,receipts;routes,blocked,goals)
         forage===nothing ? audit : forage_probe(audit,forage)
     end
-    result=run_camera(base,geometry,true,seconds;backend,start,all_houses=true,probe_setup=setup)
+    result=run_camera(base,geometry,true,seconds;backend,start,all_houses=true,probe_setup=setup,search_patch_goal)
     @assert result.stats.dispatches>0
     # outing.jl attributes only harvested units to pickup operations.
     # Initial fruit has no such reference. Keep both counts explicit.
@@ -104,8 +128,23 @@ function store_trial(base,geometry,backend,conditions,start,seconds;routes=nothi
         (;person...,harvested_unloaded=person.unloaded,deposits,
             unloaded=sum(d->d.amount,deposits;init=0))
     end
-    (;conditions=merge(conditions,(;seconds)),start,result.stats,result.sample...,people,visits,receipts,
+    record=(;conditions=merge(conditions,(;seconds)),start,result.stats,result.sample...,people,visits,receipts,
         gates=outing[].observe_geometry.delivery_gates)
+    goals===nothing && return record
+    goal_counts=Dict{String,NamedTuple}()
+    for actor in LW.IDS
+        steps=filter(s->s.actor==actor,goals.steps)
+        state=get(goals.latest,actor,LW.mb_patch_state())
+        counters=(;started=state["started"],continued=state["continued"],achieved=state["achieved"],
+            interrupted=state["interrupted"],handed_off=state["handed_off"],active=state["active"]!==nothing,
+            reviews=state["reviews"],reselected=state["reselected"])
+        @assert counters.started==counters.achieved+counters.interrupted+counters.handed_off+Int(counters.active)
+        @assert counters.continued==count(s->s.held,steps)
+        goal_counts[actor]=(;active_steps=length(steps),multi=count(s->s.multi,steps),
+            food_multi=count(s->s.multi && s.purpose_family=="food",steps),
+            gradient_roll=count(s->s.gradient_roll,steps),held=count(s->s.held,steps),counters...)
+    end
+    (;record...,goal_steps=goals.steps,goal_counts)
 end
 
 # Same camera, driver and observers in both arms. Only request the local

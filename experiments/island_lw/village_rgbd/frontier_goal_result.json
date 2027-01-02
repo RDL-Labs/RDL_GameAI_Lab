@@ -1,0 +1,892 @@
+{
+  "conditions": {
+    "seed": 20261009,
+    "mode": "learned",
+    "actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "seconds": 600,
+    "source_sha": "0de48100ea862e16252ec0b730688b5bc4da38464b6ed21ac2bb23e03fd75d8c",
+    "geometry_sha": "34dc0500f8109f7c89277877c7f9fd7e7069416e1ebc7e7c9c361cb45f32459f",
+    "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+    "houses": {
+      "npc_b": {
+        "id": "house:npc_b",
+        "owner": "npc_b",
+        "x": -5.8,
+        "z": 0.20000000000000018,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -5.375735931288071,
+          0.6242640687119287
+        ],
+        "rest_position": [
+          -5.8,
+          0.20000000000000018
+        ],
+        "storage_owner": "npc_b"
+      },
+      "npc_a": {
+        "id": "house:npc_a",
+        "owner": "npc_a",
+        "x": -6.8,
+        "z": 10,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          -6.282839470905338,
+          9.695787924061964
+        ],
+        "rest_position": [
+          -6.8,
+          10
+        ],
+        "storage_owner": "npc_a"
+      },
+      "npc_d": {
+        "id": "house:npc_d",
+        "owner": "npc_d",
+        "x": 6.7,
+        "z": 1.5,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.201916476073664,
+          1.8345337100997783
+        ],
+        "rest_position": [
+          6.7,
+          1.5
+        ],
+        "storage_owner": "npc_d"
+      },
+      "npc_c": {
+        "id": "house:npc_c",
+        "owner": "npc_c",
+        "x": 6.8,
+        "z": 9.6,
+        "radius": 0.6,
+        "height": 0.4,
+        "entrance": [
+          6.269727250191763,
+          9.31926736774858
+        ],
+        "rest_position": [
+          6.8,
+          9.6
+        ],
+        "storage_owner": "npc_c"
+      }
+    },
+    "layout": {
+      "schema": 1,
+      "houses": {
+        "A": [
+          -6.8,
+          4
+        ],
+        "B": [
+          -5.8,
+          -5.8
+        ],
+        "C": [
+          6.8,
+          3.6
+        ],
+        "D": [
+          6.7,
+          -4.5
+        ]
+      },
+      "tower": [
+        0,
+        3.1
+      ],
+      "workshop": [
+        -3.1,
+        0.2
+      ],
+      "statue": [
+        -4.5,
+        -0.8
+      ],
+      "seat1": [
+        -0.85,
+        -1.7
+      ],
+      "seat2": [
+        1.65,
+        0.55
+      ]
+    },
+    "julia": "1.13.1",
+    "threads": 1,
+    "godot": {
+      "engine": "4.7.2-stable (official)",
+      "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mesh_sha": "d7e5633c184eed12c176eb08975c26cd26724dfaa6e1a25751d98a881da76705",
+      "colors": 132
+    },
+    "gpu": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "start": "return",
+    "deer": false,
+    "trade": false,
+    "food_routes": true,
+    "entry_routes": true,
+    "acorn_lesson": true,
+    "house_lesson_actors": [
+      "npc_a",
+      "npc_b",
+      "npc_c",
+      "npc_d"
+    ],
+    "fixed": "guided practice poses and demonstration; original house, delivery and rest settings",
+    "food_pursuit": false,
+    "neck": false,
+    "acorn": {
+      "scale": 0.05,
+      "standard": 128,
+      "detail": 1536
+    },
+    "down": 52,
+    "hfov": 110,
+    "min_pixels": 6,
+    "fovea": {
+      "width": 768,
+      "hfov": 71.05928973336546,
+      "surround": 128
+    },
+    "order": [
+      "before-warm",
+      "after-warm",
+      "before-1",
+      "after-1",
+      "after-2",
+      "before-2"
+    ],
+    "look_cost": 0.05,
+    "look_around": true,
+    "reach_lw": 1.25,
+    "fixed_pickup": "near_food_work: observed nut or patch in reach, pending comparison and execution",
+    "goal_replay": false,
+    "reach_approach": true,
+    "arms": "All foods, four residents. Before: ordinary search. After: hold the selected unknown patch.",
+    "foods": [
+      "red_berry_cluster",
+      "brown_capped_ovoid",
+      "red_round_fruit",
+      "ridged_shell"
+    ],
+    "local_range": 4.8,
+    "warmup_seconds": 600,
+    "food_detour": true
+  },
+  "metrics": [
+    {
+      "label": "before-1",
+      "residents": [
+        {
+          "actor": "npc_a",
+          "forward": 0,
+          "looks": 36,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 403,
+              "kind": "貝"
+            },
+            {
+              "t": 404,
+              "kind": "貝"
+            },
+            {
+              "t": 405,
+              "kind": "貝"
+            }
+          ],
+          "returns": 0,
+          "stored": 3
+        },
+        {
+          "actor": "npc_b",
+          "forward": 0,
+          "looks": 17,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 42,
+              "kind": "木苺"
+            },
+            {
+              "t": 49,
+              "kind": "木苺"
+            },
+            {
+              "t": 54,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 3
+        },
+        {
+          "actor": "npc_c",
+          "forward": 0,
+          "looks": 37,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 283,
+              "kind": "貝"
+            },
+            {
+              "t": 284,
+              "kind": "貝"
+            },
+            {
+              "t": 285,
+              "kind": "貝"
+            }
+          ],
+          "returns": 1,
+          "stored": 3
+        },
+        {
+          "actor": "npc_d",
+          "forward": 0,
+          "looks": 31,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [],
+          "returns": 0,
+          "stored": 0
+        }
+      ],
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 22.7531796,
+        "gc": 0.6588679,
+        "alloc": 6410456024,
+        "compile": 0,
+        "frames": 1381,
+        "panels": 2762,
+        "pixels": 8015872,
+        "dispatches": 600,
+        "render": 6.9434032000000006,
+        "read": 0.7122743,
+        "focus": 25,
+        "picks": 9,
+        "unloaded": 9
+      },
+      "lesson": 1.3792798000000002,
+      "foot": 7.7342098,
+      "search_patch_goal": false,
+      "goal_counts": {
+        "npc_b": {
+          "active_steps": 147,
+          "multi": 61,
+          "food_multi": 30,
+          "gradient_roll": 35,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_a": {
+          "active_steps": 482,
+          "multi": 243,
+          "food_multi": 221,
+          "gradient_roll": 102,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_d": {
+          "active_steps": 600,
+          "multi": 499,
+          "food_multi": 474,
+          "gradient_roll": 1,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_c": {
+          "active_steps": 362,
+          "multi": 241,
+          "food_multi": 213,
+          "gradient_roll": 88,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        }
+      }
+    },
+    {
+      "label": "after-1",
+      "residents": [
+        {
+          "actor": "npc_a",
+          "forward": 0,
+          "looks": 45,
+          "hits": 3,
+          "attempts": 1,
+          "nuts": 1,
+          "climbs": 1,
+          "picked": [
+            {
+              "t": 383,
+              "kind": "ドングリ"
+            },
+            {
+              "t": 387,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 2,
+          "stored": 2
+        },
+        {
+          "actor": "npc_b",
+          "forward": 0,
+          "looks": 32,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 37,
+              "kind": "木苺"
+            },
+            {
+              "t": 43,
+              "kind": "木苺"
+            },
+            {
+              "t": 49,
+              "kind": "木苺"
+            },
+            {
+              "t": 67,
+              "kind": "木苺"
+            },
+            {
+              "t": 143,
+              "kind": "木苺"
+            },
+            {
+              "t": 303,
+              "kind": "貝"
+            },
+            {
+              "t": 304,
+              "kind": "貝"
+            },
+            {
+              "t": 305,
+              "kind": "貝"
+            }
+          ],
+          "returns": 0,
+          "stored": 0
+        },
+        {
+          "actor": "npc_c",
+          "forward": 0,
+          "looks": 45,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [],
+          "returns": 0,
+          "stored": 0
+        },
+        {
+          "actor": "npc_d",
+          "forward": 0,
+          "looks": 55,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [],
+          "returns": 0,
+          "stored": 0
+        }
+      ],
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 40.3065434,
+        "gc": 1.4241194,
+        "alloc": 11478721171,
+        "compile": 0,
+        "frames": 2094,
+        "panels": 4188,
+        "pixels": 13037568,
+        "dispatches": 600,
+        "render": 10.226437,
+        "read": 1.4829119000000002,
+        "focus": 5,
+        "picks": 10,
+        "unloaded": 2
+      },
+      "lesson": 1.3663262,
+      "foot": 18.2933941,
+      "search_patch_goal": true,
+      "goal_counts": {
+        "npc_b": {
+          "active_steps": 600,
+          "multi": 438,
+          "food_multi": 23,
+          "gradient_roll": 116,
+          "held": 2,
+          "started": 2,
+          "continued": 2,
+          "achieved": 0,
+          "interrupted": 2,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_a": {
+          "active_steps": 513,
+          "multi": 155,
+          "food_multi": 111,
+          "gradient_roll": 60,
+          "held": 141,
+          "started": 56,
+          "continued": 141,
+          "achieved": 52,
+          "interrupted": 3,
+          "handed_off": 1,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_d": {
+          "active_steps": 600,
+          "multi": 186,
+          "food_multi": 170,
+          "gradient_roll": 0,
+          "held": 305,
+          "started": 96,
+          "continued": 305,
+          "achieved": 91,
+          "interrupted": 4,
+          "handed_off": 1,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_c": {
+          "active_steps": 600,
+          "multi": 326,
+          "food_multi": 316,
+          "gradient_roll": 15,
+          "held": 258,
+          "started": 88,
+          "continued": 258,
+          "achieved": 85,
+          "interrupted": 3,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        }
+      }
+    },
+    {
+      "label": "after-2",
+      "residents": [
+        {
+          "actor": "npc_a",
+          "forward": 0,
+          "looks": 45,
+          "hits": 3,
+          "attempts": 1,
+          "nuts": 1,
+          "climbs": 1,
+          "picked": [
+            {
+              "t": 383,
+              "kind": "ドングリ"
+            },
+            {
+              "t": 387,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 2,
+          "stored": 2
+        },
+        {
+          "actor": "npc_b",
+          "forward": 0,
+          "looks": 32,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 37,
+              "kind": "木苺"
+            },
+            {
+              "t": 43,
+              "kind": "木苺"
+            },
+            {
+              "t": 49,
+              "kind": "木苺"
+            },
+            {
+              "t": 67,
+              "kind": "木苺"
+            },
+            {
+              "t": 143,
+              "kind": "木苺"
+            },
+            {
+              "t": 303,
+              "kind": "貝"
+            },
+            {
+              "t": 304,
+              "kind": "貝"
+            },
+            {
+              "t": 305,
+              "kind": "貝"
+            }
+          ],
+          "returns": 0,
+          "stored": 0
+        },
+        {
+          "actor": "npc_c",
+          "forward": 0,
+          "looks": 45,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [],
+          "returns": 0,
+          "stored": 0
+        },
+        {
+          "actor": "npc_d",
+          "forward": 0,
+          "looks": 55,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [],
+          "returns": 0,
+          "stored": 0
+        }
+      ],
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 40.9483628,
+        "gc": 1.5410362,
+        "alloc": 11478629309,
+        "compile": 0,
+        "frames": 2094,
+        "panels": 4188,
+        "pixels": 13037568,
+        "dispatches": 600,
+        "render": 9.9797931,
+        "read": 1.3335425,
+        "focus": 5,
+        "picks": 10,
+        "unloaded": 2
+      },
+      "lesson": 1.3691489000000001,
+      "foot": 18.5263862,
+      "search_patch_goal": true,
+      "goal_counts": {
+        "npc_b": {
+          "active_steps": 600,
+          "multi": 438,
+          "food_multi": 23,
+          "gradient_roll": 116,
+          "held": 2,
+          "started": 2,
+          "continued": 2,
+          "achieved": 0,
+          "interrupted": 2,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_a": {
+          "active_steps": 513,
+          "multi": 155,
+          "food_multi": 111,
+          "gradient_roll": 60,
+          "held": 141,
+          "started": 56,
+          "continued": 141,
+          "achieved": 52,
+          "interrupted": 3,
+          "handed_off": 1,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_d": {
+          "active_steps": 600,
+          "multi": 186,
+          "food_multi": 170,
+          "gradient_roll": 0,
+          "held": 305,
+          "started": 96,
+          "continued": 305,
+          "achieved": 91,
+          "interrupted": 4,
+          "handed_off": 1,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_c": {
+          "active_steps": 600,
+          "multi": 326,
+          "food_multi": 316,
+          "gradient_roll": 15,
+          "held": 258,
+          "started": 88,
+          "continued": 258,
+          "achieved": 85,
+          "interrupted": 3,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        }
+      }
+    },
+    {
+      "label": "before-2",
+      "residents": [
+        {
+          "actor": "npc_a",
+          "forward": 0,
+          "looks": 36,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 403,
+              "kind": "貝"
+            },
+            {
+              "t": 404,
+              "kind": "貝"
+            },
+            {
+              "t": 405,
+              "kind": "貝"
+            }
+          ],
+          "returns": 0,
+          "stored": 3
+        },
+        {
+          "actor": "npc_b",
+          "forward": 0,
+          "looks": 17,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 42,
+              "kind": "木苺"
+            },
+            {
+              "t": 49,
+              "kind": "木苺"
+            },
+            {
+              "t": 54,
+              "kind": "木苺"
+            }
+          ],
+          "returns": 1,
+          "stored": 3
+        },
+        {
+          "actor": "npc_c",
+          "forward": 0,
+          "looks": 37,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [
+            {
+              "t": 283,
+              "kind": "貝"
+            },
+            {
+              "t": 284,
+              "kind": "貝"
+            },
+            {
+              "t": 285,
+              "kind": "貝"
+            }
+          ],
+          "returns": 1,
+          "stored": 3
+        },
+        {
+          "actor": "npc_d",
+          "forward": 0,
+          "looks": 31,
+          "hits": 0,
+          "attempts": 0,
+          "nuts": 0,
+          "climbs": 0,
+          "picked": [],
+          "returns": 0,
+          "stored": 0
+        }
+      ],
+      "stats": {
+        "seconds": 600,
+        "enabled": true,
+        "time": 22.7631147,
+        "gc": 0.6164191,
+        "alloc": 6410533558,
+        "compile": 0,
+        "frames": 1381,
+        "panels": 2762,
+        "pixels": 8015872,
+        "dispatches": 600,
+        "render": 6.9819103,
+        "read": 0.7143553,
+        "focus": 25,
+        "picks": 9,
+        "unloaded": 9
+      },
+      "lesson": 1.3378762000000002,
+      "foot": 7.884604400000001,
+      "search_patch_goal": false,
+      "goal_counts": {
+        "npc_b": {
+          "active_steps": 147,
+          "multi": 61,
+          "food_multi": 30,
+          "gradient_roll": 35,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_a": {
+          "active_steps": 482,
+          "multi": 243,
+          "food_multi": 221,
+          "gradient_roll": 102,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_d": {
+          "active_steps": 600,
+          "multi": 499,
+          "food_multi": 474,
+          "gradient_roll": 1,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        },
+        "npc_c": {
+          "active_steps": 362,
+          "multi": 241,
+          "food_multi": 213,
+          "gradient_roll": 88,
+          "held": 0,
+          "started": 0,
+          "continued": 0,
+          "achieved": 0,
+          "interrupted": 0,
+          "handed_off": 0,
+          "active": false,
+          "reviews": 0,
+          "reselected": 0
+        }
+      }
+    }
+  ]
+}

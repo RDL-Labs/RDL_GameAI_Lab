@@ -15,12 +15,14 @@ param(
     [switch]$AcornApproach,
     [switch]$AcornDetour,
     [switch]$FoodDetour,
+    [switch]$FrontierGoal,
     [ValidateSet('npc_a','npc_b','npc_c','npc_d')][string]$TraceResident,
     [string]$EntryReference,
     [switch]$EntryRoute
 )
 $ErrorActionPreference = 'Stop'
 if ($TraceResident -and -not $FoodDetour) { throw 'TraceResident requires FoodDetour' }
+if ($FrontierGoal -and (-not $FoodDetour -or $TraceResident)) { throw 'FrontierGoal requires FoodDetour without TraceResident' }
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
 $acornTrials += [int]$AcornDetour.IsPresent + [int]$FoodDetour.IsPresent
 if ($acornTrials -gt 1) { throw 'Choose only one acorn trial' }
@@ -59,6 +61,8 @@ try {
         $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
         if ($TraceResident) {
             & $juliaPath @jlFlags "$scriptPath/food_detour_trace.jl" $inputPath $dir --food-detour ($TraceResident.ToLowerInvariant())
+        } elseif ($FrontierGoal) {
+            & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --food-detour --frontier-goal
         } elseif ($FoodDetour) {
             & $juliaPath @jlFlags "$scriptPath/acorn_rho.jl" $inputPath $dir --food-detour
         } elseif ($AcornDetour) {

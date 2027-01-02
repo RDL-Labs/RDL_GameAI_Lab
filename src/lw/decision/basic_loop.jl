@@ -122,6 +122,14 @@ function relational_candidate_distribution(s::BasicLoop,candidates,relation_keys
     adjusted./sum(adjusted)
 end
 
+# A retained child still needs one action receipt. Binding it is not another draw.
+function bind_method_step!(s::BasicLoop,selected,source)
+    check(s.trial===nothing,"loop_active_trial")
+    s.sequence+=1;s.methods[selected["method"]].last_selected=s.sequence
+    s.trial=(source=source,method=selected["method"],question=selected["question"])
+    s.last_method=selected["method"]
+end
+
 function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing,observe_distribution=nothing)
     check(s.trial===nothing,"loop_active_trial")
     if isempty(candidates)
@@ -173,8 +181,7 @@ function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing,observ
         reconsidered=!isequal(revised,tentative_snapshot)
         selected=revised
     end
-    s.sequence+=1;s.methods[selected["method"]].last_selected=s.sequence
-    s.trial=(source=source,method=selected["method"],question=selected["question"])
+    bind_method_step!(s,selected,source)
     out=copy(selected);out["selection_mode"]=s.probabilistic ? "probabilistic_H" : "weighted"
     if probabilities!==nothing
         out["selection_probability"]=reconsidered ? nothing : probabilities[tentative_index]
@@ -189,7 +196,7 @@ function choose_method!(s::BasicLoop,candidates,source;reconsider=nothing,observ
             out["selection_probability"]=nothing # No inferred final conditional distribution.
         end
     end
-    s.last_method=selected["method"];out
+    out
 end
 
 function resolve_method!(s::BasicLoop,source,method_value,goal_value;accepted=true,creditable=method_value===true,goal_H_increment=1,completion_reward=nothing,method_forecast=nothing,goal_forecast=nothing,goal_release=nothing)

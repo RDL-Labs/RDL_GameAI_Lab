@@ -77,6 +77,11 @@ end
 function gradient_roll_enroll!(m,p,now,yaw,family,phase,H,target;direction_distance=0.)
  get(p,"gradient_roll",false) && return
  s=gradient_roll_state(m)
+ # A cue can suggest an unknown patch. Only its patch trial owns continuation.
+ if haskey(p,"frontier_goal")
+  s["active"]=false
+  return
+ end
  method=get(p,"method","")
  cue=get(p,"cue_kind","") in ("shape","sky") && get(p,"cue_distance",nothing)!==nothing
  if cue

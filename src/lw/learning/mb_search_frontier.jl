@@ -14,7 +14,7 @@ function mb_search_frontier_step!(s,receipt,plan)
  grid["heading"]=wrap_angle(grid["heading"]+receipt["yaw"])
  grid["after_us"]=receipt["after_us"]
  action=receipt["action"]
- searched=action in ("scan","walk","run") && haskey(plan,"mb_search_resistance") && get(plan,"purpose_family",nothing)=="food" &&
+ searched=action in ("scan","walk","run") && (haskey(plan,"mb_search_resistance") || haskey(plan,"frontier_goal")) && get(plan,"purpose_family",nothing)=="food" &&
      receipt["status"]=="performed" && action==plan["action"] &&
      (action=="scan" || hypot(receipt["forward"],receipt["right"])>0)
  grid["pending"]=searched ? action : nothing
@@ -105,7 +105,15 @@ function mb_search_frontier_project!(s,options,family,target,move,now;cue_eviden
   p["priority"]+=evidence.bonus-evidence.penalty
   p["mb_search_resistance"]=D("scene"=>evidence.scene,"cell"=>evidence.cell,"effort"=>evidence.effort,
       "unknown"=>evidence.unknown,"bonus"=>evidence.bonus,"penalty"=>evidence.penalty)
+  # Difficulty reaching this cell is distinct from not finding food in it.
+  patch=get(context.r,"patch_goal",nothing)
+  if patch!==nothing && patch["review"] && patch["active"]!==nothing && patch["active"]["key"]==evidence.cell
+   p["frontier_travel_H"]=patch["active"]["H"]
+   p["priority"]-=log1p(p["frontier_travel_H"])
+  end
   context.r["projected"]+=1
  end
  options
 end
+
+include("mb_search_patch.jl")

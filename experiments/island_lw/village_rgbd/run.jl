@@ -102,7 +102,7 @@ function live_probe(probe,io)
     (;probe...,live)
 end
 
-function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity,start="doors",all_houses=false)
+function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=identity,start="doors",all_houses=false,search_patch_goal=nothing)
     VillageEyes.reset!(enabled,backend)
     isdefined(Main,:acorn_reset!) && acorn_reset!()
     dispatch_start=isnothing(backend) ? 0 : backend.dispatches
@@ -111,6 +111,7 @@ function run_camera(base,geometry,enabled,seconds;backend=nothing,probe_setup=id
     residents=all_houses ? collect(LW.IDS) : ["npc_a"]
     scene=merge(NamedTuple(base.scene),(village_geometry=geometry,house_entry_focus=true,
         house_lesson_actors=residents,house_storage_actors=residents))
+    search_patch_goal===nothing || (scene=merge(scene,(;search_patch_goal)))
     storage=NamedTuple[]
     training=Ref{Any}(nothing)
     probe=probe_setup(vision_probe(training,storage;progress=seconds*1_000_000==base.clock.day_us,all_houses))
