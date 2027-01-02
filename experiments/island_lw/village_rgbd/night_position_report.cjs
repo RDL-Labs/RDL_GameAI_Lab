@@ -2,6 +2,7 @@
 // node night_position_report.cjs TRACE_DIR [ORIGINAL_NEW_1_JSON]
 'use strict';
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
+const {resident}=require('./night_return_report.cjs');
 const [dir,original]=process.argv.slice(2);
 const read=name=>JSON.parse(fs.readFileSync(name,'utf8'));
 const trial=read(path.join(dir,'new-1.json'));
@@ -25,6 +26,7 @@ const timeline=rows.map((r,t)=>{
   const p=trial.trial[t].positions[index], actual=distance(home,p);
   assert.equal(views[t].sec,t);
   const frame={sec:t,actual,method:r.method,loop:r.loop_H,width:r.recall?.width,
+    location:r.location,locationH:r.location?.evidence?.after??r.location?.H,
     cue:r.cue_result?.method,child:r.cue_result ? r.result.H_after-r.result.H_before : null,
     scenes:r.parent?.scenes,stagnation:r.parent?.stagnation,delay:r.parent?.delay};
   const pic=r.picture;
@@ -53,7 +55,8 @@ const timeline=rows.map((r,t)=>{
       remembered:a.point.map((x,k)=>rounded(x+home[k]))};
   });
   previousOrigin=inferred;
-  return {...frame,p,inferred,estimate,error,source,uncertainty:inferred ? pic.width : null,pose,
+  return {...frame,p,inferred,estimate,error,source,priorError:prior?distance(prior,home):null,
+    uncertainty:inferred ? pic.width : null,pose,
     poseError:pose && distance(pose,home),poseWidth:pic.pose?.width,correction,mismatch,matched,cueOnly,
     near:pic.audit.near,ranked:pic.audit.ranked,selected:pic.audit.selected};
 });
@@ -64,8 +67,24 @@ const viaAlternative=timeline.filter(f=>f.cueOnly && f.ranked);
 const firstSec=test=>timeline.find(test)?.sec??null;
 // 5 LW is a reporting bin only. The resident does not see this error.
 const tally=list=>({updates:list.length,over5:list.filter(f=>f.error>5).length});
+const errors=timeline.flatMap(f=>f.error==null?[]:[f.error]).sort((a,b)=>a-b);
+const switches=timeline.filter(f=>f.location?.event==='switch');
+const {entered,door,unload,closestLW,endLW,pathLW,rules}=resident(trial,actor,index);
+const summary={actor,mode,known:errors.length,over5:errors.filter(e=>e>5).length,
+  median:rounded((errors[Math.floor((errors.length-1)/2)]+errors[Math.floor(errors.length/2)])/2),
+  mean:rounded(errors.reduce((s,x)=>s+x,0)/errors.length),max:rounded(errors.at(-1)),
+  entered,door,unload,closestLW,endLW,pathLW,rules,
+  location:!['position_h','continuity'].includes(mode)?null:{
+    rises:timeline.filter(f=>f.location?.evidence?.after>f.location?.evidence?.before).length,
+    releases:timeline.filter(f=>f.location?.evidence?.after<f.location?.evidence?.before).length,
+    alternatives:timeline.filter(f=>f.location?.distinct && f.location.event!=='hearth').length,
+    sceneSwitches:switches.length,byH:switches.filter(f=>f.location.relative<=0).length,
+    improved:switches.filter(f=>f.error<f.priorError).length,
+    directSwitches:timeline.filter(f=>f.location?.event==='hearth' && f.location.changed).length}};
+fs.writeFileSync(path.join(dir,'position-summary.json'),JSON.stringify(summary,null,2)+'\n');
+console.log(summary);
 console.log({actor,mode,seconds,compared:original?checks:[],hearth:views.filter(v=>v.hearth).length,
-  closest:rounded(Math.min(...timeline.map(f=>f.actual))),firstParentH:firstSec(f=>f.loop>0),
+  closestBeforeAction:rounded(Math.min(...timeline.map(f=>f.actual))),firstParentH:firstSec(f=>f.loop>0),
   parentRecords:comparisons.length,allStagnation:comparisons.every(f=>!f.scenes && f.stagnation===f.loop),
   cueOutcomes:timeline.filter(f=>f.cue).length,cueHRises:timeline.filter(f=>f.child>0).length,
   two:tally(updates.filter(f=>f.matched.length===2)),more:tally(updates.filter(f=>f.matched.length>2)),
@@ -76,37 +95,46 @@ function display(frames,home,scale){
   const el=id=>document.getElementById(id), fmt=x=>Number.isFinite(x)?x.toFixed(3):'—';
   const end=frames.length-1, x=t=>40+930*t/end;
   const status={unknown:'位置不明',first:'最初の推定',retained:'前の推定を維持',replaced:'配置から更新',hearth:'焚き火を視認'};
-  const colors=['#bd521d','#256887','#377754'];
+  const plots=[['error','位置誤差（LW）','#bd521d'],['loop','帰還の親H','#256887'],
+    ['child','目印を使った手段のH増分','#377754']];
+  if(frames.some(f=>f.location))plots.splice(1,0,['locationH','照合後の位置H（切替前の仮説）','#794e98']);
+  const height=112*plots.length+24;
+  el('plot').setAttribute('viewBox','0 0 1000 '+height);
   const y=(value,limit,top)=>top+78-value*78/limit;
   let svg='';
-  for(const [i,key] of ['error','loop','child'].entries()){
+  for(const [i,[key,label,color]] of plots.entries()){
     const top=20+112*i, limit=Math.max(0.001,...frames.map(f=>f[key]||0));
     svg+='<path stroke="#cad4d6" d="M40 '+(top+78)+'H970"/><text x="40" y="'+(top-4)+'">'+
-        ['位置誤差（LW）','帰還の親H','目印を使った手段のH増分'][i]+'　最大 '+fmt(limit)+'</text>';
+        label+'　最大 '+fmt(limit)+'</text>';
     let path='',pen=false;
     for(const f of frames){
       const value=f[key];
       if(value==null){pen=false;continue}
-      const start=i===2?'M'+x(f.sec)+' '+(top+78)+'L':pen?'L':'M';
+      const start=key==='child'?'M'+x(f.sec)+' '+(top+78)+'L':pen?'L':'M';
       path+=start+x(f.sec)+' '+y(value,limit,top);
       pen=true;
     }
-    svg+='<path d="'+path+'" stroke="'+colors[i]+'" stroke-width="2" fill="none"/>';
+    svg+='<path d="'+path+'" stroke="'+color+'" stroke-width="2" fill="none"/>';
   }
   for(let n=0;n<=6;n++){
     const t=Math.round(end*n/6);
-    svg+='<text x="'+x(t)+'" y="350" text-anchor="middle">'+t+'秒</text>';
+    svg+='<text x="'+x(t)+'" y="'+(height-10)+'" text-anchor="middle">'+t+'秒</text>';
   }
-  el('plot').innerHTML=svg+'<path id="marker" d="M0 0V325" stroke="#222" stroke-dasharray="4 3"/>';
+  el('plot').innerHTML=svg+'<path id="marker" d="M0 0V'+(height-35)+'" stroke="#222" stroke-dasharray="4 3"/>';
   const slider=el('time');
   slider.max=end;
   function show(sec){
     slider.value=sec;
     const f=frames[sec];
+    const loc=f.location,ev=loc?.evidence;
     el('marker').setAttribute('transform','translate('+x(sec)+' 0)');
     el('when').textContent=sec+'秒　'+(status[f.source]||'観測なし');
     el('values').textContent=[
       '拠点までの実距離　'+fmt(f.actual)+'　 推定距離　'+fmt(f.estimate)+'　 位置誤差　'+fmt(f.error),
+      ...(loc?['仮説 '+(loc.prior_id??loc.id)+' のH　'+fmt(ev?.before)+' → '+fmt(ev?.after)+
+        '　採用中の仮説 '+loc.id+' ／ H '+fmt(loc.H)+(loc.recalled?'　前の仮説を再検討':''),
+        loc.event==='hearth'?'焚き火を視認':loc.distinct?'別案の優位度　H適用前 '+fmt(loc.relative)+'　適用後 '+fmt(loc.advantage):
+        loc.event==='unknown'?'位置を照合できる観測なし':'同じ位置の照合または初回推定']:[]),
       '保持した推定の幅　'+fmt(f.uncertainty)+'　 新しい配置の幅　'+fmt(f.poseWidth)+'　 新しい配置の誤差　'+fmt(f.poseError),
       '移動後の見込みと新しい配置のずれ　'+fmt(f.mismatch)+(f.cueOnly && f.ranked?'　 別の配置を目印の順位に使用':''),
       '親H　'+fmt(f.loop)+'　 停滞　'+fmt(f.stagnation)+'　 遅れ　'+fmt(f.delay)+'　 想起の幅　'+(f.width??'—'),
@@ -120,10 +148,14 @@ function display(frames,home,scale){
     const box=el('plot').getBoundingClientRect();
     show(Math.max(0,Math.min(end,Math.round(((e.clientX-box.left)*1000/box.width-40)*end/930))));
   };
+  const switches=frames.filter(f=>f.location?.event==='switch');
   const start=frames.find(f=>f.source==='replaced')?.sec??0;
+  const changes=switches.slice().sort((a,b)=>(a.error-a.priorError)-(b.error-b.priorError));
   const jumps=[start,frames.find(f=>f.child>0)?.sec,frames.find(f=>f.source==='replaced'&&f.sec>start)?.sec,
+    switches.find(f=>f.location.relative<=0)?.sec,switches.find(f=>f.location.recalled)?.sec,
+    changes[0]?.sec,changes.at(-1)?.sec,frames.find(f=>f.source==='hearth')?.sec,
     frames.find(f=>f.loop>0)?.sec,frames.reduce((a,b)=>a.error>b.error?a:b).sec,end];
-  for(const t of new Set(jumps.filter(Number.isFinite))){
+  for(const t of new Set(jumps.filter(Number.isFinite).sort((a,b)=>a-b))){
     const button=document.createElement('button');
     button.textContent=t+'秒';button.onclick=()=>show(t);el('jumps').append(button);
   }
@@ -136,7 +168,7 @@ const html='<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="vie
   'svg,input{display:block;width:100%;margin:.6em 0}text{fill:#183243;font:14px system-ui}button{padding:.4em .9em;margin:.25em;border:1px solid #9ab6bd;background:white;border-radius:6px;cursor:pointer}'+
   'h1{font-size:1.5em}h2{font-size:1.1em}#values,#pairs{white-space:pre-line;font-variant-numeric:tabular-nums}#pairs,p{font-size:.88em;color:#405b66}</style>'+
   '<h1>四軒村　新月の帰還　'+actor+' ／ '+mode+'</h1><p id="caption"></p>'+
-  '<svg id="plot" viewBox="0 0 1000 360" aria-label="位置誤差、親H、目印の手段のH増分"></svg>'+
+  '<svg id="plot" viewBox="0 0 1000 360" aria-label="位置誤差、位置H、親H、目印の手段のH増分"></svg>'+
   '<input id="time" type="range" min="0" aria-label="観測時刻"><div id="jumps"></div><h2 id="when"></h2>'+
   '<div id="values"></div><h2>この秒の観測から求めた配置</h2><div id="pairs"></div>'+
   '<script>('+display.toString()+')(...'+JSON.stringify([timeline,home,spread]).replaceAll('<','\\u003c')+')</script></html>';

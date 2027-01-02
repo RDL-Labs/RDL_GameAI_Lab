@@ -46,7 +46,7 @@ function night_observe!(sec,tick,w,yaw,plans)
 end
 
 function compare_night_return(source,out,mode="off";trace_new=false)
-    mode in ("off","scene","position") || error("Unknown place recall mode")
+    mode=="off" || mode in HOME_RECALL_MODES || error("Unknown place recall mode")
     with_village_trial(source,out) do base,world,backend,shared
         clock=base.clock
         dusk=clock.phase_boundaries_us[3]

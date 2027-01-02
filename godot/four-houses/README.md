@@ -205,6 +205,62 @@ node experiments/island_lw/village_rgbd/night_position_report.cjs $traceDir outp
 
 [集計](../../experiments/island_lw/village_rgbd/night_position_report.cjs)は `position-trace.json` と `new-1.json` を読み、秒ごとの `position.html` を出す。元の試験と全員の条件、研修、軌跡、視線、行動、解決後の経路、夜間の観測・想起、目的、認知状態、入庫、人物と倉庫の記録が一致。全MBと乱数状態は未比較。
 
+<a id="night-location-h"></a>
+### 自己位置の見込みを観測で見直す
+
+2027-01-02。新月のBを前節と同じ4人・600秒・seed 20261009で追跡。基準は `305f8aab` の `position`。全員に同じ条件を適用し、Bだけ詳しく記録した。広場の事前撮影と村外4地点からの開始を継続。帰還、見回し、ρ、手段や親のHに新しい固定処理を加えていない。
+
+[本人の位置仮説](../../experiments/island_lw/village_rgbd/home_hypotheses.jl)には、移動と旋回を反映した拠点中心への相対位置、推定の幅、その仮説のHを持たせる。現在と直前に採用した仮説を保持する。本人が観測した焚き火か、その画像だけで推定できた配置と照合する。見込みとの隔たりが双方の幅を合わせた範囲を超えるとその仮説のHが上がり、整合すれば残ったHの範囲で下がる。未観測、単独の松明、配置が同率で決められない場合はHを更新しない。
+
+- `continuity` は推定の幅と移動の連続性で比較する。位置Hは記録だけに使う。目印の照合も、採用中の位置と向きで行う。
+- `position_h` はさらに各仮説のHを自身の減点に使う。今回の観測に対応する有力な別案が直前の仮説なら、そのHも使って再検討する。新規の別案はHゼロで始める。採用しなかった画像内の全候補を持ち越す機能はない。[式と適用範囲](../../docs/design/LW_Parameter_Catalog.md)を参照。
+
+#### 新月のBの帰還と位置誤差
+
+誤差は推定した拠点中心と実際の中心の隔たり。5 LW超は集計用で、判断に実座標やこの境界は使わない。0秒目は推定前。帰宅後に観測しない秒も分母から外した。
+
+| 条件 | 5 LW超の秒数 / 推定できた秒数 | 平均誤差 LW | 中央値 LW | 入村 | 自宅到着 | 荷下ろし |
+|---|---:|---:|---:|---:|---:|---:|
+| 前回の自己位置版 | 137 / 599 | 3.177 | 2.148 | 未達 | 未達 | なし |
+| 連続性を考慮、位置Hは記録だけ | 0 / 402 | 1.246 | 1.091 | 371秒 | 401秒 | 402秒に2個 |
+| 連続性と位置Hで比較 | 93 / 599 | 3.014 | 2.629 | 574秒 | 未達 | なし |
+
+3条件とも推定がある1〜401秒に限ると、5 LW超は順に49・0・93秒。位置H版は前回より600秒全体で大きな誤認が短くなったが、前半の悪化もあった。位置H版のBは599秒目に初めて焚き火を視認し、最後の移動後は中心から4.54 LW。前回と位置H版のBで `configured_rule` の記録は0件。対照のBが入村した後は、既存の自宅倉庫へ向かう `personal_house_storage` が382秒目から20回、`personal_house_idle` が402秒目に1回発動した。入庫までの全動作を位置推定の成果に含めない。
+
+#### 再考の内訳
+
+位置H版のBでは採用中の仮説のHが169回上がり122回下がった。別の配置との比較339回のうち34回切り替えた。切替前の誤差より小さくなったのは18回。その秒の比較で位置Hを除くと切り替わらなかった21回に限ると10回改善、11回悪化。切替前後の真の誤差は検査時だけに計算した。
+
+| 秒 | 観測との照合 | 判断と誤差 |
+|---:|---|---|
+| 4 | 樹冠と松明の配置が予測から6.05 LWずれ、位置Hが0.251→0.793 | 移動の連続性を考慮した両条件で元の位置を保持。誤差1.25 LW |
+| 10 | 別案の優位度が位置Hにより−0.419→+0.446 | 位置H版だけ切替。13秒目に目印の想起と歩行方向が異なり、14秒目に経路が分岐 |
+| 28 | 位置Hが0.649→0.902。直前の仮説を再び検討 | 誤差4.83→1.26 LW |
+| 338 | 位置Hが1.454→1.913。別案の優位度が−1.244→+0.669 | 誤差0.62→10.42 LW。5 LWを超える誤認が59秒続いた |
+| 397 | 位置Hが1.020→1.527 | 誤差7.24→1.13 LW |
+
+#### 観測を揃えた比較
+
+[前回のBの観測再生](../../experiments/island_lw/village_rgbd/night_location_replay.jl)では、研修の記憶、本人視点の断片、移動差分、視線を3条件に同じ順で与えた。前回の方式で全秒の推定が元の記録と合うことを検査。5 LW超は順に137・42・40秒、平均誤差は3.177・1.835・1.934 LW。位置Hによる改善は指標によって異なる。再生では移動を選び直さないため帰還成否は比較しない。実際に動いた場合も1シードで4人全員の経路が変わるので、位置Hの一般的な効果は未確定。
+
+#### 再現手順
+
+前節の `$traceDir` を前回のBの記録とする。新しい出力先を指定する。追跡の実時間にはコンパイルと診断の処理が入るので速度比較には使わない。
+
+```powershell
+$village = 'experiments/island_lw/village_rgbd'
+$controlDir = 'outputs/village-godot/new-b-continuity-01'
+$locationDir = 'outputs/village-godot/new-b-h-01'
+./godot/four-houses/compare.ps1 @trial -NightReturn -NightRecall continuity -TraceResident npc_b -Output $controlDir
+./godot/four-houses/compare.ps1 @trial -NightReturn -NightRecall position_h -TraceResident npc_b -Output $locationDir
+& $trial.Julia --startup-file=no --project=. "$village/home_recall_checks.jl"
+& $trial.Julia --startup-file=no --project=. "$village/night_location_replay.jl" $traceDir "$locationDir/recorded-views.json"
+```
+
+各試行の `position-summary.json` に誤差・入村・自宅到着・入庫、`position.html` に秒ごとの仮説・位置H・帰還の親H・目印の手段のH増分を出力する。切替時の位置Hの線は切替直前の仮説を示す。
+
+位置H版は同じ初期条件で2回実行し、4人の条件・研修・行動・経路・夜間観測・目的・認知状態・入庫・人物・倉庫の記録とBの全600秒の追跡項目が一致した。全MBと乱数状態は未比較。[局所検査](../../experiments/island_lw/village_rgbd/home_recall_checks.jl)は60件合格。
+
 ## 同じ時刻の行動を比べる
 
 今回のPCではこのフォルダーの `project.godot` を開き、F5で再生画面を起動できる。起動直後は一時停止。別のPCで初めて使う場合は、リポジトリ直下で下記の1行を実行してから開く。Node.js 24で確認。Juliaや外部サービスは不要。

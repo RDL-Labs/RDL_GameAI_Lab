@@ -93,7 +93,7 @@ function report() {
   const {day, ...common} = runs[0].conditions;
   const {actors,seconds,start_us,quiet_us,seed,positions,initial_fruit,clearing,centre,home} = common;
   if (recallEnabled(common)) {
-    assert(['scene','position'].includes(common.recall));
+    assert(['scene','position','continuity','position_h'].includes(common.recall));
     assert(common.rehearsal && typeof common.rehearsal === 'object' && !Array.isArray(common.rehearsal));
   }
   assert.deepEqual(runs.map(r=>r.conditions.day), [1,15,15,1]);
@@ -126,3 +126,4 @@ function report() {
     deposits:pair.people.map(p=>p.unload),contacts:pair.contacts});
 }
 if (require.main === module) report();
+module.exports={resident};

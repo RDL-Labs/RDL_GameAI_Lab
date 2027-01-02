@@ -8,7 +8,7 @@ param(
     [switch]$Village,
     [switch]$Lighting,
     [switch]$NightReturn,
-    [ValidateSet('off','scene','position')][string]$NightRecall = 'off',
+    [ValidateSet('off','scene','position','continuity','position_h')][string]$NightRecall = 'off',
     [switch]$CheckOnly,
     [switch]$HouseStores,
     [switch]$ForageRoutes,
@@ -27,7 +27,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($NightRecall -ne 'off' -and -not $NightReturn) { throw 'NightRecall requires NightReturn' }
 $nightTrace = $NightReturn -and $TraceResident -and $NightRecall -ne 'off'
-if ($TraceResident -and -not ($FoodDetour -or $nightTrace)) { throw 'TraceResident requires FoodDetour or NightReturn with scene/position recall' }
+if ($TraceResident -and -not ($FoodDetour -or $nightTrace)) { throw 'TraceResident requires FoodDetour or NightReturn with recall enabled' }
 if ($FrontierGoal -and (-not $FoodDetour -or $TraceResident)) { throw 'FrontierGoal requires FoodDetour without TraceResident' }
 $acornTrials = [int]$AcornRho.IsPresent + [int]$AcornFovea.IsPresent + [int]$AcornLookAround.IsPresent + [int]$AcornReach.IsPresent + [int]$AcornApproach.IsPresent
 $acornTrials += [int]$AcornDetour.IsPresent + [int]$FoodDetour.IsPresent

@@ -16,7 +16,7 @@ function recall_fixture(parts)
     end
     (;fan,colors,beacons,dark=true,clusters=VillageEyes.Cluster[])
 end
-new_viewer(anchors)=HomeObserver(anchors,true,LW.home_distance_state(),nothing,nothing,nothing)
+new_viewer(anchors)=HomeObserver(anchors,"position")
 @testset "Unseen is unknown. Neither an isolated light nor an ambiguous pair fixes a pose" begin
     lamp=VillageEyes.TORCH_FLAME
     anchors=[HomeAnchor(lamp,-2im,.8),HomeAnchor(lamp,3+0im,.3)]
@@ -92,4 +92,78 @@ end
     end
     reset_home_recall!(nothing,"off")
     @test isempty(HOME_OBSERVERS)
+end
+
+@testset "Location residuals, competing explanations and unobserved fragments" begin
+    anchors=[HomeAnchor(0xaa1234,-2+0im,.75),HomeAnchor(0x33ab42,2+0im,.4)]
+    scene_at(p)=[HomeFragment(a.rgb,a.point+p,0.) for a in anchors]
+    owner=HomeObserver(anchors,"position_h")
+    beliefs=owner.beliefs
+    first_view=scene_at(4im)
+    conflicting=scene_at(10im)
+    home_estimate!(owner,first_view,nothing,0.)
+    primary=beliefs.active
+    @test iszero(location_H(primary))
+    choice=home_estimate!(owner,conflicting,nothing,0.)
+    @test 0<location_H(primary)<1 && beliefs.active===primary
+    @test isempty(choice.fit.pairs) # no near from A + matches from B
+    first_H=location_H(primary)
+    for missing in (HomeFragment[],conflicting[1:1])
+        home_estimate!(owner,missing,nothing,0.)
+        @test beliefs.review.event=="unknown" && location_H(primary)==first_H
+    end
+    home_estimate!(owner,first_view,nothing,0.)
+    @test location_H(primary)<first_H
+    # Corroboration cannot pre-pay a future miss.
+    home_estimate!(owner,first_view,nothing,0.)
+    home_estimate!(owner,conflicting,nothing,0.)
+    @test location_H(primary)≈first_H
+    for _ in 1:8
+        beliefs.active===primary || break
+        home_estimate!(owner,conflicting,nothing,0.)
+    end
+    @test beliefs.active!==primary && beliefs.previous===primary
+    @test beliefs.review.relative<0<beliefs.review.advantage
+    @test location_H(beliefs.active)==0 && location_H(primary)>0
+    @test location_origin(owner.motion)≈10im
+    outstanding=location_H(primary)
+    other=beliefs.active
+    home_estimate!(owner,first_view,nothing,0.)
+    @test beliefs.review.recalled && location_H(other)>0
+    @test location_H(primary)<outstanding
+    home_estimate!(owner,HomeFragment[],LW.D("forward"=>4.,"right"=>0.),0.)
+    @test beliefs.active===primary && owner.motion["anchors"]==1
+    @test location_origin(owner.motion)==4im && beliefs.review.event=="hearth"
+    @test location_H(other)>0
+
+    control=HomeObserver(anchors,"continuity")
+    home_estimate!(control,first_view,nothing,0.)
+    for _ in 1:8
+        home_estimate!(control,conflicting,nothing,0.)
+    end
+    @test location_H(control.beliefs.active)>first_H
+    @test location_origin(control.motion)==4im
+    @test control.beliefs.review.advantage==control.beliefs.review.relative
+end
+
+@testset "A repeated sample cannot move or charge the same position twice" begin
+    actor=first(LW.IDS)
+    anchors=[HomeAnchor(0xaa1234,-2+0im,.75),HomeAnchor(0x33ab42,2+0im,.4)]
+    reset_home_recall!(Dict(a=>anchors for a in LW.IDS),"position_h")
+    owner=HOME_OBSERVERS[actor]
+    home_estimate!(owner,[HomeFragment(a.rgb,a.point+4im,0.) for a in anchors],nothing,0.)
+    obs=recall_fixture([HomeFragment(a.rgb,a.point+im*(2/tand(15)),sign(real(a.point))*15.)
+        for a in anchors])
+    home_picture!(actor,1,obs,(0.,1.),0.)
+    current=owner.view
+    charged=location_H(owner.beliefs.active)
+    @test charged>0
+    home_picture!(actor,1,obs,(0.,1.),0.)
+    @test current===owner.view && location_origin(owner.motion)≈3im
+    @test location_H(owner.beliefs.active)==charged
+    home_picture!(actor,2,recall_fixture(HomeFragment[]),(0.,0.),90.)
+    @test location_origin(owner.motion)≈-3.
+    @test location_H(owner.beliefs.active)==charged
+    @test HOME_OBSERVERS[last(LW.IDS)].beliefs.active!==owner.beliefs.active
+    reset_home_recall!(nothing,"off")
 end

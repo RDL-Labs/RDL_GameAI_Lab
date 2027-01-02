@@ -134,6 +134,9 @@ function home_pose(anchors,parts,possible)
     (;best,width=scale/sqrt(margin))
 end
 
+include("home_hypotheses.jl")
+const HOME_RECALL_MODES=("scene","position","continuity","position_h")
+
 mutable struct HomeObserver
     anchors::Vector{HomeAnchor}
     use_position::Bool
@@ -141,17 +144,25 @@ mutable struct HomeObserver
     rotation::Union{Nothing,ComplexF64}
     heading::Union{Nothing,Float64}
     view::Union{Nothing,NamedTuple}
+    beliefs::Union{Nothing,HomeHypotheses}
+end
+function HomeObserver(anchors,mode)
+    motion=LW.home_distance_state()
+    @assert mode in HOME_RECALL_MODES
+    HomeObserver(anchors,mode!="scene",motion,nothing,nothing,nothing,
+        mode in ("continuity","position_h") ? HomeHypotheses(motion,mode=="position_h") : nothing)
 end
 const HOME_OBSERVERS=Dict{String,HomeObserver}()
 function reset_home_recall!(lesson,mode)
     empty!(HOME_OBSERVERS)
     mode=="off" && return
     for a in LW.IDS
-        HOME_OBSERVERS[a]=HomeObserver(lesson[a],mode=="position",LW.home_distance_state(),nothing,nothing,nothing)
+        HOME_OBSERVERS[a]=HomeObserver(lesson[a],mode)
     end
 end
 
 function home_estimate!(observer,parts,flame,turn)
+    observer.beliefs===nothing || return hypothesis_estimate!(observer,parts,flame,turn)
     (;motion,anchors)=observer
     prior=motion["known"]
     previous=observer.rotation
@@ -181,15 +192,25 @@ function home_estimate!(observer,parts,flame,turn)
     (;prior,near,fit)
 end
 
-function home_picture!(actor,now,obs,delta,heading)
-    owner=get(HOME_OBSERVERS,actor,nothing)
-    owner===nothing && return
+function home_advance!(owner,now,delta,heading)
     before=something(owner.heading,heading)
     owner.heading=heading
     sn,cs=sincosd(before)
     dx,dz=delta
     turn=heading-before
-    place_move!(owner,now,dx*cs-dz*sn,dx*sn+dz*cs,turn)
+    right,forward=dx*cs-dz*sn,dx*sn+dz*cs
+    place_move!(owner,now,right,forward,turn)
+    if owner.beliefs!==nothing && owner.beliefs.previous!==nothing
+        place_move!(owner.beliefs.previous,now,right,forward,turn)
+    end
+    turn
+end
+
+function home_picture!(actor,now,obs,delta,heading)
+    owner=get(HOME_OBSERVERS,actor,nothing)
+    owner===nothing && return
+    owner.beliefs!==nothing && owner.view!==nothing && owner.view.now==now && return
+    turn=home_advance!(owner,now,delta,heading)
     parts=home_fragments(obs)
     (;prior,near,fit)=home_estimate!(owner,parts,VillageEyes.camp(obs),turn)
     matched=fit===nothing ? 0 : length(fit.pairs)

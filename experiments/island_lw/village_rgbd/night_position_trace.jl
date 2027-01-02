@@ -64,6 +64,7 @@ function trace_position!(sec,loop,plans)
     possible=[(i,j) for i in eachindex(parts) for j in eachindex(anchors) if parts[i].rgb==anchors[j].rgb]
     # Independent match from this picture, even if rejected as too uncertain.
     pose=home_pose(anchors,parts,possible)
+    owner.beliefs===nothing || (row["location"]=owner.beliefs.review)
     row["picture"]=(;heading=owner.heading,
         parts=[(;p.rgb,point=coords(p.point),p.bearing) for p in parts],
         estimate=motion["known"] ? (motion["right"],motion["forward"]) : nothing,
@@ -74,7 +75,7 @@ end
 
 if abspath(PROGRAM_FILE)==@__FILE__
     source,out,mode,actor=ARGS
-    @assert actor in LW.IDS && mode in ("position","scene")
+    @assert actor in LW.IDS && mode in HOME_RECALL_MODES
     compare_night_return(source,out,mode;trace_new=true)
     rows=[POSITION_ROWS[t] for t in 0:(length(NIGHT_LOG)÷length(LW.IDS)-1)]
     write(joinpath(out,"position-trace.json"),JSON3.write((;actor,mode,
