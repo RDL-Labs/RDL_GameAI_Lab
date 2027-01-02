@@ -1,4 +1,4 @@
-// node day_crown_report.cjs BEFORE_DIR AFTER_DIR [first changed tick]
+// node day_crown_report.cjs BEFORE_DIR AFTER_DIR [first changed tick] [actor]
 // The baseline obstruction case starts at B's 11,844 s observation.
 // Read-only audit. Observations and choices are dated at tick start;
 // motion, returns and deliveries are dated at completion (sec + 1).
@@ -7,13 +7,13 @@ const fs = require('node:fs');
 const {join} = require('node:path');
 const assert = require('node:assert/strict');
 const {isDeepStrictEqual:equal} = require('node:util');
-const [beforeDir,afterDir,onset]=process.argv.slice(2);
-const actor='npc_b';
+const [beforeDir,afterDir,onset,actor='npc_b']=process.argv.slice(2);
 const read=dir=>JSON.parse(fs.readFileSync(join(dir,'day.json'),'utf8'));
 const before=read(beforeDir),after=read(afterDir);
 const {standard_crowns_from:start,standard_mesh_sha:standardSHA,...original}=after.conditions;
 const {actors,seconds,seed,home,clearing}=before.conditions;
 const index=actors.indexOf(actor);
+assert(index>=0,'Unknown resident '+actor);
 assert.deepEqual(actors,['npc_a','npc_b','npc_c','npc_d']);
 assert(Number.isInteger(start) && start>0 && start<seconds);
 if(onset!==undefined) assert.equal(start,Number(onset));

@@ -75,7 +75,7 @@ function canopy_replay(out,shared,at,seconds)
         isfile(next_path) && error("Unexpected second camera mesh")
         return nothing
     end
-    0<at<seconds || error("Canopy switch must be inside the first day")
+    0<at<seconds || error("Mesh switch must be inside the run")
     standard_sha=bytes2hex(open(sha256,next_path))
     @assert split(read(next_path*".geometry",String))==[shared.geometry_sha,standard_sha]
     @assert standard_sha==JSON3.read(read(joinpath(out,"endpoint.json"))).standard_sha
@@ -141,7 +141,7 @@ function run_village_day(source,out,check_from=nothing,standard_from=nothing,day
         seconds=Base.Checked.checked_mul(days,day_seconds)
         @assert remainder==0 && village_window_us[]==0 && shared.start=="return"
         check_from===nothing || 0<=check_from<seconds || error("Check interval must start within the day")
-        replay=canopy_replay(out,shared,standard_from,day_seconds)
+        replay=canopy_replay(out,shared,standard_from,seconds)
         mode="binding_h"
         lesson=learn_home_views(base,world,backend)
         rehearsal=(;angles=HOME_VIEW_TURNS,anchors=Dict(a=>length(lesson[a]) for a in LW.IDS))

@@ -55,43 +55,15 @@ function depleted_nearby(scene,old;outer_only=false)
     merge(scene,(food=masked,))
 end
 
-# Extrude the collision footprint for island objects absent from the static
-# village mesh. Eight sides approximate a circle. Tree crowns use the same
-# lower clearance as the raised mesh, well above the resident's head.
-const FIELD_FACETS=8
-const FIELD_BRANCH_BASE=.75
-function field_solid!(io,site)
-    function ring!(y0,y1,r0,r1,rgb)
-        point(i,height,radius)=(site.x+radius*cospi(2i/FIELD_FACETS),height,site.z+radius*sinpi(2i/FIELD_FACETS))
-        for i in 1:FIELD_FACETS
-            a,b=point(i-1,y0,r0),point(i,y0,r0)
-            c,d=point(i,y1,r1),point(i-1,y1,r1)
-            write(io,Float32[a...,b...,c...,rgb])
-            r1>0 && write(io,Float32[a...,c...,d...,rgb])
-        end
-    end
-    r,h=site.radius,site.height
-    if site.kind==LW.WorldFeatures.TREE
-        ring!(0.,h,r,r,0x955631)
-        # Conical foliage at the upper part of the observed trunk.
-        base=max(FIELD_BRANCH_BASE,h/2)
-        ring!(base,h,2r,0.,0x447f44)
-        ring!(base,base,2r,0.,0x296c57)
-    else
-        @assert site.kind==LW.WorldFeatures.ROCK
-        ring!(0.,h,r,r,0x73758b)
-        ring!(h,h,r,0.,0xa0a2af)
-    end
-end
+include("island_solids.jl")
 
 function field_mesh(scene,old,geometry,original_mesh,dest)
-    covered=Set((part.x,part.z) for part in geometry.obstacles if part.kind in ("tree","rock"))
-    missing=[o for o in scene.obstacles if o.world_id!=0 && (o.x,o.z) ∉ covered]
+    missing=missing_field_solids(scene,geometry)
     @assert !ispath(dest)
     cp(original_mesh,dest)
     open(dest,"a") do io
         for site in missing
-            field_solid!(io,site)
+            field_solid!(io,site,LW.WorldFeatures)
         end
     end
     @assert filesize(dest)>filesize(original_mesh)

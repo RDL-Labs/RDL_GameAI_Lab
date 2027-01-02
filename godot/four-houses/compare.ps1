@@ -76,8 +76,14 @@ try {
         Copy-Item -LiteralPath "$prefixMesh.geometry" -Destination "$dir/mesh.bin.geometry"
         $standardMesh = "$dir/standard.bin"
     }
-    node gui-p5/village/export-eye-mesh.cjs "$dir/geometry.json" $standardMesh
+    $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
+    $template = if ($Village) { "$dir/village.bin" } else { $standardMesh }
+    node gui-p5/village/export-eye-mesh.cjs "$dir/geometry.json" $template
     if ($LASTEXITCODE) { throw 'Camera mesh export failed' }
+    if ($Village) {
+        & $juliaPath @jlFlags "$scriptPath/godot_island_mesh.jl" $inputPath "$dir/geometry.json" $template $standardMesh
+        if ($LASTEXITCODE) { throw 'Island obstacle export failed' }
+    }
     # The Julia driver checks these optics against VillageEyes before measuring.
     $lens = '{"far":48,"eye":0.64,"down":17,"hfov":110,"near":0.025,"widths":[64,128]}'
     Set-Content -LiteralPath "$dir/lens.json" -Value $lens -Encoding Ascii
@@ -90,7 +96,6 @@ try {
             if ($camera.HasExited -or [datetime]::UtcNow -gt $until) { throw "Camera startup failed. See $dir/sensor.log" }
             Start-Sleep -Milliseconds 200
         }
-        $jlFlags = @('--startup-file=no','--threads=1,0','--gcthreads=1,0','--project=.','-O1')
         if ($nightTrace) {
             & $juliaPath @jlFlags "$scriptPath/night_position_trace.jl" $inputPath $dir $NightRecall ($TraceResident.ToLowerInvariant())
         } elseif ($NightReturn) {

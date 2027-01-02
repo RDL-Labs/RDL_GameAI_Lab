@@ -21,6 +21,13 @@ Godotで正面と側方のRGB-Dを撮り、同じ地形のOpenCLカメラで足�
 
 `summary.json` に条件と集計、`village.json` に毎秒の視線、行動、軌跡、採取と入庫の操作番号、区画目標の推移を残す。過去の条件別比較には引き続き `compare.ps1` を使う。F5の比較リプレイは下記の保存済み記録を再生する。
 
+<a id="island-solids"></a>
+### 島の物理障害物を住人のカメラにも描く
+
+2027-01-03。通常の [run.ps1](run.ps1) では、村の形状を書き出した後に[島の入力と照合](../../experiments/island_lw/village_rgbd/godot_island_mesh.jl)する。既に村で置き換えた木や岩、採取物の動的な幹との重複を避け、足りない物理障害物だけを[遠方探索と同じ形](../../experiments/island_lw/village_rgbd/island_solids.jl)で補う。今回の入力では木61本。幹の中心・半径・高さを物理側から取り、円柱を八角柱で近似する。物理判定とINの行動規則は変更していない。
+
+600秒・複数日とも、GodotとOpenCLのカメラは初めから補完済みの `mesh.bin` を使う。比較時だけ `-ReplayMesh` と `-StandardCrownsFrom` で旧メッシュから補完済みの `standard.bin` に切り替える。指定は開始からの通算秒。過去の[樹冠だけの比較](#standard-crowns)を厳密に再現する場合は当時のコードを使う。個別の照明・夜間帰還の比較モードや収録済みのリプレイは従来の描画条件を保つ。
+
 <a id="village-day"></a>
 ### 4人を初日から日末まで動かす
 
