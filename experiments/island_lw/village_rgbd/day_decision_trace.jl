@@ -100,6 +100,7 @@ if abspath(PROGRAM_FILE)==@__FILE__
     open(joinpath(ARGS[2],"decisions-"*DAY_SUBJECT*".jsonl"),"w") do io
         DAY_TRACE_IO[]=io
         run_village_day(ARGS[1],ARGS[2],ARGS[3]=="off" ? nothing : parse(Int,ARGS[3]),
-            ARGS[4]=="off" ? nothing : parse(Int,ARGS[4]),parse(Int,ARGS[5]))
+            ARGS[4]=="off" ? nothing : parse(Int,ARGS[4]),parse(Int,ARGS[5]);
+            fixed_night_wait=!("--allow-night-activity" in ARGS))
     end
 end

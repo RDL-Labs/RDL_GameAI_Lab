@@ -62,7 +62,7 @@
 $v = 'experiments/island_lw/village_rgbd'
 $base = 'outputs/village-godot/village-three-1'
 $run = 'outputs/village-godot/c-overnight-1'
-./godot/four-houses/run.ps1 @trial -FullDay -Days 3 -CheckLandmarksFrom 0 -TraceResident npc_c -Output $run
+./godot/four-houses/run.ps1 @trial -FullDay -Days 3 -CheckLandmarksFrom 0 -TraceResident npc_c -AllowNightActivity -Output $run
 node "$v/day_decision_check.cjs" $base $run npc_c 26357 34560
 node "$v/day_return_plot.cjs" $run npc_c 19688 41556
 ```

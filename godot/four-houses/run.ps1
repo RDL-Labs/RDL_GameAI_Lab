@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][string]$Output,
     [switch]$FullDay,
+    [switch]$AllowNightActivity,
     [ValidateRange(1,2147483647)][int]$Days = 1,
     [ValidateSet('npc_a','npc_b','npc_c','npc_d')][string]$TraceResident,
     [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom,

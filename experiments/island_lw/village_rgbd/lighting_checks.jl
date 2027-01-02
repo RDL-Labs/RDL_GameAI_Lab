@@ -6,6 +6,18 @@ mutable struct TestClockEye
     lighting::Any
 end
 
+@testset "Temporary village wait follows the LW night, including the next dawn" begin
+    clock=(day_us=18_000_000,phase_boundaries_us=(1_000_000,9_000_000,12_000_000,18_000_000))
+    for day in 0:1, (sec,expected) in ((0,false),(11,false),(12,true),(17,true),(18,false))
+        tick=LW.lw_tick_time(clock,day*clock.day_us+sec*1_000_000,0)
+        @test LW.configured_village_night_wait(tick.phase;enabled=true)==expected
+        @test !LW.configured_village_night_wait(tick.phase)
+    end
+    plan=LW.configured_village_wait_plan()
+    @test plan["action"]=="rest" && plan["configured_rule"]=="night_wait"
+    @test plan["configured_observation"] && plan["selection_mode"]=="configured"
+end
+
 @testset "One solar clock and a shadowed night exposure" begin
     clock=(day_us=18_000_000,phase_boundaries_us=(1_000_000,9_000_000,12_000_000,18_000_000))
     camera=TestClockEye(nothing)

@@ -1,6 +1,7 @@
 # Standard four-house start and full LW clock. Only a fresh rehearsal of
 # the plaza survives into the outing; there is no night-start fixture.
 const DAY_VIEWS=NamedTuple[]
+const DAY_FIXED_NIGHT_WAIT=Ref(false)
 # Optional onset of the local A/B test, in elapsed seconds. No change of
 # purpose, movement, observer state or RNG at the comparison boundary.
 const CHECK_FROM_US=Ref{Union{Nothing,Int}}(nothing)
@@ -21,6 +22,16 @@ function day_options!(actor,now,family,candidates,move)
 end
 function install_day_recall!(swap)
     install_home_recall!(swap)
+    # Only the disposable full-day driver. Keep ongoing sleep, safety and
+    # the observation settling the previous action ahead of the wait plan.
+    anchor="focus_phase=tick_time.phase"
+    swap(anchor,anchor*"\n        village_wait=configured_village_night_wait(focus_phase;enabled=Main.DAY_FIXED_NIGHT_WAIT[])")
+    anchor="enabled=focus_enabled && !(a in meeting_participants)"
+    swap(anchor,anchor*" && !village_wait")
+    anchor="if capacity_enabled && !observing && !fishing_lesson_active"
+    swap(anchor,anchor*" && !village_wait")
+    anchor="# Safety has authority before social, food and night priorities."
+    swap(anchor,anchor*"\n            elseif village_wait\n                plan=configured_village_wait_plan()")
     camera="Main.VillageLight.sync!(Main.VillageEyes.BACKEND[],clock,tick_time.world_us,"
     swap(camera,"Main.day_canopy!(sec)\n            "*camera)
     choice="plan=choose_method!(s,candidates,source;observe_distribution=route_review)"
@@ -121,7 +132,8 @@ function day_views!(sec,tick,plans)
     end
 end
 
-function run_village_day(source,out,check_from=nothing,standard_from=nothing,days=1)
+function run_village_day(source,out,check_from=nothing,standard_from=nothing,days=1;
+        fixed_night_wait=true)
     with_village_trial(source,out) do base,world,backend,shared
         clock=base.clock
         day_seconds,remainder=divrem(clock.day_us,1_000_000)
@@ -135,7 +147,7 @@ function run_village_day(source,out,check_from=nothing,standard_from=nothing,day
         rehearsal=(;angles=HOME_VIEW_TURNS,anchors=Dict(a=>length(lesson[a]) for a in LW.IDS))
         cfg=merge(shared,(;seconds,day=1,start_us=0,initial_fruit=1,home=base.scene.home,
             clearing=LW.ISLAND_DISTRICT.clearing,dusk_us=clock.phase_boundaries_us[3],
-            quiet_us=clock.quiet_night_us,warmup_seconds=0,recall=mode,rehearsal))
+            quiet_us=clock.quiet_night_us,fixed_night_wait,warmup_seconds=0,recall=mode,rehearsal))
         days>1 && (cfg=merge(cfg,(;days,day_seconds)))
         check_from===nothing || (cfg=merge(cfg,(;check_landmarks_from=check_from)))
         replay===nothing || (cfg=merge(cfg,(;standard_crowns_from=replay.at,standard_mesh_sha=replay.standard_sha)))
@@ -149,6 +161,7 @@ function run_village_day(source,out,check_from=nothing,standard_from=nothing,day
         CHECK_FROM_US[]=check_from===nothing ? nothing : check_from*1_000_000
         CANOPY_REPLAY[]=replay
         try
+            DAY_FIXED_NIGHT_WAIT[]=fixed_night_wait
             days>1 && (DAY_TIMING[]=(;out,day_seconds,stamp=Ref(time_ns())))
             record=store_trial(base,world,backend,cfg,cfg.start,seconds)
             @assert CANOPY_REPLAY[]===nothing
@@ -162,6 +175,7 @@ function run_village_day(source,out,check_from=nothing,standard_from=nothing,day
                     stride=village_stride_report()))
             end
         finally
+            DAY_FIXED_NIGHT_WAIT[]=false
             DAY_TIMING[]=nothing
             CANOPY_REPLAY[]=nothing
             CHECK_FROM_US[]=nothing
@@ -175,5 +189,6 @@ end
 if abspath(PROGRAM_FILE)==@__FILE__
     run_village_day(ARGS[1],ARGS[2],length(ARGS)>=3 && ARGS[3]!="off" ? parse(Int,ARGS[3]) : nothing,
                     length(ARGS)>=4 && ARGS[4]!="off" ? parse(Int,ARGS[4]) : nothing,
-                    length(ARGS)>=5 ? parse(Int,ARGS[5]) : 1)
+                    length(ARGS)>=5 ? parse(Int,ARGS[5]) : 1;
+                    fixed_night_wait=!("--allow-night-activity" in ARGS))
 end

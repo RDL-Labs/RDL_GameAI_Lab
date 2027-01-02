@@ -18,7 +18,7 @@ assert.deepEqual(actors,['npc_a','npc_b','npc_c','npc_d']);
 assert(Number.isInteger(start) && start>0 && start<seconds);
 if(onset!==undefined) assert.equal(start,Number(onset));
 assert(standardSHA && standardSHA!==original.mesh_sha);
-assert.deepEqual(before.conditions,original);
+assert.deepEqual({fixed_night_wait:false,...before.conditions},{fixed_night_wait:false,...original});
 assert.deepEqual(before.training,after.training);
 for(const run of [before,after]){
   assert.equal(run.trial.length,seconds);

@@ -3,6 +3,15 @@
 # 新規既定経路には使わず、身体限界とは区別する。
 configured_legacy_fatigue_continue(body)=body.strain<CONFIGURED_LIMITS.navigation_rest_strain && body_alive(body)
 configured_plan(action,rule;kwargs...)=D("action"=>action,"configured_rule"=>rule,(string(k)=>v for (k,v) in kwargs)...)
+
+# 暫定固定: 四軒村の終日試験だけ fixed_night_wait=true（-AllowNightActivity で解除）。
+# 夜間の手掛かり不足による徘徊と活動限界の再抽選を保留する。参照は時計の phase のみ。
+# 睡眠・行動不能・安全対応は既存経路を優先。前行動の照合後に待機し、新規の移動試行を作らない。
+# day.json の conditions、views.rule と通常イベントに記録。将来は暗所の見通しと安全性のMB判断へ置換。
+configured_village_night_wait(phase;enabled=false)=enabled && phase=="night"
+configured_village_wait_plan()=configured_plan("rest","night_wait";method="night_wait",
+    selection_mode="configured",configured_observation=true)
+
 function configured_routine_priority(hungry,edible,can_eat,at_home,stock,phase,local_us,quiet_us,pending,overrides;enabled=true,at_store=at_home)
     enabled || return nothing
     hungry && edible && can_eat && return configured_plan("eat","immediate_meal")

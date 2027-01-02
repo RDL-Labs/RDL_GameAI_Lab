@@ -35,14 +35,24 @@ Godotで正面と側方のRGB-Dを撮り、同じ地形のOpenCLカメラで足�
 - `day.json` に行動・経路・視線・採取・入庫と、観測した秒の位置仮説・拘束R・位置H・目印想起を残す。[日別集計](../../experiments/island_lw/village_rgbd/day_recall_report.cjs)は世界の正解を事後評価だけに使い、`day-summary.json` に全日、昼、夜を分けて保存する。撮影なし、位置未推定、消灯中は有効な推定の分母から外す。
 - 6 LW圏をまたぐ移動、自宅への入庫、食料探索の帰還は別に数える。食料目的で6 LW圏外を移動した後、広場の帰還範囲に入った時点が探索からの帰還。採取・入庫は操作終了時刻で表示し、日没直前の1秒は日中の操作に含める。
 
+<a id="night-wait"></a>
+#### 夜間の固定待機
+
+2027-01-02。四軒村の `-FullDay` では初日から毎晩、[暫定固定の待機](../../src/lw/configured_paths/routine_actions.jl)を既定で有効にする。[以前のC](../../experiments/island_lw/village_rgbd/day_return_c.md)は暗くなっても帰路の手掛かりが得られず、位置替えと睡眠の再抽選を繰り返した。暗所の見通しと安全性から自分で待つか進むかを選べるまでの仮置き。
+
+- LWの時計が `night` の間だけ適用する。現在の入力では日内11,520秒から17,280秒の直前まで。朝の最初の判断から通常の候補に戻る。朝に帰還を強制する処理はない。
+- 起きている住人は日没直前の操作の結果を照合し、安全対応がなければその場で `rest` を行う。移動、採取、食事、入庫、活動限界による睡眠選択を保留する。視覚と身体更新、食品の経過は続く。すでに眠っている住人、身体の限界、自宅での睡眠移行は既存の処理に従う。
+- 屋外での待機は身体の睡眠回復に含めない。夜間の連続休息による既存の記憶整理には含まれる。条件は `day.json` の `conditions.fixed_night_wait`、実行は `views[].rule` の `night_wait`、集計は `day-summary.json` の `night.rules.night_wait` で確認する。待機で止まった移動を帰路学習の成果に含めない。
+- `-AllowNightActivity` を併用すると従来の夜間行動に戻る。以下の変更前の記録や旧樹冠の再現時にはこの指定を追加する。朝の600秒、夜間帰還専用の `-NightReturn` と通常LWには適用しない。
+
 <a id="village-multiple-days"></a>
 #### 初日から数日続けて動かす
 
 ```powershell
-./godot/four-houses/run.ps1 @trial -FullDay -Days 3 -CheckLandmarksFrom 0 -Output outputs/village-godot/village-three-1
+./godot/four-houses/run.ps1 @trial -FullDay -Days 3 -CheckLandmarksFrom 0 -Output outputs/village-godot/night-wait-1
 ```
 
-- `-Days` は `-FullDay` の実験期間で、省略時は1日。初期配置、広場の撮影、自宅と採取の研修は開始時の1回。1回のLW実行で日末処理を通し、身体、記憶、持ち物、倉庫、世界の状態、乱数列を引き継ぐ。新しい行動規則は追加しない。
+- `-Days` は `-FullDay` の実験期間で、省略時は1日。初期配置、広場の撮影、自宅と採取の研修は開始時の1回。1回のLW実行で日末処理を通し、身体、記憶、持ち物、倉庫、世界の状態、乱数列を引き継ぐ。
 - 目印の不在を位置Hに反映し始める `-CheckLandmarksFrom` は開始からの通算秒。上の例では初日から有効。昼夜の区分は日ごとに繰り返し、月相は日付で進む。
 - 複数日の場合、日末に `daily.jsonl` へ進捗、採取、探索帰還、現在の所持数と個人倉庫、位置、区間の実時間を追記する。初日は初回コンパイルを含む。全期間の計時は `day-summary.json` の `stats.time` を使う。日別計時とは開始・終了の位置が異なり、どちらも最終の経路ファイル保存と集計は含まない。
 - 完走後の `day-summary.json` の `daily` に各日の昼夜別・個人別集計を収録。日をまたぐ外出は出発日と帰還日にそれぞれ数える。認知状態は前日から引き継ぐ。睡眠は睡眠状態の秒数で、自宅で認知を止めている時間は別に数える。
@@ -51,7 +61,7 @@ Godotで正面と側方のRGB-Dを撮り、同じ地形のOpenCLカメラで足�
 <a id="village-three-days"></a>
 #### 標準樹冠の四軒村で3日間の記録
 
-上のコマンドで `b1276914` を1回実行。seed 20261009、4人、標準樹冠と目印の不在検査を初日の朝から有効化。鹿・取引なし。1日17,280秒、計51,840秒。旧樹冠で11,844秒まで動かしたBの再現試験とは初日の景色が異なる。
+夜間固定待機を入れる前の `b1276914` を1回実行。現行版でこの条件を試す場合は上のコマンドに `-AllowNightActivity` を加え、別の出力先を指定する。seed 20261009、4人、標準樹冠と目印の不在検査を初日の朝から有効化。鹿・取引なし。1日17,280秒、計51,840秒。旧樹冠で11,844秒まで動かしたBの再現試験とは初日の景色が異なる。
 
 | 日 | 採取 | 探索帰還 | うち荷あり | 入庫個数 | うち入庫時に腐敗 | 視覚観測 | 日別実時間 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -130,7 +140,7 @@ A・C・Dは自宅待機を経て各5,759秒睡眠。行動不能は全員0秒�
 ```powershell
 $before = "outputs/village-godot/day-missing-1"
 $after = "outputs/village-godot/day-crowns-1"
-./godot/four-houses/run.ps1 @trial -FullDay -CheckLandmarksFrom 11844 -ReplayMesh "$before/mesh.bin" -StandardCrownsFrom 11844 -Output $after
+./godot/four-houses/run.ps1 @trial -FullDay -AllowNightActivity -CheckLandmarksFrom 11844 -ReplayMesh "$before/mesh.bin" -StandardCrownsFrom 11844 -Output $after
 node experiments/island_lw/village_rgbd/day_crown_report.cjs $before $after 11844
 ```
 

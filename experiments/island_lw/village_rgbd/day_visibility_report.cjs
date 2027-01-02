@@ -12,7 +12,7 @@ const {check_landmarks_from:start,...common}=after.conditions;
 const {actors,seconds,home,clearing}=common;
 const index=actors.indexOf(actor);
 assert(index>=0 && Number.isInteger(start) && start>=0 && start<seconds);
-assert.deepEqual(common,before.conditions);
+assert.deepEqual({fixed_night_wait:false,...common},{fixed_night_wait:false,...before.conditions});
 assert.deepEqual(before.training,after.training);
 for(const key of ['trial','resolved','views','goal_steps']){
   const prefix=run=>key==='resolved'?run[key].slice(0,start):run[key].filter(f=>f.sec<start);

@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [switch]$Village,
     [switch]$FullDay,
+    [switch]$AllowNightActivity,
     [ValidateRange(1,2147483647)][int]$Days = 1,
     [ValidateRange(0,2147483647)][int]$CheckLandmarksFrom,
     [string]$ReplayMesh,
@@ -32,6 +33,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if ($Days -gt 1 -and -not $FullDay) { throw 'Days requires FullDay' }
 if ($FullDay -and -not $Village) { throw 'FullDay requires Village' }
+if ($AllowNightActivity -and -not $FullDay) { throw 'AllowNightActivity requires FullDay' }
 if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom') -and -not $FullDay) { throw 'CheckLandmarksFrom requires FullDay' }
 if ($ReplayMesh -or $StandardCrownsFrom) {
     if (-not ($ReplayMesh -and $StandardCrownsFrom -and $FullDay)) {
@@ -96,14 +98,13 @@ try {
         } elseif ($Lighting) {
             & $juliaPath @jlFlags "$scriptPath/light_probe.jl" $inputPath $dir
         } elseif ($FullDay) {
-            $dayArgs = @($inputPath,$dir)
-            if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom')) { $dayArgs += $CheckLandmarksFrom }
-            elseif ($ReplayMesh -or $Days -gt 1 -or $TraceResident) { $dayArgs += 'off' }
-            if ($ReplayMesh) { $dayArgs += $StandardCrownsFrom }
-            elseif ($Days -gt 1 -or $TraceResident) { $dayArgs += 'off' }
-            if ($Days -gt 1 -or $TraceResident) { $dayArgs += $Days }
+            $checkFrom = if ($PSBoundParameters.ContainsKey('CheckLandmarksFrom')) { $CheckLandmarksFrom } else { 'off' }
+            $crownsFrom = if ($ReplayMesh) { $StandardCrownsFrom } else { 'off' }
+            $dayArgs = @($inputPath,$dir,$checkFrom,$crownsFrom,$Days)
+            if ($TraceResident) { $dayArgs += $TraceResident.ToLowerInvariant() }
+            if ($AllowNightActivity) { $dayArgs += '--allow-night-activity' }
             if ($TraceResident) {
-                & $juliaPath @jlFlags "$scriptPath/day_decision_trace.jl" @dayArgs ($TraceResident.ToLowerInvariant())
+                & $juliaPath @jlFlags "$scriptPath/day_decision_trace.jl" @dayArgs
             } else {
                 & $juliaPath @jlFlags "$scriptPath/day_recall.jl" @dayArgs
             }

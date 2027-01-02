@@ -11,7 +11,9 @@ function load(dir) {
   return JSON.parse(fs.readFileSync(join(dir,'day.json'),'utf8'));
 }
 function compare(before, after) {
-  for (const key of ['conditions','trial','resolved','people','storage','receipts',
+  // Runs archived before the full-day switch allowed night activity.
+  assert.deepEqual({fixed_night_wait:false,...before.conditions},{fixed_night_wait:false,...after.conditions});
+  for (const key of ['trial','resolved','people','storage','receipts',
       'cognition','views','goal_steps','goal_counts','approaches','visits']) {
     assert(isDeepStrictEqual(before[key],after[key]),'Different replay field: '+key);
   }
@@ -53,6 +55,13 @@ async function audit(base,dir,actor,start,end) {
     assert.equal(row.plan.action,plan.action);
     assert.equal(row.plan.method??null,plan.method);
     assert.equal(row.options?.length,view.options?.total);
+    if (view.rule==='night_wait') {
+      assert.equal(row.phase,'night');
+      assert.equal(row.plan.action,'rest');
+      assert.equal(row.capacity_review,undefined);
+      assert.equal(row.capacity_choices,undefined);
+      assert.equal(row.options,undefined);
+    }
     if (row.options?.length) {
       const p=checkWeights(row.options,row.chosen);
       if (row.plan.method===row.chosen && row.plan.selection_probability!=null)
